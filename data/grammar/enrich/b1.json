@@ -2434,13 +2434,21 @@
     "relatifs": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "关系代词把两个句子连成一句，修饰前面的名词（先行词）。选哪个简单关系代词，看它在从句里充当什么成分，和先行词是人还是物无关。核心层先掌握四大关系代词 {c:qui}（主语）、{c:que}（直接宾语）、{c:dont}（de + 名词）和 {c:où}（地点与时间）；进阶层攻克 que 引发的过去分词配合、dont 表所属与正序、la façon dont、dont 表「其中」和从句主语倒装；细节层衔接含 de 介词短语的 duquel、时间边界 la première fois que 以及无先行词的 ce qui / ce que / ce dont。",
+      "related": [
+        "relatifs-composes",
+        "accord-pp",
+        "mise-en-relief",
+        "verbes-prep",
+        "interrogation",
+        "registre-inversion"
+      ],
+      "intro": "关系代词把两个句子连成一句，修饰前面的名词（先行词）。选哪个简单关系代词，看它在从句里充当什么成分，和先行词是人还是物无关。核心层先掌握四大关系代词 {c:qui}（主语、配合与不省音）、{c:que}（直接宾语、省音与同形辨析）、{c:dont}（简单 de 补语与配价）和 {c:où}（地点、抽象情境、où + 不定式与时间状语）；进阶层攻克 que 前置直宾的过去分词配合边界、dont 表所属与正序、la façon dont、dont 表「其中」、名词主语倒装、时间连词边界，以及限定/解释性、并列从句切换与指示代词 celui 先行词；细节层衔接含 de 介词短语的 duquel、d'où / par où、无先行词 ce 结构，以及文学时间 que、口语简化、que 非直宾、谚语无先行词 qui 与语式边界辨认。",
       "motto": "看从句缺什么：主语 qui，直宾 que，简单 de 用 dont，地点时间用 où",
       "decide": [
-        "把从句还原成独立句子，看先行词在从句里是什么成分：作主语（后面紧跟动词，且没有后置名词主语）→ qui（不省音）",
-        "在从句里作直接宾语（注意从句名词主语可能倒装到动词后，如 les plats que prépare ce chef）→ que（元音 / 哑音 h 前 qu'），复合时态用 avoir 时过去分词要与先行词配合",
-        "从句里的动词、形容词或名词带单独的 de（parler de、avoir besoin de、la façon de、名词所属）或表「其中几项」→ dont；但若 de 属于介词短语（à côté de、près de、au sujet de）→ 改用 duquel / de laquelle（见「复合关系代词」）",
-        "表示地点（含 d'où / par où）或时间名词后的状语（le jour / le moment / l'année / l'époque）→ où（不用 quand；少数固定时间表达如 la première fois que 习惯用 que）",
+        "把从句还原成独立句子，先区分主句成分与从句缺位：在从句里作主语（后面紧跟动词或宾语代词 + 动词，且动词后没有后置名词主语）→ qui（不省音，动词随先行词人称和数配合）",
+        "在从句里作直接宾语（注意从句名词主语可能倒装到动词后，如 les plats que prépare ce chef）→ que（元音 / 哑音 h 前 qu'）；复合时态用 avoir 时过去分词一般与先行词配合，但无人称结构（qu'il a fallu / qu'il y a eu）或 que 归属下层不定式时另按边界处理",
+        "从句里的动词、形容词或名词带单独的 de（parler de、avoir besoin de、la façon de、名词所属）或表「其中几项」→ dont；但若 de 属于介词短语（à côté de、près de、au sommet de）→ 改用 duquel / de laquelle（见「复合关系代词」）",
+        "表示地点、抽象情境或现代标准法语的时间名词状语（le jour / le moment / l'année / l'époque）→ où（不用 quand）；chaque fois que / maintenant que / depuis que / le temps que 属固定时间连词，la première / dernière fois 后推荐用 que（日常亦见 où）",
         "需要其他介词（avec / pour / sur / à…）或没有具体先行词（ce qui / ce que / ce dont）→ 见「复合关系代词」"
       ],
       "walk": {
@@ -2466,26 +2474,52 @@
           "id": "rel-qui-subject",
           "tier": "core",
           "group": "四大简单关系代词",
-          "h": "qui：从句的主语（不分人物，不省音）",
-          "text": "{c:qui} 在从句里充当主语，后面直接跟动词（或宾语代词 + 动词）。先行词既可以是人，也可以是物（选 qui 还是 que 只看成分，不看人物）。从句动词要按先行词的人称和数配合（C'est moi qui suis…）。即使后面的动词以元音或哑音 h 开头，qui 也不省音：qui arrive、qui habite（不说 *qu'arrive、*qu'habite）。",
+          "h": "qui：主语、配合与不省音",
+          "text": "选简单关系代词按先行词在从句中的成分决定，不按主句成分，也不看先行词是人还是物。{c:qui} 在从句里充当主语，后面紧跟动词（或宾语代词 + 动词），不要在主语位误用 que。从句动词随先行词人称和数配合（C'est toi qui as…），接 être 时表语形容词或过去分词也随先行词性数配合（如 ma sœur qui est arrivée）。在 un des + 复数名词 + qui 结构中，动词推荐按复数配合（更自然），语境着重单个个体时用单数亦可成立。在标准法语里，即使后面动词以元音或哑音 h 开头，qui 也不省音（qui arrive、qui habite，不说 *qu'arrive、*qu'habite）。注意辨认同音形式 qui l'（主语 qui + 宾语代词 l'）与 qu'il（宾语 que + 主语 il），可看助动词单复数与过去分词配合。呈现句 il y a / voilà + 名词后也常用 qui 引出正在进行的动作。",
           "formula": [
-            "先行词（人 / 物）+ {c:qui} + 动词（元音前不省音）"
+            "先行词（人 / 物）+ {c:qui} + 动词（元音前不省音，按先行词人称和数配合）",
+            "辨音：{c:qui l'}（主语 + 直宾代词）↔ {c:qu'il}（直宾 + 主语 il）"
           ],
           "ex": [
             [
-              "C'est un film {c:qui} plaît beaucoup aux enfants.",
-              "这是一部孩子们很喜欢的电影。",
-              "先行词是物 un film，作 plaît 的主语 → qui"
-            ],
-            [
               "Je connais quelqu'un {c:qui} habite en face de la gare.",
               "我认识一个住在火车站对面的人。",
-              "habite 以哑音 h 开头，qui 不省音"
+              "habite 以哑音 h 开头，主语 qui 不省音"
             ],
             [
-              "C'est moi {c:qui} {v:suis} responsable de l'accueil.",
-              "负责接待的人是我。",
-              "从句动词随先行词 moi 配合 → suis"
+              "C'est toi {c:qui} {v:as} rédigé le compte rendu de mardi.",
+              "周二的会议纪要是你起草的。",
+              "从句动词随先行词 toi（第二人称单数）配合 → as"
+            ],
+            [
+              "C'est ma sœur {c:qui} est {a:arrivée} la première à la gare.",
+              "第一个到达火车站的是我姐姐。",
+              "qui + être 时过去分词随阴性单数先行词 ma sœur 配合 → arrivée"
+            ],
+            [
+              "Ce sont mes nièces {c:qui} sont {a:fières} de leur premier récital.",
+              "正是我的侄女们为她们的首场独奏会感到自豪。",
+              "qui + être 接表语形容词时随阴性复数先行词 mes nièces 配合 → fières"
+            ],
+            [
+              "C'est un des romans {c:qui} {v:ont} le plus marqué cette décennie.",
+              "这是这十年里影响最深远的小说之一。",
+              "先行词是物 romans 作主语用 qui；un des + 复数名词后常规用复数动词 ont"
+            ],
+            [
+              "Voici la journaliste {c:qui l'}a invité à son émission.",
+              "这位就是邀请他参加节目的女记者。",
+              "invité 未配阴性，说明 la journaliste 是主语（qui），l' 是前置直宾"
+            ],
+            [
+              "Voici les dossiers {c:qu'il} a remis à la mairie ce matin.",
+              "这些就是他今天上午交到市政厅的档案。",
+              "单数助动词 a remis 配主语 il，les dossiers 作直宾 → qu'il"
+            ],
+            [
+              "Sur le quai, il y a des voyageurs {c:qui} attendent et voilà le train {c:qui} arrive.",
+              "站台上有旅客正在等候，火车也正进站。",
+              "呈现句 il y a / voilà + 名词后常用 qui 引出正在进行的动作"
             ]
           ]
         },
@@ -2493,10 +2527,11 @@
           "id": "rel-que-cod",
           "tier": "core",
           "group": "四大简单关系代词",
-          "h": "que：从句的直接宾语（元音前省音成 qu'）",
-          "text": "{c:que} 在从句里充当直接宾语，同样不区分先行词是人还是物，后面通常跟「主语 + 动词」。遇到元音或哑音 h 开头的词（il、elle、on、un…）时，que 省音写成 {c:qu'}：la robe qu'elle porte、le restaurant qu'on a recommandé。",
+          "h": "que：直接宾语、省音与常见误区",
+          "text": "{c:que} 在从句里充当直接宾语，同样不区分先行词是人还是物，后面通常跟「主语 + 动词」。遇到元音或哑音 h 开头的词（il、elle、on、un…）时，que 必须省音写成 {c:qu'}（如 la robe qu'elle porte、le restaurant qu'on a recommandé）；正式书面语在 on 前常写谐音形式 {c:que l'on} 避免元音碰撞，读到能认。不要在宾语位因为先行词是人就误用 qui，也不要在从句内重复出现与先行词同指的直宾代词（如 le / la / les）；同时要区分同形的疑问代词与关系代词：问句中问人的直接宾语用疑问代词 Qui（Qui cherches-tu ?），而关系从句只看从句成分，作直宾用 que（l'étudiant que nous avons rencontré）。碰到动词前插有宾语代词（如 un roman qui nous touche）或动词后有名词主语倒装时，须看动词人称数分辨主宾。若从句动词本身要求介词 à（如 participer à、assister à），不能图省事改用直宾关系词 que，应改用复合关系代词（如 auquel / à laquelle）。此外，像 l'idée / le fait / l'hypothèse que 后接成分完整的从句时，que 是引出同位内容从句的连词，并非替代缺位成分的关系代词。",
           "formula": [
-            "先行词（人 / 物）+ {c:que} / {c:qu'} + 主语 + 动词"
+            "先行词（人 / 物）+ {c:que} / {c:qu'} + 主语 + 动词（从句不重复直宾代词；正式书面 on 前可用 {c:que l'on}）",
+            "动词带 à（participer à / assister à）→ 不用 que，改用 auquel / à laquelle；从句完整时 que 为连词"
           ],
           "ex": [
             [
@@ -2508,6 +2543,36 @@
               "La robe {c:qu'}elle porte ce soir est magnifique.",
               "她今晚穿的裙子非常漂亮。",
               "elle 以元音开头 → que 省音成 qu'"
+            ],
+            [
+              "C'est l'article {c:que} j'ai lu ce matin dans le train.",
+              "这就是我今早在火车上读的那篇文章。",
+              "que 已作直宾，从句内不再重复代词 l'"
+            ],
+            [
+              "C'est un roman {c:qui} nous touche par sa sobriété.",
+              "这是一部以克制笔调打动我们的小说。",
+              "nous 是前置宾语代词，单数动词 touche 的主语仍是 un roman → qui"
+            ],
+            [
+              "Voici le projet {c:auquel} notre équipe participe depuis janvier.",
+              "这就是我们团队从一月起参与的项目。",
+              "participer à 带介词 à，不用直宾关系词 que → auquel"
+            ],
+            [
+              "L'idée {c:que} ce projet aboutira rassure le jury.",
+              "这个项目终将成功的想法让评委会放了心。",
+              "从句 ce projet aboutira 成分完整，que 为同位内容从句连词，而非关系代词"
+            ],
+            [
+              "Qui cherches-tu ? Je cherche l'étudiant {c:que} nous avons rencontré hier.",
+              "你在找谁？我在找我们昨天遇到的那位学生。",
+              "问句用问人疑问代词 Qui，答句关系从句按直宾成分用 que"
+            ],
+            [
+              "Voici la méthode {c:que l'on} privilégie dans les rapports officiels.",
+              "这就是官方报告中所偏重的方法。",
+              "正式书面语在 on 前常用谐音形式 que l'on，读到能认"
             ]
           ]
         },
@@ -2515,10 +2580,11 @@
           "id": "rel-dont-de",
           "tier": "core",
           "group": "四大简单关系代词",
-          "h": "dont：代替动词或形容词的简单「de + 名词」",
-          "text": "当从句里的动词或形容词通过单独的介词 {p:de} 连接先行词时（parler de、avoir besoin de、se souvenir de、rêver de、bénéficier de、être fier de、être content de 等），用 {c:dont} 代替「de + 先行词」。用了 dont 后，从句里不再重复出现 de 或 en（不说 *le film dont je t'en ai parlé）。",
+          "h": "dont：简单 de 补语、配价与边界",
+          "text": "当从句里的动词或形容词通过单独的介词 {p:de} 连接先行词时（如 parler de、avoir besoin de、se souvenir de、rêver de、être fier de、être content de），用 {c:dont} 代替「de + 先行词」。选 dont 还是 que 取决于动词配价（如 se souvenir de 用 dont，而直接及物 se rappeler 用 que）。用了 dont 后，从句里不再重复同指先行词的 de 或 en（不说 *le film dont je t'en ai parlé）；但当 en 指代上下文另一事物、与 dont 所指不同时，二者可以合法共存，读到能认。若 de 属于介词短语（à côté de、au sommet de 等，名词受介词支配），阻断用 dont，须改用 duquel 系列。表示出身与血统时（être issu de、descendre de）用 dont，而具体出发地点来源用 d'où。与分裂强调句也有边界：介词未前移的 C'est le dossier dont… 是普通关系从句，介词前移的 C'est de ce dossier que… 才是强调句。",
           "formula": [
-            "动词 / 形容词 + {p:de} + 名词 → 先行词 + {c:dont} + 主语 + 动词"
+            "动词 / 形容词 + 简单 {p:de} + 名词 → 先行词 + {c:dont} + 主语 + 动词（不重复同指 en）",
+            "出身 / 血统（être issu de）→ {c:dont}；地点来源 → {c:d'où}；介词短语 + de → {c:duquel} 系列"
           ],
           "ex": [
             [
@@ -2527,14 +2593,39 @@
               "avoir besoin de cet outil → dont"
             ],
             [
-              "C'est un poste {c:dont} elle rêve depuis trois ans.",
-              "这是她三年来一直梦寐以求的职位。",
-              "rêver de ce poste → dont"
-            ],
-            [
               "C'est une décision {c:dont} il est très fier.",
               "这是一个让他很自豪的决定。",
               "être fier de cette décision → dont"
+            ],
+            [
+              "Voici la chanson {c:que} je me rappelle depuis mon enfance.",
+              "这就是我从小记得的那首歌。",
+              "按配价区分：se rappeler 直接接宾语用 que（se souvenir de 才用 dont）"
+            ],
+            [
+              "C'est une famille modeste {c:dont} ce peintre est issu.",
+              "这位画家出身于一个朴素的家庭。",
+              "être issu de 表示家族出身 → dont"
+            ],
+            [
+              "Voici la tour au sommet {c:de laquelle} flotte un drapeau bleu.",
+              "这就是塔顶飘着蓝色旗帜的那座塔。",
+              "au sommet de 中名词受介词支配，阻断 dont → de laquelle"
+            ],
+            [
+              "Les places sont limitées : voici un ami {c:dont} la sœur {c:en} a réservé deux hier.",
+              "名额有限：这位朋友的姐姐昨天订了两张。",
+              "dont 指 cet ami、en 指 les places，所指不同可合法共存"
+            ],
+            [
+              "C'est le dossier {c:dont} la directrice a parlé pendant la séance.",
+              "这就是女主管在会上谈到的那份文件。",
+              "介词未前移的普通关系从句用 dont（区别于 C'est de ce dossier que…）"
+            ],
+            [
+              "C'est un incident {c:dont} il m'a parlé dès son retour.",
+              "这是他一回来就跟我提起的意外事件。",
+              "parler de 用 dont 替代，从句内不再重复同指代词 en"
             ]
           ]
         },
@@ -2542,10 +2633,11 @@
           "id": "rel-ou-place",
           "tier": "core",
           "group": "四大简单关系代词",
-          "h": "où：代替地点状语",
-          "text": "{c:où} 代替表示地点的状语（原先可由 dans、à、sur、chez 等引出），先行词可以是具体场所或抽象空间（la maison、le quartier、l'entreprise、le village）：Voici la maison {c:où} j'ai passé mon enfance。还原后如果是直接宾语（如 J'aime cette ville），仍用 que（la ville que j'aime），不用 où。",
+          "h": "où：地点状语、抽象情境与 ou 辨析",
+          "text": "{c:où} 代替表示地点的状语（原先可由 dans、à、sur、chez 等引出），既用于具体场所（la maison、le quartier、le village），也常用于抽象处所与情境名词（dans le cas où、la situation où、au point où）。还原从句后如果地点名词充当直接宾语（如 visiter un musée、aimer une ville），则须用 que（le musée que nous avons visité），不用 où。用了 où 后，从句内不能重复地点代词 y。书写时务必区分带抑音符的关系代词 {c:où} 与无重音的选择连词 ou（「或者」）。另外，地点名词后可用 {c:où} + 不定式简洁表达「可以做某事的地方」（如 un endroit calme où dormir），读到能认。",
           "formula": [
-            "地点名词 + {c:où} + 主语 + 动词（替代 dans / à / sur + 地点）"
+            "具体场所 / 抽象情境（le quartier / le cas / la situation）+ {c:où} + 从句（不重复 y）",
+            "地点名词作直宾（visiter / aimer）→ {c:que}；地点名词 + {c:où} + 不定式；拼写区分 {c:où} ↔ ou"
           ],
           "ex": [
             [
@@ -2557,6 +2649,26 @@
               "Nous avons loué un chalet {c:où} nous passerons l'hiver.",
               "我们租了一栋将在那里过冬的小木屋。",
               "dans ce chalet → où"
+            ],
+            [
+              "Voici le musée {c:que} nous avons visité dimanche dernier.",
+              "这就是我们上周日参观的博物馆。",
+              "地点名词 le musée 作 visiter 的直接宾语 → que，不用 où"
+            ],
+            [
+              "Prévoyez un parapluie dans le cas {c:où} la pluie reprendrait.",
+              "带把伞吧，以防雨再下起来。",
+              "抽象情境名词 le cas 后用 où → dans le cas où"
+            ],
+            [
+              "C'est la rue {c:où} se trouve la nouvelle librairie.",
+              "新书店就在这条街上。",
+              "关系代词 où 带抑音符，区别于表「或者」的连词 ou"
+            ],
+            [
+              "Les voyageurs cherchent un endroit calme {c:où} dormir avant le départ.",
+              "旅客们想找个安静的地方在出发前睡一觉。",
+              "地点名词后接 où + 不定式，读到能认"
             ]
           ]
         },
@@ -2564,21 +2676,32 @@
           "id": "rel-ou-time",
           "tier": "core",
           "group": "四大简单关系代词",
-          "h": "où：用在时间名词后作状语（不用 quand）",
-          "text": "先行词是时间名词（le jour、le moment、l'année、le soir、le matin、l'époque 等）且在从句里作时间状语时，关系代词用 {c:où}，不能用疑问词 / 连词 quand（不说 *le jour quand）。少数带序数词或泛指词的时间固定说法习惯用 que，见细节层。",
+          "h": "où：时间名词后作状语（不用 quand）",
+          "text": "先行词是时间名词（le jour、le moment、l'année、le soir、le matin、l'époque 等）且在从句里作时间状语时，现代标准法语的关系代词用 {c:où}，不能用疑问词 / 连词 quand（不说 *le jour quand）。但同样要按从句成分检查：当时间名词在从句里充当直接宾语（如 passer une semaine、choisir un dimanche）时，仍用 {c:que}（la semaine que nous avons passée），不用 où。带冠词时间先行词引出的普通关系从句用 où（如 C'est le jour où…），区别于把时间状语整体前移的强调分裂句（如 C'est ce jour-là que…）。文学与旧式文本中偶见时间名词后接 que，属辨认范畴（见细节层）；固定时间连词（chaque fois que、maintenant que 等）见进阶层。",
           "formula": [
-            "le jour / le moment / l'année / l'époque + {c:où} + 主语 + 动词（不用 quand）"
+            "时间名词作状语：le jour / le moment / l'année / l'époque + {c:où}（现代标准用法，不用 quand）",
+            "时间名词作直宾：la semaine / le dimanche + {c:que}（如 passer / choisir）"
           ],
           "ex": [
             [
               "Le jour {c:où} nous nous sommes rencontrés, il pleuvait.",
               "我们相遇的那天在下雨。",
-              "时间名词 le jour 后用 où，不用 quand"
+              "时间名词 le jour 作时间状语，用 où，不用 quand"
             ],
             [
-              "Au moment {c:où} le train partait, elle est arrivée sur le quai.",
-              "就在火车正要开动的那一刻，她赶到了站台。",
+              "Au moment {c:où} le rideau s'est levé, la salle s'est tue.",
+              "大幕拉起的那一刻，全场安静了下来。",
               "au moment où"
+            ],
+            [
+              "La semaine {c:que} nous avons passée en Bretagne a filé très vite.",
+              "我们在布列塔尼度过的那一周过得飞快。",
+              "时间名词 la semaine 作 passer 的直接宾语 → que"
+            ],
+            [
+              "C'est le jour {c:où} notre association a inauguré ses nouveaux locaux.",
+              "这就是我们协会启用新办公场所的那一天。",
+              "带冠词时间先行词 le jour 后接普通关系从句用 où（区别于分裂句 C'est ce jour-là que…）"
             ]
           ]
         },
@@ -2586,21 +2709,42 @@
           "id": "rel-que-pp-agree",
           "tier": "advanced",
           "group": "配合、所属与语序",
-          "h": "que 引出前置直接宾语，avoir 的过去分词要配合",
-          "text": "在以 avoir 作助动词的复合时态里，关系代词 {c:que} 代替先行词并位于助动词前面，构成前置直接宾语，因此过去分词要与先行词的性数配合：Les cartes postales que tu m'as envoy{a:ées}、La mesure que le directeur a pris{a:e}（详见「过去分词的配合」）。",
+          "h": "que 前置直宾与 avoir 分词配合边界",
+          "text": "在以 avoir 作助动词的复合时态里，当关系代词 {c:que} 代替先行词并充当前置直接宾语时，过去分词要与先行词的性数配合（如 Les cartes postales que tu m'as envoy{a:ées}、La mesure que le directeur a pris{a:e}，切忌漏配合；系统规则见「过去分词的配合」）。但有两道关键边界：第一，que 不是直接宾语时不配合，尤其是无人称动词结构（Les heures qu'il a {v:fallu}、Les pluies qu'il y a {v:eu}），此时过去分词保持不变；第二，当 que 后面紧跟不定式或嵌套下层从句时，先判断 que 归属哪一层动词——例如 faire + 不定式（Les fenêtres qu'ils ont {v:fait} remplacer）或 que 属下层从句宾语（les lettres que j'ai {v:cru} que tu avais postées），上层过去分词不配合，这类层级判断读到能认。",
           "formula": [
-            "先行词 + {c:que} + 主语 + avoir + 过去分词（与先行词性数配合）"
+            "que = 前置直宾 + avoir → 过去分词与先行词性数配合",
+            "阻断不配合：无人称结构（qu'il a fallu / qu'il y a eu）、fait + 不定式、que 属下层从句"
           ],
           "ex": [
             [
               "Les photos {c:que} nous avons imprim{a:ées} sont très nettes.",
               "我们打印的那些照片非常清晰。",
-              "que = les photos（阴性复数）前置 → imprimées"
+              "que = les photos（阴性复数）前置直宾 → imprimées"
             ],
             [
               "La pièce de théâtre {c:que} nous avons vu{a:e} samedi était remarquable.",
               "我们上周六看的那场话剧非常精彩。",
               "que = la pièce（阴性单数）→ vue"
+            ],
+            [
+              "Les heures {c:qu'}il a {v:fallu} pour restaurer cette fresque impressionnent les visiteurs.",
+              "修复这幅壁画所耗费的漫长工时令参观者赞叹不已。",
+              "无人称动词 falloir，que 非直接宾语 → fallu 不配合"
+            ],
+            [
+              "Les pluies {c:qu'}il y a {v:eu} en avril ont rempli les barrages.",
+              "四月下的那些雨把水库蓄满了。",
+              "无人称结构 il y a eu → eu 不配合"
+            ],
+            [
+              "Les fenêtres {c:qu'}ils ont {v:fait} remplacer isolent mieux la maison.",
+              "他们让人更换的窗户让房子保温更好了。",
+              "使役结构 fait + 不定式，que 属下层 remplacer → fait 不配合"
+            ],
+            [
+              "Voici les lettres {c:que} j'ai {v:cru} que tu avais déjà postées.",
+              "这些就是我以为你已经寄出的信。",
+              "que 是下层 avais postées 的直宾而非 cru 的直宾 → cru 不配合，postées 配合"
             ]
           ]
         },
@@ -2608,11 +2752,11 @@
           "id": "rel-dont-poss",
           "tier": "advanced",
           "group": "配合、所属与语序",
-          "h": "dont 表所属（用定冠词）与从句正序",
-          "text": "{c:dont} 可以代替名词补语「de + 先行词」，表示「……的」。有两条常错的规矩：第一，被拥有的名词前用定冠词，不能再用主有形容词 son / sa / ses（un écrivain {c:dont} les romans…，不说 *dont ses romans）；第二，如果这个所属名词在从句里作宾语，从句仍保持「主语 + 动词 + 宾语」正序（un acteur {c:dont} tout le monde connaît le visage，不说 *dont le visage tout le monde connaît）。",
+          "h": "dont 表所属、限定词与从句正序",
+          "text": "{c:dont} 可以代替名词补语「de + 先行词」，表示「……的」。核心要守三条规矩：第一，被拥有的名词前通常用定冠词，不能再叠加主有形容词 son / sa / ses（un écrivain {c:dont} les romans…，不说 *dont ses romans）；第二，如果这个所属名词在从句里作宾语，从句仍保持「主语 + 动词 + 宾语」正序，不能把所属名词提到主语前面（un acteur {c:dont} tout le monde connaît le visage，不说 *dont le visage tout le monde connaît）；第三，当语义只涉及整体中的某一部分时，所属名词前也可带不定冠词或数量限定词（如 un quartier {c:dont} plusieurs rues…、un recueil {c:dont} un poème…），同样用 dont 连接。",
           "formula": [
-            "先行词 + {c:dont} + 定冠词 + 名词 + 动词（主语位置）",
-            "先行词 + {c:dont} + 主语 + 动词 + 定冠词 + 名词（宾语保持在动词后）"
+            "先行词 + {c:dont} + 定冠词 / 不定或数量限定词 + 名词 + 动词（主语位）",
+            "先行词 + {c:dont} + 主语 + 动词 + 定冠词 + 名词（宾语位保持正序）"
           ],
           "ex": [
             [
@@ -2623,7 +2767,17 @@
             [
               "Voici un acteur {c:dont} tout le monde connaît le visage.",
               "这是一位人人都认得其长相的演员。",
-              "le visage 作宾语，保持在动词 connaît 后"
+              "所属名词 le visage 作宾语，保持在动词 connaît 后"
+            ],
+            [
+              "C'est un quartier {c:dont} plusieurs rues sont réservées aux piétons.",
+              "这是一个有好几条街道专供行人通行的街区。",
+              "所属名词前可带数量限定词 plusieurs"
+            ],
+            [
+              "Voici un recueil {c:dont} un poème figure au programme du lycée.",
+              "这是一本其中有一首诗入选高中大纲的诗集。",
+              "所属名词前可带不定冠词 un"
             ]
           ]
         },
@@ -2631,10 +2785,11 @@
           "id": "rel-facon-dont",
           "tier": "advanced",
           "group": "配合、所属与语序",
-          "h": "la façon dont 与 la manière dont",
-          "text": "法语说「以某种方式做某事」带介词 de（parler d'une façon、expliquer d'une manière），所以表示「……的方式」时，先行词 la façon / la manière 后面用 {c:dont}，不用 que 或 comme（不说 *la façon que）。",
+          "h": "la façon dont 与方式名词的边界",
+          "text": "法语表达「以某种方式做某事」时带介词 de（parler d'une façon、expliquer d'une manière），所以当先行词 la façon / la manière 在从句里充当方式状语时，后面用 {c:dont}，不用 que 或 comme（不说 *la façon que）。但同样要先还原从句成分：如果 la façon / la manière / la méthode 在从句里作及物动词的直接宾语（如 choisir une façon、adopter une méthode），则改用 {c:que}（la méthode que le laboratoire a adoptée），不用 dont。",
           "formula": [
-            "la façon {c:dont} + 主语 + 动词 / la manière {c:dont} + 主语 + 动词"
+            "方式状语：la façon / la manière + {c:dont} + 主语 + 动词（不用 que / comme）",
+            "作直接宾语：la façon / la méthode + {c:que} + 主语 + 及物动词"
           ],
           "ex": [
             [
@@ -2646,6 +2801,16 @@
               "La manière {c:dont} ce journaliste présente les faits est très claire.",
               "这位记者呈现事实的方式非常清晰。",
               "la manière dont，不用 que"
+            ],
+            [
+              "La méthode {c:que} le laboratoire a adoptée réduit les délais de moitié.",
+              "实验室采纳的方法把周期缩短了一半。",
+              "adopter une méthode 作直接宾语 → que"
+            ],
+            [
+              "La façon {c:que} tu as choisie pour présenter ce graphique est très lisible.",
+              "你选用来展示这张图表的方式非常清晰易读。",
+              "choisir une façon 作直接宾语 → que"
             ]
           ]
         },
@@ -2653,10 +2818,11 @@
           "id": "rel-dont-among",
           "tier": "advanced",
           "group": "配合、所属与语序",
-          "h": "dont + 数词 / 不定代词表示「其中」",
-          "text": "{c:dont} 还可以接数词或部分代词（un、deux、trois、plusieurs、quelques-uns 等），表示「在前面提到的这些人 / 物中，有几个……」：Elle a trois frères, {c:dont} deux vivent à l'étranger。逗号后也可以不接动词，直接列举：dix candidats, dont trois femmes。",
+          "h": "dont 表「其中」、无动词列举与分工",
+          "text": "{c:dont} 可以接数词或不定代词（un、deux、plusieurs、quelques-uns 等），表示复数先行词中的「其中几项」（如 Elle a trois frères, {c:dont} deux vivent à l'étranger）。逗号后也常直接接名词或数词作无动词同位列举（如 quatre pièces, {c:dont} un grand bureau lumineux）。与 parmi lesquels 的分工在于：带简明数量统计或同位列举时，用 {c:dont} 更自然简洁；需要明确强调「在某一群体内部筛选 / 归属关系」或后接完整动词谓语时，用 parmi lesquels 也同样合法，二者互不排斥（详述见「复合关系代词」）。",
           "formula": [
-            "复数先行词, {c:dont} + 数词 / 不定代词 (+ 动词)"
+            "复数先行词, {c:dont} + 数词 / 不定代词 + 动词（表「其中几项」）",
+            "复数先行词, {c:dont} + 名词 / 数词（无动词同位列举）"
           ],
           "ex": [
             [
@@ -2665,9 +2831,19 @@
               "deux de ces châteaux → dont deux"
             ],
             [
-              "L'hôtel compte trente chambres, {c:dont} huit donnent sur la mer.",
-              "这家酒店有三十间客房，其中八间面朝大海。",
-              "dont + 数词表示「其中」"
+              "Cet appartement comprend quatre pièces, {c:dont} un grand bureau lumineux.",
+              "这套公寓有四个房间，其中包括一间宽敞明亮的书房。",
+              "dont + 名词构成无动词同位列举"
+            ],
+            [
+              "La commission a retenu dix projets, {c:dont} quatre portent sur les transports.",
+              "委员会选出了十个项目，其中四个涉及交通。",
+              "简洁表达数量比例用 dont 更自然（强调群体内筛选也可用 parmi lesquels）"
+            ],
+            [
+              "Douze candidats se sont présentés, {p:parmi} {c:lesquels} le jury a retenu deux finalistes.",
+              "十二名候选人前来应试，评委会从中选出了两名决赛选手。",
+              "对比：凸显在群体内部筛选成员时用 parmi lesquels 更清晰"
             ]
           ]
         },
@@ -2675,10 +2851,11 @@
           "id": "rel-inversion",
           "tier": "advanced",
           "group": "配合、所属与语序",
-          "h": "que / dont / où 从句的名词主语倒装",
-          "text": "在 {c:que}、{c:dont}、{c:où} 引导的关系从句里，如果主语是名词（不是代词 je / il），而且动词后没有别的复杂宾语，名词主语常常倒装放到动词后面：Les plats {c:que} prépare ce chef、la maison {c:où} habitent mes parents。做题时看到关系代词后面紧跟动词，先检查动词后面是不是躺着一个名词主语，避免误选 qui。",
+          "h": "que / dont / où 后名词主语倒装",
+          "text": "在 {c:que}、{c:dont}、{c:où} 引导的关系从句里，以及以 c'est + 状语 + que 构成的分裂句中（如 C'est ainsi qu'a commencé cette amitié），如果主语是名词，常常可以后置放到动词后面（如 Les plats {c:que} prépare ce chef、la maison {c:où} habitent mes parents）。正序与倒装两种语序都合法，但阅读和做题时必须能识别后置名词主语，避免看到关系代词紧跟动词就误选 qui。阻断与限制条件：第一，人称代词主语（je、tu、il、elle、nous 等）不能后置到动词后面（不能说 que lit elle）；第二，当动词本身已经带有其他直接宾语或较长补语时，通常倾向保持「主语 + 动词」正序，以免主宾混淆（跨点参见「书面语体与倒装」「强调与分裂句」）。",
           "formula": [
-            "先行词 + {c:que} / {c:dont} / {c:où} + 动词 + 名词主语"
+            "先行词 + {c:que} / {c:dont} / {c:où} + 动词 + 名词主语（正序与倒装皆合法）",
+            "阻断：人称代词主语不倒装；动词另带直接宾语时通常保持正序"
           ],
           "ex": [
             [
@@ -2692,9 +2869,154 @@
               "ces étudiants 是倒装主语，bénéficier de → dont"
             ],
             [
-              "C'est la ville {c:où} vivent mes grands-parents.",
-              "这就是我祖父母居住的城市。",
-              "mes grands-parents 后置，où 替代地点"
+              "C'est ainsi {c:qu'}a commencé cette amitié entre nos deux villes.",
+              "我们两座城市之间的这段友谊正是这样开始的。",
+              "分裂句 C'est ainsi que 后名词主语 cette amitié 后置"
+            ],
+            [
+              "Voici les documents {c:que} nous avons signés hier à la préfecture.",
+              "这些就是我们昨天在省政府签署的文件。",
+              "主语 nous 是人称代词，须保持正序，不能倒装"
+            ],
+            [
+              "La salle {c:où} les élèves préparent leur exposé reste ouverte jusqu'à dix-neuf heures.",
+              "学生们准备报告的那间教室一直开放到十九点。",
+              "从句动词 préparent 另带直接宾语 leur exposé，名词主语 les élèves 倾向保持正序"
+            ]
+          ]
+        },
+        {
+          "id": "rel-fois-que-and-ce-preview",
+          "tier": "advanced",
+          "group": "边界与结构辨析",
+          "h": "la première fois que 与时间连词边界",
+          "text": "不要把时间名词的关系从句和固定时间连词混在一起。带序数词的 la première fois、la dernière fois 后面引出从句时，规范法语推荐用 {c:que}（更稳妥，如 C'est la première fois qu'il vient），不过日常与报刊中也常见 où，二者都可接受。而 chaque fois que、toutes les fois que、le temps que（后接虚拟式）是固定时间连词短语，规范使用 {c:que}。同理，maintenant que（「既然现在」）、depuis que（「自从」）、dès que（「一……就」）都是由副词或介词与 que 构成的时间连词，前面并没有名词先行词，不能用 où 或 quand 替换。",
+          "formula": [
+            "la première / dernière fois + {c:que}（推荐，日常亦见 où）",
+            "固定时间连词：chaque fois / toutes les fois / le temps / maintenant / depuis / dès + {c:que}"
+          ],
+          "ex": [
+            [
+              "C'est la première fois {c:que} ce festival accueille une troupe étrangère.",
+              "这是该艺术节第一次迎来外国剧团。",
+              "la première fois 后推荐用 que（日常亦见 où）"
+            ],
+            [
+              "La dernière fois {c:que} j'ai pris ce sentier, le refuge était encore ouvert.",
+              "上次我走这条山路时，避难所还开着。",
+              "la dernière fois que"
+            ],
+            [
+              "Chaque fois {c:que} le vent tourne au nord, la température chute brutalement.",
+              "每次风转向北面，气温就会骤降。",
+              "chaque fois que 属固定时间连词短语"
+            ],
+            [
+              "Toutes les fois {c:que} j'ouvre cette fenêtre, le courant d'air fait claquer la porte.",
+              "每次我打开这扇窗，穿堂风就会把门吹得砰然关上。",
+              "toutes les fois que 属固定时间连词短语"
+            ],
+            [
+              "Patientez dans le hall le temps {c:que} la secrétaire imprime votre attestation.",
+              "请在大厅稍等，等秘书把您的证明打印出来。",
+              "le temps que 为固定时间连词结构"
+            ],
+            [
+              "Maintenant {c:que} le pont est rouvert, le bus met dix minutes de moins.",
+              "现在桥重新通车了，公交车少花十分钟。",
+              "maintenant que 是固定时间连词，前面没有名词先行词"
+            ],
+            [
+              "Depuis {c:que} tu habites ici, ce quartier te plaît davantage.",
+              "自从你住在这里以来，你更喜欢这个街区了。",
+              "depuis que 为固定时间连词"
+            ],
+            [
+              "Dès {c:que} le soleil se couche, la fraîcheur descend sur la vallée.",
+              "太阳一落山，凉意便降临山谷。",
+              "dès que 是由介词 dès 与 que 构成的固定时间连词"
+            ]
+          ]
+        },
+        {
+          "id": "rel-restrictive-position",
+          "tier": "advanced",
+          "group": "边界与结构辨析",
+          "h": "限定/解释性从句与先行词紧邻定位",
+          "text": "判断关系从句修饰什么范围时，先看标点和位置。逗号会改变先行词的指称范围：不加逗号的限定性从句缩小范围，仅指满足从句条件的那一部分（如 Les candidats qui avaient réussi l'écrit ont été convoqués）；用逗号隔开的解释性从句则对整个先行词作补充说明（Les candidats, qui avaient réussi l'écrit, ont été convoqués）。同时，关系从句推荐紧跟所修饰的先行词（更稳妥），虽偶有短修饰语隔开亦可成立，但隔得太远容易产生指代歧义。",
+          "formula": [
+            "限定性（无逗号，缩小先行词范围）↔ 解释性（逗号隔开，补充先行词整体）",
+            "位置：关系从句推荐紧跟所修饰的先行词（避免误指他词）"
+          ],
+          "ex": [
+            [
+              "Les candidats {c:qui} avaient réussi l'écrit ont été convoqués à l'oral.",
+              "通过笔试的那部分候选人获邀参加面试。",
+              "无逗号的限定性从句缩小范围，仅指通过笔试的那一部分人"
+            ],
+            [
+              "Les candidats, {c:qui} avaient réussi l'écrit, ont été convoqués à l'oral.",
+              "候选人们都通过了笔试，因此获邀参加面试。",
+              "逗号隔开的解释性从句说明整批候选人都通过了笔试"
+            ],
+            [
+              "Il a montré à ses invités le tableau {c:qui} vient d'être restauré.",
+              "他向客人们展示了那幅刚修复好的画。",
+              "关系从句紧跟先行词 le tableau，避免误指 ses invités"
+            ]
+          ]
+        },
+        {
+          "id": "rel-coordinated-clauses",
+          "tier": "advanced",
+          "group": "边界与结构辨析",
+          "h": "并列关系从句依成分切换关系词",
+          "text": "当两个关系从句用 et 或 mais 并列修饰同一个先行词时，每个从句都要各自还原成分、独立选代词。如果先行词在两个从句里充当的语法功能不同，第二个从句不能省去或沿用前一个代词，须按新成分换用对应关系词（如先作主语用 qui、后作直宾换 que，或先作直宾用 que、后带 de 换 dont，或先作地点用 où、后作直宾换 que）。",
+          "formula": [
+            "并列从句各按成分选词：{c:qui} … et {c:que} … / {c:que} … et {c:dont} … / {c:où} … et {c:que} …"
+          ],
+          "ex": [
+            [
+              "C'est un documentaire {c:qui} m'a beaucoup touché et {c:que} je conseille volontiers.",
+              "这是一部很打动我、我也乐意推荐的纪录片。",
+              "并列从句先作主语用 qui，后作直宾须换用 que"
+            ],
+            [
+              "Voici un roman {c:que} j'ai lu cet été et {c:dont} je garde un excellent souvenir.",
+              "这是一本我今年夏天读过且留有极好印象的小说。",
+              "并列第二从句带 garder un souvenir de → 换用 dont"
+            ],
+            [
+              "C'est une ville {c:où} j'ai étudié deux ans et {c:que} j'aime beaucoup.",
+              "这是一座我求学两年且十分喜爱的城市。",
+              "第二从句 aimer une ville 缺直宾，不能沿用 où，须换用 que"
+            ]
+          ]
+        },
+        {
+          "id": "rel-celui-antecedent",
+          "tier": "advanced",
+          "group": "边界与结构辨析",
+          "h": "指示代词 celui / ceux 作先行词",
+          "text": "在上下文已经提到某个名词、需要避免重复时，用指示代词 celui / celle / ceux / celles 作先行词直接衔接关系从句（按被指代名词的阴阳性与单复数配合，如 celui qui、celui dont、ceux dont）。指示代词本身只承担先行词，后面的关系代词仍照常按从句成分选 qui / que / dont / où。",
+          "formula": [
+            "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + {c:qui} / {c:que} / {c:dont}（避免重复名词）"
+          ],
+          "ex": [
+            [
+              "Parmi ces deux trains, prends {c:celui qui} part à huit heures.",
+              "在这两趟火车中，坐八点发车的那一趟。",
+              "指示代词 celui + qui 避免重复阳性单数名词 un train"
+            ],
+            [
+              "Je préfère {c:celui dont} la poignée est en cuir.",
+              "我更喜欢那个皮提手的。",
+              "celui 替代 le sac，表所属接 dont → celui dont"
+            ],
+            [
+              "Les candidats retenus sont {c:ceux dont} le dossier répond aux critères.",
+              "入选的候选人是那些材料符合标准的申请者。",
+              "复数先行词 les candidats 对应复数指示代词 ceux + 表所属 dont → ceux dont"
             ]
           ]
         },
@@ -2702,45 +3024,220 @@
           "id": "rel-dont-prep-phrase",
           "tier": "detail",
           "group": "细节与衔接",
-          "h": "含 de 的介词短语改用 duquel 系列（附 d'où / par où）",
-          "text": "如果 de 属于复合介词短语（à côté de、près de、en face de、au sujet de 等），不能拆开用 dont，而要改用 {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（详述与缩合规则见「复合关系代词」）。另外，表地点来源或经过的路线，可在 où 前加介词构成 {c:d'où}（从那里）和 {c:par où}（经过那里）。",
+          "h": "含 de 的介词短语衔接：duquel 系列",
+          "text": "当 de 属于复合介词短语（如 à côté de、près de、en face de、autour de）时，简单关系代词 dont 不适用，需衔接复合关系代词 {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}。本点先建立识别印象，读到能认，完整的性数配合与缩合规则在「复合关系代词」中系统精讲。",
           "formula": [
-            "à côté / près / en face + {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（不用 dont）",
-            "地点来源 / 途径：{c:d'où} / {c:par où}"
+            "à côté / près / autour + {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（详见「复合关系代词」）"
           ],
           "ex": [
             [
               "C'est la maison à côté {c:de laquelle} je suis né.",
               "这就是我出生地旁边的那栋房子。",
-              "à côté de 是介词短语 → de laquelle，不用 dont"
+              "à côté de 接阴性单数 la maison → de laquelle"
             ],
             [
-              "C'est le pays {c:d'où} vient sa famille et la route {c:par où} nous passons.",
-              "这是他家族来自的国家，以及我们经过的路。",
-              "venir de + 地点 → d'où；passer par + 地点 → par où"
+              "Le stade près {c:duquel} nous garons la voiture ouvre à neuf heures.",
+              "我们停车旁边的那座体育场九点开门。",
+              "près de 接阳性单数 le stade → duquel"
+            ],
+            [
+              "Voici les jardins autour {c:desquels} courent les enfants du quartier.",
+              "这就是街区孩子们围着奔跑的花园。",
+              "autour de 接阳性复数 les jardins → desquels"
             ]
           ]
         },
         {
-          "id": "rel-fois-que-and-ce-preview",
+          "id": "rel-ou-compound-preview",
           "tier": "detail",
           "group": "细节与衔接",
-          "h": "la première fois que 边界与无先行词 ce qui / ce que / ce dont",
-          "text": "虽然时间名词后常配 où，但带 fois 的短语（la première fois {c:que}、chaque fois {c:que}、la dernière fois {c:que}）以及 maintenant que / depuis que 习惯用 {c:que}。另外，当从句前面没有具体名词作先行词时，在关系代词前加中性指示代词 ce，构成 {c:ce qui}、{c:ce que}、{c:ce dont}（完整用法见「复合关系代词」）。",
+          "h": "地点来源与路径衔接：d'où 与 par où",
+          "text": "除了表示静态位置，关系副词 où 还可前置介词构成 {c:d'où}（表示出发来源「从那里来」）和 {c:par où}（表示经过路径「经由那里」）。本点先作衔接预告，读到能认，与 jusqu'où、là où 等延伸用法的辨析见「复合关系代词」。",
           "formula": [
-            "la première / dernière / chaque fois {c:que} + 从句",
-            "无具体先行词：{c:ce qui}（主语）/ {c:ce que}（直宾）/ {c:ce dont}（de 的补语）"
+            "来源：{c:d'où}（venir de / monter de）；路径：{c:par où}（passer par）"
           ],
           "ex": [
             [
-              "C'est la première fois {c:que} je viens à Strasbourg.",
-              "这是我第一次来斯特拉斯堡。",
-              "la première fois 后习惯用 que"
+              "Voici le village {c:d'où} vient cette spécialité fromagère.",
+              "这就是这种特色奶酪发源的村子。",
+              "venir de + 地点来源 → d'où"
             ],
             [
-              "Dis-moi {c:ce que} tu veux et {c:ce dont} tu as besoin.",
-              "告诉我你想要什么，以及你需要什么。",
-              "无具体先行词 → ce que / ce dont"
+              "C'est le pont {c:par où} passe le cortège chaque été.",
+              "这就是游行队伍每年夏天经过的那座桥。",
+              "passer par + 经过路径 → par où"
+            ],
+            [
+              "On aperçoit la vallée {c:d'où} monte la brume chaque matin.",
+              "可以看到每天清晨升起薄雾的那片山谷。",
+              "monter de la vallée → d'où"
+            ]
+          ]
+        },
+        {
+          "id": "rel-ce-preview",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "无先行词衔接：ce qui / que / dont",
+          "text": "当关系从句前面没有具体名词作先行词、指代抽象事物或「……的事」时，须在简单关系代词前加中性指示代词 ce，构成 {c:ce qui}（主语）、{c:ce que}（直接宾语）、{c:ce dont}（简单 de 补语）。本点先作结构衔接，读到能认，搭配 tout 与介词 + quoi 的完整规则见「复合关系代词」和「强调与分裂句」。",
+          "formula": [
+            "无具体先行词：{c:ce qui}（主语）/ {c:ce que}（直宾）/ {c:ce dont}（de 补语）"
+          ],
+          "ex": [
+            [
+              "{c:Ce qui} me plaît dans ce quartier, c'est le calme du matin.",
+              "这个街区让我喜欢的是清晨的宁静。",
+              "无具体先行词且作 plaît 的主语 → Ce qui"
+            ],
+            [
+              "Dis-moi exactement {c:ce dont} tu as besoin pour ce voyage.",
+              "确切告诉我你这次旅行需要什么。",
+              "avoir besoin de + 无先行词 → ce dont"
+            ],
+            [
+              "Je ne sais pas encore {c:ce que} le jury va annoncer ce soir.",
+              "我还不知道评委会今晚要宣布什么。",
+              "作 annoncer 的直接宾语且无具体先行词 → ce que"
+            ]
+          ]
+        },
+        {
+          "id": "rel-literary-time-que",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "文学与旧式叙述中的时间名词 + que",
+          "text": "在文学作品与较旧的书面叙述中，时间名词后可见 {c:que} 引导时间状语从句（如 le jour que、au moment que、叙事背景 un jour que），相当于现代标准法语的 où。这一用法属于传统文学变体，读到能认即可，现代日常与规范产出仍用 où。",
+          "formula": [
+            "文学旧式：le jour {c:que} / au moment {c:que} / un jour {c:que}（≈ 现代标准 où）"
+          ],
+          "ex": [
+            [
+              "Je me souviens du jour {c:que} nous quittâmes ce port.",
+              "我记得我们离开那座港口的那一天。",
+              "文学旧式时间名词后用 que，对应现代法语 où"
+            ],
+            [
+              "Au moment {c:que} le navire levait l'ancre, le brouillard tomba.",
+              "在船只起锚的那一刻，浓雾降临了。",
+              "古典叙述中 au moment que 相当于现代标准 au moment où"
+            ],
+            [
+              "Un jour {c:que} nous traversions la forêt, un orage éclata.",
+              "有一天我们正穿过森林时，暴风雨骤然袭来。",
+              "叙事背景 un jour que 属传统文学用法，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "rel-oral-variants",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "非正式口语中的关系词简化辨认",
+          "text": "聆听日常随意谈话时，会遇到两类高频口语简化，还原步骤都是按从句成分找回对应的标准关系代词：非正式口语中主语 qui 在元音前偶会省音读作 qu'（如 le voisin qu'est passé），有时也会用通用 que 代替 dont（如 le film que je t'ai parlé、le livre que j'ai besoin）。这两类现象读到能认、听懂即可，书面写作与正式表达不仿效。",
+          "formula": [
+            "非正式口语还原：qu' + 元音动词 → 标准 {c:qui}；通用 que（配带 de 动词）→ 标准 {c:dont}"
+          ],
+          "ex": [
+            [
+              "À l'oral familier : « C'est le voisin {c:qu'}est passé ce matin. »",
+              "非正式口语：「就是今早来过的那个邻居。」",
+              "口语中主语 qui 在元音前偶省音作 qu'，读到能认，标准语用 qui"
+            ],
+            [
+              "À l'oral familier : « C'est le film {c:que} je t'ai parlé hier. »",
+              "非正式口语：「就是我昨天跟你说的那部电影。」",
+              "口语中偶见通用 que 代替 dont，读到能认，标准语用 dont"
+            ],
+            [
+              "À l'oral familier : « Voilà le livre {c:que} j'ai besoin pour le cours. »",
+              "非正式口语：「这就是我上课要用的那本书。」",
+              "avoir besoin de 在标准法语中对应 dont，口语简化形式读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "rel-que-non-cod",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "que 的非直宾功能：表语与度量时长",
+          "text": "关系代词 {c:que} 并非充当直接宾语的单一用途，还原从句时会见到两类非直宾功能，读到能认即可：在书面与常见搭配中，que 还可充当系动词表语（l'homme généreux qu'il était），也可充当 durer / coûter / peser 等动词的度量时长补语（les trois heures que cette marche a duré、les cinq cents euros que cette réparation a coûté，此时 que 非直接宾语，过去分词保持不变）。",
+          "formula": [
+            "系动词表语：l'homme généreux {c:qu'}il était；度量时长补语：les heures / euros {c:que} … a duré / coûté（分词不变）"
+          ],
+          "ex": [
+            [
+              "Il est resté l'homme généreux {c:qu'}il était déjà dans sa jeunesse.",
+              "他依然保持着年轻时那份慷慨的为人。",
+              "qu' 充当系动词 était 的表语"
+            ],
+            [
+              "Les trois heures {c:que} cette marche a {v:duré} ont semblé passer très vite.",
+              "这场徒步持续的三个小时仿佛一晃而过。",
+              "que 充当 durer 的时长补语，过去分词 duré 不配合"
+            ],
+            [
+              "Les cinq cents euros {c:que} cette réparation a {v:coûté} dépassent notre budget.",
+              "这次维修花费的五百欧元超出了我们的预算。",
+              "que 充当 coûter 的价格度量补语，过去分词 coûté 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "rel-proverbial-qui",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "格言与谚语中无先行词的主语 qui",
+          "text": "在格言与谚语中常保留无先行词的主语 {c:qui}，直接位于句首，意为「凡是……的人」（如 Qui vivra verra、Qui ne dit mot consent、Qui m'aime me suive）。这一凝练结构主要见于固定谚语与典雅书面语，读到能认即可，日常造句一般改用 celui qui / ceux qui。",
+          "formula": [
+            "谚语格言无先行词：{c:Qui} + 动词（= celui qui，「凡是……的人」）"
+          ],
+          "ex": [
+            [
+              "{c:Qui} vivra verra : attendons la suite avant de conclure.",
+              "走着瞧吧：我们先看后续再下结论。",
+              "谚语中无先行词的 Qui 表示「凡是……的人」"
+            ],
+            [
+              "{c:Qui} ne dit mot consent : ce proverbe résume bien son silence.",
+              "沉默即默认：这句谚语恰如其分地概括了他的沉默。",
+              "无先行词 Qui 作 dit 与 consent 的泛指主语"
+            ],
+            [
+              "{c:Qui} m'aime me suive.",
+              "爱我者随我来。",
+              "经典格言中无先行词的主语 Qui，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "rel-mood-boundary",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "关系从句的语式边界（虚拟式辨认）",
+          "text": "关系从句默认使用直陈式陈述既定事实，但关系从句的语式边界在三类先行词语境中常触及虚拟式，本点先做到读到能认：先行词是尚未确定的寻找目标（Je cherche un interprète qui sache…）、先行词带有最高级或 le seul / le premier 等限定词（C'est le meilleur guide qui puisse…），或主句处于否定与疑问语境（Il n'y a personne qui connaisse…、Connais-tu quelqu'un qui sache…）。具体语式触发条件在「虚拟式与直陈式」中详述。",
+          "formula": [
+            "不定寻找目标 / 最高级与 le seul / 否定与疑问先行词 + 关系代词 + 虚拟式（读到能认）"
+          ],
+          "ex": [
+            [
+              "Je cherche un interprète {c:qui} {v:sache} traduire ces actes notariés.",
+              "我在找一位能够翻译这些公证文件的译员。",
+              "先行词为尚未确定的寻求目标，从句用虚拟式 sache"
+            ],
+            [
+              "C'est le meilleur guide {c:qui} {v:puisse} nous accompagner dans ce massif.",
+              "这是能够陪同我们穿越这片山脉的最佳向导。",
+              "先行词带最高级 le meilleur，从句触及虚拟式 puisse"
+            ],
+            [
+              "Il n'y a personne ici {c:qui} {v:connaisse} l'ancien code d'accès.",
+              "这里没有人知道旧的门禁密码。",
+              "否定先行词 personne 后，关系从句常触及虚拟式 connaisse"
+            ],
+            [
+              "Connais-tu quelqu'un {c:qui} {v:sache} réparer cette vieille horloge ?",
+              "你认识会修这座老座钟的人吗？",
+              "疑问语境中不确定的 quelqu'un 后，从句常触及虚拟式 sache"
             ]
           ]
         }
@@ -2812,7 +3309,7 @@
         {
           "wrong": "Je connais quelqu'un qu'habite en face de la gare.",
           "right": "Je connais quelqu'un {c:qui} habite en face de la gare.",
-          "why": "习惯性在哑音 h 前省音。que 在元音或哑音 h 前省音成 qu'，作主语的 qui 不省音。",
+          "why": "习惯性在哑音 h 前省音。que 在元音或哑音 h 前省音成 qu'，标准法语中作主语的 qui 不省音。",
           "tag": "rel-qui-subject"
         },
         {
@@ -2822,9 +3319,45 @@
           "tag": "rel-qui-subject"
         },
         {
+          "wrong": "Le candidat qui le jury a retenu commence lundi.",
+          "right": "Le candidat {c:que} le jury a retenu commence lundi.",
+          "why": "以为指人就用 qui。从句已有主语 le jury，先行词 le candidat 作 retenir 的直接宾语，须用 que。",
+          "tag": "rel-que-cod"
+        },
+        {
+          "wrong": "C'est le livre que je le lis en ce moment.",
+          "right": "C'est le livre {c:que} je lis en ce moment.",
+          "why": "照中文语序保留了代词「它」。关系代词 que 已经充当直接宾语，从句内不再重复 le。",
+          "tag": "rel-que-cod"
+        },
+        {
+          "wrong": "Voici le projet que je participe depuis mars.",
+          "right": "Voici le projet {c:auquel} je participe depuis mars.",
+          "why": "忽略动词配价直接套用 que。participer 固定搭配介词 à，阳性单数事物先行词须用 auquel。",
+          "tag": "rel-que-cod"
+        },
+        {
+          "wrong": "C'est le film dont je t'en ai parlé hier.",
+          "right": "C'est le film {c:dont} je t'ai parlé hier.",
+          "why": "把 de ce film 同时用 dont 和 en 表达了两遍。dont 已替代同指的 de 补语，从句内不能重复 en。",
+          "tag": "rel-dont-de"
+        },
+        {
+          "wrong": "C'est la ville où j'y habite depuis cinq ans.",
+          "right": "C'est la ville {c:où} j'habite depuis cinq ans.",
+          "why": "把「在那里」用 où 和 y 重复表达。关系代词 où 已替代地点状语，从句内不再重复 y。",
+          "tag": "rel-ou-place"
+        },
+        {
+          "wrong": "Voici le café ou nous nous sommes rencontrés.",
+          "right": "Voici le café {c:où} nous nous sommes rencontrés.",
+          "why": "漏写抑音符。无重音的 ou 是连词「或者」，引出地点从句的关系代词必须写 où。",
+          "tag": "rel-ou-place"
+        },
+        {
           "wrong": "Je me souviens du jour quand on s'est rencontrés.",
           "right": "Je me souviens du jour {c:où} on s'est rencontrés.",
-          "why": "受英语 the day when 影响。法语时间名词后的关系代词用 où，不用 quand。",
+          "why": "受英语 the day when 影响。法语时间名词后作状语的关系代词用 où，不用 quand。",
           "tag": "rel-ou-time"
         },
         {
@@ -2836,13 +3369,13 @@
         {
           "wrong": "C'est un écrivain dont ses livres sont traduits en vingt langues.",
           "right": "C'est un écrivain {c:dont} les livres sont traduits en vingt langues.",
-          "why": "中文想表达「他的书」，就把 ses 留在了名词前。dont 已经包含「……的」，后面只用定冠词 les。",
+          "why": "中文想表达「他的书」，就把 ses 留在了名词前。dont 已经包含「……的」，名词前用定冠词 les。",
           "tag": "rel-dont-poss"
         },
         {
           "wrong": "J'aime la façon que tu parles.",
           "right": "J'aime la façon {c:dont} tu parles.",
-          "why": "按「你说话的方式」直接用 que。法语是 parler d'une façon，带 de → la façon dont。",
+          "why": "按「你说话的方式」直接用 que。法语是 parler d'une façon，带介词 de → la façon dont。",
           "tag": "rel-facon-dont"
         },
         {
@@ -2874,16 +3407,29 @@
         {
           "a": "Le jour où il est arrivé, il neigeait.",
           "b": "La première fois qu'il est venu, il neigeait.",
-          "d": "一般时间名词（le jour / le moment）用 où；la première / chaque fois 习惯用 que",
+          "d": "一般时间名词（le jour / le moment）现代标准用 où；la première fois 后推荐用 que（日常亦见 où），chaque fois que 为固定时间连词",
           "tag": "rel-fois-que-and-ce-preview"
         }
       ],
       "drillPatches": [
         { "match": "J'ai un ami qui habite au Canada.", "g": "rel-qui-subject" },
         { "match": "Les étudiants qui ont réussi l'examen sont partis fêter ça.", "g": "rel-qui-subject" },
-        { "match": "C'est une collègue qui arrive toujours avant tout le monde.", "g": "rel-qui-subject" },
+        {
+          "match": "C'est une collègue qui arrive toujours avant tout le monde.",
+          "g": "rel-qui-subject",
+          "y": "关系代词作 arrive 的主语用 qui；标准法语中 qui 在元音前不省音 → qui arrive",
+          "e": {
+            "qu'arrive": "主语关系代词 qui 在元音开头的 arrive 前在标准法语中不省音，不能写作 qu'arrive",
+            "que arrive": "从句动词 arrive 缺少主语（先行词 une collègue 作主语），且 que 在元音前须省音，不能用 que arrive",
+            "dont arrive": "arriver 不带介词 de，且从句动词 arrive 缺少主语"
+          }
+        },
         { "match": "Nous cherchons un ingénieur qui parle couramment l'espagnol.", "g": "rel-qui-subject" },
-        { "match": "Je connais quelqu'un qu'habite juste en face de la gare.", "g": "rel-qui-subject" },
+        {
+          "match": "Je connais quelqu'un qu'habite juste en face de la gare.",
+          "g": "rel-qui-subject",
+          "y": "quelqu'un 作 habite 的主语须用 qui，标准法语中 qui 在元音或哑音 h 前不省音 → 改为 qui habite"
+        },
         { "match": "Voici une étudiante qui organise le festival de musique cette année.", "g": "rel-qui-subject" },
         { "match": "J'ai acheté un ordinateur. Cet ordinateur démarre très vite.", "g": "rel-qui-subject" },
         { "match": "Le livre que tu m'as prêté est passionnant.", "g": "rel-que-cod" },
@@ -2904,17 +3450,32 @@
         { "match": "C'est un poste. Elle rêve de ce poste depuis trois ans.", "g": "rel-dont-de" },
         { "match": "Voici la maison où j'ai passé mon enfance.", "g": "rel-ou-place" },
         { "match": "Le quartier où je travaille est très animé le midi.", "g": "rel-ou-place" },
-        { "match": "C'était l'année où nous avons déménagé à Bordeaux.", "g": "rel-ou-time" },
+        { "match": "C'était l'année où nous avons déménagé à Bordeaux.", "drop": true },
         { "match": "Le café où nous prenons notre petit déjeuner ferme le lundi.", "g": "rel-ou-place" },
         { "match": "Le village où mes cousins passent leurs vacances se trouve au bord de la mer.", "g": "rel-ou-place" },
         { "match": "Voici l'entreprise que ma sœur travaille depuis cinq ans.", "g": "rel-ou-place" },
         { "match": "Nous avons loué un chalet. Nous passerons les vacances d'hiver dans ce chalet.", "g": "rel-ou-place" },
-        { "match": "Le jour où nous nous sommes rencontrés, il pleuvait.", "g": "rel-ou-time" },
-        { "match": "Au moment où le train partait, elle est arrivée sur le quai.", "g": "rel-ou-time" },
-        { "match": "Je me souviens encore de l'époque où personne n'avait de téléphone portable.", "g": "rel-ou-time" },
-        { "match": "Je n'oublierai jamais le jour quand j'ai obtenu mon permis de conduire.", "g": "rel-ou-time" },
-        { "match": "Le soir que nous sommes arrivés à Nice, un orage a éclaté.", "g": "rel-ou-time" },
-        { "match": "Je me rappelle très bien le matin. Il a neigé pour la première fois ce matin-là.", "g": "rel-ou-time" },
+        { "match": "Le jour où nous nous sommes rencontrés, il pleuvait.", "drop": true },
+        { "match": "Au moment où le train partait, elle est arrivée sur le quai.", "drop": true },
+        {
+          "match": "Je me souviens encore de l'époque où personne n'avait de téléphone portable.",
+          "g": "rel-ou-time",
+          "h": "现代标准法语简单关系代词（qui / que / dont / où）",
+          "y": "时间名词 l'époque 后在现代标准法语中作时间状语用 où（l'époque où），不用 quand"
+        },
+        {
+          "match": "Je n'oublierai jamais le jour quand j'ai obtenu mon permis de conduire.",
+          "g": "rel-ou-time",
+          "h": "按现代标准法语改正时间状语关系代词",
+          "y": "时间名词 le jour 后面不能接 quand，现代标准法语中作时间状语用关系代词 où → le jour où"
+        },
+        { "match": "Le soir que nous sommes arrivés à Nice, un orage a éclaté.", "drop": true },
+        {
+          "match": "Je me rappelle très bien le matin. Il a neigé pour la première fois ce matin-là.",
+          "g": "rel-ou-time",
+          "h": "用现代标准法语关系代词合并成一句：Je me rappelle très bien le matin…",
+          "y": "ce matin-là 是时间状语，现代标准法语紧接时间名词 le matin 时用 où 代替 → le matin où"
+        },
         { "match": "C'est un film qui plaît beaucoup aux enfants.", "g": "rel-qui-subject" },
         { "match": "C'est le professeur que tous les élèves respectent le plus.", "g": "rel-que-cod" },
         { "match": "C'est une application qui fonctionne même sans connexion Internet.", "g": "rel-qui-subject" },
@@ -2948,34 +3509,147 @@
         { "match": "Les conseils qui donne ce guide sont faciles à appliquer.", "g": "rel-inversion" },
         { "match": "C'est la ville où vivent mes grands-parents depuis quarante ans.", "g": "rel-inversion" },
         { "match": "Voici l'atelier où ces artisans travaillent.", "g": "rel-inversion" },
-        { "match": "C'est un projet dont tout le monde parle en ce moment.", "g": "rel-dont-de" },
-        { "match": "Je me souviens très bien du jour où nous nous sommes rencontrés.", "g": "rel-ou-time" },
-        { "match": "Le collègue que tu as rencontré hier est italien.", "g": "rel-que-cod" },
-        { "match": "J'aime beaucoup la manière dont elle explique les choses.", "g": "rel-facon-dont" },
+        { "match": "C'est un projet dont tout le monde parle en ce moment.", "g": "rel-dont-de", "h": "按从句动词配价选简单关系代词" },
+        { "match": "Je me souviens très bien du jour où nous nous sommes rencontrés.", "drop": true },
+        { "match": "Le collègue que tu as rencontré hier est italien.", "g": "rel-que-cod", "h": "按从句成分选简单关系代词" },
+        { "match": "J'aime beaucoup la manière dont elle explique les choses.", "g": "rel-facon-dont", "h": "按从句方式成分选简单关系代词" },
         { "match": "Il a écrit trois romans, dont un a reçu le prix Goncourt.", "g": "rel-dont-among" },
-        { "match": "Voici la ville où mes grands-parents sont nés.", "g": "rel-ou-place" },
+        {
+          "match": "Voici la ville où mes grands-parents sont nés.",
+          "g": "rel-ou-place",
+          "h": "按从句成分选简单关系代词",
+          "e": {
+            "dont": "先行词 la ville 在句中表示出生地点（naître dans cette ville），须用地点关系代词 où，不用表示出身血统或来源的 dont",
+            "que": "先行词 la ville 在从句中作地点状语（sont nés 为不及物动词，不缺直宾），不能用 que",
+            "qui": "从句已有主语 mes grands-parents，先行词 la ville 作地点状语而非主语，不能用 qui"
+          }
+        },
         { "match": "Les chemises que j'ai repassées sont dans l'armoire.", "g": "rel-que-pp-agree" },
-        { "match": "C'est un livre qui m'a profondément marqué.", "g": "rel-qui-subject" },
-        { "match": "La région où vivent mes cousins est très montagneuse.", "g": "rel-inversion" },
-        { "match": "Le film dont je t'ai parlé passe ce soir à la télé.", "g": "rel-dont-de" },
-        { "match": "C'est l'époque que tout a changé.", "g": "rel-ou-time" },
+        {
+          "match": "C'est un livre qui m'a profondément marqué.",
+          "g": "rel-qui-subject",
+          "h": "按从句成分选简单关系代词",
+          "e": {
+            "que": "从句动词 a marqué 缺少主语（先行词 un livre 作主语，m' 为宾语代词），不能用宾语关系代词 que",
+            "dont": "marquer qqn 直接接宾语、不带介词 de，且从句动词 a marqué 缺少主语",
+            "lequel": "本句是无逗号的限定性关系从句，不带介词作主语用 qui，不用仅见于逗号解释性书面从句的 lequel"
+          }
+        },
+        { "match": "La région où vivent mes cousins est très montagneuse.", "g": "rel-inversion", "h": "单个简单关系代词（qui / que / dont / où）" },
+        { "match": "Le film dont je t'ai parlé passe ce soir à la télé.", "g": "rel-dont-de", "h": "简单关系代词（parler de）" },
+        { "match": "C'est l'époque que tout a changé.", "drop": true },
         { "match": "La personne qui t'a appelé ce matin est ma tante.", "g": "rel-qui-subject" },
         { "match": "Ce sont des souvenirs que je me souviens rarement.", "g": "rel-dont-de" },
         { "match": "J'ai lu un article. Cet article parle de l'intelligence artificielle.", "g": "rel-qui-subject" },
-        { "match": "Le professeur est très exigeant. Tu m'as parlé de ce professeur.", "g": "rel-dont-de" },
-        { "match": "Je suis allé dans un village. Mon père est né dans ce village.", "g": "rel-ou-place" },
+        { "match": "Le professeur est très exigeant. Tu m'as parlé de ce professeur.", "g": "rel-dont-de", "h": "用简单关系代词合并，以 Le professeur 开头" },
+        { "match": "Je suis allé dans un village. Mon père est né dans ce village.", "g": "rel-ou-place", "h": "用简单关系代词合并" },
         { "match": "J'ai un ami qui habite à Lyon.", "g": "rel-qui-subject" },
         { "match": "Le livre que je lis est passionnant.", "g": "rel-que-cod" },
         { "match": "La femme dont je parle est médecin.", "g": "rel-dont-de" },
         { "match": "La ville où je suis né est au bord de la mer.", "g": "rel-ou-place" },
-        { "match": "C'est le jour où je l'ai rencontrée.", "g": "rel-ou-time" },
+        {
+          "match": "C'est le jour où je l'ai rencontrée.",
+          "g": "rel-ou-time",
+          "y": "时间名词 le jour 后在现代标准法语中作时间状语用 où，不用 quand"
+        },
         { "match": "C'est un film qui plaît aux enfants.", "g": "rel-qui-subject" },
         { "match": "Les lettres que j'ai écrites sont parties.", "g": "rel-que-pp-agree" },
         { "match": "Je n'aime pas la façon dont il parle.", "g": "rel-facon-dont" },
         { "match": "J'ai trois frères, dont deux vivent à Lyon.", "g": "rel-dont-among" },
         { "match": "La maison où habitent mes parents est grande.", "g": "rel-inversion" },
         { "match": "C'est un écrivain dont ses romans sont traduits en vingt langues.", "g": "rel-dont-poss" },
-        { "match": "C'est la maison à côté de laquelle je suis né.", "g": "rel-dont-prep-phrase" }
+        { "match": "C'est la maison à côté de laquelle je suis né.", "g": "rel-dont-prep-phrase" },
+        { "match": "Je relis souvent les romans qui racontent l'histoire de cette région.", "g": "rel-qui-subject" },
+        { "match": "C'est toi qui as rédigé le compte rendu de mardi.", "g": "rel-qui-subject" },
+        { "match": "C'est ma sœur qui est arrivée la première à la gare.", "g": "rel-qui-subject" },
+        { "match": "C'est un des romans qui ont le plus marqué cette décennie.", "g": "rel-qui-subject" },
+        { "match": "C'est un des rares films qui m'a vraiment surpris cette année.", "g": "rel-qui-subject" },
+        { "match": "Voici la journaliste qui l'a invité à son émission.", "g": "rel-qui-subject" },
+        { "match": "Voici les dossiers qu'il a remis à la mairie ce matin.", "g": "rel-qui-subject" },
+        { "match": "Il y a un voisin qui répare sa bicyclette dans la cour.", "g": "rel-qui-subject" },
+        { "match": "Regarde sur le quai : voilà le train qui arrive enfin.", "g": "rel-qui-subject" },
+        { "match": "Ce sont mes nièces qui sont fières de leur premier récital.", "g": "rel-qui-subject" },
+        { "match": "C'est l'article que j'ai lu ce matin dans le train.", "g": "rel-que-cod" },
+        { "match": "C'est un film que je l'ai vu deux fois cet hiver.", "g": "rel-que-cod" },
+        { "match": "Voici le projet auquel notre équipe participe depuis janvier.", "g": "rel-que-cod" },
+        { "match": "C'est une conférence que j'ai assisté l'an dernier.", "g": "rel-que-cod" },
+        { "match": "C'est un roman qui nous touche par sa sobriété.", "g": "rel-que-cod" },
+        { "match": "Dans la phrase « L'idée que ce projet aboutira rassure le jury », la subordonnée « ce projet aboutira » ne manque d'aucun complément : « que » y fonctionne comme une conjonction de subordination.", "g": "rel-que-cod" },
+        { "match": "Voici la chanson que je me rappelle depuis mon enfance.", "g": "rel-dont-de" },
+        { "match": "C'est un incident dont il m'a parlé dès son retour.", "g": "rel-dont-de" },
+        { "match": "C'est une erreur dont elle s'en souvient encore aujourd'hui.", "g": "rel-dont-de" },
+        { "match": "Voici la tour au sommet de laquelle flotte un drapeau bleu.", "g": "rel-dont-de" },
+        { "match": "C'est une famille modeste dont ce peintre est issu.", "g": "rel-dont-de" },
+        { "match": "Les places sont limitées : voici un ami dont la sœur en a réservé deux hier.", "g": "rel-dont-de" },
+        { "match": "C'est le dossier dont la directrice a parlé pendant la séance.", "g": "rel-dont-de" },
+        { "match": "Voici le musée que nous avons visité dimanche dernier.", "g": "rel-ou-place" },
+        { "match": "Prévoyez un parapluie dans le cas où la pluie reprendrait.", "g": "rel-ou-place" },
+        { "match": "Voici le bureau où elle y travaille depuis trois ans.", "g": "rel-ou-place" },
+        { "match": "C'est la rue ou se trouve la nouvelle librairie.", "g": "rel-ou-place" },
+        { "match": "Au moment où le rideau s'est levé, la salle s'est tue.", "g": "rel-ou-time" },
+        { "match": "La semaine que nous avons passée en Bretagne a filé très vite.", "g": "rel-ou-time" },
+        { "match": "Le dimanche que nous avons choisi pour le tournoi convient à chacun.", "g": "rel-ou-time" },
+        { "match": "C'est le jour où notre association a inauguré ses nouveaux locaux.", "g": "rel-ou-time" },
+        { "match": "Les heures qu'il a fallu pour restaurer cette fresque impressionnent les visiteurs.", "g": "rel-que-pp-agree" },
+        { "match": "Les pluies qu'il y a eu en avril ont rempli les barrages.", "g": "rel-que-pp-agree" },
+        { "match": "Les fenêtres qu'ils ont fait remplacer isolent mieux la maison.", "g": "rel-que-pp-agree" },
+        { "match": "Voici les lettres que j'ai cru que tu avais déjà postées.", "g": "rel-que-pp-agree" },
+        { "match": "C'est un quartier dont plusieurs rues sont réservées aux piétons.", "g": "rel-dont-poss" },
+        { "match": "Voici un recueil dont un poème figure au programme du lycée.", "g": "rel-dont-poss" },
+        { "match": "Voici un auteur dont chacun connaît le nom.", "g": "rel-dont-poss" },
+        { "match": "La méthode que le laboratoire a adoptée réduit les délais de moitié.", "g": "rel-facon-dont" },
+        { "match": "La façon que tu as choisie pour présenter ce graphique est très lisible.", "g": "rel-facon-dont" },
+        { "match": "Cet appartement comprend quatre pièces, dont un grand bureau lumineux.", "g": "rel-dont-among" },
+        { "match": "La commission a retenu dix projets, dont quatre portent sur les transports.", "g": "rel-dont-among" },
+        { "match": "Entre « dix projets, dont quatre portent sur le rail » et « douze candidats, parmi lesquels le jury a retenu deux finalistes », le tour avec « dont » met surtout l'accent sur un décompte bref d'une partie de l'ensemble.", "g": "rel-dont-among" },
+        { "match": "C'est ainsi qu'a commencé cette amitié entre nos deux villes.", "g": "rel-inversion" },
+        { "match": "Voici les documents que nous avons signés hier à la préfecture.", "g": "rel-inversion" },
+        { "match": "C'est le livre que lit elle chaque soir avant de dormir.", "g": "rel-inversion" },
+        { "match": "La salle où les élèves préparent leur exposé reste ouverte jusqu'à dix-neuf heures.", "g": "rel-inversion" },
+        { "match": "C'est la première fois que ce festival accueille une troupe étrangère.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "La dernière fois que j'ai pris ce sentier, le refuge était encore ouvert.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Chaque fois que le vent tourne au nord, la température chute brutalement.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Patientez dans le hall le temps que la secrétaire imprime votre attestation.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Maintenant que le pont est rouvert, le bus met dix minutes de moins.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Depuis que tu habites ici, ce quartier te plaît davantage.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Toutes les fois que j'ouvre cette fenêtre, le courant d'air fait claquer la porte.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Dès que le soleil se couche, la fraîcheur descend sur la vallée.", "g": "rel-fois-que-and-ce-preview" },
+        { "match": "Dans « Les candidats, qui avaient réussi l'écrit, ont été convoqués », les virgules indiquent que le groupe entier a réussi l'écrit.", "g": "rel-restrictive-position" },
+        { "match": "Dans « Les candidats qui avaient réussi l'écrit ont été convoqués », l'absence de virgules indique que seule une partie des candidats a réussi l'écrit.", "g": "rel-restrictive-position" },
+        { "match": "Il a montré à ses invités le tableau qui vient d'être restauré.", "g": "rel-restrictive-position" },
+        { "match": "C'est un documentaire qui m'a beaucoup touché et que je conseille volontiers.", "g": "rel-coordinated-clauses" },
+        { "match": "Voici un roman que j'ai lu cet été et dont je garde un excellent souvenir.", "g": "rel-coordinated-clauses" },
+        { "match": "C'est une ville où j'ai étudié deux ans et où j'aime beaucoup.", "g": "rel-coordinated-clauses" },
+        { "match": "Parmi ces deux trains, prends celui qui part à huit heures.", "g": "rel-celui-antecedent" },
+        { "match": "Je ne prends pas ce sac-ci. Je préfère le sac dont la poignée est en cuir.", "g": "rel-celui-antecedent" },
+        { "match": "Les candidats retenus sont ceux dont le dossier répond aux critères.", "g": "rel-celui-antecedent" },
+        { "match": "— Qui cherches-tu ? — Je cherche l'étudiant que nous avons rencontré hier.", "g": "rel-que-cod" },
+        { "match": "Le stade près duquel nous garons la voiture ouvre à neuf heures.", "g": "rel-dont-prep-phrase" },
+        { "match": "Voici les jardins autour desquels courent les enfants du quartier.", "g": "rel-dont-prep-phrase" },
+        { "match": "Voici le village d'où vient cette spécialité fromagère.", "g": "rel-ou-compound-preview" },
+        { "match": "C'est le pont par où passe le cortège chaque été.", "g": "rel-ou-compound-preview" },
+        { "match": "On aperçoit la vallée d'où monte la brume chaque matin.", "g": "rel-ou-compound-preview" },
+        { "match": "Ce qui me plaît dans ce quartier, c'est le calme du matin.", "g": "rel-ce-preview" },
+        { "match": "Dis-moi exactement ce dont tu as besoin pour ce voyage.", "g": "rel-ce-preview" },
+        { "match": "Je ne sais pas encore ce que le jury va annoncer ce soir.", "g": "rel-ce-preview" },
+        { "match": "Dans le récit littéraire « Je me souviens du jour que nous quittâmes ce port », le mot « que » équivaut en français moderne au pronom relatif où.", "g": "rel-literary-time-que" },
+        { "match": "Dans le récit classique « Au moment que le navire levait l'ancre, le brouillard tomba », le mot « que » équivaut en français moderne au pronom relatif où.", "g": "rel-literary-time-que" },
+        { "match": "Dans un récit littéraire : « Un jour que nous traversions la forêt, un orage éclata. »", "g": "rel-literary-time-que" },
+        { "match": "Dans la phrase familière « C'est le voisin qu'est passé ce matin », la forme « qu' » correspond en français standard à qui.", "g": "rel-oral-variants" },
+        { "match": "Dans la phrase familière « C'est le film que je t'ai parlé hier », le « que » familier remplace le pronom standard dont.", "g": "rel-oral-variants" },
+        { "match": "Dans la phrase familière « Voilà le livre que j'ai besoin pour le cours », le « que » familier remplace le pronom standard dont.", "g": "rel-oral-variants" },
+        { "match": "Voici la méthode que l'on privilégie dans les rapports officiels.", "g": "rel-que-cod" },
+        { "match": "Il est resté l'homme généreux qu'il était déjà dans sa jeunesse.", "g": "rel-que-non-cod" },
+        { "match": "Les trois heures que cette marche a duré ont semblé passer très vite.", "g": "rel-que-non-cod" },
+        { "match": "Les cinq cents euros que cette réparation a coûté dépassent notre budget.", "g": "rel-que-non-cod" },
+        { "match": "Les voyageurs cherchent un endroit calme où dormir avant le départ.", "g": "rel-ou-place" },
+        { "match": "Qui vivra verra : attendons la suite avant de conclure.", "g": "rel-proverbial-qui" },
+        { "match": "Qui ne dit mot consent : ce proverbe résume bien son silence.", "g": "rel-proverbial-qui" },
+        { "match": "Le proverbe dit : « Qui m'aime me suive. »", "g": "rel-proverbial-qui" },
+        { "match": "Je cherche un interprète qui sache traduire ces actes notariés.", "g": "rel-mood-boundary" },
+        { "match": "C'est le meilleur guide qui puisse nous accompagner dans ce massif.", "g": "rel-mood-boundary" },
+        { "match": "Il n'y a personne ici qui connaisse l'ancien code d'accès.", "g": "rel-mood-boundary" },
+        { "match": "Connais-tu quelqu'un qui sache réparer cette vieille horloge ?", "g": "rel-mood-boundary" }
       ]
     },
     "plus-que-parfait": {

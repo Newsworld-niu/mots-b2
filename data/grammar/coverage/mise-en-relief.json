@@ -142,7 +142,12 @@
       "wrong": ["C'est Marie qu'a téléphoné."],
       "drills": [{ "s": "D'après les archives, c'est une architecte suisse qui a conçu les plans du musée." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "主语关系代词 qui 不省音", "status": "unchecked" }],
-      "from": ["F-04"]
+      "from": ["F-04"],
+      "cross": {
+        "topic": "relative-qui-no-elision",
+        "owner": { "point": "relatifs", "rule": "rel-qui-subject" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-cest-qui" }]
+      }
     },
     {
       "id": "cest-nous-vous-singular",
@@ -333,7 +338,12 @@
       "examples": ["{c:C'est} le jour {c:où} le pont {v:a ouvert}."],
       "drills": [{ "s": "Je m'en souviens très bien : c'est le jour où nous avons signé le bail." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句与关系从句的区分", "status": "unchecked" }],
-      "from": ["F-20", "A-03"]
+      "from": ["F-20", "A-03"],
+      "cross": {
+        "topic": "cleft-vs-relative-ou",
+        "owner": { "point": "mise-en-relief", "rule": "mr-cest-que" },
+        "peers": [{ "point": "relatifs", "rule": "rel-ou-time" }]
+      }
     },
     {
       "id": "prep-moves-with-focus",
@@ -408,7 +418,12 @@
       "examples": ["{c:C'est} le livre {c:dont} je t'{v:ai parlé}."],
       "drills": [{ "s": "Tiens, c'est le roman dont je t'ai parlé la semaine dernière." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句与 dont 关系句对比", "status": "unchecked" }],
-      "from": ["F-20"]
+      "from": ["F-20"],
+      "cross": {
+        "topic": "cleft-vs-relative-dont",
+        "owner": { "point": "mise-en-relief", "rule": "mr-prep-fronted" },
+        "peers": [{ "point": "relatifs", "rule": "rel-dont-de" }]
+      }
     },
     {
       "id": "cest-a-toi-de",
@@ -490,7 +505,10 @@
       "cross": {
         "topic": "neutral-ce-relatives",
         "owner": { "point": "relatifs-composes", "rule": "rc-ce-qui-que-dont" },
-        "peers": [{ "point": "mise-en-relief", "rule": "mr-ce-dont-a-quoi" }]
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-ce-dont-a-quoi" },
+          { "point": "relatifs", "rule": "rel-ce-preview" }
+        ]
       }
     },
     {
@@ -899,7 +917,15 @@
       "examples": ["{c:C'est} {k:ainsi} {c:qu'}{v:est née} cette revue indépendante."],
       "drills": [{ "s": "C'est ainsi qu'est apparu un nouveau modèle de coopérative agricole." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est ainsi que 后的名词主语倒装", "status": "unchecked" }],
-      "from": ["F-43"]
+      "from": ["F-43"],
+      "cross": {
+        "topic": "relative-noun-subject-postposition",
+        "owner": { "point": "relatifs", "rule": "rel-inversion" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-cest-clause-adv" },
+          { "point": "registre-inversion", "rule": "ri-comme-inversion" }
+        ]
+      }
     },
     {
       "id": "ce-nest-que-que",

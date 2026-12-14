@@ -14,6 +14,7 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
 };
 const SETTINGS = JSON.stringify({ onboarded: true, splash: false, theme: "dark", sfx: false, autoplay: false });
+const COLD_BOOT_TIMEOUT_MS = 30000;
 const settle = (p, ms = 900) => p.waitForTimeout(ms);
 
 const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), headless: true });
@@ -107,7 +108,7 @@ await page.goto(BASE + "#/practice");
   let detail = "";
   const visible = await heading
     .first()
-    .waitFor({ state: "visible", timeout: 10000 })
+    .waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS })
     .then(() => true)
     .catch((e) => ((detail = String(e?.message ?? e).split("\n")[0]), false));
   check("practice page renders its own heading", visible && (await heading.count()) === 1, detail || `count=${await heading.count()}`);
@@ -140,15 +141,26 @@ await ctx2.addInitScript((payload) => {
 }, JSON.stringify(legacy));
 const p2 = await ctx2.newPage();
 await p2.goto(BASE + "#/me");
-await settle(p2, 1200);
+await p2.locator(".page.me").waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS });
+await p2.waitForFunction(
+  () => {
+    const raw = localStorage.getItem("word-atlas:v2:francais-b2-lexicon");
+    if (!raw) return false;
+    const v2 = JSON.parse(raw);
+    return Boolean(v2?.coreMigrated && v2?.datasetId === "francais-b2-lexicon");
+  },
+  null,
+  { timeout: COLD_BOOT_TIMEOUT_MS },
+);
 const migrated = await p2.evaluate(() => JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "null"));
 check("legacy prototype cards are migrated to v2 storage", Object.keys(migrated?.cards || {}).length === 2, `cards=${Object.keys(migrated?.cards || {}).length}`);
 check("migrated bookmark and mistake are kept", migrated?.bookmarks?.[0] === "entretien" && migrated?.mistakes?.[0] === "pollution");
 check("migrated reps survive the v2 validator", migrated?.cards?.entretien?.reps === 4 && migrated?.cards?.entretien?.s === 9);
 check("migrated card ids still exist in the atlas with the same lemma", idx.words.some((w) => w[0] === "entretien" && w[1] === "entretien") && idx.words.some((w) => w[0] === "pollution" && w[1] === "pollution"));
 await p2.goto(BASE + "#/");
-await settle(p2, 1000);
-const learnedText = await p2.locator(".mini-stats").first().innerText().catch(() => "");
+await p2.locator(".page.me").waitFor({ state: "detached", timeout: COLD_BOOT_TIMEOUT_MS });
+await p2.locator(".mini-stats").first().waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS });
+const learnedText = await p2.locator(".mini-stats").first().innerText();
 check("Today shows the migrated words as learned", /2/.test(learnedText), learnedText.replace(/\s+/g, " ").slice(0, 80));
 await p2.screenshot({ path: "output/e2e/today-migrated.png" });
 await ctx2.close();
@@ -185,11 +197,25 @@ const LETTER = [
   "Je t'embrasse très fort,",
   "Claire",
 ].join("\n\n");
+const STUDIO_READY = [
+  { match: /篇章写作/, url: /#\/essay$/, ready: ".essay-ai" },
+  { match: /听力理解/, url: /#\/listen$/, ready: ".exam-setup" },
+  { match: /应试阅读/, url: /#\/examread$/, ready: ".exam-setup" },
+  { match: /口语/, url: /#\/speak$/, ready: ".exam-draw-actions" },
+];
 const openStudio = async (p, card) => {
   await p.goto(BASE + "#/practice");
-  await p.locator(".practice-exam-grid .mode-card").first().waitFor({ timeout: 5000 });
+  await p.locator(".practice-exam-grid .mode-card").first().waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS });
   await p.locator(".practice-exam-grid .mode-card").filter({ hasText: card }).first().click();
-  await settle(p, 500);
+  const spec = STUDIO_READY.find((s) => s.match.test(card));
+  if (spec) {
+    await p.waitForURL(spec.url, { timeout: COLD_BOOT_TIMEOUT_MS });
+  } else {
+    await p.waitForFunction(() => !/^#\/practice(?:$|\?)/.test(location.hash), null, { timeout: COLD_BOOT_TIMEOUT_MS });
+  }
+  await p.locator(".practice-exam-grid").waitFor({ state: "detached", timeout: COLD_BOOT_TIMEOUT_MS });
+  await p.locator(spec ? spec.ready : ".page .deck-back, .page h1").first().waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS });
+  await p.locator(".skeleton-page").waitFor({ state: "detached", timeout: COLD_BOOT_TIMEOUT_MS });
 };
 const progressOf = (p) =>
   p.evaluate(async () => {
@@ -896,7 +922,7 @@ check(
   JSON.stringify({ deck: commDeck, links: pComm?.commCardLinks }),
 );
 await pc.reload({ waitUntil: "networkidle" });
-await settle(pc, 400);
+await pc.locator(".comm-topic-page .comm-phrase").first().waitFor({ state: "visible", timeout: COLD_BOOT_TIMEOUT_MS });
 check("交际: after a reload the phrase still shows 已加入卡组", (await pc.getByRole("button", { name: "「Bonjour, Madame.」已加入卡组" }).count()) === 1);
 await pc.screenshot({ path: "output/e2e/communication-topic.png", fullPage: true });
 await ctxComm.close();

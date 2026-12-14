@@ -11,7 +11,7 @@
 | pr53-R4 | open | quick | contraction#partitif-vs-contract | 未采用 des amis → un ami 的辅助检验。已有 ce / ces 检验，终审判为可选。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R5 | open | quick | src/lib/grammar-sprint.ts、grammar.test.ts | 「阴性国名用 en」缺少「一般」限定及阴性岛国例外。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R6 | open | t123 | art-gender、adj-agree 既有自动题 | la roue: le pneu 和 aux hommes! 缺标点前空格，改句面会改变哈希，需一并迁移学习记录。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
-| pr53-R7 | open | quick | src/store/card-heavy.test.ts | 8,000 words…no long block 计时断言在多工作树高负载时偶发超时，单跑通过。 | run_52161d、PR #53；run_549839 也遇到（其 R21，PR #57）；run_9c1a79 也遇到（其 R22，PR #59） | 2026-12-12（PR 创建日代记） | — |
+| pr53-R7 | open | quick | src/store/card-heavy.test.ts | 8,000 words…no long block 计时断言在多工作树高负载时偶发超时，单跑通过。 | run_52161d、PR #53；run_549839 也遇到（其 R21，PR #57）；run_9c1a79 也遇到（其 R22，PR #59）；run_5d5b36 收尾也遇到（同步 main 后负载约 60 时 41.5s 超时，低负载单跑 110/110 通过，PR #61） | 2026-12-12（PR 创建日代记） | — |
 | pr54-1 | open | quick | caus-pronominal-drop-se | 「当代规范写法保留 se」可改为「当代更常见」。同步规则正文、公式、清单、题目 y 和裁决记录五处，核对 cue。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
 | pr54-2 | open | quick | Ce gâteau ? Je [l'ai vu le] préparer | 键入题未收 recognize 层 le lui ai vu，需明确提示限定与该层答案接纳原则。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
 | pr28-P1-1 | open | t123 | src/store/store.ts:1195–1198、652–671 | 多标签页水合时持有 fallback，收到 compact 后读库失败，离线编辑丢失、删除项复活。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
@@ -43,7 +43,7 @@
 | run_3e3b25-R19 | open | quick | data/grammar/enrich/b2.json:1801、:1457 | 题面缺未来方向或「未通知」的语境。 | run_3e3b25、PR #56 | 2026-12-13 | — |
 | run_3e3b25-R25 | open | quick | data/grammar/new-drills/coverage-3a.json:280–288（D'après des informations non confirmées, la façade du théâtre [aurait été endommagée]…） | 键入题只收条件式过去时，中性转述 a été endommagée 会被判错；建议按 R20 口径在 h 写明须用动词形式本身表明保留态度。 | run_3e3b25、PR #56 | 2026-12-13 | — |
 | run_3e3b25-R26 | fixed | quick | src/pages/Essay.tsx:987；src/lib/essay-schema.ts:375；src/store/essays.ts:67,83 | grammar.json 未载入时交稿，批改传入的语法点列表为空，correction 的 point 被清空，再被 harvestNonGrammarNotes 误收进错句本；高负载下 scripts/e2e.mjs:423「存进错句本」按钮因此被禁用而稳定超时（origin/main 306760b0 同样复现）。建议 quick 根治，拿不准时走 t123。 | run_3e3b25 收尾、PR #56；run_549839 也遇到（其 R9，e2e.mjs:413/423、Essay.tsx:297/987、writing.ts:188，PR #57） | 2026-12-13 | PR #58（run_350b05）修复：4 个 AI 批改任务统一 await loadLinkableGrammarPoints，模考失败可重试（2026-12-13） |
-| run_3e3b25-R27 | open | quick | src/ui/EntryView.test.tsx:1560；src/ui/capture/StudyCapture.test.tsx:106 | npm run test:ui 高负载下两个不同用例偶发失败（EntryView「no toast for the word before」0 !== 2；StudyCapture 3 photos 0 !== 3），单跑均通过。 | run_3e3b25 收尾、PR #56；run_549839 也遇到（其 R24，StudyCapture.test.tsx:106，PR #57） | 2026-12-13 | — |
+| run_3e3b25-R27 | open | quick | src/ui/EntryView.test.tsx:1560；src/ui/capture/StudyCapture.test.tsx:106 | npm run test:ui 高负载下两个不同用例偶发失败（EntryView「no toast for the word before」0 !== 2；StudyCapture 3 photos 0 !== 3），单跑均通过。 | run_3e3b25 收尾、PR #56；run_549839 也遇到（其 R24，StudyCapture.test.tsx:106，PR #57）；run_5d5b36 收尾也遇到（src/ui/Palette.test.tsx:47「Palette searches built-in point pitfalls」waitFor 默认 1s 内未渲染 pal-g:present，负载约 60；低负载单跑与全量重跑均通过，PR #61） | 2026-12-13 | — |
 | run_549839-R10 | open | quick | data/grammar/enrich/a1-a2.json:13147（pronoms-objet obj-cod-traps） | 例句 personne n'y croit pour cette rumeur 法语别扭。 | run_549839、PR #57 | 2026-12-13 | — |
 | run_549839-R11 | open | quick | data/grammar/enrich/a1-a2.json:13263 | Sophie et Léa 例句人称从第三人称突转 nous。 | run_549839、PR #57 | 2026-12-13 | — |
 | run_549839-R13 | open | quick | pronoms-objet / y-en / double-pronoms 未改动旧题 e/y（约 20 处）；data/grammar/matrices.json mat-pronoms-ordre | 仍有「永远 / 一律」等绝对措辞，属同类过度简化，不在小批 5a 改动范围。 | run_549839、PR #57 | 2026-12-13 | — |
@@ -73,3 +73,35 @@
 | run_9c1a79-R34 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:85,87；data/grammar/enrich/b1.json:11459,11480；data/grammar/enrich/a1-a2.json:17679 | 「très 不能修饰动词，须用 beaucoup」类错因带排他口吻，建议改为「本题用 beaucoup，vraiment、bien 等也可」。 | run_9c1a79、PR #59 | 2026-12-13 | — |
 | run_9c1a79-R20 | fixed | quick | output/pr-draft-8d.md（未入库） | PR 草稿（output/pr-draft-8d.md，未入库）的 drop 描述：第 3 条题型误写、百分比分母未写清。 | run_9c1a79、PR #59 | 2026-12-13 | PR #59 描述已按最终数据修正（2026-12-13） |
 | run_9c1a79-R30 | fixed | quick | output/pr-draft-8d.md（未入库） | PR 草稿截图说明的练习计数仍为首版提交 f16e4873 的数字（124→145、158→168）。 | run_9c1a79、PR #59 | 2026-12-13 | PR #59 描述已按最终数据修正（2026-12-13） |
+| run_5d5b36-T1-1 | open | quick | data/grammar/matrices.json（mat-subj-ind） | 正误卡把 Je ne pense pas qu'il a raison 直接判错，与 subj-indicatif D1（否定看法动词按立场分式，直陈也可）口径不一致；同一根因，小批 3b 硬约束不改 matrices.json。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-T1-2 | open | t123 | src/lib/grammar-sprint.ts（gs-58、gs-75、gs-102） | gs-58（Croyez-vous… suffise，干扰项 suffit）、gs-75（la seule… fasse，干扰项 fait）把合法变体当错项；gs-102 判罚 après que + 虚拟式且缺规范书面语线索。同一根因，小批 3b 不改 src 业务逻辑。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-T1-3 | open | t123 | src/lib/grammar-discourse.ts（si2、sp2、ss2、ss4） | ss2（il semble que 判 peut 为错）、ss4（le seul 判 peut 为错），si2 / sp2 语式提示比 3b 口径更紧。同一根因，小批 3b 不改 src 业务逻辑。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-T1-4 | open | quick | data/grammar/drills.json、data/grammar/enrich/b1.json（subjonctif#subj-apres-que） | 改错题「Après que le conférencier ait terminé…」h 为空，判罚虚拟式却缺规范书面语可见线索，与 3a ant-apres-que-ind、3b D2 口径不一致。同一根因，小批 3b 不改 subjonctif 题库。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R9 | open | quick | data/grammar/new-drills/coverage-3b.json SI 第 28 题；data/grammar/coverage/subj-indicatif.json si-nier-contester-que | nier que 错因写「须用虚拟式」，Grevisse 记载强调事实时可用直陈，需改为倾向性表述。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R10 | open | quick | data/grammar/new-drills/coverage-3b.json:41 | 错因「Même si 总是接直陈式」措辞绝对化。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R11 | open | quick | data/grammar/new-drills/coverage-3b.json SI 第 58 题 | de manière que 题干扰项 pourront 在结果义下边缘合法，需换干扰项或加语境锚。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R12 | open | quick | data/grammar/enrich/b2.json sp-agreement-exceptions；coverage-3b.json SP 第 40 题 | 例句 qu'il ait vraiment pu 的省略不定式存疑，pu 练不到配合边界。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R13 | fixed | quick | output/pr-draft-3b.md（未入库）:8-9、68；SI D1 | PR 草稿把 calendrier 替代题误称为原句正确改错题；drop 降幅分母不对。 | run_5d5b36、PR #61 | 2026-12-13 | PR #61 描述已按旧题数改正降幅（SI 3/86≈3.5%、SP 2/78≈2.6%），calendrier 题按选择题描述（2026-12-13） |
+| run_5d5b36-R14 | open | quick | data/grammar/enrich/b2.json mood-dual-meaning | entendre que 表「听见」接直陈不是常用搭配，示例宜换成「听说 / 理解为」等常用义。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R15 | open | t123 | scripts/grammar/coverage.test.ts（3b 测试块） | 断言拿 d.a 验 d.a，查不出键入题多收或少收；与 run_3e3b25-R18、run_9c1a79-R23 同类，宜一并设计独立的答案集校验。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R16 | open | quick | data/grammar/new-drills/coverage-3b.json:428、:1224、:1144 | 否定看法原句正确改错题（Il ne pense pas que cette erreur {est}…、…{a déjà envoyé}…、Luc ne trouve pas que…{est}…）后半句写主语本人看法，不是说话人保留事实的线索。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R17 | open | quick | data/grammar/new-drills/coverage-3b.json:1450–1458 | 干扰项 ne l'ait plus pu joindre 在文学 / 仿古文体有用例，题面缺日常语域线索。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R18 | open | quick | scripts/grammar/coverage.test.ts:2620–2622、:2912（合并 main 后行号）；PR 描述 | 本批自写测试题量上限 SI 85→120、合计 150→200，超出定稿 §4 的 SI 60–85；PR 已写明理由（185 ≤ 200 拆批线），上限是否回收待定。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R19 | open | quick | data/grammar/new-drills/coverage-3b.json:1107–1115 | Du fait que le dossier [est] complet dès aujourd'hui… 干扰项 sera 在「今天稍后齐备」读法下有争议。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_5d5b36-R20 | open | quick | data/grammar/enrich/b2.json:3705–3707（subj-indicatif 例句） | il n'est pas sûr qu'elle a vraiment refusé 中译「他并不认为」偏强，且 il 人称 / 无人称有歧义。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_08c8d1-R7 | open | quick | data/grammar/new-drills/coverage-pronoun-5b.json（l'insecte contre qui）；coverage/relatifs-composes.json D9 | l'insecte contre qui 作错项，但 D9 改述把普通动物也纳入，裁决表述与题目口径不完全一致。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R8 | open | quick | scripts/grammar/coverage.test.ts（pronoun-5b 块合法变体守卫） | 5b 合法变体守卫测试覆盖面窄，按关键词或固定句取样。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R9 | open | quick | coverage-pronoun-5b.json / 旧题 Le quai d'où part le train；D17 | où 作错项有争议，D17 归属写法需理清。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R10 | open | quick | relatifs-composes 旧题 concours où participent / assemblée où | où 作错项可争议，需加语境锚或换干扰项。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R11 | open | quick | coverage-pronoun-5b.json：un des rares films qui m'a surpris | 单数一致缺语境支撑。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R12 | open | quick | coverage-pronoun-5b.json：la région où ils partent s'installer | d'où 读法可能成立。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R13 | open | quick | data/grammar/coverage/relatifs.json D12；enrich/b1.json 分组「边界与结构辨析」 | 新分组未在 D12 写明设立理由。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R14 | open | quick | data/grammar/coverage/relatifs.json D14 | cross 计数写 8 条，按 topic 去重实为 9 条。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R15 | open | quick | src/lib/grammar-discourse.ts（rcf1、rcf2） | 语篇层关系代词提示用了「绝不」「一律」绝对措辞，小批 5b 不碰 src。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R16 | open | quick | data/grammar/coverage/relatifs-composes.json:684–693；coverage-pronoun-5b.json:1111–1114 | se passer 个人式 ce qui se passe 只出现在例句和解析中，没有题直接呈现，可把 ce qu'il se passe 正误题改为两式对照题。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R17 | open | quick | coverage-pronoun-5b.json:~554（rel-restrictive-position） | 无逗号限定从句答案写「仅部分考生通过」，把限定范围说成实际通过比例，宜改为「按通过笔试这一条件界定获邀者」。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R18 | open | quick | scripts/grammar/coverage.test.ts（pronoun-5b 块题量区间）；PR 描述 | 本批自写断言把每点题量区间从 50–75 放宽到 50–100，超出定稿区间，理由已写入 PR 描述。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R19 | open | quick | relatifs-composes rc-rien-quoi | 泛指先行词+quoi、quelque chose de+形容词、avoir de quoi+不定式、介词+qui/quoi+不定式仍在同一规则，建议拆分。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R20 | open | quick | data/grammar/coverage/relatifs.json:1509–1522（rel-que-measure-duration） | claim 列出 peser，但没有对应例句和题。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R21 | open | quick | relatifs-composes g=rc-noun-inversion（Les principes sur lesquels s'appuie cette charte） | 选择题考 sur lesquels 与 sur qui 的区别，没有考名词主语后置的识别。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R22 | open | quick | coverage-pronoun-5b.json procès-verbal 题 | 错项 après lequel 存在边缘读法。 | run_08c8d1、PR #63 | 2026-12-13 | — |

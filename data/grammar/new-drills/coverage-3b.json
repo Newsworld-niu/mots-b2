@@ -1,0 +1,1925 @@
+{
+  "drills": {
+    "subj-indicatif": [
+      {
+        "s": "Le rapport officiel confirme que ce quartier [fait] face à une pénurie de logements depuis trois ans.",
+        "z": "官方报告证实，这个街区三年来一直面临住房短缺问题。",
+        "x": [
+          ["fasse", "主句 Le rapport officiel confirme que 陈述确定事实，从句须用直陈式，不用虚拟式"],
+          ["ait fait", "主句 confirme que 表达客观证实，不用虚拟式过去时"],
+          ["ferait", "时间词 depuis trois ans 与主句 confirme que 表示已证实的现状，不用条件式"]
+        ],
+        "h": "faire",
+        "y": "confirmer que 属于陈述确认事实的主句，后接直陈式 → fait",
+        "g": "mood-ind-certain"
+      },
+      {
+        "s": "Je sais bien que ce chantier [pourrait] prendre du retard si la mairie réduisait le budget.",
+        "z": "我清楚，如果市政府削减预算，这项工程可能会延期。",
+        "x": [
+          ["puisse", "主句 Je sais bien que 表示确知事实，从句可用直陈式或条件式，不用虚拟式"],
+          ["ait pu", "主句 Je sais bien que 不触发虚拟式，且后半句 si la mairie réduisait 指向尚未发生的假设"],
+          ["pouvait", "后半句 si la mairie réduisait 引导假设条件，结果从句须用条件式而非未完成过去时"]
+        ],
+        "h": "pouvoir",
+        "y": "savoir que 等直陈式触发结构遇到假设从句（si + 未完成过去时）时，可接条件式 → pourrait",
+        "g": "mood-ind-certain"
+      },
+      {
+        "k": "t",
+        "s": "Mon collègue déclare que la loi est déjà votée et affirme que cette réforme [est] en vigueur depuis janvier.",
+        "a": [],
+        "h": "être（已生效的现状）",
+        "z": "我同事声明法律已经通过，并断言这项改革自一月起就已生效。",
+        "y": "déclarer que 与 affirmer que 均为客观陈述动词，肯定句接直陈式；depuis janvier 对应当前现状 → est",
+        "g": "mood-ind-certain"
+      },
+      {
+        "s": "Même si la salle [est] presque pleine ce soir, les organisateurs gardent quelques sièges libres.",
+        "z": "即使今晚礼堂几乎坐满了，主办方还是留了几个空位。",
+        "x": [
+          ["soit", "连词 Même si 总是接直陈式，不接虚拟式（接虚拟式的是 bien que）"],
+          ["ait été", "连词 Même si 后不用虚拟式过去时"],
+          ["serait", "连词 Même si 后面不能直接接条件式"]
+        ],
+        "h": "être",
+        "y": "même si 表示事实让步，后接直陈式（区分于接虚拟式的 bien que）→ est",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "s": "Je laisse mes clés chez la gardienne, au cas où tu [aurais] besoin de passer demain matin.",
+        "z": "我把钥匙留在门房那儿，以防你明天上午需要过来一趟。",
+        "x": [
+          ["aies", "连词 au cas où 按提示的规范书面语接条件式，不接虚拟式"],
+          ["auras", "连词 au cas où 后不能接简单将来时"],
+          ["avais", "时间词 demain matin 指向明天，且 au cas où 规范搭配条件式，不用未完成过去时"]
+        ],
+        "h": "avoir（按规范书面语）",
+        "y": "au cas où 表达预防性假设，规范书面语接条件式 → aurais",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Tant que le moteur [fait] ce bruit anormal, le mécanicien refuse de rendre la voiture.",
+        "a": [],
+        "h": "faire（当前持续情况）",
+        "z": "只要发动机还在发这种异响，修车师傅就不肯把车交出来。",
+        "y": "tant que（只要、在……期间）后接直陈式，与接虚拟式的 jusqu'à ce que 不同 → fait",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "s": "Depuis que les travaux [ont] commencé en mars, le tramway ne dessert plus cette station.",
+        "z": "自从三月动工以来，有轨电车就不再停靠这一站了。",
+        "x": [
+          ["aient", "连词 Depuis que 引出客观时间起点，后接直陈式，不用虚拟式"],
+          ["auraient", "时间词 en mars 与主句 ne dessert plus 陈述已发生的事实，不用条件式"],
+          ["auront", "时间词 en mars 表明工程早已开始，不能用先将来时助动词 auront"]
+        ],
+        "h": "avoir",
+        "y": "depuis que 引导客观时间起点，后接直陈式；en mars 表明起点已发生 → ont commencé",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Les deux sœurs se ressemblent beaucoup, alors que leurs goûts [sont] totalement opposés.",
+        "a": [],
+        "h": "être（客观对比现状）",
+        "z": "这对姐妹长得很像，而她们的品味却截然相反。",
+        "y": "alors que 引导客观对比从句，后接直陈式 → sont",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "s": "Nous reportons la sortie parce que les routes [sont] encore verglacées ce matin.",
+        "z": "我们推迟了出行，因为今天上午路面依然结冰。",
+        "x": [
+          ["soient", "原因连词 parce que 引出客观原因，后接直陈式，不用虚拟式"],
+          ["aient été", "连词 parce que 后接直陈式，且 ce matin 与 encore 指当下路况，不用虚拟式过去时"],
+          ["seraient", "主句 Nous reportons 与 ce matin 陈述现实路况而非假设，不用条件式"]
+        ],
+        "h": "être",
+        "y": "原因连词 parce que 固定接直陈式；encore 与 ce matin 对应现在时 → sont",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Le train régional dessert chaque village, tandis que le TGV [va] directement jusqu'à Lyon.",
+        "a": [],
+        "h": "aller（客观对比现状）",
+        "z": "地区列车每村都停，而高铁则直达里昂。",
+        "y": "tandis que 引导客观对比从句，后接直陈式 → va",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "k": "f",
+        "s": "Si tu {viendras} avec nous samedi matin, préviens-moi avant vendredi soir.",
+        "r": ["viens"],
+        "h": "检查条件从句的动词形式：划线部分对吗？有错就改正",
+        "z": "如果你周六上午跟我们一起来，周五晚上前告诉我一声。",
+        "y": "引导条件句的 si 后面不用简单将来时，须用直陈式现在时 → viens",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "k": "f",
+        "s": "Je me demande si nos collègues {pourront} nous rejoindre demain soir.",
+        "r": [],
+        "h": "检查间接疑问从句中的划线部分对吗？有错就改正",
+        "z": "我不知道同事们明晚能不能来和我们会合。",
+        "y": "此处 si 引导间接疑问（「是否」），而非条件句，后可接简单将来时 pourront，原句正确",
+        "g": "mood-ind-conjs"
+      },
+      {
+        "s": "Le jury tient à ce que chaque candidat [sache] présenter son projet en cinq minutes.",
+        "z": "评委会非常重视每位候选人都能在五分钟内讲清自己的方案。",
+        "x": [
+          ["sait", "主句 tient à ce que 表达坚持与要求，从句须用虚拟式，不用直陈式"],
+          ["saura", "主句 tient à ce que 要求虚拟式，不用简单将来时"],
+          ["savait", "主句 tient à ce que 要求虚拟式，不用未完成过去时"]
+        ],
+        "h": "savoir",
+        "y": "tenir à ce que（坚持要求、在意）是 B2 高频介词动词触发器，后接虚拟式 → sache",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "k": "t",
+        "s": "Les habitants s'attendent à ce que la mairie [prenne] rapidement des mesures contre le bruit.",
+        "a": [],
+        "h": "prendre",
+        "z": "居民们指望市政府尽快采取降噪措施。",
+        "y": "s'attendre à ce que（料想、指望）固定接虚拟式 → prenne",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "s": "Je me doute bien que ce déménagement [va] vous demander beaucoup d'énergie ce mois-ci.",
+        "z": "我料到这个月搬家会耗费你们不少精力。",
+        "x": [
+          ["aille", "主句是代词式 Je me doute bien que（料到、猜到），接直陈式而非虚拟式"],
+          ["soit allé", "主句 Je me doute bien que 接直陈式，且 ce mois-ci 指当前将要耗费的精力"],
+          ["irait", "主句 Je me doute bien que 与 ce mois-ci 表达现实推测，无假设条件，不用条件式"]
+        ],
+        "h": "aller",
+        "y": "代词式 se douter que 意思是「料到、猜到」，接直陈式（区别于表怀疑的 douter que + 虚拟式）→ va",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "k": "f",
+        "s": "L'association insiste pour que la bibliothèque {puisse} rester ouverte le jeudi soir.",
+        "r": [],
+        "z": "协会强烈要求图书馆周四晚上能够继续开放。",
+        "y": "insister pour que 表达坚持要求，后接虚拟式 puisse，原句正确",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "s": "J'attends que le technicien [vienne] réparer la chaudière avant de relancer le chauffage.",
+        "z": "我在等技师过来修好锅炉，再重新打开暖气。",
+        "x": [
+          ["vient", "主句 J'attends que 表达期待等候尚未发生的事，从句须用虚拟式，不用直陈式"],
+          ["viendra", "主句 J'attends que 要求虚拟式，不用简单将来时 viendra"],
+          ["venait", "主句 J'attends que 要求虚拟式，不用未完成过去时 venait"]
+        ],
+        "h": "venir",
+        "y": "attendre que 表达等待期待，固定接虚拟式 → vienne",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "k": "t",
+        "s": "Le chef de projet veille à ce que chaque équipe [ait] toutes les données avant l'audit.",
+        "a": [],
+        "h": "avoir",
+        "z": "项目负责人确保每个团队在审计前都拿到全部数据。",
+        "y": "veiller à ce que（确保、留意做到）属于 B2 高频介词动词触发器，固定接虚拟式 → ait",
+        "g": "mood-subj-triggers"
+      },
+      {
+        "k": "t",
+        "s": "Nous avons pris des billets coupe-file de peur que l'attente [soit] trop longue à l'entrée.",
+        "a": ["ne soit"],
+        "h": "être",
+        "z": "我们买了免排队票，生怕入口处排队太久。",
+        "y": "de peur que（唯恐、生怕）引导虚拟式从句 → soit（书面语中可加赘词 ne：ne soit）",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Elle a refusé la mutation, non qu'elle [soit] hostile au projet, mais pour des raisons familiales.",
+        "z": "她婉拒了调动，并非因为她反对这个项目，而是出于家庭原因。",
+        "x": [
+          ["est", "连词 non que 引出被否定的原因，须接虚拟式，不用直陈式"],
+          ["sera", "连词 non que 要求虚拟式，不用简单将来时"],
+          ["était", "连词 non que 要求虚拟式，即使主句在过去也不用直陈式未完成过去时"]
+        ],
+        "h": "être",
+        "y": "non que / ce n'est pas que（并非因为……）固定接虚拟式 → soit",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "À supposer que la banque [veuille] financer la moitié des travaux, qui paiera le reste ?",
+        "z": "姑且假设银行愿意出资一半的工程款，剩下的由谁来付？",
+        "x": [
+          ["veut", "连词 À supposer que 引导假设条件，须接虚拟式，不用直陈式"],
+          ["voudra", "连词 À supposer que 要求虚拟式，不用简单将来时"],
+          ["voulait", "连词 À supposer que 要求虚拟式，不用未完成过去时"]
+        ],
+        "h": "vouloir",
+        "y": "à supposer que / en admettant que（姑且假设）固定接虚拟式 → veuille",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Nous organiserons le concert dans la cour, pourvu qu'il [fasse] beau samedi soir.",
+        "a": [],
+        "h": "faire",
+        "z": "只要周六晚上天气晴朗，我们就在庭院里举办音乐会。",
+        "y": "pourvu que（只要）引导条件从句，固定接虚拟式 → fasse",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "k": "f",
+        "s": "Je vous envoie le plan afin que vous {pouvez} trouver l'entrée facilement.",
+        "r": ["puissiez"],
+        "z": "我把地图发给您，好让您轻松找到入口。",
+        "y": "afin que（为了、以便）引导目的从句，须接虚拟式 → puissiez",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Quoique ce quartier [soit] très calme le soir, les commerces y restent ouverts jusqu'à vingt heures.",
+        "z": "尽管这个街区晚上很安静，商店还是开到晚上八点。",
+        "x": [
+          ["est", "让步连词 Quoique（连写，意为「尽管」）固定接虚拟式，不用直陈式"],
+          ["sera", "让步连词 Quoique 要求虚拟式，不用简单将来时 sera"],
+          ["était", "让步连词 Quoique 要求虚拟式，不用未完成过去时 était"]
+        ],
+        "h": "être",
+        "y": "让步连词 quoique 与 bien que 同义，固定接虚拟式 → soit",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Installez-vous dans le salon en attendant que le directeur [puisse] vous recevoir.",
+        "z": "请先在客厅落座，等主任有空接见您。",
+        "x": [
+          ["peut", "时间连词 en attendant que（在等待……期间）固定接虚拟式，不用直陈式"],
+          ["pourra", "连词 en attendant que 要求虚拟式，不用简单将来时 pourra"],
+          ["pouvait", "连词 en attendant que 要求虚拟式，不用未完成过去时 pouvait"]
+        ],
+        "h": "pouvoir",
+        "y": "en attendant que 表达等待某事到来，固定接虚拟式 → puisse",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Le guide nous a fait partir à l'aube de crainte que le brouillard [vienne] couvrir le sentier.",
+        "z": "向导让我们黎明就出发，生怕大雾笼罩山路。",
+        "x": [
+          ["vient", "连词 de crainte que（唯恐、生怕）固定接虚拟式，不用直陈式"],
+          ["viendra", "连词 de crainte que 要求虚拟式，不用简单将来时 viendra"],
+          ["venait", "连词 de crainte que 要求虚拟式，即使主句在过去也不用直陈式未完成过去时"]
+        ],
+        "h": "venir",
+        "y": "de crainte que 与 de peur que 同义，固定接虚拟式 → vienne（书面可加可选赘词 ne）",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Ce n'est pas que cette proposition [soit] mauvaise, mais son coût dépasse notre budget annuel.",
+        "z": "并不是这项提议不好，而是它的成本超出了我们的年度预算。",
+        "x": [
+          ["est", "否定原因结构 Ce n'est pas que 固定接虚拟式，不用直陈式"],
+          ["sera", "否定原因结构 Ce n'est pas que 要求虚拟式，不用简单将来时 sera"],
+          ["était", "否定原因结构 Ce n'est pas que 要求虚拟式，不用未完成过去时 était"]
+        ],
+        "h": "être",
+        "y": "ce n'est pas que（并不是因为……）与 non que 同义，固定接虚拟式 → soit",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "k": "t",
+        "s": "En admettant que le comité [fasse] une exception cette fois, la règle générale reste inchangée.",
+        "a": [],
+        "h": "faire",
+        "z": "就算委员会这次破一次例，总规则依然保持不变。",
+        "y": "en admettant que（姑且假设）与 à supposer que 同义，固定接虚拟式 → fasse",
+        "g": "mood-subj-conjs"
+      },
+      {
+        "s": "Bien qu'il [ait] très peu dormi la nuit dernière, il a assuré toute la présentation.",
+        "z": "尽管他昨晚几乎没怎么睡，还是顺利完成了整场宣讲。",
+        "x": [
+          ["avoir", "连词 Bien que 没有对应的不定式结构，即使同主语 il 也不能接不定式"],
+          ["d'avoir", "连词 Bien que 不构成 bien que de + 不定式，同主语仍须保留从句"],
+          ["a", "连词 Bien que 固定要求虚拟式，不用直陈式助动词 a"]
+        ],
+        "h": "avoir",
+        "y": "bien que 没有对应不定式结构，同主语也保留虚拟式从句；la nuit dernière 为已完成 → ait dormi",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Je resterai au bureau jusqu'à ce que je [finisse] de relire tout ce rapport.",
+        "z": "我会一直留在办公室，直到把这份报告全部校对完。",
+        "x": [
+          ["finir", "连词 jusqu'à ce que 后须接变位动词，不能直接接不定式"],
+          ["de finir", "连词 jusqu'à ce que 后不能接 de + 不定式"],
+          ["finirai", "连词 jusqu'à ce que 固定接虚拟式，不用简单将来时"]
+        ],
+        "h": "finir",
+        "y": "jusqu'à ce que 表时间终点「直到」时，即使同主语仍保留虚拟式从句 → finisse",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "[Quoiqu'elle soit] déjà très occupée cette semaine, elle accepte d'animer l'atelier.",
+        "z": "尽管她这周已经非常忙了，还是答应来主持这场工作坊。",
+        "x": [
+          ["Quoiqu'être", "让步连词 quoique 没有对应不定式结构，即使同主语 elle 也不能直接接不定式"],
+          ["Quoique d'être", "让步连词 quoique 不构成 quoique de + 不定式，同主语仍须保留从句"],
+          ["Quoiqu'elle est", "让步连词 quoique 固定要求虚拟式，不用直陈式 est"]
+        ],
+        "h": "quoique + être",
+        "y": "quoique 与 bien que 一样没有对应不定式结构，同主语仍保留虚拟式从句 → Quoiqu'elle soit",
+        "g": "mood-same-subject"
+      },
+      {
+        "k": "f",
+        "s": "J'espère {pouvoir} terminer cet article avant la fin de la semaine.",
+        "r": [],
+        "h": "判断同主语结构中的划线部分对吗？有错就改正",
+        "z": "我希望能在周末前写完这篇文章。",
+        "y": "espérer 主从句同主语时，直接用不定式（pouvoir）或保留 que 从句（que je pourrai）均成立，原句正确",
+        "g": "mood-same-subject"
+      },
+      {
+        "k": "f",
+        "s": "Je pense {que je pourrai} terminer cet article avant la fin de la semaine.",
+        "r": [],
+        "h": "判断同主语结构中的划线部分对吗？有错就改正",
+        "z": "我觉得我周末前能写完这篇文章。",
+        "y": "penser 同主语时既可用不定式（pouvoir），也可用 que 从句（que je pourrai），两种皆可，原句正确",
+        "g": "mood-same-subject"
+      },
+      {
+        "k": "f",
+        "s": "Bien que très {fatiguée} après ce long trajet, Claire a tenu à saluer tous les invités.",
+        "r": [],
+        "h": "判断省略结构中的划线部分对吗？有错就改正",
+        "z": "虽然长途奔波后非常疲惫，克莱尔还是坚持向所有来宾致意。",
+        "y": "同主语时 bien que 在书面中可省略主语与 être，直接接形容词或过去分词（fatiguée），原句正确",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Je ne pense pas que ce calendrier [puisse] convenir à toute l'équipe ce trimestre.",
+        "z": "我觉得这个日程安排本季度未必适合整个团队。",
+        "x": [
+          ["pouvoir", "主句主语 je 与从句主语 ce calendrier 不同，que 从句里需要变位动词，不能用不定式"],
+          ["pouvant", "que 引导的完整从句需要变位谓语，不能只用现在分词 pouvant"],
+          ["pu", "que 从句不能直接用单独的过去分词 pu 作谓语"]
+        ],
+        "h": "pouvoir（说话人持保留态度）",
+        "y": "否定看法动词 ne pas penser que 遇悬置断言时推荐用虚拟式 puisse（视作既定判断时亦可用直陈式）",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Je ne suis pas certaine que le vol {soit} maintenu malgré ce brouillard.",
+        "r": [],
+        "z": "起这么大的雾，我不确定这趟航班还会不会照常起飞。",
+        "y": "ne pas être certain(e) que 表达不确定时推荐用虚拟式 soit，原句正确（若语气肯定也可见直陈式 est）",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Est-ce que tu penses que cette réforme {va} améliorer les transports en commun ?",
+        "r": [],
+        "z": "你觉得这项改革会改善公共交通吗？",
+        "y": "用 est-ce que 或语调提问看法动词时通常保留直陈式 va，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Je ne trouve pas que cette explication {soit} très convaincante.",
+        "r": [],
+        "z": "我觉得这个解释不太有说服力。",
+        "y": "否定 trouver que 表保留意见时推荐用虚拟式 soit，原句正确（强调既定评价也可见 est）",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "s": "Le porte-parole nie formellement que son service [ait] transmis ces documents à la presse.",
+        "z": "发言人坚决否认其部门曾将这些文件转交给媒体。",
+        "x": [
+          ["a", "主句 nie formellement que 表示明确否认，从句须用虚拟式，不用直陈式"],
+          ["avait", "主句 nie formellement que 表达否认，从句不用直陈式愈过去时"],
+          ["aura", "主句 nie formellement que 要求虚拟式，且否认的是已发生的泄密，不用先将来时"]
+        ],
+        "h": "avoir",
+        "y": "肯定句中的 nier que / contester que 本身表达否认与质疑，后接虚拟式 → ait transmis",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Je ne doute pas qu'elle {sache} mener cette négociation avec sérieux.",
+        "r": [],
+        "z": "我毫不怀疑她能认真主持好这场谈判。",
+        "y": "ne pas douter que 传统规范仍接虚拟式 sache，现代强调确凿事实时也接受直陈式 sait，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Il n'est pas certain que la salle {puisse} accueillir plus de deux cents personnes.",
+        "r": [],
+        "z": "这个大厅未必能容纳两百多人。",
+        "y": "无人称否定 il n'est pas certain que 表达不确定时推荐用虚拟式 puisse，原句正确（肯定断言也可见 peut）",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Il ne pense pas que cette erreur {est} si grave : il la tient pour bénigne.",
+        "r": [],
+        "h": "按说话人保留事实判断的语境检查：划线部分对吗？有错就改正",
+        "z": "他并不觉得这个错误有多严重：他把它看作小问题。",
+        "y": "否定看法动词 ne pas penser que 悬置断言时推荐虚拟式 soit，但说话人将内容视为既定判断时直陈式 est 同样成立，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Tu crois que ce train {va} arriver à l'heure malgré la neige ?",
+        "r": [],
+        "h": "按日常语调提问判断：划线部分对吗？有错就改正",
+        "z": "下着这么大的雪，你觉得这趟火车会准点到吗？",
+        "y": "语调提问（与 est-ce que 问句一样）看法动词后多保留直陈式 va，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Je ne doute pas qu'il {viendra} nous prêter main-forte demain matin.",
+        "r": [],
+        "h": "按强调确凿事实的语境判断：划线部分对吗？有错就改正",
+        "z": "我毫不怀疑他明天一早一定会来帮我们一把。",
+        "y": "ne pas douter que 传统规范接虚拟式 vienne，但强调确凿事实时直陈式 viendra 也常见，两式均不判错，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "s": "Le syndicat conteste que cette mesure [puisse] réduire réellement le temps d'attente aux guichets.",
+        "z": "工会质疑这项措施能否真正缩短窗口排队时间。",
+        "x": [
+          ["peut", "主句 conteste que 本身表达否认与质疑，从句须用虚拟式，不用直陈式 peut"],
+          ["pourra", "主句 conteste que 要求虚拟式，不用简单将来时 pourra"],
+          ["pouvait", "主句 conteste que 要求虚拟式，不用未完成过去时 pouvait"]
+        ],
+        "h": "pouvoir",
+        "y": "contester que 与 nier que 同属本身含否定质疑意义的动词，肯定主句后须接虚拟式 → puisse",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "s": "J'espère vraiment que ton séjour à Lyon [s'est] bien passé la semaine dernière.",
+        "z": "我真希望你上周在里昂的行程一切顺利。",
+        "x": [
+          ["se soit", "肯定句主句 J'espère vraiment que 表达积极预期，须接直陈式而非虚拟式"],
+          ["se serait", "主句 J'espère que 与时间词 la semaine dernière 指向已结束的行程，不用条件式"],
+          ["se fût", "肯定句 J'espère que 不接虚拟式，也不使用文学虚拟式未完成过去时"]
+        ],
+        "h": "se passer",
+        "y": "肯定句 espérer que 不限简单将来时，可按时间自由接直陈式各时态；la semaine dernière → 复合过去时 s'est passé",
+        "g": "mood-esperer-souhaiter"
+      },
+      {
+        "k": "t",
+        "s": "J'espère que tu [vas] mieux aujourd'hui après ta grippe.",
+        "a": [],
+        "h": "aller（今天的状态）",
+        "z": "我希望你流感之后今天感觉好些了。",
+        "y": "肯定句 espérer que 接直陈式，时间词 aujourd'hui 对应现在时 → vas",
+        "g": "mood-esperer-souhaiter"
+      },
+      {
+        "k": "f",
+        "s": "N'espérez pas que ce compromis {puisse} satisfaire tout le monde du premier coup.",
+        "r": [],
+        "z": "别指望这个折中方案一上来就能让所有人都满意。",
+        "y": "espérer que 用于否定或疑问句时可用虚拟式 puisse（也可见直陈式 pourra），原句正确",
+        "g": "mood-esperer-souhaiter"
+      },
+      {
+        "k": "f",
+        "s": "Espérez-vous vraiment que cette mesure {suffise} à régler toute la crise ?",
+        "r": [],
+        "h": "按疑问句悬置判断的语境检查：划线部分对吗？有错就改正",
+        "z": "您真的指望靠这一项措施就能解决整场危机吗？",
+        "y": "espérer que 用于疑问句并表怀疑保留时推荐用虚拟式 suffise（直陈式 suffira 依然可用），原句正确",
+        "g": "mood-esperer-souhaiter"
+      },
+      {
+        "k": "t",
+        "s": "Il se peut que les négociations [prennent] plus de temps que prévu cette semaine.",
+        "a": [],
+        "h": "prendre",
+        "z": "本周谈判可能会比预想的耗时更长。",
+        "y": "il se peut que 表示「有可能」，固定接虚拟式 → prennent",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "t",
+        "s": "Il est tout à fait improbable que ce décret [soit] voté avant la fin du mois.",
+        "a": [],
+        "h": "être",
+        "z": "这项法令几乎不可能在月底前通过表决。",
+        "y": "il est improbable que（与 il est peu probable que 一样）表示把握很低，须接虚拟式 → soit",
+        "g": "mood-probable-possible"
+      },
+      {
+        "s": "Il ne me semble pas que cette proposition [soit] adaptée aux besoins des quartiers périphériques.",
+        "z": "在我看来，这项提议并不符合郊区街区的需求。",
+        "x": [
+          ["est", "主句 Il ne me semble pas que 处于否定形式，须改用虚拟式，不用直陈式"],
+          ["sera", "否定句 Il ne me semble pas que 要求虚拟式，不用简单将来时"],
+          ["était", "否定句 Il ne me semble pas que 要求虚拟式，不用未完成过去时"]
+        ],
+        "h": "être",
+        "y": "il me semble que 肯定接直陈式，但否定形式 il ne me semble pas que 转接虚拟式 → soit",
+        "g": "mood-probable-possible"
+      },
+      {
+        "s": "D'après les journaux locaux, il paraît que la mairie [va] rénover toute la place dès cet automne.",
+        "z": "据当地报纸说，市政府听说从今年秋天起就要翻修整座广场。",
+        "x": [
+          ["aille", "主句 il paraît que 表示「听说」，固定接直陈式，不用虚拟式"],
+          ["soit allée", "主句 il paraît que 接直陈式，且 dès cet automne 指向今年秋天即将开始的工程"],
+          ["allât", "il paraît que 接直陈式，不用文学虚拟式未完成过去时"]
+        ],
+        "h": "aller",
+        "y": "il paraît que 表示「听说」，接直陈式（区别于多接虚拟式的 il semble que）→ va",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "f",
+        "s": "À première vue, il semble que cette méthode {soit} efficace pour réduire les délais.",
+        "r": [],
+        "z": "乍看之下，这种方法似乎能有效缩短工期。",
+        "y": "不带间接宾语的 il semble que 推荐接虚拟式 soit，原句正确（强调事实时亦见直陈式 est）",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce compte rendu, il semble bien que l'auteur {a} raison sur ce point.",
+        "r": [],
+        "h": "判断书面陈述中的划线部分对吗？有错就改正",
+        "z": "在这份报告里，作者在这一点上看来确实有道理。",
+        "y": "不带间接宾语的 il semble (bien) que 在将内容视作事实时也可见直陈式 a，读到能认，原句正确",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "f",
+        "s": "Est-il vraiment probable que le projet {aboutisse} avant l'été ?",
+        "r": [],
+        "z": "这个项目真的有可能在夏天前落地吗？",
+        "y": "probable 用于疑问（Est-il probable que）或否定（il n'est pas probable que）时推荐接虚拟式 aboutisse，原句正确",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "f",
+        "s": "Il n'est pas probable que ce chantier {soit} achevé avant la rentrée de septembre.",
+        "r": [],
+        "h": "按否定可能性的语境判断：划线部分对吗？有错就改正",
+        "z": "这项工程不太可能在九月开学前完工。",
+        "y": "否定形式 il n'est pas probable que 推荐接虚拟式 soit（视作事实断言时亦可用直陈式 sera），原句正确",
+        "g": "mood-probable-possible"
+      },
+      {
+        "s": "Il est impossible que ce train [puisse] arriver avant minuit vu l'ampleur de la panne.",
+        "z": "鉴于故障如此严重，这趟火车不可能在午夜前到达。",
+        "x": [
+          ["peut", "主句 Il est impossible que 表示不可能，从句须用虚拟式，不用直陈式 peut"],
+          ["pourra", "主句 Il est impossible que 要求虚拟式，不用简单将来时 pourra"],
+          ["pouvait", "主句 Il est impossible que 要求虚拟式，不用未完成过去时 pouvait"]
+        ],
+        "h": "pouvoir",
+        "y": "il est impossible que 与 il est possible que、il se peut que 一样固定接虚拟式 → puisse",
+        "g": "mood-probable-possible"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un collègue dit : « On s'est revus après qu'il {soit} rentré de Marseille. »",
+        "r": [],
+        "h": "按日常口语语境判断：划线部分在口语中可接受吗？有错就改正",
+        "z": "口语里一位同事说：「他从马赛回来后我们又见了面。」",
+        "y": "规范书面语与考试要求 après que 接直陈式，但当代口语受 avant que 类推常听得到虚拟式，读到能认，原句在口语语境可接受",
+        "g": "mood-apres-avant-que"
+      },
+      {
+        "s": "À l'examen écrit, on attend : « Chaque soir, après que les élèves [étaient] partis, le gardien fermait la cour. »",
+        "z": "书面考试中要求写：「每天傍晚，学生们离开之后，门卫就把操场锁上。」",
+        "x": [
+          ["soient", "题干标明 À l'examen écrit，规范书面语与考试要求 après que 后接直陈式，不用虚拟式"],
+          ["sont", "主句 le gardien fermait 与 Chaque soir 表示过去习惯，先完成的动作用愈过去时而非复合过去时"],
+          ["seront", "主句 fermait 处于过去时间轴，不能用先将来时助动词 seront"]
+        ],
+        "h": "être（规范书面语）",
+        "y": "规范书面语中 après que 接直陈式；主句未完成过去时表过去习惯，从句先完成配愈过去时 → étaient partis",
+        "g": "mood-apres-avant-que"
+      },
+      {
+        "k": "t",
+        "s": "Il est essentiel que chaque participant [puisse] s'exprimer librement lors du forum.",
+        "a": [],
+        "h": "pouvoir",
+        "z": "让每位与会者都能在论坛上畅所欲言至关重要。",
+        "y": "评价性无人称句 il est essentiel que 触发虚拟式 → puisse",
+        "g": "mood-trouver-eval"
+      },
+      {
+        "s": "Hier soir, le médecin nous a dit que le patient [avait] bien réagi au traitement la veille.",
+        "z": "昨晚医生告诉我们，病人前一天对治疗反应良好。",
+        "x": [
+          ["ait", "主句 le médecin nous a dit que 转告前一天 la veille 的客观事实而非下达命令，须用直陈式"],
+          ["aura", "时间词 la veille 表明反应发生在主句之前，不能用先将来时助动词 aura"],
+          ["aurait", "主句 a dit que 陈述医生确认的事实，且无假设语境，不用条件式"]
+        ],
+        "h": "avoir",
+        "y": "dire que 表转告事实时接直陈式；主句过去时 a dit 且从句发生在前一天 la veille → 愈过去时 avait réagi",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "s": "Écris-lui immédiatement qu'il [prenne] le train de huit heures, sinon il manquera l'entretien.",
+        "z": "立刻给他写信让他赶八点的火车，否则他会错过面试。",
+        "x": [
+          ["prend", "主句命令式 Écris-lui 与后文 sinon il manquera 表明是转达命令而非转告事实，须用虚拟式"],
+          ["prendra", "主句 Écris-lui 与 sinon il manquera 表示发出指令，不用简单将来时 prendra"],
+          ["prenait", "主句 Écris-lui 发出待执行的命令，不用未完成过去时 prenait"]
+        ],
+        "h": "prendre",
+        "y": "écrire que 与 dire que 一样，表转达命令指示时接虚拟式 → prenne",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "s": "À travers la cloison, j'entends que nos voisins [font] encore des travaux ce matin.",
+        "z": "隔着墙，我听见邻居们今天上午又在装修了。",
+        "x": [
+          ["fassent", "前文 À travers la cloison 表明 j'entends que 是「听见」事实而非「要求」，须用直陈式"],
+          ["aient fait", "主句 j'entends que 表听见正在进行的动静（ce matin），不用虚拟式过去时"],
+          ["feraient", "À travers la cloison 与 ce matin 陈述实际听到的声响，无假设条件，不用条件式"]
+        ],
+        "h": "faire",
+        "y": "entendre que 表示「听见、获悉」时接直陈式（表示「打算、要求」才用虚拟式）→ font",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "k": "t",
+        "s": "La présidente entend que ce règlement [soit] appliqué sans exception dès demain.",
+        "a": [],
+        "h": "être",
+        "z": "主席要求这项规章从明天起毫不例外地得到执行。",
+        "y": "entendre que 在此处表示「坚持要求」（sans exception dès demain），须接虚拟式 → soit",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "s": "Vu l'heure tardive, je suppose que le train [est] déjà arrivé en gare.",
+        "z": "看时间这么晚了，我猜火车已经进站了。",
+        "x": [
+          ["soit", "肯定句主句 je suppose que 表示「推测、认为」，接直陈式（命令式 Supposons que 表假设才用虚拟式）"],
+          ["fût", "主句 je suppose que 表推测，接直陈式，也不用文学虚拟式未完成过去时"],
+          ["être", "que 从句需要变位助动词，不能直接填不定式 être"]
+        ],
+        "h": "être",
+        "y": "je suppose que 表「推测认为」接直陈式 → est arrivé（对比 Supposons que 表假设接虚拟式）",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "k": "t",
+        "s": "J'aimerais beaucoup que nous [puissions] visiter cet atelier ensemble la semaine prochaine.",
+        "a": [],
+        "h": "pouvoir",
+        "z": "我真希望我们下周能一起参观这家工坊。",
+        "y": "条件式礼貌意愿主句 J'aimerais que 在现代法语中不做退格，仍接虚拟式现在时 → puissions",
+        "g": "mood-past-main"
+      },
+      {
+        "s": "Hier, le directeur a expliqué qu'il viendrait le lendemain et il a demandé que le rapport [soit] prêt à midi.",
+        "z": "昨天主任说明他第二天会来，并要求报告在中午准备好。",
+        "x": [
+          ["était", "a demandé que 要求虚拟式，不做直陈式退格，不用未完成过去时"],
+          ["serait", "与前面以过去叙述点为参照而退格的直陈式间接引语 viendrait 不同，a demandé que 触发虚拟式，不用条件式"],
+          ["sera", "a demandé que 触发虚拟式，不用直陈式简单将来时"]
+        ],
+        "h": "être",
+        "y": "以过去叙述点 Hier 为参照，前半句直陈式间接引语按常规退格（viendrait；注：仍成立的事实可保留现在时），后半句虚拟式从句（a demandé que）不做退格，仍用虚拟式现在时 → soit",
+        "g": "mood-past-main"
+      },
+      {
+        "s": "Je connais un traducteur expérimenté qui [sait] travailler sur ces manuscrits médiévaux.",
+        "z": "我认识一位经验丰富的译者，他会处理这些中世纪手稿。",
+        "x": [
+          ["sache", "主句 Je connais 表明先行词 un traducteur expérimenté 已确定存在，关系从句用直陈式而非虚拟式"],
+          ["ait su", "先行词 un traducteur expérimenté 确实存在且描述当前能力，不用虚拟式过去时"],
+          ["savoir", "关系代词 qui 作主语后须接变位动词，不能接不定式"]
+        ],
+        "h": "savoir",
+        "y": "关系从句的先行词已确定存在（Je connais un traducteur）且作事实断言 → 直陈式 sait",
+        "g": "mood-relative-subj"
+      },
+      {
+        "k": "f",
+        "s": "À mes yeux, Claire est la seule candidate qui {sache} vraiment fédérer toute l'équipe.",
+        "r": [],
+        "h": "按主观评价语境判断：划线部分对吗？有错就改正",
+        "z": "在我看来，克莱尔是唯一真正能够凝聚整个团队的候选人。",
+        "y": "le seul / la seule 后表达主观评价（À mes yeux）时关系从句常用虚拟式 sache，读到能认，原句正确",
+        "g": "mood-relative-subj"
+      },
+      {
+        "k": "f",
+        "s": "C'est le dernier train qui {part} pour Dijon avant minuit selon l'horaire affiché.",
+        "r": [],
+        "h": "按客观时刻表陈述判断：划线部分对吗？有错就改正",
+        "z": "按公示的时刻表，这是午夜前最后一班开往第戎的列车。",
+        "y": "le dernier 后陈述客观可查事实时关系从句常用直陈式 part，读到能认，原句正确",
+        "g": "mood-relative-subj"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce village paisible, il n'y a personne qui {veuille} ouvrir une boîte de nuit.",
+        "r": [],
+        "z": "在这个宁静的村子里，没有人想开夜总会。",
+        "y": "否定先行词 il n'y a personne 后的关系从句推荐用虚拟式 veuille（亦见直陈式），原句正确",
+        "g": "mood-relative-subj"
+      },
+      {
+        "k": "f",
+        "s": "Marie Curie est la première femme qui {a reçu} deux prix Nobel dans deux sciences différentes.",
+        "r": [],
+        "z": "玛丽·居里是首位在两个不同科学领域获得两项诺贝尔奖的女性。",
+        "y": "le premier / la première 后陈述客观可查的历史事实时常用直陈式 a reçu，读到能认，原句正确",
+        "g": "mood-relative-subj"
+      },
+      {
+        "k": "f",
+        "s": "À mes yeux, c'est le meilleur roman que j'{aie lu} depuis cinq ans.",
+        "r": [],
+        "z": "在我看来，这是我五年来读过的最棒的小说。",
+        "y": "最高级 le meilleur 后表达说话人主观评价（À mes yeux）常用虚拟式 aie lu，读到能认，原句正确",
+        "g": "mood-relative-subj"
+      },
+      {
+        "s": "Hier soir, le conférencier a parlé très clairement, de sorte que toute la salle [a] suivi son raisonnement sans peine.",
+        "z": "昨晚演讲者讲得非常清晰，结果全场听众都毫不费力地跟上了他的思路。",
+        "x": [
+          ["ait", "前文 Hier soir 与 a parlé 描述已发生的客观结果，de sorte que 表结果用直陈式，不用虚拟式"],
+          ["aura", "时间词 Hier soir 表明结果发生在昨晚，不能用先将来时助动词 aura"],
+          ["aurait", "Hier soir 与 a parlé 陈述既成结果而非假设，不用条件式"]
+        ],
+        "h": "avoir",
+        "y": "de sorte que 引导已发生的客观结果（Hier soir, a parlé）→ 直陈式 a suivi",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "s": "Parlez plus fort au micro de manière que les personnes au fond de la salle [puissent] vous entendre.",
+        "z": "对着话筒说大声点，好让礼堂后排的人也能听见您。",
+        "x": [
+          ["peuvent", "主句命令式 Parlez plus fort 表明 de manière que 引导意图目的，须用虚拟式而非直陈式"],
+          ["pourront", "主句命令式 Parlez plus fort 表明从句表目的，须用虚拟式，不用简单将来时"],
+          ["pouvaient", "命令式 Parlez plus fort 指向待实现的目的，不用未完成过去时"]
+        ],
+        "h": "pouvoir",
+        "y": "de manière que / de sorte que 在命令式后引导希望达到的目的 → 虚拟式 puissent",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "k": "t",
+        "s": "Range ces câbles le long du mur de sorte que personne ne [fasse] de faux pas.",
+        "a": [],
+        "h": "faire",
+        "z": "把这些电线沿墙收好，免得有人踩空绊倒。",
+        "y": "命令式 Range 后 de sorte que 表力求达到的目的 → 虚拟式 fasse",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "s": "Explique-lui bien le chemin de façon qu'il [puisse] trouver l'entrée du bâtiment sans se tromper.",
+        "z": "把路线给他讲清楚，好让他能准确找到大楼入口。",
+        "x": [
+          ["peut", "主句命令式 Explique-lui 表明 de façon que 引导预期目的，须用虚拟式而非直陈式"],
+          ["pourra", "主句命令式 Explique-lui 表示目的，de façon que 后不用简单将来时 pourra"],
+          ["pouvait", "主句命令式 Explique-lui 指向待实现的目的，不用未完成过去时 pouvait"]
+        ],
+        "h": "pouvoir",
+        "y": "de façon que 在命令式后引导希望达到的目的 → 虚拟式 puisse",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond [n'a rien entendu] pendant tout le discours.",
+        "z": "昨天上午技术员把话筒没调好，结果后排观众在整个演讲期间什么也没听见。",
+        "x": [
+          ["n'ait rien entendu", "题干 Hier matin 与 a mal réglé 表明这是操作失误造成的已发生客观结果而非追求的目的，de manière que 表结果须接直陈式，不用虚拟式 n'ait rien entendu"],
+          ["n'entende rien", "Hier matin、a mal réglé 与 pendant tout le discours 陈述昨天已经造成的后果，不是祈使或意图目的，不用虚拟式现在时 n'entende rien"],
+          ["n'entendra rien", "时间锚 Hier matin 与主句过去时 a mal réglé 表明事件已在昨天结束，与简单将来时 n'entendra rien 矛盾"]
+        ],
+        "h": "ne rien entendre",
+        "y": "前句 Hier matin 与 a mal réglé 说明这是失误引发的已发生客观结果（非意图目的），de manière que 表结果须接直陈式 → n'a rien entendu",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce récit, l'ingénieur a réglé la vanne de façon que l'eau {est} revenue en quelques minutes.",
+        "r": [],
+        "h": "按结果从句辨认：划线部分正确吗？有错就改正",
+        "z": "在这篇记述中，工程师调好了阀门，结果几分钟内就恢复供水了。",
+        "y": "de façon que 后接直陈式表既成结果的用法虽较少见但合法，读到能认，原句正确",
+        "g": "mood-de-sorte-que"
+      },
+      {
+        "k": "f",
+        "s": "Le fait que la réunion {soit} reportée nous laisse deux jours de plus pour vérifier les chiffres.",
+        "r": [],
+        "z": "会议推迟这件事让我们多出两天来核对数据。",
+        "y": "le fait que 推荐接虚拟式 soit（强调既成事实时也可用直陈式 est），原句正确",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "f",
+        "s": "Le fait qu'il {a} déjà signé le contrat prouve qu'il accepte nos conditions.",
+        "r": [],
+        "h": "按强调既成事实的语境判断：划线部分对吗？有错就改正",
+        "z": "他已经签署合同这一事实证明他接受我们的条件。",
+        "y": "le fait que 推荐接虚拟式 ait，但在强调既成事实时直陈式 a 也常见，两式均不判错，原句正确",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "s": "Du seul fait que ce contrat [a] été signé hors délai, la clause de pénalité s'applique automatiquement.",
+        "z": "单单因为这份合同逾期签署，违约金条款就会自动生效。",
+        "x": [
+          ["ait", "引导词 Du seul fait que 表达既定原因，须接直陈式，不用虚拟式"],
+          ["aura", "主句 s'applique automatiquement 表明合同已经逾期签署，不用先将来时助动词 aura"],
+          ["avoir", "que 从句需要变位助动词，不能直接填不定式 avoir"]
+        ],
+        "h": "avoir",
+        "y": "du fait que / du seul fait que 表达明确原因（相当于 parce que），接直陈式 → a été signé",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Qu'il [soit] arrivé en avance ce matin a surpris tous ses collègues.",
+        "a": [],
+        "h": "être",
+        "z": "他今天上午提前到了，这让所有同事都很惊讶。",
+        "y": "置于句首作主语的 Que 从句须用虚拟式 → soit arrivé",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Il faut que tu lises ce dossier et que tu [fasses] la synthèse avant jeudi.",
+        "a": [],
+        "h": "faire",
+        "z": "你必须把这份材料读完，并在周四前做好综述。",
+        "y": "由同一触发器 Il faut que 支配的并列 et que 从句沿用虚拟式 → fasses",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "f",
+        "s": "Si le train a du retard et qu'il {faille} changer d'itinéraire, préviens-moi aussitôt.",
+        "r": [],
+        "h": "按书面传统用法判断：划线部分正确吗？有错就改正",
+        "z": "如果火车晚点而且需要改道，立刻通知我。",
+        "y": "si … et que 替代第二个 si 时，书面传统接虚拟式 faille（口语亦多用直陈式 faut），两式皆可，读到能认，原句正确",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Si le bus a du retard et qu'il {faut} marcher un peu, préviens-moi. »",
+        "r": [],
+        "h": "按日常口语语境判断：划线部分在此语域下对吗？有错就改正",
+        "z": "口语里一位朋友对你说：「要是公交车晚点而且得走一会儿路，告诉我一声。」",
+        "y": "条件句 si … et que 书面传统接虚拟式 faille，但口语多用直陈式 faut，两式均不判错，原句在口语中成立",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Qu'il [vienne] me voir dans mon bureau dès son retour !",
+        "a": [],
+        "h": "venir",
+        "z": "让他一回来就到我办公室来见我！",
+        "y": "独立句中 Que + 第三人称表达命令、要求或祝愿，须用虚拟式 → vienne",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Pourvu que le train [soit] à l'heure : nous n'avons que cinq minutes de correspondance !",
+        "a": [],
+        "h": "être",
+        "z": "但愿火车能准点：我们只有五分钟转车时间！",
+        "y": "独立感叹祝愿句 Pourvu que … ! 固定接虚拟式 → soit",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Qui que vous [soyez], vous devez présenter un justificatif d'identité à l'entrée du site.",
+        "a": [],
+        "h": "être",
+        "z": "无论您是谁，进入园区入口时都必须出示身份证明。",
+        "y": "泛指让步关联词 qui que（无论谁）固定接虚拟式 → soyez",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "s": "Où qu'il [aille] travailler l'an prochain, il gardera son logement à Nantes.",
+        "z": "无论他明年去哪里工作，都会保留在南特的住所。",
+        "x": [
+          ["va", "泛指让步关联词 Où que（无论哪里）固定接虚拟式，不用直陈式 va"],
+          ["ira", "关联词 Où que 要求虚拟式，即使时间词是 l'an prochain 也不用简单将来时 ira"],
+          ["allait", "关联词 Où que 要求虚拟式，不用未完成过去时 allait"]
+        ],
+        "h": "aller",
+        "y": "泛指让步关联词 où que（无论哪里）固定接虚拟式 → aille",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "t",
+        "s": "Quoi que tu [dises] pendant l'entretien, reste calme et précis.",
+        "a": [],
+        "h": "dire",
+        "z": "面试时无论你说什么，都要保持冷静、表达准确。",
+        "y": "泛指让步关联词 quoi que（无论什么，分写）固定接虚拟式 → dises",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "k": "f",
+        "s": "{Quoique} tu fasses pour les convaincre, ils ont déjà pris leur décision.",
+        "r": ["Quoi que"],
+        "h": "检查引导词拼写（连写还是分写）：划线部分对吗？有错就改正",
+        "z": "无论你做什么来说服他们，他们都已经做好决定了。",
+        "y": "从句动词 fasses 缺少直接宾语，句意为「无论什么」，须分写为 Quoi que（连写 quoique = bien que「尽管」）",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "s": "Dans « Je crains qu'il ne vienne trop tard », le mot « ne » est explétif : le locuteur craint qu'il [vienne effectivement trop tard].",
+        "z": "在「Je crains qu'il ne vienne trop tard」中，ne 是赘词：说话人担心他真的来得太晚。",
+        "x": [
+          ["ne vienne pas du tout", "题干中 Je crains 后的 ne 标明为 explétif（书面赘词），且从句没有 pas，不表示否定「根本不来」"],
+          ["arrive déjà en avance", "题干中 Je crains 与从句里的 trop tard 表示担心太晚，与提前到达意思相反"],
+          ["refuse de venir à l'heure", "题干中 Je crains 后仅有赘词 ne 而无否定词 pas，并不表达「拒绝」"]
+        ],
+        "h": "判断含赘词 ne 的句意",
+        "y": "craindre que 肯定句中的赘词 ne 不表否定，句意仍为担心「他真的来太晚」",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "s": "Dans « J'ai peur qu'il ne vienne pas ce soir », la présence de « ne … pas » signifie que le locuteur redoute [son absence ce soir].",
+        "z": "在「J'ai peur qu'il ne vienne pas ce soir」中，ne … pas 表明说话人担心他今晚不来。",
+        "x": [
+          ["sa venue ce soir", "题干完整写出 ne … pas，构成真正否定，而非不表否定的赘词 ne"],
+          ["son arrivée trop précoce", "题干中的 ne vienne pas 表示「不来」，不是「来得太早」"],
+          ["une nuance soutenue sans négation", "题干出现的是带 pas 的完整否定 ne … pas，并非无否定意义的赘词 ne"]
+        ],
+        "h": "对比 ne … pas 与赘词 ne 的句意",
+        "y": "一旦出现完整的 ne … pas，就是真正否定（担心他今晚不来），与单个赘词 ne 语义正好相反",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un style soutenu : « Nous préférons rentrer avant que l'orage {n'éclate}. »",
+        "r": [],
+        "h": "按正式书面语判断：划线部分正确吗？有错就改正",
+        "z": "正式书面语：「我们宁愿在暴风雨来临前回家。」",
+        "y": "avant que 后在正式书面语中可加无否定意义的赘词 ne / n'，省略同样正确，读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un style soutenu : « Nous partons tôt de peur que la route {ne soit} bloquée, à moins que tu ne veuilles prendre le train. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "正式书面语：「我们早点出发，免得道路受阻，除非你想坐火车。」",
+        "y": "正式书面语中 de peur que 与 à moins que 后均可加不表否定的可选赘词 ne（省略同样正确），读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un texte soutenu : « Elle est partie sans que personne {ne s'en rende} compte. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "书面语：「她悄然离去，无人察觉。」",
+        "y": "sans que 产出时不加 ne 更稳妥，但在正式书面语中遇 personne / rien / aucun 常可见赘词 ne，读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il {ne soit} aussitôt débattu. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "经典随笔：「只要一提起这份档案，就免不了立刻引发讨论。」",
+        "y": "否定主句后的 sans que 在正式或古典书面语中偶见赘词 ne（产出不加 ne 更稳妥），读到能认，原句在正式书面中成立",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Je ne crains pas qu'il {prenne} une mauvaise décision.",
+        "r": [],
+        "h": "检查主句否定后的从句形式：划线部分对吗？有错就改正",
+        "z": "我并不担心他会做出错误的决定。",
+        "y": "craindre que 用于否定主句（Je ne crains pas）时一般不加赘词 ne，直接用 prenne，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman du XIXe siècle : « Le gouverneur exigea que le messager {partît} avant l'aube. »",
+        "r": [],
+        "h": "按古典文学语体辨认：划线部分正确吗？有错就改正",
+        "z": "十九世纪小说：「总督下令信使在黎明前出发。」",
+        "y": "partît 是 partir 的文学虚拟式未完成过去时（第三人称单数带长音符），当代对应 parte，读到能认，原句正确",
+        "g": "mood-literary-imp-subj"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit classique : « Elle doutait que son frère {eût reçu} sa lettre à temps. »",
+        "r": [],
+        "h": "按古典文学语体辨认：划线部分正确吗？有错就改正",
+        "z": "古典叙事：「她当时怀疑哥哥是否按时收到了她的信。」",
+        "y": "eût reçu 是文学虚拟式愈过去时，当代对应 ait reçu，读到能认，原句正确",
+        "g": "mood-literary-imp-subj"
+      },
+      {
+        "s": "Dans le récit classique « Il voulut que la lettre fût envoyée le soir même », l'équivalent contemporain est « qu'elle [soit envoyée] ».",
+        "z": "在古典叙事「Il voulut que la lettre fût envoyée le soir même」中，当代法语对应「qu'elle soit envoyée」。",
+        "x": [
+          ["est envoyée", "原句主句 Il voulut que 要求虚拟式，当代替换仍保持虚拟式，不用直陈式"],
+          ["sera envoyée", "原句主句 Il voulut que 触发虚拟式，当代替换不用简单将来时"],
+          ["était envoyée", "原句主句 Il voulut que 触发虚拟式，当代替换不做直陈式退格"]
+        ],
+        "h": "辨认文学形式的当代替换",
+        "y": "文学虚拟式未完成过去时 fût envoyée 在当代法语中直接替换为虚拟式现在时 soit envoyée",
+        "g": "mood-literary-imp-subj"
+      },
+      {
+        "s": "Dans « Elle craignait qu'il n'eût oublié le rendez-vous », la forme contemporaine équivalente est « qu'il [ait oublié] ».",
+        "z": "在「Elle craignait qu'il n'eût oublié le rendez-vous」中，当代对应形式为「qu'il ait oublié」。",
+        "x": [
+          ["a oublié", "主句 Elle craignait que 触发虚拟式，当代替换仍为虚拟式过去时而非直陈式"],
+          ["avait oublié", "主句 Elle craignait que 触发虚拟式，当代替换不用直陈式愈过去时"],
+          ["oublie", "原句 eût oublié 是复合形式，表示先于主句完成，当代对应虚拟式过去时而非现在时"]
+        ],
+        "h": "辨认文学复合形式的当代替换",
+        "y": "文学虚拟式愈过去时 eût oublié 在当代法语中直接替换为虚拟式过去时 ait oublié",
+        "g": "mood-literary-imp-subj"
+      },
+      {
+        "k": "f",
+        "s": "Dans un dialogue familier : « Il est venu malgré qu'il {ait} encore de la fièvre. »",
+        "r": [],
+        "h": "按日常口语语境判断：划线部分在此语域下对吗？有错就改正",
+        "z": "日常对话：「尽管他还在发烧，还是过来了。」",
+        "y": "malgré que + 虚拟式在规范写作中一般改用 bien que，但口语中常听见，读到能认，原句在口语语境可识别",
+        "g": "mood-fixed-register"
+      },
+      {
+        "s": "Dans la formule figée « [Que je sache], personne n'a encore contesté ce bilan », le verbe est figé à la 1re personne.",
+        "z": "在固定表达「据我所知，目前还没有人质疑这份总结」中，动词固定为第一人称。",
+        "x": [
+          ["Que je sais", "题干指明是 formule figée（固定表达），写作 Que je sache（据我所知），不用直陈式 sais"],
+          ["Que je saurai", "题干指明是 formule figée 且后文为 n'a encore contesté，限定当下认知，不用将来时 saurai"],
+          ["Que je savais", "题干指明是 formule figée 且后文 n'a encore contesté 对应当下视角，不用未完成过去时"]
+        ],
+        "h": "辨认固定表达",
+        "y": "que je sache（据我所知）是高频固定虚拟式表达，读到能认",
+        "g": "mood-fixed-register"
+      },
+      {
+        "k": "f",
+        "s": "{Vive} la liberté et l'égalité !",
+        "r": [],
+        "h": "按固定祝愿表达辨认：划线部分正确吗？有错就改正",
+        "z": "自由与平等万岁！",
+        "y": "Vive … ! 源自虚拟式独立祝愿句（主语常为单数，遇复数亦可写作 Vivent），属于固定表达，读到能认，原句正确",
+        "g": "mood-fixed-register"
+      },
+      {
+        "s": "Pour concéder un point dans un débat, on emploie la formule figée « [Soit], admettons cette hypothèse ! »",
+        "z": "在辩论中表示姑且让步时，常用固定说法「好吧，就算这个假设成立！」。",
+        "x": [
+          ["Est", "题干指明是 concéder un point 的 formule figée，固定让步式写作 Soit，不用直陈式 Est"],
+          ["Sera", "题干指明是 formule figée 且后接 admettons，固定让步式 Soit 不作将来时变化，不写 Sera"],
+          ["Était", "题干指明是 formule figée 且后接 admettons，固定让步式 Soit 不用未完成过去时 Était"]
+        ],
+        "h": "辨认固定让步表达",
+        "y": "Soit !（好吧、就算如此）是 être 的虚拟式固定表达，读到能认",
+        "g": "mood-fixed-register"
+      },
+      {
+        "s": "Dans l'expression figée « Ils veulent réussir [coûte que coûte] avant la fin du mois », la formule signifie « à tout prix ».",
+        "z": "在固定表达「他们想在月底前不惜一切代价取得成功」中，该短语意为「不惜一切代价」。",
+        "x": [
+          ["coûte que coûtait", "题干标明是 expression figée（固定表达），写作 coûte que coûte，后半部分不改为未完成过去时 coûtait"],
+          ["coûte que coûtera", "题干标明是 expression figée，写作 coûte que coûte，不改为简单将来时 coûtera"],
+          ["coûte qui coûte", "题干标明是 expression figée，两个同形动词由 que 连接写作 coûte que coûte，不用 qui"]
+        ],
+        "h": "辨认固定表达",
+        "y": "coûte que coûte（不惜一切代价）是保留古典虚拟式句法的固定表达，读到能认",
+        "g": "mood-fixed-register"
+      },
+      {
+        "s": "Du fait que le dossier [est] complet dès aujourd'hui, le service peut traiter votre demande sans délai.",
+        "z": "因为材料从今天起已经齐全，相关部门可以立即受理您的申请。",
+        "x": [
+          ["soit", "Du fait que 表明确原因且主句陈述当前结果 peut traiter，须接直陈式，不套用 le fait que 常见的虚拟式 soit"],
+          ["sera", "题干时间锚 dès aujourd'hui 与主句现在时 peut traiter 表明材料今天已经齐全，不用将来时 sera"],
+          ["était", "时间锚 dès aujourd'hui 与主句现在时 peut traiter 指向当下既成事实，不用未完成过去时 était"]
+        ],
+        "h": "être",
+        "y": "du fait que 表明确原因（与常接虚拟式的 le fait que 区分），须接直陈式；结合 dès aujourd'hui 与主句 peut traiter → est",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "s": "Dans son courriel de ce matin, mon collègue m'écrit qu'il [est] actuellement retenu à Marseille pour une mission.",
+        "z": "在今早的邮件里，我同事写信告诉我他目前因出差滞留在马赛。",
+        "x": [
+          ["soit", "题干 Dans son courriel de ce matin, mon collègue m'écrit que 与 actuellement 是在写信转告事实而非下达命令，须用直陈式，不用虚拟式 soit"],
+          ["était", "ce matin、现在时 m'écrit 与 actuellement 明确指向当下的状态，不用未完成过去时 était"],
+          ["sera", "时间词 actuellement 表示此刻正滞留在马赛，与简单将来时 sera 矛盾"]
+        ],
+        "h": "être",
+        "y": "écrire que 转告事实时接直陈式（区别于转达命令时的虚拟式）；结合 ce matin、m'écrit 与 actuellement 指向当前事实 → est",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "s": "Comparez « Je ne suis pas sûr qu'elle vienne » et « Je ne suis pas sûr qu'elle viendra » : dans la seconde phrase, le locuteur [envisage davantage sa venue comme une possibilité réelle].",
+        "z": "对比两句话：第二句中使用 viendra 时，说话人更偏重把她的到来视为一种现实可能性。",
+        "x": [
+          ["commet une faute de grammaire", "否定 être sûr que 在保留现实视角时直陈式 viendra 同样成立，并非语法错误"],
+          ["affirme avec certitude qu'elle viendra", "主句 Je ne suis pas sûr que 依然表示不确定，并未断言她必然到来"],
+          ["nie totalement qu'elle puisse venir", "使用 viendra 保留了对她到来的现实考量，与完全否认她能来（nie totalement）相矛盾"]
+        ],
+        "h": "对比两句中说话人的态度",
+        "y": "ne pas être sûr que 悬置判断时常用虚拟式（vienne），但说话人保留现实可能性视角时直陈式（viendra）同样成立，并非语法错误",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Luc ne trouve pas que cette erreur {est} grave : pour lui, elle n'a aucune conséquence réelle.",
+        "r": [],
+        "h": "按说话人保留事实判断的语境检查：划线部分对吗？有错就改正",
+        "z": "吕克不认为这个错误很严重：在他看来，它没有任何实际后果。",
+        "y": "否定 trouver que 悬置判断时常用虚拟式，但此处说话人针对既成错误作现实评估（elle n'a aucune conséquence réelle），直陈式 est 同样成立，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Il n'est pas certain que le concert {sera} annulé : la météo annonce déjà une éclaircie pour ce soir.",
+        "r": [],
+        "h": "按说话人保留现实可能性的语境检查：划线部分对吗？有错就改正",
+        "z": "音乐会未必会被取消：天气预报已经说今晚会放晴。",
+        "y": "无人称 il n'est pas certain que 悬置判断时常用虚拟式，但在面向将来现实可能性的语境下（la météo annonce déjà une éclaircie），直陈式将来时 sera 同样成立，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit soigné : « J'ai peur que cette erreur {ne retarde} la publication du rapport. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在考究的叙述中可见：「我担心这个错误会推迟报告的发布。」",
+        "y": "肯定主句 avoir peur que 在正式书面语中常在虚拟式动词前加不表否定的赘词 ne（表示担心「推迟」，不是「不推迟」），可省亦可留，读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman classique : « La réunion s'est terminée sans que {rien ne soit} tranché. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在古典小说语体中可见：「会议结束了，什么也没有定下来。」",
+        "y": "sans que 产出时不加 ne 更稳妥，但在正式书面语中遇 sans que rien ne 也属可见写法（ne 在此为书面赘词），读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'{aucun détail ne soit} modifié. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在正式会议纪要中可见：「方案获得通过，没有任何细节被改动。」",
+        "y": "sans que 产出时不加 ne 更稳妥，但在正式书面语中遇 sans qu'aucun + 名词 + ne 也属可见写法（ne 在此为书面赘词），读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "{Quoique surpris} par cette annonce soudaine, le directeur a répondu avec calme.",
+        "r": [],
+        "h": "判断省略结构中的划线部分对吗？有错就改正",
+        "z": "尽管对这一突如其来的通知感到意外，主任还是冷静地作出了回应。",
+        "y": "quoique 同主语且从句谓语为 être 时，书面可省略主语与 être 直接接形容词或分词（Quoique surpris），读到能认，原句正确",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Il a traversé toute la salle [sans saluer] ses anciens collègues.",
+        "z": "他径直穿过了整个大厅，没有向以前的老同事打招呼。",
+        "x": [
+          ["sans qu'il salue", "主从句主语同为 Il，按规范书面语要求须改用 sans + 不定式，不重复同主语 que 从句"],
+          ["sans de saluer", "主句 Il a traversé 后表「未做某事」须用介词 sans 直接接不定式，不加介词 de"],
+          ["sans saluant", "主句 Il a traversé 后的介词 sans 须接不定式，不能接现在分词"]
+        ],
+        "h": "按规范书面语选择（主语相同，saluer）",
+        "y": "主从句主语同为 il 时，规范书面语须用 sans + 不定式（不加 de），不重复同主语 que 从句 → sans saluer",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « [bien que cela me déplaise] ».",
+        "z": "在文学固定式「Malgré que j'en aie, je reconnais son mérite」中，这一表达意为「尽管这令我不快（尽管我不情愿）」。",
+        "x": [
+          ["bien que j'aie tout accepté", "文学固定式 Malgré que j'en aie 表示「尽管我心里不情愿」，与主动全盘接受相反"],
+          ["parce que j'en possède beaucoup", "题干中的 formule littéraire Malgré que j'en aie 表让步「纵然不情愿」，并非表示原因或拥有很多"],
+          ["à condition que j'y consente", "题干固定式 Malgré que j'en aie 引导让步而非条件，与 je reconnais son mérite 的让步转折关系不符"]
+        ],
+        "h": "辨认文学固定式含义",
+        "y": "文学固定式 malgré que j'en aie（仅与 avoir 连用）意为「尽管我不情愿 / 尽管令我不快」，读到能认 → bien que cela me déplaise",
+        "g": "mood-fixed-register"
+      }
+    ],
+    "subj-passe": [
+      {
+        "s": "Bien qu'il [ait plu] presque toute la semaine dernière, les randonneurs ont maintenu leur sortie.",
+        "z": "尽管上周几乎下了一整周雨，徒步者们还是照常出发了。",
+        "x": [
+          ["a plu", "连词 Bien que 要求虚拟式，不能用直陈式复合过去时 a plu"],
+          ["avait plu", "连词 Bien que 要求虚拟式，不能用直陈式愈过去时 avait plu"],
+          ["pleuve", "时间词 toute la semaine dernière 表明下雨已完成，不用虚拟式现在时"]
+        ],
+        "h": "pleuvoir",
+        "y": "无人称动词 pleuvoir 的虚拟式过去时用 avoir 助动词 + 过去分词 plu → ait plu",
+        "g": "sp-formation"
+      },
+      {
+        "k": "t",
+        "s": "Je regrette qu'il [ait fallu] attendre trois mois pour obtenir ce rendez-vous.",
+        "a": [],
+        "h": "falloir（已发生）",
+        "z": "很遗憾为了拿到这个预约不得不等了三个月。",
+        "y": "无人称动词 falloir 以 avoir 为助动词、过去分词为 fallu → ait fallu",
+        "g": "sp-formation"
+      },
+      {
+        "s": "C'est dommage qu'elle [ait dû] quitter la conférence avant le débat final hier.",
+        "z": "可惜她昨天在最后讨论环节前就不得不离开会场了。",
+        "x": [
+          ["a dû", "主句 C'est dommage que 表达遗憾，从句须用虚拟式，不用直陈式 a dû"],
+          ["doive", "时间词 hier 表明动作已完成，不能用虚拟式现在时 doive"],
+          ["avait dû", "主句 C'est dommage que 要求虚拟式，不用直陈式愈过去时 avait dû"]
+        ],
+        "h": "devoir",
+        "y": "情态动词 devoir 的虚拟式过去时接不定式：ait dû quitter（dû 保留长音符）",
+        "g": "sp-formation"
+      },
+      {
+        "s": "Je suis ravi que tu [aies été] là hier soir pour accueillir nos invités.",
+        "z": "昨晚你在场帮着迎接来宾，我真高兴。",
+        "x": [
+          ["sois", "时间词 hier soir 表明动作已完成，须用虚拟式过去时，不用现在时 sois"],
+          ["as été", "主句 Je suis ravi que 表情感，从句须用虚拟式，不用直陈式 as été"],
+          ["sois été", "être 自身复合时态用 avoir 作助动词，不用 être，不能写 sois été"]
+        ],
+        "h": "être",
+        "y": "hier soir 标明动作先于主句完成 → 虚拟式过去时；être 用 avoir 作助动词 → aies été",
+        "g": "sp-anteriority"
+      },
+      {
+        "s": "Je suis ravi que tu [sois] là en ce moment même pour nous aider à préparer la salle.",
+        "z": "此时此刻你在这里帮我们布置礼堂，我真高兴。",
+        "x": [
+          ["aies été", "时间锚 en ce moment même 直接限定「在场」就发生在说话此刻，与主句同时进行，不能用表示已完成的虚拟式过去时 aies été"],
+          ["es", "主句 Je suis ravi que 表情感，从句须用虚拟式，不用直陈式 es"],
+          ["seras", "主句 Je suis ravi que 表情感，从句不用简单将来时 seras"]
+        ],
+        "h": "être",
+        "y": "en ce moment même 直接限定「在场」发生在说话此刻、与主句同时 → 用虚拟式现在时 sois（对比 hier soir 的 aies été）",
+        "g": "sp-anteriority"
+      },
+      {
+        "k": "f",
+        "s": "Je ne crois pas qu'ils {aient reçu} notre dernier courriel.",
+        "r": [],
+        "z": "我觉得他们大概还没收到我们最近那封邮件。",
+        "y": "ne pas croire que 否定看法且持怀疑立场时推荐用虚拟式过去时 aient reçu（若强调事实断言亦可见 ont reçu），原句正确",
+        "g": "sp-triggers"
+      },
+      {
+        "k": "f",
+        "s": "Je ne pense pas qu'il {ait déjà fini} son rapport.",
+        "r": [],
+        "z": "我觉得他大概还没写完报告。",
+        "y": "ne pas penser que 否定看法且持保留态度时推荐用虚拟式过去时 ait déjà fini（强调既定事实时也可见 a déjà fini），原句正确",
+        "g": "sp-triggers"
+      },
+      {
+        "s": "Il se peut que les voyageurs [aient manqué] leur correspondance hier soir à cause de la grève.",
+        "z": "昨晚因为罢工，旅客们可能错过了转车。",
+        "x": [
+          ["ont manqué", "主句 Il se peut que 表示可能性，须用虚拟式，不用直陈式 ont manqué"],
+          ["avaient manqué", "主句 Il se peut que 要求虚拟式，不用直陈式愈过去时 avaient manqué"],
+          ["manquent", "时间锚 hier soir 直接限定动作 manquer leur correspondance 发生在昨晚，须用虚拟式过去时而非现在时 manquent"]
+        ],
+        "h": "manquer",
+        "y": "il se peut que 推测过去可能发生的事，hier soir 直接限定「错过转车」发生在昨晚 → 虚拟式过去时 aient manqué",
+        "g": "sp-triggers"
+      },
+      {
+        "s": "Je suis sûr que mon frère [a déjà envoyé] le colis hier matin.",
+        "z": "我确信我弟弟昨天早上就已经把包裹寄出去了。",
+        "x": [
+          ["ait déjà envoyé", "肯定句主句 Je suis sûr que 表示确信，从句用直陈式复合过去时而非虚拟式过去时"],
+          ["eût déjà envoyé", "肯定句 Je suis sûr que 接直陈式，不用文学虚拟式愈过去时"],
+          ["envoie déjà", "时间词 hier matin 表明寄包裹发生在昨天早上，不用现在时"]
+        ],
+        "h": "déjà + envoyer",
+        "y": "肯定句 être sûr que 属于直陈式触发器，表过去完成仍用复合过去时 a déjà envoyé，不换虚拟式过去时",
+        "g": "sp-triggers"
+      },
+      {
+        "s": "Dans un examen écrit, après que les témoins [ont signé] le procès-verbal, la séance a été levée.",
+        "z": "书面考试中：证人们签署笔录之后，庭审宣布结束。",
+        "x": [
+          ["aient signé", "题干标明 Dans un examen écrit，规范书面语与考试要求 après que 接直陈式而非虚拟式"],
+          ["auront signé", "主句 a été levée 处于过去时间轴，不能用先将来时 auront signé"],
+          ["signent", "主句 a été levée 在过去且签署发生在先，不能用现在时 signent"]
+        ],
+        "h": "signer（规范书面语）",
+        "y": "规范书面语与考试中 après que 接直陈式，即使表已完成也不用虚拟式过去时 → ont signé",
+        "g": "sp-triggers"
+      },
+      {
+        "k": "f",
+        "s": "À mon avis, c'est le plus beau spectacle que nous {ayons vu} cette saison.",
+        "r": [],
+        "z": "在我看来，这是我们本季看过的最精彩的演出。",
+        "y": "最高级 le plus beau 配主观评价 À mon avis 后的已完成动作常用虚拟式过去时 ayons vu，读到能认，原句正确",
+        "g": "sp-triggers"
+      },
+      {
+        "k": "f",
+        "s": "Il ne pense pas que son collègue {a déjà envoyé} le dossier : il en est convaincu.",
+        "r": [],
+        "h": "按说话人保留事实判断的语境检查：划线部分对吗？有错就改正",
+        "z": "他并不认为同事已经寄出了材料：他对此深信不疑。",
+        "y": "否定看法动词 ne pas penser que 持怀疑立场时推荐用虚拟式过去时 ait déjà envoyé，但说话人保留事实判断时直陈式复合过去时 a déjà envoyé 同样成立，原句正确",
+        "g": "sp-triggers"
+      },
+      {
+        "k": "f",
+        "s": "Il est surprenant qu'elle {a} déjà terminé ce travail difficile.",
+        "r": ["ait"],
+        "h": "检查助动词形式：划线部分对吗？有错就改正",
+        "z": "她竟然已经完成了这项棘手的工作，真令人惊讶。",
+        "y": "il est surprenant que 要求虚拟式，第三人称单数助动词须由直陈式 a 改为虚拟式 ait",
+        "g": "sp-aie-spelling"
+      },
+      {
+        "s": "Demain à midi, il faut que les techniciens [aient déjà installé] tout le matériel, car le concert commence à midi pile.",
+        "z": "明天中午十二点时，技师们必须已经把所有设备安装完毕，因为音乐会十二点整准时开始。",
+        "x": [
+          ["installent déjà", "后文 car le concert commence à midi pile 表明十二点时安装必须已经完成，不能用虚拟式现在时"],
+          ["auront déjà installé", "主句 il faut que 要求虚拟式，不能用直陈式先将来时 auront déjà installé"],
+          ["ont déjà installé", "主句 il faut que 要求虚拟式，且时间词 Demain à midi 指向明天，不用复合过去时"]
+        ],
+        "h": "déjà + installer",
+        "y": "Demain à midi 配 car le concert commence à midi pile 要求「截止前已全部完成」→ 虚拟式过去时 aient déjà installé",
+        "g": "sp-future-deadline"
+      },
+      {
+        "s": "À partir de lundi prochain, il faut que chaque membre [remplisse] ce registre chaque matin.",
+        "z": "从下周一开始，每位成员每天早上都必须填写这本登记簿。",
+        "x": [
+          ["ait rempli", "前文 À partir de lundi prochain 与 chaque matin 表示下周起开始的日常动作，而非某截止前已完成，不用虚拟式过去时"],
+          ["remplit", "主句 il faut que 要求虚拟式，不用直陈式现在时 remplit"],
+          ["remplira", "主句 il faut que 要求虚拟式，不用简单将来时 remplira"]
+        ],
+        "h": "remplir",
+        "y": "À partir de lundi prochain + chaque matin 标明下周起始的持续动作，而非截止前完成 → 虚拟式现在时 remplisse",
+        "g": "sp-future-deadline"
+      },
+      {
+        "s": "Nous resterons sur place jusqu'à ce que le jury [ait proclamé] tous les résultats.",
+        "z": "我们会留在现场，直到评委会把所有结果全部公布完毕。",
+        "x": [
+          ["aura proclamé", "连词 jusqu'à ce que 要求虚拟式，不能用先将来时 aura proclamé 代替虚拟式过去时"],
+          ["a proclamé", "连词 jusqu'à ce que 要求虚拟式，不用直陈式复合过去时"],
+          ["avait proclamé", "连词 jusqu'à ce que 要求虚拟式，且主句 resterons 在将来，不用愈过去时"]
+        ],
+        "h": "proclamer",
+        "y": "jusqu'à ce que 表「等到彻底完成」时用虚拟式过去时 ait proclamé，不能用先将来时替代",
+        "g": "sp-future-deadline"
+      },
+      {
+        "k": "t",
+        "s": "Avant l'ouverture des portes à neuf heures, il faut que l'équipe [ait terminé] tous les préparatifs.",
+        "a": ["termine"],
+        "h": "terminer（九点开门前须全部完成）",
+        "z": "在九点开门之前，团队必须把所有筹备工作全部做完。",
+        "y": "将来截止节点 Avant l'ouverture des portes à neuf heures 前须已完成，用虚拟式过去时 ait terminé 强调完成结果（因 terminer 本身带完成义，虚拟式现在时 termine 亦成立）",
+        "g": "sp-future-deadline"
+      },
+      {
+        "s": "Je suis surpris qu'elle [soit montée] au cinquième étage à pied malgré sa valise.",
+        "z": "她提着行李箱竟然走楼梯上了五楼，我真吃惊。",
+        "x": [
+          ["ait monté", "此处 monter 不带直接宾语、表主语自身上楼位移，须用 être 作助动词而非 avoir"],
+          ["est montée", "主句 Je suis surpris que 表情感，从句须用虚拟式，不用直陈式 est montée"],
+          ["était montée", "主句 Je suis surpris que 要求虚拟式，不用直陈式愈过去时"]
+        ],
+        "h": "monter",
+        "y": "不及物位移用法的 monter（au cinquième étage 无直宾）用 être 作助动词并与主语 elle 配合 → soit montée",
+        "g": "sp-aux-switch"
+      },
+      {
+        "s": "Je suis surpris qu'elle [ait monté] toutes ces caisses lourdes jusqu'au grenier toute seule.",
+        "z": "她一个人把这么多沉重的箱子都搬到了阁楼上，我真吃惊。",
+        "x": [
+          ["soit montée", "此处 monter 后带直接宾语 toutes ces caisses lourdes，须改用 avoir 作助动词而非 être"],
+          ["a monté", "主句 Je suis surpris que 表情感，从句须用虚拟式，不用直陈式 a monté"],
+          ["avait monté", "主句 Je suis surpris que 要求虚拟式，不用直陈式愈过去时"]
+        ],
+        "h": "monter",
+        "y": "双向动词 monter 带直接宾语 toutes ces caisses lourdes 时改用 avoir 作助动词 → ait monté",
+        "g": "sp-aux-switch"
+      },
+      {
+        "k": "f",
+        "s": "Je doute qu'elle {s'ait levée} avant six heures ce matin.",
+        "r": ["se soit levée"],
+        "z": "我怀疑她今天早上六点前根本没起床。",
+        "y": "代词式动词 se lever 在复合时态中以 être 作助动词，不用 avoir → se soit levée",
+        "g": "sp-aux-switch"
+      },
+      {
+        "k": "t",
+        "s": "Il est rare que ce visiteur [ait passé] moins de deux heures dans ce musée.",
+        "a": [],
+        "h": "passer（已度过）",
+        "z": "这位参观者在这座博物馆里待的时间很少短于两小时。",
+        "y": "passer 后带直接宾语 moins de deux heures（「度过时间」）改用 avoir 作助动词 → ait passé",
+        "g": "sp-aux-switch"
+      },
+      {
+        "s": "Je doute qu'il [ait sorti] les valises du coffre avant notre arrivée hier soir.",
+        "z": "我怀疑昨晚我们到达前他还没把行李箱从后备箱里拿出来。",
+        "x": [
+          ["soit sorti", "sortir 后带直接宾语 les valises，须改用 avoir 作助动词而非 être"],
+          ["a sorti", "主句 Je doute que 表怀疑，从句须用虚拟式，不用直陈式 a sorti"],
+          ["avait sorti", "主句 Je doute que 要求虚拟式，不用直陈式愈过去时 avait sorti"]
+        ],
+        "h": "sortir",
+        "y": "双向动词 sortir 带直接宾语 les valises 时改用 avoir 作助动词 → ait sorti",
+        "g": "sp-aux-switch"
+      },
+      {
+        "s": "Il est surprenant qu'elle [ait rentré] toutes les plantes du balcon avant la gelée d'hier.",
+        "z": "昨天上冻前她竟然把阳台上的植物全搬进屋了，真让人吃惊。",
+        "x": [
+          ["soit rentrée", "rentrer 后带直接宾语 toutes les plantes，须改用 avoir 作助动词而非 être"],
+          ["a rentré", "主句 Il est surprenant que 表情感评价，从句须用虚拟式，不用直陈式 a rentré"],
+          ["avait rentré", "主句 Il est surprenant que 要求虚拟式，不用直陈式愈过去时 avait rentré"]
+        ],
+        "h": "rentrer",
+        "y": "双向动词 rentrer 带直接宾语 toutes les plantes 时改用 avoir 作助动词 → ait rentré",
+        "g": "sp-aux-switch"
+      },
+      {
+        "k": "t",
+        "s": "Je suis étonné que les déménageurs [aient retourné] toute l'armoire sans rien casser.",
+        "a": [],
+        "h": "retourner（已翻转）",
+        "z": "搬家工人把整个衣柜都翻过来了却什么也没碰坏，我真惊讶。",
+        "y": "双向动词 retourner 带直接宾语 toute l'armoire 时改用 avoir 作助动词 → aient retourné",
+        "g": "sp-aux-switch"
+      },
+      {
+        "s": "Bien qu'elle [ait couru] jusqu'au quai hier matin, le train venait de partir.",
+        "z": "尽管她昨天上午一路跑到站台，火车还是刚刚开走了。",
+        "x": [
+          ["soit courue", "courir 不在约 17 个特定 être 助动词组内，复合时态须用 avoir 作助动词而非 être"],
+          ["a couru", "连词 Bien que 要求虚拟式，不用直陈式复合过去时 a couru"],
+          ["courait", "连词 Bien que 要求虚拟式，不用直陈式未完成过去时 courait"]
+        ],
+        "h": "courir",
+        "y": "并非所有表移动的动词都用 être：courir / marcher / grandir 等不在特定 être 组内，用 avoir → ait couru",
+        "g": "sp-aux-switch"
+      },
+      {
+        "s": "Je regrette que nous n'[ayons rencontré personne] dans les couloirs ce matin.",
+        "z": "很遗憾我们今天上午在走廊里一个人也没碰见。",
+        "x": [
+          ["ayons personne rencontré", "否定代词 personne 作直接宾语时置于过去分词 rencontré 之后，不插在助动词与分词之间"],
+          ["avons rencontré personne", "主句 Je regrette que 表情感，从句须用虚拟式，不用直陈式 avons"],
+          ["ayions rencontré personne", "avoir 的虚拟式 nous 形式为 ayons，y 后不加多余的 i"]
+        ],
+        "h": "rencontrer personne",
+        "y": "否定代词 personne 作宾语时放在过去分词之后（区别于位于助动词后、分词前的 pas / rien / jamais）→ n'ayons rencontré personne",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "s": "Il est étonnant qu'il n'[ait lu aucun] chapitre de ce roman avant l'examen.",
+        "z": "考试前他竟然连这部小说的一章都没读过，真令人吃惊。",
+        "x": [
+          ["ait aucun lu", "限定词 aucun 位于所限定的宾语名词 chapitre 前，整个宾语 aucun chapitre 放在过去分词 lu 之后，不把 aucun 插在助动词与过去分词之间"],
+          ["a lu aucun", "主句 Il est étonnant que 表情感评价，从句须用虚拟式，不用直陈式 a"],
+          ["avait lu aucun", "主句 Il est étonnant que 要求虚拟式，不用直陈式愈过去时 avait"]
+        ],
+        "h": "lire aucun",
+        "y": "ne … aucun 作宾语时，aucun 位于所限定的名词 chapitre 前，整个宾语 aucun chapitre 放在过去分词 lu 之后 → n'ait lu aucun chapitre",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "s": "C'est dommage que cet étudiant n'[ait répondu qu'à] deux questions sur cinq : les trois autres sont restées blanches.",
+        "z": "可惜这位学生在考试中五道题只答了两道：其余三道都交了白卷。",
+        "x": [
+          ["ait que répondu à", "限制结构 ne … que 中的 que 须紧挨被限定成分 à deux questions，位于过去分词 répondu 之后，不插在助动词与分词之间"],
+          ["a répondu qu'à", "主句 C'est dommage que 表达遗憾，从句须用虚拟式，不用直陈式 a"],
+          ["ait pas répondu qu'à", "ne … pas … que 表示「不只、不仅仅」，与主句 C'est dommage、后文 les trois autres sont restées blanches 及提示「仅答两道」相矛盾"]
+        ],
+        "h": "ne … que + répondre（仅答两道）",
+        "y": "限制结构 ne … que 的 que 紧贴被限定成分（à deux questions），放在过去分词之后 → n'ait répondu qu'à",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "s": "Je doute que tu [le lui aies] déjà expliqué avant la réunion d'hier.",
+        "z": "我怀疑你在昨天开会前就已经向他解释过了。",
+        "x": [
+          ["aies le lui", "该复合谓语自身的宾语代词 le lui 须放在虚拟式助动词 aies 之前，不能置于助动词后"],
+          ["le lui as", "主句 Je doute que 表怀疑，从句须用虚拟式，不用直陈式 as"],
+          ["lui le aies", "第三人称双宾语代词顺序是直宾 le 在前、间宾 lui 在后，不写作 lui le"]
+        ],
+        "h": "le lui + avoir",
+        "y": "复合时态中该复合谓语自身的宾语代词整体位于助动词前，且第三人称直宾 le 在间宾 lui 之前 → le lui aies",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "k": "t",
+        "s": "Je suis ravi qu'elle [s'en soit souvenue] malgré toutes ces années.",
+        "a": [],
+        "h": "se souvenir de（用 en 指代，已记住）",
+        "z": "过了这么多年她还记得这件事，我真高兴。",
+        "y": "自反代词与代词 en 按顺位排在助动词 soit 之前，固有代动词 se souvenir 与阴性主语 elle 配合 → s'en soit souvenue",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "k": "t",
+        "s": "Il est surprenant qu'ils [aient déjà quitté] la salle avant la conclusion.",
+        "a": [],
+        "h": "déjà + quitter",
+        "z": "他们在总结之前就已经离开会场，真让人意外。",
+        "y": "短副词 déjà 夹在虚拟式助动词 aient 与过去分词 quitté 之间 → aient déjà quitté",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "s": "Il est étonnant qu'elle [ne lui en ait jamais parlé] avant la réunion d'hier.",
+        "z": "昨天开会前她竟然从未向他提过这件事，真令人吃惊。",
+        "x": [
+          ["lui en n'ait jamais parlé", "否定词 ne 须位于宾语代词 lui en 和助动词 ait 之前，不能放在代词之后"],
+          ["ne lui en ait parlé jamais", "提示要求 ne … jamais，否定成分 jamais 须置于助动词 ait 之后、过去分词 parlé 之前，不放在分词后面"],
+          ["ne lui en a jamais parlé", "主句 Il est étonnant que 表达惊讶评价，从句须用虚拟式，不用直陈式 a"]
+        ],
+        "h": "ne … jamais + lui en + parler",
+        "y": "否定与宾语代词同现时：ne 在宾语代词 lui en 和助动词 ait 之前，jamais 在助动词之后、过去分词 parlé 之前 → ne lui en ait jamais parlé",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "s": "C'est dommage qu'il [n'ait plus pu le joindre] avant le départ du train hier soir.",
+        "z": "可惜昨晚火车发车前他再也没能联系上他。",
+        "x": [
+          ["ne l'ait plus pu joindre", "宾语代词 le 属于后面的不定式 joindre（并非复合谓语 ait pu 自身的宾语），须留在不定式前，写作 n'ait plus pu le joindre"],
+          ["n'ait pu plus le joindre", "提示要求 ne … plus，否定词 plus 须置于助动词 ait 之后、过去分词 pu 之前，不放在分词后面"],
+          ["n'a plus pu le joindre", "主句 C'est dommage que 表达遗憾，从句须用虚拟式，不用直陈式 a"]
+        ],
+        "h": "ne … plus + pouvoir le joindre",
+        "y": "ne 在助动词前，plus 在助动词后、过去分词前；从属不定式的宾语代词 le 留在不定式 joindre 前 → n'ait plus pu le joindre",
+        "g": "sp-neg-adv-pronoun"
+      },
+      {
+        "k": "t",
+        "s": "Madame Moreau, je suis ravi que vous [soyez venue] en personne à cette cérémonie.",
+        "a": [],
+        "h": "venir（已到场）",
+        "z": "莫罗女士，很高兴您亲自出席了这次仪式。",
+        "y": "尊称 vous 明确指代单数女性 Madame Moreau → 过去分词按实际性数配阴性单数 soyez venue",
+        "g": "sp-agreement"
+      },
+      {
+        "k": "t",
+        "s": "Mes chers amis, je suis heureux qu'on [soit arrivés] ensemble avant la pluie hier soir.",
+        "a": ["soit arrivé"],
+        "h": "arriver（昨晚到达，此处 on 指我们大家）",
+        "z": "亲爱的朋友们，真高兴昨晚我们在下雨前一起赶到了。",
+        "y": "说话人为阳性（heureux）且包含在 on 所指群体内（Mes chers amis），推荐按实际所指配阳性复数 soit arrivés（日常亦接受阳性单数 soit arrivé，不收阴性复数）",
+        "g": "sp-agreement"
+      },
+      {
+        "s": "Je doute que le comité [ait approuvé] toutes ces propositions hier soir.",
+        "z": "我怀疑委员会昨晚并未批准所有这些提案。",
+        "x": [
+          ["ait approuvées", "用 avoir 作助动词，直接宾语 toutes ces propositions 在动词之后，过去分词不配合"],
+          ["a approuvé", "主句 Je doute que 表怀疑，从句须用虚拟式，不用直陈式 a approuvé"],
+          ["ait approuvée", "直接宾语 toutes ces propositions 位于动词之后，avoir 的过去分词保持不变"]
+        ],
+        "h": "approuver",
+        "y": "avoir 的直接宾语 toutes ces propositions 在动词之后 → 过去分词不配合，写作 ait approuvé",
+        "g": "sp-agreement"
+      },
+      {
+        "s": "En général, il est rare qu'on [soit revenu] de ce voyage sans rapporter de souvenirs.",
+        "z": "通常来说，人们从这趟旅行回来很少不带纪念品。",
+        "x": [
+          ["soit revenus", "题干 En général 与提示标明 on 表泛指「人们」，不指特定复数群体，过去分词取阳性单数 revenu"],
+          ["soit revenue", "题干 En général 与提示标明 on 表泛指而非特定女性，过去分词取阳性单数 revenu"],
+          ["est revenu", "主句 il est rare que 表达评价，从句须用虚拟式，不用直陈式 est revenu"]
+        ],
+        "h": "revenir（泛指「人们、任何人」）",
+        "y": "代词 on 作泛指（「人们、任何人」）时，être 动词过去分词取阳性单数 → soit revenu",
+        "g": "sp-agreement"
+      },
+      {
+        "s": "Ses amies attendaient sa réponse : je doute qu'il leur [ait répondu] avant son départ hier soir.",
+        "z": "她的女性朋友们一直在等他的回复：我怀疑昨晚出发前他还没回复她们。",
+        "x": [
+          ["ait répondues", "代词 leur（répondre à ses amies）是间接宾语而非直接宾语，avoir 的过去分词不与间接宾语配合"],
+          ["ait répondus", "代词 leur 为间接宾语，avoir 过去分词保持不变，不加复数词尾 -s"],
+          ["a répondu", "主句 je doute que 表怀疑，从句须用虚拟式，不用直陈式 a répondu"]
+        ],
+        "h": "répondre（leur = à ses amies）",
+        "y": "前置的 leur 是间接宾语（répondre à qqn），区别于前置直接宾语 les → avoir 过去分词不配合，写作 ait répondu",
+        "g": "sp-agreement"
+      },
+      {
+        "s": "Voici les lettres de l'été dernier : je doute qu'elles se [les soient écrites] à la hâte.",
+        "z": "这就是去年夏天的那些信：我怀疑她们当时并非仓促写就。",
+        "x": [
+          ["les soient écrit", "se 为间接宾语，但另一直宾 les（指阴性复数 les lettres）前置到动词前，过去分词须配合写 écrites"],
+          ["les soient écrits", "前置直接宾语 les 指代阴性复数 les lettres，词尾应为 -es 而非 -s"],
+          ["les aient écrites", "代词式动词 s'écrire 在复合时态中以 être 作助动词，不用 avoir"]
+        ],
+        "h": "s'écrire（les = les lettres）",
+        "y": "s'écrire 中 se 是间宾，但另一直宾 les（les lettres）前置到动词前，过去分词与该前置直宾配合 → les soient écrites",
+        "g": "sp-agreement-pronominal"
+      },
+      {
+        "s": "Je regrette que les participantes se [soient rendu] compte de l'erreur trop tard.",
+        "z": "很遗憾女参与者们太晚才意识到这个错误。",
+        "x": [
+          ["soient rendues", "se rendre compte 中直接宾语 compte 在动词后，se 为间接宾语，过去分词 rendu 不配合"],
+          ["sont rendu", "主句 Je regrette que 表情感，从句须用虚拟式，不用直陈式 sont rendu"],
+          ["aient rendu", "代词式动词 se rendre compte 在复合时态中用 être 作助动词，不用 avoir"]
+        ],
+        "h": "se rendre compte",
+        "y": "se rendre compte 中 compte 为后置直接宾语，se 是间接宾语 → rendu 保持不变",
+        "g": "sp-agreement-pronominal"
+      },
+      {
+        "s": "Je suis surpris que les deux biches se [soient enfuies] dès le premier bruit.",
+        "z": "一有动静两头母鹿就逃走了，我真吃惊。",
+        "x": [
+          ["soient enfui", "s'enfuir 是固有代动词，过去分词须与阴性复数主语 les deux biches 配合写 enfuies"],
+          ["soient enfuis", "主语 les deux biches 为阴性复数，词尾应为 -es 而非 -s"],
+          ["sont enfuies", "主句 Je suis surpris que 表情感，从句须用虚拟式，不用直陈式 sont enfuies"]
+        ],
+        "h": "s'enfuir",
+        "y": "固有代动词 s'enfuir 的过去分词直接与主语性数配合 → soient enfuies",
+        "g": "sp-agreement-pronominal"
+      },
+      {
+        "s": "Des erreurs pareilles, je doute qu'il en [ait commis] autant en une seule journée.",
+        "z": "这类错误，我怀疑他在一天之内哪能犯这么多。",
+        "x": [
+          ["ait commises", "前置代词 en 在现代标准法语中不引起 avoir 过去分词配合，保持 commis"],
+          ["a commis", "主句 Je doute que 表怀疑，从句须用虚拟式，不用直陈式 a commis"],
+          ["ait commise", "前置代词 en 不引起过去分词配合，不加阴性词尾 -e"]
+        ],
+        "h": "commettre",
+        "y": "现代标准法语中前置代词 en 不引起 avoir 过去分词配合 → ait commis",
+        "g": "sp-agreement-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Ces portes anciennes, je regrette qu'il les {ait faites} repeindre sans l'accord de l'architecte.",
+        "r": ["ait fait"],
+        "h": "检查使役结构的过去分词配合：划线部分对吗？有错就改正",
+        "z": "这些老门，我很遗憾他没征得建筑师同意就让人重新刷了漆。",
+        "y": "使役结构 faire + 不定式中，即使有前置直宾 les，过去分词 fait 也保持不变 → ait fait",
+        "g": "sp-agreement-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Ces belles photos de Lisbonne, je doute qu'elle les en {ait rapportées} en une seule journée.",
+        "r": [],
+        "h": "判断含 en 与前置直宾的配合：划线部分对吗？有错就改正",
+        "z": "这些漂亮的里斯本照片，我怀疑她一天之内怎能从那儿拍回这么多。",
+        "y": "此处 en 仅表来源（de Lisbonne），句中另有前置直接宾语 les（photos），过去分词与 les 配合写 rapportées，读到能认，原句正确",
+        "g": "sp-agreement-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Il a accepté toutes les concessions possibles : c'est la seule réforme qu'il {ait vraiment pu} sans l'accord du conseil.",
+        "r": [],
+        "h": "判断省略不定式后的过去分词：划线部分对吗？有错就改正",
+        "z": "他接受了一切可能的让步：这是他在没有理事会同意的情况下唯一真正能推行的改革。",
+        "y": "情态动词 dû / pu / voulu 后省略不定式（faire / mener）时，前置直宾属于被省略的不定式，pu 保持不变，读到能认，原句正确",
+        "g": "sp-agreement-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Ces étudiantes méritantes, je suis ravi que la directrice les {ait laissé} présenter leur projet dès le matin.",
+        "r": [],
+        "h": "判断 laissé + 不定式的写法：划线部分对吗？有错就改正",
+        "z": "这些优秀的女学生，很高兴院长一早就让她们展示自己的项目。",
+        "y": "laissé + 不定式在 1990 年正字法建议不变（laissé），传统写法按施事配合（laissées），两种均接受，读到能认，原句正确",
+        "g": "sp-agreement-exceptions"
+      },
+      {
+        "s": "Je doute que toutes les invitations [aient été envoyées] avant le pont de mai.",
+        "z": "我怀疑所有请柬在五月小长假前是否已经全部寄出。",
+        "x": [
+          ["soient été envoyées", "提示要求被动结构，主语 toutes les invitations 后 être 自身须用 avoir 作助动词（aient été），不能写 soient été"],
+          ["aient été envoyé", "被动语态的实义过去分词须与阴性复数主语 toutes les invitations 配合写 envoyées"],
+          ["ont été envoyées", "主句 Je doute que 表怀疑，从句须用虚拟式，不用直陈式 ont été envoyées"]
+        ],
+        "h": "envoyer（被动）",
+        "y": "虚拟式过去时被动为 aient été + 实义过去分词，été 不变，envoyées 与阴性复数主语配合",
+        "g": "sp-passive"
+      },
+      {
+        "s": "C'est dommage que la directrice [soit partie] si brusquement hier soir avant la fin du dîner.",
+        "z": "真可惜院长昨晚晚宴还没结束就突然离开了。",
+        "x": [
+          ["ait été partie", "提示指明主动离开，partir 是主动位移不及物动词，复合时态直接用 être（soit partie），不是被动结构，不加 été"],
+          ["ait parti", "partir 属于以 être 为助动词的特定位移动词，不用 avoir 作助动词"],
+          ["est partie", "主句 C'est dommage que 表达遗憾，从句须用虚拟式，不用直陈式 est partie"]
+        ],
+        "h": "partir（主动离开）",
+        "y": "主动位移完成用 être 助动词 + 配合分词（soit partie），须与被动完成（ait été + 分词）区分，不写 ait été partie",
+        "g": "sp-passive"
+      },
+      {
+        "k": "f",
+        "s": "Il est regrettable que ces dossiers {soient été} égarés lors du déménagement.",
+        "r": ["aient été"],
+        "h": "检查被动结构的助动词：划线部分对吗？有错就改正",
+        "z": "真遗憾这些档案在搬家时遗失了。",
+        "y": "être 自身复合时态以 avoir 作助动词，被动虚拟式过去时应为 aient été（不说 *soient été）",
+        "g": "sp-passive"
+      },
+      {
+        "k": "x",
+        "q": "Le comité a reporté la séance d'hier.",
+        "h": "改成被动并接在 Nous regrettons que 之后：Nous regrettons que la séance d'hier…",
+        "a": [
+          "Nous regrettons que la séance d'hier ait été reportée par le comité.",
+          "Nous regrettons que la séance d'hier ait été reportée."
+        ],
+        "z": "我们对委员会推迟昨天的会议感到遗憾。",
+        "y": "regretter que + 被动虚拟式过去时：ait été + 与阴性单数 la séance 配合的 reportée",
+        "g": "sp-passive"
+      },
+      {
+        "s": "Je suis content [d'être venu] te voir hier soir malgré la pluie.",
+        "z": "我很高兴昨晚冒着雨来看你了。",
+        "x": [
+          ["que je sois venu", "主从句主语都是 je，按提示的规范书面语应改用 de + 不定式过去时，不重复 que 从句"],
+          ["de venir", "时间词 hier soir 表明动作已完成，须用不定式过去时 d'être venu 而非不定式现在时"],
+          ["d'avoir venu", "主句 Je suis content 后接属于 être 助动词组的 venir 的不定式过去时，须用 être 作助动词，不能写 d'avoir venu"]
+        ],
+        "h": "按规范书面语选择",
+        "y": "情感结构主从句同主语且动作先完成（hier soir）→ 规范改用 de + 不定式过去时 d'être venu",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "s": "Nadia regrette [d'être partie] si tôt sans saluer ses collègues.",
+        "z": "娜迪亚后悔那么早就走了，没跟同事们打招呼。",
+        "x": [
+          ["d'être parti", "不定式过去时中 partir 用 être 作助动词，过去分词须与主语 Nadia（阴性单数）配合写 partie"],
+          ["d'avoir partie", "partir 以 être 为助动词，不能用 avoir"],
+          ["d'être partis", "主语 Nadia 是阴性单数，分词词尾应为 -e 而非 -s"]
+        ],
+        "h": "partir",
+        "y": "同主语 regretter de + 不定式过去时；être 类动词的过去分词与逻辑主语 Nadia 配合 → d'être partie",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "s": "Elle a quitté le bureau [sans avoir prévenu] son responsable, ce qui a créé un malentendu.",
+        "z": "她没事先通知主管就离开了办公室，结果造成了一场误会。",
+        "x": [
+          ["sans qu'elle ait prévenu", "前后主语都是 elle，按提示的规范书面语用 sans + 不定式过去时，不重复主语"],
+          ["sans être prévenu", "后接直接宾语 son responsable 表明是主动意义「通知主管」，须用 avoir 作助动词，不用 être"],
+          ["sans avoir prévenue", "直接宾语 son responsable 在动词之后且为阳性，过去分词 prévenu 不配合"]
+        ],
+        "h": "按规范书面语选择",
+        "y": "sans 后主从句同主语且强调先完成 → sans + avoir + 过去分词（sans avoir prévenu）",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "s": "Il a signé ce contrat [avant d'avoir lu] toutes les annexes en petits caractères.",
+        "z": "他还没读完小字条款附录就把合同签了。",
+        "x": [
+          ["avant qu'il ait lu", "前后主语都是 il，按提示的规范书面语改用 avant de + 不定式过去时，不重复主语"],
+          ["avant avoir lu", "按提示的规范书面语，主语 Il 后接介词短语 avant de + 不定式过去时须保留 de（省音为 d'），不能省略写成 avant avoir lu"],
+          ["avant d'être lu", "后接直接宾语 toutes les annexes 表明是主动意义「读完附录」，用 avoir 作助动词，不用 être"]
+        ],
+        "h": "按规范书面语选择（lire）",
+        "y": "同主语先完成时，avant que 改用 avant de + 不定式过去时 → avant d'avoir lu",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "s": "[Quoiqu'elle ait déjà obtenu] deux prix internationaux, elle continue de travailler avec la même modestie.",
+        "z": "尽管她已经获得过两项国际大奖，她依然像从前一样谦逊地工作。",
+        "x": [
+          ["Quoiqu'avoir déjà obtenu", "让步连词 quoique 没有对应不定式结构，即使主从句同主语 elle 也不能接不定式"],
+          ["Quoique d'avoir déjà obtenu", "让步连词 quoique 不构成 quoique de + 不定式，同主语仍须保留从句"],
+          ["Quoiqu'elle a déjà obtenu", "让步连词 quoique 固定要求虚拟式，不能用直陈式助动词 a"]
+        ],
+        "h": "quoique + déjà + obtenir",
+        "y": "quoique 没有对应不定式结构，即使主从句同主语（elle / elle）仍须保留虚拟式过去时从句 → Quoiqu'elle ait déjà obtenu",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "s": "Je ne quitterai pas mon poste [jusqu'à ce que j'aie vérifié] chaque ligne de ce bilan.",
+        "z": "在把这份总结的每一行都核对完之前，我不会离开岗位。",
+        "x": [
+          ["jusqu'à ce qu'avoir vérifié", "连词 jusqu'à ce que 即使主从句同主语（je / je）也须接变位从句，不能接不定式"],
+          ["jusqu'à ce que d'avoir vérifié", "连词 jusqu'à ce que 后不能接 de + 不定式，须保留完整虚拟式从句"],
+          ["jusqu'à ce que j'aurai vérifié", "提示中的连词 jusqu'à ce que 固定接虚拟式，即使主句 Je ne quitterai pas 在将来，也不能用直陈式先将来时 j'aurai vérifié"]
+        ],
+        "h": "jusqu'à ce que + vérifier",
+        "y": "jusqu'à ce que 表时间终点时，即使同主语（je / je）仍保留虚拟式过去时从句 → jusqu'à ce que j'aie vérifié",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "k": "t",
+        "s": "Elle regrette [de ne pas avoir vérifié] l'horaire du dernier train hier soir.",
+        "a": ["de n'avoir pas vérifié"],
+        "h": "ne pas vérifier（同主语，昨晚未做）",
+        "z": "她后悔昨晚没有核对末班车的发车时间。",
+        "y": "同主语不定式过去时的否定：日常更推荐 de ne pas avoir vérifié，正式书面也接受 de n'avoir pas vérifié",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "k": "f",
+        "s": "Bien qu'il {avoir} déjà présenté ses excuses, il reste très inquiet pour la suite.",
+        "r": ["ait"],
+        "h": "检查同主语 bien que 后的动词形式：划线部分对吗？有错就改正",
+        "z": "尽管他已经道过歉了，他对接下来的事依然十分不安。",
+        "y": "bien que 没有对应不定式结构，即使主从句同主语（il / il）仍须保留虚拟式过去时从句 → ait présenté",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "k": "f",
+        "s": "Je suis content {que je sois venu} te féliciter hier.",
+        "r": ["d'être venu"],
+        "h": "按规范书面语判断（无对比强调）：划线部分对吗？有错就改正",
+        "z": "我很高兴昨天来向你祝贺了。",
+        "y": "常规同主语（无对比强调）时，情感表达后的先完成动作须改用 de + 不定式过去时 → d'être venu",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "k": "x",
+        "q": "Elle a oublié les clés chez elle. Elle le regrette.",
+        "h": "合并为同主语的一句：Elle regrette…",
+        "a": ["Elle regrette d'avoir oublié les clés chez elle."],
+        "z": "她后悔把钥匙忘在家里了。",
+        "y": "前后主语同为 elle 且动作先完成 → regretter de + 不定式过去时 d'avoir oublié",
+        "g": "sp-same-subject-inf"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman du XIXe siècle : « Elle craignait que la tempête {ne détruisît} les récoltes. »",
+        "r": [],
+        "h": "按古典文学语体辨认：划线部分正确吗？有错就改正",
+        "z": "十九世纪小说：「她担心暴风雨会毁掉庄稼。」",
+        "y": "détruisît 是文学虚拟式未完成过去时（配可选书面赘词 ne），当代写作 détruise，读到能认，原句正确",
+        "g": "sp-literary-tenses"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit classique : « Il s'étonnait qu'elle {fût partie} avant le lever du jour. »",
+        "r": [],
+        "h": "按古典文学语体辨认：划线部分正确吗？有错就改正",
+        "z": "古典叙事：「他惊讶于她在破晓前就已离去。」",
+        "y": "fût partie 是 être 类动词的文学虚拟式愈过去时，当代写作 soit partie，读到能认，原句正确",
+        "g": "sp-literary-tenses"
+      },
+      {
+        "s": "Dans le roman « Il doutait qu'elle eût compris son message », la forme « eût compris » équivaut en français courant à « [ait compris] ».",
+        "z": "在小说「Il doutait qu'elle eût compris son message」中，eût compris 在当代法语中相当于 ait compris。",
+        "x": [
+          ["a compris", "原句主句 Il doutait que 触发虚拟式，当代对应虚拟式过去时而非直陈式"],
+          ["avait compris", "原句主句 Il doutait que 触发虚拟式，当代替换不用直陈式愈过去时"],
+          ["comprenne", "原句 eût compris 为复合形式，表示先于主句完成，当代对应虚拟式过去时而非现在时"]
+        ],
+        "h": "辨认文学形式的当代替换",
+        "y": "文学虚拟式愈过去时 eût compris 在当代日常法语中直接由虚拟式过去时 ait compris 替代",
+        "g": "sp-literary-tenses"
+      },
+      {
+        "s": "Dans la phrase littéraire « S'il l'eût su plus tôt, il eût agi autrement », la forme « il eût agi » dans la principale correspond au sens de « il [aurait agi] ».",
+        "z": "在文学句「要是他早知道，他本会采取别的做法」中，主句里的 il eût agi 相当于 il aurait agi。",
+        "x": [
+          ["ait agi", "此处位于 S'il l'eût su 引导的假设主句，没有 que 虚拟式触发器，是条件式过去第二形式而非虚拟式过去时"],
+          ["a agi", "前句 S'il l'eût su 表达过去反事实条件，主句不是已发生的复合过去时"],
+          ["agit", "前句 S'il l'eût su 表达过去反事实假设，主句不用直陈式现在时"]
+        ],
+        "h": "辨认文学主句中 eût + 过去分词的语法意义",
+        "y": "eût + 过去分词既可是虚拟式愈过去时，也可在假设主句（无 que 触发）充当条件式过去第二形式（= aurait agi）",
+        "g": "sp-literary-tenses"
+      },
+      {
+        "s": "Il est regrettable que nous n'[ayons pas reçu] votre dossier avant la clôture d'hier.",
+        "z": "很遗憾我们在昨天截止前没有收到您的材料。",
+        "x": [
+          ["ayions pas reçu", "主语 nous 对应的 avoir 虚拟式现在时为 ayons，y 后不加多余的 i，不写作 *ayions"],
+          ["avons pas reçu", "主句 Il est regrettable que 表达遗憾评价，从句须用虚拟式，不用直陈式 avons"],
+          ["avions pas reçu", "主句 Il est regrettable que 要求从句用虚拟式，不用直陈式未完成过去时 avions"]
+        ],
+        "h": "ne pas recevoir",
+        "y": "avoir 虚拟式现在时的 nous 形式为 ayons（y 后不加多余的 i），否定词 pas 放在助动词与过去分词之间 → n'ayons pas reçu",
+        "g": "sp-formation"
+      }
+    ]
+  }
+}

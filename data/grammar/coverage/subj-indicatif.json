@@ -1,0 +1,1531 @@
+{
+  "point": "subj-indicatif",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "肯定看法动词+直陈" },
+    { "id": "F-02", "by": "fable", "text": "savoir/être sûr+直陈" },
+    { "id": "F-03", "by": "fable", "text": "il est évident que+直陈" },
+    { "id": "F-04", "by": "fable", "text": "陈述动词+直陈" },
+    { "id": "F-05", "by": "fable", "text": "原因连词+直陈" },
+    { "id": "F-06", "by": "fable", "text": "时间连词+直陈" },
+    { "id": "F-07", "by": "fable", "text": "对比连词+直陈" },
+    { "id": "F-08", "by": "fable", "text": "même si+直陈" },
+    { "id": "F-09", "by": "fable", "text": "si 条件句与间接疑问" },
+    { "id": "F-10", "by": "fable", "text": "au cas où+条件式" },
+    { "id": "F-11", "by": "fable", "text": "意愿命令+虚拟" },
+    { "id": "F-12", "by": "fable", "text": "必要+虚拟" },
+    { "id": "F-13", "by": "fable", "text": "情感+虚拟" },
+    { "id": "F-14", "by": "fable", "text": "douter que vs se douter que" },
+    { "id": "F-15", "by": "fable", "text": "attendre que 类" },
+    { "id": "F-16", "by": "fable", "text": "bien que/quoique+虚拟" },
+    { "id": "F-17", "by": "fable", "text": "目的连词" },
+    { "id": "F-18", "by": "fable", "text": "时间类虚拟连词" },
+    { "id": "F-19", "by": "fable", "text": "条件类虚拟连词" },
+    { "id": "F-20", "by": "fable", "text": "sans que+虚拟" },
+    { "id": "F-21", "by": "fable", "text": "de peur que 类" },
+    { "id": "F-22", "by": "fable", "text": "non que 类" },
+    { "id": "F-23", "by": "fable", "text": "à supposer que 类" },
+    { "id": "F-24", "by": "fable", "text": "le fait que 两种语式" },
+    { "id": "F-25", "by": "fable", "text": "句首 Que 从句" },
+    { "id": "F-26", "by": "fable", "text": "并列 et que 的语式" },
+    { "id": "F-27", "by": "fable", "text": "同主语意愿/情感改不定式" },
+    { "id": "F-28", "by": "fable", "text": "同主语连词改介词+不定式" },
+    { "id": "F-29", "by": "fable", "text": "bien que 无不定式与省略式" },
+    { "id": "F-30", "by": "fable", "text": "jusqu'à ce que 保留从句" },
+    { "id": "F-31", "by": "fable", "text": "penser/espérer 同主语两式" },
+    { "id": "F-32", "by": "fable", "text": "否定 penser/croire 的语式" },
+    { "id": "F-33", "by": "fable", "text": "倒装与 est-ce que 问句" },
+    { "id": "F-34", "by": "fable", "text": "ne pas être sûr que" },
+    { "id": "F-35", "by": "fable", "text": "否定 trouver que" },
+    { "id": "F-36", "by": "fable", "text": "ne pas douter que" },
+    { "id": "F-37", "by": "fable", "text": "nier/contester que" },
+    { "id": "F-38", "by": "fable", "text": "肯定 espérer 不限将来时" },
+    { "id": "F-39", "by": "fable", "text": "souhaiter que+虚拟" },
+    { "id": "F-40", "by": "fable", "text": "否定/疑问 espérer" },
+    { "id": "F-41", "by": "fable", "text": "il est probable que" },
+    { "id": "F-42", "by": "fable", "text": "il se peut que 类" },
+    { "id": "F-43", "by": "fable", "text": "peu probable/improbable" },
+    { "id": "F-44", "by": "fable", "text": "il me semble que 肯定与否定" },
+    { "id": "F-45", "by": "fable", "text": "il semble que 的语式" },
+    { "id": "F-46", "by": "fable", "text": "il paraît que vs il semble" },
+    { "id": "F-47", "by": "fable", "text": "après que 规范直陈" },
+    { "id": "F-48", "by": "fable", "text": "après que 时态配合" },
+    { "id": "F-49", "by": "fable", "text": "après que+虚拟读到能认" },
+    { "id": "F-50", "by": "fable", "text": "avant que+虚拟与赘词 ne" },
+    { "id": "F-51", "by": "fable", "text": "trouver que 表看法" },
+    { "id": "F-52", "by": "fable", "text": "trouver+评价形容词+que" },
+    { "id": "F-53", "by": "fable", "text": "评价无人称句" },
+    { "id": "F-54", "by": "fable", "text": "dire que 陈述 vs 命令" },
+    { "id": "F-55", "by": "fable", "text": "comprendre que 两义" },
+    { "id": "F-56", "by": "fable", "text": "admettre que 两义" },
+    { "id": "F-57", "by": "fable", "text": "supposer que vs Supposons que" },
+    { "id": "F-58", "by": "fable", "text": "entendre que 两义" },
+    { "id": "F-59", "by": "fable", "text": "过去主句后虚拟不退格" },
+    { "id": "F-60", "by": "fable", "text": "J'aimerais que+虚拟现在时" },
+    { "id": "F-61", "by": "fable", "text": "直陈从句配合、虚拟从句不配合" },
+    { "id": "F-62", "by": "fable", "text": "不确定存在的先行词" },
+    { "id": "F-63", "by": "fable", "text": "已确定存在的先行词" },
+    { "id": "F-64", "by": "fable", "text": "否定先行词" },
+    { "id": "F-65", "by": "fable", "text": "最高级/le seul" },
+    { "id": "F-66", "by": "fable", "text": "de sorte que 表结果" },
+    { "id": "F-67", "by": "fable", "text": "de sorte que 表目的" },
+    { "id": "F-68", "by": "fable", "text": "虚拟式未完成过去时辨认" },
+    { "id": "F-69", "by": "fable", "text": "虚拟式愈过去时辨认" },
+    { "id": "F-70", "by": "fable", "text": "文学形式的当代替换" },
+    { "id": "F-71", "by": "fable", "text": "连词后赘词 ne" },
+    { "id": "F-72", "by": "fable", "text": "恐惧类后赘词 ne" },
+    { "id": "F-73", "by": "fable", "text": "赘词 ne 不表否定" },
+    { "id": "F-74", "by": "fable", "text": "sans que 后的赘词 ne" },
+    { "id": "F-75", "by": "fable", "text": "malgré que 读到能认" },
+    { "id": "A-01", "by": "astra", "text": "陈述事实 vs 评价事实选式" },
+    { "id": "A-02", "by": "astra", "text": "否定看法：保留 vs 撤回断言" },
+    { "id": "A-03", "by": "astra", "text": "倒装 vs 语调提问的立场" },
+    { "id": "A-04", "by": "astra", "text": "怀疑 vs 否定怀疑" },
+    { "id": "A-05", "by": "astra", "text": "probable/possible 及低概率边界" },
+    { "id": "A-06", "by": "astra", "text": "semble 带人称 vs 不带人称" },
+    { "id": "A-07", "by": "astra", "text": "trouver 看法 vs 评价形容词" },
+    { "id": "A-08", "by": "astra", "text": "espérer 时间跨度 vs souhaiter 愿望" },
+    { "id": "A-09", "by": "astra", "text": "après que 规范产出与口语认读" },
+    { "id": "A-10", "by": "astra", "text": "avant 同指/异指与可选赘词" },
+    { "id": "A-11", "by": "astra", "text": "恐惧主句极性与赘词 ne" },
+    { "id": "A-12", "by": "astra", "text": "sans que 与否定主句的赘词分歧" },
+    { "id": "A-13", "by": "astra", "text": "赘词 vs 真否定的语义反转" },
+    { "id": "A-14", "by": "astra", "text": "寻找所需对象 vs 叙述已知对象" },
+    { "id": "A-15", "by": "astra", "text": "最高级主观评价 vs 客观排序" },
+    { "id": "A-16", "by": "astra", "text": "目的 vs 已成结果，de façon que 旧义" },
+    { "id": "A-17", "by": "astra", "text": "le fait que vs du seul fait que" },
+    { "id": "A-18", "by": "astra", "text": "同一支配下并列 vs si 后 et que" },
+    { "id": "A-19", "by": "astra", "text": "过去主句：现代选时 vs 文学退格" },
+    { "id": "A-20", "by": "astra", "text": "转告事实 vs 转达命令" },
+    { "id": "O-01", "by": "opus", "text": "tenir à ce que 类" },
+    { "id": "O-02", "by": "opus", "text": "tant que（只要）vs jusqu'à ce que" },
+    { "id": "O-03", "by": "opus", "text": "depuis que 类" },
+    { "id": "O-04", "by": "opus", "text": "si … et que 的语式" },
+    { "id": "O-05", "by": "opus", "text": "独立句 Qu'il entre ! / Pourvu que" },
+    { "id": "O-06", "by": "opus", "text": "qui que 类，quoi que ≠ quoique" },
+    { "id": "O-07", "by": "opus", "text": "无人称否定 il n'est pas certain que" },
+    { "id": "O-08", "by": "opus", "text": "直陈触发后可接条件式" },
+    { "id": "O-09", "by": "opus", "text": "bien que vs même si 语义边界" },
+    { "id": "O-10", "by": "opus", "text": "固定式 que je sache / Vive / Soit" }
+  ],
+  "items": [
+    {
+      "id": "si-ind-opinion-certain",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-ind-certain",
+      "claim": "肯定主句表达个人看法（penser / croire / trouver que）、确定认知（savoir / être sûr que）或客观确定无人称（il est évident que）时，que 从句用直陈式。",
+      "cue": "主句表达确定事实、个人看法或客观陈述",
+      "examples": [
+        "Je pense {k:qu'}il {v:a} raison.",
+        "Tout le monde sait {k:que} la situation {v:est} grave.",
+        "Elle est sûre {k:que} son frère {v:réussira} son examen.",
+        "Il est évident {k:qu'}elle {v:dit} la vérité.",
+        "Je crois {k:que} ce plan {v:est} solide et je trouve {k:qu'}il {v:convient} à tous."
+      ],
+      "drills": [
+        { "s": "Je pense qu'il a raison." },
+        { "s": "Il est évident qu'elle dit la vérité." },
+        { "s": "Elle est sûre que son frère réussira son examen." },
+        { "s": "Tout le monde sait que la situation est grave." },
+        { "s": "Il est évident que cette solution est la meilleure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "肯定看法与确定动词后接直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-01", "F-02", "F-03", "A-01"]
+    },
+    {
+      "id": "si-ind-declare-and-cond",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-ind-certain",
+      "claim": "客观陈述动词（déclarer / confirmer / affirmer que）后接直陈式；直陈式触发结构遇假设条件时也可接条件式。",
+      "cue": "直陈式触发结构后不限于单一时态，遇到假设条件时也可接条件式",
+      "examples": [
+        "Le rapport confirme {k:que} ce quartier {v:fait} face à une pénurie.",
+        "Je sais bien {k:que} ce projet {v:pourrait} réussir si nous avions plus de temps.",
+        "Mon collègue déclare {k:que} la réforme {v:est} en vigueur et affirme {k:qu'}elle {v:marche}."
+      ],
+      "drills": [
+        { "s": "Le rapport officiel confirme que ce quartier fait face à une pénurie de logements depuis trois ans." },
+        { "s": "Mon collègue déclare que la loi est déjà votée et affirme que cette réforme est en vigueur depuis janvier." },
+        { "s": "Je sais bien que ce chantier pourrait prendre du retard si la mairie réduisait le budget." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "陈述动词与直陈域中的条件式", "status": "unchecked" }
+      ],
+      "from": ["F-04", "O-08"]
+    },
+    {
+      "id": "si-ind-cause-time-contrast",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-ind-conjs",
+      "claim": "原因（parce que / puisque）、时间（pendant que / dès que / depuis que / tant que）与客观对比连词（alors que / tandis que）后接直陈式，区别于接虚拟式的 jusqu'à ce que。",
+      "cue": "表达已知原因、客观时间同步与延续、客观对比或事实让步的连词",
+      "examples": [
+        "{k:Puisque} tu {v:connais} bien la ville et {k:parce qu'}il {v:pleut}, c'est toi qui nous guideras en voiture.",
+        "{k:Pendant que} tu {v:fais} la cuisine, je mets la table, et {k:dès que} tout {v:sera} prêt, nous dînerons.",
+        "Elle aime le calme, {k:alors que} son frère {v:préfère} la ville, {k:tandis que} leurs parents {v:vivent} à la campagne.",
+        "{k:Tant que} tu {v:restes} ici et {k:depuis que} tu {v:travailles} avec nous, tout va mieux."
+      ],
+      "drills": [
+        { "s": "Puisque tu connais bien la ville, c'est toi qui nous guideras." },
+        { "s": "Pendant que tu fais la cuisine, je mets la table." },
+        { "s": "Dès que le contrat sera signé, nous lancerons les travaux." },
+        { "s": "Tant que le moteur fait ce bruit anormal, le mécanicien refuse de rendre la voiture." },
+        { "s": "Depuis que les travaux ont commencé en mars, le tramway ne dessert plus cette station." },
+        { "s": "Les deux sœurs se ressemblent beaucoup, alors que leurs goûts sont totalement opposés." },
+        { "s": "Nous reportons la sortie parce que les routes sont encore verglacées ce matin." },
+        { "s": "Le train régional dessert chaque village, tandis que le TGV va directement jusqu'à Lyon." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "原因、时间与对比连词接直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-05", "F-06", "F-07", "O-02", "O-03"]
+    },
+    {
+      "id": "si-ind-meme-si-si-aucas",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-ind-conjs",
+      "claim": "même si 接直陈式（与 bien que 语式相反）；条件 si 不接将来时或条件式，间接疑问 si 可接将来/条件；au cas où 规范接条件式。",
+      "cue": "引导条件句接直陈式",
+      "examples": [
+        "{k:Même s'}il {v:pleut} demain, nous maintiendrons la sortie.",
+        "{k:Si} tu {v:viens} samedi, dis-moi {k:si} ton frère {v:pourra} nous rejoindre.",
+        "Prends un manteau, {k:au cas où} il {v:ferait} froid ce soir."
+      ],
+      "drills": [
+        { "s": "Même si la salle est presque pleine ce soir, les organisateurs gardent quelques sièges libres." },
+        { "s": "Si tu viendras avec nous samedi matin, préviens-moi avant vendredi soir." },
+        { "s": "Je me demande si nos collègues pourront nous rejoindre demain soir." },
+        { "s": "Je laisse mes clés chez la gardienne, au cas où tu aurais besoin de passer demain matin." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Même si, si et au cas où", "topic": "même si、条件/疑问 si 与 au cas où", "status": "unchecked" }
+      ],
+      "from": ["F-08", "F-09", "F-10", "O-09"]
+    },
+    {
+      "id": "si-subj-will-need-emotion-doubt",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-subj-triggers",
+      "claim": "主句表达意愿命令、必要、情感或怀疑（douter que）时，que 从句必须用虚拟式。",
+      "cue": "主句表达意愿命令、必要、等待期待、情感或怀疑时",
+      "examples": [
+        "Je veux {k:que} tu {v:finisses} ce dossier avant midi.",
+        "{k:Il faut que} nous {v:partions} avant midi.",
+        "Nous sommes contents {k:que} vous {v:soyez} là.",
+        "Je doute {k:qu'}elle {v:dise} la vérité, mais je me doute {k:qu'}il {v:sait} déjà tout."
+      ],
+      "drills": [
+        { "s": "Il faut que nous partions avant midi." },
+        { "s": "Je doute qu'elle dise la vérité." },
+        { "s": "Nous sommes contents que vous soyez là." },
+        { "s": "Je souhaite que tout le monde soit à l'heure demain." },
+        { "s": "Il faut que nous fassions le point avant la réunion." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "意愿、必要、情感与怀疑动词接虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-11", "F-12", "F-13", "F-14", "A-04"]
+    },
+    {
+      "id": "si-subj-attendre-tenir-b2",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-subj-triggers",
+      "claim": "B2 高频期待与介词动词 attendre que、s'attendre à ce que、tenir à ce que、insister pour que、veiller à ce que 后接虚拟式。",
+      "cue": "期待与 B2 高频介词动词",
+      "examples": [
+        "J'attends {k:qu'}il {v:revienne} et je tiens {k:à ce qu'}il {v:sache} la décision.",
+        "Elle s'attend {k:à ce que} la réunion {v:prenne} du retard.",
+        "L'association insiste {k:pour que} la salle {v:soit} ouverte et veille {k:à ce que} chacun {v:puisse} entrer."
+      ],
+      "drills": [
+        { "s": "Le jury tient à ce que chaque candidat sache présenter son projet en cinq minutes." },
+        { "s": "Les habitants s'attendent à ce que la mairie prenne rapidement des mesures contre le bruit." },
+        { "s": "L'association insiste pour que la bibliothèque puisse rester ouverte le jeudi soir." },
+        { "s": "J'attends que le technicien vienne réparer la chaudière avant de relancer le chauffage." },
+        { "s": "Le chef de projet veille à ce que chaque équipe ait toutes les données avant l'audit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "s'attendre à ce que、tenir à ce que 与 insister pour que", "status": "unchecked" }
+      ],
+      "from": ["F-15", "O-01"]
+    },
+    {
+      "id": "si-subj-se-douter-ind",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "mood-subj-triggers",
+      "claim": "代词式 se douter que 表示「料到、猜到」而非怀疑，后接直陈式，读到能认。",
+      "cue": "注意辨析代词式 {k:se douter que}",
+      "examples": [
+        "Je doute {k:qu'}elle {v:dise} la vérité, mais je me doute {k:qu'}il {v:sait} déjà tout."
+      ],
+      "drills": [
+        { "s": "Je me doute bien que ce déménagement va vous demander beaucoup d'énergie ce mois-ci." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Douter et se douter", "topic": "douter que 与 se douter que 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-14", "A-04"]
+    },
+    {
+      "id": "si-subj-conjs-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-subj-conjs",
+      "claim": "让步（bien que / quoique）、目的（pour que / afin que）、时间（jusqu'à ce que / en attendant que）、限制条件（à condition que / pourvu que）与排除（sans que）连词固定接虚拟式。",
+      "cue": "引导让步、目的、特定时间参照、限制性条件、排除伴随",
+      "examples": [
+        "{k:Bien qu'}il {v:soit} tard et {k:quoique} la route {v:soit} longue, nous rentrons ce soir.",
+        "Je parle lentement {k:pour que} chacun {v:comprenne} et {k:afin que} vous {v:puissiez} noter l'essentiel.",
+        "Restez ici {k:en attendant que} la pluie {v:cesse} et {k:jusqu'à ce que} le bus {v:vienne}.",
+        "Nous sortirons {k:à condition qu'}il {v:fasse} beau et {k:pourvu que} le vent {v:soit} calme.",
+        "Elle est partie {k:sans que} nous {v:puissions} la saluer."
+      ],
+      "drills": [
+        { "s": "Bien qu'il soit malade, il est venu travailler." },
+        { "s": "Je parle lentement pour que tout le monde comprenne." },
+        { "s": "Il sortira à condition qu'il fasse beau." },
+        { "s": "Elle est partie sans que nous puissions lui dire au revoir." },
+        { "s": "Bien que le musée est gratuit, peu de gens le visitent." },
+        { "s": "Les syndicats continueront la grève jusqu'à ce que la direction fasse une proposition sérieuse." },
+        { "s": "Nous organiserons le concert dans la cour, pourvu qu'il fasse beau samedi soir." },
+        { "s": "Je vous envoie le plan afin que vous pouvez trouver l'entrée facilement." },
+        { "s": "Quoique ce quartier soit très calme le soir, les commerces y restent ouverts jusqu'à vingt heures." },
+        { "s": "Installez-vous dans le salon en attendant que le directeur puisse vous recevoir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定接虚拟式的核心连词", "status": "unchecked" }
+      ],
+      "from": ["F-16", "F-17", "F-18", "F-19", "F-20", "O-02", "O-09"],
+      "cross": {
+        "topic": "subjonctif-conjunctions",
+        "owner": { "point": "subjonctif", "rule": "subj-conjs" },
+        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+      }
+    },
+    {
+      "id": "si-subj-conjs-b2",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-subj-conjs",
+      "claim": "B2 书面连词 de peur que / de crainte que（担忧）、non que / ce n'est pas que（否定原因）及 à supposer que / en admettant que（假设）固定接虚拟式。",
+      "cue": "担忧 {k:de peur que}",
+      "examples": [
+        "Nous réservons tôt {k:de peur que} la salle ne {v:soit} complète et {k:de crainte qu'}il n'y {v:ait} plus de place.",
+        "Il hésite, {k:non qu'}il {v:ait} peur et {k:ce n'est pas qu'}il {v:veuille} reculer, mais par prudence.",
+        "{k:À supposer que} ce plan {v:échoue} ou {k:en admettant que} le budget {v:soit} réduit, quelle sera la suite ?"
+      ],
+      "drills": [
+        { "s": "Nous avons pris des billets coupe-file de peur que l'attente soit trop longue à l'entrée." },
+        { "s": "Elle a refusé la mutation, non qu'elle soit hostile au projet, mais pour des raisons familiales." },
+        { "s": "À supposer que la banque veuille financer la moitié des travaux, qui paiera le reste ?" },
+        { "s": "Le guide nous a fait partir à l'aube de crainte que le brouillard vienne couvrir le sentier." },
+        { "s": "Ce n'est pas que cette proposition soit mauvaise, mais son coût dépasse notre budget annuel." },
+        { "s": "En admettant que le comité fasse une exception cette fois, la règle générale reste inchangée." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de peur que、non que 与 à supposer que", "status": "unchecked" }
+      ],
+      "from": ["F-21", "F-22", "F-23"]
+    },
+    {
+      "id": "si-same-subj-inf-must",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-same-subject",
+      "claim": "前后主语相同时，意愿、情感主句及成对连词（avant de / pour / sans 等）在规范书面语中须改用不定式，不重复 que 从句。",
+      "cue": "意愿、情感主句及多数成对连词在规范书面语中必须改用不定式",
+      "examples": [
+        "J'ai tout vérifié {k:avant de} {v:partir} et je travaille {k:pour} {v:réussir} {k:sans} {v:perdre} de temps.",
+        "Je veux {v:partir} tôt, mais je suis content {p:d'}{v:être} ici avec vous."
+      ],
+      "wrong": [
+        "Je voudrais que je parte plus tôt ce soir."
+      ],
+      "drills": [
+        { "s": "Je suis content d'être là." },
+        { "s": "J'ai tout vérifié avant de partir." },
+        { "s": "Je ferme les fenêtres. Ensuite, je pars." },
+        { "s": "Elle travaille le soir. Elle veut payer ses études." },
+        { "s": "Je voudrais que je parte plus tôt ce soir." },
+        { "s": "Il a ouvert la fenêtre pour que nous puissions respirer." },
+        { "s": "Je suis content d'être ici avec vous ce soir." },
+        { "s": "Il a traversé toute la salle sans saluer ses anciens collègues." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同主语改用不定式替代虚拟式从句", "status": "unchecked" }
+      ],
+      "from": ["F-27", "F-28", "A-10"],
+      "cross": {
+        "topic": "same-subject-infinitive",
+        "owner": { "point": "subjonctif", "rule": "subj-same-subject" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-same-subject" },
+          { "point": "subj-indicatif", "rule": "mood-same-subject" }
+        ]
+      }
+    },
+    {
+      "id": "si-same-subj-bien-jusqua",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mood-same-subject",
+      "claim": "bien que / quoique 没有对应不定式结构，jusqu'à ce que 表时间终点同主语也保留虚拟式从句。",
+      "cue": "没有对应不定式结构，同主语仍保留虚拟式从句",
+      "examples": [
+        "{k:Bien qu'}il {v:soit} fatigué et {k:quoiqu'}il {v:ait} peu dormi, il continue à travailler.",
+        "Je resterai ici {k:jusqu'à ce que} je {v:finisse} ce travail."
+      ],
+      "drills": [
+        { "s": "Bien qu'il ait très peu dormi la nuit dernière, il a assuré toute la présentation." },
+        { "s": "Je resterai au bureau jusqu'à ce que je finisse de relire tout ce rapport." },
+        { "s": "Quoiqu'elle soit déjà très occupée cette semaine, elle accepte d'animer l'atelier." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Bien que et jusqu'à ce que", "topic": "无不定式对应的让步与终点连词", "status": "unchecked" }
+      ],
+      "from": ["F-29", "F-30"]
+    },
+    {
+      "id": "si-same-subj-bien-ellipsis",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-same-subject",
+      "claim": "bien que / quoique 同主语且从句动词为 être 时，书面可省略主语与 être 直接接形容词或分词（bien que fatiguée），读到能认。",
+      "cue": "书面亦可省略主语与 être",
+      "examples": [
+        "{k:Bien que} très fatiguée, Claire a salué tous ses collègues.",
+        "{k:Quoique} surpris par cette nouvelle, Marc a gardé son calme."
+      ],
+      "drills": [
+        { "s": "Bien que très fatiguée après ce long trajet, Claire a tenu à saluer tous les invités." },
+        { "s": "Quoique surpris par cette annonce soudaine, le directeur a répondu avec calme." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien que 后的省略结构", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "si-same-subj-penser-esperer",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mood-same-subject",
+      "claim": "penser、espérer 同主语时不定式（更自然）与 que 从句两式皆可，均不判错。",
+      "cue": "同主语时不定式（日常更自然）与 que 从句皆可",
+      "examples": [
+        "J'espère {v:réussir} et je pense {k:que} je {v:pourrai} vous aider."
+      ],
+      "drills": [
+        { "s": "J'espère pouvoir terminer cet article avant la fin de la semaine." },
+        { "s": "Je pense que je pourrai terminer cet article avant la fin de la semaine." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "看法与预期动词同主语两式并存", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "si-neg-opinion-penser-croire",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-neg-inv-opinion",
+      "claim": "否定看法动词（ne pas penser / croire que）撤回或悬置断言时推荐用虚拟式，保留事实断言时直陈式同样成立。",
+      "cue": "撤回或悬置断言时推荐用虚拟式（更稳妥）",
+      "examples": [
+        "Je {k:ne} pense {k:pas} qu'il {v:ait} raison, mais il {k:ne} croit {k:pas} que cette erreur {v:est} grave."
+      ],
+      "drills": [
+        { "s": "Je ne pense pas qu'il ait raison." },
+        { "s": "Je ne crois pas qu'il sache nager." },
+        { "s": "Je pense que ce projet est réaliste." },
+        { "s": "Je crois qu'elle a compris." },
+        { "s": "Je ne crois pas qu'il sache la vérité." },
+        { "s": "Je pense que c'est vrai." },
+        { "s": "Je ne pense pas que ce calendrier puisse convenir à toute l'équipe ce trimestre." },
+        { "s": "Il ne pense pas que cette erreur est si grave : il la tient pour bénigne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定看法动词后的语式选择", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-02"],
+      "cross": {
+        "topic": "opinion-verbs-mood",
+        "owner": { "point": "subj-indicatif", "rule": "mood-neg-inv-opinion" },
+        "peers": [{ "point": "subjonctif", "rule": "subj-vs-esperer-penser" }]
+      }
+    },
+    {
+      "id": "si-neg-opinion-sur-trouver-impers",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-neg-inv-opinion",
+      "claim": "ne pas être sûr / certain que、否定 trouver que 及无人称 il n'est pas certain que 悬置断言时推荐用虚拟式，保留事实时直陈式也可。",
+      "cue": "以及无人称 il n'est pas certain / sûr",
+      "examples": [
+        "Je {k:ne} suis {k:pas} sûr qu'elle {v:puisse} venir, mais il {k:n'}est {k:pas} sûr qu'elle {v:a} vraiment refusé.",
+        "Je {k:ne} trouve {k:pas} que ce texte {v:soit} clair, mais Paul {k:ne} trouve {k:pas} que l'erreur {v:est} grave.",
+        "Il {k:n'}est {k:pas} certain {k:que} la salle {v:puisse} ouvrir demain, mais il {k:n'}est {k:pas} certain {k:que} le concert {v:sera} annulé."
+      ],
+      "drills": [
+        { "s": "Je ne suis pas certaine que le vol soit maintenu malgré ce brouillard." },
+        { "s": "Je ne trouve pas que cette explication soit très convaincante." },
+        { "s": "Il n'est pas certain que la salle puisse accueillir plus de deux cents personnes." },
+        { "s": "Comparez « Je ne suis pas sûr qu'elle vienne » et « Je ne suis pas sûr qu'elle viendra » : dans la seconde phrase, le locuteur envisage davantage sa venue comme une possibilité réelle." },
+        { "s": "Luc ne trouve pas que cette erreur est grave : pour lui, elle n'a aucune conséquence réelle." },
+        { "s": "Il n'est pas certain que le concert sera annulé : la météo annonce déjà une éclaircie pour ce soir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne pas être sûr / trouver / il n'est pas certain que", "status": "unchecked" }
+      ],
+      "from": ["F-34", "F-35", "A-02", "O-07"]
+    },
+    {
+      "id": "si-inv-vs-estceque-question",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-neg-inv-opinion",
+      "claim": "看法动词主谓倒装疑问（Crois-tu que… ?）悬置立场时推荐虚拟式（亦见直陈），而 est-ce que 与语调提问多保留直陈式。",
+      "cue": "或主谓倒装疑问句中，按说话人是否保留肯定断言来选式",
+      "examples": [
+        "Crois-tu {k:qu'}il {v:vienne} ce soir ?",
+        "{k:Est-ce que} tu penses {k:que} ce plan {v:va} marcher ? Tu crois {k:qu'}il {v:réussira} ?"
+      ],
+      "drills": [
+        { "s": "Crois-tu qu'il vienne ce soir ?" },
+        { "s": "Est-ce que tu penses que cette réforme va améliorer les transports en commun ?" },
+        { "s": "Tu crois que ce train va arriver à l'heure malgré la neige ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "倒装疑问与 est-ce que 问句后的语式", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-03"]
+    },
+    {
+      "id": "si-ne-pas-douter-que",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "mood-neg-inv-opinion",
+      "claim": "ne pas douter que 传统规范接虚拟式，强调确凿事实时直陈式也常见，两式均不判错，读到能认。",
+      "cue": "传统规范仍接虚拟式，强调确凿事实时直陈式也常见",
+      "examples": [
+        "Je {k:ne} doute {k:pas} qu'il {v:soit} sincère, et je {k:ne} doute {k:pas} qu'il {v:viendra}."
+      ],
+      "drills": [
+        { "s": "Je ne doute pas qu'elle sache mener cette négociation avec sérieux." },
+        { "s": "Je ne doute pas qu'il viendra nous prêter main-forte demain matin." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Ne pas douter que", "topic": "ne pas douter que 两式并存", "status": "unchecked" }
+      ],
+      "from": ["F-36", "A-04"]
+    },
+    {
+      "id": "si-nier-contester-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-neg-inv-opinion",
+      "claim": "本身含否定意义的 nier que、contester que 在肯定主句中直接否认事实，须接虚拟式。",
+      "cue": "本身含否定意义的 {k:nier que}",
+      "examples": [
+        "Il nie {k:que} son équipe {v:ait} commis cette faute et conteste {k:que} ce bilan {v:soit} exact."
+      ],
+      "drills": [
+        { "s": "Le porte-parole nie formellement que son service ait transmis ces documents à la presse." },
+        { "s": "Le syndicat conteste que cette mesure puisse réduire réellement le temps d'attente aux guichets." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nier que 与 contester que 接虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "si-esperer-ind-all-tenses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-esperer-souhaiter",
+      "claim": "肯定句的 espérer que 接直陈式，且不限于简单将来时，可按时间轴自由使用现在时、过去时或将来时。",
+      "cue": "表达积极预期，接直陈式，且不限于简单将来时",
+      "examples": [
+        "J'espère {k:qu'}il {v:viendra} samedi.",
+        "J'espère {k:que} tu {v:vas} mieux et {k:que} ton voyage s'{v:est} bien passé."
+      ],
+      "drills": [
+        { "s": "J'espère que tu viendras à ma fête." },
+        { "s": "J'espère qu'il fera beau ce week-end." },
+        { "s": "J'espère que vous pourrez venir à notre mariage." },
+        { "s": "J'espère vraiment que ton séjour à Lyon s'est bien passé la semaine dernière." },
+        { "s": "J'espère que tu vas mieux aujourd'hui après ta grippe." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Espérer", "topic": "肯定 espérer que 接直陈式各时态", "status": "unchecked" }
+      ],
+      "from": ["F-38", "A-08"]
+    },
+    {
+      "id": "si-souhaiter-subj-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-esperer-souhaiter",
+      "claim": "souhaiter que 表达主观愿望，固定接虚拟式，不能类推 espérer 接直陈式将来时。",
+      "cue": "表达主观愿望，固定接虚拟式",
+      "examples": [
+        "Je souhaite {k:que} tu {v:réussisses} ton entretien."
+      ],
+      "wrong": [
+        "Je souhaite qu'il viendra demain."
+      ],
+      "drills": [
+        { "s": "Je souhaite que tu réussisses ton entretien." },
+        { "s": "Je souhaite qu'il fera beau pour ton mariage." },
+        { "s": "Je souhaite que tu réussiras ton examen." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "souhaiter que 与 espérer que 语式对比", "status": "unchecked" }
+      ],
+      "from": ["F-39", "A-08"]
+    },
+    {
+      "id": "si-esperer-neg-interrog",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mood-esperer-souhaiter",
+      "claim": "espérer que 用于否定或疑问句时表怀疑保留用虚拟式更稳妥，直陈式依然可用。",
+      "cue": "只有当 espérer 用于否定句或疑问句时",
+      "examples": [
+        "N'espérez pas {k:que} ce compromis {v:puisse} plaire à tous.",
+        "Espérez-vous vraiment {k:que} cette mesure {v:suffise} à régler la crise ?"
+      ],
+      "drills": [
+        { "s": "N'espérez pas que ce compromis puisse satisfaire tout le monde du premier coup." },
+        { "s": "Espérez-vous vraiment que cette mesure suffise à régler toute la crise ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定与疑问句中 espérer que 的语式", "status": "unchecked" }
+      ],
+      "from": ["F-40", "A-08"]
+    },
+    {
+      "id": "si-probable-ind-low-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-probable-possible",
+      "claim": "肯定句 il est probable que 接直陈式；低概率 il est peu probable que 与 il est improbable que 必须接虚拟式。",
+      "cue": "肯定句 {k:il est probable que}",
+      "examples": [
+        "{k:Il est probable qu'}il {v:pleuvra} demain.",
+        "{k:Il est peu probable qu'}il {v:vienne} et {k:il est improbable que} le vote {v:ait} lieu aujourd'hui."
+      ],
+      "drills": [
+        { "s": "Il est probable que le gouvernement fera des concessions." },
+        { "s": "Il est probable qu'elle a déjà reçu ma lettre." },
+        { "s": "Il est probable que le vol sera retardé à cause de la neige." },
+        { "s": "Il est probable qu'il pleuvra demain." },
+        { "s": "Il est probable que le train aura du retard ce soir." },
+        { "s": "Il est peu probable qu'il vienne ce soir." },
+        { "s": "Il est tout à fait improbable que ce décret soit voté avant la fin du mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est probable que 与 peu probable / improbable que", "status": "unchecked" }
+      ],
+      "from": ["F-41", "F-43", "A-05"],
+      "cross": {
+        "topic": "probable-possible-mood",
+        "owner": { "point": "subj-indicatif", "rule": "mood-probable-possible" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-probable-vs-possible" }]
+      }
+    },
+    {
+      "id": "si-possible-il-se-peut-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-probable-possible",
+      "claim": "il est possible que、il se peut que、il est impossible que 表示可能性与不确定性，必须接虚拟式，不能套用直陈式将来时。",
+      "cue": "与低概率",
+      "examples": [
+        "{k:Il est possible qu'}il {v:pleuve}, {k:il se peut que} le vol {v:soit} retardé, et {k:il est impossible qu'}on {v:parte} à l'heure."
+      ],
+      "wrong": [
+        "Il est possible qu'il viendra ce soir."
+      ],
+      "drills": [
+        { "s": "Il est possible que la réunion soit annulée." },
+        { "s": "Il est possible que nous prenions un peu de retard." },
+        { "s": "Il est possible qu'il pleuvra demain." },
+        { "s": "Il est possible que le vol soit retardé à cause de la neige." },
+        { "s": "Il se peut que les négociations prennent plus de temps que prévu cette semaine." },
+        { "s": "Il est impossible que ce train puisse arriver avant minuit vu l'ampleur de la panne." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il est possible que 与 il se peut que", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-05"],
+      "cross": {
+        "topic": "probable-possible",
+        "owner": { "point": "subj-indicatif", "rule": "mood-probable-possible" },
+        "peers": [
+          { "point": "modaux", "rule": "il-se-peut-que" },
+          { "point": "subjonctif", "rule": "subj-triggers-doubt" }
+        ]
+      }
+    },
+    {
+      "id": "si-probable-neg-inv-pref",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mood-probable-possible",
+      "claim": "否定或疑问形式的 il n'est pas probable que、Est-il probable que 推荐接虚拟式，视作事实断言时亦可用直陈式。",
+      "cue": "否定或疑问形式的 il n'est pas probable que",
+      "examples": [
+        "{k:Est-il probable que} ce projet {v:aboutisse} avant l'été ?",
+        "{k:Il n'est pas probable que} le chantier {v:soit} achevé avant l'automne."
+      ],
+      "drills": [
+        { "s": "Est-il vraiment probable que le projet aboutisse avant l'été ?" },
+        { "s": "Il n'est pas probable que ce chantier soit achevé avant la rentrée de septembre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定与疑问 probable 的语式", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-05"]
+    },
+    {
+      "id": "si-il-me-semble-parait-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-probable-possible",
+      "claim": "带间接宾语的 il me semble que 肯定接直陈式、否定接虚拟式；表听说的 il paraît que 接直陈式。",
+      "cue": "带间接宾语的 {k:il me semble que}",
+      "examples": [
+        "{k:Il me semble qu'}il {v:a} raison, mais {k:il ne me semble pas qu'}elle {v:soit} prête.",
+        "{k:Il paraît que} la mairie {v:va} rénover cette place."
+      ],
+      "wrong": [
+        "Il me semble qu'il soit fatigué."
+      ],
+      "drills": [
+        { "s": "Il me semble que ce projet est trop ambitieux." },
+        { "s": "Il ne me semble pas que cette proposition soit adaptée aux besoins des quartiers périphériques." },
+        { "s": "D'après les journaux locaux, il paraît que la mairie va rénover toute la place dès cet automne." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Il semble que et il me semble que", "topic": "il me semble que 与 il paraît que", "status": "unchecked" }
+      ],
+      "from": ["F-44", "F-46", "A-06"]
+    },
+    {
+      "id": "si-il-semble-bare-subj-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-probable-possible",
+      "claim": "不带间接宾语的 il semble que 推荐接虚拟式（更稳妥）。",
+      "cue": "不带间接宾语的 {k:il semble que} 推荐接虚拟式",
+      "examples": [
+        "{k:Il semble qu'}elle {v:soit} indécise, mais {k:il semble bien qu'}il {v:a} raison."
+      ],
+      "drills": [
+        { "s": "À première vue, il semble que cette méthode soit efficace pour réduire les délais." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不带间接宾语的 il semble que 接虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-45", "A-06"]
+    },
+    {
+      "id": "si-il-semble-bare-ind-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-probable-possible",
+      "claim": "不带间接宾语的 il semble (bien) que 在将内容视为事实时也可见直陈式，读到能认。",
+      "cue": "将内容当事实陈述时也可见直陈式，读到能认",
+      "examples": [
+        "{k:Il semble qu'}elle {v:soit} indécise, mais {k:il semble bien qu'}il {v:a} raison."
+      ],
+      "drills": [
+        { "s": "Dans ce compte rendu, il semble bien que l'auteur a raison sur ce point." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il semble que 后接直陈式变体", "status": "unchecked" }
+      ],
+      "from": ["F-45", "A-06"]
+    },
+    {
+      "id": "si-apres-que-normative-ind",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-apres-avant-que",
+      "claim": "après que 表示先于主句已发生的动作，规范书面语与考试必须接直陈式，并按主句配合复合过去、愈过去或先将来时。",
+      "cue": "规范书面语与各类法语考试必须接直陈式",
+      "examples": [
+        "{k:Après qu'}il {v:est parti}, nous avons rangé la salle.",
+        "{k:Après que} tu {v:auras signé} le contrat, nous t'enverrons les clés.",
+        "Chaque soir, {k:après que} les élèves {v:étaient partis}, le gardien fermait la cour."
+      ],
+      "drills": [
+        { "s": "Après qu'il est parti, nous avons rangé la salle." },
+        { "s": "Après que les invités soient partis, nous avons fait la vaisselle." },
+        { "s": "Je vous appellerai après que le médecin aura rendu son diagnostic." },
+        { "s": "Après que tu auras signé le contrat, nous t'enverrons les clés." },
+        { "s": "Après que vous soyez rentrés, nous dînerons." },
+        { "s": "À l'examen écrit, on attend : « Chaque soir, après que les élèves étaient partis, le gardien fermait la cour. »" }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dire, ne pas dire : Après que", "topic": "après que 规范接直陈式与时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-47", "F-48", "A-09"],
+      "cross": {
+        "topic": "apres-que-indicatif",
+        "owner": { "point": "anteriorite", "rule": "ant-apres-que-ind" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-apres-que" },
+          { "point": "subj-indicatif", "rule": "mood-apres-avant-que" }
+        ]
+      }
+    },
+    {
+      "id": "si-apres-que-spoken-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-apres-avant-que",
+      "claim": "当代口语中 après que 后常听见虚拟式，读到能认即可，不应简单判错。",
+      "cue": "当代口语受 avant que 类推常听见 après que 后接虚拟式",
+      "examples": [
+        "À l'oral : « On s'est revus {k:après qu'}il {v:soit rentré}. »"
+      ],
+      "drills": [
+        { "s": "À l'oral, un collègue dit : « On s'est revus après qu'il soit rentré de Marseille. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "après que 后接虚拟式的口语演变", "status": "unchecked" }
+      ],
+      "from": ["F-49", "A-09"]
+    },
+    {
+      "id": "si-avant-que-subj-ne",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-apres-avant-que",
+      "claim": "avant que 表示尚未发生的时间参照，必须接虚拟式（书面可加可选赘词 ne，省略完全正确）。",
+      "cue": "表示尚未发生的时间参照，必须接虚拟式",
+      "examples": [
+        "{k:Avant que} tu {v:partes}, écoute-moi une minute."
+      ],
+      "drills": [
+        { "s": "Avant que tu partes, j'ai quelque chose à te dire." },
+        { "s": "Rentre avant qu'il fasse nuit." },
+        { "s": "Nous dînerons, puis il partira." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Avant que", "topic": "avant que 接虚拟式与可选赘词 ne", "status": "unchecked" }
+      ],
+      "from": ["F-50", "A-10"]
+    },
+    {
+      "id": "si-trouver-opinion-ind",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-trouver-eval",
+      "claim": "肯定句 trouver que 直接接从句表达个人看法，后接直陈式。",
+      "cue": "表达个人看法，接直陈式",
+      "examples": [
+        "Je trouve {k:que} ce film {v:est} trop long."
+      ],
+      "drills": [
+        { "s": "Je trouve que ce film est trop long." },
+        { "s": "Je trouve qu'il est un peu fatigué ces temps-ci." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "trouver que 表看法接直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-51", "A-07"]
+    },
+    {
+      "id": "si-trouver-eval-adj-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-trouver-eval",
+      "claim": "trouver + 评价形容词 + que 与评价性无人称句（il est normal / essentiel / dommage que）对事实作价值评判，须接虚拟式。",
+      "cue": "一旦中间加上评价形容词",
+      "examples": [
+        "Je trouve normal {k:qu'}il {v:soit} fatigué après ce voyage.",
+        "{k:Il est essentiel que} chaque participant {v:puisse} s'exprimer."
+      ],
+      "wrong": [
+        "Je trouve normal qu'il est fatigué après ce voyage."
+      ],
+      "drills": [
+        { "s": "Je trouve normal qu'il soit fatigué après ce voyage." },
+        { "s": "C'est dommage que tu ne puisses pas venir." },
+        { "s": "Il est normal que les clients sont mécontents après une telle panne." },
+        { "s": "Je trouve inadmissible que l'entreprise fasse travailler ses employés le dimanche sans compensation." },
+        { "s": "Je trouve normal qu'il soit fatigué après un tel voyage." },
+        { "s": "Il est essentiel que chaque participant puisse s'exprimer librement lors du forum." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "trouver + 评价形容词 + que 与评价无人称句", "status": "unchecked" }
+      ],
+      "from": ["F-52", "F-53", "A-01", "A-07"],
+      "cross": {
+        "topic": "mood-trouver-eval",
+        "owner": { "point": "subj-indicatif", "rule": "mood-trouver-eval" },
+        "peers": [{ "point": "subjonctif", "rule": "subj-triggers-emotion" }]
+      }
+    },
+    {
+      "id": "si-dual-dire-entendre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-dual-meaning",
+      "claim": "dire / écrire que 接直陈式表转告事实、接虚拟式表转达命令；entendre que 接直陈式表听见、接虚拟式表要求打算。",
+      "cue": "接直陈式是「陈述转告事实」，接虚拟式是「要求命令」",
+      "examples": [
+        "Il m'a dit {k:qu'}il {v:était} malade, mais dis-lui {k:qu'}il {v:vienne} demain.",
+        "J'entends {k:que} les voisins {v:font} des travaux, mais la directrice entend {k:que} la règle {v:soit} suivie.",
+        "Il m'a écrit {k:qu'}il {v:arrivait} lundi, mais écris-lui {k:qu'}il {v:vienne} dès dimanche."
+      ],
+      "drills": [
+        { "s": "Dis-lui qu'il vienne me voir tout de suite, sinon il aura des ennuis." },
+        { "s": "Dites-leur qu'ils fassent moins de bruit, le bébé dort." },
+        { "s": "Dis-lui qu'il vienne me voir demain matin." },
+        { "s": "Hier soir, le médecin nous a dit que le patient avait bien réagi au traitement la veille." },
+        { "s": "Écris-lui immédiatement qu'il prenne le train de huit heures, sinon il manquera l'entretien." },
+        { "s": "Dans son courriel de ce matin, mon collègue m'écrit qu'il est actuellement retenu à Marseille pour une mission." },
+        { "s": "À travers la cloison, j'entends que nos voisins font encore des travaux ce matin." },
+        { "s": "La présidente entend que ce règlement soit appliqué sans exception dès demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dire que 与 entendre que 随语式变义", "status": "unchecked" }
+      ],
+      "from": ["F-54", "F-58", "A-20"]
+    },
+    {
+      "id": "si-dual-comprendre-admettre-supposer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-dual-meaning",
+      "claim": "comprendre / admettre / supposer que 接直陈式表事实认知、承认或推测，接虚拟式表体谅理解、接受或姑且假设。",
+      "cue": "接直陈式是「明白事实」，接虚拟式是「体谅、觉得可以理解」",
+      "examples": [
+        "Au ton de sa voix, j'ai compris {k:qu'}elle {v:était} fâchée, et je comprends {k:que} tu {v:sois} déçu.",
+        "J'admets {k:que} j'{v:ai eu} tort, mais admettons {k:que} vous {v:ayez} raison.",
+        "Je suppose {k:que} le train {v:est} arrivé ; supposons {k:que} nous {v:perdions} ce marché."
+      ],
+      "drills": [
+        { "s": "Je comprends que tu sois déçu, c'est normal." },
+        { "s": "Au ton de sa voix, j'ai compris qu'elle soit en colère." },
+        { "s": "Supposons que nous perdions ce marché : que ferons-nous ?" },
+        { "s": "Je reconnais mon erreur : j'admets que j'ai eu tort." },
+        { "s": "Admettons que vous ayez raison : cela ne règle pas le problème." },
+        { "s": "Je comprends qu'il soit en colère : on l'a traité injustement." },
+        { "s": "Vu l'heure tardive, je suppose que le train est déjà arrivé en gare." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "comprendre / admettre / supposer que 双语式辨义", "status": "unchecked" }
+      ],
+      "from": ["F-55", "F-56", "F-57"]
+    },
+    {
+      "id": "si-past-main-no-backshift-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-past-main",
+      "claim": "现代法语中，主句为过去时或条件式（J'aimerais que）时，虚拟式从句不随主句退格，仍按先后用虚拟式现在时或过去时。",
+      "cue": "现代法语里虚拟式不随主句过去时或条件式做时态配合",
+      "examples": [
+        "Je voulais {k:qu'}il {v:vienne} avec nous.",
+        "J'aimerais beaucoup {k:que} nous {v:puissions} visiter cet atelier.",
+        "J'étais content {k:que} tu {v:sois venu}."
+      ],
+      "wrong": [
+        "Je voulais qu'il venait avec nous."
+      ],
+      "drills": [
+        { "s": "Je voulais qu'il vienne avec nous." },
+        { "s": "Il fallait que nous partions avant l'aube." },
+        { "s": "Ses parents avaient peur qu'elle rentrait seule la nuit." },
+        { "s": "Le directeur a exigé que le rapport soit prêt avant vendredi." },
+        { "s": "J'étais content que tu sois venu." },
+        { "s": "Elle regrettait que son fils ne lui écrive jamais." },
+        { "s": "Je voulais qu'il vienne avec nous au concert." },
+        { "s": "J'aimerais beaucoup que nous puissions visiter cet atelier ensemble la semaine prochaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现代法语过去主句后的虚拟式选时", "status": "unchecked" }
+      ],
+      "from": ["F-59", "F-60", "A-19"],
+      "cross": {
+        "topic": "subjonctif-no-backshift",
+        "owner": { "point": "subjonctif", "rule": "subj-main-past" },
+        "peers": [{ "point": "subj-indicatif", "rule": "mood-past-main" }]
+      }
+    },
+    {
+      "id": "si-past-main-ind-vs-subj-seq",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mood-past-main",
+      "claim": "以过去叙述点为参照时，直陈式间接引语从句按常规时态配合退格（viendrait；仍成立的事实可保留现在时），而同一语境中的虚拟式从句保持不退格（soit）。",
+      "cue": "以过去叙述点为参照时，直陈式从句按常规时态配合退格",
+      "examples": [
+        "Il a expliqué {k:qu'}il {v:viendrait} le lendemain et a demandé {k:que} le rapport {v:soit} prêt."
+      ],
+      "drills": [
+        { "s": "Hier, le directeur a expliqué qu'il viendrait le lendemain et il a demandé que le rapport soit prêt à midi." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去主句下直陈退格与虚拟不退格对照", "status": "unchecked" }
+      ],
+      "from": ["F-61", "A-19"]
+    },
+    {
+      "id": "si-rel-known-antecedent-ind",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-relative-subj",
+      "claim": "关系从句修饰已确定存在的具体对象并作事实断言时，必须用直陈式。",
+      "cue": "对已确定的具体对象作事实断言时，必须用直陈式",
+      "examples": [
+        "Je connais un traducteur {k:qui} {v:sait} lire ces manuscrits."
+      ],
+      "drills": [
+        { "s": "J'ai enfin trouvé un appartement qui ait un balcon." },
+        { "s": "Je connais un traducteur expérimenté qui sait travailler sur ces manuscrits médiévaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "已确定先行词后的关系从句用直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-63", "A-14"]
+    },
+    {
+      "id": "si-rel-sought-neg-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-relative-subj",
+      "claim": "关系从句修饰寻找中的不确定对象或被否定先行词（il n'y a personne qui）时推荐用虚拟式，断言其存在时直陈式也可。",
+      "cue": "当先行词仍在寻找中",
+      "examples": [
+        "Je cherche un appartement {k:qui} {v:ait} un balcon lumineux.",
+        "Dans ce village, il n'y a personne {k:qui} {v:veuille} ouvrir une boîte de nuit."
+      ],
+      "drills": [
+        { "s": "Je cherche un appartement qui ait un balcon et qui ne soit pas trop cher." },
+        { "s": "Dans ce village paisible, il n'y a personne qui veuille ouvrir une boîte de nuit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "寻找中与否定先行词后的关系从句语式", "status": "unchecked" }
+      ],
+      "from": ["F-62", "F-64", "A-14"],
+      "cross": {
+        "topic": "relative-subjonctif",
+        "owner": { "point": "subj-indicatif", "rule": "mood-relative-subj" },
+        "peers": [{ "point": "subjonctif", "rule": "subj-relative-superlative" }]
+      }
+    },
+    {
+      "id": "si-rel-superlative-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-relative-subj",
+      "claim": "最高级与 le seul / le premier / le dernier 后，主观评价常用虚拟式、客观可查事实常用直陈式，两类用法读到能认。",
+      "cue": "表达主观评价常用虚拟式，陈述客观可查的历史或科学事实常用直陈式",
+      "examples": [
+        "C'est le meilleur film {k:que} j'{v:aie vu} cette année.",
+        "C'est le premier homme {k:qui} {v:a marché} sur la Lune.",
+        "C'est {k:le seul} candidat {k:qui} {v:sache} gérer ce dossier, et c'est {k:le dernier} train {k:qui} {v:part} ce soir."
+      ],
+      "drills": [
+        { "s": "Marie Curie est la première femme qui a reçu deux prix Nobel dans deux sciences différentes." },
+        { "s": "À mes yeux, c'est le meilleur roman que j'aie lu depuis cinq ans." },
+        { "s": "À mes yeux, Claire est la seule candidate qui sache vraiment fédérer toute l'équipe." },
+        { "s": "C'est le dernier train qui part pour Dijon avant minuit selon l'horaire affiché." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "最高级与 le seul / le premier 后的语式倾向", "status": "unchecked" }
+      ],
+      "from": ["F-65", "A-15"]
+    },
+    {
+      "id": "si-de-sorte-result-vs-purpose",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-de-sorte-que",
+      "claim": "de sorte que / de manière que / de façon que 语境明确时，表已发生的客观结果用直陈式，在祈使或意图语境表目的用虚拟式。",
+      "cue": "后接直陈式表示已经造成的客观结果",
+      "examples": [
+        "Il a parlé très fort, {k:de sorte qu'}on l'{v:a entendu} dans le couloir.",
+        "Parle plus clairement {k:de sorte qu'}on te {v:comprenne}.",
+        "Hier, elle a réorganisé la salle {k:de manière que} tous les invités {v:ont pu} s'asseoir.",
+        "Parlez plus fort {k:de manière qu'}on vous {v:entende}, et notez l'adresse {k:de façon qu'}il {v:puisse} venir."
+      ],
+      "drills": [
+        { "s": "Hier soir, le conférencier a parlé très clairement, de sorte que toute la salle a suivi son raisonnement sans peine." },
+        { "s": "Parlez plus fort au micro de manière que les personnes au fond de la salle puissent vous entendre." },
+        { "s": "Range ces câbles le long du mur de sorte que personne ne fasse de faux pas." },
+        { "s": "Explique-lui bien le chemin de façon qu'il puisse trouver l'entrée du bâtiment sans se tromper." },
+        { "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond n'a rien entendu pendant tout le discours." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : De sorte que, de façon que, de manière que", "topic": "结果直陈与目的虚拟的区分", "status": "unchecked" }
+      ],
+      "from": ["F-66", "F-67", "A-16"],
+      "cross": {
+        "topic": "de-sorte-que-mood",
+        "owner": { "point": "but", "rule": "but-de-sorte-mood" },
+        "peers": [{ "point": "subj-indicatif", "rule": "mood-de-sorte-que" }]
+      }
+    },
+    {
+      "id": "si-de-facon-result-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-de-sorte-que",
+      "claim": "de façon que 接直陈式表既成结果的较少见用法仍属合法，读到能认。",
+      "cue": "接直陈式表既成结果在当代相对少见但仍属合法用法",
+      "examples": [
+        "L'ingénieur a réglé la vanne {k:de façon que} l'eau {v:est revenue} aussitôt."
+      ],
+      "drills": [
+        { "s": "Dans ce récit, l'ingénieur a réglé la vanne de façon que l'eau est revenue en quelques minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de façon que 表既成结果的用法", "status": "unchecked" }
+      ],
+      "from": ["F-66", "A-16"]
+    },
+    {
+      "id": "si-le-fait-que-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "mood-clause-syntax",
+      "claim": "le fait que 推荐接虚拟式（更稳妥），强调既成事实时直陈式也常见。",
+      "cue": "推荐接虚拟式（更稳妥），强调既成事实时直陈式也常见",
+      "examples": [
+        "{k:Le fait que} la réunion {v:soit} reportée nous aide, et {k:le fait qu'}il {v:a} accepté confirme son accord."
+      ],
+      "drills": [
+        { "s": "Le fait que la réunion soit reportée nous laisse deux jours de plus pour vérifier les chiffres." },
+        { "s": "Le fait qu'il a déjà signé le contrat prouve qu'il accepte nos conditions." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Le fait que", "topic": "le fait que 两种语式", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-17"]
+    },
+    {
+      "id": "si-du-fait-que-ind",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mood-clause-syntax",
+      "claim": "表明确原因的 du fait que / du seul fait que 后接直陈式，与 le fait que 区分。",
+      "cue": "而表明确原因的 {k:du fait que}",
+      "examples": [
+        "{k:Du fait que} les travaux {v:sont} finis et {k:du seul fait que} le contrat {v:a été signé} hors délai, la clause s'applique."
+      ],
+      "drills": [
+        { "s": "Du seul fait que ce contrat a été signé hors délai, la clause de pénalité s'applique automatiquement." },
+        { "s": "Du fait que le dossier est complet dès aujourd'hui, le service peut traiter votre demande sans délai." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Du fait que", "topic": "du fait que / du seul fait que 接直陈式", "status": "unchecked" }
+      ],
+      "from": ["A-17"]
+    },
+    {
+      "id": "si-fronted-que-and-et-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mood-clause-syntax",
+      "claim": "置于句首作主语的 Que 从句必须用虚拟式；同一触发器支配的并列 et que 从句沿用同一语式。",
+      "cue": "置于句首作主语的 {k:Que} 从句",
+      "examples": [
+        "{k:Qu'}il {v:soit} arrivé en avance a surpris tout le monde.",
+        "Il faut {k:que} tu {v:lises} ce dossier {k:et que} tu {v:fasses} la synthèse."
+      ],
+      "drills": [
+        { "s": "Qu'il soit arrivé en avance ce matin a surpris tous ses collègues." },
+        { "s": "Il faut que tu lises ce dossier et que tu fasses la synthèse avant jeudi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "句首 Que 主语从句与并列 et que", "status": "unchecked" }
+      ],
+      "from": ["F-25", "F-26", "A-18"]
+    },
+    {
+      "id": "si-si-et-que-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-clause-syntax",
+      "claim": "条件句 si … et que 用 que 代替第二个 si 时，书面传统接虚拟式、口语多用直陈式，两式不判错，虚拟式读到能认。",
+      "cue": "用 que 代替第二个 si，书面传统接虚拟式",
+      "examples": [
+        "{k:Si} le train a du retard {k:et qu'}il {v:faille} changer de ligne, préviens-moi ; à l'oral : {k:si} le bus tarde {k:et qu'}il {v:faut} marcher, appelle-moi."
+      ],
+      "drills": [
+        { "s": "Si le train a du retard et qu'il faille changer d'itinéraire, préviens-moi aussitôt." },
+        { "s": "À l'oral, un ami te dit : « Si le bus a du retard et qu'il faut marcher un peu, préviens-moi. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "si … et que 后的虚拟式与直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-18", "O-04"]
+    },
+    {
+      "id": "si-indep-que-and-quoi-que-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mood-clause-syntax",
+      "claim": "独立句 Que + 第三人称表命令祝愿（Qu'il vienne !）、Pourvu que 表祝愿，以及泛指让步 qui que / où que / quoi que（分写，无论什么）须接虚拟式，并与连写 quoique（尽管）区分。",
+      "cue": "独立句 {k:Que} + 第三人称表命令祝愿",
+      "examples": [
+        "{k:Qu'}il {v:vienne} me voir dès son retour, et {k:pourvu que} ce projet {v:réussisse} !",
+        "{k:Quoi que} tu {v:dises}, reste calme et précis.",
+        "{k:Qui que} vous {v:soyez} et {k:où que} vous {v:alliez}, respectez les règles du parc."
+      ],
+      "wrong": [
+        "Quoique tu fasses pour les convaincre, ils ont déjà pris leur décision."
+      ],
+      "drills": [
+        { "s": "Qu'il vienne me voir dans mon bureau dès son retour !" },
+        { "s": "Pourvu que le train soit à l'heure : nous n'avons que cinq minutes de correspondance !" },
+        { "s": "Qui que vous soyez, vous devez présenter un justificatif d'identité à l'entrée du site." },
+        { "s": "Où qu'il aille travailler l'an prochain, il gardera son logement à Nantes." },
+        { "s": "Quoi que tu dises pendant l'entretien, reste calme et précis." },
+        { "s": "Quoique tu fasses pour les convaincre, ils ont déjà pris leur décision." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Quoique et quoi que", "topic": "独立虚拟句与 quoi que / quoique 辨析", "status": "unchecked" }
+      ],
+      "from": ["O-05", "O-06"]
+    },
+    {
+      "id": "si-ne-expletif-conjs-fear",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-ne-expletif",
+      "claim": "正式书面语中 avant que / à moins que / de peur que 及肯定恐惧动词（craindre / avoir peur que）后可加可选赘词 ne，省略同样正确，读到能认。",
+      "cue": "常加上一个不表否定的赘词",
+      "examples": [
+        "Rentre {k:avant qu'}il {k:ne} {v:fasse} nuit : j'{k:ai peur} {k:que} la pluie {k:ne} {v:tombe} en chemin.",
+        "Je crains {k:qu'}il {k:n'}{v:ait} oublié notre rendez-vous.",
+        "Pars tôt {k:de peur que} la route {k:ne} {v:soit} bloquée, {k:à moins que} tu {k:ne} {v:veuilles} prendre le train."
+      ],
+      "drills": [
+        { "s": "Dans un style soutenu : « Nous préférons rentrer avant que l'orage n'éclate. »" },
+        { "s": "Dans un style soutenu : « Nous partons tôt de peur que la route ne soit bloquée, à moins que tu ne veuilles prendre le train. »" },
+        { "s": "Dans « Je crains qu'il ne vienne trop tard », le mot « ne » est explétif : le locuteur craint qu'il vienne effectivement trop tard." },
+        { "s": "Dans un récit soigné : « J'ai peur que cette erreur ne retarde la publication du rapport. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "赘词 ne 的触发环境与可选性", "status": "unchecked" }
+      ],
+      "from": ["F-71", "F-72", "A-11"],
+      "cross": {
+        "topic": "ne-expletif-subj",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
+          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+        ]
+      }
+    },
+    {
+      "id": "si-ne-expletif-vs-negation",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "mood-ne-expletif",
+      "claim": "赘词 ne 不表否定，必须与真正否定 ne … pas 区分（craindre qu'il ne vienne vs ne vienne pas 意义正好相反），读到能认。",
+      "cue": "务必区分赘词 ne 与真正否定",
+      "examples": [
+        "Je crains {k:qu'}il {k:n'}{v:ait} oublié notre rendez-vous.",
+        "J'ai peur {k:qu'}il {k:ne} {v:vienne} {k:pas} ce soir."
+      ],
+      "drills": [
+        { "s": "Dans « Je crains qu'il ne vienne trop tard », le mot « ne » est explétif : le locuteur craint qu'il vienne effectivement trop tard." },
+        { "s": "Dans « J'ai peur qu'il ne vienne pas ce soir », la présence de « ne … pas » signifie que le locuteur redoute son absence ce soir." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Ne explétif", "topic": "赘词 ne 与真否定 ne … pas 的语义对比", "status": "unchecked" }
+      ],
+      "from": ["F-73", "A-13"]
+    },
+    {
+      "id": "si-ne-expletif-neg-fear-sans-que",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-ne-expletif",
+      "claim": "恐惧主句为否定时一般不加赘词 ne；sans que 产出不加 ne 更稳妥，但在书面 sans que personne / rien / aucun ne 及否定主句后的 sans que … ne 中可见，读到能认，不作错句。",
+      "cue": "当恐惧主句本身为否定",
+      "examples": [
+        "Je {k:ne} crains {k:pas} qu'il {v:prenne} une mauvaise décision.",
+        "Elle est partie {k:sans que} personne {k:ne} s'en {v:rende} compte.",
+        "On ne peut pas évoquer ce projet {k:sans qu'}il {k:ne} {v:soit} aussitôt débattu.",
+        "La séance s'est achevée {k:sans que} rien {k:ne} {v:soit} décidé et {k:sans qu'}aucun témoin {k:ne} {v:prenne} la parole."
+      ],
+      "drills": [
+        { "s": "Je ne crains pas qu'il prenne une mauvaise décision." },
+        { "s": "Dans un texte soutenu : « Elle est partie sans que personne ne s'en rende compte. »" },
+        { "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »" },
+        { "s": "Dans un roman classique : « La réunion s'est terminée sans que rien ne soit tranché. »" },
+        { "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'aucun détail ne soit modifié. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定恐惧主句与 sans que 后的赘词 ne", "status": "unchecked" }
+      ],
+      "from": ["F-74", "A-11", "A-12"]
+    },
+    {
+      "id": "si-lit-imp-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-literary-imp-subj",
+      "claim": "十九世纪及更早文学作品中过去主句后常见虚拟式未完成过去时（fût / parlât / partît），当代只需读到能认。",
+      "cue": "过去时主句后面常见虚拟式未完成过去时",
+      "examples": [
+        "Il craignait {k:qu'}elle ne {v:partît} avant son retour.",
+        "Le roi ordonna {k:que} la porte {v:fût} fermée dès le crépuscule.",
+        "Il souhaitait {k:qu'}elle {v:parlât} plus lentement."
+      ],
+      "drills": [
+        { "s": "Dans un roman du XIXe siècle : « Le gouverneur exigea que le messager partît avant l'aube. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学虚拟式未完成过去时", "status": "unchecked" }
+      ],
+      "from": ["F-68", "A-19"],
+      "cross": {
+        "topic": "literary-subjonctif",
+        "owner": { "point": "subj-indicatif", "rule": "mood-literary-imp-subj" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-main-past" },
+          { "point": "subj-passe", "rule": "sp-literary-tenses" }
+        ]
+      }
+    },
+    {
+      "id": "si-lit-pqp-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-literary-imp-subj",
+      "claim": "文学作品中表更早完成常见虚拟式愈过去时（eût / fût + 过去分词），读到能认。",
+      "cue": "以及表更早完成的虚拟式愈过去时",
+      "examples": [
+        "Elle doutait {k:que} son frère {v:eût reçu} sa lettre à temps."
+      ],
+      "drills": [
+        { "s": "Dans un récit classique : « Elle doutait que son frère eût reçu sa lettre à temps. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学虚拟式愈过去时", "status": "unchecked" }
+      ],
+      "from": ["F-69", "A-19"]
+    },
+    {
+      "id": "si-lit-contemp-replace",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-literary-imp-subj",
+      "claim": "当代法语分别用虚拟式现在时和虚拟式过去时直接替代文学虚拟式未完成过去时与愈过去时，读到能认。",
+      "cue": "并知道当代法语分别用虚拟式现在时和虚拟式过去时直接替代",
+      "examples": [
+        "Le roi ordonna {k:que} la porte {v:fût} fermée dès le crépuscule.",
+        "Elle doutait {k:que} son frère {v:eût reçu} sa lettre à temps."
+      ],
+      "drills": [
+        { "s": "Dans le récit classique « Il voulut que la lettre fût envoyée le soir même », l'équivalent contemporain est « qu'elle soit envoyée »." },
+        { "s": "Dans « Elle craignait qu'il n'eût oublié le rendez-vous », la forme contemporaine équivalente est « qu'il ait oublié »." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "文学虚拟式时态的当代对应", "status": "unchecked" }
+      ],
+      "from": ["F-70", "A-19"]
+    },
+    {
+      "id": "si-fixed-idioms-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-fixed-register",
+      "claim": "高频固定虚拟式表达 que je sache、Vive … !、Soit !、coûte que coûte 保留古典句法，读到能认。",
+      "cue": "一批高频固定虚拟式表达保留了古典句法",
+      "examples": [
+        "{k:Que je sache}, personne n'a encore contesté ce bilan.",
+        "{k:Vive} la liberté, et {k:soit}, admettons cette hypothèse !",
+        "Ils veulent terminer ce chantier {k:coûte que coûte} avant l'hiver."
+      ],
+      "drills": [
+        { "s": "Dans la formule figée « Que je sache, personne n'a encore contesté ce bilan », le verbe est figé à la 1re personne." },
+        { "s": "Vive la liberté et l'égalité !" },
+        { "s": "Pour concéder un point dans un débat, on emploie la formule figée « Soit, admettons cette hypothèse ! »" },
+        { "s": "Dans l'expression figée « Ils veulent réussir coûte que coûte avant la fin du mois », la formule signifie « à tout prix »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式固定成语表达", "status": "unchecked" }
+      ],
+      "from": ["O-10"]
+    },
+    {
+      "id": "si-malgre-que-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mood-fixed-register",
+      "claim": "口语中偶见 malgré que + 虚拟式（规范写作改用 bien que），在口语或文学固定式 malgré que j'en aie 中读到能认，不标真错。",
+      "cue": "口语中偶见 {k:malgré que} 接虚拟式",
+      "examples": [
+        "À l'oral : « Il est venu {k:malgré qu'}il {v:ait} de la fièvre. »",
+        "{k:Malgré que} j'en {v:aie}, je dois reconnaître la justesse de son analyse."
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier : « Il est venu malgré qu'il ait encore de la fièvre. »" },
+        { "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « bien que cela me déplaise »." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Malgré que", "topic": "malgré que 语体边界与固定式", "status": "unchecked" }
+      ],
+      "from": ["F-75"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "否定与倒装看法动词、est-ce que 问句及 ne pas douter que 口径",
+      "positions": {
+        "fable": "按说话人是否保留肯定断言分式：撤回断言推荐虚拟式、保留事实直陈也可；est-ce que / 语调问句多直陈；ne pas douter que 两式皆可。",
+        "astra": "指出旧题中有多道选择题和改错题直接把直陈式判错，且「规范书面语」不能使此类题答案唯一，必须用可见立场线索或原句正确改错题。",
+        "opus": "赞同与已合并 subjonctif 保持一致，删除判罚合法直陈式的旧选择题和改错题，并补充无人称 il n'est pas certain que。"
+      },
+      "ruling": "否定与倒装看法动词（含 ne pas être sûr / trouver / il n'est pas certain）均定为 preferred，est-ce que / 语调提问多直陈，ne pas douter que 定为 recognize；删去 3 道判罚合法直陈式的 SI 旧题并替换为原句正确改错题，保留键入/转换题补可见立场线索。",
+      "reason": "消除讲义写「也可」而题目判错的根因，并与 subjonctif#subj-vs-esperer-penser 保持同一口径。",
+      "items": ["si-neg-opinion-penser-croire", "si-neg-opinion-sur-trouver-impers", "si-inv-vs-estceque-question", "si-ne-pas-douter-que"],
+      "candidates": ["F-32", "F-33", "F-34", "F-35", "F-36", "A-02", "A-03", "A-04", "O-07"]
+    },
+    {
+      "id": "D2",
+      "topic": "après que 规范直陈式与口语虚拟式分层",
+      "positions": {
+        "fable": "规范书面与考试接直陈式（must），当代口语里的虚拟式归 recognize、不判错。",
+        "astra": "支持给旧题中无规范线索的 après que 题目补可见「规范书面语 / 考试」提示，并补时态配合（愈过去时、先将来时）。",
+        "opus": "赞同与 3a 的 anteriorite#ant-apres-que-ind 口径一致，并回指 apres-que-indicatif。"
+      },
+      "ruling": "après que 规范接直陈式及时态配合定为 must 并回指 apres-que-indicatif；口语虚拟式定为 recognize、单设原句正确改错题；所有判罚虚拟式的题目均在题干或 h 给出可见规范书面语/考试线索。",
+      "reason": "与已合并的 3a（anteriorite）及 subjonctif 完全对齐，避免把当代常见口语变体判为绝对语法错误。",
+      "items": ["si-apres-que-normative-ind", "si-apres-que-spoken-subj-rec"],
+      "candidates": ["F-47", "F-48", "F-49", "A-09"]
+    },
+    {
+      "id": "D3",
+      "topic": "probable / possible / semble / paraît 语式分层与双 topic 回指",
+      "positions": {
+        "fable": "il est probable que 接直陈（must），improbable / peu probable / possible / il se peut que 接虚拟（must），否定/疑问 probable 虚拟 preferred，il me semble que 肯定直陈否定虚拟（must），无间宾 il semble que 虚拟 preferred、直陈 recognize，il paraît que 直陈。",
+        "astra": "确认无间宾 il semble que 不可把直陈判错，须分设 preferred 与 recognize；确认 probable-possible-mood 与 probable-possible 两 topic 需分别挂不同实质考点。",
+        "opus": "赞同与 impersonnel#imp-probable-vs-possible、modaux#il-se-peut-que、subjonctif#subj-triggers-doubt 保持一致。"
+      },
+      "ruling": "按三方一致口径定级，并把 probable-possible-mood 挂在 si-probable-ind-low-subj、probable-possible 挂在 si-possible-il-se-peut-error，两 topic 并存互不冲突。",
+      "reason": "既尊重法语权威规范对 probable 与 semble 的精细区分，又在不改他点既有签名的前提下完成全部双向回指。",
+      "items": ["si-probable-ind-low-subj", "si-possible-il-se-peut-error", "si-probable-neg-inv-pref", "si-il-me-semble-parait-error", "si-il-semble-bare-subj-pref", "si-il-semble-bare-ind-rec"],
+      "candidates": ["F-41", "F-42", "F-43", "F-44", "F-45", "F-46", "A-05", "A-06"]
+    },
+    {
+      "id": "D4",
+      "topic": "mood-relative-subj 升级至 advanced 及先行词三层定级",
+      "positions": {
+        "fable": "已确定具体先行词作事实断言接直陈（must）；寻找中或否定先行词推荐虚拟（preferred）；最高级/le seul 主观虚拟客观直陈（recognize）。",
+        "astra": "指出原规则在 detail 层却含 must 判罚题，且「已找到」不可机械推广到所有关系从句。",
+        "opus": "赞同整体升至 advanced 而不拆规则，确保 src 引用的 le seul 保留在原规则 id 下。"
+      },
+      "ruling": "mood-relative-subj 整体升至 advanced，分设三项考点：已确定对象直陈 must、寻找中/否定对象 preferred、最高级/le seul 辨析 recognize，并回指 relative-subjonctif。",
+      "reason": "消除 C6（detail 层不得含 must）冲突，同时保留 src 对该 rule id 的稳定跳转。",
+      "items": ["si-rel-known-antecedent-ind", "si-rel-sought-neg-pref", "si-rel-superlative-rec"],
+      "candidates": ["F-62", "F-63", "F-64", "F-65", "A-14", "A-15"]
+    },
+    {
+      "id": "D5",
+      "topic": "de sorte que 升至 advanced 与 de façon que 旧义",
+      "positions": {
+        "fable": "语境明确时表结果直陈、表目的虚拟定为 must，规则升至 advanced；de façon que 表既成结果的少见用法定 recognize。",
+        "astra": "要求题干必须有明确时间或祈使意图线索以排除双读，并为 de façon que 表既成结果补原句正确题。",
+        "opus": "同意补足零题规则并先挂 de-sorte-que-mood（owner = but#but-de-sorte-mood），but 侧留待后续批回指。"
+      },
+      "ruling": "mood-de-sorte-que 升至 advanced，补齐 5 道新题，区分 must 辨义与 de façon que recognize 变体，并挂 cross 指向 but#but-de-sorte-mood。",
+      "reason": "消除零题与 detail 含 must 缺口，同时不把少见但合法的 de façon que 结果义判错。",
+      "items": ["si-de-sorte-result-vs-purpose", "si-de-facon-result-rec"],
+      "candidates": ["F-66", "F-67", "A-16"]
+    },
+    {
+      "id": "D6",
+      "topic": "同主语改不定式与 bien que / jusqu'à ce que / penser 边界",
+      "positions": {
+        "fable": "意愿、情感及成对连词同主语改不定式定 must；bien que / quoique / jusqu'à ce que 保留从句；penser / espérer 同主语两式不判错。",
+        "astra": "强调判罚同主语 que 从句的题目必须让同主语和规范线索在题面可见，不得判罚 penser / espérer 的 que 从句。",
+        "opus": "赞同与 anteriorite#ant-avant、subjonctif#subj-same-subject 保持同一口径。"
+      },
+      "ruling": "常规同主语改不定式定为 must（含正误卡 error），bien que / jusqu'à ce que 保留从句定 must，bien que 省略形容词定 recognize，penser / espérer 两式并存定 preferred。",
+      "reason": "与已合并点保持一致，避免过度简化把 bien que 或 penser que 同主语误判。",
+      "items": ["si-same-subj-inf-must", "si-same-subj-bien-jusqua", "si-same-subj-bien-ellipsis", "si-same-subj-penser-esperer"],
+      "candidates": ["F-27", "F-28", "F-29", "F-30", "F-31", "A-10"]
+    },
+    {
+      "id": "D7",
+      "topic": "赘词 ne 放 detail、语义反转题及三方 cross 建链",
+      "positions": {
+        "fable": "赘词 ne（avant que / à moins que / de peur que / 肯定 craindre）放 detail 层定 recognize；必配赘词 ne 与真否定 ne … pas 语义对比选择题。",
+        "astra": "指出恐惧主句为否定时一般不加 ne，sans que 产出不加 ne 更稳妥但书面 sans que personne ne 须识读不判错。",
+        "opus": "建议新建三方 topic ne-expletif-subj（owner = subj-indicatif#mood-ne-expletif），同步给 subjonctif 与 anteriorite 的无 cross 条目补链，negation-nuances 留待 6a。"
+      },
+      "ruling": "mood-ne-expletif 留在 detail 全设为 recognize，补齐 5 道选择题与原句正确改错题，建三方 topic ne-expletif-subj 并同步回指 subjonctif#subj-b2-conjs 与 anteriorite#ant-avant-ne-expletif。",
+      "reason": "与 anteriorite#ant-avant-ne-pas-error（must）互补不冲突，且彻底避免把可选赘词判成错项。",
+      "items": ["si-ne-expletif-conjs-fear", "si-ne-expletif-vs-negation", "si-ne-expletif-neg-fear-sans-que"],
+      "candidates": ["F-71", "F-72", "F-73", "F-74", "A-11", "A-12", "A-13"]
+    },
+    {
+      "id": "D8",
+      "topic": "le fait que 与 du fait que / du seul fait que 区分及新建从句语法规则",
+      "positions": {
+        "fable": "新建 mood-clause-syntax 承接 le fait que、句首 Que、同支配并列 et que（F-26）等结构，le fait que 虚拟 preferred、直陈也可。",
+        "astra": "补充 du fait que / du seul fait que 表原因接直陈式，与 le fait que 形成对比；并提醒 F-26 须限定在同一支配结构下，避免与 si … et que 混淆。",
+        "opus": "赞同合并至新建 advanced 规则 mood-clause-syntax，同时纳入独立 Que / Pourvu que 与 qui que / où que / quoi que ≠ quoique 辨析。"
+      },
+      "ruling": "le fait que 定 preferred（推荐虚拟亦见直陈），du fait que / du seul fait que 表原因接直陈定 must，句首 Que、同支配并列 et que（F-26 详裁见 D11）及独立 Que / Pourvu que / 泛指让步定 must，均收入新建规则 mood-clause-syntax。",
+      "reason": "既覆盖 B2 高频书面从句位置与因果边界，又避免过度简化把 le fait que + 直陈判错。",
+      "items": ["si-le-fait-que-pref", "si-du-fait-que-ind", "si-fronted-que-and-et-que", "si-indep-que-and-quoi-que-error"],
+      "candidates": ["F-24", "F-25", "F-26", "A-17", "O-05", "O-06"]
+    },
+    {
+      "id": "D11",
+      "topic": "提名修正（SI）：F-26 并列 et que 范围限定与 si … et que 语式分层",
+      "positions": {
+        "fable": "F-26 原提名笼统提及并列 et que 的语式；同意收紧为「同一触发器支配的并列 et que 沿用同一语式」，与条件句中替代第二个 si 的 et que 拆开处理。",
+        "astra": "指出 si … et que 用 que 替代第二个 si 时，并非同一触发器沿用，而是书面传统接虚拟式、口语多用直陈式，两式均合法，不能判错。",
+        "opus": "支持把同一支配并列 et que 并入 si-fronted-que-and-et-que（must），把 si … et que 单独拆为 si-si-et-que-rec（recognize）并配双向原句正确题。"
+      },
+      "ruling": "修正 F-26 口径：仅同一触发器支配的并列 et que 沿用同一语式（must）；条件句 si … et que 书面传统接虚拟式、口语多用直陈式，两式不判错，虚拟式定为 recognize（独立考点 si-si-et-que-rec，配书面虚拟与口语直陈两道原句正确改错题）。",
+      "reason": "避免把 si … et que 的口语直陈或书面虚拟误判为错，同时清晰区分普通并列 et que 与替代第二个 si 的特殊结构。",
+      "items": ["si-fronted-que-and-et-que", "si-si-et-que-rec"],
+      "candidates": ["F-26", "A-18", "O-04"]
+    },
+    {
+      "id": "D12",
+      "topic": "s'attendre à ce que / tenir à ce que 在 B2 点的递进定级",
+      "positions": {
+        "fable": "在 B1 点 subjonctif 中属拓展识读，但在 B2 点 subj-indicatif 属于核心语式触发动词，建议定 must。",
+        "astra": "赞同按 B2 教学目标递进定 must，须在 decisions 中写明属级别递进而非口径冲突。",
+        "opus": "确认其余与已合并点重叠的现象（否定看法、après que、probable/semble、同主语、赘词 ne）均与已合并点保持完全一致强度。"
+      },
+      "ruling": "si-subj-attendre-tenir-b2 在 subj-indicatif 定为 must，明确记录为 B1→B2 级别递进；其余跨点现象均与已合并清单保持一致强度。",
+      "reason": "B2 阶段须能主动正确产出 tenir à ce que / s'attendre à ce que / insister pour que 等高频结构，与 B1 阶段识读定位形成自然递进。",
+      "items": ["si-subj-attendre-tenir-b2"],
+      "candidates": ["F-15", "O-01"]
+    }
+  ]
+}

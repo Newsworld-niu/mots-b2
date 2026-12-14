@@ -241,13 +241,13 @@ const LOCKED_WRONG = [
   "lieu r10 *à travers de",
   "modaux r4 *je suis failli",
   "modaux r10 *Peux-je",
-  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r10 sp-passive, r11 sp-same-subject-inf (indices shifted +3 in 3b after adding sp-neg-adv-pronoun, sp-agreement-pronominal, sp-agreement-exceptions); participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",
   "subj-passe r0 *ayiez",
   "subj-passe r0 *soyions",
-  "subj-passe r7 *soit été",
-  "subj-passe r8 *Je suis content que je sois venu",
+  "subj-passe r10 *soit été",
+  "subj-passe r11 *Je suis content que je sois venu",
   // pronoun batch (tiered point): relatifs-composes
   "relatifs-composes r0 *la chaise que je suis assis sur",
   "relatifs-composes r0 *la valise avec que",

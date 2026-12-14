@@ -381,7 +381,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
       ],
-      "from": ["F-14"]
+      "from": ["F-14"],
+      "cross": {
+        "topic": "que-relative-pp-agreement",
+        "owner": { "point": "accord-pp", "rule": "pp-avoir-cod" },
+        "peers": [{ "point": "relatifs", "rule": "rel-que-pp-agree" }]
+      }
     },
     {
       "id": "pp-avoir-cod-que-missing-err",
