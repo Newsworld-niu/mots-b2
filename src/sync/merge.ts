@@ -19,6 +19,7 @@ import {
   type Settings,
 } from "../store/store";
 import type { CardState } from "../store/srs";
+import { migrateSkips } from "../store/grammar-skip";
 import { MAX_BANK, sanitizeAttempts, sanitizePaper, type Attempt, type BankPaper } from "../store/exam-bank";
 import { canonicalJson, cleanupCustomOrphans, mergeCardStateDet, mergeCustomFields, purgeTombstonedCustomWords } from "../store/custom-merge";
 import { mergeAiSyncPayloads, parseAiSyncPayload } from "./ai-sync";
@@ -477,7 +478,8 @@ export function mergeBackups(
     ...(lp.conjDays || rp.conjDays ? { conjDays: mergeDayStats(lp.conjDays, rp.conjDays) } : {}),
     ...(lp.gram || rp.gram ? { gram: mergeCardMap(lp.gram, rp.gram) } : {}),
     ...(lp.gramDays || rp.gramDays ? { gramDays: mergeDayStats(lp.gramDays, rp.gramDays) } : {}),
-    ...(lp.gramSkip || rp.gramSkip ? { gramSkip: mergeStringUnion(lp.gramSkip, rp.gramSkip) } : {}),
+    // Hashing a backup preserves array order. The skip set must converge whichever device initiated the merge.
+    ...(lp.gramSkip || rp.gramSkip ? { gramSkip: migrateSkips([...(lp.gramSkip ?? []), ...(rp.gramSkip ?? [])], customFields, "canonical") } : {}),
     ...(gramTags ? { gramTags } : {}),
     ...(lp.expr || rp.expr ? { expr: mergeCardMap(lp.expr, rp.expr) } : {}),
     ...(mergedDecks?.length ? { decks: mergedDecks } : {}),

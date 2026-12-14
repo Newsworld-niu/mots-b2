@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ready, useAiConfig } from "../../ai/config";
 import { checkRewrite } from "../../ai/tasks";
 import { checkGrammarEquivalence } from "../../ai/tasks/writing";
+import { fillParts } from "../../lib/drill-fill";
 import {
   answerOf,
   checkTyped,
@@ -219,11 +220,12 @@ interface QuestionProps<D extends Drill> {
 
 /** The sentence with one part in bold. */
 function Marked({ s, b, with: w }: { s: string; b: [number, number]; with?: string }) {
+  const [before, answer, after] = w === undefined ? [s.slice(0, b[0]), s.slice(...b), s.slice(b[1])] : fillParts({ s, b }, w);
   return (
     <>
-      {s.slice(0, b[0])}
-      <b>{w ?? s.slice(b[0], b[1])}</b>
-      {s.slice(b[1])}
+      {before}
+      <b>{answer}</b>
+      {after}
     </>
   );
 }

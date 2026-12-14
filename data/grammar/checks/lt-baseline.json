@@ -103,12 +103,6 @@
       "match": "tout heureuse"
     },
     {
-      "point": "cause-consequence",
-      "text": "Il est parti tôt caril était fatigué.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "caril"
-    },
-    {
       "point": "opposition-concession",
       "text": "Que vous acceptiez ou que vous refusiez, la réunion a lieu demain.",
       "rule": "A_A_ACCENT2",

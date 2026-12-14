@@ -4,7 +4,9 @@
  */
 import { are1990OrthographyVariants, explainOrthographyError, startsWithFrenchVowel } from "./conjugation";
 import { stripGrammarMarks } from "./grammar-marks";
+import { fillDrill } from "./drill-fill";
 import type { GrammarPointUser } from "./study-items-schema";
+export { drillId } from "./drill-id";
 export { are1990OrthographyVariants, explainOrthographyError };
 
 /* Inline structure marks {v:…} {p:…} {c:…} {a:…} {k:…} live in the light src/lib/grammar-marks.ts. */
@@ -145,6 +147,8 @@ export interface GrammarMatrix {
 }
 
 interface DrillBase {
+  /** Published built-in id. Never accepted from user content. */
+  id?: string;
   s: string;
   z: string;
   /** Hint shown with the question (infinitive and tense, the noun, the instruction …). */
@@ -253,6 +257,8 @@ export interface GrammarPoint {
   /** High-frequency exceptions, one per line. */
   exceptions?: string[];
   drills: Drill[];
+  /** Published id → former ids, flattened across points and releases. */
+  drillAliases?: Record<string, string[]>;
   /**
    * "tiered": rules with ids in three layers (核心 / 进阶 / 细节), pitfalls, tables and pairs hung under them, drills
    * tagged by id. Every other point keeps the indexed layout (r0, t1 …).
@@ -280,18 +286,10 @@ export interface GrammarMeta {
 export const answerOf = (d: ChoiceDrill | TypeDrill) => d.s.slice(d.b[0], d.b[1]);
 
 /** The sentence with the underlined part corrected (the sentence itself when it was right). */
-export const fixedOf = (d: FixDrill) => (d.r.length ? d.s.slice(0, d.b[0]) + d.r[0] + d.s.slice(d.b[1]) : d.s);
+export const fixedOf = (d: FixDrill) => (d.r.length ? fillDrill(d, d.r[0]) : d.s);
 
 /** The sentence to read out after answering. */
 export const fullOf = (d: Drill) => (d.k === "f" ? fixedOf(d) : d.s);
-
-/** A drill's id within its point: its sentence and blank, hashed (stable across rebuilds). */
-export function drillId(point: string, d: Drill) {
-  const key = d.k === "c" || d.k === "t" || d.k === "f" ? `${d.s}|${d.b[0]}|${d.b[1]}` : d.k === "x" ? `${d.q}|${d.s}` : d.s;
-  let h = 2166136261;
-  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
-  return `${point}:${(h >>> 0).toString(36)}`;
-}
 
 const normOrderWord = (w: string) => w.normalize("NFC").toLowerCase().replace(/[’‘'`\u02bc]/g, "'").trim();
 

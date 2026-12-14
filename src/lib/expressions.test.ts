@@ -55,6 +55,23 @@ test("answers: case, accents, punctuation and elision", () => {
   assert.equal(checkExpr("suite à", card("lettre-a-la-suite-de")).verdict, "exact");
 });
 
+test("formal closing: both clues allow haut and distingué, including superlatives", () => {
+  const e = card("lettre-l-expression-de-mes-salutations-distinguees");
+  assert.match(e.zh, /haut.*distingué/);
+  assert.ok(e.frDef);
+  assert.match(e.frDef, /haut.*distingué/);
+  for (const answer of [
+    "l'expression de ma haute considération",
+    "l'expression de ma plus haute considération",
+    "l'expression de ma considération distinguée",
+    "l'expression de ma considération la plus distinguée",
+  ]) {
+    assert.equal(checkExpr(answer, e).verdict, "exact", answer);
+    assert.ok(!e.note?.includes(answer), answer);
+  }
+  assert.equal(checkExpr("l'expression de mes salutations distinguées", e).verdict, "wrong");
+});
+
 test("a slot-compatible synonym (syn) is a near miss and names its card; a different function is wrong", () => {
   const cep = card("conn-cependant");
   const got = checkExpr("pourtant", cep);

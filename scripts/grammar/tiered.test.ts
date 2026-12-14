@@ -82,7 +82,8 @@ test("every old index tag keeps an alias to a rule or pitfall id", () => {
 const d = (s: string, g?: string, b: [number, number] = [0, 2]): Drill => ({ k: "c", s, b, o: [s.slice(...b), "zz"], z: "z", h: "h", y: "y", ...(g ? { g } : {}) });
 
 test("drill patches hit exactly one drill; tags, layers and Chinese are set, dropped drills leave", () => {
-  const drills = [d("Je parle.", "r0"), d("Soit A, soit B.", "r0", [0, 4]), d("Soit A, soit B.", "r0", [8, 12]), d("Nous mangeons.", "t0")];
+  const drills = [d("Je parle.", "r0"), d("Soit A, soit B.", "r0", [0, 4]), d("Soit A, soit B.", "r0", [8, 12]), { ...d("Nous mangeons.", "t0"), id: "demo:published" }];
+  assert.match(applyDrillPatches("demo", drills, [{ id: drillId("demo", drills[0]), g: "er-basic" }]).errors.join(), /matches 0 drills/);
   const ok = applyDrillPatches("demo", drills, [
     { match: "Je parle.", g: "er-basic", z: "我说。" },
     { match: "Soit A, soit B.", b: [0, 4], drop: true },

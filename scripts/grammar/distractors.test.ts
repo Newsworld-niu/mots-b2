@@ -68,6 +68,10 @@ test("new choices and any option or explanation change require clues across the 
   const old = { ...choice, o: ["va", "vas", "vais"], e: { va: "第三人称不能用", vas: "主语不符" } };
   const base = data(old);
   assert.equal(checkChangedClues(base, base, keywords).length, 0);
+  const spaced: ChoiceDrill = { ...old, s: "  " + old.s, b: [old.b[0] + 2, old.b[1] + 2] };
+  assert.deepEqual(checkChangedClues(base, data(spaced), keywords), []);
+  assert.equal(checkChangedClues(base, data({ ...spaced, s: spaced.s.replace("parc", "cinéma") }), keywords).length, 1);
+  assert.equal(checkChangedClues(base, data({ ...spaced, o: [...old.o].reverse() }), keywords).length, 1);
   for (const cur of [old, { ...old, o: [...old.o].reverse() }, { ...old, e: { ...old.e, vas: "主语是 je" } }]) {
     const issues = checkChangedClues(cur === old ? data() : base, data(cur), keywords);
     assert.deepEqual(

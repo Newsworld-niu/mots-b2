@@ -58,6 +58,7 @@ import {
   readDoneDiscourseIds,
   readIncludeDetail,
   REVIEW_ROUND,
+  reviewDrillCount,
   ROUND,
   tagKey,
   untouchedWithErrors,
@@ -238,13 +239,18 @@ export function Overview({
   /** Due points a review round can draw from now (skipped drills out, the « 包含细节题 » switch followed). */
   const reviewable = useMemo(() => {
     const errors = essayErrors(progress);
-    const can = (includeDetail: boolean) =>
-      due.filter((id) => {
-        const p = byId.get(id);
-        return !!p && countMatchingDrills(p, progress, mineDrills(errors.get(id)), { includeDetail }) > 0;
-      }).length;
+    const count = (includeDetail: boolean) => {
+      let points = 0, drills = 0;
+      for (const id of due) {
+        const n = reviewDrillCount(byId.get(id)!, progress, mineDrills(errors.get(id)), includeDetail);
+        if (n > 0) points++;
+        drills += n;
+      }
+      return { points, drills };
+    };
     const withDetail = readIncludeDetail();
-    return { now: can(withDetail), withDetail: withDetail ? 0 : can(true) };
+    const { points, drills } = count(withDetail);
+    return { now: drills, points, withDetail: !drills && !withDetail ? count(true).drills : 0 };
   }, [due, byId, progress]);
 
   const review = () => {
@@ -407,7 +413,7 @@ export function Overview({
                   disabled={reviewable.now === 0}
                   title={reviewable.now === 0 ? (reviewable.withDetail > 0 ? "勾选「包含细节题」后可练" : "到期的语法点暂无可练题目") : undefined}
                 >
-                  复习 {due.length} 个语法点（约 {due.length * REVIEW_ROUND} 题） <ArrowRight size={18} />
+                  复习 {reviewable.points || due.length} 个语法点（约 {reviewable.now} 题） <ArrowRight size={18} />
                 </button>
                 {reviewable.now === 0 && (
                   <p className="muted small gram-review-empty">
@@ -1733,8 +1739,8 @@ function PracticePanel({
   /** 细节 drills the switch would add (with the kind filter on). */
   const detailExtra = tiered ? countMatchingDrills(point, progress, mine, { ...(kind ? { kind } : {}), includeDetail: true }) - countMatchingDrills(point, progress, mine, kind ? { kind } : undefined) : 0;
   const detailTotal = tiered ? countMatchingDrills(point, progress, [], { includeDetail: true }) - countMatchingDrills(point, progress, []) : 0;
-  /** Tiered points: the drills of the point under the switch (skipped ones out), so that it adds up with +N 细节题 and the kinds. */
-  const bankSize = tiered ? countMatchingDrills(point, progress, [], { includeDetail: withDetail }) : point.drills.length;
+  /** Practice counts always exclude skips, including on learner-created points. */
+  const bankSize = countMatchingDrills(point, progress, [], { includeDetail: withDetail });
   const statOf = useCallback((t: string) => effectiveTagStat(point, progress.gramTags, t), [point, progress.gramTags]);
   const tags = useMemo(
     () => tagsOf(point).filter((t) => point.drills.some((d) => resolveTag(point, d.g) === t) || Boolean(statOf(t)?.n)),

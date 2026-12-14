@@ -6,7 +6,8 @@
  * Not in the entry bundle (it reads lib/grammar.ts); the catalogue derivation is in the light ./grammar-user.ts.
  */
 import { foldAccents } from "../lib/accent";
-import { drillId, type Drill, type GrammarPointMeta } from "../lib/grammar";
+import type { Drill, GrammarPointMeta } from "../lib/grammar";
+import { editedSkips, migrateSkips } from "./grammar-skip";
 import { stripGrammarMarks } from "../lib/grammar-marks";
 import {
   BUILTIN_GRAMMAR_IDS,
@@ -191,14 +192,13 @@ export function applyUpdateCustomGrammar(
       }
     }
   }
-  const kept = new Set(point.drills.map((d) => drillId(id, d)));
-  const gramSkip = p.gramSkip?.filter((k) => !k.startsWith(`${id}:`) || kept.has(k));
+  const gramSkip = p.gramSkip && editedSkips(p, id, prev.drills, point.drills);
   const next: Progress = { ...p, customGrammar: { ...p.customGrammar, [id]: point } };
   if (gramTags !== p.gramTags) {
     if (gramTags && Object.keys(gramTags).length) next.gramTags = gramTags;
     else delete next.gramTags;
   }
-  if (gramSkip && gramSkip.length !== p.gramSkip?.length) {
+  if (gramSkip) {
     if (gramSkip.length) next.gramSkip = gramSkip;
     else delete next.gramSkip;
   }
@@ -300,7 +300,9 @@ export function applyUpdateOverlayItem(p: Progress, pointId: string, subId: stri
   const draft = { ...prev, [kind]: list.map((x) => (x.id === subId ? edited : x)), updatedAt: after(now, prev.updatedAt) };
   const overlay = sanitizeGrammarOverlays({ [pointId]: draft })?.[pointId];
   if (!overlay || !(overlay[kind] as unknown as { id: string }[] | undefined)?.some((x) => x.id === subId)) return { p, result: fail("补充内容不完整") };
-  return { p: { ...p, grammarOverlays: { ...p.grammarOverlays, [pointId]: overlay } }, result: { ok: true, value: subId } };
+  const next = { ...p, grammarOverlays: { ...p.grammarOverlays, [pointId]: overlay } };
+  if (kind === "drills" && p.gramSkip) next.gramSkip = migrateSkips(p.gramSkip, p);
+  return { p: next, result: { ok: true, value: subId } };
 }
 
 /** Remove one sub-item (tombstoned, so another device's copy does not bring it back). */

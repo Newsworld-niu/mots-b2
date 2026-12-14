@@ -11,6 +11,7 @@ import type { ReactElement } from "react";
 import { act, cleanup, fireEvent, render as rtlRender, screen, waitFor, within } from "@testing-library/react";
 import { AtlasContext } from "../../atlas/context";
 import { evictingAtlas } from "../../test-atlas";
+import { legacyDrillId } from "../../lib/drill-id";
 import { drillId, drillTier, tagLabel, type Drill, type GrammarData, type GrammarPoint } from "../../lib/grammar";
 import { go } from "../../lib/router";
 import { countMatchingDrills, GRAMMAR_INCLUDE_DETAIL_KEY } from "../../store/grammar";
@@ -406,6 +407,69 @@ function renderSession(steps: Drill[], onExit: () => void, mode: "round" | "retr
     </>,
   );
 }
+
+test("untiered practice count excludes legacy skips and the marked correction agrees with the spoken text", () => {
+  const prefix = "Il est parti tôt ";
+  const wrong = "à cause qu'";
+  const f: Drill = { k: "f", s: prefix + wrong + "il était fatigué.", b: [prefix.length, prefix.length + wrong.length], r: ["car"], h: "", z: "", y: "" };
+  const point = { ...frozenInterrogation, drills: [ER, f] };
+  act(() => store.progress((p) => ({ ...p, gramSkip: [legacyDrillId(point.id, ER)] })));
+  render(<PointView data={frozenData} point={point} onStart={() => {}} />);
+  assert.match(document.getElementById("gram-sec-practice")!.textContent ?? "", /题库 1 题/);
+  cleanup();
+  renderSession([f], () => {});
+  fireEvent.click(screen.getByRole("button", { name: /没有错/ }));
+  assert.equal(document.querySelector(".gram-full")?.textContent, "Il est parti tôt car il était fatigué.");
+  assert.equal(document.querySelector(".gram-full b")?.textContent, "car");
+});
+
+test("old-app skips affect the first draw and counts, and reporting a revised drill writes its published id", () => {
+  const revised = { ...VOUS, s: VOUS.s + " !" };
+  const report = { ...GER, s: GER.s + " !" };
+  const typed = present.drills.find((d) => d.k === "t" && drillTier(present, d) !== "detail")!;
+  const point = { ...present, drills: [revised, report, typed] };
+  const catalogue = { ...data, points: [point] };
+  const old = legacyDrillId(point.id, revised);
+  assert.notEqual(old, revised.id);
+  act(() => store.progress((p) => ({ ...p, gramSkip: [old] })));
+  let drawn: Drill[] = [];
+  const open = () => render(<PointView data={catalogue} point={point} onStart={(steps) => { drawn = steps.map((s) => s.drill); }} />);
+  open();
+  const panel = document.getElementById("gram-sec-practice")!;
+  assert.match(panel.textContent ?? "", /题库 2 题/);
+  assert.deepEqual([...panel.querySelectorAll(".gram-kind-filter small")].map((x) => x.textContent), ["1", "1"]);
+  fireEvent.click(panel.querySelector(".gram-practice-go")!);
+  assert.deepEqual(new Set(drawn), new Set([report, typed]));
+  cleanup();
+  renderSession([report], () => {}, "round", catalogue);
+  fireEvent.click(optionButton("commencons"));
+  const button = screen.getByRole("button", { name: /这题有问题/ }) as HTMLButtonElement;
+  fireEvent.click(button);
+  assert.ok(button.disabled);
+  assert.match(button.textContent ?? "", /以后不会再出这题/);
+  assert.notEqual(report.id, legacyDrillId(point.id, report));
+  assert.deepEqual(new Set(store.get().progress.gramSkip), new Set([old, report.id]));
+  cleanup();
+  open();
+  fireEvent.click(document.querySelector(".gram-practice-go")!);
+  assert.deepEqual(drawn, [typed]);
+  cleanup();
+  act(() => store.progress((p) => ({ ...p, gram: { present: dueCard(Date.now() - DAY) } })));
+  render(<Overview data={catalogue} tabs={<div />} onStart={(steps) => { drawn = steps.map((s) => s.drill); }} onDiscourse={() => {}} />);
+  fireEvent.click(screen.getByRole("button", { name: /复习 1 个语法点.*约 1 题/ }));
+  assert.deepEqual(drawn, [typed]);
+  cleanup();
+  act(() => store.progress((p) => ({
+    ...p, gramSkip: [old, legacyDrillId(point.id, report), legacyDrillId(point.id, typed)],
+    gram: { present: dueCard(Date.now() - DAY) }, gramTags: { "present|ger-cer": { n: 5, w: 4 } },
+  })));
+  render(<Overview data={catalogue} tabs={<div />} onStart={() => assert.fail("no drills")} onDiscourse={() => {}} />);
+  assert.equal(document.querySelector(".gram-weak-box li"), null);
+  const due = screen.getByRole("button", { name: /复习 1 个语法点/ }) as HTMLButtonElement;
+  assert.ok(due.disabled);
+  assert.match(due.textContent ?? "", /约 0 题/);
+  assert.equal(due.title, "到期的语法点暂无可练题目");
+});
 
 test("Session: a wrong answer opens its rule; leaving mid-round asks first (cancel stays, confirm goes to the rule, the set kept, nothing graded)", async () => {
   startAt();
