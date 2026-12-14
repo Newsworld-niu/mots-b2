@@ -4,6 +4,7 @@ import { sanitizeExamLog, sanitizeMockRecords, sanitizeSpeakingSessions, sanitiz
 import { sanitizeAiTasks, sanitizeEssays, sanitizeNotes, type EssayCorrection } from "../lib/essay-schema";
 import { sanitizeMisses, sanitizeSources } from "../lib/listening-schema";
 import { sanitizeDrillDays } from "../lib/drill-schema";
+import { migrateSkips } from "./grammar-skip";
 import type { BookProgressEntry, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
 import { sanitizePlacement } from "../lib/placement-schema";
 import { POS_OPTIONS } from "../lib/pos";
@@ -382,10 +383,6 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
         };
     if (Object.keys(days).length) out.gramDays = days;
   }
-  if (Array.isArray(v.gramSkip)) {
-    const skip = [...new Set(v.gramSkip.filter((x): x is string => typeof x === "string" && /^[a-z0-9-]{2,40}:[a-z0-9]{1,12}$/.test(x)))].slice(0, 5000);
-    if (skip.length) out.gramSkip = skip;
-  }
   if (isObj(v.gramTags)) {
     const tags: Record<string, { n: number; w: number }> = {};
     for (const [k, t] of Object.entries(v.gramTags))
@@ -565,6 +562,10 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
   if (customGrammar) out.customGrammar = customGrammar;
   const grammarOverlays = sanitizeGrammarOverlays(v.grammarOverlays);
   if (grammarOverlays) out.grammarOverlays = grammarOverlays;
+  if (Array.isArray(v.gramSkip)) {
+    const skip = migrateSkips(v.gramSkip, out);
+    if (skip.length) out.gramSkip = skip;
+  }
   const grammarDecks = sanitizeGrammarDecks(v.grammarDecks);
   if (grammarDecks) out.grammarDecks = grammarDecks;
   const customExpr = sanitizeCustomExpr(v.customExpr);

@@ -4,7 +4,6 @@
  * scripts/build-grammar.ts, kept apart so that they can be tested on small hand-made points.
  */
 import {
-  drillId,
   GRAMMAR_INDEX_TAG_RE,
   GRAMMAR_PAGE_ANCHORS,
   GRAMMAR_SEMANTIC_TAG_RE,
@@ -159,7 +158,7 @@ export function checkTieredPoint(p: TieredPoint, baseline: { rules: number; trap
 
 /** A drill patch: finds exactly one drill (by id, or by sentence and blank) and sets its tag, layer, Chinese, explanation, hint or distractor notes. */
 export interface DrillPatch {
-  /** drillId (point:hash). */
+  /** Published id from the ledger (point:hash). */
   id?: string;
   /** The sentence (s), or the sentence given of a rewrite drill (q). */
   match?: string;
@@ -181,7 +180,7 @@ const PATCH_KEYS = new Set(["id", "match", "b", "g", "tier", "z", "y", "h", "e",
 const isPlainRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
 const patchHits = (pointId: string, d: Drill, x: DrillPatch) => {
-  if (x.id !== undefined) return drillId(pointId, d) === x.id;
+  if (x.id !== undefined) return d.id === x.id && d.id.startsWith(pointId + ":");
   if (x.match === undefined) return false;
   if (!(d.s === x.match || (d.k === "x" && d.q === x.match))) return false;
   if (x.b === undefined) return true;

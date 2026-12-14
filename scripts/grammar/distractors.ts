@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { ConjVerb } from "../../src/lib/conjugation.ts";
+import { drillIdentity } from "../../src/lib/drill-id.ts";
 import { answerOf, stripGrammarMarks, type ChoiceDrill, type GrammarData } from "../../src/lib/grammar.ts";
 
 export const { keywords }: { keywords: string[] } = JSON.parse(
@@ -217,7 +218,7 @@ export const describeIssue = (i: DistractorIssue) =>
   "distractor " + i.point + " «" + i.s + "» " + i.option + ": " + i.why + " (" + i.code + ")";
 
 export function checkChangedClues(base: GrammarData, cur: GrammarData, clues: readonly string[]) {
-  const key = (id: string, d: ChoiceDrill) => [id, d.s, d.b].join("\0");
+  const key = (id: string, d: ChoiceDrill) => JSON.stringify([id, drillIdentity(d)]);
   const content = (d: ChoiceDrill) => JSON.stringify([d.o, d.e]);
   const previous = new Map<string, string>();
   for (const { id, drills } of base.points)

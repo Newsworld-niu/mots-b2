@@ -16,7 +16,10 @@
  * a contraction that is spelled out). Distractors are other real forms of the same word. Points without
  * enough sentences get template drills (city and country prepositions).
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { DrillLedger, changesPath, ledgerPath, parseLedger } from "./grammar/drill-ledger.ts";
+import { AutoExamples } from "./grammar/auto-examples.ts";
+import { drillIdentity } from "../src/lib/drill-id.ts";
 import { checkCoverage, coverageStats, readCoverageDir } from "./grammar/coverage.ts";
 import { artifactDiff } from "./grammar/artifacts.ts";
 import { buildConjIndex, checkDistractors, describeIssue, DETERMINERS } from "./grammar/distractors.ts";
@@ -89,14 +92,19 @@ interface Sentence {
   pos: string;
   lemma: string;
 }
+const bindings = parseLedger(readFileSync(resolve(ROOT, ledgerPath), "utf8"));
+const ledger = new DrillLedger(bindings);
+const examples = new AutoExamples(bindings);
 const sentences: Sentence[] = [];
 for (const e of lexicon)
   (e.examples ?? []).forEach((x, i) => {
-    if (!x.fr || x.fr.length > MAX_SENTENCE || !x.zh) return;
+    if (!x.fr || !x.zh) return;
+    const { fr, hl } = examples.analyse(e.id, x.fr, highlights[e.id]?.[i]);
+    if (fr.length > MAX_SENTENCE) return;
     // keep complete sentences only: drop OCR headings, lowercase fragments, dictionary glosses (=, /)
-    if (/\p{Lu}{2,}\s+\p{Lu}{2,}|^\p{Lu}{3,}|[=/]/u.test(x.fr)) return;
-    if (!/^[«—–"\s]*\p{Lu}/u.test(x.fr) || !/[.!?»…]$/.test(x.fr.trim())) return;
-    sentences.push({ fr: x.fr, zh: x.zh, w: e.id, hl: highlights[e.id]?.[i], pos: e.pos, lemma: e.lemma });
+    if (/\p{Lu}{2,}\s+\p{Lu}{2,}|^\p{Lu}{3,}|[=/]/u.test(fr)) return;
+    if (!/^[«—–"\s]*\p{Lu}/u.test(fr) || !/[.!?»…]$/.test(fr.trim())) return;
+    sentences.push({ fr, zh: x.zh, w: e.id, hl, pos: e.pos, lemma: e.lemma });
   });
 
 interface Tok {
@@ -471,7 +479,7 @@ for (const p of points) collected.set(p.id, { drills: [], per: new Map(), seen: 
 
 function add(point: string, d: Drill, ...keys: string[]) {
   const c = collected.get(point)!;
-  const sig = `${d.s}|${d.k === "c" ? d.b.join(",") : ""}`;
+  const sig = JSON.stringify(drillIdentity(d));
   if (c.seen.has(sig)) return;
   if (keys.some((k) => (c.per.get(k) ?? 0) >= PER_WORD)) return;
   if (d.k === "c") {
@@ -1044,20 +1052,14 @@ for (const p of points)
 
 /* ---------- output ---------- */
 
-/** Stable order: shorter sentences first, then a fixed shuffle so a point does not start with one word. */
-const hash = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 const out: GrammarData = {
   v: 1,
   points: points.map((p) => {
     const auto = collected.get(p.id)!.drills;
     const own = writtenBy.get(p.id) ?? [];
-    const seen = new Set(own.map((d) => d.s));
     const cap = own.length >= 25 ? MAX_AUTO_WITH_OWN : MAX_AUTO;
-    const picked = [...auto]
-      .filter((d) => !seen.has(d.s))
-      .sort((a, b) => (a.s.length > 90 ? 1 : 0) - (b.s.length > 90 ? 1 : 0) || hash(a.s) - hash(b.s))
-      .slice(0, cap);
-    const drills = [...own, ...picked];
+    const picked = ledger.select(p.id, auto, own, cap);
+    const drills = [...own, ...picked.map((d) => examples.restore(d))].map((d) => ledger.forPatch(p.id, d));
     if (p.format !== "tiered") {
       if (drillPatchesOf.has(p.id)) fail(p.id, "drillPatches are for a tiered point");
       return { ...p, drills };
@@ -1070,6 +1072,8 @@ const out: GrammarData = {
   }),
   ...(matrices.length ? { matrices } : {}),
 };
+ledger.publish(out, read(changesPath));
+if (checkOnly && ledger.additions.length) fail(ledgerPath, "未登记新题，运行 npm run lexicon:grammar 并提交");
 const coverage = readCoverageDir(resolve(ROOT, "data/grammar/coverage"));
 const coverageProblems = checkCoverage(out, coverage);
 if (coverageProblems.length) fail("coverage (GEN-SPEC §10)", "\n  " + coverageProblems.join("\n  "));
@@ -1091,6 +1095,7 @@ if (checkOnly) {
   console.log("构建产物与源数据一致");
 } else {
   mkdirSync(resolve(ROOT, "public/atlas"), { recursive: true });
+  if (ledger.additions.length) appendFileSync(resolve(ROOT, ledgerPath), ledger.additions.map((row) => JSON.stringify(row) + "\n").join(""));
   for (const { path, content } of artifacts) writeFileSync(path, content);
 }
 for (const p of out.points) console.log(`${p.id.padEnd(22)} ${String(writtenBy.get(p.id)?.length ?? 0).padStart(4)} written, ${String(collected.get(p.id)!.drills.length).padStart(5)} found, ${p.drills.length} kept`);

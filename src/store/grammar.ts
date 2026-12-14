@@ -11,6 +11,7 @@ import { review, Rating, type Grade } from "./srs";
 import { minimalFixSpan } from "../lib/fix-span";
 import { CUSTOM_GRAM_ID } from "../lib/study-items-schema";
 import { dayKey, store, type Progress } from "./store";
+import { migrateSkips, skipped } from "./grammar-skip";
 
 export { minimalFixSpan };
 
@@ -227,7 +228,7 @@ export function matchesFilter(point: GrammarPoint, d: Drill, filter?: DrillFilte
 function filteredPool(point: GrammarPoint, p: Pick<Progress, "gramSkip">, mine: FixDrill[], filter?: DrillFilter) {
   const skip = new Set(p.gramSkip ?? []);
   return {
-    pool: point.drills.filter((d) => !skip.has(drillId(point.id, d)) && matchesFilter(point, d, filter)),
+    pool: point.drills.filter((d) => !skipped(point, d, skip) && matchesFilter(point, d, filter)),
     mine: mine.filter((d) => matchesFilter(point, d, filter)),
   };
 }
@@ -255,6 +256,15 @@ export function writeIncludeDetail(v: boolean): void {
 export function countMatchingDrills(point: GrammarPoint, p: Pick<Progress, "gramSkip">, mine: FixDrill[] = [], filter?: DrillFilter) {
   const f = filteredPool(point, p, mine, filter);
   return f.pool.length + f.mine.length;
+}
+
+/** In a mixed round, reserve two places for the point's exercises. */
+const mineLimit = (n: number, poolSize: number, filter?: DrillFilter) =>
+  filter?.tag === ESSAY_TAG || !poolSize ? n : Math.min(MINE_PER_ROUND, Math.max(0, n - 2));
+
+export function reviewDrillCount(point: GrammarPoint, p: Pick<Progress, "gramSkip">, mine: FixDrill[], includeDetail: boolean) {
+  const f = filteredPool(point, p, mine, { includeDetail });
+  return Math.min(REVIEW_ROUND, f.pool.length + Math.min(f.mine.length, mineLimit(REVIEW_ROUND, f.pool.length)));
 }
 
 /**
@@ -311,7 +321,7 @@ export function pickDrills(
   };
   const out: Drill[] = [];
   // the learner's own mistakes: at most two in a mixed round; a round of only fix drills may take more
-  const ownCap = filter?.tag === ESSAY_TAG ? n : pool.length ? Math.min(MINE_PER_ROUND, Math.max(0, n - 2)) : n;
+  const ownCap = mineLimit(n, pool.length, filter);
   const own = [...mine].sort(() => rnd() - 0.5).slice(0, ownCap);
   const kinds = new Map<string, number>();
   let last = "";
@@ -362,7 +372,7 @@ export const shouldAmendRewrite = (verdict: "correct" | "almost" | "wrong") => v
 /** 这题有问题: never ask this drill again. */
 export function skipDrill(point: string, d: Drill) {
   const id = drillId(point, d);
-  store.progress((p) => (p.gramSkip?.includes(id) ? p : { ...p, gramSkip: [...(p.gramSkip ?? []), id] }));
+  store.progress((p) => (p.gramSkip?.includes(id) ? p : { ...p, gramSkip: migrateSkips([id, ...(p.gramSkip ?? [])], p) }));
 }
 
 function bumpTagStat(gramTags: Record<string, { n: number; w: number }>, pointId: string, tag: string, ok: boolean) {

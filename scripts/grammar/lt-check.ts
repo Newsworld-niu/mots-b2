@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { fillDrill } from "../../src/lib/drill-fill.ts";
 import { answerOf, joinOrderTokens, stripGrammarMarks, type GrammarData } from "../../src/lib/grammar.ts";
 import { COVERAGE_REQUIRED } from "./coverage.ts";
 import { hasVisibleClue, keywords } from "./distractors.ts";
@@ -92,7 +93,7 @@ export function extract(data: GrammarData) {
         d.alts?.forEach((alt, j) => correct(joinOrderTokens(alt, d.p), "alts." + j));
       } else {
         // b indexes the unmodified JS string (UTF-16), before markup removal or NFC.
-        const fill = (form: string) => d.s.slice(0, d.b[0]) + form + d.s.slice(d.b[1]);
+        const fill = (form: string) => fillDrill(d, form);
         if (d.k === "t") d.a.forEach((a, j) => correct(fill(a), "a." + j));
         else if (d.k === "f") {
           if (!d.r.length) correct(d.s, "s");
@@ -385,7 +386,7 @@ function changedPoints(
 ) {
   const reasons: string[] = [];
   const points = new Set<string>();
-  for (const file of [rulesPath, "scripts/grammar/lt-check.ts", "scripts/grammar/coverage.ts"]) {
+  for (const file of [rulesPath, "src/lib/drill-fill.ts", "scripts/grammar/lt-check.ts", "scripts/grammar/coverage.ts"]) {
     if (baseFile(base, file) !== readFileSync(resolve(root, file), "utf8"))
       reasons.push(file + " 变化，检查全部点");
   }

@@ -7,9 +7,9 @@
  * accepted as correct; `syn`: other expressions that make an equally grammatical and natural sentence in that exact
  * gap, accepted as a near miss). Another card of the same function that is not in `syn` does NOT fit the gap
  * (grâce à in "retardé [en raison de] la grève", si bien que in "nous irons [donc] mardi") and is graded wrong.
- * Card ids come from the group and the French, so they stay stable while the wording of a card does not change.
+ * Published ids are Progress.expr keys. Preserve them across wording changes.
  */
-import { foldAccents, spellingVerdict } from "./accent";
+import { spellingVerdict } from "./accent";
 import { TOPICS } from "./exam";
 import { CONNECTORS, FRAMES } from "./expressions-conn";
 import { COLLOCATIONS, LETTER, REFORMULATIONS, REGISTERS } from "./expressions-more";
@@ -64,23 +64,20 @@ export interface Expression {
   updatedAt?: number;
 }
 
-/** A card as written in the data files: [French, Chinese, example with gap, Chinese of the example, extras]. */
-export type RawExpr = [fr: string, zh: string, ex: string, exZh: string, more?: Pick<Expression, "note" | "alt" | "syn" | "reg" | "frDef" | "reformFrom">];
+/** A card as written in the data files: [published id, French, Chinese, example with gap, Chinese of the example, extras]. */
+export type RawExpr = [id: string, fr: string, zh: string, ex: string, exZh: string, more?: Pick<Expression, "note" | "alt" | "syn" | "reg" | "frDef" | "reformFrom">];
 
-export const exprSlug = (s: string) =>
-  foldAccents(s)
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 50);
-
-const fromRaw = (group: ExprGroup, fn: string, [fr, zh, ex, exZh, more]: RawExpr): Expression => ({ id: `${group}-${exprSlug(fr)}`, group, fn, fr, zh, ex, exZh, ...more });
+const fromRaw = (group: ExprGroup, fn: string, [id, fr, zh, ex, exZh, more]: RawExpr): Expression =>
+  ({ id, group, fn, fr, zh, ex, exZh, ...more });
 
 const collocations = (): Expression[] =>
   COLLOCATIONS.flatMap(([topicId, list]) => {
     const topic = TOPICS.find((t) => t.id === topicId);
-    return list.flatMap(([fr, ex, exZh]) => {
-      const zh = topic?.vocab.find(([v]) => v === fr)?.[1];
-      return topic && zh ? [{ id: `col-${exprSlug(fr)}`, group: "col" as const, fn: `话题 · ${topic.zh}`, fr, zh, ex, exZh, topic: topicId }] : [];
+    if (!topic) throw new Error("Unknown collocation topic " + topicId);
+    return list.map(([id, fr, ex, exZh]): Expression => {
+      const zh = topic.vocab.find(([v]) => v === fr)?.[1];
+      if (!zh) throw new Error(`Missing vocabulary for ${id} in ${topicId}: ${fr}`);
+      return { id, group: "col", fn: `话题 · ${topic.zh}`, fr, zh, ex, exZh, topic: topicId };
     });
   });
 

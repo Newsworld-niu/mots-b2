@@ -3,6 +3,7 @@ import { root } from "./check-base.ts";
 
 const checks = [
   ["scripts/build-grammar.ts", "--check"],
+  ["scripts/grammar/check-progress-ids.ts"],
   ["scripts/grammar/distractors-cli.ts", "--changed"],
   ["scripts/grammar/lt-check.ts"],
 ];
