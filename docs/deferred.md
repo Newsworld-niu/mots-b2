@@ -105,19 +105,19 @@
 | run_08c8d1-R20 | open | quick | data/grammar/coverage/relatifs.json:1509–1522（rel-que-measure-duration） | claim 列出 peser，但没有对应例句和题。 | run_08c8d1、PR #63 | 2026-12-13 | — |
 | run_08c8d1-R21 | open | quick | relatifs-composes g=rc-noun-inversion（Les principes sur lesquels s'appuie cette charte） | 选择题考 sur lesquels 与 sur qui 的区别，没有考名词主语后置的识别。 | run_08c8d1、PR #63 | 2026-12-13 | — |
 | run_08c8d1-R22 | open | quick | coverage-pronoun-5b.json procès-verbal 题 | 错项 après lequel 存在边缘读法。 | run_08c8d1、PR #63 | 2026-12-13 | — |
-| run_e2029f-R8 | open | quick | data/grammar/enrich/a1-a2.json pronominaux 讲义（泛指无主语保留 se 的表述） | 「泛指无主语才保留 se」表述易误读，需改为不排他的说法。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R9 | open | quick | scripts/grammar/coverage.test.ts（5d 测试块）；data/grammar/new-drills/coverage-pronominaux-passif-5d.json 改错题分布 | D18 / D7 相关测试断言可加严；改错题中原句正确（r: []）比例偏高。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R10 | open | quick | pronominaux#pron-body-def 例句 | s'est blessé sa jambe 属标记性用法，作例句需加说明或替换。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R11 | open | quick | pronominaux 例句 se sont plu à Lyon | 中译偏离首读（se plaire 的「喜欢待在某地」义）。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R12 | open | quick | pronominaux 干扰项 couche | 错因说法偏强。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R13 | open | quick | passif-autres suivi par / de 题 | 只靠 h 提示排除 de，题面缺区分线索。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R14 | open | quick | data/grammar/coverage/pronominaux.json、passif-autres.json refs | 两份清单的 refs 全部标 unchecked，待核对参考书章节或网页。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R18 | open | quick | son passeport 键入题 | le 也可接受，靠 h 锁定答案。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R19 | open | quick | se rappeler à moi 题错因 | 错因未提 se rappeler à qqn 的另一义（让人想起自己）。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R20 | fixed | quick | output/pr-draft-5d.md（未入库）「## 遗留问题（非阻塞）」 | PR 草稿该节写「无」，与本批遗留不符。 | run_e2029f、PR 待回填 | 2026-12-14 | PR 待回填 描述已逐条补写 16 条遗留（2026-12-14） |
-| run_e2029f-R21 | open | quick | se laisser convaincre par 题 | 挂到 par / de 选择考点，但作答片段不考介词，属弱挂。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R22 | open | quick | laisse les enfants {se reposer} 改错题 | 原句正确，学习者按 D15 省 se 改成 reposer 会被判错。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R23 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1269（par cartons de six 题） | 译文「六瓶一箱」额外假定瓶装，建议写「每箱六件」。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R24 | open | quick | data/grammar/coverage/passif-autres.json:766 pa-neutral-change-vs-pronominal-passive | 例句后半用邻居相互问候，对照不够直接，可换挂护理规程被动例句。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R25 | open | quick | data/grammar/coverage/passif-autres.json:1267（pa-literary-passive-variants 名词化题）；enrich/b2.json:15663 补丁 | 标题 La publication du rapport annuel est prévue en mai 本身含 être + 分词，讲名词化替代被动时易混淆。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
-| run_e2029f-R26 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1343（cambrioleur se faire 改写题） | h 已给出 Le cambrioleur s'est…，判断量偏小。 | run_e2029f、PR 待回填 | 2026-12-14 | — |
+| run_e2029f-R8 | open | quick | data/grammar/enrich/a1-a2.json pronominaux 讲义（泛指无主语保留 se 的表述） | 「泛指无主语才保留 se」表述易误读，需改为不排他的说法。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R9 | open | quick | scripts/grammar/coverage.test.ts（5d 测试块）；data/grammar/new-drills/coverage-pronominaux-passif-5d.json 改错题分布 | D18 / D7 相关测试断言可加严；改错题中原句正确（r: []）比例偏高。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R10 | open | quick | pronominaux#pron-body-def 例句 | s'est blessé sa jambe 属标记性用法，作例句需加说明或替换。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R11 | open | quick | pronominaux 例句 se sont plu à Lyon | 中译偏离首读（se plaire 的「喜欢待在某地」义）。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R12 | open | quick | pronominaux 干扰项 couche | 错因说法偏强。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R13 | open | quick | passif-autres suivi par / de 题 | 只靠 h 提示排除 de，题面缺区分线索。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R14 | open | quick | data/grammar/coverage/pronominaux.json、passif-autres.json refs | 两份清单的 refs 全部标 unchecked，待核对参考书章节或网页。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R18 | open | quick | son passeport 键入题 | le 也可接受，靠 h 锁定答案。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R19 | open | quick | se rappeler à moi 题错因 | 错因未提 se rappeler à qqn 的另一义（让人想起自己）。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R20 | fixed | quick | output/pr-draft-5d.md（未入库）「## 遗留问题（非阻塞）」 | PR 草稿该节写「无」，与本批遗留不符。 | run_e2029f、PR #64 | 2026-12-14 | PR #64 描述已逐条补写 16 条遗留（2026-12-14） |
+| run_e2029f-R21 | open | quick | se laisser convaincre par 题 | 挂到 par / de 选择考点，但作答片段不考介词，属弱挂。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R22 | open | quick | laisse les enfants {se reposer} 改错题 | 原句正确，学习者按 D15 省 se 改成 reposer 会被判错。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R23 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1269（par cartons de six 题） | 译文「六瓶一箱」额外假定瓶装，建议写「每箱六件」。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R24 | open | quick | data/grammar/coverage/passif-autres.json:766 pa-neutral-change-vs-pronominal-passive | 例句后半用邻居相互问候，对照不够直接，可换挂护理规程被动例句。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R25 | open | quick | data/grammar/coverage/passif-autres.json:1267（pa-literary-passive-variants 名词化题）；enrich/b2.json:15663 补丁 | 标题 La publication du rapport annuel est prévue en mai 本身含 être + 分词，讲名词化替代被动时易混淆。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_e2029f-R26 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1343（cambrioleur se faire 改写题） | h 已给出 Le cambrioleur s'est…，判断量偏小。 | run_e2029f、PR #64 | 2026-12-14 | — |
