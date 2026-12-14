@@ -3,6 +3,7 @@ import { conjugate } from "../conjugation/engine.ts";
 import { readJson } from "./check-base.ts";
 import { are1990OrthographyVariants, normAnswer } from "../../src/lib/grammar.ts";
 import { agree as agreeParticiple, startsWithFrenchVowel } from "../../src/lib/conjugation.ts";
+import { adverbial, word } from "./lexicon.ts";
 
 export type Tense = "pres" | "imp" | "fut" | "cond" | "subj";
 interface Verb {
@@ -63,8 +64,7 @@ for (const v of verbs) {
 }
 
 const clitics = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ne|se|me|te|le|la|les|lui|leur|y|en|ce) |[jnstmcl]')*$/u;
-const adverbs =
-  /^(?:(?:pas|plus|jamais|rien|point|guère|encore|souvent|toujours|bien|déjà|beaucoup|vraiment|aussi|tout|trop|mal|parfois|vite|peu|presque|mieux|partout|aujourd'hui) )*$/u;
+const adverbs = (text: string) => text.split(" ").filter(Boolean).every(adverbial);
 export const pronouns = ["je", "tu", "il|elle|on", "nous", "vous", "ils|elles"];
 export const subject = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ce) |[jc]')/;
 export function subjectPerson(before: string) {
@@ -94,11 +94,11 @@ export function analyze(input: string): Analysis[] {
     for (const f of finite.get(token[0]) ?? []) {
       if (person >= 0 && f.person !== person) continue;
       const head = { ...f, prefix, suffix, finite: f.verb, middle: "" };
-      if (!tail || adverbs.test(tail.trim() + " ")) result.push(head);
+      if (adverbs(tail)) result.push(head);
       if (!auxiliaries.includes(f.verb) || !tail) continue;
       const pp = tail.slice(tail.lastIndexOf(" ") + 1);
       const middle = tail.slice(1, tail.length - pp.length);
-      if (!adverbs.test(middle)) continue;
+      if (!adverbs(middle)) continue;
       for (const verb of participles.get(pp) ?? []) {
         result.push({ ...head, verb, middle, participle: pp });
       }
@@ -134,27 +134,104 @@ export function alternateSpellings(m: Analysis) {
     .filter((w) => w !== m.word && !are1990OrthographyVariants(m.word, w))
     .flatMap((w) => withPrefix(m.prefix, w + m.suffix));
 }
-export function followingParticiple(value: string) {
-  for (const word of value.split(/[,.;:!?]/)[0].trim().split(/\s+/)) {
-    if (!adverbs.test(word + " ")) return participles.has(word) ? word : undefined;
+
+/** Finite readings of one word, and the verbs of which it is a participle. */
+export const finiteReadings = (form: string) => finite.get(form) ?? [];
+export const participleVerbs = (form: string) => participles.get(form) ?? [];
+
+// Elision at the left edge of the blank cannot be repaired inside the blank:
+// the fixed text already shows j' or je, and only one of them fits the form.
+const elided = /(?:^|[ '-])(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)'$/;
+const elidable = /(?:^|[ '-])(?:je|ce|le|la|ne|que|se|me|te|de|jusque|lorsque|puisque|quoique) $/;
+/** Whether a form typed into the blank joins the fixed text on its left. */
+export function joins(before: string, form: string) {
+  const first = form.split(/[ -]/)[0];
+  const vowel = startsWithFrenchVowel(first);
+  if (elided.test(before)) return vowel;
+  if (elidable.test(before)) return !vowel;
+  if (/(?:^|[ '-])si $/.test(before)) return !/^ils?$/.test(first);
+  return true;
+}
+
+const shaped = /(?:[éiuû]|is|it|ait|int|ert|ort|os|ous)(?:e|s|es)?$/;
+export interface Governed {
+  /** A participle of the indexed verbs, or a word that may be one. */
+  participle?: string;
+  /** Only adverbs separate the blank from an indexed participle, or nothing in
+   * the clause resembles a participle. Otherwise the structure is unknown. */
+  certain: boolean;
+}
+/** What a bare avoir or être in the blank governs in the fixed text to its
+ * right: its own participle makes the two a compound tense. */
+export function governed(after: string): Governed {
+  let adjacent = true;
+  let possible: string | undefined;
+  for (const token of after.toLowerCase().normalize("NFC").split(/[,.;:!?]/)[0].match(/[\p{L}'-]+/gu) ?? []) {
+    if (participles.has(token)) return { participle: token, certain: adjacent };
+    if (adjacent && adverbial(token)) continue;
+    adjacent = false;
+    const known = word(token);
+    // A word of this shape may be the participle of a verb outside the index,
+    // unless the lexicon knows it only as a noun or as a function word.
+    if (shaped.test(token) && !known.closed && !(known.noun && !known.adjective)) possible ??= token;
   }
-  return undefined;
+  return { participle: possible, certain: !possible };
+}
+
+const reflexives = ["me", "te", "se", "nous", "vous", "se"];
+/** Object and reflexive pronouns between the subject and the verb: those in
+ * the fixed text before the blank when the subject is there too, then those
+ * typed inside the blank. */
+export function objectClitics(before: string, prefix: string, person: number) {
+  const inside = prefix.replace(subject, "");
+  const outside =
+    inside === prefix
+      ? before.match(/(?<!\p{L})(?:(?:ne|me|te|se|le|la|les|lui|leur|y|en|nous|vous) |[nmtsl]')+$/u)?.[0]
+      : "";
+  const fixed = outside?.match(/\p{L}+'?/gu) ?? [];
+  // nous and vous at the head of the fixed pronouns are the subject itself.
+  if ((person === 3 || person === 4) && fixed[0] === reflexives[person]) fixed.shift();
+  return [...fixed, ...(inside.match(/\p{L}+'?/gu) ?? [])].filter((c) => !/^n[e']$/.test(c));
+}
+/** A pronoun is reflexive only in the person of the subject: tu te lèves, but tu me vois. */
+export function reflexive(clitics: string[], person: number) {
+  return clitics.some((c) => c.replace(/'$/, "e") === reflexives[person]);
+}
+/** être with the participle of a verb conjugated with avoir is a passive, not a compound tense. */
+export function compoundTense(m: Analysis, clitics: string[]) {
+  return m.finite.i !== "être" || m.verb.a.includes("e") || reflexive(clitics, m.person);
+}
+/** The participle after avoir agrees with a direct object placed before it.
+ * Forms are returned only when the pronouns settle the agreement. */
+function participlesWithAvoir(verb: Verb, objects: string[]) {
+  // les is always a direct object of unknown gender, and so is elided l'.
+  // nous is plural when direct and invariable when indirect.
+  if (objects.some((c) => ["les", "l'", "nous"].includes(c))) return [];
+  if (objects.includes("la")) return [agree(verb, true, false)];
+  // le, an indirect object, or me, te and vous read as one man.
+  return [verb.pp];
 }
 
 export function futureAlternatives(m: Analysis, before: string) {
   if (m.tense !== "fut") return [];
-  if (m.participle)
+  const clitics = objectClitics(before, m.prefix, m.person);
+  if (m.participle) {
+    if (!compoundTense(m, clitics)) return [];
     return forms(m.verb, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + (m.middle ? " " + m.middle.trim() : "")));
-  const reflexive =
-    /(?:^|[ '])(?:me |te |se |[mst]'|nous |vous )$/.test(m.prefix.replace(subject, "")) ||
-    /(?:^|[ '])(?:me |te |se |[mst]')$/.test(before);
+  }
+  const pronominal = reflexive(clitics, m.person);
+  const objects = clitics.filter((c) => c.replace(/'$/, "e") !== reflexives[m.person]);
   const plural = m.person >= 3;
   const feminine = /(?:^|[ '])elles?(?: (?:ne )?(?:se |s')?)?$/.test(before) || /^elles? /.test(m.prefix);
   return auxiliaries.flatMap((aux) => {
     const etre = aux.i === "être";
-    if (reflexive ? !etre : !m.verb.a.includes(etre ? "e" : "a")) return [];
-    const pp = etre ? agree(m.verb, feminine, plural) : m.verb.pp;
-    return forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp));
+    if (pronominal ? !etre : !m.verb.a.includes(etre ? "e" : "a")) return [];
+    // A reflexive verb with a second object pronoun agrees with that object.
+    if (pronominal && objects.some((c) => /^(?:le|la|les|l')$/.test(c))) return [];
+    const agreed = etre ? [agree(m.verb, feminine, plural)] : participlesWithAvoir(m.verb, objects);
+    return agreed.flatMap((pp) =>
+      forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp)),
+    );
   });
 }
 

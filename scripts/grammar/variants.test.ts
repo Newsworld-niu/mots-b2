@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { atlasQuestion, questions } from "./questions.ts";
-import { analyze, indicativeDistractors, withPrefix } from "./morphology.ts";
+import { adverbial, word } from "./lexicon.ts";
+import { analyze, governed, indicativeDistractors, joins, objectClitics, reflexive, withPrefix } from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
 
 function make(before: string, answer: string, after = ".", options?: string[], hint = "") {
@@ -53,6 +54,197 @@ test("relative pronouns immediately follow the nominal superlative", () => {
     ["C'est la première ville où il ", "soit", " allé.", "est"],
     ["C'est le dernier train qu'il ", "puisse", " prendre.", "peut"],
   ]) assert.ok(inspect(make(before, answer, after)).hits.some((h) => h.rule === "superlative" && h.form === expected), before);
+});
+
+/** A sentence with its blank in brackets. Options make it a choice question. */
+function cloze(sentence: string, options?: string[], hint = "") {
+  const [before, answer, after] = sentence.split(/[[\]]/);
+  return make(before, answer, after, options, hint);
+}
+const found = (sentence: string, options?: string[]) =>
+  inspect(cloze(sentence, options)).hits.map((h) => [h.rule, h.direction, h.form].join(" "));
+
+// que after these nouns and locutions opens a complete clause, not a relative.
+for (const sentence of [
+  "Il est parti pour la seule raison qu'il [était] fatigué.",
+  "J'accepte, à la seule condition que tu [viennes] avec moi.",
+  "Il travaille le moins possible non qu'il [soit] paresseux.",
+  "Il parle le plus fort histoire qu'il [soit] content.",
+  "Il travaille le moins possible excepté qu'il [est] cher.",
+  // The same constructions with verbs that take an object.
+  "Il a agi pour la seule raison qu'il [voulait] partir.",
+  "C'est la seule preuve qu'il [a] menti.",
+  "Il a donné le seul ordre que chacun [fasse] son travail.",
+  "Il travaille le moins possible excepté qu'il [fait] ses devoirs.",
+  "Elle met la plus belle robe histoire qu'on la [remarque].",
+  "Il a pris la seule décision histoire qu'on le [laisse] tranquille.",
+  "Il a choisi le plus grand modèle pour qu'on le [voie].",
+  // que after a verb, or restrictive ne… que, is not a relative either.
+  "Le seul témoin affirme que tu [mens].",
+  "Le seul problème est que tu [viens] trop tard.",
+  "Je crois que le seul problème est que tu [fais] trop de bruit.",
+  "Le dernier juge que tu [as] tort.",
+  "Il ne lit le premier chapitre que quand il [a] le temps.",
+  "Il ne voit le seul médecin que lorsqu'il [est] malade.",
+  "C'est le plus souvent lui qui [vient].",
+  // où and dont after a locution in the complement belong to that locution.
+  "Paul est arrivé le dernier au moment où tout le monde [partait].",
+  "Il est parti le premier à l'heure où le soleil [est] levé.",
+  "Elle a répondu la première de la façon dont elle [répond] toujours.",
+]) test("no relative on a superlative in " + sentence, () => assert.deepEqual(found(sentence), []));
+
+for (const [sentence, indicative] of [
+  ["C'est la plus longue histoire que j'[aie] entendue.", "ai"],
+  ["C'est la robe la plus chère que j'[aie] vue.", "ai"],
+  ["Ce sont les plus beaux livres que j'[aie] lus.", "ai"],
+  ["C'est la plus vieille maison que je [connaisse].", "connais"],
+  ["C'est la seule étudiante étrangère qui [sache] cela.", "sait"],
+  ["Ce sont les seuls journaux que je [lise].", "lis"],
+  ["C'est la seule amie fidèle que j'[aie].", "ai"],
+  ["C'est le seul compromis que nous [puissions] accepter.", "pouvons"],
+  ["C'est le seul qui [puisse] m'aider.", "peut"],
+  ["C'est le meilleur que j'[aie] goûté.", "ai"],
+  ["C'est le plus beau film français que j'[aie] vu.", "ai"],
+  ["C'est la plus grande ville de France que je [connaisse].", "connais"],
+  // Nouns outside the lexicon, complements and pronominal superlatives.
+  ["C'est le seul de mes amis qui [sache] conduire.", "sait"],
+  ["C'est le meilleur des élèves que j'[aie] eus.", "ai"],
+  ["C'est la ville la plus belle du monde que j'[aie] visitée.", "ai"],
+  ["C'est l'homme le plus gentil que je [connaisse].", "connais"],
+  ["C'est le film le plus drôle que j'[aie] jamais vu.", "ai"],
+  ["Marie est la seule que j'[aie] invitée.", "ai"],
+  ["C'est le seul livre que je lui [aie] donné.", "ai"],
+  ["C'est la seule qui ne me [comprenne] pas.", "comprend"],
+  ["C'est le seul endroit où je [puisse] travailler.", "peux"],
+  ["C'est le seul moment où je [sois] tranquille.", "suis"],
+  ["C'est la seule façon dont il [puisse] réussir.", "peut"],
+  ["C'est le seul restaurant de la ville où je [puisse] dîner.", "peux"],
+  // Agreement with the antecedent shows the relative even after such a noun.
+  ["C'est la seule raison qu'il [ait] donnée.", "a"],
+]) test("a relative on the superlative in " + sentence, () =>
+  assert.deepEqual(found(sentence, [indicative]), ["superlative distractor " + indicative]));
+
+test("de sorte que after a superlative is judged by its own rule only", () => {
+  assert.deepEqual(found("Il est arrivé le premier de sorte qu'il [avait] le choix."), ["purpose missing ait"]);
+});
+
+test("nouns and adjectives are recognised in their regular feminine and plural forms", () => {
+  for (const form of ["chère", "beaux", "vieille", "étrangère", "longue", "grandes", "bel"])
+    assert.ok(word(form).adjective, form);
+  for (const form of ["journaux", "amie", "livres", "étudiantes"]) assert.ok(word(form).noun, form);
+  assert.deepEqual([...word("histoire").genders], ["f"]);
+  // An unknown word is neither excluded nor claimed; a closed-class word is excluded.
+  assert.deepEqual(
+    ["compromis", "excepté", "non", "depuis", "soigneusement"].map((form) => word(form).closed),
+    [false, true, true, true, true],
+  );
+  for (const form of ["enfin", "tous", "pas", "complètement", "déjà"]) assert.ok(adverbial(form), form);
+  for (const form of ["moment", "temps", "livre"]) assert.ok(!adverbial(form), form);
+});
+
+// Elision at the left edge of the blank is fixed text: a form that needs the
+// other spelling there is neither generated nor accepted as a rival.
+for (const [sentence, options] of [
+  ["Je partirai dès que j'[aurai reçu] votre réponse."],
+  ["Avant que j'[aie] fini."],
+  ["Avant que c'[ait] été décidé."],
+  ["Je ne pense pas qu'il le [soit].", ["est"]],
+  ["Il semble que c'[est] vrai.", ["soit"]],
+  ["Dès que tu le [verras], appelle-moi."],
+  ["Il semble que ce [soit] vrai.", ["est"]],
+  ["Quand j'[arriverai], nous dînerons."],
+  ["Dès que je [finirai], je sortirai."],
+  ["Quand ils s'[installeront], nous commencerons."],
+] as [string, string[]?][]) test("no form against the fixed elision in " + sentence, () =>
+  assert.deepEqual(found(sentence, options), []));
+
+test("a form joins the fixed text on its left", () => {
+  for (const [before, form, expected] of [
+    ["dès que j'", "recevrai", false],
+    ["dès que j'", "aurai reçu", true],
+    ["avant que c'", "n'ait", false],
+    ["qu'il le ", "est", false],
+    ["qu'il le ", "soit", true],
+    ["que tu la ", "auras vue", false],
+    ["que je ", "aurai fini", false],
+    ["que je ", "hurlerai", true],
+    ["que j'", "hurlerai", false],
+    ["que j'", "habiterai", true],
+    ["lorsqu'", "nous viendrons", false],
+    ["lorsque ", "il viendra", false],
+    ["si ", "il vient", false],
+    ["si ", "elle vient", true],
+    ["avant qu'il ", "ne parte", true],
+    ["avant que ", "ce ne soit", true],
+  ] as const) assert.equal(joins(before, form), expected, before + form);
+});
+
+test("the participle of an auxiliary-only blank is found without an adverb list", () => {
+  // Adverbs and floating quantifiers the old list did not name.
+  for (const sentence of [
+    "Dès qu'il [aura] enfin fini.",
+    "Quand nous [aurons] tous fini.",
+    "Tant que tu n'[auras] pas complètement fini.",
+    "Lorsqu'il [sera] enfin arrivé.",
+    "Quand tu [auras] entièrement lu le livre.",
+    "Dès que tu [auras] soigneusement relu.",
+    // Locutions and participles of verbs outside the index: unknown, so no guess.
+    "Dès qu'il [aura] à peine fini.",
+    "Quand tu [auras] un peu dormi.",
+    "Quand il [aura] sans doute terminé.",
+    "Dès que tu [auras] zzzment zzzé.",
+  ]) assert.deepEqual(found(sentence), [], sentence);
+  assert.deepEqual(governed(" enfin fini."), { participle: "fini", certain: true });
+  assert.deepEqual(governed(" pas complètement fini, tu restes."), { participle: "fini", certain: true });
+  assert.deepEqual(governed(" à peine fini."), { participle: "fini", certain: false });
+  assert.deepEqual(governed(" soigneusement relu."), { participle: "relu", certain: false });
+  assert.deepEqual(governed(" assez de temps, viens."), { participle: undefined, certain: true });
+  // A full predicate still has its compound form.
+  for (const [sentence, compound] of [
+    ["Dès que tu [auras] assez de temps.", "auras eu"],
+    ["Quand tu [auras] vingt ans.", "auras eu"],
+    ["Dès qu'il [sera] prêt.", "aura été"],
+    ["Quand il [sera] là.", "aura été"],
+  ]) assert.deepEqual(found(sentence), ["future missing " + compound], sentence);
+});
+
+test("a pronoun is reflexive only in the person of the subject, and avoir agrees with a preceding object", () => {
+  for (const [sentence, expected] of [
+    // Object pronouns of another person: avoir, with elision.
+    ["Dès que tu [me verras].", ["m'auras vu"]],
+    ["Dès que je [te verrai].", ["t'aurai vu"]],
+    ["Dès qu'elle [t'appellera].", ["t'aura appelé"]],
+    ["Dès que tu [lui parleras].", ["lui auras parlé"]],
+    // la is a feminine direct object; le is masculine.
+    ["Dès que tu [la verras].", ["l'auras vue"]],
+    ["Dès que tu [le verras].", ["l'auras vu"]],
+    // The gender of les and l', and the function of nous, are not in the blank.
+    ["Dès que tu [les verras].", []],
+    ["Dès que tu [l'appelleras].", []],
+    ["Dès que tu [nous verras].", []],
+    // The fixed pronoun would have to elide outside the blank.
+    ["Dès qu'il me [verra].", []],
+    ["Dès que tu la [verras].", []],
+    // Reflexive in the person of the subject: être.
+    ["Dès que tu [te lèveras].", ["te seras levé"]],
+    ["Dès que je [me lèverai].", ["me serai levé"]],
+    ["Dès que nous nous [lèverons].", ["serons levés"]],
+    ["Dès qu'ils se [lèveront].", ["seront levés"]],
+    ["Dès que vous nous [verrez].", []],
+    ["Dès que tu [t'en iras].", ["t'en seras allé"]],
+    // A passive future is a simple tense.
+    ["Quand la lettre [sera envoyée].", []],
+  ] as [string, string[]][])
+    assert.deepEqual(
+      found(sentence),
+      expected.map((form) => "future missing " + form),
+      sentence,
+    );
+  assert.ok(reflexive(objectClitics("dès que nous nous ", "", 3), 3));
+  assert.ok(!reflexive(objectClitics("dès que vous nous ", "", 4), 4));
+  assert.ok(!reflexive(objectClitics("", "tu me ", 1), 1));
+  assert.ok(reflexive(objectClitics("quand elle se ", "", 2), 2));
+  assert.ok(reflexive(objectClitics("quand ils se ", "", 5), 5));
 });
 
 for (const [before, answer, after, expected] of [

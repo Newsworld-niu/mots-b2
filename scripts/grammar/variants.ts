@@ -2,13 +2,30 @@ import assert from "node:assert/strict";
 import { normAnswer } from "../../src/lib/grammar.ts";
 import { readJson } from "./check-base.ts";
 import {
-  followingParticiple,
+  attributive,
+  circumstance,
+  complements,
+  conjunctions,
+  determiners,
+  governsClause,
+  prepositions,
+  word,
+  wordLists,
+} from "./lexicon.ts";
+import {
   analyze,
   agree,
   alternateSpellings,
   clause,
+  compoundTense,
+  finiteReadings,
   futureAlternatives,
+  governed,
   inflections,
+  joins,
+  objectClitics,
+  participleVerbs,
+  reflexive,
   samePredicate,
   subject,
   subjectPerson,
@@ -66,51 +83,155 @@ export const rules = readJson<Rule[]>("data/grammar/checks/rules.json").map((rul
   return { ...rule, pattern: new RegExp(rule.trigger, "giu") };
 });
 assert.equal(new Set(rules.map((r) => r.id)).size, rules.length);
+for (const list of wordLists) checkSource(list.source);
 const proof = new Map(samples.map((s) => [s.id, new Set(s.right.map(keyOf))]));
 const inverted = /-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: |$)/;
 const negative = /(?:^|[ '])(?:pas|plus|jamais|rien|personne|aucun\p{L}*|nul\p{L}*|guère|point|ni)(?: |$|[,.!?;])/u;
 
-// The lexicon index stores the headword in column 1 and its parts of speech
-// in column 9. Use positive evidence for a noun phrase adjacent to the relative.
-type Lexeme = { 1: string; 9: string[] };
-const nouns = new Set<string>();
-const adjectives = new Set<string>();
-const prepositions = new Set<string>();
-const lexicon = new Set<string>();
-for (const word of readJson<{ words: Lexeme[] }>("public/atlas/index.json").words) {
-  const lemma = word[1].toLowerCase();
-  lexicon.add(lemma);
-  if (word[9].some((tag) => tag.startsWith("n."))) nouns.add(lemma);
-  if (word[9].includes("adj.")) adjectives.add(lemma);
-  if (word[9].includes("prép.")) prepositions.add(lemma);
+// A superlative licenses the subjunctive only in a relative clause on its own
+// noun phrase. Two independent conditions establish that: the words between
+// the superlative and the pronoun form a noun phrase, and the clause leaves
+// open the place the pronoun fills. Nouns are an open class, so a word missing
+// from the lexicon may be one. Closed classes and verb forms cannot.
+const split = (text: string) => (text.match(/[\p{L}'-]+/gu) ?? []).flatMap((t) => t.match(/^([dl]')(.+)$/)?.slice(1) ?? [t]);
+const thirdPerson = (form: string) => finiteReadings(form).some((f) => f.person === 2 || f.person === 5);
+interface Position {
+  /** The phrase depends on a verb, presentative or preposition of its clause, so it holds no main verb. */
+  dependent: boolean;
+  subjectRelative: boolean;
 }
-function hasLemma(words: Set<string>, form: string) {
-  const singular = form.replace(/s$/, "");
-  if (words.has(form) || words.has(singular)) return true;
-  // Only productive endings license a feminine noun (candidat → candidate).
-  // Stripping every final e would turn unrelated words into nouns.
-  if (words === nouns && !/(?:ant|at|ois|ais|ard|é)e$/.test(singular)) return false;
-  return words.has(singular.replace(/e$/, ""));
+function capacities(form: string, at: Position) {
+  const known = word(form);
+  if (known.closed || known.other) return;
+  const lexical = known.noun || known.adjective;
+  // Le seul élève pense que… : a phrase in subject position may end before a verb.
+  if (thirdPerson(form) && !at.dependent && !(at.subjectRelative && lexical)) return;
+  return {
+    noun: known.noun || !lexical,
+    adjective: known.adjective || !lexical || participleVerbs(form).length > 0,
+    genders: known.genders,
+  };
 }
-function nominalHead(word: string) {
-  return !prepositions.has(word) && (hasLemma(nouns, word) || /(?:tion|sion|té|isme)s?$/.test(word));
-}
-function nominalSuperlative(before: string, trigger: RegExpMatchArray) {
-  const { degree, words, relative } = trigger.groups!;
-  const [first, second] = words.split(" ");
-  if (degree) {
-    // le plus jeune élève / le livre le plus intéressant
-    if (!hasLemma(adjectives, first)) return false;
-    if (second) return nominalHead(second);
-    const preceding = /(?:^| )(?:(?:le|la|les|un|une|des|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs) |l')([\p{L}-]+) $/u.exec(
-      before.slice(0, trigger.index),
-    );
-    return !!preceding && nominalHead(preceding[1]);
+/** Readings of adjectives, a noun, adjectives and noun complements. Each gives
+ * the nouns it contains. Without a noun of its own (le seul de mes amis), the
+ * phrase is the superlative used as a pronoun. */
+function nounPhrases(tokens: string[], article: string | undefined, at: Position) {
+  const cut = tokens.findIndex((t) => complements.has(t));
+  const core = cut < 0 ? tokens : tokens.slice(0, cut);
+  const rest = cut < 0 ? [] : tokens.slice(cut);
+  if (core.length > 4) return [];
+  const cores = core.map((t) => capacities(t, at));
+  const nouns: string[] = [];
+  for (const [i, token] of rest.entries()) {
+    const last = i === rest.length - 1;
+    if (complements.has(token)) {
+      // A preposition introduces a noun, possibly after its determiner.
+      if (last || complements.has(rest[i + 1])) return [];
+    } else if (determiners.has(token)) {
+      if (last) return [];
+    } else if (capacities(token, at)) nouns.push(token);
+    else return [];
   }
-  // With a subject relative, the single word between the determiner +
-  // ordinal/unique adjective and qui can itself establish the noun slot.
-  if (!second && relative === "qui " && !lexicon.has(first) && !analyze(first).length) return true;
-  return nominalHead(first) && (!second || hasLemma(adjectives, second));
+  // The noun next to the relative when it stands in a complement: au moment où…
+  const adjacent = nouns.at(-1);
+  if (!core.length) return [{ nouns, adjacent }];
+  const gender = article === "le" ? "m" : article === "la" ? "f" : undefined;
+  return cores.flatMap((head, h) => {
+    if (!head?.noun || (gender && head.genders.size && !head.genders.has(gender))) return [];
+    if (!cores.every((c, i) => i === h || c?.adjective)) return [];
+    return [{ nouns: [core[h], ...nouns], adjacent }];
+  });
+}
+function superlativePhrases(left: string, trigger: RegExpMatchArray) {
+  const { article, degree, words, relative } = trigger.groups!;
+  const clauseStart = left.split(/,|(?:^|[ '])(?:que|qui|dont|où|et|ou|mais|car|si|quand|lorsque|puisque|comme) |qu'/).at(-1)!;
+  const governors = clauseStart.match(/\p{L}+/gu) ?? [];
+  const at = {
+    dependent:
+      governors.some((t) => finiteReadings(t).length > 0 || t === "voici" || t === "voilà") ||
+      prepositions.has(governors.at(-1) ?? ""),
+    subjectRelative: relative === "qui ",
+  };
+  const tokens = split(words);
+  // le seul élève qui… / le seul qui… / le meilleur de mes amis que…
+  if (!degree) return nounPhrases(tokens, article, at);
+  const [quality, ...rest] = tokens;
+  const adjective = quality ? capacities(quality, at)?.adjective : false;
+  if (!adjective) return [];
+  const following = nounPhrases(rest, article, at);
+  // le plus jeune élève
+  if (rest.length && !complements.has(rest[0])) return following;
+  // le livre le plus intéressant (du monde): the noun phrase stands before the superlative.
+  const preceding = split(left).slice(-5);
+  const start = preceding.findLastIndex((t) => determiners.has(t) && !complements.has(t));
+  const named = preceding.slice(start + 1);
+  const antecedent = start < 0 || !named.length ? [] : nounPhrases(named, preceding[start], at);
+  // le plus grand que j'aie vu: without a noun, only a known adjective is evidence.
+  const heads = antecedent.length || !word(quality).adjective ? antecedent : [{ nouns: [] }];
+  return heads.flatMap((head) =>
+    following.map((complement) => ({ nouns: [...head.nouns, ...complement.nouns], adjacent: complement.adjacent })),
+  );
+}
+/** The verbs a reading of the blank may have as its predicate, with the participle when one is certain. */
+function predicates(m: Analysis, after: string) {
+  if (m.participle || !["avoir", "être"].includes(m.finite.i)) return [{ verb: m.verb, participle: m.participle }];
+  const next = governed(after);
+  if (!next.participle) return [{ verb: m.verb, participle: undefined }];
+  // An unidentified word that may be a participle leaves the predicate unknown.
+  if (!next.certain) return [undefined];
+  return participleVerbs(next.participle).map((verb) => ({ verb, participle: next.participle }));
+}
+/** que is a relative pronoun only if the clause lacks the object or the place it stands for. */
+function relativeClause(trigger: RegExpMatchArray, before: string, value: string, after: string, ms: Analysis[]) {
+  const { relative } = trigger.groups!;
+  const tail = before.slice(trigger.index! + trigger[0].length);
+  // The subject relative is followed by the verb and its pronouns only.
+  if (relative === "qui ") return { open: /^(?:(?:ne|me|te|se|nous|vous|le|la|les|lui|leur|y|en) |[nmtsl]')*$/.test(tail) && !subject.test(value), proven: false };
+  if (relative === "dont " || relative === "où ") return { open: true, proven: false };
+  // The subject follows a relative que. A preposition or conjunction there
+  // belongs to another construction: ne lire le premier chapitre que quand…
+  const [, next, cut] = /^([\p{L}-]*)(')?/u.exec(tail)!;
+  const linked = [next, next + "e", next + "i"].slice(0, cut ? 3 : 1);
+  if (linked.some((w) => prepositions.has(w) || conjunctions.has(w))) return { open: false, proven: false };
+  let open = false,
+    proven = false;
+  for (const m of ms) {
+    const clitics = objectClitics(before, m.prefix, m.person);
+    // The object is already there: qu'on le remarque.
+    if (clitics.some((c) => /^(?:le|la|les|l')$/.test(c))) continue;
+    for (const predicate of predicates(m, after)) {
+      if (!predicate) {
+        open = true;
+        continue;
+      }
+      const { verb, participle } = predicate;
+      const passive = participle && !compoundTense({ ...m, verb }, clitics);
+      // An attribute or an intransitive verb conjugated with être completes its clause.
+      const complete =
+        passive || attributive.has(verb.i) || (verb.a === "e" && !reflexive(clitics, m.person));
+      if (complete) continue;
+      open = true;
+      // Agreement with the antecedent shows the object stands before avoir: la raison qu'il a donnée.
+      if (participle && m.finite.i === "avoir" && participleVerbs(participle).every((v) => v.pp !== participle))
+        proven = true;
+    }
+  }
+  return { open, proven };
+}
+function superlativeRelative(before: string, trigger: RegExpMatchArray, value: string, after: string, ms: Analysis[]) {
+  const phrases = superlativePhrases(before.slice(0, trigger.index), trigger);
+  if (!phrases.length) return false;
+  const clause = relativeClause(trigger, before, value, after, ms);
+  if (!clause.open) return false;
+  const { relative } = trigger.groups!;
+  // le premier au moment où…, de la façon dont…: the clause belongs to the
+  // locution in the complement, not to the superlative.
+  if (/^(?:où|dont) $/.test(relative))
+    return !phrases.every((p) => p.adjacent && (governsClause(p.adjacent) || circumstance(p.adjacent)));
+  // la seule raison qu'il… may open a complete clause. Without a pronoun that
+  // can only be relative, visible agreement must show the gap.
+  const ambiguous = /^qu(?:e |')$/.test(relative) && phrases.every((p) => p.nouns.some(governsClause));
+  return !ambiguous || clause.proven;
 }
 
 export function validateInstruction(q: Question, rule: Instruction) {
@@ -133,19 +254,18 @@ function sentenceReadings(value: string) {
     return [];
   });
 }
+/** Whether a reading is a compound tense. Undefined when the fixed text after
+ * an auxiliary-only blank does not settle it. */
 function compoundReading(q: Question, m: Analysis) {
   // A simple passive (seront envoyées) is not a futur antérieur. In
   // auxiliary-only blanks the participle can be in the fixed right context.
-  const reflexive = /(?:^| )(?:[stm]'|se |te |me |nous |vous )$/.test(m.prefix);
-  if (!m.participle) {
-    if (!["avoir", "être"].includes(m.finite.i)) return false;
-    const pp = followingParticiple(normAnswer(q.after));
-    if (!pp) return false;
-    return analyze(m.word + " " + pp).some(
-      (p) => p.participle && (m.finite.i === "avoir" || p.verb.a.includes("e") || reflexive),
-    );
-  }
-  return m.finite.i !== "être" || m.verb.a.includes("e") || reflexive;
+  const clitics = objectClitics(clause(q.before), m.prefix, m.person);
+  if (m.participle) return compoundTense(m, clitics);
+  if (!["avoir", "être"].includes(m.finite.i)) return false;
+  const next = governed(q.after);
+  if (!next.participle) return false;
+  if (!next.certain) return undefined;
+  return participleVerbs(next.participle).some((verb) => compoundTense({ ...m, verb }, clitics));
 }
 function permitted(q: Question, value: string, instruction?: Instruction) {
   if (!instruction) return true;
@@ -156,11 +276,12 @@ function permitted(q: Question, value: string, instruction?: Instruction) {
   if (structure === "simple-relative" && !/(?:^| )(?:qui|que|dont|où)$/.test(value)) return false;
   if (tense) {
     const readings = q.kind === "x" ? sentenceReadings(value) : analyze(value);
-    if (
-      readings.length &&
-      !readings.some((m) => m.tense === tense && (compound === undefined || compoundReading(q, m) === compound))
-    )
-      return false;
+    const fits = (m: Analysis) => {
+      if (m.tense !== tense || compound === undefined) return m.tense === tense;
+      const reading = compoundReading(q, m);
+      return reading === undefined || reading === compound;
+    };
+    if (readings.length && !readings.some(fits)) return false;
   }
   return true;
 }
@@ -176,8 +297,9 @@ function expletive(before: string, value: string, after: string, ms: Analysis[])
     !ms.length
   )
     return [];
-  // A fixed clitic to the left of the blank would require insertion outside it.
-  if (/(?:^|[ '])(?:[mlst]'|se |le |la |les |lui |leur |en |y )$/.test(before)) return [];
+  // ne follows the subject and precedes every other pronoun. After an elided
+  // subject or a fixed pronoun it would have to be inserted outside the blank.
+  if (/(?:^|[ '])(?:[cjlmst]'|se |me |te |le |la |les |lui |leur |en |y )$/.test(before)) return [];
   const [left] = value.match(subject) ?? [""];
   const group = value.slice(left.length);
   const hasNe = /^(?:ne |n')/.test(group);
@@ -260,8 +382,10 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
         .filter((m) => !m.participle && (m.tense === "pres" || m.tense === "fut"))
         .flatMap((m) => inflections(m, m.tense === "pres" ? "fut" : "pres"));
     case "future":
+      // A bare auxiliary whose participle may stand in the fixed text is half
+      // of a compound tense: it has no compound form of its own.
       return ms.flatMap((m) =>
-        !m.participle && ["être", "avoir"].includes(m.verb.i) && followingParticiple(after)
+        !m.participle && ["être", "avoir"].includes(m.verb.i) && governed(after).participle
           ? []
           : futureAlternatives(m, before),
       );
@@ -269,7 +393,7 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
       return expletive(before, value, after, ms);
     case "inversion": {
       if (before.trim() === "encore") {
-        const pp = followingParticiple(after);
+        const pp = governed(after).participle;
         const predicates = pp ? [...ms, ...analyze(value + " " + pp)] : ms;
         if (predicates.some((m) => m.verb.i === "falloir")) return [];
       }
@@ -341,7 +465,7 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
       const scope = rule.generate === "equivalent" ? context : before;
       const trigger = [...scope.matchAll(rule.pattern)].at(-1);
       if (!trigger) continue;
-      if (rule.id === "superlative" && !nominalSuperlative(before, trigger)) continue;
+      if (rule.id === "superlative" && !superlativeRelative(before, trigger, value, after, ms)) continue;
       if (
         rule.generate === "agreement" &&
         (/\b(?:madame|monsieur|mesdames|messieurs|heureux|heureuse|désolé|désolée|chers|chères)(?: |,|$)/iu.test(
@@ -374,6 +498,8 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
         const form = normAnswer(candidate);
         if (!form || form === value) continue;
         analyzed = true;
+        // Every rule is held to the fixed text on the left of the blank.
+        if (!joins(before, form)) continue;
         if (!permitted(q, form, instruction)) continue;
         if (!generated.has(value)) generated.set(value, new Set());
         generated.get(value)!.add(form);

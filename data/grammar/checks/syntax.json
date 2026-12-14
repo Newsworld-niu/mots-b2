@@ -1,0 +1,53 @@
+{
+  "closed": [
+    {
+      "class": "determiner",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants",
+      "words": ["le", "la", "les", "l'", "un", "une", "des", "du", "de", "d'", "au", "aux", "ce", "cet", "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs", "quel", "quelle", "quels", "quelles", "quelque", "quelques", "plusieurs", "chaque", "aucun", "aucune", "nul", "nulle", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille"]
+    },
+    {
+      "class": "preposition",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#La préposition, y compris les participes employés comme prépositions",
+      "words": ["à", "de", "en", "dans", "par", "pour", "sur", "sous", "vers", "avec", "sans", "chez", "entre", "contre", "depuis", "pendant", "durant", "avant", "après", "devant", "derrière", "dès", "envers", "hors", "jusque", "jusqu'à", "jusqu'au", "jusqu'aux", "malgré", "outre", "parmi", "sauf", "selon", "suivant", "voici", "voilà", "hormis", "moyennant", "concernant", "touchant", "nonobstant", "via", "lors", "attendu", "excepté", "supposé", "vu", "étant", "pourvu"]
+    },
+    {
+      "class": "conjunction",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#La conjonction de subordination et de coordination",
+      "words": ["et", "ou", "ni", "mais", "or", "car", "donc", "que", "quand", "lorsque", "puisque", "quoique", "comme", "si", "parce", "tandis", "afin", "soit", "sinon"]
+    },
+    {
+      "class": "pronoun",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les pronoms",
+      "words": ["je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "me", "te", "se", "lui", "y", "moi", "toi", "soi", "eux", "ceci", "cela", "ça", "celui", "celle", "ceux", "celles", "qui", "quoi", "dont", "où", "lequel", "laquelle", "lesquels", "lesquelles", "auquel", "duquel", "rien", "chacun", "chacune", "quiconque", "autrui", "tout", "tous", "toutes"]
+    },
+    {
+      "class": "adverb",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#L'adverbe, formes simples autres que les dérivés en -ment",
+      "words": ["ne", "non", "oui", "plus", "moins", "très", "trop", "peu", "assez", "beaucoup", "bien", "mal", "mieux", "pis", "tant", "autant", "aussi", "encore", "déjà", "toujours", "jamais", "souvent", "parfois", "quelquefois", "longtemps", "tôt", "tard", "bientôt", "aussitôt", "sitôt", "alors", "puis", "ensuite", "enfin", "ainsi", "pourtant", "cependant", "néanmoins", "toutefois", "ici", "là", "ailleurs", "partout", "dedans", "dehors", "dessus", "dessous", "loin", "près", "autour", "maintenant", "aujourd'hui", "hier", "demain", "désormais", "dorénavant", "jadis", "naguère", "autrefois", "auparavant", "vite", "volontiers", "ensemble", "exprès", "surtout", "plutôt", "presque", "même", "peut-être", "davantage", "environ", "guère", "combien", "comment", "pourquoi"]
+    }
+  ],
+  "complements": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément du nom",
+    "words": ["de", "d'", "du", "des", "à", "au", "aux", "en"]
+  },
+  "negators": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les auxiliaires de la négation",
+    "words": ["pas", "plus", "jamais", "rien", "point", "guère", "nullement", "aucunement"]
+  },
+  "floating": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les quantificateurs flottants",
+    "words": ["tout", "tous", "toutes", "chacun", "chacune"]
+  },
+  "attributive": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les verbes attributifs",
+    "words": ["être", "sembler", "paraître", "devenir", "rester", "demeurer"]
+  },
+  "governing": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La proposition conjonctive complément du nom et les locutions conjonctives formées sur un nom",
+    "words": ["raison", "condition", "fait", "but", "idée", "espoir", "crainte", "peur", "certitude", "preuve", "histoire", "impression", "sentiment", "hypothèse", "nouvelle", "conviction", "garantie", "assurance", "signe", "indice", "risque", "chance", "possibilité", "probabilité", "doute", "soupçon", "promesse", "prétexte", "sensation", "conclusion", "constat", "principe", "argument", "illusion", "pensée", "croyance", "opinion", "avis", "rumeur", "annonce", "explication", "excuse", "motif", "supposition", "menace", "danger", "inquiétude", "regret", "désir", "envie", "souhait", "volonté", "besoin", "nécessité", "évidence", "ordre", "demande", "exigence", "suggestion", "recommandation", "avertissement", "affirmation", "déclaration", "remarque", "objection", "soin", "signal", "façon", "manière", "sorte", "cas", "moment", "mesure", "temps", "fin", "fois", "question"]
+  },
+  "circumstances": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives de temps et de lieu formées avec où",
+    "words": ["moment", "instant", "heure", "jour", "époque", "date", "période", "cas", "fois", "temps", "endroit", "lieu", "point", "stade", "mesure"]
+  }
+}
