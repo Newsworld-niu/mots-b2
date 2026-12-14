@@ -2053,12 +2053,20 @@ function explanationOf(w: string): WordExplanation {
 /** The batch engine wired to the real store and the memory card database (as the app wires it, minus the AI). */
 function storeEngine(mem: ReturnType<typeof createMemoryCardHeavyBackend>, entries: Map<string, Entry>, opts: { onExplain?: (n: number) => void; now?: () => number } = {}) {
   const calls: string[] = [];
-  let applyMax = 0;
+  const work = { maxUnits: 0, active: 0, peak: 0, copies: 0, total: 0, largest: 0, batches: 0, yields: 0, burst: 0 };
+  let lastYield = 0;
   /** AI calls made when a commit first said it failed. */
   let callsAtFail = -1;
   const deps: BatchDeps = {
     now: opts.now ?? (() => Date.now()),
-    sleep: () => new Promise((r) => setTimeout(r, 0)),
+    sleep: (ms) => {
+      if (ms === 0) {
+        work.yields++;
+        work.burst = Math.max(work.burst, calls.length - lastYield);
+        lastYield = calls.length;
+      }
+      return new Promise((r) => setTimeout(r, 0));
+    },
     random: () => 0,
     datasetId: () => store.get().progress.datasetId,
     replacedAt: () => store.get().progress.replacedAt ?? 0,
@@ -2075,16 +2083,39 @@ function storeEngine(mem: ReturnType<typeof createMemoryCardHeavyBackend>, entri
     aiTarget: () => ({ provider: "openai", model: "gpt-test", ready: true }),
     waitReady: (ds) => store.waitHydrated(ds),
     commitBatch: async (batch, kinds, finish, guard) => {
+      work.batches++;
+      work.peak = Math.max(work.peak, ++work.active);
+      work.largest = Math.max(work.largest, batch.length);
       const out = await store.commitBatchWithJob(
         store.get().progress.datasetId,
         (p) => {
-          const t = performance.now();
-          const { next, plans } = planExplanationBatch(p, batch, kinds);
-          applyMax = Math.max(applyMax, performance.now() - t);
+          // Count actual traversals of the growing edits map and reads of
+          // batch elements, including a repeated scan within a single batch.
+          let units = 0;
+          const edits = new Proxy(p.edits ?? {}, {
+            ownKeys(target) {
+              const keys = Reflect.ownKeys(target);
+              units += keys.length;
+              work.copies += keys.length;
+              return keys;
+            },
+          });
+          const input = new Proxy(batch, {
+            get(target, key, receiver) {
+              if (typeof key === "string" && /^\d+$/.test(key)) units++;
+              return Reflect.get(target, key, receiver);
+            },
+          });
+          const { next, plans } = planExplanationBatch({ ...p, edits }, input, kinds);
+          // planExplanationBatch also tests the resulting map for emptiness.
+          units += Object.keys(next?.edits ?? {}).length;
+          work.total += units;
+          work.maxUnits = Math.max(work.maxUnits, units);
           return { next, job: finish(plans) };
         },
         guard,
       );
+      work.active--;
       if (out !== "ok" && callsAtFail < 0) callsAtFail = calls.length;
       return out;
     },
@@ -2097,7 +2128,7 @@ function storeEngine(mem: ReturnType<typeof createMemoryCardHeavyBackend>, entri
     deleteJob: (ds, guard) => mem.backend.deleteJob(ds, guard),
     acquireLock: async () => () => undefined,
   };
-  return { engine: createBatchExplainer(deps), calls, applyMax: () => applyMax, callsAtFail: () => callsAtFail };
+  return { engine: createBatchExplainer(deps), calls, work, callsAtFail: () => callsAtFail };
 }
 
 async function untilIdle(engine: ReturnType<typeof createBatchExplainer>) {
@@ -2144,12 +2175,11 @@ test("8,000 words through the batch engine onto the cards: all written, localSto
   await tick();
   const ids = Array.from({ length: 8000 }, (_, i) => `mot${i}`);
   const entries = new Map(ids.map((id) => [id, testEntry(id, id, `${id}中`)]));
-  const { engine, calls, applyMax } = storeEngine(mem, entries);
-  const t0 = performance.now();
+  // Freeze only the engine's commit clock: exercise the count-triggered path.
+  const { engine, calls, work } = storeEngine(mem, entries, { now: () => 1_000_000 });
   const r = await engine.start({ ids, kinds: ["sense", "ex", "syn", "col", "tip"], concurrency: 10 });
   assert.equal(r.ok, true);
   await untilIdle(engine);
-  const elapsed = performance.now() - t0;
   const job = mem.jobs.get(ds) as unknown as BatchJob;
   assert.equal(job.status, "done");
   assert.equal(job.stats.updatedWords, 8000);
@@ -2158,8 +2188,14 @@ test("8,000 words through the batch engine onto the cards: all written, localSto
   assert.equal([...mem.cards.keys()].filter((k) => k.startsWith(`${ds}:e:`)).length, 8000);
   const saved = ls.getItem(key)!;
   assert.ok(saved.length < 400_000, `localStorage holds ${saved.length} chars`);
-  assert.ok(applyMax() < 250, `one batch onto the cards took ${applyMax().toFixed(1)} ms`);
-  assert.ok(elapsed < 60_000, `${elapsed.toFixed(0)} ms in all`);
+  // A yield every 25 completions, at most ten workers already in flight.
+  assert.equal(work.peak, 1);
+  assert.equal(work.active, 0);
+  assert.ok(work.yields >= 8000 / 25 && work.burst <= 25 + 10, JSON.stringify(work));
+  // Commit threshold 200 plus one in-flight group. Forty batches copying
+  // a growing map once and enumerating the result cost ~328k key visits.
+  assert.ok(work.largest <= 210 && work.batches <= 41, JSON.stringify(work));
+  assert.ok(work.copies <= 164_000 && work.maxUnits <= 16_210 && work.total <= 345_000, JSON.stringify(work));
   assert.equal(await reopen(ds), true);
   const e = store.get().progress.edits!;
   assert.equal(Object.keys(e).length, 8000);

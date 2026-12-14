@@ -39,3 +39,7 @@ test("timing finds wall clock bounds and arbitrary observation windows", () => {
 test("test suites are free of tautological grading checks", () => {
   assert.deepEqual(scanFiles("selfproof"), []);
 });
+
+test("no wall-clock bounds or fixed network sampling in tests", () => {
+  assert.deepEqual(scanFiles("timing"), []);
+});

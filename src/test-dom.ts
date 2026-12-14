@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { Window } from "happy-dom";
 
 const win = new Window({ url: "http://127.0.0.1:5191/#/" });
@@ -32,6 +33,12 @@ for (const [k, v] of Object.entries(props)) {
     writable: true,
   });
 }
+
+// Load only after installing document: Testing Library binds screen on import.
+// File decoding and grammar loading can be queued behind other test workers.
+// configure applies the same ceiling to waitFor and the findBy* queries.
+const testing: typeof import("@testing-library/dom") = createRequire(import.meta.url)("@testing-library/dom");
+testing.configure({ asyncUtilTimeout: 5000 });
 
 export { win as testWindow };
 
