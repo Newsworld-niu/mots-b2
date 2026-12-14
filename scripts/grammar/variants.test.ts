@@ -91,6 +91,34 @@ for (const sentence of [
   "Paul est arrivé le dernier au moment où tout le monde [partait].",
   "Il est parti le premier à l'heure où le soleil [est] levé.",
   "Elle a répondu la première de la façon dont elle [répond] toujours.",
+  // que, qui and où after a verb depend on that verb, not on the superlative.
+  "Elle est la seule à montrer qu'elle [est] fatiguée.",
+  "Elle est la première à voir que tu [mens].",
+  "Il est le seul à croire que nous [avons] raison.",
+  "Elle est la seule à savoir qui [vient].",
+  "Il est le dernier à savoir où nous [allons].",
+  "C'est le seul élève sachant que tu [mens].",
+  // The verb of an indirect question is not part of a noun phrase.
+  "Dis-moi pourquoi le seul témoin affirme que tu [mens].",
+  "Explique-moi comment le seul témoin sait que tu [mens].",
+  "Je ne sais pas combien le seul expert croit que tu [mens].",
+  "Sur la place le seul témoin affirme que tu [mens].",
+  // An adjective or a participle that takes a clause of its own.
+  "C'est la seule personne convaincue que tu [mens].",
+  "C'est le seul homme sûr que tu [mens].",
+  "C'est le seul témoin informé que tu [mens].",
+  // The clause after such a noun has its object: it is complete.
+  "C'est la seule preuve qu'il [a] raison.",
+  "C'est la seule preuve qu'il [a] de la fièvre.",
+  "C'est la seule preuve qu'il [connaît] la vérité.",
+  "C'est la seule preuve qu'il nous [connaît].",
+  "C'est la seule preuve qu'il en [a].",
+  "Il vit avec la seule certitude qu'il [a] raison.",
+  "J'accepte à la seule condition qu'il [ait] son diplôme.",
+  "C'est la seule preuve qu'il [fait] attention.",
+  "C'est le seul signe qu'il [fait] froid.",
+  // A participle that does not agree with the feminine antecedent is not in a relative.
+  "C'est la seule preuve qu'il [a] donné sans compter.",
 ]) test("no relative on a superlative in " + sentence, () => assert.deepEqual(found(sentence), []));
 
 for (const [sentence, indicative] of [
@@ -121,6 +149,31 @@ for (const [sentence, indicative] of [
   ["C'est le seul restaurant de la ville où je [puisse] dîner.", "peux"],
   // Agreement with the antecedent shows the relative even after such a noun.
   ["C'est la seule raison qu'il [ait] donnée.", "a"],
+  // So does a verb left without the object it requires.
+  ["C'est la meilleure idée que tu [aies].", "as"],
+  ["C'est la seule preuve que nous [ayons].", "avons"],
+  ["C'est la seule preuve que nous [ayons] contre eux.", "avons"],
+  ["C'est le seul espoir que nous [ayons] encore.", "avons"],
+  ["C'est la seule chance que nous [ayons] de réussir.", "avons"],
+  ["C'est la seule raison que je [connaisse].", "connais"],
+  ["C'est la plus belle histoire que je [connaisse].", "connais"],
+  ["C'est le meilleur argument qu'il [ait] trouvé.", "a"],
+  ["C'est la seule explication qu'il [puisse] donner.", "peut"],
+  ["C'est la seule demande que je [fasse].", "fais"],
+  // The nouns of conjunctive locutions are ordinary antecedents of a superlative.
+  ["C'est la seule façon que je [connaisse].", "connais"],
+  ["C'est le seul cas que je [connaisse].", "connais"],
+  ["C'est le meilleur moment que nous [ayons] passé.", "avons"],
+  ["C'est la seule question qu'il [puisse] poser.", "peut"],
+  ["C'est le meilleur temps que nous [ayons] eu.", "avons"],
+  // A clause that lacks its object is a relative even after an infinitive.
+  ["C'est la seule façon de faire que je [connaisse].", "connais"],
+  ["C'est la seule raison de vivre que j'[aie].", "ai"],
+  ["C'est la seule machine à laver que j'[aie] achetée.", "ai"],
+  ["C'est le plus sûr moyen que je [connaisse].", "connais"],
+  // An interrogative word opens the clause in which the phrase is an attribute.
+  ["Dis-moi pourquoi c'est le seul livre que tu [aies] lu.", "as"],
+  ["Je me demande si c'est la seule solution que nous [ayons].", "avons"],
 ]) test("a relative on the superlative in " + sentence, () =>
   assert.deepEqual(found(sentence, [indicative]), ["superlative distractor " + indicative]));
 
@@ -247,6 +300,119 @@ test("a pronoun is reflexive only in the person of the subject, and avoir agrees
   assert.ok(reflexive(objectClitics("quand ils se ", "", 5), 5));
 });
 
+test("nous and vous typed after their subject are reflexive, not a second subject", () => {
+  assert.ok(reflexive(objectClitics("dès que nous ", "nous ", 3), 3));
+  assert.ok(reflexive(objectClitics("dès que vous ", "vous ", 4), 4));
+  assert.ok(reflexive(objectClitics("quand ", "nous nous ", 3), 3));
+  assert.ok(!reflexive(objectClitics("quand ", "nous ", 3), 3));
+  assert.ok(!reflexive(objectClitics("dès que tu ", "nous ", 1), 1));
+  for (const [sentence, expected] of [
+    ["Dès que nous [nous verrons].", ["future missing nous serons vus"]],
+    ["Quand nous [nous reverrons], je te le dirai.", ["future missing nous serons revus"]],
+    ["Dès que vous [vous lèverez].", ["future missing vous serez levés"]],
+    ["Dès que nous [nous retrouverons] ici.", ["future missing nous serons retrouvés"]],
+    ["Quand nous nous [reverrons].", ["future missing serons revus"]],
+    ["Dès que nous [nous en irons].", ["future missing nous en serons allés"]],
+    ["Dès que nous [nous serons vus].", ["future missing nous verrons", "agreement missing nous serons vues"]],
+    // The pronoun of another person is an object, and nous as an object has no known function.
+    ["Dès que nous [vous verrons].", []],
+    ["Dès que je [vous verrai].", []],
+  ] as [string, string[]][]) assert.deepEqual(found(sentence), expected, sentence);
+  // A reflexive compound is a futur antérieur, wherever the blank ends.
+  for (const sentence of [
+    "Dès que nous [nous serons vus].",
+    "Dès que vous [vous serez vus].",
+    "Dès que nous [nous serons retrouvés].",
+    "Dès que nous [nous serons] vus.",
+    "Quand vous [vous serez] installés.",
+    "Dès que vous vous [serez installés].",
+  ]) {
+    const hits = inspect(cloze(sentence, undefined, "用先将来时")).hits;
+    assert.deepEqual(hits.filter((h) => h.rule === "instruction" || h.rule === "future"), [], sentence);
+  }
+});
+
+test("a reflexive participle is given only where it agrees with the subject", () => {
+  for (const [sentence, expected] of [
+    // The pronoun is an indirect object: ils se seront parlé, elles se seront succédé.
+    ["Dès que nous [nous parlerons].", []],
+    ["Dès qu'elles se [parleront].", []],
+    ["Quand ils se [téléphoneront].", []],
+    ["Quand elles se [succéderont].", []],
+    // Words after the blank may be the direct object: elle se sera lavé les mains.
+    ["Dès qu'elle se [lavera] les mains.", []],
+    ["Dès qu'elles se [diront] que tout va bien.", []],
+    ["Dès qu'elle se [fera] mal.", []],
+    ["Quand elle se [lèvera] demain, appelle-moi.", ["future missing sera levée"]],
+    ["Dès qu'ils se [retrouveront] devant la gare.", ["future missing seront retrouvés"]],
+    ["Dès qu'elle se [rendra] à Paris.", ["future missing sera rendue"]],
+  ] as [string, string[]][]) assert.deepEqual(found(sentence), expected, sentence);
+});
+
+test("the participle after être takes the gender the subject shows, or is not given", () => {
+  for (const [sentence, expected] of [
+    ["Quand ma sœur [partira].", ["sera partie"]],
+    ["Dès que la lettre [arrivera].", ["sera arrivée"]],
+    ["Quand les filles [arriveront].", ["seront arrivées"]],
+    ["Quand la directrice [reviendra].", ["sera revenue"]],
+    ["Quand l'heure [viendra].", ["sera venue"]],
+    ["Quand toute la famille [arrivera].", ["sera arrivée"]],
+    ["Quand la fille de mes voisins [arrivera].", ["sera arrivée"]],
+    ["Quand les portes [s'ouvriront].", ["se seront ouvertes"]],
+    ["Quand elles y [arriveront].", ["seront arrivées"]],
+    ["Quand elles s'en [iront].", ["seront allées"]],
+    ["Dès qu'elle [se lèvera].", ["se sera levée"]],
+    ["Quand le train [arrivera].", ["sera arrivé"]],
+    ["Quand mon frère [partira].", ["sera parti"]],
+    ["Quand le fils de ma voisine [arrivera].", ["sera arrivé"]],
+    ["Quand les invités [arriveront].", ["seront arrivés"]],
+    ["Quand tout le monde [arrivera].", ["sera arrivé"]],
+    ["Quand on [arrivera].", ["sera arrivé"]],
+    // A name, coordinated nouns, a noun of either gender or outside the lexicon, a collective.
+    ["Quand Marie [viendra].", []],
+    ["Quand Paul et Marie [arriveront].", []],
+    ["Quand mon père et ma mère [arriveront].", []],
+    ["Quand les enfants [arriveront].", []],
+    ["Quand mon amie [partira].", []],
+    ["Quand les invitées [arriveront].", []],
+    ["Quand la plupart des invités [arriveront].", []],
+    ["Quand la fille qui habite ici [partira].", []],
+    // Agreement concerns être only.
+    ["Quand ma sœur [finira].", ["aura fini"]],
+    ["Quand Marie [finira].", ["aura fini"]],
+  ] as [string, string[]][])
+    assert.deepEqual(
+      found(sentence),
+      expected.map((form) => "future missing " + form),
+      sentence,
+    );
+  for (const [sentence, options, expected] of [
+    ["Dès qu'elle s'en [ira].", ["sera allé", "sera allée"], "sera allée"],
+    ["Dès qu'elle y [ira].", ["sera allé", "sera allée"], "sera allée"],
+    ["Dès qu'elle en [reviendra].", ["sera revenu", "sera revenue"], "sera revenue"],
+    ["Quand ma sœur [partira].", ["sera parti", "sera partie"], "sera partie"],
+  ] as [string, string[], string][])
+    assert.deepEqual(found(sentence, options), ["future distractor " + expected], sentence);
+});
+
+test("no compound tense around a blank that pas or plus follows", () => {
+  for (const sentence of [
+    "Dès qu'elles ne [partiront] pas.",
+    "Dès que nous ne [partirons] plus.",
+    "Tant qu'il ne [viendra] pas.",
+    "Tant qu'elle ne [reviendra] pas, nous attendrons.",
+    "Dès qu'elle ne s'en [ira] plus.",
+    "Dès qu'elles [ne partiront] pas.",
+    "Tant que tu ne [finiras] pas.",
+    "Tant que vous ne nous [répondrez] pas.",
+    "Tant qu'il ne vous [verra] pas.",
+  ]) assert.deepEqual(found(sentence), [], sentence);
+  // The whole negation inside the blank moves with the auxiliary, and plus without ne is no negation.
+  assert.deepEqual(found("Tant que tu [ne viendras pas]."), ["future missing ne seras pas venu"]);
+  assert.deepEqual(found("Tant qu'elle [ne sera pas revenue]."), ["future missing ne reviendra pas"]);
+  assert.deepEqual(found("Dès qu'il [viendra] plus tôt."), ["future missing sera venu"]);
+});
+
 for (const [before, answer, after, expected] of [
   ["Je ne pense pas qu'il ", "le soit", ".", "l'est"],
   ["Dès que tu ", "le verras", ", appelle-moi.", "l'auras vu"],
@@ -304,6 +470,33 @@ test("expletive ne distinguishes negative fear and the licensed sans que context
   ]) assert.deepEqual(inspect(q).hits, [], q.stem);
   for (const before of ["On ne peut pas partir sans qu'il ", "Elle part sans que personne ", "Sans qu'aucun témoin "])
     assert.ok(inspect(make(before, "vienne")).hits.some((h) => h.form === "ne vienne"), before);
+});
+
+test("ne explétif stands before reflexive nous and vous, never between a fixed pronoun and the verb", () => {
+  for (const [sentence, expected] of [
+    ["Avant que nous [nous levions].", ["ne nous levions"]],
+    ["Avant que vous [vous leviez].", ["ne vous leviez"]],
+    ["Je crains que vous [vous trompiez].", ["ne vous trompiez"]],
+    ["De peur que vous [vous perdiez].", ["ne vous perdiez"]],
+    ["Avant que Marie et moi [nous levions].", ["ne nous levions"]],
+    ["Avant que les enfants [se lèvent].", ["ne se lèvent"]],
+    ["Avant que nous [partions].", ["ne partions"]],
+    // A blank that opens the clause holds the subject, and ne follows it.
+    ["Avant que [nous nous levions].", ["nous ne nous levions"]],
+    ["Avant que [vous partiez].", ["vous ne partiez"]],
+    ["Avant que nous [ne nous levions].", ["nous levions"]],
+    // ne would have to stand in the fixed text.
+    ["Avant que nous nous [levions].", []],
+    ["Avant que vous vous [leviez].", []],
+    ["Avant que les enfants se [lèvent].", []],
+    ["Avant qu'il nous [voie].", []],
+    ["Avant que nous ne nous [levions].", []],
+  ] as [string, string[]][])
+    assert.deepEqual(
+      found(sentence),
+      expected.map((form) => "ne missing " + form),
+      sentence,
+    );
 });
 
 test("simultaneous pendant que and affirmative tant que do not imply anteriority", () => {

@@ -12,6 +12,13 @@ interface Syntax {
   floating: WordList;
   attributive: WordList;
   governing: WordList;
+  locutions: WordList;
+  predicative: WordList;
+  transitive: WordList;
+  adjuncts: WordList;
+  indirectReflexive: WordList;
+  modals: WordList;
+  marking: (WordList & { number: "singular" | "plural"; gender?: "m" | "f" })[];
   circumstances: WordList;
 }
 export const syntax = readJson<Syntax>("data/grammar/checks/syntax.json");
@@ -22,6 +29,13 @@ export const wordLists = [
   syntax.floating,
   syntax.attributive,
   syntax.governing,
+  syntax.locutions,
+  syntax.predicative,
+  syntax.transitive,
+  syntax.adjuncts,
+  syntax.indirectReflexive,
+  syntax.modals,
+  ...syntax.marking,
   syntax.circumstances,
 ];
 for (const list of wordLists) {
@@ -43,11 +57,21 @@ export const prepositions = closedClass("preposition");
 export const conjunctions = closedClass("conjunction");
 export const complements = set(syntax.complements);
 export const attributive = set(syntax.attributive);
+export const transitive = set(syntax.transitive);
+export const modals = set(syntax.modals);
+export const indirectReflexive = set(syntax.indirectReflexive);
+const adjuncts = set(syntax.adjuncts);
 const negators = set(syntax.negators);
 const floating = set(syntax.floating);
 const governing = set(syntax.governing);
+const locutions = set(syntax.locutions);
+const predicative = set(syntax.predicative);
 const circumstances = set(syntax.circumstances);
 const adverbs = closedClass("adverb");
+
+/** The words of a text, with elided de and le apart from the word they precede. */
+export const split = (text: string) =>
+  (text.match(/[\p{L}'-]+/gu) ?? []).flatMap((t) => t.match(/^([dl]')(.+)$/)?.slice(1) ?? [t]);
 
 // The lexicon index stores the headword in column 1 and its parts of speech in
 // column 9. It is a B2 word list, far from exhaustive: an entry is evidence
@@ -132,6 +156,8 @@ export interface Word {
   adjective: boolean;
   /** The lexicon has neither a noun nor an adjective reading, but it has another one. */
   other: boolean;
+  /** The form is the headword of a verb. */
+  verb: boolean;
   /** Genders the lexicon gives the noun itself; empty when unknown. */
   genders: Set<"m" | "f">;
 }
@@ -152,6 +178,7 @@ export function word(form: string): Word {
     noun,
     adjective,
     other: !noun && !adjective && found.length > 0,
+    verb: entries.get(form)?.has("v.") ?? false,
     genders,
   };
 }
@@ -162,11 +189,34 @@ export function adverbial(form: string) {
   return /ment$/.test(form) && !word(form).noun;
 }
 
+/** An adverb of time, of place or in -ment after a verb: never the object the verb requires. */
+export function adjunct(form: string) {
+  return adjuncts.has(form) || (/ment$/.test(form) && adverbial(form));
+}
+/** The second half of a negation, which stands between an auxiliary and its participle. */
+export const negator = (form: string) => negators.has(form);
+
+const singulars = (form: string) => [form, ...undo(form, plural)];
 /** Nouns that also introduce a complete clause: la raison que…, à condition que…, histoire que… */
 export function governsClause(form: string) {
-  return [form, ...undo(form, plural)].some((w) => governing.has(w));
+  return singulars(form).some((w) => governing.has(w));
+}
+/** Nouns that make a conjunction with the preposition before them: de sorte que…, du moment que… */
+export function locution(form: string) {
+  return singulars(form).some((w) => locutions.has(w));
+}
+/** Adjectives and participles that take a clause of their own: sûr que…, convaincue que… */
+export function takesClause(form: string) {
+  return singulars(form).some((w) => predicative.has(w) || undo(w, feminine).some((base) => predicative.has(base)));
+}
+
+/** What a determiner shows of its noun. Undefined for a word that is not a
+ * determiner of a subject, or shows nothing: de, quel, aucun… */
+export function marking(form: string) {
+  const found = syntax.marking.find((list) => list.words.includes(form));
+  return found && { plural: found.number === "plural", gender: found.gender };
 }
 /** Nouns of time and place that form a locution with où: au moment où…, à l'endroit où… */
 export function circumstance(form: string) {
-  return [form, ...undo(form, plural)].some((w) => circumstances.has(w));
+  return singulars(form).some((w) => circumstances.has(w));
 }

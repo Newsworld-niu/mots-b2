@@ -43,9 +43,57 @@
     "words": ["être", "sembler", "paraître", "devenir", "rester", "demeurer"]
   },
   "governing": {
-    "source": "book:Grevisse & Goosse, Le Bon Usage#La proposition conjonctive complément du nom et les locutions conjonctives formées sur un nom",
-    "words": ["raison", "condition", "fait", "but", "idée", "espoir", "crainte", "peur", "certitude", "preuve", "histoire", "impression", "sentiment", "hypothèse", "nouvelle", "conviction", "garantie", "assurance", "signe", "indice", "risque", "chance", "possibilité", "probabilité", "doute", "soupçon", "promesse", "prétexte", "sensation", "conclusion", "constat", "principe", "argument", "illusion", "pensée", "croyance", "opinion", "avis", "rumeur", "annonce", "explication", "excuse", "motif", "supposition", "menace", "danger", "inquiétude", "regret", "désir", "envie", "souhait", "volonté", "besoin", "nécessité", "évidence", "ordre", "demande", "exigence", "suggestion", "recommandation", "avertissement", "affirmation", "déclaration", "remarque", "objection", "soin", "signal", "façon", "manière", "sorte", "cas", "moment", "mesure", "temps", "fin", "fois", "question"]
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La proposition conjonctive complément du nom : la raison que, la preuve que, l'idée que, à (la seule) condition que, à seule fin que, histoire que",
+    "words": ["raison", "condition", "fait", "but", "idée", "espoir", "crainte", "peur", "certitude", "preuve", "histoire", "impression", "sentiment", "hypothèse", "nouvelle", "conviction", "garantie", "assurance", "signe", "indice", "risque", "chance", "possibilité", "probabilité", "doute", "soupçon", "promesse", "prétexte", "sensation", "conclusion", "constat", "principe", "argument", "illusion", "pensée", "croyance", "opinion", "avis", "rumeur", "annonce", "explication", "excuse", "motif", "supposition", "menace", "danger", "inquiétude", "regret", "désir", "envie", "souhait", "volonté", "besoin", "nécessité", "évidence", "ordre", "demande", "exigence", "suggestion", "recommandation", "avertissement", "affirmation", "déclaration", "remarque", "objection", "soin", "signal", "fin"]
   },
+  "locutions": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives formées sur un nom sans déterminant propre : de façon que, de manière que, de sorte que, au cas que, du moment que, à mesure que, le temps que, une fois que, hors de question que",
+    "words": ["façon", "manière", "sorte", "cas", "moment", "mesure", "temps", "fois", "question"]
+  },
+  "predicative": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément de l'adjectif : adjectifs et participes suivis d'une complétive (sûr que, content que, convaincu que, informé que)",
+    "words": ["sûr", "certain", "convaincu", "persuadé", "conscient", "content", "heureux", "fier", "ravi", "désolé", "surpris", "étonné", "déçu", "triste", "furieux", "inquiet", "fâché", "enchanté", "désireux", "soucieux", "informé", "averti", "prévenu", "assuré"]
+  },
+  "transitive": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#La construction transitive directe : verbes dont le complément d'objet ne s'efface pas (pas d'emploi absolu) et n'est jamais un infinitif introduit par de",
+    "words": ["avoir", "faire", "connaître", "posséder", "détenir", "trouver", "donner", "fournir", "apporter", "mettre", "mentionner", "citer", "évoquer", "exprimer"]
+  },
+  "adjuncts": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les adverbes de temps et de lieu, qui ne tiennent jamais la place d'un complément d'objet",
+    "words": ["encore", "déjà", "toujours", "jamais", "souvent", "parfois", "quelquefois", "longtemps", "maintenant", "aujourd'hui", "hier", "demain", "désormais", "dorénavant", "autrefois", "auparavant", "bientôt", "alors", "enfin", "ici", "là", "ailleurs", "partout", "ensemble"]
+  },
+  "indirectReflexive": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#L'accord du participe passé des verbes pronominaux : pronom réfléchi complément d'objet indirect (ils se sont parlé, elles se sont succédé, ils se sont écrit)",
+    "words": ["parler", "téléphoner", "écrire", "répondre", "plaire", "déplaire", "complaire", "convenir", "mentir", "nuire", "ressembler", "rire", "sourire", "succéder", "suffire", "survivre", "vouloir"]
+  },
+  "modals": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les auxiliaires de mode et d'aspect suivis de l'infinitif",
+    "words": ["pouvoir", "devoir", "vouloir", "savoir", "falloir", "aller"]
+  },
+  "marking": [
+    {
+      "number": "singular",
+      "gender": "f",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du féminin singulier",
+      "words": ["la", "une", "cette", "ma", "ta", "sa"]
+    },
+    {
+      "number": "singular",
+      "gender": "m",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du masculin singulier",
+      "words": ["le", "un", "ce", "cet"]
+    },
+    {
+      "number": "singular",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du singulier communes aux deux genres, dont mon, ton, son devant voyelle",
+      "words": ["l'", "mon", "ton", "son", "notre", "votre", "leur", "chaque"]
+    },
+    {
+      "number": "plural",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du pluriel, communes aux deux genres",
+      "words": ["les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "quelques", "plusieurs"]
+    }
+  ],
   "circumstances": {
     "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives de temps et de lieu formées avec où",
     "words": ["moment", "instant", "heure", "jour", "époque", "date", "période", "cas", "fois", "temps", "endroit", "lieu", "point", "stade", "mesure"]

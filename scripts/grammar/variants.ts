@@ -2,13 +2,19 @@ import assert from "node:assert/strict";
 import { normAnswer } from "../../src/lib/grammar.ts";
 import { readJson } from "./check-base.ts";
 import {
+  adjunct,
   attributive,
   circumstance,
   complements,
   conjunctions,
   determiners,
   governsClause,
+  locution,
+  modals,
   prepositions,
+  split,
+  takesClause,
+  transitive,
   word,
   wordLists,
 } from "./lexicon.ts";
@@ -21,6 +27,7 @@ import {
   finiteReadings,
   futureAlternatives,
   governed,
+  infinitiveVerbs,
   inflections,
   joins,
   objectClitics,
@@ -93,7 +100,6 @@ const negative = /(?:^|[ '])(?:pas|plus|jamais|rien|personne|aucun\p{L}*|nul\p{L
 // the superlative and the pronoun form a noun phrase, and the clause leaves
 // open the place the pronoun fills. Nouns are an open class, so a word missing
 // from the lexicon may be one. Closed classes and verb forms cannot.
-const split = (text: string) => (text.match(/[\p{L}'-]+/gu) ?? []).flatMap((t) => t.match(/^([dl]')(.+)$/)?.slice(1) ?? [t]);
 const thirdPerson = (form: string) => finiteReadings(form).some((f) => f.person === 2 || f.person === 5);
 interface Position {
   /** The phrase depends on a verb, presentative or preposition of its clause, so it holds no main verb. */
@@ -104,17 +110,32 @@ function capacities(form: string, at: Position) {
   const known = word(form);
   if (known.closed || known.other) return;
   const lexical = known.noun || known.adjective;
-  // Le seul élève pense que… : a phrase in subject position may end before a verb.
-  if (thirdPerson(form) && !at.dependent && !(at.subjectRelative && lexical)) return;
+  // A finite form the lexicon knows neither as a noun nor as an adjective is
+  // the verb of its clause: pourquoi le seul témoin affirme que… One it knows
+  // may still be that verb when the phrase is a subject: Le seul élève pense que…
+  if (thirdPerson(form) && (!lexical || (!at.dependent && !at.subjectRelative))) return;
   return {
     noun: known.noun || !lexical,
     adjective: known.adjective || !lexical || participleVerbs(form).length > 0,
     genders: known.genders,
   };
 }
+/** An infinitive right after à or de, which a noun would follow as au, du or
+ * with a determiner: the verb index or the lexicon names it, or it has the
+ * shape of one and no other reading. */
+function infinitive(form: string) {
+  const known = word(form);
+  if (infinitiveVerbs(form).length || known.verb) return true;
+  return /(?:er|ir|re)$/.test(form) && !known.noun && !known.adjective && !known.closed && !known.other;
+}
+/** The present participles that are never adjectives (those are savant, and
+ * none for avoir and être), so they keep their complement: sachant que… Other
+ * forms in -ant cannot be told from adjectives without the verb's valency. */
+const presentParticiple = (form: string) => /^(?:étant|ayant|sachant)$/.test(form);
 /** Readings of adjectives, a noun, adjectives and noun complements. Each gives
  * the nouns it contains. Without a noun of its own (le seul de mes amis), the
- * phrase is the superlative used as a pronoun. */
+ * phrase is the superlative used as a pronoun. A phrase is verbal when it holds
+ * a verb that may govern what follows: la seule à montrer que…, sachant que… */
 function nounPhrases(tokens: string[], article: string | undefined, at: Position) {
   const cut = tokens.findIndex((t) => complements.has(t));
   const core = cut < 0 ? tokens : tokens.slice(0, cut);
@@ -122,6 +143,7 @@ function nounPhrases(tokens: string[], article: string | undefined, at: Position
   if (core.length > 4) return [];
   const cores = core.map((t) => capacities(t, at));
   const nouns: string[] = [];
+  let verbal = tokens.some(presentParticiple);
   for (const [i, token] of rest.entries()) {
     const last = i === rest.length - 1;
     if (complements.has(token)) {
@@ -129,22 +151,29 @@ function nounPhrases(tokens: string[], article: string | undefined, at: Position
       if (last || complements.has(rest[i + 1])) return [];
     } else if (determiners.has(token)) {
       if (last) return [];
-    } else if (capacities(token, at)) nouns.push(token);
+    } else if (/^(?:à|de|d')$/.test(rest[i - 1]) && infinitive(token)) verbal = true;
+    else if (capacities(token, at)) nouns.push(token);
     else return [];
   }
   // The noun next to the relative when it stands in a complement: au moment où…
   const adjacent = nouns.at(-1);
-  if (!core.length) return [{ nouns, adjacent }];
+  if (!core.length) return [{ nouns, adjacent, verbal }];
   const gender = article === "le" ? "m" : article === "la" ? "f" : undefined;
   return cores.flatMap((head, h) => {
     if (!head?.noun || (gender && head.genders.size && !head.genders.has(gender))) return [];
     if (!cores.every((c, i) => i === h || c?.adjective)) return [];
-    return [{ nouns: [core[h], ...nouns], adjacent }];
+    return [{ nouns: [core[h], ...nouns], adjacent, verbal }];
   });
 }
 function superlativePhrases(left: string, trigger: RegExpMatchArray) {
   const { article, degree, words, relative } = trigger.groups!;
-  const clauseStart = left.split(/,|(?:^|[ '])(?:que|qui|dont|où|et|ou|mais|car|si|quand|lorsque|puisque|comme) |qu'/).at(-1)!;
+  // The clause of the phrase opens after the last conjunction, relative or
+  // interrogative word: dis-moi pourquoi le seul témoin affirme que…
+  const clauseStart = left
+    .split(
+      /,|(?:^|[ '])(?:que|qui|dont|où|et|ou|mais|car|si|quand|lorsque|puisque|quoique|comme|pourquoi|comment|combien|lequel|laquelle|lesquels|lesquelles) |qu'/,
+    )
+    .at(-1)!;
   const governors = clauseStart.match(/\p{L}+/gu) ?? [];
   const at = {
     dependent:
@@ -167,23 +196,57 @@ function superlativePhrases(left: string, trigger: RegExpMatchArray) {
   const named = preceding.slice(start + 1);
   const antecedent = start < 0 || !named.length ? [] : nounPhrases(named, preceding[start], at);
   // le plus grand que j'aie vu: without a noun, only a known adjective is evidence.
-  const heads = antecedent.length || !word(quality).adjective ? antecedent : [{ nouns: [] }];
+  const heads = antecedent.length || !word(quality).adjective ? antecedent : [{ nouns: [], verbal: false }];
   return heads.flatMap((head) =>
-    following.map((complement) => ({ nouns: [...head.nouns, ...complement.nouns], adjacent: complement.adjacent })),
+    following.map((complement) => ({
+      nouns: [...head.nouns, ...complement.nouns],
+      adjacent: complement.adjacent,
+      verbal: head.verbal || complement.verbal,
+    })),
   );
 }
-/** The verbs a reading of the blank may have as its predicate, with the participle when one is certain. */
+/** The text of a clause after its first occurrence of a word. */
+function beyond(text: string, token: string) {
+  const at = new RegExp("(?<![\\p{L}'-])" + token + "(?![\\p{L}'-])", "u").exec(text);
+  return at ? text.slice(at.index + token.length) : "";
+}
+/** The verbs a reading of the blank may have as its predicate, with the
+ * participle when one is certain. The object, if any, belongs to the last verb
+ * of the group and stands in the text that follows it: qu'il puisse donner. */
 function predicates(m: Analysis, after: string) {
-  if (m.participle || !["avoir", "être"].includes(m.finite.i)) return [{ verb: m.verb, participle: m.participle }];
+  if (m.participle) return [{ verb: m.verb, participle: m.participle, last: m.verb, rest: after }];
+  if (!["avoir", "être"].includes(m.finite.i)) {
+    const [next] = split(after.split(",")[0]);
+    const governs = next && modals.has(m.verb.i) ? infinitiveVerbs(next) : [];
+    if (!governs.length) return [{ verb: m.verb, participle: undefined, last: m.verb, rest: after }];
+    return governs.map((last) => ({ verb: m.verb, participle: undefined, last, rest: beyond(after, next) }));
+  }
   const next = governed(after);
-  if (!next.participle) return [{ verb: m.verb, participle: undefined }];
+  if (!next.participle) return [{ verb: m.verb, participle: undefined, last: m.verb, rest: after }];
   // An unidentified word that may be a participle leaves the predicate unknown.
   if (!next.certain) return [undefined];
-  return participleVerbs(next.participle).map((verb) => ({ verb, participle: next.participle }));
+  const rest = beyond(after, next.participle);
+  return participleVerbs(next.participle).map((verb) => ({ verb, participle: next.participle, last: verb, rest }));
+}
+/** A verb that cannot do without its object, and none in sight, neither as a
+ * pronoun nor after the verb: the clause lacks what que stands for. */
+function lacksObject(verb: Analysis["verb"], clitics: string[], rest: string) {
+  if (!transitive.has(verb.i) || clitics.some((c) => !/^(?:lui|leur|y)$/.test(c))) return false;
+  const [next, ...more] = split(rest.split(",")[0]).filter((t) => !adjunct(t));
+  if (!next) return true;
+  if (/^d(?:e|')$/.test(next)) {
+    // An infinitive after de completes the noun, never these verbs: la seule
+    // chance que nous ayons de réussir. A noun there is the object: de la fièvre.
+    const [first, second] = more.filter((t) => !/^(?:y|en|lui|leur|me|te|se|nous|vous|[mts]')$/.test(t));
+    if (/^(?:le|la|les|l')$/.test(first ?? "")) return infinitiveVerbs(second ?? "").length > 0;
+    return infinitive(first ?? "");
+  }
+  // à and en may open the object itself, or an infinitive that has one: à manger.
+  return prepositions.has(next) && !complements.has(next);
 }
 /** que is a relative pronoun only if the clause lacks the object or the place it stands for. */
 function relativeClause(trigger: RegExpMatchArray, before: string, value: string, after: string, ms: Analysis[]) {
-  const { relative } = trigger.groups!;
+  const { relative, article } = trigger.groups!;
   const tail = before.slice(trigger.index! + trigger[0].length);
   // The subject relative is followed by the verb and its pronouns only.
   if (relative === "qui ") return { open: /^(?:(?:ne|me|te|se|nous|vous|le|la|les|lui|leur|y|en) |[nmtsl]')*$/.test(tail) && !subject.test(value), proven: false };
@@ -204,7 +267,7 @@ function relativeClause(trigger: RegExpMatchArray, before: string, value: string
         open = true;
         continue;
       }
-      const { verb, participle } = predicate;
+      const { verb, participle, last, rest } = predicate;
       const passive = participle && !compoundTense({ ...m, verb }, clitics);
       // An attribute or an intransitive verb conjugated with être completes its clause.
       const complete =
@@ -214,6 +277,11 @@ function relativeClause(trigger: RegExpMatchArray, before: string, value: string
       // Agreement with the antecedent shows the object stands before avoir: la raison qu'il a donnée.
       if (participle && m.finite.i === "avoir" && participleVerbs(participle).every((v) => v.pp !== participle))
         proven = true;
+      // So does a verb left without the object it requires: la seule preuve
+      // que nous ayons. A participle is that verb only where its agreement
+      // with the antecedent would not show: la seule preuve qu'il a donné… is
+      // not a relative, le seul argument qu'il ait trouvé is.
+      if ((!participle || article === "le") && lacksObject(last, clitics, rest)) proven = true;
     }
   }
   return { open, proven };
@@ -223,14 +291,26 @@ function superlativeRelative(before: string, trigger: RegExpMatchArray, value: s
   if (!phrases.length) return false;
   const clause = relativeClause(trigger, before, value, after, ms);
   if (!clause.open) return false;
-  const { relative } = trigger.groups!;
+  const { relative, words } = trigger.groups!;
+  // la seule à savoir qui…, où…: after a verb the clause is an indirect question.
+  const verbal = phrases.every((p) => p.verbal);
   // le premier au moment où…, de la façon dont…: the clause belongs to the
   // locution in the complement, not to the superlative.
   if (/^(?:où|dont) $/.test(relative))
-    return !phrases.every((p) => p.adjacent && (governsClause(p.adjacent) || circumstance(p.adjacent)));
-  // la seule raison qu'il… may open a complete clause. Without a pronoun that
-  // can only be relative, visible agreement must show the gap.
-  const ambiguous = /^qu(?:e |')$/.test(relative) && phrases.every((p) => p.nouns.some(governsClause));
+    return (
+      !verbal &&
+      !phrases.every((p) => p.adjacent && (governsClause(p.adjacent) || locution(p.adjacent) || circumstance(p.adjacent)))
+    );
+  if (relative === "qui ") return !verbal;
+  // que may also open a complete clause: after a verb (la seule à montrer
+  // que…), after an adjective that takes one (la seule personne sûre que…),
+  // after a noun that takes one (la seule raison que…), or in a locution with
+  // the noun of the complement (le premier de sorte que…). Then only a clause
+  // shown to lack its object is a relative.
+  const ambiguous =
+    verbal ||
+    takesClause(split(words).at(-1) ?? "") ||
+    phrases.every((p) => p.nouns.some(governsClause) || (p.adjacent !== undefined && locution(p.adjacent)));
   return !ambiguous || clause.proven;
 }
 
@@ -298,9 +378,12 @@ function expletive(before: string, value: string, after: string, ms: Analysis[])
   )
     return [];
   // ne follows the subject and precedes every other pronoun. After an elided
-  // subject or a fixed pronoun it would have to be inserted outside the blank.
-  if (/(?:^|[ '])(?:[cjlmst]'|se |me |te |le |la |les |lui |leur |en |y )$/.test(before)) return [];
-  const [left] = value.match(subject) ?? [""];
+  // subject or a fixed pronoun, reflexive nous and vous included, it would
+  // have to be inserted outside the blank.
+  if (/(?:^|[ '])[cj]'$/.test(before) || objectClitics(before, "", subjectPerson(before)).length) return [];
+  // Only a blank that opens its clause holds the subject: avant que [nous
+  // partions]. After a subject, nous and vous are objects: nous [nous levions].
+  const [left] = (/(?:^|[ '])qu(?:e |')$/.test(before) && value.match(subject)) || [""];
   const group = value.slice(left.length);
   const hasNe = /^(?:ne |n')/.test(group);
   if (hasNe && /\bqu(?:e |')/.test(group + " " + after)) return [];
@@ -387,7 +470,7 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
       return ms.flatMap((m) =>
         !m.participle && ["être", "avoir"].includes(m.verb.i) && governed(after).participle
           ? []
-          : futureAlternatives(m, before),
+          : futureAlternatives(m, before, after),
       );
     case "expletive":
       return expletive(before, value, after, ms);

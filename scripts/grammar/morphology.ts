@@ -3,7 +3,17 @@ import { conjugate } from "../conjugation/engine.ts";
 import { readJson } from "./check-base.ts";
 import { are1990OrthographyVariants, normAnswer } from "../../src/lib/grammar.ts";
 import { agree as agreeParticiple, startsWithFrenchVowel } from "../../src/lib/conjugation.ts";
-import { adverbial, word } from "./lexicon.ts";
+import {
+  adjunct,
+  adverbial,
+  determiners,
+  indirectReflexive,
+  marking,
+  negator,
+  prepositions,
+  split,
+  word,
+} from "./lexicon.ts";
 
 export type Tense = "pres" | "imp" | "fut" | "cond" | "subj";
 interface Verb {
@@ -28,6 +38,7 @@ export interface Analysis extends Finite {
 }
 const finite = new Map<string, Finite[]>();
 const participles = new Map<string, Verb[]>();
+const infinitives = new Map<string, Verb[]>();
 const atlasVerbs = readJson<{ verbs: Record<string, Verb> }>("public/atlas/conj.json").verbs;
 const verbs = Object.values(atlasVerbs);
 // The separate, reviewed conjugation exercises include lemmas absent from
@@ -54,6 +65,7 @@ export function agree(v: Verb, feminine: boolean, plural: boolean) {
   return agreeParticiple(v.pp, feminine && !v.pp.endsWith("e"), plural);
 }
 for (const v of verbs) {
+  put(infinitives, v.i, v);
   for (const tense of Object.keys(v.f) as Tense[]) {
     for (let person = 0; person < 6; person++) {
       for (const word of forms(v, tense, person)) put(finite, word, { verb: v, tense, person, word });
@@ -67,8 +79,11 @@ const clitics = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ne|se|me|te|le|la|l
 const adverbs = (text: string) => text.split(" ").filter(Boolean).every(adverbial);
 export const pronouns = ["je", "tu", "il|elle|on", "nous", "vous", "ils|elles"];
 export const subject = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ce) |[jc]')/;
+/** The fixed text without the object pronouns that close it: what is left ends with the subject. */
+const beforePronouns = (before: string) =>
+  before.replace(/(?:^|[ '])(?:(?:ne|se|me|te|le|la|les|lui|leur|y|en) |[nsmtl]')+$/u, " ");
 export function subjectPerson(before: string) {
-  const context = before.replace(/(?:^|[ '])(?:(?:ne|se|me|te|le|la|les|lui|leur|y|en) |[nsmtl]')+$/u, " ");
+  const context = beforePronouns(before);
   if (/\bj'$/i.test(context)) return 0;
   if (/(?:^|[ '])(?:ce\s*|c')$/i.test(context)) return 2;
   return pronouns.findIndex((p) => new RegExp("(?:^|[ ’'])(" + p + ")\\s*$", "iu").test(context));
@@ -135,9 +150,10 @@ export function alternateSpellings(m: Analysis) {
     .flatMap((w) => withPrefix(m.prefix, w + m.suffix));
 }
 
-/** Finite readings of one word, and the verbs of which it is a participle. */
+/** Finite readings of one word, and the verbs of which it is a participle or the infinitive. */
 export const finiteReadings = (form: string) => finite.get(form) ?? [];
 export const participleVerbs = (form: string) => participles.get(form) ?? [];
+export const infinitiveVerbs = (form: string) => infinitives.get(form) ?? [];
 
 // Elision at the left edge of the blank cannot be repaired inside the blank:
 // the fixed text already shows j' or je, and only one of them fits the form.
@@ -179,15 +195,17 @@ export function governed(after: string): Governed {
 }
 
 const reflexives = ["me", "te", "se", "nous", "vous", "se"];
+/** The pronouns and ne that close the fixed text. A leading nous or vous may be the subject. */
+const fixedPronouns = /(?<!\p{L})(?:(?:ne|me|te|se|le|la|les|lui|leur|y|en|nous|vous) |[nmtsl]')+$/u;
 /** Object and reflexive pronouns between the subject and the verb: those in
  * the fixed text before the blank when the subject is there too, then those
  * typed inside the blank. */
 export function objectClitics(before: string, prefix: string, person: number) {
-  const inside = prefix.replace(subject, "");
-  const outside =
-    inside === prefix
-      ? before.match(/(?<!\p{L})(?:(?:ne|me|te|se|le|la|les|lui|leur|y|en|nous|vous) |[nmtsl]')+$/u)?.[0]
-      : "";
+  // After a subject in the fixed text, every pronoun typed before the verb is
+  // an object or a reflexive: nous [nous verrons]. Only a blank that holds its
+  // own subject opens with it.
+  const inside = subjectPerson(before) >= 0 ? prefix : prefix.replace(subject, "");
+  const outside = inside === prefix ? before.match(fixedPronouns)?.[0] : "";
   const fixed = outside?.match(/\p{L}+'?/gu) ?? [];
   // nous and vous at the head of the fixed pronouns are the subject itself.
   if ((person === 3 || person === 4) && fixed[0] === reflexives[person]) fixed.shift();
@@ -212,23 +230,60 @@ function participlesWithAvoir(verb: Verb, objects: string[]) {
   return [verb.pp];
 }
 
-export function futureAlternatives(m: Analysis, before: string) {
+
+/** The gender the participle takes from the subject of a verb conjugated with
+ * être, in the number of the verb. Undefined when the text does not show it:
+ * a name, coordinated nouns, a noun the lexicon gives both genders or none. */
+function subjectGender(before: string, prefix: string, plural: boolean): "m" | "f" | undefined {
+  const context = beforePronouns(before);
+  const pronoun =
+    /(?:^|[ '])(je|tu|il|elle|on|nous|vous|ils|elles|ce)\s*$|(?:^|[ '])([jc])'$/u.exec(context) ?? subject.exec(prefix);
+  // Elle and elles are feminine. Every other pronoun takes the unmarked
+  // masculine; the other gender of je, tu, nous and vous is the agreement rule's.
+  // Coordinated with another subject, it does not decide alone: lui et elles.
+  if (pronoun && /(?:^| )(?:et|ou|ni) \S+\s*$/.test(context)) return;
+  if (pronoun) return /^elles? ?$/.test(pronoun[1] ?? pronoun[0]) ? "f" : "m";
+  const group = split(context.split(/,|(?:^|[ '])(?:que|quand|lorsque|puisque|si|comme|où|dont|qui) |qu'/).at(-1)!);
+  if (/^tou(?:t|te|s|tes)$/.test(group[0])) group.shift();
+  const [determiner, ...named] = group;
+  const shown = determiner ? marking(determiner) : undefined;
+  if (!shown || !named.length || shown.plural !== plural || named.some((t) => /^(?:et|ou|ni)$/.test(t))) return;
+  if (shown.gender) return shown.gender;
+  // les filles, l'équipe, mon amie: only the noun itself can tell.
+  const genders = named.length === 1 ? [...word(named[0]).genders] : [];
+  return genders.length === 1 ? genders[0] : undefined;
+}
+
+export function futureAlternatives(m: Analysis, before: string, after: string) {
   if (m.tense !== "fut") return [];
   const clitics = objectClitics(before, m.prefix, m.person);
   if (m.participle) {
     if (!compoundTense(m, clitics)) return [];
     return forms(m.verb, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + (m.middle ? " " + m.middle.trim() : "")));
   }
+  // ne … pas around the blank: pas would have to move in front of the participle.
+  const next = /^\s*([\p{L}'-]+)/u.exec(after)?.[1];
+  const negated = /(?:^|[ '])(?:ne |n')/.test((before.match(fixedPronouns)?.[0] ?? "") + m.prefix);
+  if (negated && next && negator(next)) return [];
   const pronominal = reflexive(clitics, m.person);
+  // The participle of a reflexive verb agrees with its subject only when the
+  // pronoun is the direct object. It may not be: with a verb that takes it as
+  // an indirect object (ils se parleront), or before words that may be the
+  // direct object themselves (elle se lavera les mains, ils se diront que…).
+  const [following] = split(after.split(",")[0]);
+  const settled = !following || adjunct(following) || (prepositions.has(following) && !determiners.has(following));
+  if (pronominal && (indirectReflexive.has(m.verb.i) || !settled)) return [];
   const objects = clitics.filter((c) => c.replace(/'$/, "e") !== reflexives[m.person]);
   const plural = m.person >= 3;
-  const feminine = /(?:^|[ '])elles?(?: (?:ne )?(?:se |s')?)?$/.test(before) || /^elles? /.test(m.prefix);
+  const gender = subjectGender(before, m.prefix, plural);
   return auxiliaries.flatMap((aux) => {
     const etre = aux.i === "être";
     if (pronominal ? !etre : !m.verb.a.includes(etre ? "e" : "a")) return [];
     // A reflexive verb with a second object pronoun agrees with that object.
     if (pronominal && objects.some((c) => /^(?:le|la|les|l')$/.test(c))) return [];
-    const agreed = etre ? [agree(m.verb, feminine, plural)] : participlesWithAvoir(m.verb, objects);
+    // An unagreed participle is not a form of the verb: without the gender, none is given.
+    if (etre && !gender) return [];
+    const agreed = etre ? [agree(m.verb, gender === "f", plural)] : participlesWithAvoir(m.verb, objects);
     return agreed.flatMap((pp) =>
       forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp)),
     );
