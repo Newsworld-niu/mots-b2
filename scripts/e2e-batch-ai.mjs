@@ -514,7 +514,8 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
       return () => {
         Object.assign(Set.prototype, { has, add });
         Object.assign(Array.prototype, { includes, indexOf });
-        return { visits, mounted: document.querySelectorAll(".deck-word-select").length };
+        const rows = document.querySelectorAll(".deck-word-select");
+        return { visits, mounted: rows.length, checked: [...rows].filter(row => row.checked).length };
       };
     }, deckK.map((w) => w[0]));
     let work;
@@ -524,9 +525,12 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
       work = await measure.evaluate((finish) => finish());
       await measure.dispose();
     }
-    // Set construction + filtering, plus headroom for virtual rows and a
-    // second render. The 390px and 1280px viewports both fit under 100 rows.
-    const bounded = work.visits >= 1000 && work.visits <= 8 * 1000 && work.mounted > 0 && work.mounted < 100;
+    // Decks.tsx windows fixed-height rows only at >=1200px. At narrow
+    // widths each row renders two membership checks; set construction
+    // and filtering add two more visits per ID. Allow one more render.
+    const rowsFit = viewport.width >= 1200 ? work.mounted > 0 && work.mounted < 100 : work.mounted === deckK.length;
+    const bounded = work.visits >= deckK.length && work.visits <= 8 * deckK.length &&
+      rowsFit && work.checked === work.mounted;
     await page.locator(".deck-bulk-ai").click();
     await page.locator(".batch-config .batch-stats").waitFor({ timeout: 20000 });
     const totalK = await statOf(page, "将处理");

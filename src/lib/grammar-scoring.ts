@@ -21,7 +21,11 @@ export function gradeWritten(d: WrittenDrill, input: string): Grade {
   return { result: checkTyped(value, d.r, context), branch: "answer" };
 }
 
-export function slotContextsFor(parts: readonly string[], slots: readonly DiscourseSlot[], answers: Record<string, string>) {
+export function slotContextsFor(
+  parts: readonly string[],
+  slots: readonly DiscourseSlot[],
+  answers: Record<string, string>,
+) {
   const resolvePart = (part: string | undefined) => {
     if (!part) return "";
     const m = part.match(/^\{\{(\d+)\}\}$/);
@@ -34,14 +38,21 @@ export function slotContextsFor(parts: readonly string[], slots: readonly Discou
     const m = part.match(/^\{\{(\d+)\}\}$/);
     if (!m) return;
     const slot = slots[Number(m[1])];
+    // split with a capturing group emits an empty separator between
+    // touching placeholders. Preserve any actual whitespace or punctuation.
     out[slot.id] = {
-      before: resolvePart(parts[idx - 1]),
-      after: resolvePart(parts[idx + 1]),
+      before: resolvePart(parts[idx - 1] === "" ? parts[idx - 2] : parts[idx - 1]),
+      after: resolvePart(parts[idx + 1] === "" ? parts[idx + 2] : parts[idx + 1]),
     };
   });
   return out;
 }
 
-export function gradeSlot(slot: DiscourseSlot, value: string, context: { before: string; after: string }, corrected?: string) {
+export function gradeSlot(
+  slot: DiscourseSlot,
+  value: string,
+  context: { before: string; after: string },
+  corrected?: string,
+) {
   return checkTyped(value.trim(), corrected ? [...slot.answer, corrected] : [...slot.answer], context);
 }

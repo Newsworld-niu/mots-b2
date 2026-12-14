@@ -1,0 +1,17 @@
+[
+  {"cue":"用先将来时","tense":"fut","compound":true,"source":"data/grammar/coverage/futur-anterieur.json"},
+  {"cue":"用简单将来时","tense":"fut","compound":false,"source":"data/grammar/coverage/futur.json"},
+  {"cue":"用虚拟式现在时","tense":"subj","compound":false,"source":"data/grammar/coverage/subjonctif.json"},
+  {"cue":"用虚拟式过去时","tense":"subj","compound":true,"source":"data/grammar/coverage/subj-passe.json"},
+  {"cue":"（先将来时）","tense":"fut","compound":true,"source":"data/grammar/coverage/futur-anterieur.json"},
+  {"cue":"（简单将来时）","tense":"fut","compound":false,"source":"data/grammar/coverage/futur.json"},
+  {"cue":"（虚拟式现在时）","tense":"subj","compound":false,"source":"data/grammar/coverage/subjonctif.json"},
+  {"cue":"（虚拟式过去时）","tense":"subj","compound":true,"source":"data/grammar/coverage/subj-passe.json"},
+  {"cue":"（虚拟式）","tense":"subj","source":"data/grammar/coverage/subjonctif.json"},
+  {"cue":"用简单关系代词","structure":"simple-relative","source":"data/grammar/coverage/relatifs.json"},
+  {"cue":"单个简单关系代词","structure":"simple-relative","source":"data/grammar/coverage/relatifs.json"},
+  {"cue":"+ 倒装","structure":"inversion","source":"data/grammar/coverage/registre-inversion.json"},
+  {"cue":"主谓倒装","structure":"inversion","source":"data/grammar/coverage/registre-inversion.json"},
+  {"cue":"书面句首倒装","structure":"inversion","source":"data/grammar/coverage/registre-inversion.json"},
+  {"cue":"（固定倒装）","structure":"inversion","source":"data/grammar/coverage/registre-inversion.json"}
+]

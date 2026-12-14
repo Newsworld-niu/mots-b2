@@ -34,7 +34,14 @@ for (const [drill, input, result, unchanged] of [
 ] as const) {
   test(`session ${drill.s} ${drill.k} → ${input} / ${result}`, (t) => {
     const ai = t.mock.method(ready, "text", () => false);
-    render(<Session data={data} run={{ steps: [{ point: "present", drill }], mode: "round" }} onRestart={() => {}} onExit={() => {}} />);
+    render(
+      <Session
+        data={data}
+        run={{ steps: [{ point: "present", drill }], mode: "round" }}
+        onRestart={() => {}}
+        onExit={() => {}}
+      />,
+    );
     if (drill.k === "f") fireEvent.click(screen.getByText("有错，我来改"));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: input } });
     fireEvent.click(screen.getByRole("button", { name: /确认/ }));
@@ -46,13 +53,19 @@ for (const [drill, input, result, unchanged] of [
 
 test("语篇按每个槽位独立判分，接受非首选", () => {
   const slot = { hint: "补全", point: "present", why: "解释", options: ["a", "b"] };
-  const exercise = { ...DISCOURSE_EXERCISES[0], text: "Il {{0}} et {{1}}.", slots: [
-    { ...slot, id: "first", answer: ["lit", "écrit"] },
-    { ...slot, id: "second", answer: ["chante"] },
-  ] };
+  const exercise = {
+    ...DISCOURSE_EXERCISES[0],
+    text: "Il {{0}} et {{1}}.",
+    slots: [
+      { ...slot, id: "first", answer: ["lit", "écrit"] },
+      { ...slot, id: "second", answer: ["chante"] },
+    ],
+  };
   render(<DiscourseSession exercise={exercise} onExit={() => {}} onOpenExercise={() => {}} />);
   fireEvent.click(screen.getByText("自主拼写模式"));
-  screen.getAllByRole("textbox").forEach((el, i) => fireEvent.change(el, { target: { value: ["écrit", "dansent"][i] } }));
+  screen
+    .getAllByRole("textbox")
+    .forEach((el, i) => fireEvent.change(el, { target: { value: ["écrit", "dansent"][i] } }));
   fireEvent.click(screen.getByRole("button", { name: /提交整篇/ }));
   assert.equal(document.querySelector(".gram-discourse-score b")?.textContent, "1");
   assert.ok(document.querySelector("li.is-ok + li.is-bad"));

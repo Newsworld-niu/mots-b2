@@ -27,4 +27,9 @@ test("adjacent slots take a trimmed answer or fall back to the canonical answer"
     je: { before: "", after: "aime" },
     aime: { before: "j'", after: "." },
   });
+  const split = "{{0}}{{1}}.".split(/(\{\{\d+\}\})/g);
+  assert.deepEqual(slotContextsFor(split, slots, { je: " j' ", aime: " " }), {
+    je: { before: "", after: "aime" },
+    aime: { before: "j'", after: "." },
+  });
 });

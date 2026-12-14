@@ -7,7 +7,7 @@
   {"id":"seems","version":1,"category":"G1","trigger":"\\bil sembl\\p{L}*(?: bien)? qu(?:e |')","generate":"mood","source":"data/grammar/coverage/subj-indicatif.json"},
   {"id":"purpose","version":1,"category":"G1","trigger":"\\bde (?:sorte|manière|façon) qu(?:e |')","generate":"mood","source":"data/grammar/coverage/subj-indicatif.json"},
   {"id":"deny","version":1,"category":"G1","trigger":"\\b(?:ni(?:e|ons|ez|ent|ait|ais|aient)|contest\\p{L}*) qu(?:e |')","generate":"mood","source":"data/grammar/coverage/subj-indicatif.json"},
-  {"id":"si-et","version":1,"category":"G1","trigger":"\\bsi\\b[^;.!?]*\\bet qu(?:e |')","generate":"mood","source":"data/grammar/coverage/cond-passe.json"},
+  {"id":"si-et","version":1,"category":"G1","trigger":"\\bs(?:i\\b|')[^;.!?]*\\bet qu(?:e |')","generate":"mood","source":"data/grammar/coverage/cond-passe.json"},
   {"id":"fact","version":1,"category":"G1","trigger":"\\b(?:du fait|le fait) qu(?:e |')","generate":"mood","source":"data/grammar/coverage/subj-indicatif.json"},
   {"id":"superlative","version":1,"category":"G1","trigger":"(?:l'unique|(?:le|la|les) (?:seul|unique|premi(?!ère fois)|derni(?!ère fois)|meilleur|pire|plus |moins )[^,]*)[^,]* (?:qui |que |qu'|dont |où )","generate":"mood","source":"data/grammar/coverage/subj-indicatif.json"},
   {"id":"future","version":1,"category":"G1","trigger":"(?:\\bquand |\\b(?:lorsqu|aussitôt qu|dès qu|sitôt qu|une fois qu|après qu|tant qu|pendant qu)(?:e |')|\\bd'ici )","generate":"future","source":"data/grammar/coverage/futur-anterieur.json"},
@@ -32,5 +32,6 @@
   {"id":"agreement","version":1,"category":"G5","trigger":"(?:(?:^|[ '])(?:je|tu|nous|vous|on)\\s+|\\bj')$","generate":"agreement","source":"data/grammar/coverage/accord-pp.json"},
   {"id":"occasion","version":1,"category":"G3","trigger":"___ (?:la |les |l'|une |un |cette |ce )","generate":"equivalent","source":"data/grammar/coverage/anteriorite.json","forms":["lors de","au cours de","pendant","durant"]},
   {"id":"causative","version":1,"category":"G3","trigger":"\\b(?:laiss|fais|fait|font|fer)\\p{L}* [^,;]*$","generate":"causative","source":"data/grammar/coverage/causatif.json"},
-  {"id":"origin","version":1,"category":"G3","trigger":"(?:quai|région|ville|gare|village|pays)\\s+___ (?:part|v[ei]|arriv)","generate":"equivalent","source":"data/grammar/coverage/relatifs.json","forms":["d'où","où"]}
+  {"id":"origin","version":1,"category":"G3","trigger":"(?:quai|région|ville|gare|village|pays)\\s+___ (?:(?:je|tu|il|elle|on|nous|vous|ils|elles) )?(?:part|vi(?:en|nt)|ven|arriv)","generate":"equivalent","source":"data/grammar/coverage/relatifs.json","forms":["d'où","où"]},
+  {"id":"scheduled","version":1,"category":"G1","trigger":"\\b(?:du fait|le fait) qu(?:e |')","generate":"scheduled","source":"data/grammar/coverage/present.json"}
 ]

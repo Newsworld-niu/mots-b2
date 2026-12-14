@@ -1,22 +1,54 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { atlasQuestion } from "./questions.ts";
+import { atlasQuestion, questions } from "./questions.ts";
 import { analyze, indicativeDistractors } from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
 
 function make(before: string, answer: string, after = ".", options?: string[], hint = "") {
-  const base = { s: before + answer + after, b: [before.length, before.length + answer.length] as [number,number], h: hint, z: "", y: "", id: "probe:1" };
-  return atlasQuestion("probe", options ? { ...base, k: "c", o: [answer, ...options], e: Object.fromEntries(options.map(o => [o, "从句语境"])) } : { ...base, k: "t", a: [answer] });
+  const base = {
+    s: before + answer + after,
+    b: [before.length, before.length + answer.length] as [number, number],
+    h: hint,
+    z: "",
+    y: "",
+    id: "probe:1",
+  };
+  return atlasQuestion(
+    "probe",
+    options
+      ? { ...base, k: "c", o: [answer, ...options], e: Object.fromEntries(options.map((o) => [o, "从句语境"])) }
+      : { ...base, k: "t", a: [answer] },
+  );
 }
 
 test("syntax-2: indicative alternatives preserve the subject, including auxiliaries", () => {
   const probe = (s: string, ans: string, o: string[]) => {
     const at = s.indexOf(ans);
-    return indicativeDistractors({ s, b: [at, at + ans.length], ans, o });
+    const end = at + ans.length;
+    const result = indicativeDistractors({ s, b: [at, end], ans, o });
+    const q = make(
+      s.slice(0, at),
+      ans,
+      s.slice(end),
+      o.filter((x) => x !== ans),
+    );
+    const found = inspect(q)
+      .hits.filter((h) => h.rule === "arrive")
+      .map((h) => h.form);
+    assert.deepEqual(found.sort(), [...result.bad].sort(), s);
+    return result;
   };
   // The check must catch the forms that were once distractors here, and accept legal new drills.
   assert.deepEqual(
-    probe("En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "fasse", ["fasse", "fait", "fera", "faisait", "a fait", "faire", "font"]).bad,
+    probe("En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "fasse", [
+      "fasse",
+      "fait",
+      "fera",
+      "faisait",
+      "a fait",
+      "faire",
+      "font",
+    ]).bad,
     ["fait", "fera", "faisait", "a fait"],
   );
   assert.deepEqual(
@@ -28,7 +60,14 @@ test("syntax-2: indicative alternatives preserve the subject, including auxiliar
     ["ont été", "avaient été"],
   );
   assert.deepEqual(
-    probe("Il arrive qu'il fasse froid.", "fasse", ["fasse", "aura fait", "ont fait", "avaient fait", "avoir fait", "ait fait"]).bad,
+    probe("Il arrive qu'il fasse froid.", "fasse", [
+      "fasse",
+      "aura fait",
+      "ont fait",
+      "avaient fait",
+      "avoir fait",
+      "ait fait",
+    ]).bad,
     ["aura fait"],
   );
   assert.deepEqual(
@@ -36,34 +75,76 @@ test("syntax-2: indicative alternatives preserve the subject, including auxiliar
     { verbs: ["être"], bad: [] },
   );
   assert.deepEqual(
-    probe("Il arrivait que le directeur ait passé la nuit au bureau.", "ait passé", ["ait passé", "a passé", "avait passé", "passait", "avoir passé", "ont passé"]),
+    probe("Il arrivait que le directeur ait passé la nuit au bureau.", "ait passé", [
+      "ait passé",
+      "a passé",
+      "avait passé",
+      "passait",
+      "avoir passé",
+      "ont passé",
+    ]),
     { verbs: ["avoir", "passer"], bad: ["a passé", "avait passé", "passait"] },
   );
   // A verb whose subjunctive and indicative share a form: the plural is wrong by agreement, not an indicative variant.
   assert.deepEqual(
-    probe("Parfois, il arrive que le bus passe sans s'arrêter.", "passe", ["passe", "passent", "passer", "passant", "passera"]),
+    probe("Parfois, il arrive que le bus passe sans s'arrêter.", "passe", [
+      "passe",
+      "passent",
+      "passer",
+      "passant",
+      "passera",
+    ]),
     { verbs: ["passer"], bad: ["passera"] },
   );
 });
 
 test("homographs retain every lemma, unsupported tenses are not fabricated", () => {
-  assert.ok(new Set(analyze("suis").map(m => m.verb.i)).size >= 2);
+  assert.ok(new Set(analyze("suis").map((m) => m.verb.i)).size >= 2);
   assert.deepEqual(analyze("fût venu"), []);
   assert.deepEqual(analyze("vînt"), []);
   assert.deepEqual(analyze("xyzzy"), []);
-  assert.ok(analyze("ne se soient pas levées").some(m => m.verb.i === "lever" && m.person === 5));
+  assert.ok(analyze("ne se soient pas levées").some((m) => m.verb.i === "lever" && m.person === 5));
+});
+
+test("a subject inside the span, inversion and reflexive pronouns constrain conjugation", () => {
+  const present = inspect(make("Il semble que ", "je fais", " erreur.")).hits;
+  assert.ok(present.some((h) => h.form === "je fasse"));
+  assert.ok(!present.some((h) => h.form === "je fasses"));
+  for (const [before, answer, other] of [
+    ["Peut-être ", "elle se lève", "se lève-t-elle"],
+    ["Peut-être ", "il n'est pas venu", "n'est-il pas venu"],
+    ["Quand elle se ", "lèvera", "sera levée"],
+    ["Quand ", "nous ferons", "nous aurons fait"],
+    ["Quand ", "elle sera venue", "elle viendra"],
+  ])
+    assert.ok(
+      inspect(make(before, answer)).hits.some((h) => h.form === other),
+      other,
+    );
+  assert.ok(inspect(make("Je crains qu'il ", "dise", " que tout est perdu.")).hits.some((h) => h.form === "ne dise"));
+  assert.ok(!inspect(make("Je crains qu'il ", "ne dise", " que cela.")).hits.some((h) => h.rule === "ne"));
 });
 
 test("ne explétif works in both directions, respecting the editable span, real negation and punctuation", () => {
   for (const [before, answer, expected] of [
-    ["Avant qu'il ", "parte", "ne parte"], ["À moins qu'elle ", "n'arrive", "arrive"],
-    ["Je crains que tu ", "te trompes", "ne te trompes"], ["Ils craignent qu'il ", "ait fini", "n'ait fini"],
-  ]) assert.ok(inspect(make(before,answer)).hits.some(x => x.form === expected), before);
+    ["Avant qu'il ", "parte", "ne parte"],
+    ["À moins qu'elle ", "n'arrive", "arrive"],
+    ["Je crains que tu ", "te trompes", "ne te trompes"],
+    ["Ils craignent qu'il ", "ait fini", "n'ait fini"],
+  ])
+    assert.ok(
+      inspect(make(before, answer)).hits.some((x) => x.form === expected),
+      before,
+    );
   for (const [before, answer, after] of [
-    ["Avant qu'il ne ", "parte", "."], ["Je crains qu'elle ", "ne vienne pas", "."],
-    ["Je crains qu'elle ", "ne vienne", " jamais."], ["Avant qu'il parte ; il ", "chante", "."],
-    ["Avant qu'il parte : elle ", "chante", "."], ["Avant qu'il parte. Elle ", "chante", "."],
-  ]) assert.ok(!inspect(make(before,answer,after)).hits.some(x => x.rule === "ne"), before);
+    ["Avant qu'il ne ", "parte", "."],
+    ["Je crains qu'elle ", "ne vienne pas", "."],
+    ["Je crains qu'elle ", "ne vienne", " jamais."],
+    ["Avant qu'il parte ; il ", "chante", "."],
+    ["Avant qu'il parte : elle ", "chante", "."],
+    ["Avant qu'il parte. Elle ", "chante", "."],
+  ])
+    assert.ok(!inspect(make(before, answer, after)).hits.some((x) => x.rule === "ne"), before);
 });
 
 // The examples deliberately use new verbs, people and wording. Nothing depends on a point id or option rationale.
@@ -73,20 +154,214 @@ for (const [batch, before, answer, other, directive] of [
   ["3b", "Je ne crois pas que vous ", "fassiez", "faites", { tense: "subj" }],
   ["5b", "Voici le médecin ", "à qui", "auquel", { structure: "simple-relative" }],
 ] as const) {
-  test(batch + " detects a legitimate distractor, missing answer, contrary instruction and respects an explicit restriction", () => {
-    const choice = make(before, answer, " demain.", [other]);
-    const typed = make(before, answer, " demain.");
-    const restriction: Instruction = { ...directive, cue: "限定", source: "book:Grammaire#Exercice" };
-    assert.ok(inspect(choice).hits.some(h => h.form === other && h.direction === "distractor"));
-    assert.ok(inspect(typed).hits.some(h => h.form === other && h.direction === "missing"));
-    assert.ok(!inspect({ ...choice, hint: "限定" }, restriction).hits.some(h => h.form === other));
-    assert.ok(inspect({ ...typed, hint: "限定", answers: [answer, other] }, restriction).hits.some(h => h.form === other && h.direction === "instruction"));
-  });
+  test(
+    batch +
+      " detects a legitimate distractor, missing answer, contrary instruction and respects an explicit restriction",
+    () => {
+      const choice = make(before, answer, " demain.", [other]);
+      const typed = make(before, answer, " demain.");
+      const restriction: Instruction = { ...directive, cue: "限定", source: "book:Grammaire#Exercice" };
+      assert.ok(inspect(choice).hits.some((h) => h.form === other && h.direction === "distractor"));
+      assert.ok(inspect(typed).hits.some((h) => h.form === other && h.direction === "missing"));
+      assert.ok(!inspect({ ...choice, hint: "限定" }, restriction).hits.some((h) => h.form === other));
+      assert.ok(
+        inspect({ ...typed, hint: "限定", answers: [answer, other] }, restriction).hits.some(
+          (h) => h.form === other && h.direction === "instruction",
+        ),
+      );
+    },
+  );
 }
 
 test("unproven alternatives and punctuation are findings even without a linguistic trigger", () => {
   const q = make("Vous ", "dormez", "?");
   const { hits } = inspect({ ...q, answers: ["dormez", "ronflez"] });
-  assert.ok(hits.some(x => x.direction === "unsupported"));
-  assert.ok(hits.some(x => x.direction === "spacing"));
+  assert.ok(hits.some((x) => x.direction === "unsupported"));
+  assert.ok(hits.some((x) => x.direction === "spacing"));
+  const transform = atlasQuestion("probe", {
+    id: "probe:x",
+    k: "x",
+    s: "Il est arrivé.",
+    q: "Est-il arrivé?",
+    a: ["Il est arrivé."],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.ok(inspect(transform).hits.some((h) => h.direction === "spacing"));
+});
+
+test("sprint error spans and discourse alternatives use their own source and scoring semantics", () => {
+  const [sprint, slot] = questions(
+    { points: [] },
+    [
+      {
+        id: "s",
+        category: "error",
+        point: "mood",
+        difficulty: 3,
+        prompt: "[A] Il arrive [B] que nous [C] faisons [D] ce travail.",
+        options: ["[A] Il arrive", "[B] que nous", "[C] faisons", "[D] ce travail"],
+        answer: 2,
+        why: "从句语境",
+      },
+    ],
+    [
+      {
+        id: "d",
+        title: "test",
+        subtitle: "test",
+        level: "B2",
+        kind: "fix",
+        text: "Je ne crois pas que tu {{0}} cela!",
+        slots: [
+          {
+            id: "v",
+            point: "mood",
+            hint: "faire",
+            answer: ["fasses", "fais"],
+            shown: "feras",
+            options: ["fasses", "fais", "feras"],
+            why: "从句语境",
+          },
+        ],
+      },
+    ],
+  );
+  assert.equal(sprint.id, "sprint:s");
+  assert.equal(sprint.shown, "faisons");
+  assert.deepEqual(sprint.distractors, []);
+  assert.ok(inspect(sprint).hits.some((h) => h.direction === "original" && h.form === "fassions"));
+  assert.equal(slot.id, "discourse:d:v");
+  assert.deepEqual(slot.distractors, ["feras"]);
+  const result = inspect(slot).hits;
+  assert.ok(!result.some((h) => h.form === "fais"));
+  assert.ok(result.some((h) => h.form === "feras" && h.direction === "original"));
+  assert.ok(result.some((h) => h.direction === "spacing"));
+});
+
+test("an explicit instruction restricts candidates and must also constrain the accepted answers", () => {
+  for (const [before, answer, other, hint] of [
+    ["Il arrive qu'elle ", "vienne", "vient", "venir（虚拟式现在时）"],
+    ["Peut-être ", "viendra-t-elle", "elle viendra", "句首 Peut-être + 倒装"],
+    ["Sans doute ", "a-t-il", "il a", "avoir（主谓倒装）"],
+    ["Voici la voisine ", "à qui", "à laquelle", "用简单关系代词"],
+    ["Dès que nous ", "aurons fini", "finirons", "finir（先将来时）"],
+  ]) {
+    const choice = make(before, answer, " demain.", [other], hint);
+    assert.ok(!inspect(choice).hits.some((h) => h.form === other), hint);
+    const typed = make(before, answer, " demain.", undefined, hint);
+    const hits = inspect({ ...typed, answers: [answer, other] }).hits;
+    assert.ok(
+      hits.some((h) => h.form === other && h.direction === "instruction"),
+      hint,
+    );
+  }
+  assert.ok(
+    inspect(make("Il arrive qu'elle ", "vienne", ".", ["vient"], "不要用虚拟式现在时")).hits.some(
+      (h) => h.form === "vient",
+    ),
+  );
+  assert.ok(!inspect(make("La région ", "où", " vivent ces amis.")).hits.some((h) => h.form === "d'où"));
+  for (const [before, answer, after, alternative] of [
+    ["La ville ", "où", " nous partons nous installer.", "d'où"],
+    ["Du fait que les dossiers ", "sont", " prêts dès demain, nous pouvons avancer.", "seront"],
+  ])
+    assert.ok(inspect(make(before, answer, after, [alternative])).hits.some((h) => h.form === alternative));
+  for (const [before, answer, after, hint] of [
+    ["Il arrive que les trains ", "soient", " retardés par la neige.", "être（虚拟式现在时）"],
+    ["", "Toujours", " est-il que la salle est pleine.", "固定倒装短语的第一个词"],
+    ["Les lettres ", "seront envoyées", " par la poste.", "envoyer（简单将来时）"],
+    ["Dès que nous ", "aurons", " fermé la porte.", "用先将来时"],
+  ])
+    assert.ok(
+      !inspect(make(before, answer, after, undefined, hint)).hits.some((h) => h.direction === "instruction"),
+      hint,
+    );
+});
+
+test("each G1 context reaches a finite verb even with changed wording", () => {
+  for (const before of [
+    "Il arrive qu'il ",
+    "Après qu'il ",
+    "Elle ne croit pas qu'il ",
+    "Croyez-vous réellement qu'il ",
+    "Êtes-vous certain qu'il ",
+    "Il n'est pas sûr qu'il ",
+    "Le seul élève qui ",
+    "Le plus jeune élève qui ",
+    "Il semble qu'il ",
+    "Il le fera de manière qu'il ",
+    "Il le fera de façon qu'il ",
+    "Il le fera de sorte qu'il ",
+    "Je nie qu'il ",
+    "S'il vient et qu'il ",
+    "Si tu viens et qu'il ",
+  ]) {
+    const hits = inspect(make(before, "fasse", " beau.", ["fait", "font"])).hits;
+    assert.ok(
+      hits.some((h) => h.form === "fait"),
+      before,
+    );
+    assert.ok(!hits.some((h) => h.form === "font"), before);
+  }
+});
+
+test("si conditions exclude a future under et que, explicit tense instructions cover newly authored items", () => {
+  const q = make("S'il vient et que nous ", "soyons", " prêts.", ["serons", "sommes"]);
+  const hits = inspect(q).hits;
+  assert.ok(!hits.some((h) => h.form === "serons"));
+  assert.ok(hits.some((h) => h.form === "sommes"));
+  const typed = make("Dès que tu ", "auras lu", " ceci.", undefined, "用先将来时");
+  assert.ok(!inspect(typed).hits.some((h) => h.form === "liras"));
+  assert.ok(inspect({ ...typed, answers: ["auras lu", "liras"] }).hits.some((h) => h.direction === "instruction"));
+});
+
+test("unfixed gender, non-1990 alternative, adverb position and agreement of relative pronouns", () => {
+  for (const [before, answer, other] of [
+    ["Tu ", "es venu", "es venue"],
+    ["Il ", "assied", "assoit"],
+    ["Nous ", "avons beaucoup appris", "avons appris beaucoup"],
+    ["Voici les amis avec ", "qui", "lesquels"],
+    ["Voici les étudiantes ", "avec qui", "avec lesquelles"],
+  ])
+    assert.ok(
+      inspect(make(before, answer)).hits.some((h) => h.form === other),
+      before,
+    );
+  assert.ok(!inspect(make("Madame, vous ", "êtes venue")).hits.some((h) => h.rule === "agreement"));
+});
+
+test("fix grading checks both a correct original and an unfairly rejected original", () => {
+  const d = {
+    id: "probe:f",
+    k: "f" as const,
+    h: "",
+    z: "",
+    y: "",
+    s: "Avant que tu partes.",
+    b: [13, 19] as [number, number],
+  };
+  assert.ok(
+    inspect(atlasQuestion("probe", { ...d, r: [] })).hits.some(
+      (h) => h.direction === "missing" && h.form === "ne partes",
+    ),
+  );
+  assert.ok(
+    inspect(atlasQuestion("probe", { ...d, r: ["ne partes"] })).hits.some(
+      (h) => h.direction === "original" && h.form === "partes",
+    ),
+  );
+});
+
+test("the same question can change even when its visible id does not", () => {
+  const q = make("🙌 Il arrive qu’il ", "fasse", " froid.", ["fait"]);
+  assert.ok(inspect(q).hits.some((h) => h.form === "fait"));
+  for (const before of [
+    "Il arrive que demain il parte. Il ",
+    "Il arrive que Marie vienne ; il ",
+    "Il arrive que je dise : il ",
+  ]) {
+    assert.equal(inspect(make(before, "fasse", " froid.", ["fait"])).hits.length, 0);
+  }
 });
