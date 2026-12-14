@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { normAnswer } from "../../src/lib/grammar.ts";
 import { readJson } from "./check-base.ts";
 import {
-  auxiliariesOnly,
+  followingParticiple,
   analyze,
   agree,
   alternateSpellings,
@@ -10,6 +10,7 @@ import {
   futureAlternatives,
   inflections,
   samePredicate,
+  subject,
   subjectPerson,
   withPrefix,
   type Analysis,
@@ -69,6 +70,49 @@ const proof = new Map(samples.map((s) => [s.id, new Set(s.right.map(keyOf))]));
 const inverted = /-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: |$)/;
 const negative = /(?:^|[ '])(?:pas|plus|jamais|rien|personne|aucun\p{L}*|nul\p{L}*|guère|point|ni)(?: |$|[,.!?;])/u;
 
+// The lexicon index stores the headword in column 1 and its parts of speech
+// in column 9. Use positive evidence for a noun phrase adjacent to the relative.
+type Lexeme = { 1: string; 9: string[] };
+const nouns = new Set<string>();
+const adjectives = new Set<string>();
+const prepositions = new Set<string>();
+const lexicon = new Set<string>();
+for (const word of readJson<{ words: Lexeme[] }>("public/atlas/index.json").words) {
+  const lemma = word[1].toLowerCase();
+  lexicon.add(lemma);
+  if (word[9].some((tag) => tag.startsWith("n."))) nouns.add(lemma);
+  if (word[9].includes("adj.")) adjectives.add(lemma);
+  if (word[9].includes("prép.")) prepositions.add(lemma);
+}
+function hasLemma(words: Set<string>, form: string) {
+  const singular = form.replace(/s$/, "");
+  if (words.has(form) || words.has(singular)) return true;
+  // Only productive endings license a feminine noun (candidat → candidate).
+  // Stripping every final e would turn unrelated words into nouns.
+  if (words === nouns && !/(?:ant|at|ois|ais|ard|é)e$/.test(singular)) return false;
+  return words.has(singular.replace(/e$/, ""));
+}
+function nominalHead(word: string) {
+  return !prepositions.has(word) && (hasLemma(nouns, word) || /(?:tion|sion|té|isme)s?$/.test(word));
+}
+function nominalSuperlative(before: string, trigger: RegExpMatchArray) {
+  const { degree, words, relative } = trigger.groups!;
+  const [first, second] = words.split(" ");
+  if (degree) {
+    // le plus jeune élève / le livre le plus intéressant
+    if (!hasLemma(adjectives, first)) return false;
+    if (second) return nominalHead(second);
+    const preceding = /(?:^| )(?:(?:le|la|les|un|une|des|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs) |l')([\p{L}-]+) $/u.exec(
+      before.slice(0, trigger.index),
+    );
+    return !!preceding && nominalHead(preceding[1]);
+  }
+  // With a subject relative, the single word between the determiner +
+  // ordinal/unique adjective and qui can itself establish the noun slot.
+  if (!second && relative === "qui " && !lexicon.has(first) && !analyze(first).length) return true;
+  return nominalHead(first) && (!second || hasLemma(adjectives, second));
+}
+
 export function validateInstruction(q: Question, rule: Instruction) {
   checkSource(rule.source);
   assert.ok(rule.cue.trim() && q.hint.includes(rule.cue), "missing instruction cue: " + q.id);
@@ -95,7 +139,8 @@ function compoundReading(q: Question, m: Analysis) {
   const reflexive = /(?:^| )(?:[stm]'|se |te |me |nous |vous )$/.test(m.prefix);
   if (!m.participle) {
     if (!["avoir", "être"].includes(m.finite.i)) return false;
-    const pp = normAnswer(q.after).split(/[ ,]/)[0];
+    const pp = followingParticiple(normAnswer(q.after));
+    if (!pp) return false;
     return analyze(m.word + " " + pp).some(
       (p) => p.participle && (m.finite.i === "avoir" || p.verb.a.includes("e") || reflexive),
     );
@@ -133,9 +178,8 @@ function expletive(before: string, value: string, after: string, ms: Analysis[])
     return [];
   // A fixed clitic to the left of the blank would require insertion outside it.
   if (/(?:^|[ '])(?:[mlst]'|se |le |la |les |lui |leur |en |y )$/.test(before)) return [];
-  const [subject] = value.match(/^(?:(?:je|tu|il|elle|on|ils|elles|nous|vous) |j')/) ?? [""];
-  const left = subject === "j'" ? "je " : subject;
-  const group = value.slice(subject.length);
+  const [left] = value.match(subject) ?? [""];
+  const group = value.slice(left.length);
   const hasNe = /^(?:ne |n')/.test(group);
   if (hasNe && /\bqu(?:e |')/.test(group + " " + after)) return [];
   const changed = hasNe ? [group.replace(/^(?:ne |n')/, "")] : withPrefix("ne ", group);
@@ -217,15 +261,20 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
         .flatMap((m) => inflections(m, m.tense === "pres" ? "fut" : "pres"));
     case "future":
       return ms.flatMap((m) =>
-        !m.participle && ["être", "avoir"].includes(m.verb.i) && auxiliariesOnly(after)
+        !m.participle && ["être", "avoir"].includes(m.verb.i) && followingParticiple(after)
           ? []
           : futureAlternatives(m, before),
       );
     case "expletive":
       return expletive(before, value, after, ms);
-    case "inversion":
-      if (before.trim() === "encore" && /^(?:faut-il|il faut)(?: |$)/.test(value)) return [];
+    case "inversion": {
+      if (before.trim() === "encore") {
+        const pp = followingParticiple(after);
+        const predicates = pp ? [...ms, ...analyze(value + " " + pp)] : ms;
+        if (predicates.some((m) => m.verb.i === "falloir")) return [];
+      }
       return inversion(value);
+    }
     case "causative":
       return /^(?:se |s')\p{L}+(?:er|ir|re)$/u.test(value) ? [value.replace(/^(?:se |s')/, "")] : [];
     case "adverb":
@@ -292,6 +341,7 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
       const scope = rule.generate === "equivalent" ? context : before;
       const trigger = [...scope.matchAll(rule.pattern)].at(-1);
       if (!trigger) continue;
+      if (rule.id === "superlative" && !nominalSuperlative(before, trigger)) continue;
       if (
         rule.generate === "agreement" &&
         (/\b(?:madame|monsieur|mesdames|messieurs|heureux|heureuse|désolé|désolée|chers|chères)(?: |,|$)/iu.test(

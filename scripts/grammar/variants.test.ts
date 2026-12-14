@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { atlasQuestion, questions } from "./questions.ts";
-import { analyze, indicativeDistractors } from "./morphology.ts";
+import { analyze, indicativeDistractors, withPrefix } from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
 
 function make(before: string, answer: string, after = ".", options?: string[], hint = "") {
@@ -28,6 +28,52 @@ test("superlatives require an article and a relative clause", () => {
     make("Il est le plus heureux parce qu'il ", "est", " libre."),
     make("Il le soupçonne seulement parce qu'il ", "est", " absent."),
   ]) assert.deepEqual(inspect(q).hits, [], q.stem);
+});
+
+for (const q of [
+  make("Elle mange le moins possible depuis qu'elle ", "est", " malade."),
+  make("Elle mange le moins possible depuis qu'elle ", "est", " malade.", ["soit"]),
+  make("Il parle le plus fort bien qu'il ", "soit", " enrhumé."),
+  make("Il roule le moins vite possible vu que la route ", "est", " glissante."),
+  make("Je dors le plus tard possible maintenant que je ", "suis", " en vacances."),
+  make("Il travaille le plus dur jusqu'à ce qu'il ", "réussisse"),
+  make("Prends le plus grand sac à condition qu'il ", "soit", " léger."),
+  make("Il a couru le plus vite si bien qu'il ", "est", " arrivé premier."),
+  make("C'est le plus grand parce que je crois que tu ", "viens"),
+  make("Le seul élève pense que tu ", "viens"),
+  make("Le premier sait qui ", "est", " responsable."),
+  make("C'est le livre le plus intéressant depuis que je ", "suis", " ici."),
+]) test("no superlative relative in " + q.stem + " (" + q.kind + ")", () => assert.deepEqual(inspect(q).hits, []));
+
+test("relative pronouns immediately follow the nominal superlative", () => {
+  for (const [before, answer, after, expected] of [
+    ["C'est le livre le plus intéressant que j'", "aie", " lu.", "ai"],
+    ["C'est la seule personne qui me ", "comprenne", ".", "comprend"],
+    ["Voici les plus grands livres dont nous ", "ayons", " parlé.", "avons"],
+    ["C'est la première ville où il ", "soit", " allé.", "est"],
+    ["C'est le dernier train qu'il ", "puisse", " prendre.", "peut"],
+  ]) assert.ok(inspect(make(before, answer, after)).hits.some((h) => h.rule === "superlative" && h.form === expected), before);
+});
+
+for (const [before, answer, after, expected] of [
+  ["Je ne pense pas qu'il ", "le soit", ".", "l'est"],
+  ["Dès que tu ", "le verras", ", appelle-moi.", "l'auras vu"],
+  ["Avant que ", "ce soit", " trop tard, pars.", "ce ne soit"],
+  ["Avant que ", "ce ne soit", " trop tard, pars.", "ce soit"],
+  ["Avant que ", "c'en soit", " fini.", "ce n'en soit"],
+]) test("correct clitic boundary in " + before + answer, () => {
+  assert.deepEqual(inspect(make(before, answer, after)).hits.map((h) => [h.direction, h.form]), [["missing", expected]]);
+});
+
+test("elided objects match both genders without equating explicit le and la", () => {
+  for (const object of ["le", "la"]) {
+    const options = ["l'est", "l'était", "le est", "la est", "l'soit"];
+    const hits = inspect(make("Je ne pense pas qu'il ", object + " soit", ".", options)).hits;
+    assert.deepEqual(hits.map((h) => [h.direction, h.form]), [["distractor", "l'est"], ["distractor", "l'était"]]);
+    assert.deepEqual(withPrefix("il ne " + object + " ", "habite"), ["il ne l'habite"]);
+    assert.deepEqual(withPrefix(object + " ", "heurte"), [object + " heurte"]);
+  }
+  assert.deepEqual(inspect(make("Je ne pense pas qu'il ", "le fasse", ".", ["la fait"])).hits, []);
 });
 
 test("mood changes elide ce in both directions without guessing the gender of l'", () => {
@@ -73,6 +119,25 @@ test("simultaneous pendant que and affirmative tant que do not imply anteriority
     assert.deepEqual(inspect(make(before, "suivrez", " ce traitement, vous resterez ici.")).hits, []);
   assert.ok(inspect(make("Tant que tu ", "n'auras pas fini")).hits.some((h) => h.form === "ne finiras pas"));
   assert.ok(inspect(make("Quand il viendra, dès que tu ", "auras fini")).hits.some((h) => h.form === "finiras"));
+});
+
+test("an auxiliary alone before adverbs and a fixed participle cannot change tense independently", () => {
+  for (const middle of ["pas", "plus", "jamais", "rien", "point", "guère", "pas encore", "pas bien"])
+    assert.deepEqual(inspect(make("Tant que tu n'", "auras", " " + middle + " fini, tu resteras ici.")).hits, [], middle);
+  for (const middle of ["déjà", "bien", "toujours", "encore"])
+    assert.deepEqual(inspect(make("Dès que tu ", "auras", " " + middle + " fini.")).hits, [], middle);
+  assert.deepEqual(inspect(make("Tant que tu n'", "auras", " pas fini.", undefined, "用先将来时")).hits, []);
+  assert.ok(inspect(make("Dès que tu ", "auras fini")).hits.some((h) => h.form === "finiras"));
+  assert.ok(inspect(make("Dès que tu ", "auras", " assez de temps.")).hits.some((h) => h.form === "auras eu"));
+});
+
+test("restrictive encore keeps falloir inverted across tenses and word orders", () => {
+  for (const verb of ["fallait", "faudrait", "faudra"]) {
+    assert.deepEqual(inspect(make("Encore ", verb + "-il", " le vouloir.", ["il " + verb])).hits, []);
+    assert.deepEqual(inspect(make("Encore ", "il " + verb, " le vouloir.", [verb + "-il"])).hits, []);
+  }
+  assert.deepEqual(inspect(make("Encore ", "aurait-il fallu", " le vouloir.", ["il aurait fallu"])).hits, []);
+  assert.deepEqual(inspect(make("Encore ", "aurait-il", " fallu le vouloir.", ["il aurait"])).hits, []);
 });
 
 test("inversion respects punctuation and fixed encore faut-il", () => {
