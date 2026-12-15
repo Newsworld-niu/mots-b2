@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { atlasQuestion } from "./questions.ts";
 import { inspect, rules, type Hit } from "./variants.ts";
 import { checkBudget, leaks, relaxations } from "./declarations.ts";
@@ -7,6 +11,7 @@ import {
   compareHistory,
   describeAdvisories,
   reconcile,
+  reviewHistory,
   snapshot,
   variantReport,
   verify,
@@ -189,5 +194,130 @@ test("the report lists every reminder and marks it in the written file, zero inc
   assert.deepEqual(
     report.hits.filter((h) => h.advisory).map((h) => h.id),
     many.map((h) => h.id),
+  );
+});
+
+test("reviewHistory lists additions, modifications, and removals across all check data files without failing, and rejects corrupt base JSON", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "quality-ledger-history-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const checksDir = join(dir, "data/grammar/checks");
+  mkdirSync(checksDir, { recursive: true });
+  const env = { ...process.env };
+  for (const key of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"]) {
+    delete env[key];
+  }
+  const git = (args: string[]) =>
+    execFileSync("git", args, { cwd: dir, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const put = (name: string, content: unknown) =>
+    writeFileSync(join(checksDir, name), typeof content === "string" ? content : JSON.stringify(content, null, 2) + "\n");
+
+  git(["init", "-b", "main"]);
+  git(["config", "user.name", "Test"]);
+  git(["config", "user.email", "test@example.com"]);
+  put("frozen.json", []);
+  put("decisions.json", []);
+  put("budgets.json", []);
+  put("hints.json", []);
+  put("rules.json", [
+    { id: "r-keep", version: 1, trigger: "a", generate: "mood", source: "s" },
+    { id: "r-mod", version: 1, trigger: "b", generate: "mood", source: "s" },
+    { id: "r-del", version: 1, trigger: "c", generate: "mood", source: "s" },
+  ]);
+  put("instruction-cues.json", [
+    { cue: "cue-mod", tense: "fut", source: "s" },
+    { cue: "cue-del", tense: "subj", source: "s" },
+  ]);
+  put("instructions.json", {
+    "p:mod": { cue: "old", starts: "A", source: "s" },
+    "p:del": { cue: "del", starts: "B", source: "s" },
+  });
+  put("choice-guards.json", [
+    { point: "p1", tag: "t1", form: "^a$", source: "s" },
+    { point: "p1", tag: "t2", form: "^b$", source: "s" },
+  ]);
+  put("samples.json", [
+    { id: "s:mod", kind: "t", stem: "x", right: ["a"], wrong: ["b"], source: "s" },
+    { id: "s:del", kind: "t", stem: "y", right: ["c"], wrong: ["d"], source: "s" },
+  ]);
+  put("syntax.json", { verbs: ["aller"] });
+  put("obsolete.json", { old: true });
+  git(["add", "."]);
+  git(["commit", "-m", "base"]);
+  const base = git(["rev-parse", "HEAD"]);
+
+  // Now modify, add, and delete entries across all 5 structured check files + other check files
+  put("rules.json", [
+    { id: "r-keep", version: 1, trigger: "a", generate: "mood", source: "s" },
+    { id: "r-mod", version: 2, trigger: "b2", generate: "mood", source: "s" },
+    { id: "r-add", version: 1, trigger: "d", generate: "mood", source: "s" },
+  ]);
+  put("instruction-cues.json", [
+    { cue: "cue-mod", tense: "cond", source: "s" },
+    { cue: "cue-add", tense: "fut", source: "s" },
+  ]);
+  put("instructions.json", {
+    "p:mod": { cue: "new", starts: "A", source: "s" },
+    "p:add": { cue: "add", starts: "C", source: "s" },
+  });
+  put("choice-guards.json", [
+    { point: "p1", tag: "t1", form: "^a$", allOptions: true, source: "s" },
+    { point: "p2", tag: "t3", form: "^c$", source: "s" },
+  ]);
+  put("samples.json", [
+    { id: "s:mod", kind: "t", stem: "x", right: ["a", "a2"], wrong: ["b"], source: "s" },
+    { id: "s:add", kind: "t", stem: "z", right: ["e"], wrong: ["f"], source: "s" },
+  ]);
+  put("syntax.json", { verbs: ["aller", "venir"] });
+  put("future-check.json", { enabled: true });
+  rmSync(join(checksDir, "obsolete.json"));
+
+  const lines: string[] = [];
+  reviewHistory(base, {
+    cwd: dir,
+    log: (...args) => lines.push(args.map(String).join(" ")),
+  });
+  const output = lines.join("\n");
+  for (const needle of [
+    "rules.json",
+    "r-add",
+    "r-mod",
+    "r-del",
+    "instruction-cues.json",
+    "cue-add",
+    "cue-mod",
+    "cue-del",
+    "instructions.json",
+    "p:add",
+    "p:mod",
+    "p:del",
+    "choice-guards.json",
+    "p2",
+    "t1",
+    "t2",
+    "samples.json",
+    "s:add",
+    "s:mod",
+    "s:del",
+    "syntax.json",
+    "future-check.json",
+    "obsolete.json",
+  ]) {
+    assert.ok(output.includes(needle), `expected reviewHistory output to include ${needle}, got:\n${output}`);
+  }
+  assert.ok(!output.includes("r-keep"), "unchanged entries should not be reported as changed");
+
+  // Corrupt base JSON must still throw
+  put("rules.json", "{corrupt json");
+  git(["add", "data/grammar/checks/rules.json"]);
+  git(["commit", "-m", "corrupt-base"]);
+  const corruptBase = git(["rev-parse", "HEAD"]);
+  put("rules.json", []);
+  assert.throws(
+    () =>
+      reviewHistory(corruptBase, {
+        cwd: dir,
+        log: () => {},
+      }),
+    /解析基准失败/,
   );
 });

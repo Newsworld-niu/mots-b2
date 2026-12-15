@@ -91,6 +91,110 @@ test("automatic extraction uses published typography; new offsets, options and f
   }
 });
 
+test("AutoExamples.restore handles TypeDrill, FixDrill and TransformDrill and still rejects unprojectable blanks", () => {
+  const examples = new AutoExamples([
+    { ...first, example: ["train", "J'ai pris le train."] },
+    { ...second, example: ["train", "Le train est pris."] },
+  ]);
+  const editedMain = "J’ai pris le train !";
+  const editedAlt = "Le train est pris !";
+  examples.analyse("train", editedMain);
+  examples.analyse("train", editedAlt);
+
+  // TypeDrill (k: "t")
+  const typeRestored = examples.restore({
+    k: "t",
+    w: "train",
+    s: "J'ai pris le train.",
+    b: [0, 4],
+    a: ["J'ai", "j'ai"],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(typeRestored.k, "t");
+  assert.equal(typeRestored.s, editedMain);
+  assert.equal(typeRestored.s.slice(...typeRestored.b), "J’ai");
+  assert.deepEqual(typeRestored.a, ["J’ai", "j'ai"]);
+
+  // FixDrill (k: "f")
+  const fixRestored = examples.restore({
+    k: "f",
+    w: "train",
+    s: "J'ai pris le train.",
+    b: [10, 12],
+    r: ["un"],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(fixRestored.k, "f");
+  assert.equal(fixRestored.s, editedMain);
+  assert.equal(fixRestored.s.slice(...fixRestored.b), "le");
+  assert.deepEqual(fixRestored.r, ["un"]);
+
+  // TransformDrill (k: "x"): restoring both q and s, and updating matching entry in a
+  const xRestored = examples.restore({
+    k: "x",
+    w: "train",
+    q: "J'ai pris le train.",
+    s: "Le train est pris.",
+    a: ["Le train est pris.", "Le train a été pris."],
+    h: "改写为被动",
+    y: "",
+    z: "",
+  });
+  assert.equal(xRestored.k, "x");
+  assert.equal(xRestored.q, editedMain);
+  assert.equal(xRestored.s, editedAlt);
+  assert.deepEqual(xRestored.a, [editedAlt, "Le train a été pris."]);
+
+  // TransformDrill when only q matches an edited auto example (s unchanged)
+  const xOnlyQ = examples.restore({
+    k: "x",
+    w: "train",
+    q: "J'ai pris le train.",
+    s: "On a pris le train.",
+    a: ["On a pris le train."],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(xOnlyQ.k, "x");
+  assert.equal(xOnlyQ.q, editedMain);
+  assert.equal(xOnlyQ.s, "On a pris le train.");
+
+  // Unprojectable blanks must still throw (never silently return original)
+  assert.throws(
+    () =>
+      examples.restore({
+        k: "t",
+        w: "train",
+        s: "J'ai pris le train.",
+        b: [18, 19], // "." only — no letters
+        a: ["."],
+        h: "",
+        y: "",
+        z: "",
+      }),
+    /Cannot project automatic blank/,
+  );
+  assert.throws(
+    () =>
+      examples.restore({
+        k: "f",
+        w: "train",
+        s: "J'ai pris le train.",
+        b: [18, 19],
+        r: ["!"],
+        h: "",
+        y: "",
+        z: "",
+      }),
+    /Cannot project automatic blank/,
+  );
+});
+
 test("multi-hop changes target just one live drill across points, and retirement is explicit", () => {
   const old = { ...first, id: "other:abc" };
   const data = demo([choice("bateau part."), choice("train arrive.")]);

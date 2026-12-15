@@ -58,10 +58,11 @@ test("final option checks distinguish errors, alternate readings, and hints", ()
 });
 
 test("only visible whole words count, not the answer, option or post-answer fields", () => {
-  const d = { ...choice, h: "l’école", z: "samedi", y: "voiture" };
-  for (const text of ["samedi voiture", "jeter parcs", "vais va", "条件式"])
-    assert.equal(hasVisibleClue(d, "va", text, keywords), false);
-  for (const text of ["JE", "école", "主语不符"]) assert.equal(hasVisibleClue(d, "va", text, keywords), true);
+  const d = { ...choice, h: "l’école 复数名词", z: "samedi", y: "voiture" };
+  for (const text of ["samedi voiture", "jeter parcs", "vais va", "条件式", "用va不对", "用vais不对", "配samedi使用", "配voiture使用"])
+    assert.equal(hasVisibleClue(d, "va", text, keywords), false, text);
+  for (const text of ["JE", "école", "主语不符", "本句配parc使用", "本句配PARC使用", "这里用l’école才对", "提示要求「复数名词」"])
+    assert.equal(hasVisibleClue(d, "va", text, keywords), true, text);
 });
 
 test("new choices and any option or explanation change require clues across the question", () => {
@@ -98,4 +99,36 @@ test("a known function word is not a fake conjugation in an article slot", () =>
     e: { dû: "主语测试" },
   };
   assert.ok(checkDistractors(data(participle), idx).some((i) => i.code === "A1"));
+});
+
+test("typing drills distinguish function word du from fake devoir participle via sentence and hint evidence", () => {
+  const typeDrill = (s: string, h: string, a = ["du"]): Drill => {
+    const start = s.indexOf("du");
+    assert.ok(start >= 0, s);
+    return { k: "t", s, b: [start, start + 2], a, h, z: "中文", y: "解析" };
+  };
+  // Legitimate determiner / contracted article cases (must not report A1)
+  assert.deepEqual(checkDistractors(data(typeDrill("Je bois du café.", "de + le 缩合")), idx), []);
+  assert.deepEqual(checkDistractors(data(typeDrill("Il a du pain.", "不可数名词")), idx), []);
+  assert.deepEqual(checkDistractors(data(typeDrill("Il a du pain.", "")), idx), []);
+  assert.deepEqual(checkDistractors(data(typeDrill("Il a du courage.", "")), idx), []);
+  assert.deepEqual(checkDistractors(data(typeDrill("La réunion du 15 mai.", "")), idx), []);
+
+  // Fake conjugation (devoir pp) or missing nominal complement after du (must report A1)
+  for (const d of [
+    typeDrill("Il a du venir.", "devoir"),
+    typeDrill("Il a du venir.", ""),
+    typeDrill("Il a du.", ""),
+    typeDrill("Il l'a du.", ""),
+    typeDrill("Il a du, selon moi, partir.", ""),
+    typeDrill("Il a du le faire.", ""),
+    typeDrill("Il a du se lever.", ""),
+    typeDrill("Il a du 50 euros.", ""),
+    typeDrill("Il a du pain.", "devoir"),
+  ]) {
+    assert.ok(
+      checkDistractors(data(d), idx).some((i) => i.code === "A1"),
+      `expected A1 for «${d.s}» (h=${d.h})`,
+    );
+  }
 });

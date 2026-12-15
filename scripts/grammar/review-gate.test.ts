@@ -5,7 +5,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { baseEnvVar, resolveBase, root } from "./check-base.ts";
-import { aggregate, reviewContext, type Task, type Context } from "./review-gate.ts";
+import {
+  aggregate,
+  aggregateAsync,
+  createExcerptCollector,
+  formatFailureExcerpts,
+  reviewContext,
+  runCapturedStep,
+  type Task,
+  type Context,
+} from "./review-gate.ts";
 
 function simulate(context: Context, codes: Partial<Record<Task, number>> = {}) {
   const calls: Task[] = [];
@@ -30,7 +39,11 @@ test("HEAD equal to merge-base still checks a changed working tree, only an empt
 
 test("missing history is visible and fatal locally, Actions still runs all snapshot and LT configuration checks", () => {
   const missing = { ...local, base: undefined };
-  assert.deepEqual(reviewContext("HEAD", undefined, "working", { GITHUB_ACTIONS: "false" }), missing);
+  assert.deepEqual(reviewContext(undefined, undefined, "working", { GITHUB_ACTIONS: "false" }), missing);
+  assert.deepEqual(reviewContext("HEAD", undefined, "working", { GITHUB_ACTIONS: "false" }), {
+    ...local,
+    atlasMissingReason: "基准提交 HEAD 缺少 public/atlas/grammar.json",
+  });
   assert.deepEqual(reviewContext(undefined, undefined, "working", { GITHUB_ACTIONS: "true" }), {
     ...missing,
     actions: true,
@@ -165,4 +178,95 @@ test("corrupt base object makes gate:review exit non-zero while genuinely missin
     assert.equal(row?.reason, missing.reason);
   }
   assert.match(missingResult.rows.find((r) => r.name === "LT config")?.reason ?? "", /跳过基线只减校验/);
+});
+
+test("valid base without grammar.json still runs history and LT config cleanly while failing/skipping atlas-dependent checks", () => {
+  const baseSha = "abcdef1234567890abcdef1234567890abcdef12";
+  const localCtx = reviewContext(baseSha, undefined, "working", { GITHUB_ACTIONS: "false" });
+  assert.equal(localCtx.base, baseSha);
+  const localRes = simulate(localCtx);
+  assert.equal(localRes.exit, 1);
+  assert.ok(localRes.calls.includes("history"), "history must still run when base exists without grammar.json");
+  assert.ok(!localRes.calls.includes("progress"));
+  assert.ok(!localRes.calls.includes("C1"));
+  for (const name of ["progress", "C1"] as const) {
+    const row = localRes.rows.find((r) => r.name === name);
+    assert.equal(row?.status, "fail");
+    assert.match(row?.reason ?? "", /abcdef12/);
+    assert.match(row?.reason ?? "", /public\/atlas\/grammar\.json/);
+  }
+
+  const ciCtx = reviewContext(baseSha, undefined, "working", { GITHUB_ACTIONS: "true" });
+  assert.equal(ciCtx.base, baseSha);
+  const ciRes = simulate(ciCtx);
+  assert.equal(ciRes.exit, 0);
+  assert.deepEqual(ciRes.calls, ["build", "variants", "history", "LT config"]);
+  for (const name of ["progress", "C1"] as const) {
+    const row = ciRes.rows.find((r) => r.name === name);
+    assert.equal(row?.status, "skipped");
+    assert.match(row?.reason ?? "", /abcdef12/);
+    assert.match(row?.reason ?? "", /public\/atlas\/grammar\.json/);
+  }
+  const ltConfig = ciRes.rows.find((r) => r.name === "LT config");
+  assert.equal(ltConfig?.status, "pass");
+  assert.equal(ltConfig?.reason, undefined, "LT config has a valid base and must not claim baseline check was skipped");
+  // If history fails under Actions, overall exit must still fail (never silently pass)
+  assert.equal(simulate(ciCtx, { history: 1 }).exit, 1);
+});
+
+test("mid-step failure excerpts stay bounded at the tail with step name and cause even after long subsequent output", async () => {
+  const collector = createExcerptCollector(300);
+  collector.push("MID-FAILURE: broken grammar rule\n");
+  collector.push("x".repeat(15000));
+  collector.push("\nEND-REASON: AssertionError\n");
+  const excerpt = collector.finish();
+  assert.ok(excerpt.length <= 300, `expected <=300, got ${excerpt.length}`);
+  assert.ok(excerpt.includes("MID-FAILURE: broken grammar rule"));
+  assert.ok(excerpt.includes("END-REASON: AssertionError"));
+  assert.ok(excerpt.includes("已截断"));
+
+  // Full streaming output, stdout/stderr order, exit code semantics (normal, spawn failure, signal)
+  const order: string[] = [];
+  const captureStream = (tag: string) => ({
+    write(chunk: Uint8Array | string) {
+      order.push(`${tag}:${typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8")}`);
+      return true;
+    },
+  });
+  const normal = await runCapturedStep(
+    process.execPath,
+    ["-e", "process.stdout.write('out1\\n'); process.stderr.write('err1\\n'); process.exit(1);"],
+    { cwd: root, stdout: captureStream("O"), stderr: captureStream("E") },
+  );
+  assert.equal(normal.code, 1);
+  assert.ok(order.some((x) => x.includes("O:out1")));
+  assert.ok(order.some((x) => x.includes("E:err1")));
+  assert.ok(normal.excerpt.includes("out1") && normal.excerpt.includes("err1"));
+
+  const missingCmd = await runCapturedStep("/nonexistent-review-gate-binary-xyz", [], {
+    cwd: root,
+    stdout: captureStream("O"),
+    stderr: captureStream("E"),
+  });
+  assert.equal(missingCmd.code, 3);
+  assert.match(missingCmd.excerpt, /ENOENT/);
+
+  const signaled = await runCapturedStep(
+    process.execPath,
+    ["-e", "process.kill(process.pid, 'SIGTERM')"],
+    { cwd: root, stdout: captureStream("O"), stderr: captureStream("E") },
+  );
+  assert.equal(signaled.code, 3);
+  assert.match(signaled.excerpt, /SIGTERM/);
+
+  // Mid-pipeline failure followed by 15000 chars of passing steps still produces named bounded failure excerpt
+  const res = await aggregateAsync(local, async (name) => {
+    if (name === "variants") return { code: 1, excerpt: "MID-FAILURE: unregistered hit in rule after" };
+    return { code: 0, excerpt: "ok ".repeat(5000) };
+  });
+  assert.equal(res.exit, 1);
+  const block = formatFailureExcerpts(res.failures, 1000);
+  assert.ok(block.length <= 1000);
+  assert.ok(block.includes("--- variants"));
+  assert.ok(block.includes("MID-FAILURE: unregistered hit in rule after"));
 });

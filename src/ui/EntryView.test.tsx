@@ -18,7 +18,7 @@ import { flush, resetProgress, store, useStore } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
 import { keepInView } from "./AiExplain";
 import { EntryView } from "./EntryView";
-import { Toasts } from "./Toast";
+import { toast, Toasts } from "./Toast";
 
 const realFetch = globalThis.fetch;
 
@@ -1435,8 +1435,6 @@ function observeToasts(pattern: RegExp) {
   };
 }
 
-const toasts = () => [...document.querySelectorAll(".toast")].map((t) => t.textContent ?? "");
-
 test("让 AI 换一句: an example 加到卡片 added while the sentence is written stays in the form and is kept by 保存并继续改 and 保存", async () => {
   const ai = heldAi();
   const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站", ex: [{ fr: "Phrase A.", zh: "A" }, { fr: "Phrase B.", zh: "B" }] });
@@ -1740,7 +1738,12 @@ for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"
       return `data:image/jpeg;base64,${(this.drawn ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
     };
     const mine = "data:image/jpeg;base64,minepng";
+    let completion: ReturnType<typeof observeToasts> | undefined;
+    let picError: ReturnType<typeof observeToasts> | undefined;
     try {
+      // Seed stale toasts from a prior test before mounting/observing so regression to global reads fails.
+      toast("图片：旧测试残留", "warn");
+      toast("一键补全完成", "ok");
       const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
       if (choice === "去掉 then 自动配图") {
         // a picture picked by hand first, then taken off: the form has none, so the AI draws one
@@ -1752,6 +1755,8 @@ for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"
       }
       fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
       await frame();
+      completion = observeToasts(/一键补全完成|文字已填写/);
+      picError = observeToasts(/图片：/);
       fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
       (await ai.next("fill")).answer({ fam: [], valid: true, fix: "", ipa: "sit", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
       (await ai.next("extras")).answer({ col: [], tips: [] });
@@ -1768,10 +1773,12 @@ for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"
         fireEvent.click(screen.getByRole("radio", { name: /自动配图/ }));
       }
       await frame();
+      assert.deepEqual(completion.read(), [], "stale pre-existing completion toast must not satisfy the wait early");
+      const activeCompletion = completion;
       releasePicture();
-      await waitFor(() => assert.ok(toasts().some((t) => /一键补全完成|文字已填写/.test(t)), JSON.stringify(toasts())));
+      await waitFor(() => assert.ok(activeCompletion.read().length > 0, JSON.stringify(activeCompletion.read())));
       await frame();
-      assert.ok(!toasts().some((t) => /图片：/.test(t)), "no error for a picture no longer wanted");
+      assert.deepEqual(picError.read(), [], "no error for a picture no longer wanted");
       const shown = () => document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src") ?? null;
       if (choice === "自己上传") assert.equal(shown(), mine, "the learner's picture stays");
       else if (choice === "不要图片") {
@@ -1789,6 +1796,8 @@ for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"
       else assert.equal(getImage(id), undefined, "no AI picture is saved");
       if (choice === "不要图片") assert.equal(store.get().progress.custom?.[id]?.noImg, true);
     } finally {
+      completion?.stop();
+      picError?.stop();
       g.createImageBitmap = realBitmap;
       canvasProto.getContext = realGetContext;
       canvasProto.toDataURL = realToDataURL;
@@ -1822,7 +1831,11 @@ for (const start of ["a picture in AI 生成, 去掉图片", "no picture in 自�
       return `data:image/jpeg;base64,${(this.drawn ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
     };
     const shown = () => document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src") ?? null;
+    let completion: ReturnType<typeof observeToasts> | undefined;
+    let picError: ReturnType<typeof observeToasts> | undefined;
     try {
+      toast("图片：旧测试残留", "warn");
+      toast("一键补全完成", "ok");
       const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
       if (start === "a picture in AI 生成, 去掉图片") {
         // the card has a picture of its own (saved), and AI 生成 is chosen when the fill starts
@@ -1839,6 +1852,8 @@ for (const start of ["a picture in AI 生成, 去掉图片", "no picture in 自�
         await frame();
         assert.equal(shown(), null);
       }
+      completion = observeToasts(/一键补全完成|文字已填写/);
+      picError = observeToasts(/图片：/);
       fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
       (await ai.next("fill")).answer({ fam: [], valid: true, fix: "", ipa: "sit", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
       const extras = await ai.next("extras");
@@ -1848,14 +1863,16 @@ for (const start of ["a picture in AI 生成, 去掉图片", "no picture in 自�
       else fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
       await frame();
       assert.equal(shown(), null);
+      assert.deepEqual(completion.read(), [], "stale pre-existing completion toast must not satisfy the wait early");
 
+      const activeCompletion = completion;
       extras.answer({ col: [], tips: [] });
-      await waitFor(() => assert.ok(toasts().some((t) => /一键补全完成|文字已填写/.test(t)), JSON.stringify(toasts())));
+      await waitFor(() => assert.ok(activeCompletion.read().length > 0, JSON.stringify(activeCompletion.read())));
       await frame();
       await frame();
       assert.equal(pictureCalls, 0, "no picture is asked of the image model");
       assert.equal(shown(), null, "no picture is put in the form");
-      assert.ok(!toasts().some((t) => /图片：/.test(t)), "no picture error");
+      assert.deepEqual(picError.read(), [], "no picture error");
 
       fireEvent.click(screen.getByRole("button", { name: "保存" }));
       await frame();
@@ -1863,6 +1880,8 @@ for (const start of ["a picture in AI 生成, 去掉图片", "no picture in 自�
       assert.equal(getImage(id), undefined, "the card is saved without a picture");
       assert.equal(pictureCalls, 0);
     } finally {
+      completion?.stop();
+      picError?.stop();
       g.createImageBitmap = realBitmap;
       canvasProto.getContext = realGetContext;
       canvasProto.toDataURL = realToDataURL;

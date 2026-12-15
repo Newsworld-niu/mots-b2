@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
-import { stripGrammarMarks, type GrammarData, type GrammarRuleSection } from "../../src/lib/grammar.ts";
+import { stripGrammarMarks, type GrammarData, type GrammarPoint, type GrammarRuleSection } from "../../src/lib/grammar.ts";
 import { ruleBodyParts } from "../../src/pages/grammar/RichGrammar.tsx";
 import { sameJson } from "./reversibility.ts";
 import { checkSections, projectBlock, projectRuleText, sectionTexts } from "./sections.ts";
@@ -125,7 +125,10 @@ const BASELINE = {
 const WORD = /[\p{Script=Latin}'’]+(?:-[\p{Script=Latin}'’]+)*/gu;
 
 test("interrogation r1: lead + 4 sections; text is their projection and keeps every form, IPA and wrong form of the old text", () => {
-  const fixture = read("scripts/grammar/fixtures/interrogation-r1-58e4afeb.json");
+  const fixture = read("scripts/grammar/fixtures/interrogation-r1-58e4afeb.json") as {
+    enrichPatch: { text?: string; lead?: string; sections: GrammarRuleSection[] };
+    point: GrammarPoint;
+  };
   const b1 = fixture.enrichPatch;
   assert.equal(b1.text, undefined, "the patch has no hand-written text next to its sections");
   assert.equal(b1.sections.length, 4);

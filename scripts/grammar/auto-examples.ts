@@ -22,6 +22,10 @@ function projectSpan(from: string, to: string, [start, end]: Span): Span {
  * drills). Run those rules on the first published surface and project back before patching.
  * A lexical change never matches, so it still needs a declaration.
  */
+function assertNever(x: never): never {
+  throw new Error("Unsupported automatic drill " + JSON.stringify(x));
+}
+
 export class AutoExamples {
   private readonly published = new Map<string, string>();
   private readonly display = new Map<string, string>();
@@ -42,12 +46,46 @@ export class AutoExamples {
   }
 
   restore(d: Drill): Drill {
-    const s = d.w && this.display.get(d.w + "\0" + d.s);
-    if (!s) return d;
-    if (d.k === "o") return { ...d, s, p: s.match(/[^\p{L}\p{M}\p{N}]*$/u)![0] };
-    if (d.k !== "c") throw new Error("Unsupported automatic drill " + d.k);
-    const b = projectSpan(d.s, s, d.b);
-    const o = d.o.map((option) => option === d.s.slice(...d.b) ? s.slice(...b) : option);
-    return { ...d, s, b, o };
+    if (!d.w) return d;
+    switch (d.k) {
+      case "o": {
+        const s = this.display.get(d.w + "\0" + d.s);
+        if (!s) return d;
+        return { ...d, s, p: s.match(/[^\p{L}\p{M}\p{N}]*$/u)?.[0] ?? "" };
+      }
+      case "c": {
+        const s = this.display.get(d.w + "\0" + d.s);
+        if (!s) return d;
+        const b = projectSpan(d.s, s, d.b);
+        const oldAnswer = d.s.slice(...d.b);
+        const newAnswer = s.slice(...b);
+        const o = d.o.map((option) => (option === oldAnswer ? newAnswer : option));
+        return { ...d, s, b, o };
+      }
+      case "t": {
+        const s = this.display.get(d.w + "\0" + d.s);
+        if (!s) return d;
+        const b = projectSpan(d.s, s, d.b);
+        const oldAnswer = d.s.slice(...d.b);
+        const newAnswer = s.slice(...b);
+        const a = [...new Set(d.a.map((ans) => (ans === oldAnswer ? newAnswer : ans)))];
+        return { ...d, s, b, a };
+      }
+      case "f": {
+        const s = this.display.get(d.w + "\0" + d.s);
+        if (!s) return d;
+        const b = projectSpan(d.s, s, d.b);
+        return { ...d, s, b };
+      }
+      case "x": {
+        const s = this.display.get(d.w + "\0" + d.s) ?? d.s;
+        const q = this.display.get(d.w + "\0" + d.q) ?? d.q;
+        const a = [...new Set(d.a.map((ans) => this.display.get(d.w + "\0" + ans) ?? ans))];
+        if (s === d.s && q === d.q && a.length === d.a.length && a.every((v, i) => v === d.a[i])) return d;
+        return { ...d, s, q, a };
+      }
+      default:
+        return assertNever(d);
+    }
   }
 }
