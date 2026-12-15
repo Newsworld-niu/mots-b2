@@ -65,7 +65,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ps-ir-re-i",
-      "claim": "二组 -ir（不加 -iss-）、部分三组 -ir（partir/sortir/dormir/ouvrir/offrir）与常规 -re 动词走 -i 型（-it / -irent）",
+      "claim": "二组 -ir（不加 -iss-，如 choisir）、部分三组 -ir（如 partir / sortir 等）与常规 -re 动词（如 répondre / descendre）走 -i 型（-it / -irent）",
       "cue": "不加 -iss-",
       "examples": [
         "Les délégués choisirent la seconde proposition.",
@@ -75,6 +75,8 @@
       "drills": [
         { "s": "Après de longues discussions, les délégués choisirent la seconde proposition." },
         { "s": "Il prit son manteau et sortit sans un mot." },
+        { "s": "Les deux amis se levèrent tôt et partèrent avant l'aube." },
+        { "s": "En entendant la question, les témoins répondirent sans hésiter." },
         { "s": "Lorsque la cloche retentit, les enfants descendirent l'escalier en courant." }
       ],
       "refs": [
@@ -87,7 +89,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ps-u-type",
-      "claim": "高频第三组动词（vouloir/pouvoir/savoir/croire/vivre/lire/recevoir/courir/devoir）及无人称 falloir/pleuvoir 走 -u 型（devoir → dut 无长音符）",
+      "claim": "高频第三组动词（如 vouloir / pouvoir / savoir / croire / vivre / lire / recevoir / devoir 等）及无人称 falloir 走 -u 型（devoir → dut 无长音符）",
       "cue": "一批高频第三组动词走 -u 型",
       "examples": [
         "Ils vécurent heureux dans ce village côtier.",
@@ -96,7 +98,12 @@
       "drills": [
         { "s": "À la mort de son père, le jeune héritier dut quitter l'université." },
         { "s": "À la nouvelle du naufrage, il fallut mobiliser tous les bateaux du port." },
-        { "s": "Quand la tempête éclata, les marins ne surent plus quelle direction prendre." }
+        { "s": "Quand la tempête éclata, les marins ne surent plus quelle direction prendre." },
+        { "s": "Ils vécurent heureux et eurent beaucoup d'enfants." },
+        { "s": "Elle ouvrit la lettre et la lut en silence." },
+        { "s": "En apprenant la nouvelle, le savant ne put cacher son émotion." },
+        { "s": "Tout le monde crut d'abord à une simple rumeur." },
+        { "s": "Au lendemain de la cérémonie, l'écrivain reçut des dizaines de télégrammes de félicitations." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "passé simple en -u et absence d'accent sur dut", "status": "unchecked" }
@@ -108,7 +115,7 @@
       "kind": "exception",
       "strength": "must",
       "rule": "ps-u-type",
-      "claim": "「词干近过去分词」仅作记忆线索而非通则，需记住 mourir、faire、écrire、voir、naître、perdre 等反例",
+      "claim": "「词干近过去分词」仅作记忆线索而非通则，如 mourir（mort → mourut）等反例不可照过去分词类推",
       "cue": "仅为线索",
       "examples": [
         "Le navigateur mourut en mer, et son équipage perdit bientôt le cap."
@@ -148,7 +155,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ps-core-irreg",
-      "claim": "高频不规则动词（être/avoir/faire/voir/prendre/mettre/naître/mourir）与 -in 型 venir/tenir 族在书面叙事中须主动掌握第三人称",
+      "claim": "高频不规则动词（如 avoir / voir / prendre / mettre / naître / mourir，另见 être / faire 专条）与 -in 型 venir / tenir 族在书面叙事中须主动掌握第三人称",
       "cue": "书面叙事中出现频率最高的不规则简单过去时",
       "examples": [
         "Victor Hugo naquit à Besançon en 1802.",
@@ -158,7 +165,13 @@
       "drills": [
         { "s": "Victor Hugo naquit à Besançon en 1802." },
         { "s": "Les soldats vinrent se placer devant la porte." },
-        { "s": "En quelques années, ce petit port de pêche devint une grande ville marchande." }
+        { "s": "En quelques années, ce petit port de pêche devint une grande ville marchande." },
+        { "s": "Elle eut soudain une idée." },
+        { "s": "Le compositeur mourut à Vienne à l'âge de trente-cinq ans." },
+        { "s": "En 1871, ces mesures prirent effet dans tout le pays." },
+        { "s": "Au détour du sentier, les randonneurs virent enfin apparaître le sommet enneigé." },
+        { "s": "Les marchands mirent trois semaines à franchir le désert." },
+        { "s": "Elle tint sa promesse." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "passés simples irréguliers fréquents et série en -in", "status": "unchecked" }
@@ -173,14 +186,15 @@
       "claim": "叙事常用动词族 s'asseoir → s'assit、suivre → suivit、conclure → conclut、résoudre → résolut、rire → rit 的第三人称识别",
       "cue": "未归入上表的动词族",
       "examples": [
-        "L'invité s'assit près de la fenêtre, suivit le débat et conclut son propos d'un geste calme."
+        "L'invité s'assit près de la fenêtre, suivit le débat et conclut son propos d'un geste calme.",
+        "La savante résolut l'énigme aussitôt, et l'auditoire rit de soulagement."
       ],
       "drills": [
         { "s": "Après le salut, le musicien s'assit devant le clavier et commença son récital." },
         { "s": "Le détective suivit discrètement le suspect jusqu'au quai et nota le numéro du bateau." },
         { "s": "Après une longue délibération, le jury conclut à l'innocence de l'accusé et leva la séance." },
         { "s": "En une seule nuit, la mathématicienne résolut l'équation et envoya son mémoire à l'Académie." },
-        { "s": "À cette réplique inattendue, le public rit de bon cœur puis applaudit longuement." }
+        { "s": "À cette réplique inattendue, le public rit de bon cœur puis éclata en applaudissements." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "passé simple de s'asseoir, suivre, conclure, résoudre, rire", "status": "unchecked" }
@@ -192,10 +206,11 @@
       "kind": "blocker",
       "strength": "recognize",
       "rule": "ps-core-irreg",
-      "claim": "较罕见族（vaincre → vainquit、acquérir → acquit、coudre → cousit）及残缺动词（falloir/pleuvoir 仅三单，clore/traire 无常用简单过去时）须读到能认",
+      "claim": "较罕见族（如 vaincre → vainquit、acquérir → acquit 等）及残缺动词（falloir 仅三单，pleuvoir 表天气仅三单、转义可用复数 plurent，clore 等无常用简单过去时）须读到能认",
       "cue": "以上较罕见族属读到能认",
       "examples": [
-        "Malgré l'hiver rigoureux, la garnison vainquit le siège et acquit le respect de toute la région."
+        "Malgré l'hiver rigoureux, la garnison vainquit le siège et acquit le respect de toute la région.",
+        "La couturière cousit l'ourlet en hâte, tandis que les éloges plurent sur son atelier."
       ],
       "drills": [
         { "s": "Malgré le siège prolongé, la cité vainquit ses assaillants et acquit une renommée durable." },
@@ -215,9 +230,11 @@
       "cue": "以 a / â 开头的词尾前",
       "examples": [
         "Le concert commença aussitôt après les applaudissements.",
-        "Autour du feu, les voyageurs partagèrent leur pain."
+        "Autour du feu, les voyageurs partagèrent leur pain.",
+        "Après le solo, le violoniste rangea son archet avec soin."
       ],
       "drills": [
+        { "s": "L'orchestre accorda ses instruments, puis le concert commença." },
         { "s": "Dès le signal du départ, la nageuse plongea dans le bassin et prit la tête de la course." },
         { "s": "Autour du feu, les voyageurs partagèrent le peu de pain qui leur restait." }
       ],
@@ -300,14 +317,18 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ps-vs-imparfait",
-      "claim": "状态动词入简单过去时产生有界义变：sut「得知」、connut「结识」、eut peur「吓了一跳」、voulut「起意」、put「设法做到」",
+      "claim": "状态动词入简单过去时产生有界义变：sut「得知」、connut「结识」、eut peur「吓了一跳」、voulut「起意/试图」、put「设法做到」",
       "cue": "状态动词入简单过去时常发生有界义变",
       "examples": [
-        "En lisant ce télégramme, il sut la vérité et put prévenir sa famille à temps."
+        "En lisant ce télégramme, il sut la vérité et put prévenir sa famille à temps.",
+        "À Rome, le jeune peintre connut son futur mécène et voulut lui montrer ses toiles, mais il eut peur d'être jugé."
       ],
       "drills": [
-        { "s": "En ouvrant le télégramme, la comtesse sut aussitôt la vérité et quitta le bal sans un mot." },
-        { "s": "À la vue de l'ombre derrière le rideau, l'enfant eut peur et recula vers la porte." }
+        { "s": "Dans « En ouvrant le télégramme, la comtesse sut la vérité et quitta le bal », la forme « sut » au passé simple signifie qu'elle a appris la vérité à cet instant." },
+        { "s": "Dans « À la vue de l'ombre derrière le rideau, l'enfant eut peur et recula vers la porte », la forme « eut peur » exprime une frayeur soudaine qui le saisit à cet instant." },
+        { "s": "Dans « À Florence, le sculpteur connut son mécène et ouvrit son propre atelier », la forme « connut » signifie qu'il fit la connaissance du mécène." },
+        { "s": "Dans « Devant cette injustice, le témoin voulut protester, mais le président lui coupa la parole », la forme « voulut » indique qu'il tenta aussitôt de protester." },
+        { "s": "Dans « Après trois essais, le serrurier put enfin ouvrir la porte blindée », la forme « put » signifie qu'il réussit à l'ouvrir." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "effets de sens inchoatifs et résultatifs des verbes d'état au passé simple", "status": "unchecked" }
@@ -329,7 +350,8 @@
       "claim": "叙事未完成过去时（imparfait narratif）与历史现在时（présent historique）是简单过去时的合法文体替代",
       "cue": "合法文体替代",
       "examples": [
-        "Le 14 juillet 1789, la foule prenait la Bastille : une page nouvelle s'ouvrait."
+        "Le 14 juillet 1789, la foule prenait la Bastille : une page nouvelle s'ouvrait.",
+        "En 1830, Hugo publie Hernani et déclenche une vive querelle littéraire."
       ],
       "drills": [
         { "s": "Le 14 juillet 1789, la foule prenait la Bastille : une nouvelle ère commençait." },
@@ -460,7 +482,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ps-fut-vs-fit",
-      "claim": "辨清 fut / furent（être，接表语/被动）与 fit / firent（faire，接宾语/不定式），以及 vint / vit / vécut、sut / suivit 等高频形近组",
+      "claim": "辨清 fut / furent（être，接表语/被动）与 fit / firent（faire，接宾语/不定式），以及 vint / vit、sut / suivit 等高频形近组",
       "cue": "高频形近词",
       "examples": [
         "En 1889, la tour Eiffel fut inaugurée à Paris.",
@@ -468,7 +490,10 @@
         "Le messager vint au port, vit le navire partir et suivit la côte à cheval."
       ],
       "drills": [
+        { "s": "La guerre fut longue et difficile." },
+        { "s": "En 1889, la tour Eiffel fut inaugurée à l'occasion de l'Exposition universelle." },
         { "s": "Le roi fit construire un nouveau château." },
+        { "s": "À l'issue de la réunion, les deux pays firent une déclaration commune." },
         { "s": "Au détour de la route, le cavalier vint enfin le clocher du village et accéléra le pas." },
         { "s": "L'explorateur suivit la piste tracée dans la neige et découvrit le campement avant la nuit." }
       ],
@@ -503,7 +528,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ps-fut-vs-fit",
-      "claim": "偏书面形近对 crut（croire）vs crût（croître 带长音符）、tut（taire）vs tue（tuer）、mut（mouvoir）vs mourut（mourir）须读到能认",
+      "claim": "偏书面形近对 crut（croire）vs crût（croître 带长音符）、tut（taire）vs tue（tuer）等须读到能认",
       "cue": "偏书面形近对需读到能认",
       "examples": [
         "Le fleuve crût durant la nuit, mais personne ne crut à une inondation et le témoin tut ses craintes."
@@ -522,7 +547,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ps-homographs",
-      "claim": "结合语境分辨同形词 il vit（voir 简过 vs vivre 现时）、il dit/finit/choisit（简过与现时同形）及 il plut（pleuvoir vs plaire）",
+      "claim": "结合语境分辨同形词 il vit（voir 简过 vs vivre 现时）、il dit / finit 等（简过与现时同形）及 il plut（pleuvoir vs plaire）",
       "cue": "三组高频同形词",
       "examples": [
         "En ouvrant les volets, il vit les toits couverts de neige.",
@@ -531,6 +556,8 @@
       ],
       "drills": [
         { "s": "Dans « En ouvrant les volets, il vit les toits couverts de neige », la forme « vit » vient du verbe voir." },
+        { "s": "Dans « Aujourd'hui encore, cette romancière vit dans un village normand », la forme « vit » vient du verbe vivre." },
+        { "s": "Le juge referma le dossier, regarda le témoin et dit d'une voix calme : « Vous pouvez vous retirer. »" },
         { "s": "Dans « En 1905, le physicien finit ses calculs et publia son article », la forme « finit » est au passé simple." },
         { "s": "Dans « Cette pièce de théâtre plut immédiatement au public qui l'applaudit », la forme « plut » vient du verbe plaire." }
       ],
@@ -542,15 +569,15 @@
     {
       "id": "ps-homographs-ai-ais",
       "kind": "boundary",
-      "strength": "must",
+      "strength": "recognize",
       "rule": "ps-homographs",
-      "claim": "第一人称单数 -er 动词简单过去时 -ai（je parlai）与未完成过去时 -ais（je parlais）差一字母 s，须依体貌严格区分",
+      "claim": "第一人称单数 -er 动词简单过去时 -ai（je parlai）与未完成过去时 -ais（je parlais）差一字母 s，须依体貌分辨（读到能认）",
       "cue": "第一人称单数 -er 动词的简单过去时词尾",
       "examples": [
         "Tandis que je marchais le long du quai, j'aperçus son visage et je l'appelai aussitôt."
       ],
       "drills": [
-        { "s": "Ce matin-là, tandis que je marchais sur le quai, j'aperçus son visage et je l'appelais aussitôt." },
+        { "s": "Ce matin-là, tandis que je marchais sur le quai, j'aperçus son visage et je l'appelai aussitôt." },
         { "s": "Dans « Alors que je lisais au salon, j'entendis un cri et je me levai », la forme « levai » est au passé simple." }
       ],
       "refs": [
@@ -608,12 +635,18 @@
       "cue": "简单过去时与过去分词差异明显",
       "examples": [
         "En 1888, Van Gogh peignit plusieurs toiles en Provence.",
-        "Le guide conduisit le groupe jusqu'au refuge avant la nuit."
+        "Le guide conduisit le groupe jusqu'au refuge avant la nuit.",
+        "L'orateur rompit le silence, et l'opposition perdit aussitôt son avance.",
+        "Le greffier ouvrit le registre, offrit une chaise au témoin et écrivit sa déposition."
       ],
       "drills": [
         { "s": "En 1888, Van Gogh peignit plusieurs toiles célèbres en Provence." },
+        { "s": "Le guide conduisit les voyageurs jusqu'au refuge avant la nuit." },
         { "s": "En 1815, l'empereur perdit définitivement le pouvoir." },
-        { "s": "D'un geste sec, le diplomate rompit le silence et prit la parole devant l'assemblée." }
+        { "s": "D'un geste sec, le diplomate rompit le silence et prit la parole devant l'assemblée." },
+        { "s": "Sans dire un mot, le vieil homme ouvrit le coffret et en sortit une carte jaunie." },
+        { "s": "Par une nuit d'orage, un berger offrit l'hospitalité aux deux voyageurs." },
+        { "s": "Il écrivit une longue lettre à sa mère." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "verbes dont le radical du passé simple diffère du participe passé", "status": "unchecked" }
@@ -646,7 +679,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ps-other-persons",
-      "claim": "第三人称单数无长音符（parla/dut/fut/eut/vint）为简单过去时，带长音符（parlât/dût/fût/eût/vînt）为虚拟式未完成过去时",
+      "claim": "一般规则下，第三人称单数无长音符（parla/dut/fut/eut/vint）为简单过去时，带长音符（parlât/dût/fût/eût/vînt）为虚拟式未完成过去时（例外：croître → il crût）",
       "cue": "长音符在第三人称单数上的区分作用",
       "examples": [
         "Le roi voulut qu'il parlât et qu'il fût entendu sans délai."
@@ -762,7 +795,7 @@
       },
       "ruling": "保持 must 全局定义不变，将本点 must 界定为「书面叙事高频第三人称词形与有界/无界体貌及同形词判别」，其余人称、罕见词族、叙事替代时态与先过去时均定为 recognize。",
       "reason": "贴合 B2 阶段阅读与有限叙事输出实际，避免强迫学习者主动拼写罕见一二人称或先过去时。",
-      "items": ["ps-er-a-endings", "ps-core-irreg-top", "ps-other-persons-recog"],
+      "items": ["ps-er-a-endings", "ps-core-irreg-top", "ps-homographs-ai-ais", "ps-other-persons-recog"],
       "candidates": ["F-01", "F-04", "F-15", "O-01"]
     },
     {

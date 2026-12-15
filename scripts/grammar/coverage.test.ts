@@ -2,7 +2,7 @@ import { indicativeDistractors } from "./compounds.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { drillId, drillTier } from "../../src/lib/grammar.ts";
+import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
@@ -4009,4 +4009,152 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     const picked = pickDrills(p, { gramSkip: [from], cards: {} }, total, 1, [], { includeDetail: true });
     assert.ok(!picked.some((d) => drillId(pid, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
   }
+
+  // 6. Rework round-1 behavioral grading & order regressions (R8-R13, R15-R17; independent hardcoded inputs)
+  const reworkGaps: string[] = [];
+  const expectWritten = (pt: GrammarPoint, idOrPred: string | ((d: GrammarPoint["drills"][number]) => boolean), label: string, right: string[], wrong: string[]) => {
+    const d = typeof idOrPred === "string" ? pt.drills.find((x) => x.id === idOrPred) : pt.drills.find(idOrPred);
+    if (!d || (d.k !== "t" && d.k !== "f" && d.k !== "x")) {
+      reworkGaps.push(`${label}: missing written drill`);
+      return;
+    }
+    for (const inp of right) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "right") reworkGaps.push(`${label}: expected right for "${inp}", got ${got}`);
+    }
+    for (const inp of wrong) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "wrong") reworkGaps.push(`${label}: expected wrong for "${inp}", got ${got}`);
+    }
+  };
+  const expectOrder = (pt: GrammarPoint, id: string, label: string, right: string[][], wrong: string[][]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    if (!d || d.k !== "o") {
+      reworkGaps.push(`${label}: missing order drill`);
+      return;
+    }
+    for (const seq of right) {
+      if (!orderRight(d, seq)) reworkGaps.push(`${label}: expected orderRight=true for "${seq.join(" ")}"`);
+    }
+    for (const seq of wrong) {
+      if (orderRight(d, seq)) reworkGaps.push(`${label}: expected orderRight=false for "${seq.join(" ")}"`);
+    }
+  };
+
+  // R8: relaxed hints on transform drills accept afin que / afin de / Après nominalisation
+  expectWritten(
+    infPt,
+    "infinitif:1fo9m13",
+    "R8 1fo9m13",
+    [
+      "J'ai laissé un double des clés à ma voisine pour qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine afin qu'elle puisse arroser les plantes.",
+    ],
+    ["J'ai laissé un double des clés à ma voisine pour qu'elle peut arroser les plantes."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:pcb6n9",
+    "R8 pcb6n9",
+    [
+      "J'ai fermé la fenêtre pour ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre afin de ne pas entendre le bruit de la rue.",
+    ],
+    ["J'ai fermé la fenêtre pour ne entendre pas le bruit de la rue."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1loclfi",
+    "R8 1loclfi",
+    [
+      "Après avoir vérifié les chiffres, Hélène a transmis le bilan au comptable.",
+      "Après vérification des chiffres, Hélène a transmis le bilan au comptable.",
+    ],
+    ["Après vérifier les chiffres, Hélène a transmis le bilan au comptable."],
+  );
+
+  // R9: cf90qi accepts literary omitted pas (de ne pouvoir)
+  expectWritten(infPt, "infinitif:cf90qi", "R9 cf90qi", ["de ne pas pouvoir", "de ne pouvoir"], ["ne pas pouvoir"]);
+
+  // R10: 12aipv5 accepts pour réussir alongside afin de réussir
+  expectWritten(infPt, "infinitif:12aipv5", "R10 12aipv5", ["afin de réussir", "pour réussir"], ["afin réussir"]);
+
+  // R11: job-ad fix drills accept qui + conjugated verb
+  expectWritten(ppresPt, "participe-present:1qqlfug", "R11 1qqlfug", ["maîtrisant", "qui maîtrisent"], ["maîtrisantes"]);
+  expectWritten(ppresPt, "participe-present:pndy8h", "R11 pndy8h", ["possédant", "qui possèdent"], ["possédantes"]);
+
+  // R12: concrete-noun relative infinitive accepts lequel alongside quoi
+  expectWritten(infPt, "infinitif:2wkrft", "R12 2wkrft", ["lequel", "quoi"], ["qui"]);
+
+  // R13: qmxvo8 accepts past infinitive forms and does not leak ordered answer in hint
+  expectWritten(
+    infPt,
+    "infinitif:qmxvo8",
+    "R13 qmxvo8",
+    ["rien dire", "rien avoir dit", "avoir rien dit"],
+    ["ne rien dire", "dire rien"],
+  );
+  const qmx = infPt.drills.find((x) => x.id === "infinitif:qmxvo8");
+  if (qmx && /rien\s*\+\s*dire/i.test(qmx.h)) reworkGaps.push(`R13 qmxvo8 hint leaks answer: ${qmx.h}`);
+
+  // R15: preposed COD postées drill has visible past anchor + accurate levée translation, rejecting present les poster
+  const leveeDrill = infPt.drills.find((x) => x.g === "inf-preposed-cod" && x.k === "t" && /avant la levée/.test(x.s));
+  if (!leveeDrill || leveeDrill.k !== "t") {
+    reworkGaps.push("R15 levee drill missing");
+  } else {
+    if (!/déjà|ce matin|hier/i.test(leveeDrill.s)) reworkGaps.push(`R15 missing visible completed anchor: ${leveeDrill.s}`);
+    if (/在收信前/.test(leveeDrill.z)) reworkGaps.push(`R15 z still mistranslates levée: ${leveeDrill.z}`);
+    if (gradeWritten(leveeDrill, "les avoir postées").result !== "right") reworkGaps.push("R15 expected right for les avoir postées");
+    if (gradeWritten(leveeDrill, "les poster").result !== "wrong") reworkGaps.push("R15 expected wrong for les poster");
+  }
+
+  // R16: negative infinitive typing drills accept natural ne plus / ne jamais variants
+  expectWritten(
+    infPt,
+    "infinitif:1o4bs84",
+    "R16 1o4bs84",
+    ["ne pas la leur transmettre", "ne plus la leur transmettre", "ne jamais la leur transmettre"],
+    ["ne pas leur la transmettre", "ne la leur pas transmettre"],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:13c4j22",
+    "R16 13c4j22",
+    ["ne pas vous inquiéter", "ne plus vous inquiéter"],
+    ["ne pas se inquiéter", "ne vous pas inquiéter"],
+  );
+
+  // R17: order drills accept alternate natural/literary word orders while rejecting invalid orders
+  expectOrder(
+    infPt,
+    "infinitif:1yyr9ax",
+    "R17 1yyr9ax",
+    [
+      ["il", "faut", "partir", "tout", "de", "suite"],
+      ["il", "faut", "tout", "de", "suite", "partir"],
+    ],
+    [["il", "faut", "de", "tout", "suite", "partir"]],
+  );
+  expectOrder(
+    infPt,
+    "infinitif:1mr4azk",
+    "R17 1mr4azk",
+    [
+      ["après", "avoir", "mangé", ",", "il", "est", "sorti"],
+      ["il", "est", "sorti", ",", "après", "avoir", "mangé"],
+    ],
+    [["après", "mangé", "avoir", ",", "il", "est", "sorti"]],
+  );
+  expectOrder(
+    infPt,
+    "infinitif:1mi8ah0",
+    "R17 1mi8ah0",
+    [
+      ["je", "regrette", "de", "ne", "pas", "lui", "avoir", "répondu"],
+      ["je", "regrette", "de", "ne", "lui", "avoir", "pas", "répondu"],
+    ],
+    [["je", "regrette", "de", "ne", "pas", "avoir", "lui", "répondu"]],
+  );
+
+  assert.deepEqual(reworkGaps, [], "3c rework R8-R17 regressions:\n" + reworkGaps.join("\n"));
 });

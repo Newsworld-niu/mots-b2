@@ -76,10 +76,12 @@
       "claim": "être → étant、avoir → ayant、savoir → sachant 三个高频动词不按 nous 词干推导。",
       "cue": "三个不按 nous 词干推导的高频不规则动词",
       "examples": [
-        "Ne {v:sachant} pas quoi répondre, il a préféré se taire."
+        "Ne {v:sachant} pas quoi répondre, il a préféré se taire.",
+        "{v:Étant} majeur et {v:ayant} un passeport valide, il peut voyager seul."
       ],
       "drills": [
         { "s": "Étant fils unique, il a toujours été très gâté." },
+        { "s": "Les candidats ayant déjà validé le niveau B1 sont dispensés du test préliminaire." },
         { "s": "Ne sachant pas quoi répondre, il est resté silencieux." }
       ],
       "refs": [
@@ -177,6 +179,7 @@
         "{v:Disposant} de tels moyens, cette équipe pourrait doubler sa production."
       ],
       "drills": [
+        { "s": "Étant malade, elle n'a pas pu venir à la réunion." },
         { "s": "Avançant prudemment dans le brouillard, le capitaine a réduit la vitesse du navire." },
         { "s": "Disposant d'un budget plus large, ce laboratoire pourrait recruter trois ingénieurs." }
       ],
@@ -190,7 +193,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ppres-vs-adj",
-      "claim": "动词性分词（带宾语/否定/代词/动作补语，不配合）与动形容词（表持久性质/可加 très/作表语，配合）须联合判断，不单凭状语一概定性。",
+      "claim": "动词性分词（带宾语或动作补语等动词成分，不配合）与动形容词（表持久性质/可加 très/作表语，配合）须联合判断，不单凭状语一概定性。",
       "cue": "不可仅凭后面有没有状语一概定性",
       "examples": [
         "Nous cherchons des vendeurs {v:parlant} couramment anglais.",
@@ -308,7 +311,8 @@
       "wrong": ["Les élèves ayants terminé leur examen peuvent sortir."],
       "examples": [
         "{v:Étant} arriv{a:ées} en avance, elles ont pris un café.",
-        "{v:Ayant terminé} son travail, il est sorti prendre l'air."
+        "{v:Ayant terminé} son travail, il est sorti prendre l'air.",
+        "Ces lettres, les {v:ayant} l{a:ues} deux fois, il a répondu sur-le-champ."
       ],
       "drills": [
         { "s": "Les touristes, ayants visité le musée, sont rentrés à l'hôtel." },
@@ -351,7 +355,7 @@
         "Nous les avons vus {v:courant} le long du canal au coucher du soleil."
       ],
       "drills": [
-        { "s": "Au bord de la rivière, nous avons aperçu des enfants jouant parmi les galets." }
+        { "s": "Entre « Nous avons vu Paul sortir du bureau » et « Nous avons vu Paul sortant du bureau », la phrase avec « sortant » met l'accent sur une action saisie en cours de déroulement." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "感知动词后现在分词与不定式的体貌差异", "status": "unchecked" }
@@ -371,11 +375,11 @@
       "claim": "区分代指 de + 名词的副代词 en + 现在分词与副动词标志 en + 现在分词。",
       "cue": "区分副动词标志",
       "examples": [
-        "Ce dossier est délicat : {c:en} {v:connaissant} chaque détail, elle a choisi la prudence.",
+        "Ce dossier est délicat : n'{c:en} {v:connaissant} pas tous les détails, elle a choisi la prudence.",
         "Le ministre a salué la foule {k:en} {v:quittant} la tribune."
       ],
       "drills": [
-        { "s": "Ce dossier est complexe ; en mesurant tous les enjeux, le comité a pris le temps d'étudier chaque point." }
+        { "s": "Dans « Cette panne est rare ; n'en connaissant pas l'origine, le technicien a appelé le constructeur », le mot « en » est un pronom remplaçant « de cette panne »." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "副代词 en 置于现在分词前与副动词的分辨", "status": "unchecked" }
@@ -392,7 +396,8 @@
       "wrong": ["C'est un travail très fatiguant."],
       "examples": [
         "Les jours {v:précédant} l'examen, il a révisé jusqu'à minuit.",
-        "Ce sont des arguments très convainc{a:ants}."
+        "Ce sont des arguments très convainc{a:ants}.",
+        "Un rythme {v:fatiguant} toute l'équipe crée un travail très {a:fatigant}."
       ],
       "drills": [
         { "s": "C'est un travail très fatigant." },
@@ -418,11 +423,13 @@
       "claim": "第四类不规则词对（sachant/savant、pouvant/puissant、valant/vaillant）动形容词词干与分词明显不同，读到能认。",
       "cue": "另有第四类不规则对",
       "examples": [
-        "C'est un chercheur {a:savant} et un orateur {a:puissant}."
+        "C'est un chercheur {a:savant} et un orateur {a:puissant}.",
+        "Ce jeune marin {a:vaillant} manie un voilier {v:valant} une petite fortune."
       ],
       "drills": [
         { "s": "C'est un historien savant dont les ouvrages font autorité dans toute l'Europe." },
-        { "s": "Cet observatoire dispose d'un télescope très puissant pour scruter le ciel austral." }
+        { "s": "Cet observatoire dispose d'un télescope très puissant pour scruter le ciel austral." },
+        { "s": "Dans ce récit historique, un marin vaillant dirige un navire valant une fortune." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "不规则动形容词词对", "status": "unchecked" }
@@ -434,7 +441,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ppres-spell-pairs",
-      "claim": "多数常见动形容词（intéressant、amusant、exigeant、obligeant）不改拼写但仍配合，其中 exigeant 保留 e。",
+      "claim": "多数常见动形容词不改拼写但仍配合，其中 exigeant 等 -ger 词作形容词也保留 e。",
       "cue": "不变拼写反例",
       "examples": [
         "Cette professeure très exige{a:ante} corrige chaque copie avec soin."
@@ -453,13 +460,15 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ppres-spell-pairs",
-      "claim": "区分动词现在分词与拼写作 -cant / -ent 的同源名词（un fabricant、un résident、un président、un adhérent）。",
+      "claim": "区分动词现在分词与拼写作 -cant / -ent 的同源名词（如 un fabricant、un adhérent 等）。",
       "cue": "同源名词",
       "examples": [
-        "Le {a:fabricant} local, {v:fabriquant} des meubles en chêne, exporte en Suisse."
+        "Le {a:fabricant} local, {v:fabriquant} des meubles en chêne, exporte en Suisse.",
+        "Les nouveaux {a:adhérents}, {v:résidant} dans le quartier, ont salué le {a:président}."
       ],
       "drills": [
-        { "s": "Ce fabricant alsacien exporte ses instruments de précision dans trente pays." }
+        { "s": "Ce fabricant alsacien exporte ses instruments de précision dans trente pays." },
+        { "s": "Les adhérents de cette association ont voté le nouveau règlement à l'unanimité." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "fabricant/fabriquant 等同源名词与现在分词辨析", "status": "unchecked" }
@@ -538,7 +547,8 @@
       "cue": "构成独立分词从句",
       "examples": [
         "Le directeur {v:étant} absent, la séance est reportée.",
-        "La météo le {v:permettant}, le concert aura lieu en plein air."
+        "La météo le {v:permettant}, le concert aura lieu en plein air.",
+        "Les discussions {v:ayant échoué}, les délégués ont suspendu la séance."
       ],
       "drills": [
         { "s": "Le directeur étant absent, la réunion est reportée." },
@@ -580,7 +590,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ppres-clause",
-      "claim": "以 être 作助动词的不及物动词用于独立过去分词从句表主动完成（La nuit tombée），常配 une fois / sitôt 等时间标记并与自带主语配合。",
+      "claim": "以 être 作助动词的不及物动词用于独立过去分词从句表主动完成（La nuit tombée），常配 une fois 等时间标记并与自带主语配合。",
       "cue": "以 être 作助动词的不及物动词则表主动完成",
       "examples": [
         "{k:Une fois} les invités part{a:is}, la maison a retrouvé son calme.",
@@ -602,7 +612,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "ppres-neg-pronouns",
-      "claim": "现在分词与复合分词否定须将 ne 与 pas / plus / rien 夹在分词或助动词两侧（不说 *Ne pas sachant），代词置于 ne 与分词/助动词之间。",
+      "claim": "现在分词与复合分词否定须将 ne 与 pas / personne 等否定词夹在分词或助动词两侧（不说 *Ne pas sachant），代词置于 ne 与分词/助动词之间。",
       "cue": "夹在分词或助动词两侧",
       "wrong": ["Ne pas sachant la réponse, il a préféré se taire."],
       "examples": [
@@ -614,7 +624,8 @@
         { "s": "Ne connaissant pas le code d'accès, le livreur a appelé le secrétariat." },
         { "s": "Le dossier restait confidentiel ; ne le sachant pas, Marc en a parlé devant tous." },
         { "s": "Ne pas ayant reçu la convocation à temps, Nadia n'a pas pu voter." },
-        { "s": "N'ayant pas lu le règlement en entier, les participants ont ignoré cette clause." }
+        { "s": "N'ayant pas lu le règlement en entier, les participants ont ignoré cette clause." },
+        { "s": "Comme il ne connaissait personne, il est resté dans son coin." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词与复合分词的否定及代词语序", "status": "unchecked" }
@@ -675,10 +686,12 @@
         "Je cherche un voisin qui sachant réparer mon vélo."
       ],
       "examples": [
-        "Tu connais un garagiste {c:qui} {v:répare} les vélos électriques ?"
+        "Tu connais un garagiste {c:qui} {v:répare} les vélos électriques ?",
+        "{k:Comme} je ne {v:connais} pas bien le quartier, je prends le métro."
       ],
       "drills": [
-        { "s": "Dans une conversation, on dirait plutôt : « J'ai un collègue qui sachant réparer ce genre d'imprimante. »" }
+        { "s": "Dans une conversation, on dirait plutôt : « J'ai un collègue qui sachant réparer ce genre d'imprimante. »" },
+        { "s": "À l'oral, entre amis, on dit plutôt : « Comme je ne trouve pas de place, j'arrive dans dix minutes. »" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "从句引导词后须接变位动词而非分词", "status": "unchecked" }
@@ -766,14 +779,16 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ppres-preps-nouns",
-      "claim": "soi-disant 原则上不变；书信边界 ci-joint / ci-inclus 视位置决定不变、两可或配合，读到能认。",
+      "claim": "soi-disant 原则上不变；书信边界 ci-joint 视位置决定不变、两可或配合，读到能认。",
       "cue": "书信边界",
       "examples": [
         "Ces {k:soi-disant} experts n'ont fourni aucune preuve chiffrée.",
+        "Veuillez trouver {k:ci-joint} les documents {p:concernant} votre dossier.",
         "Vous trouverez la facture {a:ci-jointe} pour votre comptabilité."
       ],
       "drills": [
         { "s": "Ces soi-disant spécialistes n'ont fourni aucune preuve chiffrée." },
+        { "s": "Veuillez trouver ci-joint les pièces justificatives concernant votre demande de remboursement." },
         { "s": "Veuillez trouver la facture ci-jointe relative à votre commande du mois de mars." }
       ],
       "refs": [
