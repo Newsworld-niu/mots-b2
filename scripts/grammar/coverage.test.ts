@@ -4340,5 +4340,26 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     [["je", "regrette", "de", "ne", "pas", "avoir", "lui", "répondu"]],
   );
 
-  assert.deepEqual(reworkGaps, [], "3c rework R8-R17 regressions:\n" + reworkGaps.join("\n"));
+  // R41: ps-u-type example showing voulut / put / sut uses sut for a bounded learning event (得知), not ongoing state
+  const psUTypeRule = psPt.rules.find((r) => r.id === "ps-u-type")!;
+  const psUExamples = psUTypeRule.ex.map(([fr, zh]) => ({ fr: normCoverageText(fr), zh }));
+  if (psUExamples.some((e) => /ne sut pas le nom/i.test(e.fr) || /不知道/.test(e.zh))) {
+    reworkGaps.push("R41 ps-u-type still contains ongoing-state 'ne sut pas' example");
+  }
+  if (!psUExamples.some((e) => /\bsut\b/.test(e.fr) && /\bvoulut\b/.test(e.fr) && /\bput\b/.test(e.fr) && /得知/.test(e.zh))) {
+    reworkGaps.push("R41 ps-u-type must show voulut / put / sut with bounded '得知' sense");
+  }
+
+  // R42: infinitif:8hmdwq directly graded with gradeWritten accepts both numeral date (15 mai) and spelled-out date (quinze mai)
+  const inf8hmdwq = infPt.drills.find((x) => x.id === "infinitif:8hmdwq");
+  assert.ok(inf8hmdwq && inf8hmdwq.k === "x", "R42 infinitif:8hmdwq missing transform drill");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouveliez cette autorisation avant le 15 mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous ayez renouvelé cette autorisation avant le 15 mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouveliez cette autorisation avant le quinze mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous ayez renouvelé cette autorisation avant le quinze mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouvelez cette autorisation avant le 15 mai.").result, "wrong");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouvelliez cette autorisation avant le 15 mai.").result, "wrong");
+  assert.match(inf8hmdwq.y, /15 mai/, "R42 infinitif:8hmdwq explanation should note 15 mai is accepted");
+
+  assert.deepEqual(reworkGaps, [], "3c rework R8-R42 regressions:\n" + reworkGaps.join("\n"));
 });

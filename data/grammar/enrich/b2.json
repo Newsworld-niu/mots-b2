@@ -14068,7 +14068,7 @@
         {
           "match": "Il faut renouveler cette autorisation avant le quinze mai.",
           "g": "inf-il-faut",
-          "y": "句中明示执行人 vous → il faut que + 虚拟式（renouveler → renouveliez；强调截止前完成用 ayez renouvelé 亦可）"
+          "y": "句中明示执行人 vous → il faut que + 虚拟式（renouveler → renouveliez；强调截止前完成用 ayez renouvelé 亦可；日期写作 15 mai 同样接受）"
         },
         {
           "match": "Je veux partir avant la nuit.",
@@ -15116,9 +15116,9 @@
               "recevoir → reçut、lire → lut、croire → crut 均走 -u 型"
             ],
             [
-              "Le témoin voul{v:ut} parler, mais il ne p{v:ut} rien dire car il ne s{v:ut} pas le nom du coupable.",
-              "证人想开口，却说不出什么，因为他不知道肇事者的名字。",
-              "vouloir → voulut、pouvoir → put、savoir → sut 均走 -u 型"
+              "Le soir même, le consul s{v:ut} que la paix avait été signée ; il voul{v:ut} rentrer sans délai et p{v:ut} embarquer dès le lendemain.",
+              "当晚，领事得知和约已经签署；他便想立即返程，并得以在次日登船。",
+              "savoir → sut（得知）、vouloir → voulut、pouvoir → put 均走 -u 型"
             ]
           ]
         },
