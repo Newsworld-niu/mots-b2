@@ -1,5 +1,5 @@
 title: 快速流程 quick（Opus 方案 → Neon 编码 → Astra 单审）
-description: 适用于原因清楚、只动一侧（前端或后端/数据之一）、不改对外接口、数据格式与依赖的小活；拿不准、跨两侧或要改接口/格式/依赖的走 t123。流程：Opus 5.5 High 写简短目标式方案（只读；判断不适用时直接结束并建议改走 t123）→ Neon XHigh 编码与自测 → 脚本机械扫描绕过式写法 → 仓库审查前门禁 → Astra（GPT-6.3-Astra Persistent）只读审查 → 打回时由 Neon 定点返工，最多 2 轮；首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，由收尾者追加到 docs/deferred.md。第 2 轮返工后仍有阻塞问题就不再自动返工，以 use_t123 结束并建议改走 t123（审查仍打回时由 loop-limit 人工闸门兜底）。不用 Fable。根因优先、禁止捷径的要求与 t123 一致；审查以是否达到方案目标与验收标准为准。编码与返工每步时限 4 小时。
+description: 适用于原因清楚、只动一侧（前端或后端/数据之一）、不改对外接口、数据格式与依赖的小活；拿不准、跨两侧或要改接口/格式/依赖的走 t123。流程：Opus 5.5 High 写简短目标式方案（只读；判断不适用时直接结束并建议改走 t123）→ Neon XHigh 编码与自测 → 脚本机械扫描绕过式写法 → 仓库审查前门禁 → Astra（GPT-6.3-Astra Persistent）只读审查 → 打回时由 Neon 定点返工，基础额度 2 轮；首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。满两轮仍阻塞由只读 Opus 裁决。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。不用 Fable。根因优先、禁止捷径的要求与 t123 一致；审查以是否达到方案目标与验收标准为准。编码与返工每步时限 4 小时。
 
 inputs:
   request:
@@ -11,13 +11,16 @@ inputs:
     default: ""
     description: 可选的边界约束、验收标准或必须执行的测试命令
 
-# use_t123：方案步骤判断不适用 quick（原因见输出 t123_advice），或审查判断返工用完 / 超出 quick 范围（原因见 review_findings 开头），直接结束并建议改走 t123。
+# use_t123：方案步骤判断不适用 quick（原因见输出 t123_advice），或审查确认根因错误或超出 quick 范围（原因见 review_findings 开头），直接结束并建议改走 t123。
 outcomes: [success, use_t123]
 
-# q1_plan 提前 use_t123 时 deferred_issues 为 (none)，表示未进入审查。
+# q1_plan 提前 use_t123 时 deferred_issues 与 rework_stats 为 (none)，表示未进入审查。
 # 模板不支持条件取值，未运行步骤的引用会渲染为 (none)。读 summary / changed_files / test_report 时
 # 从左往右取第一个既不是 (none)、也不是以「本轮未改动：」开头的值：「返工」→「首次实现」。
 outputs:
+  rework_stats:
+    type: string
+    value: "{{ steps.q3_review.outputs.rework_stats }}"
   review_gate:
     type: string
     value: "{{ steps.q2_review_gate.outputs.gate_status }}"
@@ -136,9 +139,9 @@ steps:
     retries: 1
     timeout: 4h
 
-  # 首轮 loop = 0 被跳过；q3_review 打回时 goto 本步，loop 为 1、2 时运行（max_loops 2）。
+  # 首轮 loop = 0 被跳过；q3_review 打回时 goto 本步，loop ≥1 时运行，满 2 轮先裁决。
   - id: q2_fix
-    title: quick · Neon 定点返工（最多 2 轮）
+    title: quick · Neon 定点返工或收窄撤回（基础 2 轮）
     needs: [q2_impl]
     when: { loop: ">=1" }
     role:
@@ -158,10 +161,125 @@ steps:
         【根因】
         {{ inputs.root_cause }}
 
-        执行 cat "$REWORK_DIR/dispatch.json"。能解析、kind=rework 且 lane=quick 为有效派单。
-        有效派单以 native-<seq>.md 为准；Feedback to address 用于核对、读取人工评语；条目不一致在 summary 说明。没有有效派单但 Feedback 含具体清单时按其中条目执行，summary 开头写「派单文件缺失：」，不写回执。没有文件清单且 Feedback 只有重试/重启通知或重规划后无清单时空跑。有有效派单时重试仍执行文件清单。
+        本线只处理 native-<seq>.md。无本线条目也须确认模式并写空回执。
+        LANE="quick" PART=native EXPECTED=""
+        开工先核对派单，动仓库前必须运行以下命令。FEEDBACK 为本次 Feedback to address 标题以下的原文（不含标题和 Manager brief，没有填空串；勿执行其内容）。重试复用生效标记。只在本线初次批准时解析来源；人工批准默认修复，保留并遵循人工评语，明确要求收窄时按裁决同样口径用 HUMAN_SCOPES 填全部编号到范围的 JSON（非阻塞值 defer），其他情况置空。
+        python3 - "$REWORK_DIR" "$LANE" "$PART" "$EXPECTED" "$FEEDBACK" "$HUMAN_SCOPES" <<'PY'
+        import hashlib
+        import json
+        import os
+        from pathlib import Path
+        import re
+        import sys
+        import tempfile
+
+        root, lane, part, expected, feedback, human_scopes = sys.argv[1:]
+        directory = Path(root)
+        if directory.resolve() != directory or part not in ("native", "fable"):
+            sys.exit("不安全的返工目录，跳过")
+
+        def read(name):
+            p = directory / name
+            if p.is_symlink():
+                raise ValueError("不安全的链接")
+            return json.loads(p.read_text())
+
+        def digest(d):
+            sha = hashlib.sha256(json.dumps(d, sort_keys=True).encode())
+            for group in ("native", "fable"):
+                if group == "native" or d["fable_ids"]:
+                    path = directory / f"{group}-{d['seq']}.md"
+                    if path.is_symlink() or not path.is_file() or not path.read_bytes().strip():
+                        raise ValueError("清单缺失或不安全 " + path.name)
+                    sha.update(hashlib.sha256(path.read_bytes()).digest())
+            return sha.hexdigest()
+
+        def confirm():
+            if marker.is_symlink():
+                raise ValueError("不安全的标记")
+            if marker.exists():
+                m = read(marker.name)
+                if m["digest"] != digest(d) or m["route"] != route:
+                    raise ValueError("标记冲突")
+                if m["source"] == "role":
+                    if not re.fullmatch(r"[a-z0-9_~-]+", m["gate"]):
+                        raise ValueError("闸门标识异常")
+                    saved = read("decision-" + m["gate"] + ".json")
+                    if any(saved[k] != m[k] for k in ("mode", "digest", "gate", "actions", "comment")):
+                        raise ValueError("记录冲突")
+                elif m["source"] != "human":
+                    raise ValueError("来源未确认")
+                return m
+            if part != "native" or not feedback or feedback.startswith(("Previous attempt failed:", "Restarted from this step")):
+                raise ValueError("缺生效凭据")
+            message = feedback.strip()
+            if route == "loop":
+                first = f"REWORK_DIR={directory} lane={lane} triage_loop={d['triage_loop']} seq={d['seq']}"
+                if message.splitlines()[0] != first:
+                    raise ValueError("派单定位不符")
+                message = message.partition("\n\nOn the loop limit, ")[2]
+                prefix = 'the role "arbiter" said: '
+            else:
+                prefix = 'the role "arbiter" decided: '
+            if message.startswith(prefix):
+                comment = message[len(prefix):]
+                match = re.match(r"ARB ((?:ask|loop)-[a-z0-9_~-]+) ([0-9a-f]{24}) ", comment)
+                if not match or not match[1].startswith(route + "-"):
+                    raise ValueError("裁决来源不符")
+                saved = read("decision-" + match[1] + ".json")
+                binding = json.dumps([saved["mode"], saved["actions"], saved["digest"]], sort_keys=True)
+                if (hashlib.sha256(binding.encode()).hexdigest()[:24] != match[2]
+                        or saved["gate"] != match[1] or saved["comment"] != comment or saved["digest"] != digest(d)
+                        or saved["mode"] not in ("repair", "withdraw")
+                        or any(saved[k] != d[k] for k in ("run_id", "playbook", "lane", "seq", "triage_loop"))):
+                    raise ValueError("未确认的裁决")
+                return dict(saved, source="role", route=route)
+            if message.startswith(("the role ", "the manager ", "ARB ")) or (route == "loop" and message and not message.startswith("the human said: ")):
+                raise ValueError("来源不明")
+            scopes = json.loads(human_scopes) if human_scopes else {}
+            actions = {k: dict(action="defer") if v == "defer" else dict(action="withdraw", scope=v) for k,v in scopes.items()}
+            return dict(source="human", route=route, comment=message or "人工批准（无评语）", digest=digest(d),
+                        mode="withdraw" if actions else "repair", actions=actions)
+
+        d = read("dispatch.json")
+        if d["kind"] != "rework" or d["lane"] != lane or d["run_id"] != directory.name:
+            print("MODE skip HANDOFF none 无本线派单，空跑")
+            sys.exit(0)
+        marker = directory / f"active-{lane}-{d['triage_loop']}.json"
+        route = d["route"]
+        try:
+            row = read("history.json")["rounds"][-1]
+            if row["digest"] != digest(d) or route not in ("direct", "ask", "loop"):
+                raise ValueError("派单不符")
+            m = confirm() if route != "direct" else dict(mode="repair", actions={}, comment="")
+            if m["mode"] == "withdraw":
+                if set(m["actions"]) != set(d["native_ids"] + d["fable_ids"]):
+                    raise ValueError("撤回范围不全")
+                for item, action in m["actions"].items():
+                    if item in d["blocking_ids"]:
+                        if action["action"] != "withdraw" or not action["scope"].strip():
+                            raise ValueError("缺撤回范围")
+                    elif action["action"] != "defer":
+                        raise ValueError("仅登记")
+            if m["mode"] not in ("repair", "withdraw") or (part == "fable" and expected != m["mode"]):
+                raise ValueError("交接模式冲突")
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
+            m = dict(source="unknown", route=route, mode="skip", actions={}, digest=None, comment=str(error))
+        if route != "direct" and part == "native" and not marker.exists():
+            with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as tmp:
+                json.dump(m, tmp, ensure_ascii=False)
+            try:
+                os.link(tmp.name, marker)
+            finally:
+                os.unlink(tmp.name)
+        print("MODE", m["mode"], "HANDOFF", "fable" if d["fable_ids"] else "none")
+        print(m["comment"], json.dumps(m["actions"], ensure_ascii=False))
+        PY
+        开工命令异常按 skip 处理。环境故障与其他问题一起派单时，在权限内恢复依赖或服务并重跑门禁。
+        MODE 优先于原清单和下文修复要求。repair 只修本步清单。skip 或校验失败、记录缺失冲突均不得动仓库，能辨认派单则回执全记 skipped，说明原因并要求后续交人，不得根据摘要猜测。重规划无本线派单空跑。
+        withdraw 即收窄撤回，只处理自己名下的编号，严格按生效标记的 scope 恢复任务开始前状态或整项拿掉，其余保留，不硬修、不放宽检查。defer 仅登记不改内容，回执 skipped。两组撤后目标必须仍成立，否则不撤、记 skipped 并说明。随撤功能新增的测试可同撤，逐条说明。按仓库 AGENTS.md，同一提交在 docs/deferred.md 登记 open（ID 为 <run_id>-R<n>，写建议流程、位置、问题、来源 run 与 PR 待回填、日期、处理记录）；原为清理既有遗留则原行恢复 open，不重复新增。汇报实际 ID。
         未改动时 summary 以「本轮未改动：」开头，注明无返工清单或派单文件损坏；changed_files 填「无」，test_report 填「未执行（无返工）」。
-        有效派单结束前（包括无本线条目）用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped）的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
+        有效派单结束前（包括无本线条目）用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped/withdrawn（仅收窄实际撤回且已登记））的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
         python3 - "$REWORK_DIR" "$BEFORE" "$(git rev-parse HEAD)" "$ITEMS" "$PASSED" <<'PY'
         import json
         import os
@@ -171,9 +289,24 @@ steps:
         directory = Path(directory)
         d = json.loads((directory / "dispatch.json").read_text())
         items = json.loads(results)
-        assert set(items) == set(d["native_ids"])
-        assert all(v in ("fixed", "partial", "not_fixed", "skipped") for v in items.values())
-        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="native",
+        if set(items) != set(d["native_ids"]):
+            sys.exit("native receipt mismatch")
+        marker = directory / f"active-{d['lane']}-{d['triage_loop']}.json"
+        # 即使标记损坏也要能报告全员跳过。任何实际操作均须核验生效凭据。
+        active = {}
+        if d["route"] != "direct" and any(result != "skipped" for result in items.values()):
+            active = json.loads(marker.read_text())
+        row = json.loads((directory / "history.json").read_text())["rounds"][-1]
+        for item, result in items.items():
+            allowed = ("fixed", "partial", "not_fixed", "skipped")
+            if d["route"] != "direct":
+                if active.get("digest") != row["digest"] or active["mode"] not in ("repair", "withdraw"):
+                    allowed = ("skipped",)
+                elif active["mode"] == "withdraw":
+                    allowed = ("withdrawn", "skipped") if active["actions"][item]["action"] == "withdraw" else ("skipped",)
+            if result not in allowed:
+                sys.exit("invalid receipt: " + item)
+        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="native", digest=row["digest"],
                       head_before=before, head_after=after, items=items, verification_passed=json.loads(passed))
         path = directory / f"receipt-{d['seq']}-native.json"
         temp = path.with_suffix(".json.tmp")
@@ -196,10 +329,10 @@ steps:
 
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮返工的全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
         - 只改清单列出的问题，只看清单涉及的文件和 git diff，不要重新通读仓库，不要顺手重构。
-        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）查看当前改动，再逐条修复清单。
+        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）查看当前改动，再按生效模式逐条处理清单。
         - 修的是问题本身，不是让审查意见「看起来已处理」：不许为了消掉审查意见而删测试、放宽断言、吞异常或关闭检查。
         - 若某条清单项说明根因有误、或需要超出 quick 范围的改动才能真正解决：这一条不要硬打补丁，在 `summary` 开头写「根因存疑：」或「超出 quick 范围：」并附证据。
-        - 修完后运行清单末尾的验证命令（清单未列出时用上方验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
+        - 处理后运行清单末尾的验证命令（清单未列出时用上方验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
         - 汇报 `summary`（逐条说明清单每一项如何处理）、`changed_files`（本轮返工修改的文件）与 `test_report`（实际执行的命令与结果）。
     inputs: [request, constraints, root_cause, verification_commands]
     outputs: *impl_outputs
@@ -227,8 +360,7 @@ steps:
 
   # ------------------------------------------------------------------ 审查（Astra，只读）
   # 本步没有 when，读不到 q2_fix（带 when）的汇报；返工内容以 git diff 为准。
-  # 打回 goto q2_fix，max_loops 2。第 2 轮返工后的审查（loop 2）仍有阻塞问题时报 use_t123 直接结束并建议改走 t123；
-  # 万一仍报 changes_requested，超过 max_loops 会打开 loop-limit 人工闸门，同样不再自动返工。
+  # 满 2 轮仍打回由 Opus 裁决；仅根因错或原任务超范围时转 t123。
   - id: q3_review
     title: quick · Astra 审查
     needs: [q2_review_gate]
@@ -262,7 +394,7 @@ steps:
 
         【审查前门禁结果（脚本自动生成）】{{ inputs.gate_status }}
         {{ inputs.gate_report }}
-        fail 直接按阻塞 (b) 处理，附报告尾部。error 先按报告恢复，再亲自运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，写明重跑结果并以此为准。仍为 error 也按 (b) 处理。fail 或未解决的 error 不得 approved。pass 或 skipped 不影响结论。
+        fail 直接按阻塞 (b) 处理，附报告尾部。error 先在只读边界内按报告恢复依赖、服务或超时环境，再亲自运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，写明重跑结果并以此为准。仍为 error 也按 (b) 处理。fail 或未解决的 error 不得 approved。pass 或 skipped 不影响结论。
         门禁只覆盖仓库声明的机械检查，通过不代表内容正确。语义、教学与内容正确性仍由审查负责。
 
         【界面核对】
@@ -290,12 +422,22 @@ steps:
         previous = directory / "history.prev.json"
         quarantine = directory / f"history.corrupt-{loop}.json"
         state = "none"
-        if history.exists():
+        if history.exists() or (directory / "dispatch.json").exists() or previous.exists():
             try:
                 data = json.loads(history.read_text())
+                if (data["run_id"] != run_id or data["playbook"] != playbook or not isinstance(data["items"], dict)
+                        or not isinstance(data["epoch"], int) or not isinstance(data["next_item"], int)
+                        or any(not {"title", "status", "blocking", "seen"} <= v.keys() for v in data["items"].values())
+                        or [r["seq"] for r in data["rounds"]] != list(range(1, len(data["rounds"])+1))
+                        or any(not {"triage_loop", "lane", "outcome", "native_ids", "fable_ids", "epoch"} <= r.keys() for r in data["rounds"])):
+                    raise ValueError("invalid history")
                 state = "ok"
-            except (json.JSONDecodeError, UnicodeDecodeError):
-                os.replace(history, quarantine)
+            except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError) as error:
+                print("历史损坏", error)
+                if history.exists():
+                    os.replace(history, quarantine)
+                else:
+                    quarantine.touch()
                 # Sequence numbers restart at one. Isolate old receipts before reusing them.
                 archive = Path(tempfile.mkdtemp(prefix="corrupt-state-", dir=directory))
                 for pattern in ("receipt-*.json", "native-*.md", "fable-*.md", "history.prev.json", "dispatch.json"):
@@ -319,6 +461,7 @@ steps:
         rounds = data["rounds"]
         last = rounds[-1] if rounds else {}
         active = last.get("outcome") in ("changes_requested", "escalate") and last["epoch"] == data["epoch"]
+        print("REBUILT=", int(any(directory.glob("history.corrupt-*.json"))))
         print("STATE=" + state, "MODE=" + ("converge" if active else "full"))
         print("EPOCH=", data["epoch"], " NEXT_SEQ=", len(rounds)+1, " NEXT_ITEM=", data["next_item"], sep="")
         print("LAST", json.dumps(last, ensure_ascii=False))
@@ -358,8 +501,9 @@ steps:
         (c) 违反硬约束：任务书写明的约束，或根因优先与禁止捷径规则（包括 fix_type 为 root_fix 而改动实际只治标、捷径扫描命中且确属掩盖问题）。要指出具体约束和违反位置。
         其余一律是非阻塞：存在可争议的备选做法、边缘情形、覆盖或说明还可以更全、断言可以更严、措辞、可读性与风格。拿不准或证据不足的按非阻塞处理，举证责任在提出问题的一方。
         首次审查按角色重点全面检查 git diff $(git merge-base HEAD origin/main)，每条标阻塞或非阻塞，分节【审查模式】【问题】【根因检查】【反例检查】。
+        核对 active-<lane>-<triage_loop>.json 的派单摘要值、动作和回执。收窄优先于原修复要求、目标和根因检查：对照任务起点确认问题改动已撤、随撤测试合理、docs/deferred.md 已登记 open（记录实际 ID），defer 项仅登记。仅属实者退出本次目标，逐项标「已撤回」或「已登记」，其余照常审查，回归仍对照本轮 baseline_head，验证必须全通过。未撤、无凭据或目标落空仍阻塞。
         收口只做三件事：
-        1. 读本次派单的 native-<seq>.md，回执供参考。逐条写「Rn：已修好 / 未修好（证据）」，按原修复要求判断。
+        1. 读本次派单的 native-<seq>.md，回执供参考。逐条写「Rn：已修好 / 未修好（证据）」，收窄按上述撤回口径。
         2. 用 git diff <派单的 baseline_head> 和 git status --porcelain 检查返工回归及未提交的任务改动。
         3. 新问题（含回归）只有阻塞才要求返工，其他写遗留。history.json 已 deferred 的条目必须有新证据才能重新判为阻塞。
         收口 findings 分节【审查模式】【上一轮清单核对】【回归】【新问题（阻塞）】【遗留（非阻塞）】【根因检查】【反例检查】。
@@ -368,7 +512,7 @@ steps:
         2. 捷径扫描的每一处命中：是正当用法，还是在掩盖问题，并说明依据；
         3. 有没有扫描抓不到的绕过：写死特定输入、绕开真实调用路径、改测试迁就实现、加判空掩盖本不该出现的空值等。
         fix_type 为 root_fix 而改动实际只治标，或治标之处没有在方案中说明理由：按阻塞问题处理。
-        若实现汇报了「根因存疑」或「超出 quick 范围」，核实其证据并在 findings 中给出判断；证据成立时不要再要求返工硬补，报 `use_t123`。
+        若实现汇报了「根因存疑」或「超出 quick 范围」，核实其证据并在 findings 中给出判断；证据成立且未收窄时停止硬修，报 `use_t123`。
         若 diff 涉及题目、选项、答案或答案接受规则，还必须做「反例检查」并在 `findings` 中单列【反例检查】一节（不涉及时该节只写「不适用」；首次审查必做，收口只对返工新增或改动的题目做，无此类改动写「不适用」）：
         1. 干扰项反例：每道新增或改动的选择题，至少挑一个最可疑的干扰项，尝试构造自然且满足题面全部条件（提示、语境、指令）的语境使其成立；构造得出即答案不唯一，按阻塞 (a) 报并附构造的语境，构造不出写一句为何不成立。
         2. 漏收合法答案：对键入题、转换题或答案接受规则，列出满足题面条件却未被答案集或规则接受的合法形式；找到即按阻塞 (a) 报。
@@ -377,9 +521,9 @@ steps:
 
         反例检查成立（附语境或独立来源）视为阻塞 (a)，不得剔除或降为遗留。
         首次审查发现的真实缺陷都记录 blocking 并返工。误报剔除；纯风格或可选改进只在值得留档时记遗留。
-        收口逐条核验旧清单，已修好记 fixed，未修好继续返工；非阻塞旧条目本线已执行两次则记 deferred，note 写「本线两次未修好，非阻塞，转遗留」。新证据推翻原判记 rejected 并说明。新问题只有阻塞才进清单，其余记 deferred 和 new_deferred_ids。遗留没有新证据不得重开。
+        生效收窄且回执 withdrawn、实际撤回并登记 open 才将原阻塞记 deferred，note 和 deferred 输出附实际 ID；收窄后仍有阻塞一律派单交裁决，不得用 use_t123 转出。其他情况收口逐条核验旧清单，已修好记 fixed，未修好继续返工；非阻塞旧条目本线已执行两次则记 deferred，note 写「本线两次未修好，非阻塞，转遗留」。新证据推翻原判记 rejected 并说明。新问题只有阻塞才进清单，其余记 deferred 和 new_deferred_ids。遗留没有新证据不得重开。
         同一实体或场景违反同一要求沿用 Rn，即使行号移动；同轮去重后 seen 加一。用 next_item 递增分配新号，永不复用。
-        没有待修项报 approved、fix_list 填「无」。loop 0 或 1 有待修项报 changes_requested，summary 与 fix_list 相同，以【遗留】n 条开头，随后逐条列清单及验证命令。loop≥2 未修好的非阻塞旧项转遗留，有未修好的阻塞旧项或阻塞新问题则 use_t123。任何轮次根因错或超范围也 use_t123，findings 开头说明「建议改走 t123：」及理由，fix_list 写剩余问题。无升级。
+        没有待修项报 approved、fix_list 填「无」。有待修项报 changes_requested，loop≥2 仍有阻塞报 changes_requested，由 Opus 裁决，未修好的非阻塞旧项转遗留。仅根因错或超范围且未收窄才报 use_t123，findings 开头说明「建议改走 t123：」及理由，fix_list 写剩余问题。无升级。打回时 summary 与 fix_list 相同，首行照抄脚本打印的 REWORK_DIR 定位行，随后列【预算】已派轮数、基础 2 轮、【遗留】条数、逐条清单及验证命令。
         以恢复后的 history.json 为前态。无历史时初始化如下（run_id 与 playbook 填实际值）：
         {
           "schema": "paseo-rework-history/1",
@@ -394,7 +538,9 @@ steps:
         每次决定（包括批准或转出）都追加一条 rounds。写 seq=NEXT_SEQ、epoch、lane、triage_loop（整数）、mode（full/converge）、outcome、baseline_head（git rev-parse HEAD）、native_ids、fable_ids、new_deferred_ids。非返工两份派单编号都为空。
         写 history.next.json；dispatch.next.json 使用 schema=paseo-rework-dispatch/1，含 playbook、run_id、最后一条记录的 seq、epoch、lane、triage_loop、outcome、baseline_head、native_ids、fable_ids，kind 仅在返工时为 rework，否则 none。
         返工写 native-<seq>.md，逐条写编号、位置、问题、修复要求、验证命令，quick 的 fable_ids 恒为空，不生成升级清单；重算时清理本序号已失效的清单。执行者只写自己的回执。
-        python3 - "$REWORK_DIR" quick quick "{{ loop }}" <<'PY'
+        以下提交脚本自动补 route、blocking_ids、门禁与摘要值。GATE_ITEM 填未通过的门禁阻塞编号，RERUN 仅原 error 时填重跑后的实际状态，EVIDENCE 填重跑命令、结果和证据位置，均无则空串。保留旧 items 和曾阻塞事实。只按 COMMIT OK 后打印的 OUTCOME 上报，勿把 limit_review 写进派单。
+        python3 - "$REWORK_DIR" quick quick "{{ loop }}" "{{ inputs.gate_status }}" "$GATE_ITEM" "$RERUN" "$EVIDENCE" <<'PY'
+        import hashlib
         import json
         import os
         import re
@@ -403,7 +549,7 @@ steps:
         from collections import Counter
         from pathlib import Path
 
-        directory, playbook, lane, loop = sys.argv[1:]
+        directory, playbook, lane, loop, original, gate_item, rerun, evidence = sys.argv[1:]
         directory = Path(directory)
 
         def receipt(row, role):
@@ -423,6 +569,16 @@ steps:
         def require(condition, reason):
             if not condition:
                 raise ValueError(reason)
+
+        def digest(d):
+            sha = hashlib.sha256(json.dumps(d, sort_keys=True).encode())
+            for group in ("native", "fable"):
+                if group == "native" or d["fable_ids"]:
+                    path = directory / f"{group}-{d['seq']}.md"
+                    if path.is_symlink() or not path.is_file() or not path.read_bytes().strip():
+                        raise ValueError("清单缺失或不安全 " + path.name)
+                    sha.update(hashlib.sha256(path.read_bytes()).digest())
+            return sha.hexdigest()
 
         def validate():
             h = json.loads((directory / "history.next.json").read_text())
@@ -464,6 +620,79 @@ steps:
                     require(counts[item] < 2, "exhausted native attempts: " + item)
             else:
                 require(not fable, "lane cannot escalate")
+            previous_items = old.get("items", {})
+            require(previous_items.keys() <= h["items"].keys(), "missing items")
+            blocking = []
+            markers = set(directory.glob("active-*.json"))
+            gated = bool(markers)
+            no_exit = False
+            withdrawn = set()
+            for r in rounds[:-1]:
+                withdrawn.difference_update(r["native_ids"] + r["fable_ids"])
+                if r.get("route") not in ("loop", "ask"):
+                    continue
+                gated = True
+                marker = directory / f"active-{r['lane']}-{r['triage_loop']}.json"
+                try:
+                    m = json.loads(marker.read_text())
+                    require(m["digest"] == r["digest"] and m["mode"] in ("repair", "withdraw"), "unconfirmed")
+                    if m["source"] == "role":
+                        require(re.fullmatch(r"[a-z0-9_~-]+", m["gate"]), "gate id")
+                        decision = json.loads((directory / f"decision-{m['gate']}.json").read_text())
+                        require(all(m[k] == decision[k] for k in ("gate", "digest", "mode", "actions", "comment")), "decision")
+                    else:
+                        require(m["source"] == "human", "source")
+                except (ValueError, TypeError, KeyError, OSError) as error:
+                    print("生效凭据异常，交裁决", marker.name, str(error))
+                    no_exit = True
+                    continue
+                markers.discard(marker)
+                if m["mode"] == "withdraw":
+                    no_exit = True
+                    for role in ("native", "fable"):
+                        rec = receipt(r, role)
+                        if rec and rec.get("digest") == m["digest"]:
+                            for item in r[role + "_ids"]:
+                                if m["actions"][item]["action"] == "withdraw" and rec["items"][item] == "withdrawn":
+                                    withdrawn.add(item)
+            require(not (no_exit or markers) or rework or outcome == "approved", "route to arbiter after withdrawal or lost history")
+            for item, info in h["items"].items():
+                prior = previous_items.get(item, {})
+                require(info["status"] in ("open", "fixed", "deferred", "rejected", "superseded"), "invalid status")
+                require(type(info["blocking"]) is bool, "blocking must be boolean")
+                info["was_blocking"] = prior.get("was_blocking", False) or prior.get("blocking", False) or info["blocking"]
+                if info["status"] == "deferred" and prior.get("status") != "deferred" and info["was_blocking"]:
+                    require(item in withdrawn, "missing withdrawal: " + item)
+                if info["status"] == "open" and info["was_blocking"]:
+                    require(info["blocking"], "cannot downgrade: " + item)
+                    blocking.append(item)
+            require(outcome != "approved" or not blocking, "open blockers")
+            require(not rework or set(blocking) <= set(ids), "unassigned blockers")
+            require(not rerun or (original == "error" and evidence.strip()), "missing rerun evidence")
+            gate = rerun or original
+            require(gate in ("pass", "fail", "error", "skipped"), "gate result")
+            if gate in ("fail", "error"):
+                require(outcome != "approved" and (not rework or gate_item in blocking), "unresolved gate")
+            prior = [r for r in rounds[:-1] if r["outcome"] in ("changes_requested", "escalate")]
+            k = sum(r["lane"] == lane for r in prior)
+            b = sum(bool(r["fable_ids"]) and receipt(r, "fable") is not None for r in prior)
+            limit = {"quick": 2, "complex": 3}.get(lane, 4)
+            route = "direct"
+            if rework:
+                if k >= limit or (playbook == "quick" and gated):
+                    route = "loop"
+                elif playbook == "t123" and (
+                    gated
+                    or (limit == 4 and (len(prior) >= 4 or (fable and b >= 2)))
+                    or (gate == "error" and blocking == [gate_item])
+                ):
+                    route = "ask"
+            d.update(route=route, blocking_ids=blocking, gate_status=gate)
+            row.update(route=route, blocking_ids=blocking, gate_status=gate, gate_evidence=evidence)
+            if rework:
+                row["digest"] = digest(d)
+            (directory / "history.next.json").write_text(json.dumps(h, ensure_ascii=False, indent=2))
+            (directory / "dispatch.next.json").write_text(json.dumps(d, ensure_ascii=False, indent=2))
             return d
 
         history = directory / "history.json"
@@ -479,8 +708,22 @@ steps:
         os.replace(directory / "history.next.json", history)
         os.replace(directory / "dispatch.next.json", directory / "dispatch.json")
         print("COMMIT OK seq={seq} kind={kind} native={native_ids} fable={fable_ids}".format(**dispatch))
+        print("OUTCOME", "limit_review" if dispatch["route"] == "ask" else dispatch["outcome"])
+        print(f"REWORK_DIR={directory} lane={lane} triage_loop={loop} seq={dispatch['seq']}")
+        for path in sorted(directory.glob("decision-*.json")):
+            try:
+                decision = json.loads(path.read_text())
+                print("裁决", decision["gate"], decision["comment"].split(" ", 3)[-1])
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                print("裁决记录不可读", path.name, str(error))
+        for path in sorted(directory.glob("active-*.json")):
+            try:
+                active = json.loads(path.read_text())
+                print("生效", path.stem, active["mode"], active["source"], active["comment"])
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                print("生效记录不可读", path.name, str(error))
         PY
-        校验失败修正，必须看到 COMMIT OK 才汇报。三种 outcome 都填 deferred，汇总去重后逐条列 Rn｜位置｜问题｜首次提出轮次｜出现次数，没有填「无」。
+        校验失败修正，必须看到 COMMIT OK 才汇报。rework_stats 按提交脚本打印的裁决与生效信息，每个完整闸门一行中文写规则号、轮次、理由、实际来源和模式（人工抢先或未生效须区分，含转人工决定），不贴 JSON。无裁决仅列返工轮数。三种 outcome 都填 deferred，汇总去重后逐条列 Rn｜位置｜问题｜首次提出轮次｜出现次数，没有填「无」。
     inputs:
       request: ~
       constraints: ~
@@ -493,10 +736,11 @@ steps:
       gate_report: "{{ steps.q2_review_gate.outputs.gate_report }}"
       t2_report: "摘要：{{ steps.q2_impl.outputs.summary }}\n改动文件：{{ steps.q2_impl.outputs.changed_files }}\n测试报告：{{ steps.q2_impl.outputs.test_report }}\n（以上只代表首次实现；之后的返工同样体现在 git diff 中）"
     outputs:
+      rework_stats: { type: string, description: 返工统计及每次裁决的规则、轮次、理由和实际生效情况 }
       deferred: { type: string, description: 跨轮去重后的遗留问题清单；没有填「无」 }
       findings: { type: string, description: 具体问题列表或确认通过说明（含「根因检查」一节；报 use_t123 时开头写「建议改走 t123：」及理由） }
-      fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；approved 时填「无」 }
+      fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；打回首行照抄定位行，approved 时填「无」 }
     outcomes: [approved, changes_requested, use_t123]
     on:
-      changes_requested: { goto: q2_fix, max_loops: 2 }
+      changes_requested: { goto: q2_fix, max_loops: 2, decider: { by: role, role: arbiter, agent: { tier: opus_high } } }
       use_t123: { end: use_t123 }
