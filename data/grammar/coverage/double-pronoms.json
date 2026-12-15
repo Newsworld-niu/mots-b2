@@ -478,6 +478,32 @@
       "from": ["F-14", "F-17", "F-18"]
     },
     {
+      "id": "dp-inf-negation-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dp-compound-inf",
+      "claim": "否定不定式（ne pas + 双代词 + 不定式）与过去不定式中，双代词整组紧贴不定式或助动词之前、位于 ne pas 之后。",
+      "cue": "否定不定式（ne pas le lui montrer）",
+      "examples": [
+        "Je te prie de {k:ne pas} {c:le lui} montrer, et après {c:le lui} avoir dit, elle est partie."
+      ],
+      "drills": [
+        { "s": "Ce document est strictement privé : je te prie de ne pas le lui montrer." },
+        { "s": "Après le lui avoir dit, elle est partie." }
+      ],
+      "cross": {
+        "topic": "inf-negation-clitics",
+        "owner": { "point": "infinitif", "rule": "inf-negation" },
+        "peers": [
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定不定式与过去不定式中的双代词前置", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
       "id": "dp-two-verbs-split-placement",
       "kind": "boundary",
       "strength": "must",

@@ -1465,7 +1465,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir + 不定式与 venir de + 不定式对比", "status": "unchecked" }
       ],
-      "from": ["F-35"]
+      "from": ["F-35"],
+      "cross": {
+        "topic": "venir-vs-venir-de-infinitive",
+        "owner": { "point": "modaux", "rule": "periphrases-syntax" },
+        "peers": [{ "point": "infinitif", "rule": "inf-perception-motion" }]
+      }
     },
     {
       "id": "periphrases-syntax-pronoun-before-inf",

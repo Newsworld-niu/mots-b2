@@ -1049,7 +1049,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir de quoi + 不定式", "status": "unchecked" }
       ],
-      "from": ["F-33"]
+      "from": ["F-33"],
+      "cross": {
+        "topic": "relative-infinitive",
+        "owner": { "point": "infinitif", "rule": "inf-relative" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-ou-place" },
+          { "point": "relatifs-composes", "rule": "rc-rien-quoi" }
+        ]
+      }
     },
     {
       "id": "rc-prep-qui-quoi-infinitive",
@@ -1071,7 +1079,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 + qui / quoi + 不定式关系短语", "status": "unchecked" }
       ],
-      "from": ["F-34"]
+      "from": ["F-34"],
+      "cross": {
+        "topic": "relative-infinitive",
+        "owner": { "point": "infinitif", "rule": "inf-relative" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-ou-place" },
+          { "point": "relatifs-composes", "rule": "rc-rien-quoi" }
+        ]
+      }
     },
     {
       "id": "rc-dou-source-par-ou-path",

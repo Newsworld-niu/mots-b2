@@ -1,0 +1,795 @@
+{
+  "point": "passe-simple",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "-er动词含aller走-a型，三单-a、三复-èrent" },
+    { "id": "F-02", "by": "fable", "text": "二组-ir无-iss-、部分三组-ir与常规-re走-i型" },
+    { "id": "F-03", "by": "fable", "text": "-u型高频动词与devoir无长音符、falloir/pleuvoir" },
+    { "id": "F-04", "by": "fable", "text": "十大高频不规则与-in型venir/tenir族" },
+    { "id": "F-05", "by": "fable", "text": "-cer/-ger在a/â前写ç/ge，-èrent前不加" },
+    { "id": "F-06", "by": "fable", "text": "叙事主线与背景分工及有界时段天气可用简单过去" },
+    { "id": "F-07", "by": "fable", "text": "有界重复用简单过去vs无界习惯用未完成" },
+    { "id": "F-08", "by": "fable", "text": "状态动词有界义变sut/connut/eut peur/put" },
+    { "id": "F-09", "by": "fable", "text": "语体分工与复合过去时、直接引语内外切换" },
+    { "id": "F-10", "by": "fable", "text": "插入语主谓倒装：自带-t与-a补隔音-t-" },
+    { "id": "F-11", "by": "fable", "text": "fut/fit辨析与vint/vit/vécut/sut/suivit形近组" },
+    { "id": "F-12", "by": "fable", "text": "同形词vit、dit/finit/choisit与plut双源" },
+    { "id": "F-13", "by": "fable", "text": "eut读[y]、eurent读[yʁ]且拼写保留e" },
+    { "id": "F-14", "by": "fable", "text": "与过去分词词干不同的-endre/-erdre/-indre/-uire等" },
+    { "id": "F-15", "by": "fable", "text": "其余四人称词尾与nous/vous长音符" },
+    { "id": "F-16", "by": "fable", "text": "先过去时时间从句、à peine倒装与主句速成" },
+    { "id": "A-01", "by": "astra", "text": "词干近过去分词仅为线索并列mourir/faire等反例" },
+    { "id": "A-02", "by": "astra", "text": "补充s'asseoir/vaincre/suivre/coudre等族与残缺动词" },
+    { "id": "A-03", "by": "astra", "text": "tandis que与时间状语不单独决定体貌" },
+    { "id": "A-04", "by": "astra", "text": "叙事未完成过去时与历史现在时为合法替代" },
+    { "id": "A-05", "by": "astra", "text": "不写绝不用于口语，承认正式演说、讲故事与固定语" },
+    { "id": "A-06", "by": "astra", "text": "crut/crût、tut/tue、mut/mourut偏书面形近对" },
+    { "id": "A-07", "by": "astra", "text": "第一人称-ai与未完成过去时-ais拼读区分" },
+    { "id": "A-08", "by": "astra", "text": "三单长音符区分简单过去与虚拟式未完成过去时" },
+    { "id": "A-09", "by": "astra", "text": "先过去时与被动简单过去时及愈过去时的区分" },
+    { "id": "O-01", "by": "opus", "text": "明确must仅限高频三单三复与体貌判别，其余recognize" },
+    { "id": "O-02", "by": "opus", "text": "替换无排他语境的Il plut正误卡与两道旧题" },
+    { "id": "O-03", "by": "opus", "text": "选时态题须有并列简单过去时和锁定体貌的锚点" },
+    { "id": "O-04", "by": "opus", "text": "插入语误写撇号-t'il与-cer漏写ç高频错例" }
+  ],
+  "items": [
+    {
+      "id": "ps-er-a-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-er-a",
+      "claim": "所有 -er 动词（含 aller）简单过去时走 -a 型，高频掌握第三人称单数 -a 与复数 -èrent（不作 -arent）",
+      "cue": "所有以 -er 结尾的动词",
+      "examples": [
+        "Il parla longtemps devant l'assemblée.",
+        "Les navires quittèrent le port à l'aube.",
+        "Les deux frères allèrent s'installer à Prague."
+      ],
+      "drills": [
+        { "s": "En 1789, la Révolution bouleversa durablement la société française." },
+        { "s": "Au printemps 1924, les deux frères allèrent s'installer à Prague." },
+        { "s": "Avant de reprendre la route, les deux explorateurs parlarent longuement avec le chef du village, puis ils le remercièrent." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "passé simple des verbes en -er et d'aller", "status": "unchecked" }
+      ],
+      "from": ["F-01", "O-01"]
+    },
+    {
+      "id": "ps-ir-re-i-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-ir-re-i",
+      "claim": "二组 -ir（不加 -iss-）、部分三组 -ir（partir/sortir/dormir/ouvrir/offrir）与常规 -re 动词走 -i 型（-it / -irent）",
+      "cue": "不加 -iss-",
+      "examples": [
+        "Les délégués choisirent la seconde proposition.",
+        "Elle sortit sans prononcer un mot.",
+        "Les témoins répondirent aussitôt aux questions."
+      ],
+      "drills": [
+        { "s": "Après de longues discussions, les délégués choisirent la seconde proposition." },
+        { "s": "Il prit son manteau et sortit sans un mot." },
+        { "s": "Lorsque la cloche retentit, les enfants descendirent l'escalier en courant." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "passé simple en -i des deuxième et troisième groupes", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "ps-u-type-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-u-type",
+      "claim": "高频第三组动词（vouloir/pouvoir/savoir/croire/vivre/lire/recevoir/courir/devoir）及无人称 falloir/pleuvoir 走 -u 型（devoir → dut 无长音符）",
+      "cue": "一批高频第三组动词走 -u 型",
+      "examples": [
+        "Ils vécurent heureux dans ce village côtier.",
+        "L'héritier dut quitter l'université, car il fallut reprendre l'atelier."
+      ],
+      "drills": [
+        { "s": "À la mort de son père, le jeune héritier dut quitter l'université." },
+        { "s": "À la nouvelle du naufrage, il fallut mobiliser tous les bateaux du port." },
+        { "s": "Quand la tempête éclata, les marins ne surent plus quelle direction prendre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passé simple en -u et absence d'accent sur dut", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "ps-u-pp-clue-counterexamples",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ps-u-type",
+      "claim": "「词干近过去分词」仅作记忆线索而非通则，需记住 mourir、faire、écrire、voir、naître、perdre 等反例",
+      "cue": "仅为线索",
+      "examples": [
+        "Le navigateur mourut en mer, et son équipage perdit bientôt le cap."
+      ],
+      "drills": [
+        { "s": "Bien que son participe passé soit « mort », le verbe mourir fait à la troisième personne du singulier du passé simple : il mourut." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "rapports et divergences entre participe passé et passé simple", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "ps-u-vivre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-u-type",
+      "claim": "避免按 -er 或 -i 词尾错误类推 -u 型动词（如 *ils vivèrent、*il voulit）",
+      "cue": "词干随过去分词 vécu",
+      "examples": [
+        "Ils vécurent heureux dans ce village côtier."
+      ],
+      "wrong": [
+        "Ils vivèrent heureux et eurent beaucoup d'enfants."
+      ],
+      "drills": [
+        { "s": "Ils vécurent heureux et eurent beaucoup d'enfants." },
+        { "s": "En entendant cette accusation, le témoin voulit protester, mais le juge l'interrompit aussitôt." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "conjugaison de vivre et vouloir au passé simple", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "ps-core-irreg-top",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-core-irreg",
+      "claim": "高频不规则动词（être/avoir/faire/voir/prendre/mettre/naître/mourir）与 -in 型 venir/tenir 族在书面叙事中须主动掌握第三人称",
+      "cue": "书面叙事中出现频率最高的不规则简单过去时",
+      "examples": [
+        "Victor Hugo naquit à Besançon en 1802.",
+        "Les soldats vinrent se placer devant la porte.",
+        "En 1871, ces mesures prirent effet dans tout le pays."
+      ],
+      "drills": [
+        { "s": "Victor Hugo naquit à Besançon en 1802." },
+        { "s": "Les soldats vinrent se placer devant la porte." },
+        { "s": "En quelques années, ce petit port de pêche devint une grande ville marchande." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passés simples irréguliers fréquents et série en -in", "status": "unchecked" }
+      ],
+      "from": ["F-04", "O-01"]
+    },
+    {
+      "id": "ps-extra-families-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-core-irreg",
+      "claim": "叙事常用动词族 s'asseoir → s'assit、suivre → suivit、conclure → conclut、résoudre → résolut、rire → rit 的第三人称识别",
+      "cue": "未归入上表的动词族",
+      "examples": [
+        "L'invité s'assit près de la fenêtre, suivit le débat et conclut son propos d'un geste calme."
+      ],
+      "drills": [
+        { "s": "Après le salut, le musicien s'assit devant le clavier et commença son récital." },
+        { "s": "Le détective suivit discrètement le suspect jusqu'au quai et nota le numéro du bateau." },
+        { "s": "Après une longue délibération, le jury conclut à l'innocence de l'accusé et leva la séance." },
+        { "s": "En une seule nuit, la mathématicienne résolut l'équation et envoya son mémoire à l'Académie." },
+        { "s": "À cette réplique inattendue, le public rit de bon cœur puis applaudit longuement." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "passé simple de s'asseoir, suivre, conclure, résoudre, rire", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "ps-rare-families-defective-recog",
+      "kind": "blocker",
+      "strength": "recognize",
+      "rule": "ps-core-irreg",
+      "claim": "较罕见族（vaincre → vainquit、acquérir → acquit、coudre → cousit）及残缺动词（falloir/pleuvoir 仅三单，clore/traire 无常用简单过去时）须读到能认",
+      "cue": "以上较罕见族属读到能认",
+      "examples": [
+        "Malgré l'hiver rigoureux, la garnison vainquit le siège et acquit le respect de toute la région."
+      ],
+      "drills": [
+        { "s": "Malgré le siège prolongé, la cité vainquit ses assaillants et acquit une renommée durable." },
+        { "s": "Parmi ces verbes, lequel est défectif et n'a pas de passé simple usuel en français moderne : clore ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "verbes défectifs et passés simples peu usuels", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "ps-cer-ger-ortho",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-cer-ger",
+      "claim": "-cer / -ger 动词在 a / â 前写 ç / ge，在第三人称复数 -èrent 前不加 ç 或 e",
+      "cue": "以 a / â 开头的词尾前",
+      "examples": [
+        "Le concert commença aussitôt après les applaudissements.",
+        "Autour du feu, les voyageurs partagèrent leur pain."
+      ],
+      "drills": [
+        { "s": "Dès le signal du départ, la nageuse plongea dans le bassin et prit la tête de la course." },
+        { "s": "Autour du feu, les voyageurs partagèrent le peu de pain qui leur restait." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "orthographe des verbes en -cer et -ger au passé simple", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "ps-cer-ger-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-cer-ger",
+      "claim": "-cer 动词在词尾 -a 前漏写软音符 ç（如 *commenca）属于正字法错误",
+      "cue": "把 c 写作 ç 以保持软音",
+      "examples": [
+        "Le concert commença aussitôt après les applaudissements."
+      ],
+      "wrong": [
+        "Le concert commenca aussitôt après les applaudissements."
+      ],
+      "drills": [
+        { "s": "À la fin du discours, l'orchestre commenca l'hymne national et le public se leva." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "cédille dans les verbes en -cer", "status": "unchecked" }
+      ],
+      "from": ["F-05", "O-04"]
+    },
+    {
+      "id": "ps-vs-imp-aspect",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-vs-imparfait",
+      "claim": "简单过去时与未完成过去时按有界完整 vs 持续无界体貌分工：突发事件、有界时段（含天气与历史持续时长）用简单过去时，进行中背景用未完成过去时；tandis que 不单独决定体貌",
+      "cue": "有明确起止或时长边界的时段",
+      "examples": [
+        "Il pleuvait depuis deux heures quand le messager arriva au village.",
+        "Pendant deux heures, il plut sans relâche, puis le ciel s'éclaircit.",
+        "La foule attendait en silence lorsque l'horloge sonna minuit."
+      ],
+      "drills": [
+        { "s": "Pendant deux heures, il plut sans relâche, puis le ciel s'éclaircit." },
+        { "s": "La guerre dura quatre ans, puis la paix revint peu à peu sur toute la province." },
+        { "s": "Les musiciens jouaient une valse depuis dix minutes quand, tout à coup, un inconnu entra dans la salle de bal." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "opposition aspectuelle passé simple / imparfait et durée bornée", "status": "unchecked" }
+      ],
+      "from": ["F-06", "A-03", "O-03"],
+      "cross": {
+        "topic": "recit-passe-simple",
+        "owner": { "point": "passe-simple", "rule": "ps-vs-imparfait" },
+        "peers": [
+          { "point": "pc-imparfait", "rule": "recit-passe-simple" }
+        ]
+      }
+    },
+    {
+      "id": "ps-vs-imp-repetition",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ps-vs-imparfait",
+      "claim": "有明确次数的有界重复（frappa trois fois）用简单过去时，无界过去习惯（chaque soir, frappait）用未完成过去时",
+      "cue": "有明确次数的有界重复",
+      "examples": [
+        "Ce soir-là, il frappa trois fois à la porte, alors que chaque soir il frappait d'un coup léger."
+      ],
+      "drills": [
+        { "s": "Ce soir-là, le visiteur frappait trois fois à la porte, puis il disparut dans la ruelle." },
+        { "s": "Chaque soir, le gardien allumait la lanterne du phare, mais ce soir-là un orage l'en empêcha." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "itération bornée au passé simple vs habitude à l'imparfait", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "ps-vs-imp-state-shift",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ps-vs-imparfait",
+      "claim": "状态动词入简单过去时产生有界义变：sut「得知」、connut「结识」、eut peur「吓了一跳」、voulut「起意」、put「设法做到」",
+      "cue": "状态动词入简单过去时常发生有界义变",
+      "examples": [
+        "En lisant ce télégramme, il sut la vérité et put prévenir sa famille à temps."
+      ],
+      "drills": [
+        { "s": "En ouvrant le télégramme, la comtesse sut aussitôt la vérité et quitta le bal sans un mot." },
+        { "s": "À la vue de l'ombre derrière le rideau, l'enfant eut peur et recula vers la porte." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "effets de sens inchoatifs et résultatifs des verbes d'état au passé simple", "status": "unchecked" }
+      ],
+      "from": ["F-08"],
+      "cross": {
+        "topic": "state-verb-bounded-shift",
+        "owner": { "point": "pc-imparfait", "rule": "state-verb-shift" },
+        "peers": [
+          { "point": "passe-simple", "rule": "ps-vs-imparfait" }
+        ]
+      }
+    },
+    {
+      "id": "ps-vs-imp-stylistic-alt-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ps-vs-imparfait",
+      "claim": "叙事未完成过去时（imparfait narratif）与历史现在时（présent historique）是简单过去时的合法文体替代",
+      "cue": "合法文体替代",
+      "examples": [
+        "Le 14 juillet 1789, la foule prenait la Bastille : une page nouvelle s'ouvrait."
+      ],
+      "drills": [
+        { "s": "Le 14 juillet 1789, la foule prenait la Bastille : une nouvelle ère commençait." },
+        { "s": "Dans « En 1830, Hugo publie Hernani et déclenche la bataille romantique », l'auteur remplace le passé simple par le présent historique." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "imparfait narratif et présent historique en concurrence avec le passé simple", "status": "unchecked" }
+      ],
+      "from": ["A-04"],
+      "cross": {
+        "topic": "imparfait-narratif",
+        "owner": { "point": "pc-imparfait", "rule": "imp-narratif" },
+        "peers": [
+          { "point": "imparfait", "rule": "imp-stylistic-uses" },
+          { "point": "passe-simple", "rule": "ps-vs-imparfait" }
+        ]
+      }
+    },
+    {
+      "id": "ps-vs-imp-bg-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-vs-imparfait",
+      "claim": "depuis 锁定正在持续的背景被简单过去时打断时，背景动词不可误用简单过去时",
+      "cue": "持续进行的背景状态",
+      "examples": [
+        "Il pleuvait depuis deux heures quand le messager arriva au village."
+      ],
+      "wrong": [
+        "Il plut depuis deux heures quand le messager arriva au village."
+      ],
+      "drills": [
+        { "s": "Il faisait presque nuit et la forêt fut plongée dans le silence depuis des heures quand un cri retentit derrière les arbres." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "imparfait d'arrière-plan avec depuis devant un événement au passé simple", "status": "unchecked" }
+      ],
+      "from": ["F-06", "O-02"]
+    },
+    {
+      "id": "ps-register-pc-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ps-register-incise",
+      "claim": "日常对话、现代书信与多数新闻简讯推荐用复合过去时而非简单过去时；简单过去时主要用于文学与历史叙事",
+      "cue": "推荐用复合过去时",
+      "examples": [
+        "« J'ai enfin retrouvé la clé », s'écria-t-il en ouvrant le tiroir."
+      ],
+      "drills": [
+        { "s": "Dans un courriel familier adressé à un ami, pour raconter son week-end, on emploie le passé composé plutôt que le passé simple." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "répartition stylistique entre passé simple et passé composé", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "ps-incise-inversion",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ps-register-incise",
+      "claim": "直接引语内外自然切换时态；插入语倒装须区分词尾自带 -t（dit-il、répondit-elle）与 -a 结尾补隔音 -t-（demanda-t-elle、annonça-t-il）",
+      "cue": "区分词尾自带 -t",
+      "examples": [
+        "« J'ai enfin retrouvé la clé », s'écria-t-il en ouvrant le tiroir.",
+        "« Nous partirons à l'aube », répondit-elle sans lever les yeux."
+      ],
+      "drills": [
+        { "s": "« J'ai enfin terminé le dossier », annonça-t-il en refermant le classeur." },
+        { "s": "« Nous partirons à l'aube », répondit-elle en refermant son carnet." },
+        { "s": "« Qui va là ? » demanda-t-elle en approchant sa lampe de la grille." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "incise au passé simple et t euphonique", "status": "unchecked" }
+      ],
+      "from": ["F-09", "F-10"],
+      "cross": {
+        "topic": "incise-inversion-passe-simple",
+        "owner": { "point": "registre-inversion", "rule": "ri-incise-inversion" },
+        "peers": [
+          { "point": "passe-simple", "rule": "ps-register-incise" }
+        ]
+      }
+    },
+    {
+      "id": "ps-incise-apostrophe-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-register-incise",
+      "claim": "插入语隔音字母 -t- 两侧均为连字符，不可误写为撇号（如 *s'écria-t'il）",
+      "cue": "连字符不可误写撇号",
+      "examples": [
+        "« J'ai enfin retrouvé la clé », s'écria-t-il en ouvrant le tiroir."
+      ],
+      "wrong": [
+        "« Partons aussitôt ! » s'écria-t'il en saisissant son manteau."
+      ],
+      "drills": [
+        { "s": "« Partons aussitôt ! » s'écria-t'il en saisissant sa valise." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "trait d'union et t euphonique dans les incises", "status": "unchecked" }
+      ],
+      "from": ["F-10", "O-04"]
+    },
+    {
+      "id": "ps-oral-idioms-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ps-register-incise",
+      "claim": "简单过去时也偶见于正式讲演、口头讲故事及高频固定语（il fut un temps、ce fut un plaisir / un honneur）",
+      "cue": "正式讲演或口头讲故事",
+      "examples": [
+        "Ce fut un véritable honneur de travailler à vos côtés ; il fut un temps où cette maison accueillait toute la ville."
+      ],
+      "drills": [
+        { "s": "Dans un discours officiel ou un conte raconté à haute voix, « Ce fut un tournant décisif pour la République » reste naturel au passé simple." },
+        { "s": "Dans la formule courante « Il fut un temps où ce village comptait trois écoles », le verbe être est au passé simple." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "emplois oraux soutenus et locutions figées au passé simple", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "ps-fut-fit-pairs",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ps-fut-vs-fit",
+      "claim": "辨清 fut / furent（être，接表语/被动）与 fit / firent（faire，接宾语/不定式），以及 vint / vit / vécut、sut / suivit 等高频形近组",
+      "cue": "高频形近词",
+      "examples": [
+        "En 1889, la tour Eiffel fut inaugurée à Paris.",
+        "Le roi fit construire un nouveau pont de pierre.",
+        "Le messager vint au port, vit le navire partir et suivit la côte à cheval."
+      ],
+      "drills": [
+        { "s": "Le roi fit construire un nouveau château." },
+        { "s": "Au détour de la route, le cavalier vint enfin le clocher du village et accéléra le pas." },
+        { "s": "L'explorateur suivit la piste tracée dans la neige et découvrit le campement avant la nuit." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "paronymes au passé simple : fut/fit, vint/vit, sut/suivit", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "ps-fut-fit-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-fut-vs-fit",
+      "claim": "接表语或构成被动语态时不可把 être 的 fut 误写为 faire 的 fit",
+      "cue": "接表语、被动过去分词",
+      "examples": [
+        "En 1889, la tour Eiffel fut inaugurée à Paris."
+      ],
+      "wrong": [
+        "Victor Hugo fit un immense écrivain."
+      ],
+      "drills": [
+        { "s": "Le décret parut le lundi, et cette décision fit vivement critiquée par l'opposition dès le lendemain." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "confusion entre fut et fit", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "ps-rare-paronyms-recog",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ps-fut-vs-fit",
+      "claim": "偏书面形近对 crut（croire）vs crût（croître 带长音符）、tut（taire）vs tue（tuer）、mut（mouvoir）vs mourut（mourir）须读到能认",
+      "cue": "偏书面形近对需读到能认",
+      "examples": [
+        "Le fleuve crût durant la nuit, mais personne ne crut à une inondation et le témoin tut ses craintes."
+      ],
+      "drills": [
+        { "s": "Dans « Le fleuve crût brusquement après l'orage, et les digues cédèrent », l'accent circonflexe distingue croître de croire." },
+        { "s": "Dans « Par prudence, le témoin tut ce qu'il avait entendu et quitta la salle », la forme vient du verbe taire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accents distinctifs et homographes rares : crût/crut, tut, mut", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "ps-homographs-core",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ps-homographs",
+      "claim": "结合语境分辨同形词 il vit（voir 简过 vs vivre 现时）、il dit/finit/choisit（简过与现时同形）及 il plut（pleuvoir vs plaire）",
+      "cue": "三组高频同形词",
+      "examples": [
+        "En ouvrant les volets, il vit les toits couverts de neige.",
+        "Ce spectacle plut vivement au public, mais il plut sans arrêt toute la soirée.",
+        "Il choisit un livre et sortit aussitôt de la librairie."
+      ],
+      "drills": [
+        { "s": "Dans « En ouvrant les volets, il vit les toits couverts de neige », la forme « vit » vient du verbe voir." },
+        { "s": "Dans « En 1905, le physicien finit ses calculs et publia son article », la forme « finit » est au passé simple." },
+        { "s": "Dans « Cette pièce de théâtre plut immédiatement au public qui l'applaudit », la forme « plut » vient du verbe plaire." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "homographies entre présent et passé simple", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "ps-homographs-ai-ais",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ps-homographs",
+      "claim": "第一人称单数 -er 动词简单过去时 -ai（je parlai）与未完成过去时 -ais（je parlais）差一字母 s，须依体貌严格区分",
+      "cue": "第一人称单数 -er 动词的简单过去时词尾",
+      "examples": [
+        "Tandis que je marchais le long du quai, j'aperçus son visage et je l'appelai aussitôt."
+      ],
+      "drills": [
+        { "s": "Ce matin-là, tandis que je marchais sur le quai, j'aperçus son visage et je l'appelais aussitôt." },
+        { "s": "Dans « Alors que je lisais au salon, j'entendis un cri et je me levai », la forme « levai » est au passé simple." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "distinction entre -ai au passé simple et -ais à l'imparfait", "status": "unchecked" }
+      ],
+      "from": ["A-07"]
+    },
+    {
+      "id": "ps-eut-pron-rule",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ps-eut-pron",
+      "claim": "avoir 简单过去时读音特殊：il/elle eut 读 [y]，ils/elles eurent 读 [yʁ]，不按常规 eu 读 [ø]",
+      "cue": "读作 [y]",
+      "examples": [
+        "Ce roman eut un immense succès dès sa parution.",
+        "Les voyageurs eurent beaucoup de mal à franchir le col."
+      ],
+      "drills": [
+        { "s": "Dans « Ce roman eut beaucoup de succès dès sa parution », la forme « eut » se prononce /y/." },
+        { "s": "Dans « Les négociateurs eurent beaucoup de mal à trouver un accord », la forme « eurent » se prononce /yʁ/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "prononciation particulière de eu / eut / eurent", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "ps-eut-spell-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ps-eut-pron",
+      "claim": "尽管读 [y]，拼写仍须保留字母 e，不可漏写成 *ut",
+      "cue": "拼写时切记保留字母 e",
+      "examples": [
+        "Ce roman eut un immense succès dès sa parution."
+      ],
+      "wrong": [
+        "ut"
+      ],
+      "drills": [
+        { "s": "À la lecture du télégramme, la directrice ut aussitôt l'idée d'appeler le préfet, puis elle reposa la feuille sur son bureau." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "orthographe du passé simple d'avoir", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "ps-stem-diff-families",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ps-stem-diff-pp",
+      "claim": "-endre/-ondre/-erdre 与 -ompre 走 -i 型（perdu → perdit、rompu → rompit）；-indre 用 -ignit；-uire 用 -uisit；ouvrir/offrir/écrire 亦不随过去分词变位",
+      "cue": "简单过去时与过去分词差异明显",
+      "examples": [
+        "En 1888, Van Gogh peignit plusieurs toiles en Provence.",
+        "Le guide conduisit le groupe jusqu'au refuge avant la nuit."
+      ],
+      "drills": [
+        { "s": "En 1888, Van Gogh peignit plusieurs toiles célèbres en Provence." },
+        { "s": "En 1815, l'empereur perdit définitivement le pouvoir." },
+        { "s": "D'un geste sec, le diplomate rompit le silence et prit la parole devant l'assemblée." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La conjugaison pour tous", "topic": "verbes dont le radical du passé simple diffère du participe passé", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "ps-other-persons-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ps-other-persons",
+      "claim": "非第三人称简单过去时：je/tu 在 -i/-u/-in 型以 -s 结尾，nous/vous 四套词尾均带长音符",
+      "cue": "其他四个人称",
+      "examples": [
+        "Au petit matin, nous traversâmes la rivière en barque.",
+        "Je choisis alors de partir sans me retourner."
+      ],
+      "drills": [
+        { "s": "Au petit matin, nous traversâmes la rivière sur un vieux bac en bois." },
+        { "s": "Dans un récit à la deuxième personne du pluriel, « Vous comprîtes alors le sens de ce message » porte un accent circonflexe sur la voyelle « i »." },
+        { "s": "Dans des mémoires à la première personne, « Je pris mon chapeau et sortis sans répondre » porte un -s final." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "désinences de toutes les personnes au passé simple et accent circonflexe sur nous/vous", "status": "unchecked" }
+      ],
+      "from": ["F-15", "O-01"]
+    },
+    {
+      "id": "ps-circumflex-vs-subj-imp-recog",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ps-other-persons",
+      "claim": "第三人称单数无长音符（parla/dut/fut/eut/vint）为简单过去时，带长音符（parlât/dût/fût/eût/vînt）为虚拟式未完成过去时",
+      "cue": "长音符在第三人称单数上的区分作用",
+      "examples": [
+        "Le roi voulut qu'il parlât et qu'il fût entendu sans délai."
+      ],
+      "drills": [
+        { "s": "Dans « Le juge exigea que le témoin fût convoqué sur-le-champ », l'accent circonflexe signale le subjonctif imparfait." },
+        { "s": "Le roi ordonna qu'il parlât devant toute la cour avant le jugement." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "accent circonflexe distinguant la 3e personne du subjonctif imparfait du passé simple", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    },
+    {
+      "id": "ps-pa-time-clauses-recog",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ps-passe-anterieur",
+      "claim": "文学先过去时（eut / fut + 过去分词）用于 dès que / aussitôt que / quand / lorsque / après que 从句表达紧接于简单过去时主句之前的完成动作",
+      "cue": "紧接于简单过去时主句之前完成的动作",
+      "examples": [
+        "Dès qu'il eut fini sa lettre, il se leva.",
+        "Aussitôt qu'elle fut entrée dans la pièce, les conversations cessèrent."
+      ],
+      "drills": [
+        { "s": "Dès qu'il eut fini, il sortit." },
+        { "s": "Aussitôt qu'elle fut entrée dans la pièce, toutes les conversations cessèrent." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passé antérieur dans les subordonnées temporelles", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "passe-anterieur-literary",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" },
+          { "point": "passe-simple", "rule": "ps-passe-anterieur" }
+        ]
+      }
+    },
+    {
+      "id": "ps-pa-a-peine-recog",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ps-passe-anterieur",
+      "claim": "句首 À peine 后接先过去时主谓倒装（À peine eut-il franchi…）再由 que 引出紧接主句",
+      "cue": "句首 À peine 接先过去时主谓倒装",
+      "examples": [
+        "À peine eut-il franchi la porte que l'orage éclata."
+      ],
+      "drills": [
+        { "s": "À peine eut-il franchi le seuil que l'orage éclata sur le vallon." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "corrélation à peine ... que avec inversion au passé antérieur", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "a-peine-passe-anterieur",
+        "owner": { "point": "passe-simple", "rule": "ps-passe-anterieur" },
+        "peers": [
+          { "point": "registre-inversion", "rule": "ri-literary-tense-a-peine" }
+        ]
+      }
+    },
+    {
+      "id": "ps-pa-main-rapid-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ps-passe-anterieur",
+      "claim": "先过去时用于独立主句并配 en un instant、bientôt、vite 等副词时，强调动作迅速彻底完成",
+      "cue": "强调动作迅速彻底完成",
+      "examples": [
+        "En un instant, le voyageur eut vidé sa tasse et reprit son bâton."
+      ],
+      "drills": [
+        { "s": "En un instant, le voyageur eut vidé son verre et reprit son manteau." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passé antérieur en proposition indépendante marquant la rapidité", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "ps-pa-vs-passive-pqp-recog",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ps-passe-anterieur",
+      "claim": "辨清先过去时（不及物 fut arrivée）与及物被动简单过去时（fut envoyée），以及与表背景先时的愈过去时（avait gelé）的分工",
+      "cue": "把先过去时与两类结构分开",
+      "examples": [
+        "La dépêche fut envoyée à minuit, mais l'estafette fut arrivée avant l'aube."
+      ],
+      "drills": [
+        { "s": "Dans « La lettre fut envoyée à midi, puis l'estafette fut arrivée avant le soir », « fut envoyée » est un passé simple passif." },
+        { "s": "Dans « L'hiver avait gelé les routes depuis des semaines ; dès que le soleil eut fondu la neige, les chars partirent », la forme « avait gelé » exprime une antériorité d'arrière-plan au plus-que-parfait." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "distinction entre passé antérieur, passé simple passif et plus-que-parfait", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "passe-simple 中 must 强度的具体适用边界",
+      "positions": {
+        "fable": "保持 must「主动掌握」的全局定义，在本点落脚于书面叙事高频第三人称词形与体貌/语境辨析。",
+        "astra": "支持将非第三人称、残缺动词、偏书面形近对与先过去时全部归为 recognize。",
+        "opus": "同意不改全局定义，键入题仅限高频第三人称，其余人称与先过去时均用辨认题。"
+      },
+      "ruling": "保持 must 全局定义不变，将本点 must 界定为「书面叙事高频第三人称词形与有界/无界体貌及同形词判别」，其余人称、罕见词族、叙事替代时态与先过去时均定为 recognize。",
+      "reason": "贴合 B2 阶段阅读与有限叙事输出实际，避免强迫学习者主动拼写罕见一二人称或先过去时。",
+      "items": ["ps-er-a-endings", "ps-core-irreg-top", "ps-other-persons-recog"],
+      "candidates": ["F-01", "F-04", "F-15", "O-01"]
+    },
+    {
+      "id": "D2",
+      "topic": "preferred 条目计数说明（实际 1 条，不凑数拆条）",
+      "positions": {
+        "fable": "本点在语体上只有「日常对话/现代书信优先用复合过去时」属于典型倾向性规范，其余多为明确词形正误或阅读辨认。",
+        "astra": "同意不应为了凑满 3 条 preferred 而强行把硬性体貌/词形规则降级或拆条。",
+        "opus": "按方案规范在 decisions 如实记录 preferred=1 的原因。"
+      },
+      "ruling": "保留 1 条真实 preferred（ps-register-pc-pref），不人为抬级、降级或凑数拆条。",
+      "reason": "简单过去时的核心难点在于词形辨认、体貌界限与语体识别，仅日常语体优先复合过去时属于典型倾向性建议。",
+      "items": ["ps-register-pc-pref"],
+      "candidates": ["F-09"]
+    },
+    {
+      "id": "D3",
+      "topic": "废除「天气/状态均归未完成」并重构争议正误卡与两道旧题",
+      "positions": {
+        "fable": "用有界时段（Il plut pendant deux heures）纠正正误卡对天气动词的误判。",
+        "astra": "指出 tandis que 与单独时间状语不能独立锁定未完成，1kjjof9 与 1200f5h 须补足排他持续锚点。",
+        "opus": "要求同步更新正误卡、讲义与两道旧题，并配独立正反例回归测试。"
+      },
+      "ruling": "将正误卡改为 depuis deux heures 排他背景语境，重写 1kjjof9 与 1200f5h 加入 depuis 锚点，并新增有界天气与有界重复正反例题。",
+      "reason": "消除讲义与同点 ps-homographs 例句（il plut sans arrêt toute la soirée）之间的自相矛盾。",
+      "items": ["ps-vs-imp-aspect", "ps-vs-imp-bg-err"],
+      "candidates": ["F-06", "A-03", "O-02", "O-03"]
+    }
+  ]
+}

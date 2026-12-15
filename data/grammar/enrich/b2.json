@@ -6881,6 +6881,7 @@
       ]
     },
     "relatifs-composes": {
+      "related": ["verbes-prep","mise-en-relief","interrogation","y-en","lieu","infinitif"],
       "format": "tiered",
       "category": "pronoun",
       "intro": "当关系代词前面出现介词（avec、pour、sur、dans、à、de…），或者从句没有具体名词作先行词时，就需要复合关系代词与中性结构。核心层先掌握介词 + lequel 系列（含性数与并列先行词）、à / de 的强制缩合（auquel / duquel）、含 de 介词短语与「介词 + 名词 + de」改用 duquel，以及无先行词的 ce qui / ce que / ce dont / ce + 介词 + quoi；进阶层区分人与物的介词搭配及动物边界、parmi / entre 的复数与集合名词用法（含旧式 entre qui）、逗号后复指整句（ce qui、直接介词 + quoi 与文学 chose que）、quelque chose / rien 与 quoi（附古典名词 + quoi 辨认）、d'où / par où / jusqu'où / là où，以及 où 与介词 + lequel 的具体方位和固定搭配；细节层补充间接疑问介词 + quoi 与 ce qui 边界、chez qui / chez lequel、书面公文作主语的 lequel 与 auquel cas、复合关系从句名词主语倒装，以及否定与排他先行词的语式边界辨认。",
@@ -9376,15 +9377,15 @@
     "participe-present": {
       "format": "tiered",
       "category": "tense",
-      "intro": "以 -ant 结尾的形式在法语里有三种主要身份：作动词用的现在分词（不随名词做性数配合）、作形容词用的形容词性分词（随名词性数配合）以及带 en 的副动词。先掌握核心层：现在分词的构成与高频不规则、代替 qui 从句与表原因、与形容词性分词的核心判据，以及表示先完成的复合分词；进阶层展开三类高频拼写差异词对、与副动词的区分、书面独立分词从句、口语改写策略以及招聘与公文句式；细节层补充固化为介词/名词的 -ant 词，以及现在分词与复合分词中的否定和代词语序。",
-      "motto": "作动词用不随名词配合，表性质作形容词须配合；分清 -cant/-gant/-ent，先完成用 ayant/étant",
+      "intro": "以 -ant 结尾的形式在法语里有三种主要身份：作动词用的现在分词（不随名词做性数配合）、作形容词用的动形容词（随名词性数配合）以及带 en 的副动词。先掌握核心层：现在分词的构成与高频不规则、定语与状语核心用法、与动形容词的联合判据，以及主动/代动/被动复合分词；进阶层展开逻辑主语与感知动词、拼写差异词对与不变反例、与副动词对照、书面独立分词从句、否定代词语序、口语改写及招聘公文句式；细节层补充固化为介词/名词的 -ant 词、书信边界与施事非发出者的动形容词辨认。",
+      "motto": "动词性分词不配合，动形容词随名词配；分清拼写对与主语，先完成用 ayant/étant",
       "decide": [
-        "先查高频不规则与无人称 / 残缺动词 → être → étant、avoir → ayant、savoir → sachant（不按 nous 推导）；无人称动词 pleuvoir → pleuvant，falloir 无现在分词；其余常用动词取直陈式现在时 nous 词干 + -ant（-ger / -cer 保持软音写 -geant / -çant）",
-        "前面有没有 en，且动作由主句主语发出？ → 有：构成副动词（en + 现在分词，主语锁定为主句主语）；修饰句中别的名词、句首表单纯原因或带独立主语时，不加 en",
-        "动作是否在主句之前已经完成？ → 是：用复合分词（ayant / étant / s'étant + 过去分词；助动词分工与配合规则同复合过去时）",
-        "分词前面有没有自己独立的主语（与主句主语不同）？ → 有：书面独立分词从句（自带主语 + 现在分词 / 复合分词 / 过去分词；独立过去分词与自带主语配合）",
-        "判断它是动词（现在分词）还是形容词（形容词性分词）？ → 带动词宾语、后置动作状语、否定（ne … pas）或宾语/自反代词 → 现在分词，不随名词做性数配合；单表性质、可加 très 或作表语 → 形容词性分词，随名词性数配合（留意最常见、最常考的三类拼写差异词对：-quant/-cant、-guant/-gant、-ant/-ent）",
-        "看语体场合 → 招聘广告、公文与正式信函常用现在分词或复合分词压缩表达；日常口语一般改用 qui + 变位动词或 comme / parce que 完整从句，不与现在分词混用"
+        "先查高频不规则与无人称 / 残缺动词 → être → étant、avoir → ayant、savoir → sachant（不按 nous 推导）；无人称动词 pleuvoir → pleuvant，falloir / faillir / clore 等残缺动词无常用现在分词；其余常用动词取直陈式现在时 nous 词干 + -ant（-ger / -cer 保持软音写 -geant / -çant）",
+        "前面有没有 en，且动作由主句主语发出？ → 若 en 表方式或同时且主语与主句一致，构成副动词；若 en 代指 de + 名词则是副代词 en + 现在分词；修饰句中宾语名词、句首单纯原因或带独立主语时不加 en（主语相同表同时/原因时，带与不带 en 有时皆合法，侧重点不同）",
+        "动作是否在主句之前已经完成？ → 是：用复合分词（主动 ayant / étant、代动 s'étant、被动 ayant été + 过去分词；助动词自身不配合，内部过去分词按复合过去时规则配合）",
+        "分词前面有没有独立主语（与主句主语不同）？ → 有：书面独立分词从句（自带主语 + 现在分词 / 复合分词 / 过去分词；独立过去分词既可表及物被动完成，也可表 être 类动词主动完成，须与自带主语配合）；无独立主语时逻辑主语须归属主句主语，避免悬垂错配",
+        "判断它是动词性分词还是动形容词？ → 联合核查：带直宾、否定（ne … pas）、宾语/自反代词或动作性补语 → 动词性现在分词，不配合；单表持久性质、可加 très 或作系动词表语 → 动形容词，随名词性数配合（不能仅凭「带状语」单条定性；留意三类拼写差异、不规则对及不变拼写反例）",
+        "再查固化词类与语体 → 固化介词（concernant / pendant）、固化名词（étudiant / ayants droit）按当前词类处理；招聘与公函推荐用分词压缩，日常口语推荐改回 qui 或 comme / parce que 从句，切勿混搭"
       ],
       "walk": {
         "s": "N'ayant pas obtenu de réponse satisfaisante, les riverains résidant près de la gare ont envoyé une lettre très convaincante à la mairie.",
@@ -9396,19 +9397,19 @@
           ],
           [
             "satisfaisante 为什么要加阴性词尾 -e？",
-            "修饰阴性单数名词 réponse，后面不带宾语或状语，单表性质「令人满意的」，是形容词性分词 → 配合为 satisfaisante"
+            "修饰阴性单数名词 réponse，后面不带宾语或动作补语，单表性质「令人满意的」，是动形容词 → 配合为 satisfaisante"
           ],
           [
             "résidant 修饰复数名词 les riverains，为什么不加 -s？",
-            "后面带有地点状语 près de la gare，相当于定语从句 qui résident près de la gare，属于作动词用的现在分词 → 不随名词做性数配合"
+            "résidant près de la gare 表示「住在车站附近」的动作状态（相当于 qui résident près de la gare），并非持久性状形容词，属于动词性现在分词 → 不随名词做性数配合"
           ],
           [
             "convaincante 为什么拼作 -cant 而不是 -quant，还要加 -e？",
-            "前面有程度副词 très，用来说明 une lettre 的性质，是形容词性分词；convaincre 的形容词性分词拼作 convaincant，并与阴性单数 lettre 配合 → convaincante"
+            "前面有程度副词 très，用来说明 une lettre 的性质，是动形容词；convaincre 的动形容词拼作 convaincant，并与阴性单数 lettre 配合 → convaincante"
           ],
           [
             "如果换成日常口语，这句话一般怎么说？",
-            "口语里很少连用分词，通常会改回从句：Comme ils n'ont pas obtenu de réponse satisfaisante, les riverains qui résident（口语常说 habitent）près de la gare ont envoyé…"
+            "日常口语推荐改回从句：Comme ils n'ont pas obtenu de réponse satisfaisante, les riverains qui résident（口语常说 habitent）près de la gare ont envoyé…"
           ]
         ]
       },
@@ -9417,8 +9418,8 @@
           "id": "ppres-formation",
           "tier": "core",
           "group": "构成、身份与复合分词",
-          "h": "构成：三高频不规则、无人称与常规 nous 词干 + -ant",
-          "text": "先记三个不按 nous 词干推导的高频不规则动词：être → {v:étant}、avoir → {v:ayant}、savoir → {v:sachant}（作现在分词时不写成 *savant）。再留意两个无人称 / 残缺动词：pleuvoir → {v:pleuvant}，而 falloir 没有现在分词形式。其余常用动词取直陈式现在时 nous 形式去掉 -ons 后加 -{v:ant}（如 nous choisissons → choisissant、nous prenons → prenant）；-ger、-cer 动词在 a 前保留软音，写成 mange{v:ant}、commenç{v:ant}（与「副动词」构成口径一致）。",
+          "h": "构成：词干、不规则、-cer/-ger 与残缺动词",
+          "text": "先记三个不按 nous 词干推导的高频不规则动词：être → {v:étant}、avoir → {v:ayant}、savoir → {v:sachant}（作现在分词时不写成 *savant）。其余常用动词取直陈式现在时 nous 形式去掉 -ons 后加 -{v:ant}（如 nous choisissons → choisissant、nous prenons → prenant）；-ger、-cer 动词在 a 前保留软音，写成 mange{v:ant}、commenç{v:ant}（与「副动词」构成口径一致）。再留意无人称与残缺动词：pleuvoir → {v:pleuvant}（既可表下雨，也可转义表「纷纷落下」），而 falloir、faillir、clore 等残缺动词在现代法语中没有常用现在分词形式，读到能认。",
           "formula": [
             "三高频不规则：être → {v:étant} · avoir → {v:ayant} · savoir → {v:sachant}",
             "其余常用动词：nous 现在时词干 + -{v:ant}（-ger → -geant · -cer → -çant）"
@@ -9438,6 +9439,16 @@
               "Les candidats choisiss{v:ant} cette option passent un oral.",
               "选择这一方向的考生要参加口试。",
               "第二组动词取 nous choisissons 词干加 -ant"
+            ],
+            [
+              "Les voyageurs mange{v:ant} sur le quai attendent la correspondance.",
+              "在站台上吃东西的旅客正在等换乘列车。",
+              "-ger 动词在 a 前保留 e 保持软音 → mangeant"
+            ],
+            [
+              "Les critiques {v:pleuvant} sur ce projet, le comité a revu sa copie.",
+              "对该项目的批评纷纷袭来，委员会修改了方案。",
+              "pleuvoir 的现在分词为 pleuvant（falloir 无常用现在分词）"
             ]
           ]
         },
@@ -9445,22 +9456,37 @@
           "id": "ppres-uses",
           "tier": "core",
           "group": "构成、身份与复合分词",
-          "h": "核心用法：代替 qui 从句与句首表原因（不随名词配合）",
-          "text": "作动词用的现在分词保留动词句法功能，可以带宾语、状语、否定词或代词，且不随所修饰名词的性数变化。它在书面语中最常见的两种用法是：放在名词后代替「{c:qui} + 动词」，以及放在句首说明原因（相当于 comme / parce que 引导的原因从句）。",
+          "h": "核心用法：定语、原因、同时、条件与逗号说明",
+          "text": "作动词用的现在分词保留动词句法功能，可以带宾语、状语、否定词或代词，不随所修饰名词做性数配合。书面语中有四种主要功能：一是紧跟名词后代替限定性「{c:qui} + 动词」（不加逗号，缩小范围），加逗号隔开时则作非限定性附加说明；二是放句首表原因（相当于 comme / parce que）；三是表与主句同时发生的动作；四是在条件式或将来语境中放句首表条件（相当于 si 从句）。",
           "formula": [
-            "名词 + 现在分词（不配合）= 名词 + {c:qui} + 动词",
-            "句首现在分词 , 主句 = 表原因（= {k:comme} + 从句）"
+            "限定定语：名词 + 现在分词（无逗号） · 非限定附加说明：名词 , 现在分词 ,",
+            "句首现在分词 , 主句 = 表原因 / 同时 / 条件"
           ],
           "ex": [
             [
               "Les personnes {v:ayant} un billet peuvent entrer directement.",
               "持票者可以直接入场。",
-              "ayant un billet = qui ont un billet，不随 personnes 配合"
+              "无逗号限定定语，ayant un billet = qui ont un billet"
             ],
             [
               "{v:Étant} malade, elle n'a pas pu assister à la réunion.",
               "由于生病，她没能参加会议。",
               "句首现在分词表原因，不随主语 elle 变阴性"
+            ],
+            [
+              "Les lauréats, {v:ayant} tous obtenu la mention très bien, recevront une bourse.",
+              "获奖者都获得了优秀评语，将领取一笔奖学金。",
+              "逗号隔开作非限定性附加说明，补充背景信息"
+            ],
+            [
+              "{v:Avançant} lentement dans le brouillard, le navire a évité les récifs.",
+              "船只在雾中缓缓前行，避开了暗礁。",
+              "句首现在分词表与主句同时进行的动作"
+            ],
+            [
+              "{v:Disposant} de tels moyens, cette équipe pourrait doubler sa production.",
+              "如果拥有这样的资源，这支团队可以把产量翻倍。",
+              "配合条件式 pourrait，句首现在分词表条件"
             ]
           ]
         },
@@ -9468,22 +9494,32 @@
           "id": "ppres-vs-adj",
           "tier": "core",
           "group": "构成、身份与复合分词",
-          "h": "现在分词（不配合）vs 形容词性分词（性数配合）",
-          "text": "区分两者的关键看它在句中演「动作」还是「性质」：后面带动词宾语、后置动作状语、否定词或宾语代词的，是作动词用的现在分词，不随名词做性数配合；单表持久性质、能受 très / vraiment 等程度副词修饰或作系动词表语的，是形容词性分词（adjectif verbal），须与所修饰名词做性数配合。",
+          "h": "动词性分词（不配合）vs 动形容词（配合）",
+          "text": "区分动词性现在分词与动形容词（adjectif verbal）要联合判断其在句中演「动作」还是「性质」，不可仅凭后面有没有状语一概定性（动形容词有时也能带地点或介词补语）。带直接宾语、否定词（ne … pas）、宾语/自反代词或表具体动作过程的补语时，是动词性现在分词，不随名词做性数配合；单表持久性质、能受 très / vraiment / si 等程度副词修饰、或作 être / rester / paraître / devenir 等系动词表语时，是动形容词，须与所修饰名词做性数配合。同一动词可按语境呈现两种身份。",
           "formula": [
-            "带宾语 / 状语 / 否定 → 现在分词（不配合：des étudiants {v:parlant} français）",
-            "表性质 / 可加 très / 作表语 → 形容词性分词（配合：des histoires amus{a:antes}）"
+            "带直宾 / 否定 / 代词 / 动作补语 → 动词性现在分词（不配合：des étudiants {v:parlant} français）",
+            "表性质 / 可加 très / 作系动词表语 → 动形容词（配合：des histoires amus{a:antes}）"
           ],
           "ex": [
             [
               "Nous cherchons des vendeurs {v:parlant} couramment anglais.",
               "我们招聘能流利说英语的销售员。",
-              "带副词与宾语 → 现在分词，不加 -s"
+              "带副词与宾语 → 动词性现在分词，不加 -s"
             ],
             [
               "C'est une histoire très amus{a:ante}.",
               "这是个非常有趣的故事。",
-              "前有 très 且单表性质 → 形容词性分词，阴性配合"
+              "前有 très 且单表性质 → 动形容词，阴性配合"
+            ],
+            [
+              "Les chiens {v:obéissant} aussitôt au sifflet ont rassemblé le troupeau.",
+              "立刻听从哨声的牧羊犬把羊群聚拢了起来。",
+              "同一动词 obéir 带动作副词与间宾补语 → 现在分词，不配合"
+            ],
+            [
+              "Ce sont des chiots très obéiss{a:ants} et calmes.",
+              "这些是非常听话又温顺的小狗。",
+              "同一动词 obéir 前有 très 且与形容词并列 → 动形容词，复数配合"
             ]
           ]
         },
@@ -9491,11 +9527,11 @@
           "id": "ppres-comp-form",
           "tier": "core",
           "group": "构成、身份与复合分词",
-          "h": "复合分词：ayant / étant / s'étant + 过去分词（先完成与配合）",
-          "text": "复合分词由 {v:ayant} 或 {v:étant} 加过去分词构成（代词式动词写 {c:s'}{v:étant} + 过去分词），表示动作在主句之前已经完成（相当于「做完……之后」「由于已经……」）。助动词 ayant / étant 本身不随主语变化，但过去分词的助动词分工与配合规则与复合过去时相同。",
+          "h": "复合分词：主动、代动、被动与两层配合",
+          "text": "复合分词表示动作先于主句完成，区别于现在分词所表的同时进行或持续状态：主动式由 {v:ayant} 或 {v:étant} + 过去分词构成，代词式写作 {c:s'}{v:étant} + 过去分词，被动完成写作 {v:ayant été} + 过去分词（而 {v:étant} + 过去分词多表被动结果状态或原因）。配合分两层看：第一层，助动词 ayant / étant 本身是现在分词，不随主语变化（不加复数 -s）；第二层，内部过去分词按复合过去时规则配合（用 étant 时随主语配合，代动词按直/间宾判配合，用 ayant 且有前置直宾代词时随前置直宾配合）。",
           "formula": [
-            "{v:ayant} / {v:étant} + 过去分词（先于主句完成）",
-            "代词式动词：{c:s'}{v:étant} + 过去分词（按规则配合）"
+            "主动 / 代动：{v:ayant} / {v:étant} / {c:s'}{v:étant} + 过去分词（先于主句完成）",
+            "被动先完成：{v:ayant été} + 过去分词 · 被动状态：{v:étant} + 过去分词"
           ],
           "ex": [
             [
@@ -9512,17 +9548,61 @@
               "{c:S'}{v:étant} lev{a:és} tôt, ils ont vu le lever du soleil.",
               "他们起得早，看到了日出。",
               "代动词复合分词 s'étant levés，与 ils 配合"
+            ],
+            [
+              "{v:Ayant été} préven{a:ue} trop tard, Camille n'a pas pu modifier son billet.",
+              "因为太晚才收到通知，卡米耶没能改签车票。",
+              "被动先完成 ayant été + 过去分词，与阴性主语 Camille 配合"
+            ],
+            [
+              "{v:Étant} reten{a:ues} par une réunion urgente, elles nous rejoindront plus tard.",
+              "由于被紧急会议绊住，她们稍后再来与我们汇合。",
+              "étant + 过去分词表当前被动结果状态，随 elles 配合"
+            ]
+          ]
+        },
+        {
+          "id": "ppres-subject-percep",
+          "tier": "advanced",
+          "group": "主语归属、拼写与副动词辨析",
+          "h": "逻辑主语、感知动词后用法与代词 en",
+          "text": "句首不带独立主语的现在分词或复合分词，逻辑主语默认指向主句主语；若两处动作主语不一致，就会出现悬垂错配，须改用独立分词从句或完整时间/原因从句。感知动词（voir、entendre、regarder、sentir）后除接不定式（偏重完整动作）外，也可接现在分词强调正在进行的画面或静态情景（如 Nous les avons vus courant，读到能认）。此外，须区分副动词标志 {k:en} 与作副代词的 {c:en}：代指「de + 名词」的代词 {c:en} 也可置于现在分词前（如 Ce dossier est délicat : en connaissant les risques），此时 en 是宾语代词而非副动词介词。",
+          "formula": [
+            "逻辑主语归属：句首分词主语 = 主句主语（否则改独立分词或从句）",
+            "感知动词 + 现在分词（进行画面） vs + 不定式（完整动作） · 代词 {c:en} + 现在分词 ≠ 副动词"
+          ],
+          "ex": [
+            [
+              "{v:Arrivant} devant le guichet, le voyageur a constaté que le train était déjà parti.",
+              "来到窗口前时，旅客发现火车已经开走了。",
+              "句首分词 Arrivant 与主句主语 le voyageur 逻辑一致"
+            ],
+            [
+              "Nous les avons vus {v:courant} le long du canal au coucher du soleil.",
+              "日落时分，我们看见他们正沿着运河奔跑。",
+              "感知动词 voir 后接现在分词 courant，突出正在进行的画面"
+            ],
+            [
+              "Ce dossier est délicat : {c:en} {v:connaissant} chaque détail, elle a choisi la prudence.",
+              "这份档案很棘手：因为了解其中的每个细节，她选择了谨慎行事。",
+              "en 在此为代词（= de ce dossier），置于现在分词 connaissant 之前"
+            ],
+            [
+              "Le ministre a salué la foule {k:en} {v:quittant} la tribune.",
+              "部长离开讲台时向人群挥手致意。",
+              "en quittant 中的 en 为副动词标志，表同时"
             ]
           ]
         },
         {
           "id": "ppres-spell-pairs",
           "tier": "advanced",
-          "group": "拼写差异、副动词对照与书面语用",
-          "h": "三类最常见拼写差异词对：-quant/-cant、-guant/-gant、-ant/-ent",
-          "text": "不少动词的现在分词与对应的形容词性分词不仅在配不配合上有别，连拼写本身也不同。最常见、最常考的三类成对词是：-quant 对 -cant（如 convainquant / convaincant、provoquant / provocant、communiquant / communicant）；-guant 对 -gant（如 fatiguant / fatigant、intriguant / intrigant、naviguant / navigant）；-ant 对 -ent（如 différant / différent、précédant / précédent、négligeant / négligent、excellant / excellent、influant / influent、équivalant / équivalent）。",
+          "group": "主语归属、拼写与副动词辨析",
+          "h": "拼写差异词对、不规则对、不变反例与同源名词",
+          "text": "不少动词的现在分词与动形容词不仅配合与否有别，拼写也不同。最常见三类：-quant 对 -cant（convainquant / convaincant、provoquant / provocant、communiquant / communicant）；-guant 对 -gant（fatiguant / fatigant、intriguant / intrigant、naviguant / navigant）；-ant 对 -ent（différant / différent、précédant / précédent、négligeant / négligent、excellant / excellent、influant / influent、équivalant / équivalent）。另有第四类不规则对（savoir：sachant / savant；pouvoir：pouvant / puissant；valoir：valant / vaillant，读到能认）。反例同样重要：多数常用词（intéressant、amusant、charmant、surprenant、exigeant、obligeant）作动形容词时拼写不变，仍须性数配合（其中 exigeant / obligeant 作形容词也保留 e）。还要区分动词现在分词与拼写作 -cant / -ent 的同源名词（un fabricant、un résident、un président、un adhérent）。",
           "formula": [
-            "常见三类：-{v:quant} → -{a:cant} · -{v:guant} → -{a:gant} · -{v:ant} → -{a:ent}"
+            "常见三类：-{v:quant} → -{a:cant} · -{v:guant} → -{a:gant} · -{v:ant} → -{a:ent}",
+            "不规则对：sachant/savant · pouvant/puissant · valant/vaillant · 反例：exigeant(e) 保留 e"
           ],
           "ex": [
             [
@@ -9533,19 +9613,34 @@
             [
               "Ce sont des arguments très convainc{a:ants}.",
               "这些论据非常有说服力。",
-              "前有 très 表性质 → 形容词 convaincant（-cant）并复数配合"
+              "前有 très 表性质 → 动形容词 convaincant（-cant）并复数配合"
+            ],
+            [
+              "C'est un chercheur {a:savant} et un orateur {a:puissant}.",
+              "他是一位博学的学者，也是一位极具感染力的演说家。",
+              "第四类不规则对：savoir → savant，pouvoir → puissant"
+            ],
+            [
+              "Cette professeure très exige{a:ante} corrige chaque copie avec soin.",
+              "这位非常严格的老师仔细批改每一份试卷。",
+              "不变拼写反例：exigeant 作动形容词仍保留 e，并加阴性 -e"
+            ],
+            [
+              "Le {a:fabricant} local, {v:fabriquant} des meubles en chêne, exporte en Suisse.",
+              "这家制作橡木家具的本地制造商向瑞士出口产品。",
+              "同源名词 fabricant（-cant）vs 动词现在分词 fabriquant（-quant）"
             ]
           ]
         },
         {
           "id": "ppres-vs-gerondif",
           "tier": "advanced",
-          "group": "拼写差异、副动词对照与书面语用",
+          "group": "主语归属、拼写与副动词辨析",
           "h": "不带 en 现在分词 vs 带 en 副动词",
-          "text": "带 {k:en} 的副动词（gérondif）修饰主句谓语动词（表同时、方式、条件等），逻辑主语锁定为主句主语；不带 {k:en} 的现在分词可以直接修饰句中的任意名词（包括宾语），或放句首表单纯原因。因此要修饰宾语名词时不能加 en，以免把动作错误地归到主句主语身上（与「副动词」一致）。",
+          "text": "带 {k:en} 的副动词（gérondif）修饰主句谓语动词（表同时、方式、条件等），逻辑主语锁定为主句主语；不带 {k:en} 的现在分词可以直接修饰句中的任意名词（包括宾语），或放句首表单纯原因。因此要修饰宾语名词时不能加 en，以免把动作错归到主句主语身上（与「副动词」一致）。但若动作本来就由主句主语发出，且语义兼有同时、方式或原因，带 en 与不带 en 有时都成立：日常表方式或同时推荐用带 en 的副动词，正式书面表纯原因更常用不带 en 的现在分词。表示渐进趋势的 aller (en) + 现在分词详见「副动词」，读到能认。",
           "formula": [
             "修饰主句动词且同主语 → {k:en} + 现在分词（副动词）",
-            "修饰句中宾语名词 / 句首单纯原因 → 不加 {k:en}，直接用现在分词"
+            "修饰宾语名词 / 句首单纯原因 → 不加 {k:en}（同主语伴随语境两式侧重点不同）"
           ],
           "ex": [
             [
@@ -9557,17 +9652,28 @@
               "Elle a financé ses études {k:en} {v:donnant} des cours particuliers.",
               "她通过做家教支付了学费。",
               "主语相同且表方式手段 → 副动词 en donnant"
+            ],
+            [
+              "{k:En} {v:relisant} son texte, elle a corrigé deux fautes, mais, {v:voulant} rester concise, elle a gardé un ton sobre.",
+              "她在重读文稿时改了两处错，但因为想保持简练，仍保留了克制的语气。",
+              "同主语下，en relisant 侧重同时/方式，voulant 侧重原因，二者皆合法"
+            ],
+            [
+              "La fréquentation du musée {v:va} {k:en} {v:augmentant} chaque été.",
+              "这家博物馆每年夏天的参观人数都在稳步上升。",
+              "aller (en) + 现在分词表渐进趋势（详归「副动词」），读到能认"
             ]
           ]
         },
         {
           "id": "ppres-clause",
           "tier": "advanced",
-          "group": "拼写差异、副动词对照与书面语用",
-          "h": "书面独立分词从句（自带主语）",
-          "text": "在书面语中，分词可以带上自己的独立名词主语（与主句主语不同），构成独立分词从句（proposition participiale），用来简洁交代原因、时间或条件。既可用现在分词/复合分词（Le directeur {v:étant} absent…），也常用单个过去分词表被动完成（La réunion {v:terminée}…，过去分词须与自带主语配合）。",
+          "group": "独立从句、语序与语体",
+          "h": "书面独立分词从句（含主动与被动完成）",
+          "text": "在书面语中，分词可以带上自己的独立名词主语（与主句主语不同），构成独立分词从句（proposition participiale），简洁交代原因、时间或条件。既可用现在分词或复合分词（Le directeur {v:étant} absent、Le temps le {v:permettant}），也常用单个独立过去分词——及物动词表被动完成（Les preuves réun{a:ies}），而以 être 作助动词的不及物动词则表主动完成（La nuit tomb{a:ée}、Une fois les invités part{a:is}）；前常可加 {k:une fois}、{k:sitôt}、{k:aussitôt} 等时间标记，过去分词均须与自带主语做性数配合。",
           "formula": [
-            "独立名词主语 + 现在分词 / 复合分词 / 过去分词（与自带主语配合）, 主句"
+            "独立名词主语 + 现在分词 / 复合分词（原因、时间、条件）, 主句",
+            "({k:Une fois} / {k:Sitôt}) + 独立主语 + 过去分词（及物被动完成 / être 动词主动完成，随主语配合）"
           ],
           "ex": [
             [
@@ -9578,19 +9684,67 @@
             [
               "Les preuves réun{a:ies}, le juge a pu clore l'instruction.",
               "证据收集齐全后，法官得以结束预审。",
-              "独立过去分词 réunies 与阴性复数 preuves 配合"
+              "及物动词独立过去分词 réunies 表被动完成，随 preuves 配合"
+            ],
+            [
+              "{k:Une fois} les invités part{a:is}, la maison a retrouvé son calme.",
+              "客人们一离开，屋子里就恢复了宁静。",
+              "une fois + être 类不及物动词独立过去分词 partis 表主动完成，随 invités 配合"
+            ],
+            [
+              "La nuit tomb{a:ée}, les voyageurs ont allumé leurs lanternes.",
+              "夜幕降临后，旅人们点亮了提灯。",
+              "tomber 为 être 类动词，tombée 表主动完成，与阴性主语 la nuit 配合"
+            ],
+            [
+              "La météo le {v:permettant}, le concert aura lieu en plein air.",
+              "如果天气允许，音乐会将在露天举行。",
+              "独立主语 + 现在分词表条件"
+            ]
+          ]
+        },
+        {
+          "id": "ppres-neg-pronouns",
+          "tier": "advanced",
+          "group": "独立从句、语序与语体",
+          "h": "现在分词与复合分词的否定与代词语序",
+          "text": "现在分词和复合分词的否定不像不定式那样把 ne pas 合并前置，而是和变位动词一样夹在分词或助动词两侧：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:plus} / {k:personne}，以及 {k:n'}{v:ayant} / {k:n'}{v:étant} + {k:pas} / {k:rien} + 过去分词（personne、aucun、nulle part 位于过去分词之后）。宾语代词与自反代词紧贴在分词或助动词之前、位于 ne 之后（ne {c:le} sachant pas、ne {c:s'}étant pas inscrit）。正式书面语中，pouvoir、savoir、oser、cesser 的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
+          "formula": [
+            "现在分词否定：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:rien} / {k:personne}",
+            "复合分词否定：{k:ne} + (代词) + {v:ayant} / {v:étant} + {k:pas} / {k:rien} + 过去分词（书面 pouvoir 等偶省 pas）"
+          ],
+          "ex": [
+            [
+              "N'{v:ayant} {k:rien} {v:compris} à la consigne, il a demandé des précisions.",
+              "因为完全没听懂指令，他请求进一步说明。",
+              "ne … rien 夹住助动词 ayant"
+            ],
+            [
+              "{k:Ne} {c:s'}{v:étant} {k:pas} {v:inscrit} à temps, Paul n'a pas pu voter.",
+              "由于没按时登记，保罗没能参加投票。",
+              "自反代词 s' 紧贴助动词 étant 前，ne … pas 夹在两侧"
+            ],
+            [
+              "{k:Ne} {c:le} {v:voyant} {k:pas} arriver, son amie lui a téléphoné.",
+              "见他还没来，他的朋友给他打了电话。",
+              "直宾代词 le 置于 ne 与现在分词 voyant 之间"
+            ],
+            [
+              "{k:Ne} {v:pouvant} assister à la cérémonie, le maire s'est fait représenter.",
+              "因无法出席典礼，市长派代表出席。",
+              "正式书面语中 pouvoir 否定现在分词省 pas，读到能认"
             ]
           ]
         },
         {
           "id": "ppres-register-oral",
           "tier": "advanced",
-          "group": "拼写差异、副动词对照与书面语用",
-          "h": "口语改写：qui 从句与 comme / parce que 完整从句",
-          "text": "现在分词和复合分词主要属于书面语体。在日常口语对话中，通常把修饰名词的现在分词改回「{c:qui} + 变位动词」，把表原因的句首分词改回「{k:comme} / {k:parce que} + 主语 + 变位动词」。切勿把连词、关系代词和现在分词混搭在一起（不说 *qui sachant 或 *comme n'ayant pas）。",
+          "group": "独立从句、语序与语体",
+          "h": "口语改写：qui 从句与 comme / parce que 从句",
+          "text": "现在分词和复合分词主要属于书面语体。在日常口语对话中，更自然且推荐把修饰名词的现在分词改回「{c:qui} + 变位动词」，把表原因的句首分词改回「{k:comme} / {k:parce que} + 主语 + 变位动词」（两者语法皆成立，按语体选用）。切勿把连词、关系代词和现在分词混搭在一起（不说 *qui sachant 或 *comme n'ayant pas）。",
           "formula": [
-            "书面：名词 + 现在分词 ↔ 口语：名词 + {c:qui} + 变位动词",
-            "书面：句首分词 ↔ 口语：{k:comme} / {k:parce que} + 主语 + 变位动词"
+            "书面：名词 + 现在分词 ↔ 口语推荐：名词 + {c:qui} + 变位动词",
+            "书面：句首分词 ↔ 口语推荐：{k:comme} / {k:parce que} + 主语 + 变位动词"
           ],
           "ex": [
             [
@@ -9602,15 +9756,20 @@
               "{k:Comme} je ne {v:connais} pas bien le quartier, je prends le métro.",
               "因为我不太熟这片街区，我就坐地铁。",
               "口语用 comme 完整从句代替 Ne connaissant pas"
+            ],
+            [
+              "{k:Parce qu'}elle {v:a raté} le premier train, elle arrivera vers midi.",
+              "因为她没赶上头班车，所以中午左右才能到。",
+              "口语用 parce que 完整从句代替 Ayant raté"
             ]
           ]
         },
         {
           "id": "ppres-formal-letters",
           "tier": "advanced",
-          "group": "拼写差异、副动词对照与书面语用",
+          "group": "独立从句、语序与语体",
           "h": "招聘广告与公文信函高频分词句式",
-          "text": "在招聘启事、行政通告与正式书信里，现在分词与复合分词是极高频的凝练表达：招聘岗位常用「名词 + 现在分词 + 宾语」（vendeur {v:parlant} anglais、assistante {v:maîtrisant} l'espagnol）；正式催办函或请假函常以否定现在分词或复合分词起句（N'{v:ayant} pas {v:reçu} de réponse, je me permets de…）。",
+          "text": "在招聘启事、行政通告与正式书信里，推荐用现在分词与复合分词作凝练表达：招聘岗位常用「名词 + 现在分词 + 宾语」（vendeur {v:parlant} anglais、assistante {v:maîtrisant} l'espagnol，不随阴性或复数岗位名词配合）；正式催办函或请假函常以否定现在分词或复合分词起句（N'{v:ayant} pas {v:reçu} de réponse, je me permets de…）。",
           "formula": [
             "招聘 / 通告：岗位名词 + 现在分词 + 要求（不随名词配合）",
             "公函开头：N'{v:ayant} pas + 过去分词 / Ne {v:pouvant} pas + 不定式 , 主句"
@@ -9625,52 +9784,76 @@
               "N'{v:ayant} pas {v:obtenu} de confirmation, je me permets de vous relancer.",
               "由于尚未收到确认，我冒昧再次致信跟进。",
               "正式书信经典否定复合分词起句"
+            ],
+            [
+              "Les abonnés {v:possédant} une carte jeune bénéficient d'une réduction.",
+              "持青年卡的订阅用户享有折扣。",
+              "行政通告用现在分词凝练限定适用对象"
             ]
           ]
         },
         {
           "id": "ppres-preps-nouns",
           "tier": "detail",
-          "group": "固化词类与否定代词语序",
-          "h": "固化为介词/名词的 -ant 词与公文惯用语",
-          "text": "一部分源于现在分词的 -ant 词已经固化为介词（{p:pendant}、{p:concernant}、{p:moyennant}、{p:suivant}、{p:touchant}，不随名词变化）或常见名词（un étudiant、un commerçant、un habitant，按名词做性数变化）；公文固定短语 {k:Étant donné} 置于名词前作介词短语时通常不变（如 Étant donné les circonstances），信函里的 {k:ci-joint} 置于句首或名词前作副词用法时亦常不变。",
+          "group": "固化词类与延伸辨认",
+          "h": "固化词类：介词、名词、étant donné 与 ci-joint",
+          "text": "一部分源于现在分词的 -ant 词已经转入其他词类，须按当前词类处理（并非「现在分词打破不变规则」），读到能认：固化为介词的 {p:pendant}、{p:durant}、{p:concernant}、{p:moyennant}、{p:suivant}、{p:touchant} 不随名词变化；固化为名词的 un étudiant、un commerçant、un habitant 及法律名词 un ayant droit（复数 des ayants droit）、les ayants cause 按名词词类做性数变化。固定短语 {k:Étant donné} 置于名词前作介词短语时现代推荐不变（Étant donné les circonstances，偶见配合亦属可接受变体）；{k:soi-disant} 原则上不变；书信边界 {k:ci-joint} / {k:ci-inclus} 置于句首或无冠词名词前常不变，置于带冠词名词前配合两可，置于名词后则配合，读到能认。",
           "formula": [
-            "介词化：{p:pendant} / {p:concernant} / {p:moyennant} / {p:suivant}（不变）",
-            "公文惯用语：{k:Étant donné} + 名词 · Veuillez trouver {k:ci-joint}…"
+            "介词化：{p:pendant} / {p:concernant} / {p:moyennant}（不变） · 名词化：des {a:ayants droit}（按名词变）",
+            "{k:Étant donné}（前置推荐不变） · {k:soi-disant}（不变） · 书信 {k:ci-joint}（位置定配合两可）"
           ],
           "ex": [
             [
               "Veuillez trouver {k:ci-joint} les documents {p:concernant} votre dossier.",
               "随函附上与您档案相关的文件。",
-              "concernant 作介词，不随复数 documents 配合"
+              "concernant 作介词不变；ci-joint 位于带冠词名词前可不变"
             ],
             [
               "{k:Étant donné} la hausse des prix, le budget a été révisé.",
               "鉴于物价上涨，预算已作修订。",
-              "Étant donné 作因果介词短语置于名词前通常不变"
+              "Étant donné 作因果介词短语置于名词前推荐不变"
+            ],
+            [
+              "Les {a:ayants droit} de l'auteur ont autorisé cette réédition.",
+              "作者的法定权利人批准了这次再版。",
+              "ayants droit 是固化法律名词，按名词词类变复数"
+            ],
+            [
+              "Ces {k:soi-disant} experts n'ont fourni aucune preuve chiffrée.",
+              "这些所谓的专家没有提供任何数据证据。",
+              "soi-disant 原则上不随复数 experts 变化"
+            ],
+            [
+              "Vous trouverez la facture {a:ci-jointe} pour votre comptabilité.",
+              "随函附上发票供贵方入账。",
+              "书信边界：ci-joint 置于名词 facture 之后须配合为 ci-jointe"
             ]
           ]
         },
         {
-          "id": "ppres-neg-pronouns",
+          "id": "ppres-nonagent-adj",
           "tier": "detail",
-          "group": "固化词类与否定代词语序",
-          "h": "现在分词与复合分词中的否定与代词语序",
-          "text": "现在分词和复合分词的否定不像不定式那样把 ne pas 合并前置，而是和变位动词一样夹在分词或助动词两侧：{k:ne} + 现在分词 + {k:pas} / {k:plus} / {k:personne}，以及 {k:n'}{v:ayant} / {k:n'}{v:étant} + {k:pas} / {k:rien} + 过去分词。宾语代词与自反代词紧贴在分词或助动词之前（位于 ne 之后）：ne {c:le} sachant pas、ne {c:s'}étant pas inscrit。",
+          "group": "固化词类与延伸辨认",
+          "h": "施事非发出者的动形容词辨认",
+          "text": "还有一批常见动形容词，所修饰的名词并不是该动作的发出者，而是动作发生的场所、场合或事物特征（如 une rue pass{a:ante}「行人往来的街道」、une soirée dans{a:ante}「舞会」、une couleur voy{a:ante}「鲜艳显眼的颜色」、de l'eau cour{a:ante}「自来水」、un billet gagn{a:ant}「中奖彩票」）。它们同样按形容词随名词做性数配合，读到能认。",
           "formula": [
-            "现在分词否定：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:rien} / {k:personne}",
-            "复合分词否定：{k:ne} + (代词) + {v:ayant} / {v:étant} + {k:pas} / {k:rien} + 过去分词"
+            "场所 / 场合 / 特征名词 + 动形容词（随名词配合）：une rue pass{a:ante} · une soirée dans{a:ante}"
           ],
           "ex": [
             [
-              "N'{v:ayant} {k:rien} {v:compris} à la consigne, il a demandé des précisions.",
-              "因为完全没听懂指令，他请求进一步说明。",
-              "ne … rien 夹住助动词 ayant"
+              "Ce commerce est installé dans une rue très pass{a:ante} du centre-ville.",
+              "这家商铺开在市中心一条非常热闹的街上。",
+              "街道不是「走过」的施事者，passante 作动形容词表「行人往来的」并配合"
             ],
             [
-              "{k:Ne} {c:s'}{v:étant} {k:pas} {v:inscrit} à temps, Paul n'a pas pu voter.",
-              "由于没按时登记，保罗没能参加投票。",
-              "自反代词 s' 紧贴助动词 étant 前，ne … pas 夹在两侧"
+              "Le club organise une soirée dans{a:ante} samedi soir.",
+              "俱乐部周六晚上举办一场舞会。",
+              "soirée dansante 中 dansante 表场合性质，与阴性 soirée 配合"
+            ],
+            [
+              "Ils ont choisi des affiches aux couleurs très voy{a:antes}.",
+              "他们选了色彩非常醒目的海报。",
+              "voyantes 修饰 couleurs 表「显眼的」，随阴性复数配合"
             ]
           ]
         }
@@ -9808,6 +9991,32 @@
             ]
           ],
           "note": "以上为最常见、最常考的三类成对词：-quant → -cant，-guant → -gant，-ant → -ent。"
+        },
+        {
+          "title": "不规则词对、不变拼写反例与同源名词",
+          "tag": "ppres-spell-pairs",
+          "headers": [
+            "类别",
+            "现在分词",
+            "动形容词 / 同源名词"
+          ],
+          "rows": [
+            [
+              "第四类不规则对（读到能认）",
+              "{v:sachant} / {v:pouvant} / {v:valant}",
+              "{a:savant} / {a:puissant} / {a:vaillant}"
+            ],
+            [
+              "不变拼写反例（仍须配合）",
+              "{v:exigeant} / {v:obligeant} / {v:intéressant}",
+              "une règle exige{a:ante} / une offre intéress{a:ante}"
+            ],
+            [
+              "同源名词（按名词变化）",
+              "{v:fabriquant} / {v:résidant} / {v:adhérant}",
+              "un {a:fabricant} / un {a:résident} / un {a:adhérent}"
+            ]
+          ]
         }
       ],
       "pitfalls": [
@@ -9820,7 +10029,7 @@
         {
           "wrong": "C'est un travail très fatiguant.",
           "right": "C'est un travail très {a:fatigant}.",
-          "why": "把现在分词的拼写直接当形容词用了。前有 très 说明它是形容词性分词，应去掉 u 写作 fatigant。",
+          "why": "把现在分词的拼写直接当形容词用了。前有 très 说明它是动形容词，应去掉 u 写作 fatigant。",
           "tag": "ppres-spell-pairs"
         },
         {
@@ -9828,13 +10037,43 @@
           "right": "{k:Quand} il {v:est entré} dans la salle, les applaudissements ont éclaté.",
           "why": "副动词的逻辑主语锁定为主句主语；这里进门的是「他」，爆发的是「掌声」，主语不一致，不能用副动词，应改用时间从句。",
           "tag": "ppres-vs-gerondif"
+        },
+        {
+          "wrong": "Arrivant à la gare, le train venait de partir.",
+          "right": "{k:Quand} je {v:suis arrivé} à la gare, le train venait de partir.",
+          "why": "句首现在分词的逻辑主语默认指向主句主语；这里到达车站的是说话人而不是火车，须改用时间从句或让主句主语保持一致。",
+          "tag": "ppres-subject-percep"
+        },
+        {
+          "wrong": "Les réparations effectués, le pont a rouvert.",
+          "right": "Les réparations effectu{a:ées}, le pont a rouvert.",
+          "why": "独立分词从句中的过去分词须与自带主语 Les réparations（阴性复数）性数配合，漏写阴性词尾 -e。",
+          "tag": "ppres-clause"
+        },
+        {
+          "wrong": "Ne pas sachant la réponse, il a préféré se taire.",
+          "right": "{k:Ne} {v:sachant} {k:pas} la réponse, il a préféré se taire.",
+          "why": "把不定式的 ne pas 合并前置语序套用到了现在分词。现在分词否定时须把 ne 和 pas 分置分词两侧。",
+          "tag": "ppres-neg-pronouns"
+        },
+        {
+          "wrong": "Je cherche un voisin qui sachant réparer mon vélo.",
+          "right": "Je cherche un voisin {c:qui} {v:sait} réparer mon vélo.",
+          "why": "把口语关系代词 qui 和书面现在分词 sachant 混搭在一起。qui 后面须接变位动词 sait。",
+          "tag": "ppres-register-oral"
+        },
+        {
+          "wrong": "Les élèves ayants terminé leur examen peuvent sortir.",
+          "right": "Les élèves {v:ayant terminé} leur examen peuvent sortir.",
+          "why": "复合分词的助动词 ayant 本身是现在分词，不随复数主语 les élèves 配合加 -s。",
+          "tag": "ppres-comp-form"
         }
       ],
       "pairs": [
         {
           "a": "La semaine précédant le concours a été très stressante.",
           "b": "La semaine précédente a été très stressante.",
-          "d": "带直接宾语 le concours 时是现在分词 précédant（拼作 -ant，不配合）；不带宾语表「上一周」时是形容词性分词 précédente（拼作 -ent，随阴性名词 semaine 加 -e）",
+          "d": "带直接宾语 le concours 时是现在分词 précédant（拼作 -ant，不配合）；不带宾语表「上一周」时是动形容词 précédente（拼作 -ent，随阴性名词 semaine 加 -e）",
           "tag": "ppres-spell-pairs"
         },
         {
@@ -9859,7 +10098,10 @@
       "drillPatches": [
         {
           "match": "Les étudiants ayant réussi l'examen recevront leur diplôme en juin.",
-          "g": "ppres-uses"
+          "g": "ppres-uses",
+          "e": {
+            "ayants": "作动词用的现在分词不随名词性数配合，修饰复数 les étudiants 也不加 -s"
+          }
         },
         {
           "match": "Étant fils unique, il a toujours été très gâté.",
@@ -9867,11 +10109,18 @@
         },
         {
           "match": "Ne sachant pas quoi répondre, il est resté silencieux.",
-          "g": "ppres-formation"
+          "g": "ppres-formation",
+          "e": {
+            "sachants": "作动词用的现在分词不随主语变化，不能加复数 -s（且主语 il 本身就是单数）"
+          }
         },
         {
           "match": "Les candidats choisissant la filière internationale passeront un entretien en anglais.",
-          "g": "ppres-formation"
+          "g": "ppres-formation",
+          "e": {
+            "choisissants": "带直接宾语的现在分词作动词用不随名词配合，修饰复数 candidats 也不加 -s",
+            "choisissent": "修饰 Les candidats 且主句已有 passeront，前面没有关系代词 qui，不能用变位动词 choisissent"
+          }
         },
         {
           "match": "Les entreprises remplaçant le plastique par du carton bénéficient d'une aide fiscale.",
@@ -10003,7 +10252,12 @@
         },
         {
           "match": "Nous avons rencontré des chercheuses travaillant sur les énergies renouvelables.",
-          "g": "ppres-vs-adj"
+          "g": "ppres-vs-adj",
+          "y": "现在分词代替 qui travaillent，作动词用不随名词性数配合 → travaillant",
+          "e": {
+            "travaillants": "作动词用的现在分词不随名词配合，且 chercheuses 是阴性复数",
+            "travaillent": "修饰 des chercheuses 且主句已有 avons rencontré，前面没有关系代词 qui，不能接变位动词 travaillent"
+          }
         },
         {
           "match": "Ce documentaire montre des images saisissantes qui ont ému toute la salle.",
@@ -10022,7 +10276,7 @@
           "g": "ppres-vs-adj"
         },
         {
-          "match": "La mairie aide les familles vivantes dans des logements mal isolés.",
+          "match": "La mairie aide les familles rencontrantes des difficultés de logement.",
           "g": "ppres-vs-adj"
         },
         {
@@ -10031,23 +10285,39 @@
         },
         {
           "match": "Nous cherchons une personne parlant couramment l'allemand.",
-          "g": "ppres-vs-adj"
+          "g": "ppres-vs-adj",
+          "e": {
+            "parlants": "作动词用的现在分词不随名词配合，且 une personne 还是单数",
+            "parle": "修饰 une personne 且主句已有 cherchons，前面没有关系代词 qui，不能接变位动词 parle"
+          }
         },
         {
           "match": "Une entreprise négligeant la formation de ses salariés perd vite en compétitivité.",
-          "g": "ppres-spell-pairs"
+          "g": "ppres-spell-pairs",
+          "e": {
+            "négligeante": "带直接宾语的现在分词作动词用不随阴性名词 entreprise 配合加 -e"
+          }
         },
         {
           "match": "Des pluies torrentielles provoquant de graves inondations ont frappé la région.",
-          "g": "ppres-spell-pairs"
+          "g": "ppres-spell-pairs",
+          "e": {
+            "provoquantes": "带直接宾语的现在分词作动词用不随阴性复数 des pluies 加 -es"
+          }
         },
         {
           "match": "L'étude recense plusieurs facteurs influant directement sur la qualité du sommeil.",
-          "g": "ppres-spell-pairs"
+          "g": "ppres-spell-pairs",
+          "e": {
+            "influants": "带补语的现在分词作动词用不随复数名词 facteurs 加 -s"
+          }
         },
         {
           "match": "Cette médiatrice, excellant à apaiser les tensions, a permis de débloquer les discussions.",
-          "g": "ppres-spell-pairs"
+          "g": "ppres-spell-pairs",
+          "e": {
+            "excellante": "带动词补语的现在分词作动词用不随阴性名词 cette médiatrice 加 -e"
+          }
         },
         {
           "match": "Les jours précédant la sortie du film ont été marqués par une intense campagne médiatique.",
@@ -10083,7 +10353,11 @@
         },
         {
           "match": "Le photographe a capté un éclair illuminant toute la vallée.",
-          "g": "ppres-vs-gerondif"
+          "g": "ppres-vs-gerondif",
+          "e": {
+            "illuminants": "带直接宾语的现在分词作动词用不随名词配合，且 un éclair 是单数",
+            "illumine": "修饰 un éclair 且主句已有 a capté，前面没有关系代词 qui，不能接变位动词 illumine"
+          }
         },
         {
           "match": "La police recherche un véhicule circulant sans phares sur l'autoroute.",
@@ -10159,7 +10433,10 @@
         },
         {
           "match": "On recherche un vendeur parlant couramment l'anglais.",
-          "g": "ppres-vs-adj"
+          "g": "ppres-vs-adj",
+          "e": {
+            "parlants": "后面带宾语 l'anglais 的是作动词用的现在分词，不随名词配合，不加 -s"
+          }
         },
         {
           "match": "Ce travail de nuit est vraiment fatigant.",
@@ -10228,6 +10505,174 @@
         {
           "match": "Les jours précédant le concours, elle a révisé jour et nuit.",
           "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "Les touristes mangeant en terrasse profitent du soleil d'automne.",
+          "g": "ppres-formation"
+        },
+        {
+          "match": "Dans « Les critiques pleuvant sur le projet ont poussé le maire à le retirer », la forme « pleuvant » vient du verbe pleuvoir.",
+          "g": "ppres-formation"
+        },
+        {
+          "match": "En grammaire française, le verbe impersonnel falloir n'a pas de participe présent usuel.",
+          "g": "ppres-formation"
+        },
+        {
+          "match": "Les délégués, ayant tous signé la charte, ont rejoint la salle plénière.",
+          "g": "ppres-uses"
+        },
+        {
+          "match": "Avançant prudemment dans le brouillard, le capitaine a réduit la vitesse du navire.",
+          "g": "ppres-uses"
+        },
+        {
+          "match": "Disposant d'un budget plus large, ce laboratoire pourrait recruter trois ingénieurs.",
+          "g": "ppres-uses"
+        },
+        {
+          "match": "Les habitants, connaissant bien les sentiers de la vallée, ont guidé les secours.",
+          "g": "ppres-uses"
+        },
+        {
+          "match": "Les chiens obéissant immédiatement au sifflet du berger ont rassemblé le troupeau.",
+          "g": "ppres-vs-adj"
+        },
+        {
+          "match": "Ce sont des chiots particulièrement obéissants et faciles à dresser.",
+          "g": "ppres-vs-adj"
+        },
+        {
+          "match": "Cette auberge reste très accueillante dans ce quartier calme.",
+          "g": "ppres-vs-adj"
+        },
+        {
+          "match": "Ayant été avertie tardivement, la cheffe de projet a dû réorganiser la séance.",
+          "g": "ppres-comp-form"
+        },
+        {
+          "match": "Étant retenues par une panne de train, les deux conférencières arriveront à quinze heures.",
+          "g": "ppres-comp-form"
+        },
+        {
+          "match": "Ces directives étaient complexes ; les ayant relues avec attention, Paul les a appliquées.",
+          "g": "ppres-comp-form"
+        },
+        {
+          "match": "Sortant de la bibliothèque, Claire a immédiatement reconnu son ancien professeur.",
+          "g": "ppres-subject-percep"
+        },
+        {
+          "match": "Arrivant sur le quai à huit heures, elle a appris que le train était déjà parti.",
+          "g": "ppres-subject-percep"
+        },
+        {
+          "match": "Au bord de la rivière, nous avons aperçu des enfants jouant parmi les galets.",
+          "g": "ppres-subject-percep"
+        },
+        {
+          "match": "Ce dossier est complexe ; en mesurant tous les enjeux, le comité a pris le temps d'étudier chaque point.",
+          "g": "ppres-subject-percep"
+        },
+        {
+          "match": "Comme le brouillard s'épaississait, les coureurs ont ralenti.",
+          "g": "ppres-subject-percep"
+        },
+        {
+          "match": "C'est un historien savant dont les ouvrages font autorité dans toute l'Europe.",
+          "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "Cet observatoire dispose d'un télescope très puissant pour scruter le ciel austral.",
+          "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "Cette entraîneuse très exigeante prépare ses athlètes avec une grande rigueur.",
+          "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "Ce fabricant alsacien exporte ses instruments de précision dans trente pays.",
+          "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "Ces professeures très exigentes relisent chaque devoir avec beaucoup de soin.",
+          "g": "ppres-spell-pairs"
+        },
+        {
+          "match": "En vérifiant chaque facture avant paiement, le comptable a évité une double facturation.",
+          "g": "ppres-vs-gerondif"
+        },
+        {
+          "match": "Voulant apaiser la tension, la médiatrice a proposé une pause de dix minutes.",
+          "g": "ppres-vs-gerondif"
+        },
+        {
+          "match": "Depuis la rénovation du quartier, la fréquentation de cette librairie va en augmentant.",
+          "g": "ppres-vs-gerondif"
+        },
+        {
+          "match": "La nuit tombée, les bergers ont allumé un grand feu devant la cabane.",
+          "g": "ppres-clause"
+        },
+        {
+          "match": "Une fois les délégations arrivées, la conférence d'ouverture a commencé.",
+          "g": "ppres-clause"
+        },
+        {
+          "match": "Une fois les spectateurs sorti, les techniciens ont démonté la scène.",
+          "g": "ppres-clause"
+        },
+        {
+          "match": "Ne connaissant pas le code d'accès, le livreur a appelé le secrétariat.",
+          "g": "ppres-neg-pronouns"
+        },
+        {
+          "match": "Le dossier restait confidentiel ; ne le sachant pas, Marc en a parlé devant tous.",
+          "g": "ppres-neg-pronouns"
+        },
+        {
+          "match": "Ne pas ayant reçu la convocation à temps, Nadia n'a pas pu voter.",
+          "g": "ppres-neg-pronouns"
+        },
+        {
+          "match": "Dans une lettre officielle : « Ne pouvant assister à la séance de jeudi, je donne procuration à mon adjoint. »",
+          "g": "ppres-neg-pronouns"
+        },
+        {
+          "match": "À l'oral, entre amis, on dit plutôt : « Comme je ne trouve pas de place, j'arrive dans dix minutes. »",
+          "g": "ppres-register-oral"
+        },
+        {
+          "match": "Annonce : bureau d'études recherche techniciennes maîtrisantes les logiciels de cartographie.",
+          "g": "ppres-formal-letters"
+        },
+        {
+          "match": "Étant donné les circonstances exceptionnelles, le délai d'inscription a été prolongé.",
+          "g": "ppres-preps-nouns"
+        },
+        {
+          "match": "Après le décès du peintre, ses ayants droit ont créé une fondation pour préserver ses toiles.",
+          "g": "ppres-preps-nouns"
+        },
+        {
+          "match": "Ces soi-disant spécialistes n'ont fourni aucune preuve chiffrée.",
+          "g": "ppres-preps-nouns"
+        },
+        {
+          "match": "Veuillez trouver la facture ci-jointe relative à votre commande du mois de mars.",
+          "g": "ppres-preps-nouns"
+        },
+        {
+          "match": "Cette boulangerie est située dans une rue très passante près du marché.",
+          "g": "ppres-nonagent-adj"
+        },
+        {
+          "match": "L'association organise une soirée dansante au profit de l'école du quartier.",
+          "g": "ppres-nonagent-adj"
+        },
+        {
+          "match": "Les randonneurs portent des vestes aux couleurs très voyantes par temps de brouillard.",
+          "g": "ppres-nonagent-adj"
         }
       ]
     },
@@ -12197,15 +12642,33 @@
     "infinitif": {
       "format": "tiered",
       "category": "tense",
-      "intro": "在法语里，除感知、使役、运动表目的等支配结构外，只要意愿、情感或连词结构前后主语相同，通常用不定式代替 que 从句；主语不同才保留从句。先掌握核心层：意愿/情感同主语用不定式、情感形容词 + de、成对连词与介词短语、il faut 泛指与指人，以及不定式过去时；进阶层展开不定式否定与代词语序、观点动词同主语双通、感知与运动动词、faire / laisser 以及作主语与告示；细节层补充复合不定式两种否定语序与书面省 pas，以及带前置直宾代词的不定式过去时配合。",
-      "motto": "同主语多换不定式，感知使役可带独立施事；先完成用不定式过去时，ne pas 连置前",
+      "related": [
+        "subj-indicatif",
+        "subj-passe",
+        "verbes-prep",
+        "anteriorite",
+        "but",
+        "impersonnel",
+        "accord-pp",
+        "causatif",
+        "double-pronoms",
+        "relatifs",
+        "relatifs-composes",
+        "pronominaux",
+        "passif-autres",
+        "modaux",
+        "interrogation",
+        "participe-present"
+      ],
+      "intro": "法语不定式不仅在常规同主语且无对比强调时替代意愿、情感与连词后的 que 从句，还承担主句宾语控制、感知与使役、代词式动词、关系不定式及 à + 不定式被动义等核心句法功能。核心层先掌握同主语用不定式、情感形容词 + de、成对连词与主语照应、il faut 的不定式与 que 分工以及不定式过去时；进阶层系统展开否定与作用域、被动不定式与介词后形式、观点动词义变、宾语控制、感知/运动与使役、代词式不定式、前置直宾配合边界、关系不定式、à + 不定式以及独立主语/告示/疑问；细节层补充复合不定式两种否定语序、书面省 pas 以及感叹、叙事与名词化不定式。",
+      "motto": "常规同主语改不定式，宾语控制看逻辑主语；先完成用不定式过去时，ne pas 合置代词前",
       "decide": [
-        "先判支配结构（不以主语同异为准）→ 感知动词（voir、entendre、regarder、écouter、sentir）与 faire / laisser 后的不定式可以带自己的独立施事者（J'ai vu Paul sortir）；运动动词表目的直接接不定式（注意 venir + 不定式「前来做」≠ venir de + 不定式「刚刚做完」）；il faut 泛指接不定式、指人用 il faut que + 虚拟式；不定式还可直接作主语或用于说明书与告示",
-        "若是意愿、情感动词/形容词或连词结构，再看前后动作的主语是否相同？ → 主语不同保留 que 从句（或 avant que、pour que、sans que、à condition que、de peur que 等连词从句），再按主句或连词选直陈式或虚拟式",
-        "主语相同时，先排除两类特殊情况 → bien que、quoique 没有对应的不定式结构，主语相同仍须用虚拟式从句；jusqu'à ce que 表时间终点「直到」时仍接虚拟式从句（jusqu'à + 不定式多表程度/结果「以至于」）；espérer、penser、croire、estimer、dire、affirmer 主语相同时既可直接接不定式（不加 de），也可接 que 从句",
-        "其余主语相同的情况改用不定式，并核对介词 → vouloir、souhaiter、préférer、aimer 等直接接不定式；regretter、craindre、avoir peur、exiger 与情感/评价形容词（content、ravi、désolé、surpris、fier 等）加 de；成对连词换介词（avant de、pour、afin de、sans 不加 de、à condition de、de peur de）",
-        "判断不定式动作是否先于主句完成 → 同时或在后用不定式现在时；先已完成（尤其是 après 后规范用不定式过去时，以及 merci de、regretter de 等回顾已完成动作时）用不定式过去时（avoir / être + 过去分词），核对 être 配合及 avoir 普通前置直宾配合",
-        "最后定否定词与代词位置 → ne pas、ne plus、ne jamais、ne rien 合并放在不定式（或助动词）前，代词紧贴不定式（或助动词）前（介词 + ne pas + 代词 + 不定式）；注意 ne … personne、ne … que、ne … aucun(e)、ne … nulle part、ne … ni … ni 不合并置前，ne 在前、第二部分在不定式后"
+        "先识别无需同主语条件的支配与独立结构 → 宾语控制动词（demander / conseiller / permettre / empêcher / inviter 等，对照主语控制 promettre）、感知动词（voir / entendre / écouter）与 faire / laisser 可带独立施事或受事；运动动词表目的直接接不定式（注意 venir + 不定式 ≠ venir de + 不定式）；il faut + 不定式用于一般原则或语境已明示执行人，句中明示执行人用 il faut que + 虚拟式；还有关系不定式（où / prép + qui / quoi / avoir de quoi）、à + 不定式及主语/告示/疑问",
+        "若是意愿、情感动词/形容词或连词结构，再看前后主语是否相同 → 主语不同保留 que 或连词从句（avant que、pour que、sans que、à condition que、de peur que 等），按主句或连词选直陈式或虚拟式",
+        "常规同主语且无对比强调时，先排除两类边界 → bien que、quoique 无对应不定式，同主语仍须用虚拟式从句；jusqu'à ce que 表时间终点「直到」仍接虚拟式（jusqu'à + 不定式多表程度「以至于」）；espérer、penser、croire、estimer、dire、affirmer 同主语时直接不定式与 que + 直陈式双通（注意 dire / penser 换介词会换义）",
+        "其余常规同主语改用不定式并核对介词与主语照应 → vouloir / souhaiter / préférer / aimer 直接接不定式；regretter / craindre / avoir peur / exiger 与情感形容词加 de；成对连词换 avant de / pour / afin de / sans（不加 de）/ à condition de / à moins de / de peur de，避免句首介词不定式悬垂主语（泛指 il faut / on 为例外）",
+        "判断体态与相对先后 → 被动义用 être + 过去分词；动作先于主句完成（含将来语境下的先完成，以及 après 后规范用法、pour 表原因、merci de 致谢已完成动作）用不定式过去时（avoir / être / s'être + 过去分词）；注意 avant de + 不定式过去时合法，核对 être 配合、代动间宾不配合及前置直宾配合边界",
+        "最后定否定、作用域、代词与短副词位置 → 区分否定主句与否定不定式的作用域差别；ne pas / plus / jamais / rien 合并置前，ne … personne / que / aucun(e) / nulle part / ni … ni 分置两侧，sans 替代 ne；代词与自反代词随逻辑主语变化并紧贴不定式前，短副词（bien / mal / mieux / tout / trop）常置于不定式前"
       ],
       "walk": {
         "s": "Bien qu'elle soit ravie d'avoir décroché ce contrat, Claire préfère ne pas le signer tout de suite pour que son avocat puisse le relire.",
@@ -12234,8 +12697,8 @@
           "id": "inf-same-subject",
           "tier": "core",
           "group": "同主语不定式与过去时核心",
-          "h": "意愿/情感动词：同主语用不定式 vs 异主语用 que + 虚拟式",
-          "text": "表示意愿或情感的动词，前后动作主语相同时不用 que 从句，改用不定式；主语不同才用 {k:que} + 虚拟式。改用不定式时要分清介词：vouloir、souhaiter、préférer、aimer 等直接接不定式（不加 de）；regretter、craindre、avoir peur、exiger 等则加 {p:de} 再接不定式。",
+          "h": "意愿/情感动词：常规同主语用不定式 vs 异主语用 que 从句",
+          "text": "表示意愿、要求或情感的动词，在常规同主语且无对比强调时，推荐改用不定式而不保留 que 从句（仅在被动式或刻意对比强调等特殊语境中偶见同主语 {k:que} + 虚拟式）；前后主语不同时则保留 {k:que} + 虚拟式。改用不定式须分清介词：vouloir、souhaiter、préférer、aimer 等直接接不定式（不加 de）；regretter、craindre、avoir peur、exiger 等则加 {p:de} 再接不定式。",
           "formula": [
             "同主语直接接：vouloir / souhaiter / préférer / aimer + 不定式",
             "同主语加 de：regretter / craindre / avoir peur / exiger + {p:de} + 不定式",
@@ -12245,12 +12708,22 @@
             [
               "Je veux {v:partir} tôt, mais je veux {k:que} tu {v:restes}.",
               "我想早点走，但我想让你留下。",
-              "同主语直接接 partir；异主语用 que + 虚拟式"
+              "常规同主语直接接 partir；异主语用 que + 虚拟式"
             ],
             [
               "Je crains {p:de} {v:manquer} la correspondance à Lyon.",
               "我担心赶不上在里昂的换乘列车。",
               "同主语，craindre 加 de + 不定式"
+            ],
+            [
+              "Nous préférons {v:reporter} la réunion plutôt que de décider dans l'urgence.",
+              "我们宁愿推迟会议，也不愿仓促作决定。",
+              "préférer 同主语直接接不定式，不加 de"
+            ],
+            [
+              "La directrice souhaite {k:que} l'équipe {v:présente} un premier bilan vendredi.",
+              "女主任希望团队在周五提交一份初步总结。",
+              "异主语（la directrice / l'équipe）须保留 que + 虚拟式"
             ]
           ]
         },
@@ -12259,9 +12732,10 @@
           "tier": "core",
           "group": "同主语不定式与过去时核心",
           "h": "情感/评价形容词同主语 + de + 不定式",
-          "text": "表示情感或态度的形容词（content、heureux、ravi、désolé、triste、surpris、déçu、fier 等）在主语相同时同样不用 que 从句，而是在形容词后加介词 {p:de}（元音前缩合为 d'）再接不定式；主语不同时仍用 {k:que} + 虚拟式。",
+          "text": "表示情感或态度的形容词（content、heureux、ravi、désolé、triste、surpris、déçu、fier 等）在常规同主语且无对比强调时同样改用不定式，须在形容词后加介词 {p:de}（元音前缩合为 d'）；前后主语不同时仍用 {k:que} + 虚拟式。",
           "formula": [
-            "être + 情感形容词 + {p:de} + 不定式（同主语）"
+            "être + 情感形容词 + {p:de} + 不定式（同主语）",
+            "être + 情感形容词 + {k:que} + 主语 + 虚拟式（异主语）"
           ],
           "ex": [
             [
@@ -12273,6 +12747,11 @@
               "Nous sommes vraiment désolés {p:de} vous {v:faire} attendre.",
               "真抱歉让您久等了。",
               "désolé + de + 代词 + 不定式"
+            ],
+            [
+              "Elle est surprise {k:que} son collègue {v:ait} déjà quitté le bureau.",
+              "她很惊讶同事已经离开办公室了。",
+              "异主语（elle / son collègue）用 que + 虚拟式"
             ]
           ]
         },
@@ -12280,11 +12759,12 @@
           "id": "inf-conj-pairs",
           "tier": "core",
           "group": "同主语不定式与过去时核心",
-          "h": "成对连词 ↔ 介词短语（sans 不加 de，及 bien que / jusqu'à ce que 边界）",
-          "text": "许多接虚拟式的连词在主语相同时有固定的介词短语对应：{k:avant que} → {k:avant de}、{k:pour que} → {p:pour}、{k:afin que} → {p:afin de}、{k:sans que} → {p:sans}（注意 sans 直接接不定式，不加 de）、{k:à condition que} → {k:à condition de}、{k:à moins que} → {k:à moins de}、{k:de peur que} → {k:de peur de}。注意两处边界：{k:bien que} 与 {k:quoique} 没有对应的不定式结构，主语相同仍须用虚拟式从句；{k:jusqu'à ce que} 表示时间终点「直到」时仍接虚拟式从句（法语里存在 jusqu'à + 不定式，多表程度或结果「以至于」，不是 jusqu'à ce que 的常规同义替换）。",
+          "h": "成对连词 ↔ 介词短语、主语照应与泛指例外",
+          "text": "许多接虚拟式的连词在常规同主语且无对比强调时对应固定介词短语：{k:avant que} → {k:avant de}、{k:pour que} → {p:pour}、{k:afin que} → {p:afin de}、{k:sans que} → {p:sans}（不加 de）、{k:à condition que} → {k:à condition de}、{k:à moins que} → {k:à moins de}、{k:de peur que} → {k:de peur de}。注意边界：{k:bien que}、{k:quoique} 无对应不定式，同主语仍须用虚拟式；{k:jusqu'à ce que} 表「直到」仍接虚拟式（jusqu'à + 不定式多表程度「以至于」）。此外，句首介词 + 不定式的逻辑主语须与主句主语一致，避免悬垂主语；但主句为泛指无人称结构（如 il faut、il convient、on）时，逻辑主语可作泛指理解，属于合法例外。",
           "formula": [
             "{k:avant de} / {p:pour} / {p:afin de} / {p:sans} / {k:à condition de} / {k:de peur de} + 不定式",
-            "{k:bien que} / {k:quoique} 无不定式；{k:jusqu'à ce que} 表「直到」仍留虚拟式从句"
+            "{k:bien que} / {k:quoique} 无不定式；{k:jusqu'à ce que} 表「直到」仍留虚拟式",
+            "逻辑主语须与主句主语一致（主句为泛指 il faut / on 除外）"
           ],
           "ex": [
             [
@@ -12301,6 +12781,11 @@
               "{k:Bien qu'}elle {v:soit} fatiguée, elle continue.",
               "虽然她很累，还是继续坚持。",
               "bien que 无对应不定式，同主语仍留虚拟式从句"
+            ],
+            [
+              "{p:Pour} {v:réussir} ce concours, il faut travailler avec méthode.",
+              "为了通过这场选拔考试，必须有方法地学习。",
+              "主句为泛指无人称 il faut，允许与句首 pour + 不定式搭配"
             ]
           ]
         },
@@ -12308,22 +12793,33 @@
           "id": "inf-il-faut",
           "tier": "core",
           "group": "同主语不定式与过去时核心",
-          "h": "il faut + 不定式（泛指）vs il faut que + 虚拟式（指人）",
-          "text": "表达一般性原则、公共规定或泛指要求时，用 {k:il faut} 直接接不定式（不加 de）；需要明确指出由谁执行时，用 {k:il faut que} + 具体主语 + 虚拟式。",
+          "h": "il faut + 不定式与 il faut que + 虚拟式",
+          "text": "{k:il faut} 直接接不定式（不加 de），既可用于一般性原则或公共规定，也可在说话语境已明确执行人时使用（如面对同伴直接说 Il faut partir tout de suite）。当需要在句子内部明确点出执行人（尤其对象不是语境默认者，或有对比需要）时，用 {k:il faut que} + 主语 + 虚拟式。书面语中还可见 {k:il me faut} / {k:il lui faut} + 不定式来点明执行人（读到能认）。",
           "formula": [
-            "泛指：{k:il faut} + 不定式（不加 de）",
-            "指明对象：{k:il faut que} + 主语 + 虚拟式"
+            "原则或语境明示执行人：{k:il faut} + 不定式（不加 de）",
+            "句中明示执行人：{k:il faut que} + 主语 + 虚拟式",
+            "书面语：{k:il} + 间宾代词 + {k:faut} + 不定式"
           ],
           "ex": [
             [
               "{k:Il faut} {v:lire} attentivement chaque clause avant de signer.",
               "签字前必须仔细阅读每一条条款。",
-              "泛指一般原则 → il faut + 直接不定式"
+              "一般性原则 → il faut + 直接不定式"
+            ],
+            [
+              "Le train part dans cinq minutes : {k:il faut} {v:courir} jusqu'au quai.",
+              "火车五分钟后就开了：咱们得赶紧跑向站台。",
+              "语境已明确执行人，同样自然用 il faut + 不定式"
             ],
             [
               "{k:Il faut que} nous {v:partions} avant midi.",
               "我们得在中午前出发。",
-              "指明主语 nous → il faut que + 虚拟式"
+              "句中明示主语 nous → il faut que + 虚拟式"
+            ],
+            [
+              "{k:Il me faut} {v:achever} ce mémoire avant la fin du mois.",
+              "我得在月底前写完这篇论文。",
+              "书面语 il me faut + 不定式明示执行人（读到能认）"
             ]
           ]
         },
@@ -12331,11 +12827,12 @@
           "id": "inf-passe",
           "tier": "core",
           "group": "同主语不定式与过去时核心",
-          "h": "不定式过去时：avoir / être + 过去分词（après 规范用过去时及配合）",
-          "text": "不定式过去时由不定式 {v:avoir} 或 {v:être} 加过去分词构成，表示动作先于主句完成，常见于 {k:après}（après 后规范接不定式过去时，不接不定式现在时）、merci de、regretter de、être ravi de 等结构后。助动词分工与配合规则同复合过去时：用 être 时过去分词与逻辑主语性数配合；代词式动词写作 s'être + 过去分词。",
+          "h": "不定式过去时：构成、相对先后与 après / avant de",
+          "text": "不定式过去时由 {v:avoir} / {v:être}（代词式写作 {c:s'}{v:être}）加过去分词构成，表示不定式动作先于主句动作完成——主句不仅可以是过去或现在，也可以指向将来（如将来某节点前已完成）。配合规则同复合过去时（用 être 与逻辑主语配合）。高频场景包括：{k:après} 后规范接不定式过去时（仅固定熟语 après boire、après manger 属固化例外，读到能认）；{p:pour} + 不定式过去时表原因（「因为做过……」，对照 pour + 不定式现在时表目的）；{k:merci de} 接现在时表当下或即将做，接过去时表感谢已完成的事。另注意 {k:avant de} + 不定式过去时（如 avant d'avoir fini）强调「在完成某事之前」，完全合法，不得判错。",
           "formula": [
-            "不定式过去时：{v:avoir} / {v:être} + 过去分词（先完成）",
-            "{k:Après} + {v:avoir} / {v:être} / {c:s'}{v:être} + 过去分词 , 主句"
+            "不定式过去时：{v:avoir} / {v:être} / {c:s'}{v:être} + 过去分词（相对主句先完成）",
+            "{k:après} + 不定式过去时（规范）；{p:pour} + 不定式过去时（表原因）",
+            "{k:avant de} + 不定式过去时（强调「在完成之前」，合法）"
           ],
           "ex": [
             [
@@ -12349,27 +12846,48 @@
               "动作先于后悔完成 → d'avoir dit"
             ],
             [
-              "{k:Après} {c:s'}{v:être} renseign{a:ée}, Nadia a déposé sa demande.",
-              "咨询清楚后，娜迪亚递交了申请。",
-              "代词式动词不定式过去时，与 Nadia 配合"
+              "J'espère {v:avoir terminé} ce rapport avant vendredi soir.",
+              "我希望能在周五晚上前写完这份报告。",
+              "相对将来截止时间先完成，同样用不定式过去时"
+            ],
+            [
+              "Il a été sanctionné {p:pour} {v:avoir franchi} un feu rouge.",
+              "他因为闯红灯受到了处罚。",
+              "pour + 不定式过去时表原因（≠ pour + 不定式现在时表目的）"
+            ],
+            [
+              "Merci {p:de} {v:patienter} un instant, puis merci {p:d'}{v:avoir patienté}.",
+              "请稍候片刻；感谢您的耐心等待。",
+              "merci de + 现在时表当下/即将请求，+ 过去时表感谢已完成动作"
+            ],
+            [
+              "Le conférencier s'est tu {k:avant d'}{v:avoir conclu} sa démonstration.",
+              "演讲者还没讲完论证就停了下来。",
+              "avant de + 不定式过去时强调「在完成之前」，语法完全合法"
+            ],
+            [
+              "En hiver, il aime lire un chapitre au calme {k:après manger}.",
+              "冬天饭后他喜欢安安静静地读一章书。",
+              "après manger / après boire 是固化熟语例外（读到能认）"
             ]
           ]
         },
         {
           "id": "inf-negation",
           "tier": "advanced",
-          "group": "否定语序、观点动词与支配结构",
-          "h": "不定式的否定与代词语序（合并置前 vs ne … personne / que 等分置）",
-          "text": "否定不定式时，{k:ne pas}、{k:ne plus}、{k:ne jamais}、{k:ne rien} 两部分合并放在不定式（或助动词）前；宾语代词与自反代词紧贴在不定式前，二者同现时按「介词 + ne pas + 代词 + 不定式」排列。但并非所有否定都合并置前：{k:ne … personne}、{k:ne … que}、{k:ne … aucun(e)}、{k:ne … nulle part}、{k:ne … ni … ni} 仍把 ne 放在不定式前、第二部分放在不定式后面（如 ne voir personne、ne voir que lui、n'avoir aucune idée、n'aller nulle part、ne boire ni thé ni café）。",
+          "group": "否定、语序与体态",
+          "h": "不定式否定、作用域、代词与短副词位置",
+          "text": "否定不定式时，{k:ne pas}、{k:ne plus}、{k:ne jamais}、{k:ne rien} 合并放在不定式（或助动词）之前；{k:ne … personne}、{k:ne … que}、{k:ne … aucun(e)}、{k:ne … nulle part}、{k:ne … ni … ni} 则把 ne 放前面、第二部分放不定式后面；{p:sans} 本身带否定，直接配 rien / personne / jamais 而不加 ne（sans rien dire、sans voir personne）。必须区分否定作用域：否定主句动词（ne pas vouloir / ne pas dire de）与否定不定式本身（vouloir ne pas / dire de ne pas）含义不同。宾语代词与双代词紧贴不定式之前（介词 + ne pas + 代词 + 不定式）；短副词（bien、mal、mieux、tout、trop）常前置紧贴不定式（pour mieux comprendre、de tout vérifier），长副词一般置于不定式后。",
           "formula": [
             "合并置前：{k:ne pas} / {k:ne plus} / {k:ne jamais} / {k:ne rien} + (代词) + 不定式",
-            "前后分置：{k:ne} + 不定式 + {k:personne} / {k:que} / {k:aucun(e)} / {k:nulle part} / {k:ni … ni}"
+            "前后分置：{k:ne} + 不定式 + {k:personne} / {k:que} / {k:aucun(e)} / {k:nulle part} / {k:ni … ni}",
+            "作用域：ne pas + 主句动词 + 不定式 ≠ 主句动词 + ne pas + 不定式；{p:sans} + rien / personne + 不定式"
           ],
           "ex": [
             [
               "Je te conseille {p:de} {k:ne pas} {c:lui en} {v:parler} ce soir.",
               "我建议你今晚别跟他提这件事。",
-              "ne pas 合并在代词 lui en 之前"
+              "ne pas 合并在双代词 lui en 之前"
             ],
             [
               "Il a promis {p:de} {k:ne plus} {v:fumer} dès janvier.",
@@ -12380,18 +12898,66 @@
               "Elle préfère {k:ne} {v:voir} {k:personne} et {k:n'}{v:avoir} {k:aucune} visite aujourd'hui.",
               "她今天宁愿谁也不见，也不接受任何来访。",
               "ne … personne 与 ne … aucune 分置不定式两侧"
+            ],
+            [
+              "Il a quitté la salle {p:sans} {k:rien} {v:dire} ni {v:regarder} {k:personne}.",
+              "他什么也没说、谁也没看就离开了房间。",
+              "sans 替代 ne，rien 在不定式前、personne 在不定式后"
+            ],
+            [
+              "Elle ne m'a pas demandé de venir, mais elle m'a demandé {p:de} {k:ne pas} {v:venir}.",
+              "她不是没叫我来，而是叫我别来。",
+              "否定主句与否定不定式的作用域差别"
+            ],
+            [
+              "Relis le contrat {p:pour} {k:mieux} {v:comprendre} et {k:tout} {v:vérifier}.",
+              "重读一遍合同，以便更好地理解并把一切核实清楚。",
+              "短副词 mieux、tout 常前置紧贴不定式"
+            ]
+          ]
+        },
+        {
+          "id": "inf-passive-preps",
+          "tier": "advanced",
+          "group": "否定、语序与体态",
+          "h": "被动不定式与介词后动词形式选择",
+          "text": "当不定式的逻辑主语承受动作时，用被动不定式 {v:être} + 过去分词，过去分词与逻辑主语做性数配合（如 Elle craint d'être écartée）；强调被动状态先于主句完成时可用被动不定式过去时 {v:avoir été} + 过去分词（读到能认）。在介词选择上，法语介词后接动词常规用不定式（pour、sans、avant de、au lieu de、par、à、de 等），仅两处特殊：{p:en} 后接现在分词构成副动词（en arrivant），{k:après} 后规范接不定式过去时（après avoir vérifié）。",
+          "formula": [
+            "被动不定式：{v:être} + 过去分词（与逻辑主语配合） · 先完成：{v:avoir été} + 过去分词",
+            "介词 + 不定式（常规）；仅 {p:en} + 现在分词、{k:après} + 不定式过去时例外"
+          ],
+          "ex": [
+            [
+              "Ces candidates refusent {p:d'}{v:être} jug{a:ées} sur leur âge.",
+              "这些女候选人拒绝因年龄受到评判。",
+              "被动不定式 être jugées 与阴性复数逻辑主语 candidates 配合"
+            ],
+            [
+              "L'architecte déplore {p:d'}{v:avoir été} ten{a:u} à l'écart du projet.",
+              "这位建筑师遗憾自己曾被排除在项目之外。",
+              "被动不定式过去时 avoir été tenu 表示先于 déplore 完成（读到能认）"
+            ],
+            [
+              "{p:Au lieu de} {v:protester}, il a choisi de commencer {p:par} {v:écouter} les habitants.",
+              "他没有抗议，而是选择先倾听居民意见。",
+              "au lieu de、par 等介词后常规接不定式，不接现在分词"
+            ],
+            [
+              "{p:En} {v:relisant} la note {k:après} {v:avoir consulté} le juriste, elle a repéré une erreur.",
+              "在咨询过法律顾问后重读备忘录时，她发现了一处错误。",
+              "en 接现在分词、après 接不定式过去时，对照其他介词接不定式现在时"
             ]
           ]
         },
         {
           "id": "inf-opinion-both",
           "tier": "advanced",
-          "group": "否定语序、观点动词与支配结构",
-          "h": "观点与陈述动词同主语双通：espérer / penser / croire / estimer / dire / affirmer",
-          "text": "与 vouloir / regretter 必须换不定式不同，表示预期、看法或陈述的 {v:espérer}、{v:penser}、{v:croire}、{v:estimer}、{v:dire}、{v:affirmer} 在前后主语相同时两种结构都成立：既可以直接接不定式（注意不加 de，先完成则用不定式过去时），也可以保留 {k:que} + 直陈式从句。",
+          "group": "否定、语序与体态",
+          "h": "观点与陈述动词双通及换介词义变",
+          "text": "表示预期、看法或陈述的 {v:espérer}、{v:penser}、{v:croire}、{v:estimer}、{v:dire}、{v:affirmer} 在前后主语相同时两种结构都成立：既可直接接不定式（不加 de，先完成用不定式过去时，书面语更简练推荐），也可保留 {k:que} + 直陈式从句。注意搭配切换引起的义变：{v:dire} + 直接不定式表同主语「声称、自称」，{v:dire à qqn de} + 不定式则表「吩咐/要求某人做」；{v:penser} + 直接不定式表「以为、打算」，{v:penser à} + 不定式则表「想到、记得要做」。",
           "formula": [
-            "espérer / penser / croire / estimer + 直接不定式（不加 de）",
-            "= espérer / penser / croire / estimer + {k:que} + 直陈式从句"
+            "espérer / penser / croire / estimer / dire / affirmer + 直接不定式（无 de）= + {k:que} + 直陈式",
+            "{v:dire} + 不定式（声称）≠ {v:dire à qqn de} + 不定式（吩咐）；{v:penser} + 不定式（以为/打算）≠ {v:penser à} + 不定式（记得做）"
           ],
           "ex": [
             [
@@ -12402,18 +12968,61 @@
             [
               "Le ministre estime {v:avoir tenu} ses engagements.",
               "部长认为自己履行了承诺。",
-              "书面语 estimer + 不定式过去时（不加 de）"
+              "书面语 estimer + 不定式过去时更简练（不加 de）"
+            ],
+            [
+              "Le témoin dit {v:avoir vu} le suspect, mais le juge lui a dit {p:de} {v:patienter}.",
+              "证人声称看见过嫌疑人，但法官吩咐他先等着。",
+              "dire + 直接不定式「声称」vs dire à qqn de + 不定式「吩咐」"
+            ],
+            [
+              "Je pense {v:partir} tôt demain, alors je dois penser {p:à} {v:régler} mon réveil.",
+              "我打算明天早点走，所以得记得定好闹钟。",
+              "penser + 直接不定式「打算」vs penser à + 不定式「记得做」"
+            ]
+          ]
+        },
+        {
+          "id": "inf-object-control",
+          "tier": "advanced",
+          "group": "支配结构、代动与配合",
+          "h": "主句宾语作不定式施事 vs 主语控制",
+          "text": "表示请求、劝告、许可、禁止或促使的动词常由主句的宾语（间接宾语或直接宾语）充当不定式的逻辑主语，不受「前后主语相同」限制：如 {v:demander} / {v:conseiller} / {v:permettre} / {v:interdire} / {v:ordonner à qqn de} + 不定式、{v:empêcher} / {v:prier} / {v:persuader qqn de} + 不定式、{v:inviter} / {v:encourager} / {v:obliger qqn à} + 不定式。须与「主语控制」动词对照：{v:promettre à qqn de} + 不定式、{v:menacer qqn de} + 不定式的逻辑主语仍是主句主语，而非间接宾语（如 Paul a promis à Léa de revenir 是 Paul 回来）。",
+          "formula": [
+            "宾语控制：demander / conseiller / permettre / interdire à qqn {p:de} + 不定式 · empêcher / prier qqn {p:de} · inviter / obliger qqn {p:à}",
+            "主语控制对照：promettre à qqn {p:de} + 不定式（施事仍为主句主语）"
+          ],
+          "ex": [
+            [
+              "Le médecin {c:lui} a conseillé {p:de} {v:réduire} sa consommation de sel.",
+              "医生建议他减少盐的摄入量。",
+              "宾语控制：不定式 réduire 的施事者是间接宾语 lui"
+            ],
+            [
+              "La pluie a empêché les coureurs {p:de} {v:franchir} le col avant midi.",
+              "大雨阻止了骑手们在中午前翻过山口。",
+              "empêcher qqn de + 不定式：直接宾语 les coureurs 是逻辑主语"
+            ],
+            [
+              "La présidente a invité les élus {p:à} {v:déposer} leurs amendements avant jeudi.",
+              "主席邀请议员们在周四前提交修正案。",
+              "inviter qqn à + 不定式：直接宾语 les élus 是逻辑主语"
+            ],
+            [
+              "Paul a promis à Léa {p:de} {v:revenir} avant la fin du mois.",
+              "保罗向蕾雅承诺月底前回来。",
+              "主语控制：promettre à qqn de 的施事者仍是主句主语 Paul"
             ]
           ]
         },
         {
           "id": "inf-perception-motion",
           "tier": "advanced",
-          "group": "否定语序、观点动词与支配结构",
-          "h": "感知动词（可带独立施事者）与运动动词表目的",
-          "text": "感知动词（{v:voir}、{v:entendre}、{v:regarder}、{v:écouter}、{v:sentir}）后直接接不定式，并且不定式可以带自己的独立施事者（置于不定式前或后均可，如 J'ai vu Paul sortir / J'ai entendu chanter les oiseaux），不受同主语限制。运动动词（{v:aller}、{v:venir}、{v:sortir}、{v:monter}、{v:descendre}、{v:passer}）后直接接不定式表示目的，不加 à 或 de。注意区分 {v:venir} + 不定式（「前来做某事」）与 {v:venir de} + 不定式（「刚刚做完某事」，见「情态动词和动作阶段」）。",
+          "group": "支配结构、代动与配合",
+          "h": "感知动词与运动动词（施事/受事与 venir 辨析）",
+          "text": "感知动词（{v:voir}、{v:entendre}、{v:regarder}、{v:écouter}、{v:sentir}）后直接接不定式，可带独立施事者（置于不定式前或后均可，如 J'ai vu Paul sortir / J'ai entendu chanter les oiseaux），也可接不定式的受事宾语构成被动义（如 J'ai entendu chanter cette chanson「听见有人唱这首歌」）；当施事或受事代词化时前置在感知动词前（Je l'ai entendu chanter）。对比现在分词：感知动词 + 不定式侧重动作全过程或事件本身，+ 现在分词则截取正在进行的瞬间（详「现在分词与复合分词」）。运动动词（{v:aller}、{v:venir}、{v:sortir}、{v:monter}、{v:descendre}、{v:passer}）后直接接不定式表目的（不加 à 或 de），注意区分 {v:venir} + 不定式（「前来做某事」）与 {v:venir de} + 不定式（「刚刚做完某事」，详「情态动词和动作阶段」）。",
           "formula": [
-            "感知动词（voir / entendre / écouter）+ 施事者 + 不定式（或 不定式 + 施事者）",
+            "感知动词 + 施事 + 不定式 / 不定式 + 施事或受事（代词前置在感知动词前）",
             "运动动词（aller / venir / sortir / passer）+ 直接不定式 = 目的（venir ≠ venir de）"
           ],
           "ex": [
@@ -12423,25 +13032,30 @@
               "感知动词带独立施事者 Paul + 不定式"
             ],
             [
+              "J'ai entendu {v:jouer} cette sonate dans le jardin du conservatoire.",
+              "我听见音乐学院的花园里有人演奏这首奏鸣曲。",
+              "cette sonate 是 jouer 的受事宾语，整体表被动义"
+            ],
+            [
               "Elle est sortie {v:acheter} du pain à la boulangerie.",
               "她出去到面包店买面包了。",
               "运动动词 sortir 直接接不定式表目的，不加 à"
             ],
             [
-              "Il {v:vient} {v:chercher} son dossier au secrétariat.",
-              "他到秘书处来拿他的档案。",
-              "venir + 不定式表「来做某事」（≠ venir de + 不定式「刚刚做过」）"
+              "Il {v:vient} {v:chercher} son dossier, alors que son collègue {v:vient de} {v:partir}.",
+              "他来取档案，而他的同事刚刚离开。",
+              "venir + 不定式「前来做」vs venir de + 不定式「刚刚做完」"
             ]
           ]
         },
         {
           "id": "inf-faire-laisser",
           "tier": "advanced",
-          "group": "否定语序、观点动词与支配结构",
-          "h": "faire / laisser + 不定式（使役与放任）",
-          "text": "{v:faire} + 直接不定式表示「让/请别人做某事」或「使……发生」，{v:laisser} + 直接不定式表示「任由、允许某人做某事」。与感知动词一样，后面的不定式可以带独立施事者，不加介词 à 或 de（代词位置与使役细节详见「使役结构」）。",
+          "group": "支配结构、代动与配合",
+          "h": "faire / laisser + 不定式（使役与放任概览）",
+          "text": "{v:faire} + 直接不定式表示「让/请别人做某事」或「使……发生」，{v:laisser} + 直接不定式表示「任由、允许某人做某事」。与感知动词一样，不定式不加介词 à 或 de，且可带独立施事者或受事者；代词紧贴位置及施事引出介词（à / par）等细则归「使役结构」主讲。",
           "formula": [
-            "{v:faire} / {v:laisser} + 直接不定式（不加 à / de）"
+            "{v:faire} / {v:laisser} + 直接不定式（不加 à / de；细则见「使役结构」）"
           ],
           "ex": [
             [
@@ -12457,59 +13071,47 @@
           ]
         },
         {
-          "id": "inf-subject-notice",
+          "id": "inf-pronominal",
           "tier": "advanced",
-          "group": "否定语序、观点动词与支配结构",
-          "h": "不定式作主语及说明书、告示代替命令式",
-          "text": "不定式可以像名词一样直接充当句子主语（常表一般性观点或格言）；在公共告示、药品标签、菜谱与操作说明中，也常用不定式（或 {k:Ne pas} + 不定式）代替命令式发出中性指令。",
+          "group": "支配结构、代动与配合",
+          "h": "代词式动词的不定式：人称随从、否定与过去时",
+          "text": "代词式动词作不定式时，自反代词须随不定式的逻辑主语改变人称（me / te / se / nous / vous / se），不能照抄字典原形里的 se；仅在泛指或无人称主句（如 il faut se méfier）时保留 se。否定时 {k:ne pas} 置于自反代词之前（de ne pas vous inquiéter）。不定式过去时固定用 {c:s'}{v:être} + 过去分词：自反代词作直接宾语时过去分词与逻辑主语配合，作间接宾语（如 se téléphoner、se parler、se laver les mains）时不配合（细则见「代词式动词」）。",
           "formula": [
-            "不定式（主语）+ 第三人称单数动词",
-            "告示 / 说明书：({k:Ne pas}) + 不定式"
+            "人称随从：主句 + {c:me / te / se / nous / vous} + 不定式（泛指保留 {c:se}）",
+            "否定与过去时：{k:ne pas} + 自反代词 + 不定式 · {c:m' / t' / s' / nous / vous} + {v:être} + 过去分词"
           ],
           "ex": [
             [
-              "{v:Voyager} seul apprend souvent à mieux se connaître.",
-              "独自旅行往往能让人更了解自己。",
-              "不定式 Voyager 作主语"
+              "Avant de signer le bail, vous devez {c:vous} {v:renseigner} sur les charges.",
+              "签租约之前，您应当了解一下杂费情况。",
+              "逻辑主语为 vous，自反代词随从改作 vous（不用 se）"
             ],
             [
-              "{k:Ne pas} {v:déranger} ; {v:Agiter} avant emploi.",
-              "请勿打扰；使用前摇匀。",
-              "告示与说明书用不定式代替命令式"
-            ]
-          ]
-        },
-        {
-          "id": "inf-neg-compound-literary",
-          "tier": "detail",
-          "group": "高阶语序与配合细节",
-          "h": "不定式过去时两种否定语序与书面省 pas",
-          "text": "否定不定式过去时最常用的是把 {k:ne pas} 合并放在助动词前（de ne pas avoir pu venir）；在偏书面语体里，也允许把 pas 放在助动词与过去分词之间（de n'{v:avoir} {k:pas} pu venir）。此外，书面语中 {v:pouvoir}、{v:savoir}、{v:oser}、{v:cesser} 的否定不定式有时可省略 pas（如 Je regrette de ne pouvoir assister…）。",
-          "formula": [
-            "常见：{k:ne pas} + {v:avoir} / {v:être} + 过去分词 · 书面：{k:n'}{v:avoir} {k:pas} + 过去分词",
-            "书面省 pas：{k:ne} + pouvoir / savoir / oser / cesser"
-          ],
-          "ex": [
-            [
-              "Elle regrette {p:de} {k:ne pas} {v:avoir pu} assister à la séance.",
-              "她很遗憾没能出席会议。",
-              "标准现代语序：ne pas 置于助动词前（书面亦可写 de n'avoir pas pu）"
+              "Je vous conseille {p:de} {k:ne pas} {c:vous} {v:inquiéter} avant les résultats.",
+              "我建议您在结果出来前不要担心。",
+              "宾语控制 vous，否定 ne pas 置于自反代词 vous 之前"
             ],
             [
-              "Je regrette {p:de} {k:ne} {v:pouvoir} répondre favorablement à votre demande.",
-              "很遗憾我无法对贵方申请作出肯定答复。",
-              "正式书面信函中 pouvoir 省 pas"
+              "Nous regrettons {p:de} {c:nous} {v:être} tromp{a:és} d'horaire hier matin.",
+              "我们很遗憾昨天早上记错了时间。",
+              "不定式过去时自反代词随 nous 变动，se tromper 与逻辑主语配合"
+            ],
+            [
+              "{k:Après} {c:s'}{v:être} lav{a:é} les mains, les enfants se sont mis à table.",
+              "洗完手后，孩子们坐到了餐桌旁。",
+              "后有直接宾语 les mains，自反代词为间接宾语，过去分词不配合"
             ]
           ]
         },
         {
           "id": "inf-preposed-cod",
-          "tier": "detail",
-          "group": "高阶语序与配合细节",
-          "h": "带前置直宾代词的不定式过去时配合",
-          "text": "当不定式过去时用 {v:avoir} 作助动词，且直接宾语代词（me、te、le、la、nous、vous、les）前置在助动词 avoir 之前时，过去分词须与该前置直接宾语做性数配合（与「复合过去时」「过去分词的配合」一致）。",
+          "tier": "advanced",
+          "group": "支配结构、代动与配合",
+          "h": "不定式过去时前置直宾配合与三大边界",
+          "text": "不定式过去时用 {v:avoir} 作助动词时，若直接宾语代词（me、te、le、la、nous、vous、les）前置在 avoir 之前，过去分词须与该直宾代词性数配合（如 de vous avoir réveillée、de les avoir prévenus）。同时须牢记三处不配合边界：其一，副代词 {c:en} 前置时不引起配合（Merci de m'en avoir envoyé）；其二，{v:faire} + 不定式的过去分词 fait 固定不配合（Je regrette de l'avoir fait attendre）；其三，感知动词后若前置代词是不定式的受事而非施事，过去分词同样不配合（如 Cette aria, je suis ravi de l'avoir entendu chanter，读到能认）。",
           "formula": [
-            "介词 + 直接宾语代词 + {v:avoir} + 过去分词（与前置直宾代词配合）"
+            "前置直宾代词 + {v:avoir} + 过去分词（与该直宾配合）",
+            "三处不配合：前置 {c:en} · {v:avoir fait} + 不定式 · 感知动词前置受事 + 不定式"
           ],
           "ex": [
             [
@@ -12521,6 +13123,176 @@
               "Merci {p:de} {c:les} {v:avoir} préven{a:us} avant le départ.",
               "谢谢你在出发前通知了他们。",
               "les 为前置直宾（阳性复数）→ prévenus"
+            ],
+            [
+              "Des brochures ? Merci {p:de} m'{c:en} {v:avoir} envoy{a:é} dès lundi.",
+              "宣传册吗？谢谢你周一就给我寄了一些。",
+              "副代词 en 前置时不配合 → envoyé"
+            ],
+            [
+              "Votre collègue est encore là : je regrette {p:de} {c:l'}{v:avoir fait} attendre.",
+              "您的女同事还在那儿：真抱歉让她久等了。",
+              "faire + 不定式结构中 fait 固定不配合"
+            ],
+            [
+              "Cette symphonie, je suis ravi {p:de} {c:l'}{v:avoir entendu} jouer à Lyon.",
+              "这首交响曲，我很高兴曾在里昂听人演奏过。",
+              "l' 是 jouer 的受事而非施事，entendu 不配合（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "inf-relative",
+          "tier": "advanced",
+          "group": "独立、关系与 à + 不定式",
+          "h": "关系不定式：où、介词 + qui/quoi 与 avoir de quoi",
+          "text": "名词或代词后可接「关系词 + 不定式」构成紧凑定语，表示「可供做某事的……」，常出现在 chercher、trouver、avoir、il n'y a pas 等动词后。三种高频句型：{k:où} + 不定式表地点或场合（un endroit où dormir）；{p:介词} + {k:qui}（指人）或 {k:quoi}（指物）+ 不定式（quelqu'un sur qui compter、un outil avec quoi travailler、rien à quoi penser）；固定表达 {k:avoir de quoi} + 不定式表示「有足够的条件/财力做某事」（Elle a de quoi vivre）。注意指人与指物须严格区分 qui 与 quoi。",
+          "formula": [
+            "名词 + {k:où} + 不定式 · 先行词 + 介词 + {k:qui}（人）/ {k:quoi}（物）+ 不定式",
+            "{k:avoir de quoi} + 不定式（有足够条件/钱做某事）"
+          ],
+          "ex": [
+            [
+              "Les randonneurs cherchent un refuge {k:où} {v:passer} la nuit.",
+              "徒步者们在找一间可以过夜的山间木屋。",
+              "地点先行词 un refuge + où + 不定式"
+            ],
+            [
+              "Dans cette épreuve, elle a heureusement une amie {p:sur} {k:qui} {v:compter}.",
+              "在这场考验中，幸好她有一位可以信赖的朋友。",
+              "指人先行词 une amie + 介词 sur + qui + 不定式"
+            ],
+            [
+              "Sans dictionnaire, je n'avais rien {p:avec} {k:quoi} {v:vérifier} cette traduction.",
+              "没有词典，我手头没有任何可用来核对这段译文的工具。",
+              "指物先行词 rien + 介词 avec + quoi + 不定式"
+            ],
+            [
+              "Avec cette bourse, l'étudiante a {k:de quoi} {v:financer} son année de recherche.",
+              "有了这笔奖学金，这名女学生有足够的经费支持她一年的研究。",
+              "固定结构 avoir de quoi + 不定式"
+            ]
+          ]
+        },
+        {
+          "id": "inf-a-passive",
+          "tier": "advanced",
+          "group": "独立、关系与 à + 不定式",
+          "h": "à + 不定式：被动待办义、用途、序数与 il est / c'est 边界",
+          "text": "名词或代词后接 {p:à} + 不定式常带被动或待办义（une maison à vendre「待售房屋」、un dossier à vérifier「待核查的档案」、un détail à ne pas oublier），也可表器物或场所的用途（une machine à laver、une salle à manger）；序数或限定词 {k:le premier} / {k:le dernier} / {k:le seul} 后同样用 {p:à} + 不定式（Elle est la seule à savoir la vérité）。同时须区分形容词后的介词边界：无人称形式主语 {k:il est} + 形容词后用 {p:de} + 不定式（Il est difficile de résumer ce texte），而具体主语或回指前文的 {k:c'est} + 形容词后须用 {p:à} + 不定式（Ce texte est difficile à résumer、C'est facile à dire）。",
+          "formula": [
+            "名词 + {p:à} + 不定式（待办/被动义、用途） · le premier / dernier / seul + {p:à} + 不定式",
+            "{k:il est} + 形容词 + {p:de} + 不定式 vs 具体主语 / {k:c'est} + 形容词 + {p:à} + 不定式"
+          ],
+          "ex": [
+            [
+              "Le notaire a trois dossiers urgents {p:à} {v:examiner} avant ce soir.",
+              "公证人今晚前有三份紧急档案待审阅。",
+              "名词 + à + 不定式表待办/被动义"
+            ],
+            [
+              "Ils viennent d'installer une nouvelle machine {p:à} {v:laver} dans la buanderie.",
+              "他们刚在洗衣房装了一台新洗衣机。",
+              "名词 + à + 不定式表用途"
+            ],
+            [
+              "Nadia est la seule {p:à} {v:connaître} le code d'accès de la salle serveur.",
+              "娜迪亚是唯一知道机房门禁密码的人。",
+              "le seul / la seule + à + 不定式"
+            ],
+            [
+              "{k:Il est} difficile {p:de} {v:résumer} cette loi, mais son principe est simple {p:à} {v:expliquer}.",
+              "概括这部法律很难，但它的原则解释起来很简单。",
+              "无人称 il est + adj + de 对照具体主语 + adj + à"
+            ]
+          ]
+        },
+        {
+          "id": "inf-subject-notice",
+          "tier": "advanced",
+          "group": "独立、关系与 à + 不定式",
+          "h": "不定式独立用法：主语、告示与直接/间接疑问",
+          "text": "不定式可独立充当句子主语（谓语用第三人称单数，常表一般性观点或格言），也可在公共告示、药品标签、菜谱与操作说明中代替命令式发出中性指令（含 {k:Ne pas} + 不定式）。此外，疑问词（que、où、comment、pourquoi、à qui、quel + 名词等）后可直接接不定式，构成表达犹豫或商议的直接疑问句（Que faire ?、Où aller ?）以及 savoir / demander / chercher / décider 后的间接疑问（日常通用 quoi + 不定式，如 Je ne sais pas quoi faire、Elle ignore comment répondre；正式书面语中 ne savoir 后偶见省略 pas 的 que + 不定式，如 Je ne sais que faire）。",
+          "formula": [
+            "不定式（主语）+ 三单动词 · 告示：({k:Ne pas}) + 不定式",
+            "直接疑问：{k:Que / Où / Comment} + 不定式 ? · 间接疑问：savoir / chercher + {k:quoi / où / comment} + 不定式"
+          ],
+          "ex": [
+            [
+              "{v:Voyager} seul apprend souvent à mieux se connaître.",
+              "独自旅行往往能让人更了解自己。",
+              "不定式 Voyager 作主语"
+            ],
+            [
+              "{k:Ne pas} {v:déranger} ; {v:Agiter} avant emploi.",
+              "请勿打扰；使用前摇匀。",
+              "告示与说明书用不定式代替命令式"
+            ],
+            [
+              "{k:Que} {v:faire} devant un retard pareil et {k:où} {v:passer} la nuit ?",
+              "面对这样的延误该怎么办，今晚又去哪儿过夜？",
+              "疑问词 + 不定式构成商议性直接疑问句"
+            ],
+            [
+              "Je ne sais vraiment pas {k:quoi} {v:répondre} à cette proposition.",
+              "我真不知道该如何回复这项提议。",
+              "间接疑问用 quoi + 不定式（不用 que）"
+            ]
+          ]
+        },
+        {
+          "id": "inf-neg-compound-literary",
+          "tier": "detail",
+          "group": "高阶语序与书面辨认",
+          "h": "复合不定式两种否定语序与书面省 pas",
+          "text": "否定不定式过去时，现代法语推荐把 {k:ne pas} 合并放在助动词前（de ne pas avoir pu venir，更自然稳妥）；在偏书面语体里，也常见把 pas 放在助动词与过去分词之间（de n'{v:avoir} {k:pas} pu venir，读到能认）。此外，正式书面语中 {v:pouvoir}、{v:savoir}、{v:oser}、{v:cesser} 的否定不定式可省略 pas（如 Je regrette de ne pouvoir assister…，读到能认）。",
+          "formula": [
+            "现代推荐：{k:ne pas} + {v:avoir} / {v:être} + 过去分词 · 书面常见：{k:n'}{v:avoir} {k:pas} + 过去分词",
+            "书面省 pas：{k:ne} + pouvoir / savoir / oser / cesser"
+          ],
+          "ex": [
+            [
+              "Elle regrette {p:de} {k:ne pas} {v:avoir pu} assister à la séance.",
+              "她很遗憾没能出席会议。",
+              "现代推荐语序：ne pas 置于助动词前"
+            ],
+            [
+              "Le rapporteur déplore {p:de} {k:n'}{v:avoir} {k:pas} {v:reçu} les annexes à temps.",
+              "报告人遗憾未能按时收到附件。",
+              "书面语把 pas 放在助动词与过去分词之间（读到能认）"
+            ],
+            [
+              "Je regrette {p:de} {k:ne} {v:pouvoir} répondre favorablement à votre demande.",
+              "很遗憾我无法对贵方申请作出肯定答复。",
+              "正式书面信函中 pouvoir 省 pas（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "inf-literary-nominal",
+          "tier": "detail",
+          "group": "高阶语序与书面辨认",
+          "h": "感叹不定式、叙事不定式与名词化不定式",
+          "text": "书面阅读中还会遇到三类特殊不定式（均属读到能认）：一是感叹不定式，常前接重读代词或名词表达惊讶、愤慨或不可置信（Moi, mentir à un ami !）；二是叙事不定式（infinitif de narration），以「主语 + {p:de} + 不定式」衔接上文，生动描写突发连锁反应（Et tous les convives d'éclater de rire）；三是名词化不定式，前加冠词直接充当阳性名词使用，并可按名词变复数（le savoir、le devoir、le dîner、le rire、au lever du jour）。",
+          "formula": [
+            "感叹：重读代词 / 名词 , + 不定式 ! · 叙事：Et + 主语 + {p:de} + 不定式",
+            "名词化：le / un + 不定式（阳性，如 le savoir、le dîner、au coucher du soleil）"
+          ],
+          "ex": [
+            [
+              "Moi, {v:accepter} un tel compromis ? Jamais !",
+              "让我接受这样的妥协？休想！",
+              "感叹不定式表达强烈反感或难以置信（读到能认）"
+            ],
+            [
+              "La porte s'ouvrit brusquement, et les enfants {p:de} {v:courir} vers le jardin.",
+              "门猛地打开，孩子们立刻朝花园奔去。",
+              "书面叙事不定式 de + 不定式表现紧接发生的动作（读到能认）"
+            ],
+            [
+              "Au {v:lever} du jour, {v:le savoir}-faire de l'artisan se lit déjà dans chaque geste.",
+              "黎明时分，工匠的技艺早已体现在每一个动作里。",
+              "名词化不定式 le lever、le savoir-faire 作阳性名词（读到能认）"
             ]
           ]
         }
@@ -12625,6 +13397,37 @@
             ]
           ],
           "note": "jusqu'à ce que 表时间终点「直到」时同样保留虚拟式从句；法语中另有 jusqu'à + 不定式，多表程度或结果（「以至于」）。"
+        },
+        {
+          "title": "à + 不定式与形容词介词边界",
+          "tag": "inf-a-passive",
+          "headers": [
+            "结构",
+            "语义 / 条件",
+            "例句"
+          ],
+          "rows": [
+            [
+              "名词 + {p:à} + 不定式",
+              "待办或被动义；器物/场所用途",
+              "un dossier {p:à} {v:signer} ; une machine {p:à} {v:laver}"
+            ],
+            [
+              "le premier / dernier / seul + {p:à}",
+              "序数或唯一限定后接不定式",
+              "Elle est la première {p:à} {v:arriver}."
+            ],
+            [
+              "{k:il est} + 形容词 + {p:de} + 不定式",
+              "无人称形式主语 il 后置真正主语",
+              "{k:Il est} facile {p:de} {v:critiquer} ce plan."
+            ],
+            [
+              "具体主语 / {k:c'est} + 形容词 + {p:à}",
+              "形容词说明主语承受该动作的性质",
+              "Ce plan est facile {p:à} {v:appliquer} ; {k:c'est} bon {p:à} {v:savoir}."
+            ]
+          ]
         }
       ],
       "pitfalls": [
@@ -12633,7 +13436,7 @@
           "label": "同主语不用 que 从句（*Je voudrais que je parte）",
           "wrong": "Je voudrais que je parte plus tôt aujourd'hui.",
           "right": "Je voudrais {v:partir} plus tôt aujourd'hui.",
-          "why": "按「我希望我早点走」造了 que 从句。意愿与情感动词前后主语相同时，法语改用不定式。",
+          "why": "按中文「我想我早点走」照搬了 que 从句。意愿与情感动词在常规同主语且无对比强调时改用不定式。",
           "tag": "inf-same-subject"
         },
         {
@@ -12653,13 +13456,37 @@
           "right": "J'ai décidé {p:de} {k:ne pas} {v:sortir} ce soir.",
           "why": "照变位动词的语序把 pas 放到了动词后。不定式否定时，ne pas / ne plus / ne jamais / ne rien 合并放在不定式之前。",
           "tag": "inf-negation"
+        },
+        {
+          "wrong": "Pour réussir l'examen, le travail quotidien est indispensable.",
+          "right": "{p:Pour} {v:réussir} l'examen, vous devez travailler chaque jour.",
+          "why": "句首介词不定式悬垂：le travail 不能作 réussir 的施事者。除主句为泛指 il faut / on 外，主句主语须与不定式逻辑主语一致。",
+          "tag": "inf-conj-pairs"
+        },
+        {
+          "wrong": "Vous devez se préparer avant l'entretien.",
+          "right": "Vous devez {c:vous} {v:préparer} avant l'entretien.",
+          "why": "照搬字典原形 se préparer。代词式动词作不定式时，自反代词须随逻辑主语（vous）变作 vous。",
+          "tag": "inf-pronominal"
+        },
+        {
+          "wrong": "Ce texte est difficile de résumer en dix lignes.",
+          "right": "Ce texte est difficile {p:à} {v:résumer} en dix lignes.",
+          "why": "混用了无人称结构 il est difficile de。当主语是具体名词 Ce texte（或回指前文的 c'est）时，形容词后须用 à + 不定式。",
+          "tag": "inf-a-passive"
+        },
+        {
+          "wrong": "Je cherche un outil avec qui travailler sur ce chantier.",
+          "right": "Je cherche un outil {p:avec} {k:quoi} {v:travailler} sur ce chantier.",
+          "why": "关系不定式中 qui 指人、quoi 指物；先行词 un outil 指物，介词 avec 后须用 quoi。",
+          "tag": "inf-relative"
         }
       ],
       "pairs": [
         {
           "a": "Je suis désolé d'être en retard à la réunion.",
           "b": "Je suis désolé que tu sois en retard à la réunion.",
-          "d": "主从句主语相同（都是 je）时，形容词 désolé 后用 de + 不定式；主语不同（je / tu）时须改用 que + 虚拟式",
+          "d": "主从句常规同主语（都是 je）时，形容词 désolé 后用 de + 不定式；主语不同（je / tu）时须改用 que + 虚拟式",
           "tag": "inf-adj-de"
         },
         {
@@ -12677,14 +13504,32 @@
         {
           "a": "Il faut déposer le dossier avant vendredi.",
           "b": "Il faut que vous déposiez le dossier avant vendredi.",
-          "d": "il faut + 不定式表示泛指的一般要求；需要指明具体执行人（vous）时，须用 il faut que + 虚拟式",
+          "d": "il faut + 不定式可用于一般原则或语境已明示执行人的情形；句中需要明确点出具体执行人（vous）时，用 il faut que + 虚拟式",
           "tag": "inf-il-faut"
+        },
+        {
+          "a": "Il ne m'a pas dit de venir à la réunion.",
+          "b": "Il m'a dit de ne pas venir à la réunion.",
+          "d": "否定主句动词（ne … pas dit）表示「他没有叫我来」；否定不定式本身（de ne pas venir）表示「他明确叫我别来」，作用域不同",
+          "tag": "inf-negation"
+        },
+        {
+          "a": "Il est difficile de résumer cet article en trois lignes.",
+          "b": "Cet article est difficile à résumer en trois lignes.",
+          "d": "无人称形式主语 il est + 形容词后用 de 引出不定式；以具体名词 cet article（或回指前文的 c'est）作主语时，形容词后用 à 引出不定式",
+          "tag": "inf-a-passive"
         }
       ],
       "drillPatches": [
         {
           "match": "Je voudrais partir plus tôt aujourd'hui.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语且无对比强调时，vouloir 直接接不定式，不加介词",
+          "e": {
+            "que je parte": "主句 Je voudrais 与后一动作常规同主语（je）且无对比强调，不保留 que 从句，改用直接不定式",
+            "que je pars": "主句 Je voudrais 后同主语改用不定式，且 vouloir que 即便主语不同也须用虚拟式而非直陈式",
+            "de partir": "主句 Je voudrais 后直接接不定式，不加介词 de"
+          }
         },
         {
           "match": "Elle est ravie d'avoir obtenu ce poste.",
@@ -12720,7 +13565,8 @@
         },
         {
           "match": "Il faut que nous partions avant midi.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "句中明示执行人 nous → il faut que + 虚拟式"
         },
         {
           "match": "Je l'ai entendu rire dans la pièce d'à côté.",
@@ -12736,7 +13582,12 @@
         },
         {
           "match": "Je crains de manquer la correspondance à Lyon.",
-          "g": "inf-same-subject"
+          "g": "inf-same-subject",
+          "e": {
+            "manquer": "动词 crains 后接不定式须加介词 de，不能直接接不定式",
+            "que je manque": "主句 Je crains 常规同主语（je）且无对比强调时，不保留 que 从句，改用 de + 不定式",
+            "à manquer": "动词 crains 固定搭配介词 de，不搭配 à"
+          }
         },
         {
           "match": "Le conseil municipal veut rénover l'ancienne médiathèque avant l'été.",
@@ -12760,7 +13611,12 @@
         },
         {
           "match": "Après s'être renseignée auprès de la préfecture, Nadia a déposé sa demande.",
-          "g": "inf-passe"
+          "g": "inf-passe",
+          "e": {
+            "se renseigner": "句首 Après 后规范接不定式过去时表示先完成，不接不定式现在时",
+            "s'avoir renseignée": "代词式动词 se renseigner 在复合形式中以 être 作助动词，不用 avoir",
+            "s'être renseigné": "自反代词 se 作直接宾语，过去分词须与阴性单数主语 Nadia 配合 → renseignée"
+          }
         },
         {
           "match": "Après être rentrées de leur stage à Montréal, les deux étudiantes ont soutenu leur mémoire.",
@@ -12800,11 +13656,23 @@
         },
         {
           "match": "J'aimerais devenir interprète de conférence après mon master.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语且无对比强调时，aimer 直接接不定式，不保留 que 从句",
+          "e": {
+            "que je devienne": "主句 J'aimerais 与后一动作常规同主语（je）且无对比强调，不保留 que 从句，改用直接不定式",
+            "de devenir": "主句 J'aimerais 直接接不定式，不加介词 de",
+            "que je deviens": "主句 J'aimerais 后同主语改用不定式，且 aimer que 后不用直陈式 deviens"
+          }
         },
         {
           "match": "Nous avons peur d'arriver après la fermeture du guichet.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语且无对比强调时 → avoir peur de + 不定式",
+          "e": {
+            "que nous arrivions": "主句 Nous avons peur 常规同主语（nous）且无对比强调，不保留 que 从句，改用 de + 不定式",
+            "arriver": "主句 Nous avons peur 后接不定式须加介词 de（元音前缩合为 d'）",
+            "que nous arrivons": "主句 Nous avons peur 后同主语改用 de + 不定式，且 avoir peur que 后须用虚拟式而非直陈式"
+          }
         },
         {
           "match": "Nous exigeons d'être informés avant toute signature officielle.",
@@ -12824,19 +13692,36 @@
         },
         {
           "match": "Pour préserver la biodiversité, il faut réduire l'usage des pesticides.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "一般性原则且无需句中点名执行人 → il faut + 直接不定式（不加 de）",
+          "e": {
+            "de réduire": "主句 il faut 后直接接不定式，不加介词 de",
+            "que réduire": "主句 il faut 若用 que，后面须接主语和虚拟式变位动词，不能直接接不定式",
+            "réduit": "变位动词或过去分词；主句 il faut 表达此要求须直接接不定式 réduire"
+          }
         },
         {
           "match": "Il faudra que vous fassiez preuve de patience pendant les travaux.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "句中明示执行人 vous → il faut / faudra que + 虚拟式"
         },
         {
           "match": "Je suis vraiment désolé de vous faire attendre aussi longtemps.",
-          "g": "inf-adj-de"
+          "g": "inf-adj-de",
+          "e": {
+            "vous faire": "情感形容词 désolé 后接不定式须加介词 de，不能省略",
+            "à vous faire": "情感形容词 désolé 固定搭配介词 de，不用 à",
+            "que je vous fasse": "主句 Je suis vraiment désolé 常规同主语（je）且无对比强调，改用 de + 不定式"
+          }
         },
         {
           "match": "Nous sommes très heureux d'accueillir votre délégation à Strasbourg.",
-          "g": "inf-adj-de"
+          "g": "inf-adj-de",
+          "e": {
+            "accueillir": "形容词 heureux 后接不定式须加介词 de（元音前缩合为 d'）",
+            "à accueillir": "情感形容词 heureux 固定搭配介词 de，不用 à",
+            "que nous accueillions": "主句 Nous sommes très heureux 常规同主语（nous）且无对比强调，改用 de + 不定式"
+          }
         },
         {
           "match": "Elle est fière d'avoir mené cette enquête jusqu'au bout.",
@@ -12880,7 +13765,8 @@
         },
         {
           "match": "Nous voulons participer à la prochaine édition du festival.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语且无对比强调时，vouloir 直接接不定式，不加介词"
         },
         {
           "match": "Elle espère signer le compromis de vente dès le mois prochain.",
@@ -12888,11 +13774,13 @@
         },
         {
           "match": "Le délai est très court : il faut que tu remettes ton mémoire avant dix-huit heures.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "句中明示主语 tu → il faut que + 虚拟式（remettre → remettes；强调期限前完成时用虚拟式过去时 aies remis 亦可）"
         },
         {
           "match": "Avant de signer un bail, il faut lire attentivement chaque clause.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "一般性原则 → il faut 直接接不定式，不加 de（强调签字前已读完时用不定式过去时 avoir lu 亦可）"
         },
         {
           "match": "Nous sommes ravis d'assister à l'inauguration demain.",
@@ -12951,11 +13839,11 @@
           "g": "inf-faire-laisser"
         },
         {
-          "match": "Je regrette que je ne puisse pas assister à la remise des prix vendredi.",
-          "g": "inf-no-same-que"
+          "match": "Je regrette ne pas pouvoir assister à la remise des prix vendredi.",
+          "g": "inf-same-subject"
         },
         {
-          "match": "Tu te prépares depuis des mois pour que tu réussisses ce concours.",
+          "match": "Tu te prépares depuis des mois afin réussir ce concours.",
           "g": "inf-conj-pairs"
         },
         {
@@ -12980,11 +13868,13 @@
         },
         {
           "match": "Les invités arrivent bientôt : il faut que nous préparer le salon.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "句中 il faut que 后已明示主语 nous，须接虚拟式变位动词，不能用不定式 → préparions"
         },
         {
           "match": "En cas d'alerte, il faut évacuer le bâtiment calmement sans prendre l'ascenseur.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "通用安全规定无需句中点名执行人，用 il faut + 直接不定式，原句正确"
         },
         {
           "match": "Je suis content voir que toute l'équipe partage cet avis.",
@@ -13004,15 +13894,18 @@
         },
         {
           "match": "J'ai laissé un double des clés à ma voisine. Elle peut arroser les plantes.",
-          "g": "inf-conj-pairs"
+          "g": "inf-conj-pairs",
+          "h": "用目的结构合并成一句（保留 pouvoir）：J'ai laissé un double des clés à ma voisine…"
         },
         {
           "match": "J'ai fermé la fenêtre. Je ne voulais pas entendre le bruit de la rue.",
-          "g": "inf-conj-pairs"
+          "g": "inf-conj-pairs",
+          "h": "用目的结构合并成一句（去掉 vouloir）：J'ai fermé la fenêtre…"
         },
         {
           "match": "Hélène a vérifié les chiffres, puis elle a transmis le bilan au comptable.",
-          "g": "inf-passe"
+          "g": "inf-passe",
+          "h": "用 Après 引导的句首短语合并改写：Après…"
         },
         {
           "match": "Je vais lui envoyer ce message tout de suite.",
@@ -13024,7 +13917,8 @@
         },
         {
           "match": "Je suis ravi : je collabore avec votre équipe cette année.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语（je）且无对比强调时，形容词 ravi 后须加 de 再接不定式 → de collaborer"
         },
         {
           "match": "J'espère que je décrocherai un entretien la semaine prochaine.",
@@ -13036,11 +13930,13 @@
         },
         {
           "match": "Il faut renouveler cette autorisation avant le quinze mai.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "y": "句中明示执行人 vous → il faut que + 虚拟式（renouveler → renouveliez；强调截止前完成用 ayez renouvelé 亦可）"
         },
         {
           "match": "Je veux partir avant la nuit.",
-          "g": "inf-no-same-que"
+          "g": "inf-no-same-que",
+          "y": "常规同主语且无对比强调时直接用不定式：je veux partir"
         },
         {
           "match": "Range ta chambre avant de sortir.",
@@ -13052,11 +13948,13 @@
         },
         {
           "match": "Après avoir mangé, il est sorti.",
-          "g": "inf-passe"
+          "g": "inf-passe",
+          "h": "après 引导先完成动作"
         },
         {
           "match": "Je regrette de ne pas lui avoir répondu.",
-          "g": "inf-negation"
+          "g": "inf-negation",
+          "h": "否定与代词语序（regretter de）"
         },
         {
           "match": "Je préfère ne pas répondre tout de suite.",
@@ -13072,11 +13970,249 @@
         },
         {
           "match": "Il faut partir tout de suite.",
-          "g": "inf-il-faut"
+          "g": "inf-il-faut",
+          "h": "il faut + 不定式",
+          "y": "无需句中点名执行人（一般原则或语境已明示对象）时，用 il faut + 直接不定式"
         },
         {
           "match": "Nous sommes ravis de vous accueillir.",
           "g": "inf-adj-de"
+        },
+        {
+          "match": "Les élus souhaitent réduire les embouteillages avant l'ouverture du tramway.",
+          "g": "inf-same-subject"
+        },
+        {
+          "match": "Pour réussir ce concours exigeant, vous devez planifier vos révisions dès l'automne.",
+          "g": "inf-conj-pairs"
+        },
+        {
+          "match": "Pour obtenir cette bourse municipale, il faut déposer le dossier avant le premier juin.",
+          "g": "inf-conj-pairs"
+        },
+        {
+          "match": "Notre train quitte le quai dans trois minutes : il faut presser le pas !",
+          "g": "inf-il-faut"
+        },
+        {
+          "match": "La séance commence dans deux minutes : il faut rejoindre nos places sans tarder.",
+          "g": "inf-il-faut"
+        },
+        {
+          "match": "Dans cette lettre formelle, « Il me faut achever ce rapport avant la séance » indique que le rédacteur doit terminer le rapport.",
+          "g": "inf-il-faut"
+        },
+        {
+          "match": "D'ici vendredi soir, j'espère avoir bouclé la relecture complète de ce manuscrit.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "Cet automobiliste a reçu une amende pour avoir stationné sur une piste cyclable.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "La réunion vient de se terminer : merci à tous d'avoir participé activement au débat.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "Veuillez patienter à l'accueil : merci de préparer votre pièce d'identité avant le contrôle.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "Le conférencier s'est tu avant d'avoir fini sa démonstration, faute de temps.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "Chaque dimanche, mon grand-père lit le journal au jardin après manger.",
+          "g": "inf-passe"
+        },
+        {
+          "match": "Épuisée par cette semaine, Claire préfère ne voir personne ce week-end.",
+          "g": "inf-negation"
+        },
+        {
+          "match": "Le visiteur a quitté l'atelier sans rien dire à personne.",
+          "g": "inf-negation"
+        },
+        {
+          "match": "Le médecin m'a formellement conseillé de rester au lit : il m'a dit de ne pas sortir avant lundi.",
+          "g": "inf-negation"
+        },
+        {
+          "match": "L'avocat nous recommande de ne pas la leur transmettre avant vérification.",
+          "g": "inf-negation"
+        },
+        {
+          "match": "Prends quelques minutes pour mieux relire les chiffres du tableau avant l'envoi.",
+          "g": "inf-negation"
+        },
+        {
+          "match": "La candidate craint d'être écartée du jury faute de justificatif.",
+          "g": "inf-passive-preps"
+        },
+        {
+          "match": "Ces candidates refusent d'être jugé uniquement sur leur ancienneté.",
+          "g": "inf-passive-preps"
+        },
+        {
+          "match": "L'architecte déplore d'avoir été tenu à l'écart des discussions préalables.",
+          "g": "inf-passive-preps"
+        },
+        {
+          "match": "Au lieu de protester en silence, les riverains ont écrit au maire.",
+          "g": "inf-passive-preps"
+        },
+        {
+          "match": "Il a résolu le litige en dialoguant calmement, sans hausser le ton.",
+          "g": "inf-passive-preps"
+        },
+        {
+          "match": "Le suspect dit avoir quitté la ville la veille, mais la caméra prouve le contraire.",
+          "g": "inf-opinion-both"
+        },
+        {
+          "match": "Avant de fermer le bureau, pense bien à éteindre les imprimantes.",
+          "g": "inf-opinion-both"
+        },
+        {
+          "match": "Dans son communiqué, la direction affirme avoir respecté toutes les normes de sécurité.",
+          "g": "inf-opinion-both"
+        },
+        {
+          "match": "Le kinésithérapeute lui a conseillé de marcher trente minutes chaque matin.",
+          "g": "inf-object-control"
+        },
+        {
+          "match": "La tempête a empêché les ferries de quitter le port avant l'aube.",
+          "g": "inf-object-control"
+        },
+        {
+          "match": "Le règlement interdit aux visiteurs à photographier les manuscrits anciens.",
+          "g": "inf-object-control"
+        },
+        {
+          "match": "Dans « Paul a promis à Léa de revenir dimanche », la personne qui reviendra dimanche est Paul.",
+          "g": "inf-object-control"
+        },
+        {
+          "match": "Dans la cour du conservatoire, nous avons entendu jouer une sonate de Debussy.",
+          "g": "inf-perception-motion"
+        },
+        {
+          "match": "Tes voisins répétaient au piano : je les ai entendus jouer toute l'après-midi.",
+          "g": "inf-perception-motion"
+        },
+        {
+          "match": "Le technicien entre avec sa boîte à outils : il vient réparer la chaudière.",
+          "g": "inf-perception-motion"
+        },
+        {
+          "match": "J'ai regardé l'avion décoller puis disparaître au-dessus des nuages.",
+          "g": "inf-perception-motion"
+        },
+        {
+          "match": "Avant de signer ce bail, vous devez se renseigner sur le montant des charges.",
+          "g": "inf-pronominal"
+        },
+        {
+          "match": "En haute montagne, il faut toujours se méfier des changements brusques de météo.",
+          "g": "inf-pronominal"
+        },
+        {
+          "match": "Je vous prie de ne pas vous inquiéter pour ce léger retard.",
+          "g": "inf-pronominal"
+        },
+        {
+          "match": "Après s'être lavé les mains, les élèves ont rejoint la cantine.",
+          "g": "inf-pronominal"
+        },
+        {
+          "match": "Ces lettres ? Merci beaucoup de les avoir postées avant la levée.",
+          "g": "inf-preposed-cod"
+        },
+        {
+          "match": "Des brochures ? Merci de m'en avoir envoyé dès ce matin.",
+          "g": "inf-preposed-cod"
+        },
+        {
+          "match": "Votre collègue est encore là : je regrette de l'avoir faite attendre.",
+          "g": "inf-preposed-cod"
+        },
+        {
+          "match": "Cette symphonie de Ravel, je suis ravi de l'avoir entendu diriger à Lyon.",
+          "g": "inf-preposed-cod"
+        },
+        {
+          "match": "Les randonneurs cherchent un abri où passer la nuit avant l'orage.",
+          "g": "inf-relative"
+        },
+        {
+          "match": "Pendant son déménagement, Maxime avait heureusement un voisin sur qui compter.",
+          "g": "inf-relative"
+        },
+        {
+          "match": "Je cherche un outil avec qui réparer la serrure du portail.",
+          "g": "inf-relative"
+        },
+        {
+          "match": "Grâce à ses économies, l'artisan a désormais de quoi rénover son atelier.",
+          "g": "inf-relative"
+        },
+        {
+          "match": "Le notaire garde sur son bureau trois actes urgents à signer avant midi.",
+          "g": "inf-a-passive"
+        },
+        {
+          "match": "Les propriétaires ont remplacé la vieille machine à laver de la buanderie.",
+          "g": "inf-a-passive"
+        },
+        {
+          "match": "Parmi tous les témoins, Claire est la seule à connaître le code du coffre.",
+          "g": "inf-a-passive"
+        },
+        {
+          "match": "Il est parfois difficile de résumer une décision de justice en quelques lignes.",
+          "g": "inf-a-passive"
+        },
+        {
+          "match": "Cet essai philosophique est difficile de résumer en un seul paragraphe.",
+          "g": "inf-a-passive"
+        },
+        {
+          "match": "Sur la porte du laboratoire, un panneau rouge indique : « Ne pas entrer sans blouse. »",
+          "g": "inf-subject-notice"
+        },
+        {
+          "match": "Notre correspondance vient d'être annulée : que faire maintenant jusqu'à demain matin ?",
+          "g": "inf-subject-notice"
+        },
+        {
+          "match": "Face à ces deux offres d'emploi, Lucas ne sait vraiment pas quoi choisir.",
+          "g": "inf-subject-notice"
+        },
+        {
+          "match": "Elle regrette de ne pas avoir pu assister à la cérémonie de remise des diplômes.",
+          "g": "inf-neg-compound-literary"
+        },
+        {
+          "match": "Le comité déplore de n'avoir pas obtenu les pièces justificatives avant le vote.",
+          "g": "inf-neg-compound-literary"
+        },
+        {
+          "match": "Dans une lettre officielle, « Je regrette de ne pouvoir donner suite à votre requête » emploie un infinitif négatif sans « pas ».",
+          "g": "inf-neg-compound-literary"
+        },
+        {
+          "match": "Dans « Moi, trahir un ami d'enfance ! Jamais ! », l'infinitif exprime une vive indignation.",
+          "g": "inf-literary-nominal"
+        },
+        {
+          "match": "Dans un récit littéraire, « La cloche sonna, et tous les écoliers de courir vers la sortie » emploie l'infinitif de narration.",
+          "g": "inf-literary-nominal"
+        },
+        {
+          "match": "Dans « Au lever du jour, les pêcheurs gagnent déjà le large », l'infinitif précédé d'un article fonctionne comme un nom masculin.",
+          "g": "inf-literary-nominal"
         }
       ]
     },
@@ -13705,14 +14841,21 @@
     "passe-simple": {
       "format": "tiered",
       "category": "tense",
-      "intro": "简单过去时用于小说、历史、童话与传记等书面叙事的主线事件，功能相当于口语里的复合过去时；B2 阶段以阅读辨认（尤其是第三人称单复数）为主。先掌握核心层：-er 动词 -a 型、二组 -ir 与常规 -re 的 -i 型、-u 型，以及高频不规则与 -in 型；进阶层展开 -cer / -ger 正字法、与未完成过去时的叙事分工、fut 与 fit 辨析、同形词（vit / dit / finit / choisit / plut）、eut 读音 [y]，以及与过去分词词干差异较大的动词；细节层补充四大词尾六人称全表与文学先过去时。",
-      "motto": "书面叙事主线用它，背景配未完成；-a/-i/-u/-in 四型加不规则；fut ≠ fit，eut 读 [y]",
+      "related": [
+        "plus-que-parfait",
+        "anteriorite",
+        "present",
+        "accord-pp",
+        "registre-inversion"
+      ],
+      "intro": "简单过去时主要用于小说、历史、童话与传记等书面叙事（也见于正式讲演或口头讲故事）中的主线与有界完成事件；B2 阶段须在书面叙事中选对高频第三人称词形并辨清体貌与时间关系，其余人称与罕见形式以读懂辨认为主。核心层先掌握 -er 的 -a 型、二组 -ir 与常规 -re 的 -i 型、-u 型（含线索与反例），以及高频不规则与常见动词族；进阶层展开 -cer / -ger 正字法、与未完成过去时的体貌分工（含边界时长、有界重复、状态动词义变与合法替代时态）、语体与插入语倒装、fut/fit 与形近组辨析、同形词与 -ai/-ais、eut 读音 [y]，以及与过去分词词干差异较大的动词；细节层补充六人称与虚拟式未完成过去时长音符对比，以及文学先过去时。",
+      "motto": "书面叙事有界事件用它，持续背景配未完成；-a/-i/-u/-in 四型加不规则；fut ≠ fit，eut 读 [y]",
       "decide": [
-        "先看语体和动作角色 → 小说、历史、童话、传记等书面叙事里推动情节的完成事件用简单过去时；同一语境里的天气、环境、心理或进行中背景仍用未完成过去时（Il pleuvait quand il arriva）；紧跟 dès que / aussitôt que / quand 等且先于简单过去时主句完成的动作可用先过去时（eut / fut + 过去分词）",
-        "先查高频不规则与无人称动词 → être → fut / furent，avoir → eut / eurent（读 [y] / [yʁ]），faire → fit / firent，venir / tenir 系 → vint / vinrent、tint / tinrent，voir → vit / virent，prendre → prit / prirent，mettre → mit / mirent，naître → naquit，mourir → mourut，无人称 falloir → il fallut、pleuvoir → il plut；并留意 -indre → -ignit、-uire → -uisit、ouvrir / offrir → ouvrit / offrit、écrire → écrivit",
-        "再归常规大类 → -er 动词（含 aller）全部走 -a 型（-a / -èrent；-cer / -ger 在 a / â 前写 ç / ge，在 -èrent 前不加）；第二组 -ir 动词（不加 -iss-，如 choisir → choisit）、partir / sortir / dormir / ouvrir / offrir 等部分第三组 -ir 及多数常规 -re 动词走 -i 型（-it / -irent；注意 courir / mourir 走 -u 型，venir / tenir 走 -in 型）；vouloir / pouvoir / savoir / croire / vivre / lire / devoir / recevoir 等走 -u 型（-ut / -urent）",
-        "核对人称和单复数词尾 → 第三人称单数以 -a / -it / -ut / -int 结尾，第三人称复数以 -èrent / -irent / -urent / -inrent 结尾；单数第三人称不写 -s（-is / -us / -ins 是 je / tu）；nous / vous 带长音符",
-        "分辨形似词与同形词 → il fut（être，接表语、被动或作先过去时助动词）≠ il fit（faire，接宾语或不定式）；il vit 结合语境区分 voir 的简单过去时与 vivre 的现在时；il dit、il finit、il choisit 的简单过去时与现在时同形；il plut 既是 pleuvoir 的简单过去时，也是 plaire 的简单过去时，须结合主语与上下文判断"
+        "先看语体与叙事体貌 → 日常对话、新闻简讯与现代书信多用复合过去时，文学与历史叙事主线及有明确起止或次数的事件（含天气与状态的有界时段，如 Il plut pendant deux heures、La guerre dura quatre ans）用简单过去时；同一叙事里正在持续或无界习惯的背景用未完成过去时（Il pleuvait depuis deux heures quand…）；注意 tandis que 和时间状语不单独决定体貌，叙事未完成过去时与历史现在时也是合法文体替代",
+        "先查高频不规则与常见动词族 → être → fut / furent，avoir → eut / eurent（读 [y] / [yʁ]），faire → fit / firent，venir / tenir 系 → vint / vinrent、tint / tinrent，voir → vit / virent，prendre → prit / prirent，mettre → mit / mirent，naître → naquit，mourir → mourut；另留意 s'asseoir → s'assit、vaincre → vainquit、suivre → suivit、rire → rit、battre → battit、coudre → cousit、résoudre → résolut、conclure → conclut、fuir → fuit、acquérir → acquit 与无人称 falloir → il fallut、pleuvoir → il plut",
+        "再归常规大类并核对正字法 → -er 动词（含 aller）走 -a 型（-a / -èrent；-cer / -ger 在 a / â 前写 ç / ge，在 -èrent 前不加）；二组 -ir（无 -iss-）、部分三组 -ir 与多数常规 -re 走 -i 型（-it / -irent）；vouloir / pouvoir / savoir / croire / vivre / lire / devoir / recevoir 等走 -u 型（-ut / -urent，「词干近过去分词」仅为线索，注意 mourir / faire / écrire / voir / naître / perdre 等反例）",
+        "核对人称、插入语与形近同形词 → 第三人称单数以 -a / -it / -ut / -int 结尾（无长音符，区别于虚拟式未完成过去时 -ât / -ît / -ût / -înt）；插入语区分词尾自带 -t（dit-il）与补音 -t-（demanda-t-elle）；分辨 fut/fit、vint/vit/vécut、sut/suivit、crut/crût、il vit / dit / finit / plut 及 je parlai 与 je parlais",
+        "识别先过去时 → 书面叙事中紧跟 dès que / aussitôt que / quand / lorsque 或 à peine 倒装，或在独立主句表迅速完成时，用 eut / fut + 过去分词；注意区分被动简单过去时（fut envoyée）与先过去时（fut arrivée）及愈过去时"
       ],
       "walk": {
         "s": "La neige tombait en silence quand l'envoyé arriva au château ; dès qu'il eut remis le pli scellé, le roi le lut et fit appeler ses conseillers.",
@@ -13720,7 +14863,7 @@
         "steps": [
           [
             "为什么开头用未完成过去时 tombait，后面却换成简单过去时 arriva？",
-            "「下雪」是当时持续的天气背景 → 未完成过去时 tombait；「使者到达」是打断背景、推动情节的单次完成事件 → 简单过去时 arriva（-er 动词第三人称单数词尾 -a）"
+            "「下雪」是当时持续进行的天气背景 → 未完成过去时 tombait；「使者到达」是打断背景、推动情节的单次完成事件 → 简单过去时 arriva（-er 动词第三人称单数词尾 -a）"
           ],
           [
             "dès qu'il eut remis 是什么时态，为什么不用简单过去时？",
@@ -13746,7 +14889,7 @@
           "tier": "core",
           "group": "四大词尾与高频不规则",
           "h": "-er 动词（含 aller）全部走 -a 型（主认 -a / -èrent）",
-          "text": "所有以 -er 结尾的动词（包括不规则动词 aller）在简单过去时里全部走 -a 型：去掉 -er 加词尾，阅读中最常见的是第三人称单数 -{v:a} 和第三人称复数 -{v:èrent}（注意复数是 -èrent，不是 *-arent）。",
+          "text": "所有以 -er 结尾的动词（包括不规则动词 aller）在简单过去时里都走 -a 型：去掉 -er 加词尾，书面叙事中高频使用的是第三人称单数 -{v:a} 和第三人称复数 -{v:èrent}（注意复数是 -èrent，不是 -arent）。",
           "formula": [
             "-er 动词（含 aller）：第三人称单数 -{v:a} · 第三人称复数 -{v:èrent}"
           ],
@@ -13799,10 +14942,11 @@
           "id": "ps-u-type",
           "tier": "core",
           "group": "四大词尾与高频不规则",
-          "h": "-u 型：词干多近过去分词（含 devoir → dut 与无人称 falloir / pleuvoir）",
-          "text": "一批高频第三组动词走 -u 型，第三人称词尾为 -{v:ut} / -{v:urent}，词干往往与过去分词相近：vouloir → il {v:voulut}、pouvoir → il {v:put}、savoir → il {v:sut}、croire → il {v:crut}、vivre → il {v:vécut}、lire → il {v:lut}、recevoir → il {v:reçut}、courir → il {v:courut}。注意 devoir 的简单过去时是 il {v:dut}（没有长音符，区别于过去分词 dû 和虚拟式未完成过去时 dût）；无人称动词 falloir → il {v:fallut}、pleuvoir → il {v:plut} 也走 -u 型。",
+          "h": "-u 型：词干近过去分词线索、反例与 devoir / falloir",
+          "text": "一批高频第三组动词走 -u 型，第三人称词尾为 -{v:ut} / -{v:urent}：vouloir → il {v:voulut}、pouvoir → il {v:put}、savoir → il {v:sut}、croire → il {v:crut}、vivre → il {v:vécut}、lire → il {v:lut}、recevoir → il {v:reçut}、courir → il {v:courut}。注意「词干近过去分词」只是便于记忆的常见线索而非通用公式，必须同时记住反例：mourir（mort → {v:mourut}）、faire（fait → {v:fit}）、écrire（écrit → {v:écrivit}）、voir（vu → {v:vit}）、naître（né → {v:naquit}）与 perdre（perdu → {v:perdit}）。另注意 devoir 的简单过去时是 il {v:dut}（无长音符，区别于过去分词 dû 和虚拟式未完成过去时 dût）；无人称动词 falloir → il {v:fallut}、pleuvoir → il {v:plut} 亦走 -u 型。",
           "formula": [
-            "-u 型：-{v:ut} · -{v:urent}（devoir → il {v:dut} 无长音符；falloir → il {v:fallut}）"
+            "-u 型：-{v:ut} · -{v:urent}（devoir → il {v:dut} 无长音符；falloir → il {v:fallut}）",
+            "「词干近过去分词」仅为线索，反例：mourir → mourut、faire → fit、voir → vit、perdre → perdit"
           ],
           "ex": [
             [
@@ -13814,6 +14958,11 @@
               "L'héritier {v:dut} quitter l'université, car il {v:fallut} reprendre l'atelier.",
               "继承人不得不离开大学，因为必须接手家族作坊。",
               "devoir → dut（无长音符）；falloir → fallut"
+            ],
+            [
+              "Le navigateur {v:mourut} en mer, et son équipage {v:perdit} bientôt le cap.",
+              "这位航海家逝世于海上，船员很快便迷失了航向。",
+              "反例：mourir（mort → mourut）与 perdre（perdu → perdit）均不照过去分词词干类推"
             ]
           ]
         },
@@ -13821,11 +14970,11 @@
           "id": "ps-core-irreg",
           "tier": "core",
           "group": "四大词尾与高频不规则",
-          "h": "高频不规则与第四型 -in（être / avoir / faire / venir / tenir…）",
-          "text": "书面叙事中出现频率最高的十个不规则简单过去时必须一眼认出：être → {v:fut} / {v:furent}、avoir → {v:eut} / {v:eurent}、faire → {v:fit} / {v:firent}、voir → {v:vit} / {v:virent}、prendre → {v:prit} / {v:prirent}、mettre → {v:mit} / {v:mirent}、naître → {v:naquit} / {v:naquirent}、mourir → {v:mourut} / {v:moururent}；以及独立第四型 -in 的 venir / tenir 家族（il {v:vint} / ils {v:vinrent}、il {v:tint} / ils {v:tinrent}，含 devenir、revenir、obtenir 等派生词）。",
+          "h": "高频不规则、-in 型、常见动词族与残缺动词",
+          "text": "书面叙事中出现频率最高的不规则简单过去时必须一眼认出：être → {v:fut} / {v:furent}、avoir → {v:eut} / {v:eurent}、faire → {v:fit} / {v:firent}、voir → {v:vit} / {v:virent}、prendre → {v:prit} / {v:prirent}、mettre → {v:mit} / {v:mirent}、naître → {v:naquit} / {v:naquirent}、mourir → {v:mourut} / {v:moururent}；以及独立第四型 -in 的 venir / tenir 家族（il {v:vint} / ils {v:vinrent}、il {v:tint} / ils {v:tinrent}，含 devenir、revenir、obtenir 等）。此外，阅读中还常见一批未归入上表的动词族：s'asseoir → il {v:s'assit}、vaincre → il {v:vainquit}、suivre → il {v:suivit}、rire → il {v:rit}、battre → il {v:battit}、coudre → il {v:cousit}、résoudre → il {v:résolut}、conclure → il {v:conclut}、fuir → il {v:fuit}、acquérir → il {v:acquit}（以上较罕见族属读到能认）。残缺动词中，falloir（il fallut）与 pleuvoir（il plut）仅有第三人称单数，clore、traire 等现代无常用简单过去时（读到能认）。",
           "formula": [
-            "être → {v:fut} · avoir → {v:eut} · faire → {v:fit} · voir → {v:vit}",
-            "venir / tenir → {v:vint} / {v:vinrent} · {v:tint} / {v:tinrent}"
+            "être → {v:fut} · avoir → {v:eut} · faire → {v:fit} · voir → {v:vit} · venir / tenir → {v:vint} / {v:tint}",
+            "补充动词族：s'asseoir → {v:s'assit} · vaincre → {v:vainquit} · suivre → {v:suivit} · coudre → {v:cousit} · résoudre → {v:résolut} · acquérir → {v:acquit}"
           ],
           "ex": [
             [
@@ -13842,13 +14991,23 @@
               "En 1871, ces mesures {v:prirent} effet dans tout le pays.",
               "1871 年，这些措施在全国生效。",
               "prendre → ils prirent"
+            ],
+            [
+              "L'invité {v:s'assit} près de la fenêtre, {v:suivit} le débat et {v:conclut} son propos d'un geste calme.",
+              "来宾在窗边落座，听完辩论，随后以平静的手势结束了发言。",
+              "s'asseoir → s'assit、suivre → suivit、conclure → conclut"
+            ],
+            [
+              "Malgré l'hiver rigoureux, la garnison {v:vainquit} le siège et {v:acquit} le respect de toute la région.",
+              "尽管严冬酷寒，守军还是击退了围攻，赢得了全地区的敬重。",
+              "vaincre → vainquit、acquérir → acquit（读到能认）"
             ]
           ]
         },
         {
           "id": "ps-cer-ger",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
+          "group": "正字法、叙事体貌与语体",
           "h": "-cer / -ger 正字法：a / â 前写 ç / ge，-èrent 前不加",
           "text": "为了保持软音 [s] 与 [ʒ]，-cer 和 -ger 动词在简单过去时以 a / â 开头的词尾前（-ai / -as / -a / -âmes / -âtes）分别把 c 写成 ç、在 g 后补 e（il commen{v:ça}、elle range{v:a}）；但在第三人称复数 -èrent 前，字母 è 本身已能保持软音，因此不再加 ç 或 e（ils commenc{v:èrent}、ils partag{v:èrent}）。",
           "formula": [
@@ -13871,34 +15030,83 @@
         {
           "id": "ps-vs-imparfait",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
-          "h": "书面叙事分工：主线事件简单过去时 vs 背景未完成过去时",
-          "text": "在书面叙事中，简单过去时与未完成过去时的分工和口语中「复合过去时 vs 未完成过去时」一致：持续的天气、环境、心理状态或正在进行的背景画面用未完成过去时；打断背景、界限明确、推动情节前进的主线事件用简单过去时。",
+          "group": "正字法、叙事体貌与语体",
+          "h": "与未完成过去时的体貌分工、有界时段与替代时态",
+          "text": "在书面叙事中，简单过去时与未完成过去时按体貌（有界完整 vs 持续无界）分工，而不是按词义把天气或状态一概归给未完成过去时。正在持续的背景画面与无界习惯用未完成过去时；推进情节的突发事件、有明确起止或时长边界的时段（如 Il plut pendant deux heures、La guerre dura quatre ans）以及有明确次数的有界重复（如 Il frappa trois fois à la porte，对照无界习惯 Chaque soir, il frappait…）都用简单过去时。状态动词入简单过去时常发生有界义变：il {v:sut}（得知）、il {v:connut}（结识/经历）、il {v:eut peur}（突然受惊）、il {v:voulut}（起意/试图）、il {v:put}（设法做到）。注意 tandis que 或单独的时间状语并不单独决定体貌，须看事件是否正在持续或完整收束。此外，书面叙事中叙事未完成过去时（imparfait narratif，如 Le 14 juillet 1789, la foule prenait la Bastille）与历史现在时（présent historique）均是合法文体替代（读到能认），不可判错。",
           "formula": [
-            "背景 / 进行中 → 未完成过去时 · 突发 / 推动情节 → 简单过去时"
+            "持续背景 / 无界习惯 → 未完成过去时 · 突发事件 / 有界时段 / 有界重复 → 简单过去时",
+            "状态动词义变：{v:sut}（得知）· {v:connut}（结识）· {v:eut peur}（受惊）· {v:put}（设法做到）"
           ],
           "ex": [
             [
-              "Il {v:pleuvait} fort quand le messager {v:arriva} au village.",
-              "当时正下着大雨，这时信使到达了村庄。",
-              "下雨是背景（未完成），到达是事件（简单过去）"
+              "Il {v:pleuvait} depuis deux heures quand le messager {v:arriva} au village.",
+              "雨已经下了两个小时，这时信使到达了村庄。",
+              "depuis deux heures 锁定持续背景（未完成），到达是打断事件（简单过去）"
+            ],
+            [
+              "Pendant deux heures, il {v:plut} sans relâche, puis le ciel {v:s'éclaircit}.",
+              "大雨接连下了两个小时，随后天空放晴了。",
+              "有界时段（pendant deux heures + 后继事件）的天气同样用简单过去时"
+            ],
+            [
+              "Ce soir-là, il {v:frappa} trois fois à la porte, alors que chaque soir il {v:frappait} d'un coup léger.",
+              "那天晚上他敲了三下门，而平时每晚他都习惯轻轻敲一下。",
+              "有界次数（trois fois → 简单过去时）对照无界习惯（chaque soir → 未完成过去时）"
+            ],
+            [
+              "En lisant ce télégramme, il {v:sut} la vérité et {v:put} prévenir sa famille à temps.",
+              "读完那封电报，他得知了真相，并设法及时通知了家人。",
+              "状态动词进入简单过去时的有界义变：sut「得知」、put「设法做到」"
+            ],
+            [
+              "Le 14 juillet 1789, la foule {v:prenait} la Bastille : une page nouvelle s'ouvrait.",
+              "1789 年 7 月 14 日，人群攻占了巴士底狱：新的一页就此展开。",
+              "叙事未完成过去时（imparfait narratif）是合法的书面文体替代（读到能认）"
             ],
             [
               "La foule {v:attendait} en silence lorsque l'horloge {v:sonna} minuit.",
               "人群正静静等待，突然大钟敲响了午夜。",
-              "等待背景配突发事件"
+              "持续等待背景配突发瞬间事件"
+            ]
+          ]
+        },
+        {
+          "id": "ps-register-incise",
+          "tier": "advanced",
+          "group": "正字法、叙事体貌与语体",
+          "h": "语体分工、直接引语内外切换与插入语倒装",
+          "text": "简单过去时与复合过去时的分工主要在于语体而非「是否与当下有关」：日常对话、现代书信与多数新闻简讯推荐用复合过去时（更自然），小说、历史著作、传记与童话叙事常用简单过去时；它也偶见于正式讲演或口头讲故事，并非完全不出现在口头场合。小说中的直接引语内外常自然切换时态：人物对话内用复合过去时或现在时，外部叙述框与插入语用简单过去时（如 « J'ai tout vu », dit-il）。插入语主谓倒装须区分词尾自带 -t（dit-il、répondit-elle、reprit-il、fit-elle）与 -a 结尾动词补加的隔音 -t-（demanda-t-elle、s'écria-t-il、ajouta-t-on，连字符不可误写撇号）。另有一批礼貌或修辞固定语（如 il {v:fut} un temps、ce {v:fut} un plaisir / un honneur）在书面与正式口头中仍较常见（读到能认）。",
+          "formula": [
+            "引语内（复合过去/现在时）+ 叙述插入语（简单过去时）：« J'ai compris », {v:dit-il}.",
+            "插入语倒装：自带 -t（{v:dit-il} / {v:répondit-elle}）vs -a 补 -t-（{v:demanda-t-elle} / {v:s'écria-t-il}）"
+          ],
+          "ex": [
+            [
+              "« J'ai enfin retrouvé la clé », {v:s'écria-t-il} en ouvrant le tiroir.",
+              "「我终于找到钥匙了，」他一边拉开抽屉一边喊道。",
+              "引语内用复合过去时，外部插入语用简单过去时并补隔音 -t-"
+            ],
+            [
+              "« Nous partirons à l'aube », {v:répondit-elle} sans lever les yeux.",
+              "「我们黎明出发，」她头也不抬地答道。",
+              "répondit 词尾自带 -t，直接连字符倒装作 répondit-elle"
+            ],
+            [
+              "Ce {v:fut} un véritable honneur de travailler à vos côtés ; il {v:fut} un temps où cette maison accueillait toute la ville.",
+              "能与您并肩工作实乃荣幸；曾几何时，这座宅邸款待过全城宾客。",
+              "ce fut un honneur 与 il fut un temps 属常见固定语（读到能认）"
             ]
           ]
         },
         {
           "id": "ps-fut-vs-fit",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
-          "h": "il fut / ils furent（être）vs il fit / ils firent（faire）",
-          "text": "être 的简单过去时 {v:fut} / {v:furent} 与 faire 的简单过去时 {v:fit} / {v:firent} 只差一个字母，阅读中极易看混。快速判别看后接成分：接形容词/名词表语、构成被动语态或作先过去时助动词的是 être（fut / furent）；接直接宾语或不定式表「做、下令、促使」的是 faire（fit / firent）。",
+          "group": "形近、同形与词干辨析",
+          "h": "fut / fit 与高频形近动词组辨析",
+          "text": "être 的简单过去时 {v:fut} / {v:furent} 与 faire 的 {v:fit} / {v:firent} 只差一个字母：接表语、被动过去分词或作先过去时助动词的是 être（fut / furent）；接宾语或不定式表「做、下令」的是 faire（fit / firent）。阅读中还须分辨几组高频形近词：il {v:vint}（venir 来）vs il {v:vit}（voir 看见 / vivre 现在时）vs il {v:vécut}（vivre 简过）；il {v:sut}（savoir 知道）vs il {v:suivit}（suivre 跟随）。另有少量偏书面形近对需读到能认：il {v:crut}（croire 相信）vs il {v:crût}（croître 增长，带长音符）、il {v:tut}（taire 隐瞒/沉默）vs il {v:tue}（tuer 杀死现在时）、il {v:mut}（mouvoir 推动）vs il {v:mourut}（mourir 去世）。",
           "formula": [
-            "être：{v:fut} / {v:furent} + 表语 / 被动过去分词",
-            "faire：{v:fit} / {v:firent} + 宾语 / 不定式"
+            "être：{v:fut} / {v:furent} + 表语 / 被动 · faire：{v:fit} / {v:firent} + 宾语 / 不定式",
+            "形近辨析：{v:vint} / {v:vit} / {v:vécut} · {v:sut} / {v:suivit} · {v:crut} / {v:crût} · {v:tut} / {v:tue}"
           ],
           "ex": [
             [
@@ -13910,18 +15118,28 @@
               "Le roi {v:fit} construire un nouveau pont de pierre.",
               "国王下令建了一座新石桥。",
               "faire + 不定式 → faire 的简单过去时 fit"
+            ],
+            [
+              "Le messager {v:vint} au port, {v:vit} le navire partir et {v:suivit} la côte à cheval.",
+              "信使来到港口，目送船只离岸，随后骑马沿海岸追去。",
+              "区分 vint（venir）、vit（voir）与 suivit（suivre，区别于 savoir 的 sut）"
+            ],
+            [
+              "Le fleuve {v:crût} durant la nuit, mais personne ne {v:crut} à une inondation et le témoin {v:tut} ses craintes.",
+              "河水夜间暴涨，却没人相信会发洪水，证人也隐忍着没说出担忧。",
+              "crût（croître，带长音符）≠ crut（croire）；tut（taire，读到能认）"
             ]
           ]
         },
         {
           "id": "ps-homographs",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
-          "h": "同形词分辨：il vit、il dit / finit / choisit 与 il plut",
-          "text": "阅读简单过去时要格外留意三组高频同形词：il {v:vit} 既可以是 voir 的简单过去时（「看见」），也可以是 vivre 的现在时（「生活、居住」；vivre 的简单过去时是 vécut）；il {v:dit}、il {v:finit}、il {v:choisit} 的简单过去时与直陈式现在时第三人称单数完全同形，须看句中时间词与并列动词；il {v:plut} 既是无人称 pleuvoir 的简单过去时（「下雨了」），也是 plaire 的简单过去时（「讨人喜欢」），须结合主语与上下文分辨。",
+          "group": "形近、同形与词干辨析",
+          "h": "同形词分辨与第一人称 -ai / -ais 区分",
+          "text": "阅读简单过去时须留意三组高频同形词：il {v:vit} 既可能是 voir 的简单过去时（「看见」），也可能是 vivre 的现在时（「生活」；vivre 的简单过去时是 vécut）；il {v:dit}、il {v:finit}、il {v:choisit} 的简单过去时与现在时三单同形，须看上下文时间词与并列动词；il {v:plut} 既是无人称 pleuvoir 的简单过去时（「下雨了」），也是 plaire 的简单过去时（「讨人喜欢」）。此外，第一人称单数 -er 动词的简单过去时词尾 -{v:ai}（je parlai，单次完成事件，传统读闭音 é）与未完成过去时词尾 -{v:ais}（je parlais，持续背景或习惯，读开音 è）仅差末尾字母 s，写作与阅读须严格区分。",
           "formula": [
-            "il {v:vit} = voir 简过 vs vivre 现时（vivre 简过是 {v:vécut}）",
-            "il {v:dit} / {v:finit} / {v:choisit}：简过与现时同形 · il {v:plut}：pleuvoir 简过 vs plaire 简过"
+            "il {v:vit} = voir 简过 vs vivre 现时 · il {v:dit} / {v:finit} / {v:choisit}（简过与现时同形）",
+            "il {v:plut} = pleuvoir vs plaire · je parl{v:ai}（简单过去时）≠ je parl{v:ais}（未完成过去时）"
           ],
           "ex": [
             [
@@ -13938,17 +15156,22 @@
               "Il {v:choisit} un livre et {v:sortit} aussitôt de la librairie.",
               "他挑了一本书，随即走出了书店。",
               "choisit 与并列简单过去时 sortit 一起表过去完成事件"
+            ],
+            [
+              "Tandis que je march{v:ais} le long du quai, j'aperçus son visage et je l'appel{v:ai} aussitôt.",
+              "我正沿着河岸散步时，望见了他的面孔，立刻喊住了他。",
+              "背景用未完成过去时 marchais（-ais），主线事件用简单过去时 appelai（-ai）"
             ]
           ]
         },
         {
           "id": "ps-eut-pron",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
+          "group": "形近、同形与词干辨析",
           "h": "il eut [y] 与 ils eurent [yʁ]：读音特殊，拼写保留 e",
           "text": "avoir 的简单过去时读音非常特殊，字母组合 eu 并不按常规读作 [ø]，而是与过去分词 eu 一样读作 [y]：il / elle {v:eut} 读 [y]（词尾 t 在辅音前不发音），ils / elles {v:eurent} 读 [yʁ]（-ent 不发音）。拼写时切记保留字母 e，不能照读音漏写成 *ut。",
           "formula": [
-            "il / elle {v:eut} [y] · ils / elles {v:eurent} [yʁ]（拼写保留 e，不写 *ut）"
+            "il / elle {v:eut} [y] · ils / elles {v:eurent} [yʁ]（拼写保留 e）"
           ],
           "ex": [
             [
@@ -13966,7 +15189,7 @@
         {
           "id": "ps-stem-diff-pp",
           "tier": "advanced",
-          "group": "正字法、叙事分工与易混辨析",
+          "group": "形近、同形与词干辨析",
           "h": "与过去分词词干差异较大的常见动词",
           "text": "虽然不少简单过去时和过去分词词干相近（parti → partit、su → sut），但有一批常用动词的简单过去时与过去分词差异明显，阅读时要单独辨认：-dre 类（-endre / -ondre / -erdre）与 -ompre 虽过去分词以 -u 结尾，简单过去时却走 -i 型（rendu → rendit、perdu → perdit）；-indre 改用 -ign-（peint → peignit、craint → craignit）；-uire 改用 -uis-（conduit → conduisit）；ouvrir / offrir → ouvrit / offrit；écrire → écrivit。",
           "formula": [
@@ -13990,22 +15213,27 @@
           "id": "ps-other-persons",
           "tier": "detail",
           "group": "完整人称与先过去时",
-          "h": "完整六人称词尾与 nous / vous 长音符",
-          "text": "除第三人称外，第一人称叙事小说或历史回忆录里也会出现其他四个人称：je / tu 在 -a 型写 -ai / -as，在 -i / -u / -in 型写 -is / -us / -ins（都有 -s，区别于第三人称单数 -it / -ut / -int）；nous 与 vous 四套词尾都带长音符（-âmes / -âtes、-îmes / -îtes、-ûmes / -ûtes、-înmes / -întes）。",
+          "h": "完整六人称词尾与虚拟式未完成过去时长音符对比",
+          "text": "除第三人称外，第一人称叙事小说或历史回忆录里也会出现其他四个人称（均属读到能认）：je / tu 在 -a 型写 -ai / -as，在 -i / -u / -in 型写 -is / -us / -ins（都有 -s，区别于第三人称单数 -it / -ut / -int）；nous 与 vous 四套词尾都带长音符（-âmes / -âtes、-îmes / -îtes、-ûmes / -ûtes、-înmes / -întes）。阅读古典与正式文本时，还须辨认长音符在第三人称单数上的区分作用：简单过去时三单不带长音符（il parla、il dut、il fut、il eut、il vint），而带长音符的 qu'il parlât、qu'il dût、qu'il fût、qu'il eût、qu'il vînt 是虚拟式未完成过去时（读到能认）。",
           "formula": [
-            "je / tu：-ai / -as · -is / -is · -us / -us · -ins / -ins",
-            "nous / vous：-âmes / -âtes · -îmes / -îtes · -ûmes / -ûtes · -înmes / -întes"
+            "je / tu：-ai / -as · -is · -us · -ins ；nous / vous：-âmes / -âtes · -îmes / -îtes · -ûmes / -ûtes · -înmes / -întes",
+            "三单无长音符 = 简单过去时（parla / dut / fut / eut / vint）vs 带长音符 = 虚拟式未完成过去时（parlât / dût / fût / eût / vînt）"
           ],
           "ex": [
             [
               "Au petit matin, nous travers{v:âmes} la rivière en barque.",
               "清晨时分，我们乘小船渡过了河。",
-              "第一人称复数 nous 带长音符 -âmes"
+              "第一人称复数 nous 带长音符 -âmes（读到能认）"
             ],
             [
               "Je chois{v:is} alors de partir sans me retourner.",
               "我那时便决定头也不回地离开。",
-              "第一人称单数 je 以 -s 结尾（区别于 il choisit）"
+              "第一人称单数 je 以 -s 结尾（区别于 il choisit，读到能认）"
+            ],
+            [
+              "Le roi voulut qu'il {v:parlât} et qu'il {v:fût} entendu sans délai.",
+              "国王要求他发言，并要求立即听取他的陈述。",
+              "带长音符的 parlât / fût 是虚拟式未完成过去时，区别于简单过去时 parla / fut（读到能认）"
             ]
           ]
         },
@@ -14013,10 +15241,11 @@
           "id": "ps-passe-anterieur",
           "tier": "detail",
           "group": "完整人称与先过去时",
-          "h": "文学先过去时（passé antérieur）：eut / fut + 过去分词",
-          "text": "在书面文学叙事里，当主句用简单过去时，紧跟在 {k:dès que}、{k:aussitôt que}、{k:quand}、{k:lorsque}、{k:à peine … que} 后表示紧接于主句之前瞬间完成的动作，常用先过去时（passé antérieur = avoir / être 的简单过去时 + 过去分词，助动词分工与配合规则同复合过去时，呼应「愈过去时」）。",
+          "h": "文学先过去时：时间从句、à peine 倒装与独立主句",
+          "text": "文学先过去时（passé antérieur = avoir / être 的简单过去时 + 过去分词，读到能认）主要有三类语境：一是紧跟 {k:dès que}、{k:aussitôt que}、{k:quand}、{k:lorsque}、{k:après que} 表达紧接于简单过去时主句之前完成的动作；二是句首 {k:À peine} 接先过去时主谓倒装再配 {k:que}（À peine eut-il franchi le seuil que…）；三是在独立主句中配 en un instant、bientôt、vite 等副词强调动作迅速彻底完成（En un instant, il eut vidé son verre）。辨认时须把先过去时与两类结构分开：一是被动简单过去时（La lettre fut envoyée 为及物动词被动语态，对照 Elle fut arrivée 为不及物 être 动词先过去时）；二是愈过去时（avait fini 用于一般背景先时或与未完成过去时呼应，不带紧接瞬时色彩）。",
           "formula": [
-            "{k:Dès que} / {k:Aussitôt que} / {k:Quand} + {v:eut} / {v:fut} + 过去分词 , 主句简单过去时"
+            "{k:Dès que} / {k:Aussitôt que} / {k:Quand} + {v:eut} / {v:fut} + 过去分词 , 主句简单过去时",
+            "{k:À peine} {v:eut-il} / {v:fut-elle} + 过去分词 {k:que} … · 独立主句：En un instant, il {v:eut} + 过去分词"
           ],
           "ex": [
             [
@@ -14028,6 +15257,21 @@
               "{k:Aussitôt qu'}elle {v:fut} entr{a:ée} dans la pièce, les conversations cessèrent.",
               "她一走进房间，交谈便戛然而止。",
               "être 先过去时 fut entrée，与 elle 配合"
+            ],
+            [
+              "{k:À peine} {v:eut-il franchi} la porte {k:que} l'orage éclata.",
+              "他刚一跨过门槛，暴风雨便骤然降临。",
+              "句首 À peine + 先过去时主谓倒装（读到能认）"
+            ],
+            [
+              "En un instant, le voyageur {v:eut vidé} sa tasse et reprit son bâton.",
+              "转眼间，旅人便喝干了杯中的茶，重新拿起了手杖。",
+              "独立主句中先过去时强调动作迅疾完成（读到能认）"
+            ],
+            [
+              "La dépêche {v:fut} envoy{a:ée} à minuit, mais l'estafette {v:fut} arriv{a:ée} avant l'aube.",
+              "急电在午夜发出，而信使在黎明前便已赶到。",
+              "fut envoyée 为及物动词被动简单过去时；fut arrivée 为不及物动词先过去时（读到能认）"
             ]
           ]
         }
@@ -14319,9 +15563,9 @@
           "tag": "ps-u-type"
         },
         {
-          "wrong": "Il plut quand il arriva au village.",
-          "right": "Il {v:pleuvait} quand il arriva au village.",
-          "why": "在书面叙事里把背景也换成了简单过去时。简单过去时只管推动情节的完成事件，「当时正在下雨」是持续背景，仍用未完成过去时。",
+          "wrong": "Il plut depuis deux heures quand le messager arriva au village.",
+          "right": "Il {v:pleuvait} depuis deux heures quand le messager arriva au village.",
+          "why": "depuis deux heures 锁定了在信使到达前已持续进行的背景状态，须用未完成过去时 pleuvait（注意：若是「有界时段」如 Pendant deux heures, il plut sans relâche, puis le ciel s'éclaircit，天气同样可用简单过去时）。",
           "tag": "ps-vs-imparfait"
         },
         {
@@ -14329,6 +15573,18 @@
           "right": "Victor Hugo {v:fut} un immense écrivain.",
           "why": "把只差一个字母的 fut（être）和 fit（faire）看混了。这里连接表语 un immense écrivain（「是」），须用 être 的简单过去时 fut。",
           "tag": "ps-fut-vs-fit"
+        },
+        {
+          "wrong": "« Partons aussitôt ! » s'écria-t'il en saisissant son manteau.",
+          "right": "« Partons aussitôt ! » s'écria{k:-t-}il en saisissant son manteau.",
+          "why": "以 -a 结尾的简单过去时在插入语倒装中须用连字符夹住隔音字母 t（-t-），不能误写成撇号 -t'il。",
+          "tag": "ps-register-incise"
+        },
+        {
+          "wrong": "Le concert commenca aussitôt après les applaudissements.",
+          "right": "Le concert commen{v:ça} aussitôt après les applaudissements.",
+          "why": "-cer 动词在简单过去时以 a / â 开头的词尾前须把 c 写作 ç 以保持软音读法；仅在 -èrent 前不加软音符。",
+          "tag": "ps-cer-ger"
         }
       ],
       "pairs": [
@@ -14354,6 +15610,18 @@
           "a": "Quand elle entra dans le salon, son frère lisait la lettre.",
           "b": "Quand elle entra dans le salon, son frère lut la lettre.",
           "d": "未完成过去时（lisait）表示她进来时哥哥「正在读信」（背景）；简单过去时（lut）表示她进来后哥哥「接着读了信」（先后事件）",
+          "tag": "ps-vs-imparfait"
+        },
+        {
+          "a": "Il pleuvait depuis deux heures quand le messager arriva au village.",
+          "b": "Pendant deux heures, il plut sans relâche, puis le ciel s'éclaircit.",
+          "d": "同一天气动词 pleuvoir：depuis deux heures 锁定持续背景用未完成过去时；pendant deux heures + 后继事件锁定有界完整时段，用简单过去时",
+          "tag": "ps-vs-imparfait"
+        },
+        {
+          "a": "Ce soir-là, il frappa trois fois à la porte avant de s'éloigner.",
+          "b": "Chaque soir, il frappait à la porte en rentrant du port.",
+          "d": "有明确次数的有界重复（trois fois）用简单过去时 frappa；无界的过去习惯（chaque soir）用未完成过去时 frappait",
           "tag": "ps-vs-imparfait"
         }
       ],
@@ -14611,7 +15879,7 @@
           "g": "ps-vs-imparfait"
         },
         {
-          "match": "Tandis que les musiciens jouaient une valse, un inconnu entra dans la salle de bal.",
+          "match": "Les musiciens jouaient une valse depuis dix minutes quand, tout à coup, un inconnu entra dans la salle de bal.",
           "g": "ps-vs-imparfait"
         },
         {
@@ -14623,7 +15891,7 @@
           "g": "ps-vs-imparfait"
         },
         {
-          "match": "Il faisait presque nuit et la forêt fut silencieuse quand un cri retentit derrière les arbres.",
+          "match": "Il faisait presque nuit et la forêt fut plongée dans le silence depuis des heures quand un cri retentit derrière les arbres.",
           "g": "ps-vs-imparfait"
         },
         {
@@ -14636,7 +15904,12 @@
         },
         {
           "match": "Dans « Les négociateurs eurent beaucoup de mal à trouver un accord », la forme « eurent » se prononce /yʁ/.",
-          "g": "ps-eut-pron"
+          "g": "ps-eut-pron",
+          "e": {
+            "/œʁ/": "句中 Les négociateurs eurent 的词干 eu- 读 [y]，eurent 读 [yʁ]，不读作 heure 的 [œʁ]",
+            "/øʁ/": "句中 Les négociateurs eurent 的 eu 读 [y]，不读 [ø]",
+            "/yʁɑ̃/": "句中 eurent 的第三人称复数动词词尾 -ent 不发音，整词只读 [yʁ]"
+          }
         },
         {
           "match": "Dans « Dès qu'il eut fermé son carnet, l'inspecteur se leva », la forme « eut » se prononce /y/.",
@@ -14649,6 +15922,174 @@
         {
           "match": "Après des mois de recherche, le laboratoire eut enfin la preuve qu'il cherchait.",
           "g": "ps-eut-pron"
+        },
+        {
+          "match": "À la nouvelle du naufrage, il fallut mobiliser tous les bateaux du port.",
+          "g": "ps-u-type"
+        },
+        {
+          "match": "Bien que son participe passé soit « mort », le verbe mourir fait à la troisième personne du singulier du passé simple : il mourut.",
+          "g": "ps-u-type"
+        },
+        {
+          "match": "Après le salut, le musicien s'assit devant le clavier et commença son récital.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "Le détective suivit discrètement le suspect jusqu'au quai et nota le numéro du bateau.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "Après une longue délibération, le jury conclut à l'innocence de l'accusé et leva la séance.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "En une seule nuit, la mathématicienne résolut l'équation et envoya son mémoire à l'Académie.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "À cette réplique inattendue, le public rit de bon cœur puis applaudit longuement.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "Malgré le siège prolongé, la cité vainquit ses assaillants et acquit une renommée durable.",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "Parmi ces verbes, lequel est défectif et n'a pas de passé simple usuel en français moderne : clore ?",
+          "g": "ps-core-irreg"
+        },
+        {
+          "match": "À la fin du discours, l'orchestre commenca l'hymne national et le public se leva.",
+          "g": "ps-cer-ger"
+        },
+        {
+          "match": "Dès le signal du départ, la nageuse plongea dans le bassin et prit la tête de la course.",
+          "g": "ps-cer-ger"
+        },
+        {
+          "match": "Pendant deux heures, il plut sans relâche, puis le ciel s'éclaircit.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "La guerre dura quatre ans, puis la paix revint peu à peu sur toute la province.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "Ce soir-là, le visiteur frappait trois fois à la porte, puis il disparut dans la ruelle.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "Chaque soir, le gardien allumait la lanterne du phare, mais ce soir-là un orage l'en empêcha.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "En ouvrant le télégramme, la comtesse sut aussitôt la vérité et quitta le bal sans un mot.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "À la vue de l'ombre derrière le rideau, l'enfant eut peur et recula vers la porte.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "Le 14 juillet 1789, la foule prenait la Bastille : une nouvelle ère commençait.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "Dans « En 1830, Hugo publie Hernani et déclenche la bataille romantique », l'auteur remplace le passé simple par le présent historique.",
+          "g": "ps-vs-imparfait"
+        },
+        {
+          "match": "Dans un courriel familier adressé à un ami, pour raconter son week-end, on emploie le passé composé plutôt que le passé simple.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "« J'ai enfin terminé le dossier », annonça-t-il en refermant le classeur.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "« Nous partirons à l'aube », répondit-elle en refermant son carnet.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "« Partons aussitôt ! » s'écria-t'il en saisissant sa valise.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "« Qui va là ? » demanda-t-elle en approchant sa lampe de la grille.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "Dans un discours officiel ou un conte raconté à haute voix, « Ce fut un tournant décisif pour la République » reste naturel au passé simple.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "Dans la formule courante « Il fut un temps où ce village comptait trois écoles », le verbe être est au passé simple.",
+          "g": "ps-register-incise"
+        },
+        {
+          "match": "Au détour de la route, le cavalier vint enfin le clocher du village et accéléra le pas.",
+          "g": "ps-fut-vs-fit"
+        },
+        {
+          "match": "L'explorateur suivit la piste tracée dans la neige et découvrit le campement avant la nuit.",
+          "g": "ps-fut-vs-fit"
+        },
+        {
+          "match": "Dans « Le fleuve crût brusquement après l'orage, et les digues cédèrent », l'accent circonflexe distingue croître de croire.",
+          "g": "ps-fut-vs-fit"
+        },
+        {
+          "match": "Dans « Par prudence, le témoin tut ce qu'il avait entendu et quitta la salle », la forme vient du verbe taire.",
+          "g": "ps-fut-vs-fit"
+        },
+        {
+          "match": "Dans « Cette pièce de théâtre plut immédiatement au public qui l'applaudit », la forme « plut » vient du verbe plaire.",
+          "g": "ps-homographs"
+        },
+        {
+          "match": "Ce matin-là, tandis que je marchais sur le quai, j'aperçus son visage et je l'appelais aussitôt.",
+          "g": "ps-homographs"
+        },
+        {
+          "match": "Dans « Alors que je lisais au salon, j'entendis un cri et je me levai », la forme « levai » est au passé simple.",
+          "g": "ps-homographs"
+        },
+        {
+          "match": "D'un geste sec, le diplomate rompit le silence et prit la parole devant l'assemblée.",
+          "g": "ps-stem-diff-pp"
+        },
+        {
+          "match": "Dans un récit à la deuxième personne du pluriel, « Vous comprîtes alors le sens de ce message » porte un accent circonflexe sur la voyelle « i ».",
+          "g": "ps-other-persons"
+        },
+        {
+          "match": "Dans des mémoires à la première personne, « Je pris mon chapeau et sortis sans répondre » porte un -s final.",
+          "g": "ps-other-persons"
+        },
+        {
+          "match": "Dans « Le juge exigea que le témoin fût convoqué sur-le-champ », l'accent circonflexe signale le subjonctif imparfait.",
+          "g": "ps-other-persons"
+        },
+        {
+          "match": "Le roi ordonna qu'il parlât devant toute la cour avant le jugement.",
+          "g": "ps-other-persons"
+        },
+        {
+          "match": "À peine eut-il franchi le seuil que l'orage éclata sur le vallon.",
+          "g": "ps-passe-anterieur"
+        },
+        {
+          "match": "En un instant, le voyageur eut vidé son verre et reprit son manteau.",
+          "g": "ps-passe-anterieur"
+        },
+        {
+          "match": "Dans « La lettre fut envoyée à midi, puis l'estafette fut arrivée avant le soir », « fut envoyée » est un passé simple passif.",
+          "g": "ps-passe-anterieur"
+        },
+        {
+          "match": "Dans « L'hiver avait gelé les routes depuis des semaines ; dès que le soleil eut fondu la neige, les chars partirent », la forme « avait gelé » exprime une antériorité d'arrière-plan au plus-que-parfait.",
+          "g": "ps-passe-anterieur"
         }
       ]
     },

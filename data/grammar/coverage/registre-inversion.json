@@ -1186,7 +1186,20 @@
       "from": [
         "F-R26",
         "A-78"
-      ]
+      ],
+      "cross": {
+        "topic": "incise-inversion-passe-simple",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-incise-inversion"
+        },
+        "peers": [
+          {
+            "point": "passe-simple",
+            "rule": "ps-register-incise"
+          }
+        ]
+      }
     },
     {
       "id": "incise-noun-simple",

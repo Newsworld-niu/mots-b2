@@ -1,0 +1,1183 @@
+{
+  "point": "infinitif",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "意愿情感同主语直接接或加de，异主语用que虚拟" },
+    { "id": "F-02", "by": "fable", "text": "情感评价形容词同主语加de接不定式" },
+    { "id": "F-03", "by": "fable", "text": "成对连词换介词短语，sans不加de" },
+    { "id": "F-04", "by": "fable", "text": "bien que/quoique/jusqu'à ce que边界" },
+    { "id": "F-05", "by": "fable", "text": "句首介词不定式悬垂主语与泛指il faut例外" },
+    { "id": "F-06", "by": "fable", "text": "il faut接不定式原则与语境执行人vs que虚拟" },
+    { "id": "F-07", "by": "fable", "text": "不定式过去时构成、配合与相对先后" },
+    { "id": "F-08", "by": "fable", "text": "après规范接过去不定式与pour表原因" },
+    { "id": "F-09", "by": "fable", "text": "merci de现在时请求与过去时致谢辨义" },
+    { "id": "F-10", "by": "fable", "text": "否定合并置前vs personne/que分置及sans" },
+    { "id": "F-11", "by": "fable", "text": "否定主句与否定不定式的作用域差别" },
+    { "id": "F-12", "by": "fable", "text": "否定不定式双代词与短副词前置位置" },
+    { "id": "F-13", "by": "fable", "text": "被动不定式être+过去分词配合与过去被动" },
+    { "id": "F-14", "by": "fable", "text": "介词后常规接不定式，仅en与après特殊" },
+    { "id": "F-15", "by": "fable", "text": "观点陈述动词同主语双通与书面简练倾向" },
+    { "id": "F-16", "by": "fable", "text": "dire/penser换介词义变" },
+    { "id": "F-17", "by": "fable", "text": "宾语控制动词与主语控制promettre对照" },
+    { "id": "F-18", "by": "fable", "text": "感知动词施事/受事与代词前置" },
+    { "id": "F-19", "by": "fable", "text": "运动动词表目的与venir/venir de区分" },
+    { "id": "F-20", "by": "fable", "text": "faire/laisser直接接不定式概览" },
+    { "id": "F-21", "by": "fable", "text": "代词式不定式自反代词随从、否定与过去时" },
+    { "id": "F-22", "by": "fable", "text": "前置直宾代词在不定式过去时中的配合" },
+    { "id": "F-23", "by": "fable", "text": "关系不定式où、介词+qui/quoi与avoir de quoi" },
+    { "id": "F-24", "by": "fable", "text": "à+不定式待办被动义、用途与序数限定" },
+    { "id": "F-25", "by": "fable", "text": "独立主语、告示说明书与直接/间接疑问" },
+    { "id": "F-26", "by": "fable", "text": "复合不定式两种否定语序与书面省pas" },
+    { "id": "A-01", "by": "astra", "text": "常规同主语且无对比强调口径，避免绝对化" },
+    { "id": "A-02", "by": "astra", "text": "il me/lui faut+不定式书面明示执行人" },
+    { "id": "A-03", "by": "astra", "text": "avant de+不定式过去时合法不得判错" },
+    { "id": "A-04", "by": "astra", "text": "après manger/après boire固定例外" },
+    { "id": "A-05", "by": "astra", "text": "将来节点前的相对先完成不定式过去时" },
+    { "id": "A-06", "by": "astra", "text": "代词式不定式泛指保留se与间宾不配合" },
+    { "id": "A-07", "by": "astra", "text": "前置en、faire+不定式及感知受事不配合边界" },
+    { "id": "A-08", "by": "astra", "text": "il est+形容词+de与具体主语/c'est+形容词+à边界" },
+    { "id": "A-09", "by": "astra", "text": "感叹不定式、叙事不定式与名词化不定式" },
+    { "id": "A-10", "by": "astra", "text": "关系不定式原建议归relatifs-composes" },
+    { "id": "O-01", "by": "opus", "text": "关系不定式含où应由infinitif非细节层主讲" },
+    { "id": "O-02", "by": "opus", "text": "感知动词后不定式全过程与现在分词瞬间对照" },
+    { "id": "O-03", "by": "opus", "text": "直接疑问que与间接疑问quoi+不定式区分" },
+    { "id": "O-04", "by": "opus", "text": "inf-preposed-cod升进阶层与detail层分级规范" },
+    { "id": "O-05", "by": "opus", "text": "同主语que从句与形容词漏de典型错例" }
+  ],
+  "items": [
+    {
+      "id": "inf-same-subj-direct-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-same-subject",
+      "claim": "意愿与情感动词前后主语不同用 que + 虚拟式；常规同主语改不定式时，vouloir/souhaiter/préférer/aimer 直接接，regretter/craindre/avoir peur/exiger 加 de",
+      "cue": "改用不定式须分清介词",
+      "examples": [
+        "Je veux partir tôt, mais je veux que tu restes.",
+        "Je crains de manquer la correspondance à Lyon.",
+        "La directrice souhaite que l'équipe présente un premier bilan vendredi."
+      ],
+      "drills": [
+        { "s": "Je voudrais que tu viennes avec nous." },
+        { "s": "Je crains de manquer la correspondance à Lyon." },
+        { "s": "Je regrette ne pas pouvoir assister à la remise des prix vendredi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "proposition complétive et infinitif à sujet identique", "status": "unchecked" }
+      ],
+      "from": ["F-01"],
+      "cross": {
+        "topic": "same-subject-infinitive",
+        "owner": { "point": "subjonctif", "rule": "subj-same-subject" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-same-subject" },
+          { "point": "subj-indicatif", "rule": "mood-same-subject" }
+        ]
+      }
+    },
+    {
+      "id": "inf-same-subj-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "inf-same-subject",
+      "claim": "常规同主语且无对比强调时推荐改用不定式，仅被动或刻意对比强调语境偶见同主语 que + 虚拟式",
+      "cue": "常规同主语且无对比强调时",
+      "examples": [
+        "Nous préférons reporter la réunion plutôt que de décider dans l'urgence."
+      ],
+      "drills": [
+        { "s": "Les élus souhaitent réduire les embouteillages avant l'ouverture du tramway." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "concurrence entre complétive et infinitive", "status": "unchecked" }
+      ],
+      "from": ["F-01", "A-01"]
+    },
+    {
+      "id": "inf-same-subj-que-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-same-subject",
+      "claim": "避免在 vouloir 等动词常规同主语时照搬 que 从句（如 *Je voudrais que je parte）或误加介词 de",
+      "cue": "常规同主语且无对比强调时改用不定式",
+      "examples": [
+        "Je veux partir tôt, mais je veux que tu restes."
+      ],
+      "wrong": [
+        "Je voudrais que je parte plus tôt aujourd'hui."
+      ],
+      "drills": [
+        { "s": "Le directeur préfère de reporter la conférence de presse à mardi prochain." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "emploi de l'infinitif après les verbes de volonté", "status": "unchecked" }
+      ],
+      "from": ["F-01", "O-05"]
+    },
+    {
+      "id": "inf-adj-de-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-adj-de",
+      "claim": "情感与态度形容词（content、heureux、ravi、désolé、triste、surpris、déçu、fier）常规同主语接 de + 不定式，异主语用 que + 虚拟式",
+      "cue": "形容词后加介词 de",
+      "examples": [
+        "Je suis content d'être ici avec vous.",
+        "Elle est surprise que son collègue ait déjà quitté le bureau."
+      ],
+      "drills": [
+        { "s": "Nous sommes très heureux d'accueillir votre délégation à Strasbourg." },
+        { "s": "Nous sommes ravis d'assister à l'inauguration demain." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "complément infinitif de l'adjectif", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "inf-adj-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-adj-de",
+      "claim": "情感形容词后接不定式不可省去 de 或误换为 à",
+      "cue": "后接不定式须加介词 de",
+      "examples": [
+        "Nous sommes vraiment désolés de vous faire attendre."
+      ],
+      "wrong": [
+        "Je suis ravi faire votre connaissance."
+      ],
+      "drills": [
+        { "s": "Je suis content voir que toute l'équipe partage cet avis." },
+        { "s": "Les organisateurs sont déçus à devoir reporter la conférence en raison de la grève." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "adjectifs suivis de la préposition de devant un infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-02", "O-05"]
+    },
+    {
+      "id": "inf-conj-prep-pairs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-conj-pairs",
+      "claim": "成对连词常规同主语换介词短语（avant de、pour、afin de、sans 不加 de、à condition de、à moins de、de peur de）",
+      "cue": "对应固定介词短语",
+      "examples": [
+        "Il est parti sans dire au revoir.",
+        "Appelle-moi avant de partir."
+      ],
+      "drills": [
+        { "s": "Vérifie bien le destinataire avant d'envoyer ce courriel." },
+        { "s": "J'ai pris un taxi de peur de rater mon vol pour Genève." },
+        { "s": "Tu te prépares depuis des mois afin réussir ce concours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "locutions prépositives correspondant aux conjonctions", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "inf-conj-no-inf-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "inf-conj-pairs",
+      "claim": "bien que、quoique 无对应不定式，同主语仍须用虚拟式；jusqu'à ce que 表时间终点仍留虚拟式",
+      "cue": "无对应不定式",
+      "examples": [
+        "Bien qu'elle soit fatiguée, elle continue."
+      ],
+      "drills": [
+        { "s": "Bien qu'il soit fatigué, il continue à travailler." },
+        { "s": "Quoiqu'elle connaisse bien ce quartier, elle préfère rentrer en bus la nuit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "subordonnées concessives sans réduction infinitive", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "inf-conj-dangling-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-conj-pairs",
+      "claim": "句首介词 + 不定式的逻辑主语须与主句主语一致，避免悬垂主语",
+      "cue": "避免悬垂主语",
+      "examples": [
+        "Pour réussir ce concours, il faut travailler avec méthode."
+      ],
+      "wrong": [
+        "Pour réussir l'examen, le travail quotidien est indispensable."
+      ],
+      "drills": [
+        { "s": "Pour réussir ce concours exigeant, vous devez planifier vos révisions dès l'automne." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "rupture de construction et sujet de l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "inf-conj-generic-exception",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "inf-conj-pairs",
+      "claim": "主句为泛指无人称结构（il faut / il convient / on）时，句首介词不定式允许泛指逻辑主语",
+      "cue": "主句为泛指无人称结构",
+      "examples": [
+        "Pour réussir ce concours, il faut travailler avec méthode."
+      ],
+      "drills": [
+        { "s": "Pour obtenir cette bourse municipale, il faut déposer le dossier avant le premier juin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif prépositionnel avec tournure impersonnelle", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "inf-il-faut-inf-vs-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-il-faut",
+      "claim": "il faut 直接接不定式（不加 de）可用于一般原则或语境已明示执行人的情形；句中需点明执行人时用 il faut que + 虚拟式",
+      "cue": "语境已明确执行人时使用",
+      "examples": [
+        "Il faut lire attentivement chaque clause avant de signer.",
+        "Le train part dans cinq minutes : il faut courir jusqu'au quai.",
+        "Il faut que nous partions avant midi."
+      ],
+      "drills": [
+        { "s": "Notre train quitte le quai dans trois minutes : il faut presser le pas !" },
+        { "s": "La séance commence dans deux minutes : il faut rejoindre nos places sans tarder." },
+        { "s": "Il faut que nous partions avant midi." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "constructions du verbe impersonnel falloir", "status": "unchecked" }
+      ],
+      "from": ["F-06"],
+      "cross": {
+        "topic": "il-faut-inf-vs-que",
+        "owner": { "point": "infinitif", "rule": "inf-il-faut" },
+        "peers": [
+          { "point": "impersonnel", "rule": "imp-faut-vaut-suffit" }
+        ]
+      }
+    },
+    {
+      "id": "inf-il-me-faut-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-il-faut",
+      "claim": "书面语中可用 il me / te / lui faut + 不定式在句中明示执行人",
+      "cue": "书面语中还可见 il me faut",
+      "examples": [
+        "Il me faut achever ce mémoire avant la fin du mois."
+      ],
+      "drills": [
+        { "s": "Dans cette lettre formelle, « Il me faut achever ce rapport avant la séance » indique que le rédacteur doit terminer le rapport." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "falloir avec pronom complément d'objet indirect", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "inf-passe-anteriority",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-passe",
+      "claim": "不定式过去时（avoir / être / s'être + 过去分词）表达动作相对主句先完成，主句可指过去、现在或将来",
+      "cue": "相对主句先完成",
+      "examples": [
+        "Je regrette d'avoir dit cela hier.",
+        "J'espère avoir terminé ce rapport avant vendredi soir."
+      ],
+      "drills": [
+        { "s": "Elle est ravie d'avoir obtenu ce poste." },
+        { "s": "D'ici vendredi soir, j'espère avoir bouclé la relecture complète de ce manuscrit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "valeur aspectuelle de l'infinitif passé", "status": "unchecked" }
+      ],
+      "from": ["F-07", "A-05"],
+      "cross": {
+        "topic": "same-subject-inf-passe",
+        "owner": { "point": "infinitif", "rule": "inf-passe" },
+        "peers": [
+          { "point": "subj-passe", "rule": "sp-same-subject-inf" }
+        ]
+      }
+    },
+    {
+      "id": "inf-passe-apres-norm",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-passe",
+      "claim": "après 后规范接不定式过去时；pour + 不定式过去时表原因，merci de 接现在时表请求、接过去时表感谢已完成动作",
+      "cue": "après 后规范接不定式过去时",
+      "examples": [
+        "Après être rentrée, elle s'est couchée aussitôt.",
+        "Il a été sanctionné pour avoir franchi un feu rouge.",
+        "Merci de patienter un instant, puis merci d'avoir patienté."
+      ],
+      "drills": [
+        { "s": "Après avoir consulté son avocate, Julien a décidé de ne pas signer l'avenant." },
+        { "s": "Cet automobiliste a reçu une amende pour avoir stationné sur une piste cyclable." },
+        { "s": "La réunion vient de se terminer : merci à tous d'avoir participé activement au débat." },
+        { "s": "Veuillez patienter à l'accueil : merci de préparer votre pièce d'identité avant le contrôle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "après suivi de l'infinitif passé", "status": "unchecked" }
+      ],
+      "from": ["F-08", "F-09"],
+      "cross": {
+        "topic": "apres-inf-passe",
+        "owner": { "point": "infinitif", "rule": "inf-passe" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-apres-inf-passe" }
+        ]
+      }
+    },
+    {
+      "id": "inf-passe-avant-de-legal",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-passe",
+      "claim": "avant de + 不定式过去时强调「在完成某动作之前」，完全合法，不得判错",
+      "cue": "avant de + 不定式过去时",
+      "examples": [
+        "Le conférencier s'est tu avant d'avoir conclu sa démonstration."
+      ],
+      "drills": [
+        { "s": "Le conférencier s'est tu avant d'avoir fini sa démonstration, faute de temps." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avant de suivi de l'infinitif passé", "status": "unchecked" }
+      ],
+      "from": ["A-03"]
+    },
+    {
+      "id": "inf-apres-idiom-recog",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "inf-passe",
+      "claim": "après boire 与 après manger 属于固化熟语例外，保留不定式现在时",
+      "cue": "固定熟语 après boire、après manger",
+      "examples": [
+        "En hiver, il aime lire un chapitre au calme après manger."
+      ],
+      "drills": [
+        { "s": "Chaque dimanche, mon grand-père lit le journal au jardin après manger." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "locutions figées après boire et après manger", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "inf-passe-etre-agree-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-passe",
+      "claim": "用 être 构成的不定式过去时须与逻辑主语做性数配合，避免漏配",
+      "cue": "用 être 与逻辑主语配合",
+      "examples": [
+        "Après être rentrée, elle s'est couchée aussitôt."
+      ],
+      "wrong": [
+        "Merci à vous tous d'être venu si nombreux."
+      ],
+      "drills": [
+        { "s": "Elles regrettent d'être resté si peu de temps à Nantes." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "accord du participe passé dans l'infinitif passé", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "inf-neg-merged-vs-split",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-negation",
+      "claim": "ne pas / plus / jamais / rien 合并置于不定式前；ne … personne / que / aucun(e) / nulle part / ni … ni 分置不定式两侧；sans 替代 ne",
+      "cue": "合并放在不定式",
+      "examples": [
+        "Il a promis de ne plus fumer dès janvier.",
+        "Elle préfère ne voir personne et n'avoir aucune visite aujourd'hui.",
+        "Il a quitté la salle sans rien dire ni regarder personne."
+      ],
+      "drills": [
+        { "s": "Épuisée par cette semaine, Claire préfère ne voir personne ce week-end." },
+        { "s": "Le visiteur a quitté l'atelier sans rien dire à personne." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "place des éléments négatifs autour de l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "inf-neg-scope",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-negation",
+      "claim": "否定主句动词（ne pas dire de venir）与否定不定式本身（dire de ne pas venir）作用域不同，语义迥异",
+      "cue": "区分否定作用域",
+      "examples": [
+        "Elle ne m'a pas demandé de venir, mais elle m'a demandé de ne pas venir."
+      ],
+      "drills": [
+        { "s": "Le médecin m'a formellement conseillé de rester au lit : il m'a dit de ne pas sortir avant lundi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "portée de la négation devant l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "inf-negation-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-negation",
+      "claim": "不定式否定时按「介词 + ne pas + 单/双宾语代词 + 不定式」排列，短副词（bien / mal / mieux / tout / trop）常前置紧贴不定式",
+      "cue": "宾语代词与双代词紧贴不定式之前",
+      "examples": [
+        "Je te conseille de ne pas lui en parler ce soir.",
+        "Relis le contrat pour mieux comprendre et tout vérifier."
+      ],
+      "drills": [
+        { "s": "Je te conseille de ne pas lui en parler pendant le dîner." },
+        { "s": "L'avocat nous recommande de ne pas la leur transmettre avant vérification." },
+        { "s": "Prends quelques minutes pour mieux relire les chiffres du tableau avant l'envoi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "place des pronoms et adverbes brefs devant l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-12"],
+      "cross": {
+        "topic": "inf-negation-clitics",
+        "owner": { "point": "infinitif", "rule": "inf-negation" },
+        "peers": [
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      }
+    },
+    {
+      "id": "inf-neg-order-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-negation",
+      "claim": "否定不定式不可照变位动词把 pas 放在不定式后，也不可把宾语代词后置",
+      "cue": "合并放在不定式之前",
+      "examples": [
+        "Il a promis de ne plus fumer dès janvier."
+      ],
+      "wrong": [
+        "J'ai décidé de sortir pas ce soir."
+      ],
+      "drills": [
+        { "s": "Le médecin lui a conseillé de ne boire pas de café après seize heures." },
+        { "s": "Ce témoin préfère ne pas rencontrer le avant l'audience." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "négation de l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-10", "F-12"]
+    },
+    {
+      "id": "inf-passive-present",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-passive-preps",
+      "claim": "逻辑主语承受动作时用被动不定式 être + 过去分词，过去分词与逻辑主语性数配合",
+      "cue": "被动不定式 être + 过去分词",
+      "examples": [
+        "Ces candidates refusent d'être jugées sur leur âge."
+      ],
+      "drills": [
+        { "s": "La candidate craint d'être écartée du jury faute de justificatif." },
+        { "s": "Ces candidates refusent d'être jugé uniquement sur leur ancienneté." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "voix passive à l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "inf-passive-past-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-passive-preps",
+      "claim": "被动不定式过去时 avoir été + 过去分词表示先于主句完成的被动经历",
+      "cue": "被动不定式过去时 avoir été",
+      "examples": [
+        "L'architecte déplore d'avoir été tenu à l'écart du projet."
+      ],
+      "drills": [
+        { "s": "L'architecte déplore d'avoir été tenu à l'écart des discussions préalables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif passé passif", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "inf-preps-verb-form-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-passive-preps",
+      "claim": "法语介词后接动词常规用不定式（pour、sans、au lieu de、par 等），仅 en 后接现在分词、après 后规范接不定式过去时",
+      "cue": "法语介词后接动词常规用不定式",
+      "examples": [
+        "Au lieu de protester, il a choisi de commencer par écouter les habitants.",
+        "En relisant la note après avoir consulté le juriste, elle a repéré une erreur."
+      ],
+      "drills": [
+        { "s": "Au lieu de protester en silence, les riverains ont écrit au maire." },
+        { "s": "Il a résolu le litige en dialoguant calmement, sans hausser le ton." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "mode verbal après les prépositions", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "inf-opinion-written-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "inf-opinion-both",
+      "claim": "espérer / penser / croire / estimer / dire / affirmer 同主语时直接不定式与 que + 直陈式双通，书面语推荐直接不定式更简练",
+      "cue": "书面语更简练推荐",
+      "examples": [
+        "J'espère réussir ce concours.",
+        "Le ministre estime avoir tenu ses engagements."
+      ],
+      "drills": [
+        { "s": "Dans son communiqué, la direction affirme avoir respecté toutes les normes de sécurité." },
+        { "s": "J'espère que je recevrai mon visa avant le début du séminaire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif après les verbes déclaratifs et d'opinion", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "inf-opinion-meaning-shift",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-opinion-both",
+      "claim": "dire + 直接不定式「声称」≠ dire à qqn de + 不定式「吩咐」；penser + 直接不定式「以为/打算」≠ penser à + 不定式「记得做」",
+      "cue": "搭配切换引起的义变",
+      "examples": [
+        "Le témoin dit avoir vu le suspect, mais le juge lui a dit de patienter.",
+        "Je pense partir tôt demain, alors je dois penser à régler mon réveil."
+      ],
+      "drills": [
+        { "s": "Le suspect dit avoir quitté la ville la veille, mais la caméra prouve le contraire." },
+        { "s": "Avant de fermer le bureau, pense bien à éteindre les imprimantes." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "constructions de dire et penser avec l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "inf-object-control-verbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-object-control",
+      "claim": "请求、劝告、许可、禁止、促使类动词由主句宾语充当不定式逻辑主语（à qqn de / qqn de / qqn à）",
+      "cue": "主句的宾语",
+      "examples": [
+        "Le médecin lui a conseillé de réduire sa consommation de sel.",
+        "La pluie a empêché les coureurs de franchir le col avant midi.",
+        "La présidente a invité les élus à déposer leurs amendements avant jeudi."
+      ],
+      "drills": [
+        { "s": "Le kinésithérapeute lui a conseillé de marcher trente minutes chaque matin." },
+        { "s": "La tempête a empêché les ferries de quitter le port avant l'aube." },
+        { "s": "Le règlement interdit aux visiteurs à photographier les manuscrits anciens." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "contrôle par l'objet dans les constructions infinitives", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "inf-subject-control-contrast",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-object-control",
+      "claim": "promettre à qqn de + 不定式与 menacer qqn de + 不定式属主语控制，不定式逻辑主语仍是主句主语而非宾语",
+      "cue": "主语控制",
+      "examples": [
+        "Paul a promis à Léa de revenir avant la fin du mois."
+      ],
+      "drills": [
+        { "s": "Dans « Paul a promis à Léa de revenir dimanche », la personne qui reviendra dimanche est Paul." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "contrôle par le sujet : promettre à quelqu'un de", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "inf-percep-agent-patient",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-perception-motion",
+      "claim": "感知动词直接接不定式，可带独立施事或受事（被动义），代词化时前置在感知动词前",
+      "cue": "感知动词",
+      "examples": [
+        "J'ai vu Paul sortir du bureau vers midi.",
+        "J'ai entendu jouer cette sonate dans le jardin du conservatoire."
+      ],
+      "drills": [
+        { "s": "Dans la cour du conservatoire, nous avons entendu jouer une sonate de Debussy." },
+        { "s": "Tes voisins répétaient au piano : je les ai entendus jouer toute l'après-midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "proposition infinitive après les verbes de perception", "status": "unchecked" }
+      ],
+      "from": ["F-18"],
+      "cross": {
+        "topic": "perception-infinitive-syntax",
+        "owner": { "point": "causatif", "rule": "caus-laisser-percep-order" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-perception-motion" }
+        ]
+      }
+    },
+    {
+      "id": "inf-motion-venir-contrast",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-perception-motion",
+      "claim": "运动动词直接接不定式表目的（不加 à / de），须区分 venir + 不定式「前来做」与 venir de + 不定式「刚刚做完」",
+      "cue": "运动动词",
+      "examples": [
+        "Elle est sortie acheter du pain à la boulangerie.",
+        "Il vient chercher son dossier, alors que son collègue vient de partir."
+      ],
+      "drills": [
+        { "s": "Il est sorti acheter du pain." },
+        { "s": "Le technicien entre avec sa boîte à outils : il vient réparer la chaudière." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "verbes de mouvement suivis de l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-19"],
+      "cross": {
+        "topic": "venir-vs-venir-de-infinitive",
+        "owner": { "point": "modaux", "rule": "periphrases-syntax" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-perception-motion" }
+        ]
+      }
+    },
+    {
+      "id": "inf-percep-vs-ppres",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-perception-motion",
+      "claim": "感知动词后接不定式侧重完整动作过程或事件，对照接现在分词截取进行中瞬间",
+      "cue": "对比现在分词",
+      "examples": [
+        "J'ai vu Paul sortir du bureau vers midi."
+      ],
+      "drills": [
+        { "s": "J'ai regardé l'avion décoller puis disparaître au-dessus des nuages." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "infinitif et participe présent attributs après voir/entendre", "status": "unchecked" }
+      ],
+      "from": ["O-02"],
+      "cross": {
+        "topic": "perception-inf-vs-ppres",
+        "owner": { "point": "infinitif", "rule": "inf-perception-motion" },
+        "peers": [
+          { "point": "participe-present", "rule": "ppres-subject-percep" }
+        ]
+      }
+    },
+    {
+      "id": "inf-faire-laisser-overview",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-faire-laisser",
+      "claim": "faire / laisser 直接接不定式表使役或放任，不加 à 或 de，细则互链使役结构",
+      "cue": "不加介词 à 或 de",
+      "examples": [
+        "La mairie a fait aménager une nouvelle piste cyclable.",
+        "Je laisse toujours les stagiaires présenter leurs résultats."
+      ],
+      "drills": [
+        { "s": "La municipalité a fait aménager une nouvelle piste cyclable le long du canal." },
+        { "s": "Je laisse toujours les stagiaires présenter eux-mêmes leurs conclusions." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "constructions factitives avec faire et laisser", "status": "unchecked" }
+      ],
+      "from": ["F-20"],
+      "cross": {
+        "topic": "faire-laisser-infinitive",
+        "owner": { "point": "causatif", "rule": "caus-faire-basic" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-faire-laisser" }
+        ]
+      }
+    },
+    {
+      "id": "inf-pronominal-neg-past",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-pronominal",
+      "claim": "代词式动词作不定式时自反代词随逻辑主语变化（泛指保留 se），否定 ne pas 置于自反代词前，过去不定式间宾不配合",
+      "cue": "自反代词须随不定式的逻辑主语改变人称",
+      "examples": [
+        "Avant de signer le bail, vous devez vous renseigner sur les charges.",
+        "Je vous conseille de ne pas vous inquiéter avant les résultats.",
+        "Nous regrettons de nous être trompés d'horaire hier matin.",
+        "Après s'être lavé les mains, les enfants se sont mis à table."
+      ],
+      "drills": [
+        { "s": "En haute montagne, il faut toujours se méfier des changements brusques de météo." },
+        { "s": "Je vous prie de ne pas vous inquiéter pour ce léger retard." },
+        { "s": "Après s'être lavé les mains, les élèves ont rejoint la cantine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord du pronom réfléchi devant l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-06"],
+      "cross": {
+        "topic": "pronominal-infinitive",
+        "owner": { "point": "pronominaux", "rule": "pron-infinitive-match" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-pronominal" }
+        ]
+      }
+    },
+    {
+      "id": "inf-pronominal-se-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-pronominal",
+      "claim": "主句有明确逻辑主语时不可照搬字典原形里的 se（如 *vous devez se préparer）",
+      "cue": "不能照抄字典原形里的 se",
+      "examples": [
+        "Avant de signer le bail, vous devez vous renseigner sur les charges."
+      ],
+      "wrong": [
+        "Vous devez se préparer avant l'entretien."
+      ],
+      "drills": [
+        { "s": "Avant de signer ce bail, vous devez se renseigner sur le montant des charges." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "pronom réfléchi d'un verbe pronominal à l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "inf-preposed-cod-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-preposed-cod",
+      "claim": "avoir 不定式过去时的前置直接宾语代词引起过去分词性数配合",
+      "cue": "过去分词须与该直宾代词性数配合",
+      "examples": [
+        "Madame, pardonnez-moi de vous avoir réveillée si tard.",
+        "Merci de les avoir prévenus avant le départ."
+      ],
+      "drills": [
+        { "s": "Monsieur, pardonnez-moi de vous avoir réveillé hier soir." },
+        { "s": "Ces lettres ? Merci beaucoup de les avoir postées avant la levée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord du participe passé dans l'infinitif passé avec COD antéposé", "status": "unchecked" }
+      ],
+      "from": ["F-22", "O-04"]
+    },
+    {
+      "id": "inf-preposed-en-faire-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "inf-preposed-cod",
+      "claim": "前置副代词 en 与 faire + 不定式结构中的过去分词 fait 均不配合",
+      "cue": "三处不配合边界",
+      "examples": [
+        "Des brochures ? Merci de m'en avoir envoyé dès lundi.",
+        "Votre collègue est encore là : je regrette de l'avoir fait attendre."
+      ],
+      "drills": [
+        { "s": "Des brochures ? Merci de m'en avoir envoyé dès ce matin." },
+        { "s": "Votre collègue est encore là : je regrette de l'avoir faite attendre." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "invariabilité du participe passé avec en et faire suivi d'un infinitif", "status": "unchecked" }
+      ],
+      "from": ["A-07", "O-04"]
+    },
+    {
+      "id": "inf-preposed-percep-patient-recog",
+      "kind": "blocker",
+      "strength": "recognize",
+      "rule": "inf-preposed-cod",
+      "claim": "感知动词不定式过去时中，前置代词是不定式的受事而非施事时，过去分词不配合",
+      "cue": "前置代词是不定式的受事而非施事",
+      "examples": [
+        "Cette symphonie, je suis ravi de l'avoir entendu jouer à Lyon."
+      ],
+      "drills": [
+        { "s": "Cette symphonie de Ravel, je suis ravi de l'avoir entendu diriger à Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "participe passé d'un verbe de perception suivi d'un infinitif", "status": "unchecked" }
+      ],
+      "from": ["A-07", "O-04"]
+    },
+    {
+      "id": "inf-relative-constructions",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-relative",
+      "claim": "关系不定式包含 où + 不定式、介词 + qui（指人）/ quoi（指物）+ 不定式与固定表达 avoir de quoi + 不定式",
+      "cue": "三种高频句型",
+      "examples": [
+        "Les randonneurs cherchent un refuge où passer la nuit.",
+        "Dans cette épreuve, elle a heureusement une amie sur qui compter.",
+        "Sans dictionnaire, je n'avais rien avec quoi vérifier cette traduction.",
+        "Avec cette bourse, l'étudiante a de quoi financer son année de recherche."
+      ],
+      "drills": [
+        { "s": "Les randonneurs cherchent un abri où passer la nuit avant l'orage." },
+        { "s": "Pendant son déménagement, Maxime avait heureusement un voisin sur qui compter." },
+        { "s": "Grâce à ses économies, l'artisan a désormais de quoi rénover son atelier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "relatives infinitives introduites par où, préposition + qui/quoi et de quoi", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-10", "O-01"],
+      "cross": {
+        "topic": "relative-infinitive",
+        "owner": { "point": "infinitif", "rule": "inf-relative" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-ou-place" },
+          { "point": "relatifs-composes", "rule": "rc-rien-quoi" }
+        ]
+      }
+    },
+    {
+      "id": "inf-relative-qui-quoi-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-relative",
+      "claim": "关系不定式中介词后指物须用 quoi 而非指人的 qui",
+      "cue": "qui 指人、quoi 指物",
+      "examples": [
+        "Sans dictionnaire, je n'avais rien avec quoi vérifier cette traduction."
+      ],
+      "wrong": [
+        "Je cherche un outil avec qui travailler sur ce chantier."
+      ],
+      "drills": [
+        { "s": "Je cherche un outil avec qui réparer la serrure du portail." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "emploi de qui et quoi dans les relatives infinitives", "status": "unchecked" }
+      ],
+      "from": ["F-23", "O-01"]
+    },
+    {
+      "id": "inf-a-passive-pending-util",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-a-passive",
+      "claim": "名词 + à + 不定式表达待办/被动义与器物用途；le premier / le dernier / le seul 后接 à + 不定式",
+      "cue": "待办或被动义",
+      "examples": [
+        "Le notaire a trois dossiers urgents à examiner avant ce soir.",
+        "Ils viennent d'installer une nouvelle machine à laver dans la buanderie.",
+        "Nadia est la seule à connaître le code d'accès de la salle serveur."
+      ],
+      "drills": [
+        { "s": "Le notaire garde sur son bureau trois actes urgents à signer avant midi." },
+        { "s": "Les propriétaires ont remplacé la vieille machine à laver de la buanderie." },
+        { "s": "Parmi tous les témoins, Claire est la seule à connaître le code du coffre." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "complément du nom en à + infinitif à sens passif ou final", "status": "unchecked" }
+      ],
+      "from": ["F-24"],
+      "cross": {
+        "topic": "a-infinitive-passive",
+        "owner": { "point": "infinitif", "rule": "inf-a-passive" },
+        "peers": [
+          { "point": "passif-autres", "rule": "pa-literary-passive-variants" }
+        ]
+      }
+    },
+    {
+      "id": "inf-a-vs-il-est-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "inf-a-passive",
+      "claim": "无人称 il est + 形容词用 de + 不定式，具体主语或回指前文的 c'est + 形容词用 à + 不定式",
+      "cue": "形容词后的介词边界",
+      "examples": [
+        "Il est difficile de résumer cette loi, mais son principe est simple à expliquer."
+      ],
+      "drills": [
+        { "s": "Il est parfois difficile de résumer une décision de justice en quelques lignes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est + adjectif + de vs c'est / sujet personnel + adjectif + à", "status": "unchecked" }
+      ],
+      "from": ["A-08"],
+      "cross": {
+        "topic": "il-est-adj-de-vs-a",
+        "owner": { "point": "impersonnel", "rule": "imp-il-est-adj-de" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-a-passive" }
+        ]
+      }
+    },
+    {
+      "id": "inf-a-concrete-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "inf-a-passive",
+      "claim": "具体名词主语配评价形容词接不定式时不可误用介词 de（如 *Ce texte est difficile de résumer）",
+      "cue": "形容词后须用 à + 不定式",
+      "examples": [
+        "Il est difficile de résumer cette loi, mais son principe est simple à expliquer."
+      ],
+      "wrong": [
+        "Ce texte est difficile de résumer en dix lignes."
+      ],
+      "drills": [
+        { "s": "Cet essai philosophique est difficile de résumer en un seul paragraphe." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "adjectif suivi de à ou de devant un infinitif", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    },
+    {
+      "id": "inf-subject-and-notice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-subject-notice",
+      "claim": "不定式可独立作句子主语（谓语三单），亦可在告示与说明书中（含 Ne pas + 不定式）代替命令式",
+      "cue": "独立充当句子主语",
+      "examples": [
+        "Voyager seul apprend souvent à mieux se connaître.",
+        "Ne pas déranger ; Agiter avant emploi."
+      ],
+      "drills": [
+        { "s": "Voyager seul apprend souvent à mieux se connaître." },
+        { "s": "Sur l'étiquette du sirop, on lit : « Agiter avant emploi. »" },
+        { "s": "Sur la porte du laboratoire, un panneau rouge indique : « Ne pas entrer sans blouse. »" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "infinitif sujet et infinitif injonctif", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "inf-interrogative-delib",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "inf-subject-notice",
+      "claim": "直接商议疑问用 Que / Où / Comment + 不定式，间接疑问日常通用 quoi + 不定式",
+      "cue": "日常通用 quoi + 不定式",
+      "examples": [
+        "Que faire devant un retard pareil et où passer la nuit ?",
+        "Je ne sais vraiment pas quoi répondre à cette proposition."
+      ],
+      "drills": [
+        { "s": "Notre correspondance vient d'être annulée : que faire maintenant jusqu'à demain matin ?" },
+        { "s": "Face à ces deux offres d'emploi, Lucas ne sait vraiment pas quoi choisir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "interrogatives directes et indirectes à l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["F-25", "O-03"],
+      "cross": {
+        "topic": "interrogative-infinitive",
+        "owner": { "point": "interrogation", "rule": "int-infinitive-q" },
+        "peers": [
+          { "point": "infinitif", "rule": "inf-subject-notice" }
+        ]
+      }
+    },
+    {
+      "id": "inf-neg-comp-modern-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "inf-neg-compound-literary",
+      "claim": "否定不定式过去时现代法语推荐把 ne pas 合并置于助动词前（de ne pas avoir pu）",
+      "cue": "现代法语推荐",
+      "examples": [
+        "Elle regrette de ne pas avoir pu assister à la séance."
+      ],
+      "drills": [
+        { "s": "Elle regrette de ne pas avoir pu assister à la cérémonie de remise des diplômes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "place de pas dans l'infinitif passé négatif", "status": "unchecked" }
+      ],
+      "from": ["F-26", "O-04"]
+    },
+    {
+      "id": "inf-neg-comp-literary-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-neg-compound-literary",
+      "claim": "偏书面语体常见把 pas 置于助动词与过去分词之间（de n'avoir pas pu / reçu）",
+      "cue": "把 pas 放在助动词与过去分词之间",
+      "examples": [
+        "Le rapporteur déplore de n'avoir pas reçu les annexes à temps."
+      ],
+      "drills": [
+        { "s": "Le comité déplore de n'avoir pas obtenu les pièces justificatives avant le vote." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ordre littéraire n'avoir pas + participe passé", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "inf-neg-omit-pas-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-neg-compound-literary",
+      "claim": "正式书面语中 pouvoir、savoir、oser、cesser 的否定不定式可省略 pas",
+      "cue": "否定不定式可省略 pas",
+      "examples": [
+        "Je regrette de ne pouvoir répondre favorablement à votre demande."
+      ],
+      "drills": [
+        { "s": "Dans une lettre officielle, « Je regrette de ne pouvoir donner suite à votre requête » emploie un infinitif négatif sans « pas »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "omission de pas devant pouvoir, savoir, oser, cesser", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "inf-exclamative-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-literary-nominal",
+      "claim": "感叹不定式（重读代词/名词 + 不定式）在书面与文学对话中表达惊讶或愤慨",
+      "cue": "感叹不定式",
+      "examples": [
+        "Moi, accepter un tel compromis ? Jamais !"
+      ],
+      "drills": [
+        { "s": "Dans « Moi, trahir un ami d'enfance ! Jamais ! », l'infinitif exprime une vive indignation." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "infinitif exclamatif et délibératif", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    },
+    {
+      "id": "inf-narrative-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-literary-nominal",
+      "claim": "文学叙事不定式（Et + 主语 + de + 不定式）用于生动描写突发连锁反应",
+      "cue": "叙事不定式",
+      "examples": [
+        "La porte s'ouvrit brusquement, et les enfants de courir vers le jardin."
+      ],
+      "drills": [
+        { "s": "Dans un récit littéraire, « La cloche sonna, et tous les écoliers de courir vers la sortie » emploie l'infinitif de narration." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif de narration précédé de de", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    },
+    {
+      "id": "inf-nominalized-recog",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "inf-literary-nominal",
+      "claim": "名词化不定式前加冠词作阳性名词使用（如 le savoir、le dîner、au lever du jour）",
+      "cue": "名词化不定式",
+      "examples": [
+        "Au lever du jour, le savoir-faire de l'artisan se lit déjà dans chaque geste."
+      ],
+      "drills": [
+        { "s": "Dans « Au lever du jour, les pêcheurs gagnent déjà le large », l'infinitif précédé d'un article fonctionne comme un nom masculin." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "substantivation de l'infinitif", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "关系不定式（relative-infinitive）主讲点与层级裁决",
+      "positions": {
+        "fable": "原主张由 relatifs-composes#rc-rien-quoi 主讲，本点仅作互链。",
+        "astra": "倾向由 relatifs-composes 统一收口关系代词不定式。",
+        "opus": "核对 rc-rien-quoi 正文不含 où + 不定式，且任务书预期由 infinitif 主讲，应新建非细节层规则 inf-relative。"
+      },
+      "ruling": "采纳 Opus，新建进阶层规则 inf-relative 作为 relative-infinitive 的 owner，与 relatifs#rel-ou-place 及 relatifs-composes#rc-rien-quoi 双向互链。",
+      "reason": "确保 où、介词 + qui/quoi 与 avoir de quoi 三类关系不定式在一处完整覆盖且不降级为细节层。",
+      "items": ["inf-relative-constructions", "inf-relative-qui-quoi-err"],
+      "candidates": ["F-23", "A-10", "O-01"]
+    },
+    {
+      "id": "D2",
+      "topic": "il faut 二分口径修正与语境执行人例证",
+      "positions": {
+        "fable": "原拟用旧题 Il faut partir tout de suite 单证语境特指执行人。",
+        "astra": "该旧题缺少说话情景不能单证，应结合带语境的实例与 impersonnel 的 il me faut 书面用法。",
+        "opus": "同意废弃「泛指 / 指人」僵硬二分，在讲义、正误对和题目解析同步修正。"
+      },
+      "ruling": "采纳 Astra 与 Opus，明确 il faut + 不定式既可表一般原则也可在语境已明示执行人时使用，并补充书面 il me faut + 不定式为 recognize。",
+      "reason": "消除与 impersonnel 考点的口径冲突，避免把自然语境中的 il faut + 不定式误判为只能泛指。",
+      "items": ["inf-il-faut-inf-vs-que", "inf-il-me-faut-recog"],
+      "candidates": ["F-06", "A-02"]
+    },
+    {
+      "id": "D3",
+      "topic": "inf-preposed-cod 升进阶层与细节层分级规范",
+      "positions": {
+        "fable": "将前置直宾配合及 en / faire / 感知动词边界纳入常规教学范围。",
+        "astra": "感知动词受事不配合频次偏低，宜定为 recognize，en 与 faire 边界定为 must。",
+        "opus": "细节层不得挂 must/error，应将 inf-preposed-cod 升至 advanced，detail 层仅保留 preferred 与 recognize。"
+      },
+      "ruling": "将 inf-preposed-cod 移入 advanced 层，en 与 faire 边界定为 must，感知受事不配合定为 recognize；detail 层两规则仅含 preferred 与 recognize。",
+      "reason": "既保证前置直宾核心配合边界在默认题池练到，又严格遵守分层契约。",
+      "items": ["inf-preposed-cod-agree", "inf-preposed-en-faire-blocker", "inf-preposed-percep-patient-recog", "inf-neg-comp-modern-pref"],
+      "candidates": ["F-22", "A-07", "O-04"]
+    },
+    {
+      "id": "D4",
+      "topic": "常规同主语口径与 avant de + 不定式过去时合法性",
+      "positions": {
+        "fable": "保留同主语改不定式为主干，修正旧题中将可成立从句当作干扰项的问题。",
+        "astra": "沿用 3b「常规同主语且无对比强调」口径，并明确 avant de + 不定式过去时合法。",
+        "opus": "同步替换 1avks1u、1nnzdsj、b8rbdg、o0g8z0、19b90qk 五道旧题的不当判错。"
+      },
+      "ruling": "三方一致采用 3b 温和口径，新增 avant de + 不定式过去时原句正确题与独立正反例，并重构五道争议旧题。",
+      "reason": "避免把被动强调或前完成语义下的合法法语形式判错。",
+      "items": ["inf-same-subj-pref", "inf-passe-avant-de-legal"],
+      "candidates": ["F-01", "A-01", "A-03"]
+    }
+  ]
+}

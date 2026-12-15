@@ -1251,7 +1251,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "à + 不定式表达被动意义", "status": "unchecked" }
       ],
-      "from": ["O-28"]
+      "from": ["O-28"],
+      "cross": {
+        "topic": "a-infinitive-passive",
+        "owner": { "point": "infinitif", "rule": "inf-a-passive" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-literary-passive-variants" }]
+      }
     },
     {
       "id": "pa-nominalization-passive-alternative",

@@ -11838,7 +11838,8 @@
         "conditionnel",
         "discours-indirect",
         "comparaison-nuances",
-        "modaux"
+        "modaux",
+        "passe-simple"
       ]
     },
     "futur": {
@@ -15536,6 +15537,7 @@
         "accord-pp",
         "poss-dem",
         "passif-autres",
+        "infinitif",
         "double-pronoms",
         "articles-nuances",
         "causatif",

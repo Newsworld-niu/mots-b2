@@ -177,5 +177,6 @@
   {"text":"Il est probable que le train a du retard ce soir.","rule":"IL_EST_IMPORTANT_QUE_SUBJ","match":"a","offset":29,"why":"肯定句 il est probable que 表示高概率判断，规范接直陈式现在时 a，LT 误套虚拟式规则。"},
   {"text":"Bien qu'elles se soient téléphoné, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"téléphoné","offset":24,"why":"téléphoner à quelqu’un 中相互代词 se 作间接宾语，过去分词 téléphoné 不配合。"},
   {"text":"Bien qu'elles se soient parlé longuement hier soir, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"},
-  {"text":"Bien qu'elles se soient parlé longuement, elles restent en désaccord.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"}
+  {"text":"Bien qu'elles se soient parlé longuement, elles restent en désaccord.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"},
+  {"text":"Je te prête ma voiture à condition que tu me la rendes demain.","rule":"PRONSUJ_NONVERBE","match":"rendes","offset":48,"why":"à condition que 后接虚拟式，tu me la rendes 中 rendes 为 rendre 的第二人称单数虚拟式变位。"}
 ]

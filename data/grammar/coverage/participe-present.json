@@ -1,0 +1,845 @@
+{
+  "point": "participe-present",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "常规动词 nous 词干 + -ant 构成" },
+    { "id": "F-02", "by": "fable", "text": "三高频不规则 étant/ayant/sachant" },
+    { "id": "F-03", "by": "fable", "text": "-cer/-ger 保留软音 -çant/-geant" },
+    { "id": "F-04", "by": "fable", "text": "无人称 pleuvant 与残缺动词无现在分词" },
+    { "id": "F-05", "by": "fable", "text": "现在分词代替限定性 qui 从句" },
+    { "id": "F-06", "by": "fable", "text": "逗号隔开作非限定性附加说明" },
+    { "id": "F-07", "by": "fable", "text": "句首现在分词表原因、同时与条件" },
+    { "id": "F-08", "by": "fable", "text": "动词性分词不配合 vs 动形容词配合" },
+    { "id": "F-09", "by": "fable", "text": "复合分词主动 ayant/étant 与代动 s'étant" },
+    { "id": "F-10", "by": "fable", "text": "复合分词被动 ayant été 与状态 étant" },
+    { "id": "F-11", "by": "fable", "text": "复合分词两层配合：助动词不变、内部配合" },
+    { "id": "F-12", "by": "fable", "text": "句首逻辑主语归属与悬垂错配" },
+    { "id": "F-13", "by": "fable", "text": "感知动词后现在分词与不定式辨析" },
+    { "id": "F-14", "by": "fable", "text": "三类常见拼写差异 -quant/-guant/-ant" },
+    { "id": "F-15", "by": "fable", "text": "修饰宾语不加 en vs 同主语副动词" },
+    { "id": "F-16", "by": "fable", "text": "独立分词从句自带主语与现在/复合分词" },
+    { "id": "F-17", "by": "fable", "text": "独立过去分词被动完成与配合" },
+    { "id": "F-18", "by": "fable", "text": "现在分词与复合分词否定语序与代词位置" },
+    { "id": "F-19", "by": "fable", "text": "口语推荐改用 qui/comme/parce que 从句" },
+    { "id": "F-20", "by": "fable", "text": "招聘广告与公文信函推荐用分词压缩" },
+    { "id": "F-21", "by": "fable", "text": "固化介词 concernant/pendant 不变" },
+    { "id": "F-22", "by": "fable", "text": "étant donné 与 ci-joint 公文书信边界" },
+    { "id": "A-01", "by": "astra", "text": "有状语不等于必为分词，须联合判断" },
+    { "id": "A-02", "by": "astra", "text": "同动词现在分词与动形容词最小对立" },
+    { "id": "A-03", "by": "astra", "text": "ayants droit 等固化名词按名词词类变化" },
+    { "id": "A-04", "by": "astra", "text": "第四类不规则对 sachant/savant 等" },
+    { "id": "A-05", "by": "astra", "text": "不变拼写反例 exigeant/intéressant" },
+    { "id": "A-06", "by": "astra", "text": "动词现在分词与同源名词 fabricant 之别" },
+    { "id": "A-07", "by": "astra", "text": "副代词 en + 分词区别于副动词标志 en" },
+    { "id": "A-08", "by": "astra", "text": "同主语伴随语境带与不带 en 均可合法" },
+    { "id": "A-09", "by": "astra", "text": "独立过去分词 être 类动词表主动完成" },
+    { "id": "A-10", "by": "astra", "text": "soi-disant 原则上不变" },
+    { "id": "O-01", "by": "opus", "text": "施事非发出者的动形容词 rue passante 等" },
+    { "id": "O-02", "by": "opus", "text": "une fois/sitôt 引导独立过去分词从句" },
+    { "id": "O-03", "by": "opus", "text": "书面否定现在分词 pouvoir 等偶省 pas" },
+    { "id": "O-04", "by": "opus", "text": "禁止把 qui/comme 与现在分词混搭" },
+    { "id": "O-05", "by": "opus", "text": "aller (en) + -ant 渐进结构指路副动词" }
+  ],
+  "items": [
+    {
+      "id": "ppres-form-regular-nous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-formation",
+      "claim": "多数动词取直陈式现在时 nous 形式去 -ons 加 -ant（二组保留 -iss-）；-cer / -ger 在 a 前写 ç / ge 保持软音。",
+      "cue": "nous 形式去掉 -ons 后加",
+      "examples": [
+        "Les candidats choisiss{v:ant} cette option passent un oral.",
+        "Les entreprises remplaç{v:ant} le plastique reçoivent une prime.",
+        "Les voyageurs mange{v:ant} sur le quai attendent la correspondance."
+      ],
+      "drills": [
+        { "s": "Les candidats choisissant la filière internationale passeront un entretien en anglais." },
+        { "s": "Les entreprises remplaçant le plastique par du carton bénéficient d'une aide fiscale." },
+        { "s": "Les touristes mangeant en terrasse profitent du soleil d'automne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词常规构成与 -cer/-ger 正字法", "status": "unchecked" }
+      ],
+      "from": ["F-01", "F-03"]
+    },
+    {
+      "id": "ppres-form-irreg-three",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ppres-formation",
+      "claim": "être → étant、avoir → ayant、savoir → sachant 三个高频动词不按 nous 词干推导。",
+      "cue": "三个不按 nous 词干推导的高频不规则动词",
+      "examples": [
+        "Ne {v:sachant} pas quoi répondre, il a préféré se taire."
+      ],
+      "drills": [
+        { "s": "Étant fils unique, il a toujours été très gâté." },
+        { "s": "Ne sachant pas quoi répondre, il est resté silencieux." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La conjugaison pour tous", "topic": "现在分词不规则三动词", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "ppres-form-savant-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-formation",
+      "claim": "savoir 作现在分词须用 sachant，不能按 nous savons 类推写成 *savant。",
+      "cue": "作现在分词时不写成",
+      "wrong": ["savant"],
+      "examples": [
+        "Ne {v:sachant} pas quoi répondre, il a préféré se taire."
+      ],
+      "drills": [
+        { "s": "Ne savant pas encore l'heure exacte de son vol, Nadia a préféré attendre avant de réserver un taxi." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "sachant 与形容词 savant 的区分", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "ppres-form-defective-impersonal",
+      "kind": "blocker",
+      "strength": "recognize",
+      "rule": "ppres-formation",
+      "claim": "无人称动词 pleuvoir 的现在分词为 pleuvant，而 falloir、faillir、clore 等残缺动词无常用现在分词，读到能认。",
+      "cue": "无人称与残缺动词",
+      "examples": [
+        "Les critiques {v:pleuvant} sur ce projet, le comité a revu sa copie."
+      ],
+      "drills": [
+        { "s": "Dans « Les critiques pleuvant sur le projet ont poussé le maire à le retirer », la forme « pleuvant » vient du verbe pleuvoir." },
+        { "s": "En grammaire française, le verbe impersonnel falloir n'a pas de participe présent usuel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "残缺与无人称动词的现在分词", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "ppres-uses-relative-restrictive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-uses",
+      "claim": "紧跟名词后无逗号的现在分词代替限定性「qui + 动词」，作动词用不随名词配合。",
+      "cue": "紧跟名词后代替限定性",
+      "examples": [
+        "Les personnes {v:ayant} un billet peuvent entrer directement."
+      ],
+      "drills": [
+        { "s": "Les étudiants ayant réussi l'examen recevront leur diplôme en juin." },
+        { "s": "Les passagers qui détiennent un billet électronique peuvent passer directement au contrôle." },
+        { "s": "Les personnes souhaitant s'inscrire doivent remplir ce formulaire." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词替代限定性关系从句", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "ppres-uses-appositive-comma",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-uses",
+      "claim": "用逗号隔开的现在分词或复合分词作非限定性附加说明，补充背景而不缩小名词外延。",
+      "cue": "加逗号隔开时则作非限定性附加说明",
+      "examples": [
+        "Les lauréats, {v:ayant} tous obtenu la mention très bien, recevront une bourse."
+      ],
+      "drills": [
+        { "s": "Les délégués, ayant tous signé la charte, ont rejoint la salle plénière." },
+        { "s": "Les habitants, connaissant bien les sentiers de la vallée, ont guidé les secours." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "限定与非限定分词定语", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "ppres-uses-cause-simul-cond",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-uses",
+      "claim": "句首现在分词可表原因、与主句同时进行的动作，或在条件式语境下表条件。",
+      "cue": "二是放句首表原因",
+      "examples": [
+        "{v:Étant} malade, elle n'a pas pu assister à la réunion.",
+        "{v:Avançant} lentement dans le brouillard, le navire a évité les récifs.",
+        "{v:Disposant} de tels moyens, cette équipe pourrait doubler sa production."
+      ],
+      "drills": [
+        { "s": "Avançant prudemment dans le brouillard, le capitaine a réduit la vitesse du navire." },
+        { "s": "Disposant d'un budget plus large, ce laboratoire pourrait recruter trois ingénieurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词作原因、同时与条件状语", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "ppres-vs-adj-joint-criteria",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-vs-adj",
+      "claim": "动词性分词（带宾语/否定/代词/动作补语，不配合）与动形容词（表持久性质/可加 très/作表语，配合）须联合判断，不单凭状语一概定性。",
+      "cue": "不可仅凭后面有没有状语一概定性",
+      "examples": [
+        "Nous cherchons des vendeurs {v:parlant} couramment anglais.",
+        "C'est une histoire très amus{a:ante}."
+      ],
+      "drills": [
+        { "s": "Cette auberge reste très accueillante dans ce quartier calme." },
+        { "s": "Les prévisions économiques restent inquiétantes pour le trimestre prochain." },
+        { "s": "Nous avons rencontré des chercheuses travaillant sur les énergies renouvelables." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词与动形容词的句法语义联合判据", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-01"],
+      "cross": {
+        "topic": "ppres-vs-adj",
+        "owner": { "point": "participe-present", "rule": "ppres-vs-adj" },
+        "peers": [{ "point": "gerondif", "rule": "ger-vs-ppres" }]
+      }
+    },
+    {
+      "id": "ppres-vs-adj-same-verb-pair",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-vs-adj",
+      "claim": "同一动词在不同句法语境下可分别充当不配合的现在分词与配合的动形容词。",
+      "cue": "同一动词可按语境呈现两种身份",
+      "examples": [
+        "Les chiens {v:obéissant} aussitôt au sifflet ont rassemblé le troupeau.",
+        "Ce sont des chiots très obéiss{a:ants} et calmes."
+      ],
+      "drills": [
+        { "s": "Les chiens obéissant immédiatement au sifflet du berger ont rassemblé le troupeau." },
+        { "s": "Ce sont des chiots particulièrement obéissants et faciles à dresser." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同源动词的分词与动形容词对立", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "ppres-vs-adj-agree-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-vs-adj",
+      "claim": "带直接宾语的动词性现在分词不能误随前置名词做性数配合（如 *collaborateurs parlants anglais）。",
+      "cue": "是作动词用的现在分词，不随名词做性数配合",
+      "wrong": ["Nous recherchons des collaborateurs parlants anglais et allemand."],
+      "examples": [
+        "Nous cherchons des vendeurs {v:parlant} couramment anglais."
+      ],
+      "drills": [
+        { "s": "La mairie aide les familles rencontrantes des difficultés de logement." },
+        { "s": "Ce sont des femmes travaillants dans le secteur de la santé." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "现在分词不随名词配合的常见误用", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "ppres-comp-active-pronominal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-comp-form",
+      "claim": "主动与代动复合分词由 ayant / étant / s'étant + 过去分词构成，表示动作先于主句完成，区别于现在分词的同时进行。",
+      "cue": "复合分词表示动作先于主句完成",
+      "examples": [
+        "{v:Ayant terminé} son travail, il est sorti prendre l'air.",
+        "{v:Étant} arriv{a:ées} en avance, elles ont pris un café.",
+        "{c:S'}{v:étant} lev{a:és} tôt, ils ont vu le lever du soleil."
+      ],
+      "drills": [
+        { "s": "Ayant raté son train, il a dû attendre une heure." },
+        { "s": "Étant arrivées en avance, elles ont pris un café." },
+        { "s": "S'étant trompée de quai, Sophie a manqué sa correspondance." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合分词的构成与先完成体貌", "status": "unchecked" }
+      ],
+      "from": ["F-09"],
+      "cross": {
+        "topic": "participe-compose",
+        "owner": { "point": "participe-present", "rule": "ppres-comp-form" },
+        "peers": [{ "point": "gerondif", "rule": "ger-compound-form" }]
+      }
+    },
+    {
+      "id": "ppres-comp-passive-vs-state",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-comp-form",
+      "claim": "被动先完成用 ayant été + 过去分词，当前被动原因或结果状态用 étant + 过去分词。",
+      "cue": "被动完成写作",
+      "examples": [
+        "{v:Ayant été} préven{a:ue} trop tard, Camille n'a pas pu modifier son billet.",
+        "{v:Étant} reten{a:ues} par une réunion urgente, elles nous rejoindront plus tard."
+      ],
+      "drills": [
+        { "s": "Ayant été avertie tardivement, la cheffe de projet a dû réorganiser la séance." },
+        { "s": "Étant retenues par une panne de train, les deux conférencières arriveront à quinze heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "被动复合分词与结果状态区分", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "ppres-comp-two-layer-agree",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-comp-form",
+      "claim": "复合分词助动词 ayant / étant 自身不变（不加复数 -s），但内部过去分词按复合过去时规则（含前置直宾）配合。",
+      "cue": "配合分两层看",
+      "wrong": ["Les élèves ayants terminé leur examen peuvent sortir."],
+      "examples": [
+        "{v:Étant} arriv{a:ées} en avance, elles ont pris un café.",
+        "{v:Ayant terminé} son travail, il est sorti prendre l'air."
+      ],
+      "drills": [
+        { "s": "Les touristes, ayants visité le musée, sont rentrés à l'hôtel." },
+        { "s": "Ces directives étaient complexes ; les ayant relues avec attention, Paul les a appliquées." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合分词助动词不变与内部过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "ppres-subject-dangling-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-subject-percep",
+      "claim": "句首无独立主语的现在分词逻辑主语须与主句主语一致，避免悬垂错配（如 *Arrivant à la gare, le train venait de partir）。",
+      "cue": "逻辑主语默认指向主句主语",
+      "wrong": ["Arrivant à la gare, le train venait de partir."],
+      "examples": [
+        "{v:Arrivant} devant le guichet, le voyageur a constaté que le train était déjà parti."
+      ],
+      "drills": [
+        { "s": "Sortant de la bibliothèque, Claire a immédiatement reconnu son ancien professeur." },
+        { "s": "Arrivant sur le quai à huit heures, elle a appris que le train était déjà parti." },
+        { "s": "Comme le brouillard s'épaississait, les coureurs ont ralenti." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "句首分词与逻辑主语一致原则", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "ppres-perception-vs-inf",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ppres-subject-percep",
+      "claim": "感知动词后可接现在分词突出正在进行的画面，与接不定式侧重完整动作有所区别，读到能认。",
+      "cue": "感知动词（voir、entendre、regarder、sentir）后",
+      "examples": [
+        "Nous les avons vus {v:courant} le long du canal au coucher du soleil."
+      ],
+      "drills": [
+        { "s": "Au bord de la rivière, nous avons aperçu des enfants jouant parmi les galets." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "感知动词后现在分词与不定式的体貌差异", "status": "unchecked" }
+      ],
+      "from": ["F-13"],
+      "cross": {
+        "topic": "perception-inf-vs-ppres",
+        "owner": { "point": "infinitif", "rule": "inf-perception-motion" },
+        "peers": [{ "point": "participe-present", "rule": "ppres-subject-percep" }]
+      }
+    },
+    {
+      "id": "ppres-pronoun-en-vs-gerund",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-subject-percep",
+      "claim": "区分代指 de + 名词的副代词 en + 现在分词与副动词标志 en + 现在分词。",
+      "cue": "区分副动词标志",
+      "examples": [
+        "Ce dossier est délicat : {c:en} {v:connaissant} chaque détail, elle a choisi la prudence.",
+        "Le ministre a salué la foule {k:en} {v:quittant} la tribune."
+      ],
+      "drills": [
+        { "s": "Ce dossier est complexe ; en mesurant tous les enjeux, le comité a pris le temps d'étudier chaque point." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副代词 en 置于现在分词前与副动词的分辨", "status": "unchecked" }
+      ],
+      "from": ["A-07"]
+    },
+    {
+      "id": "ppres-spell-three-classes",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-spell-pairs",
+      "claim": "掌握 -quant/-cant、-guant/-gant、-ant/-ent 三类拼写差异词对，动形容词须按形容词拼写并配合（不说 *très fatiguant）。",
+      "cue": "最常见三类",
+      "wrong": ["C'est un travail très fatiguant."],
+      "examples": [
+        "Les jours {v:précédant} l'examen, il a révisé jusqu'à minuit.",
+        "Ce sont des arguments très convainc{a:ants}."
+      ],
+      "drills": [
+        { "s": "C'est un travail très fatigant." },
+        { "s": "Ce sont des arguments convaincants." },
+        { "s": "Ces deux mots ont des sens équivalents." },
+        { "s": "Une entreprise négligeant la formation de ses salariés perd vite en compétitivité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词与动形容词的三类拼写分化", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "ppres-spell-pairs",
+        "owner": { "point": "participe-present", "rule": "ppres-spell-pairs" },
+        "peers": [{ "point": "gerondif", "rule": "ger-vs-ppres" }]
+      }
+    },
+    {
+      "id": "ppres-spell-irregular-fourth",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ppres-spell-pairs",
+      "claim": "第四类不规则词对（sachant/savant、pouvant/puissant、valant/vaillant）动形容词词干与分词明显不同，读到能认。",
+      "cue": "另有第四类不规则对",
+      "examples": [
+        "C'est un chercheur {a:savant} et un orateur {a:puissant}."
+      ],
+      "drills": [
+        { "s": "C'est un historien savant dont les ouvrages font autorité dans toute l'Europe." },
+        { "s": "Cet observatoire dispose d'un télescope très puissant pour scruter le ciel austral." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不规则动形容词词对", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "ppres-spell-unchanged-counterexamples",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-spell-pairs",
+      "claim": "多数常见动形容词（intéressant、amusant、exigeant、obligeant）不改拼写但仍配合，其中 exigeant 保留 e。",
+      "cue": "不变拼写反例",
+      "examples": [
+        "Cette professeure très exige{a:ante} corrige chaque copie avec soin."
+      ],
+      "drills": [
+        { "s": "Cette entraîneuse très exigeante prépare ses athlètes avec une grande rigueur." },
+        { "s": "Ces professeures très exigentes relisent chaque devoir avec beaucoup de soin." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "拼写不变的动形容词与 exigeant 拼法", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "ppres-spell-cognate-nouns",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ppres-spell-pairs",
+      "claim": "区分动词现在分词与拼写作 -cant / -ent 的同源名词（un fabricant、un résident、un président、un adhérent）。",
+      "cue": "同源名词",
+      "examples": [
+        "Le {a:fabricant} local, {v:fabriquant} des meubles en chêne, exporte en Suisse."
+      ],
+      "drills": [
+        { "s": "Ce fabricant alsacien exporte ses instruments de précision dans trente pays." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "fabricant/fabriquant 等同源名词与现在分词辨析", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "ppres-gerondif-object-blocker",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-vs-gerondif",
+      "claim": "修饰宾语名词时不加 en；副动词锁定主句主语，主语不一致不能套用 en + 现在分词（如 *En entrant dans la salle, les applaudissements…）。",
+      "cue": "修饰宾语名词时不能加 en",
+      "wrong": ["En entrant dans la salle, les applaudissements ont éclaté."],
+      "examples": [
+        "Les douaniers ont saisi une valise {v:contenant} des produits interdits."
+      ],
+      "drills": [
+        { "s": "Les douaniers ont saisi une valise contenant des objets de contrefaçon." },
+        { "s": "L'architecte a dessiné des fenêtres en donnant sur la rivière." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词修饰宾语与副动词主语约束", "status": "unchecked" }
+      ],
+      "from": ["F-15"],
+      "cross": {
+        "topic": "gerondif-vs-participe-present",
+        "owner": { "point": "gerondif", "rule": "ger-vs-ppres" },
+        "peers": [{ "point": "participe-present", "rule": "ppres-vs-gerondif" }]
+      }
+    },
+    {
+      "id": "ppres-gerondif-both-valid-pref",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "ppres-vs-gerondif",
+      "claim": "动作由主句主语发出且兼表同时、方式或原因时，带与不带 en 有时均合法；日常表方式/同时推荐副动词，书面表纯原因多用裸分词。",
+      "cue": "日常表方式或同时推荐用带 en 的副动词",
+      "examples": [
+        "Elle a financé ses études {k:en} {v:donnant} des cours particuliers.",
+        "{k:En} {v:relisant} son texte, elle a corrigé deux fautes, mais, {v:voulant} rester concise, elle a gardé un ton sobre."
+      ],
+      "drills": [
+        { "s": "En vérifiant chaque facture avant paiement, le comptable a évité une double facturation." },
+        { "s": "Voulant apaiser la tension, la médiatrice a proposé une pause de dix minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同主语语境下现在分词与副动词的语义侧重", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    },
+    {
+      "id": "ppres-aller-en-pointer",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ppres-vs-gerondif",
+      "claim": "aller (en) + 现在分词表渐进趋势（详归「副动词」），读到能认。",
+      "cue": "表示渐进趋势的 aller (en) + 现在分词",
+      "examples": [
+        "La fréquentation du musée {v:va} {k:en} {v:augmentant} chaque été."
+      ],
+      "drills": [
+        { "s": "Depuis la rénovation du quartier, la fréquentation de cette librairie va en augmentant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller (en) + 现在分词渐进表达", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "ppres-clause-present-compound",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-clause",
+      "claim": "独立分词从句自带与主句不同的名词主语，可接现在分词或复合分词简洁交代原因、时间或条件。",
+      "cue": "构成独立分词从句",
+      "examples": [
+        "Le directeur {v:étant} absent, la séance est reportée.",
+        "La météo le {v:permettant}, le concert aura lieu en plein air."
+      ],
+      "drills": [
+        { "s": "Le directeur étant absent, la réunion est reportée." },
+        { "s": "Les négociations ayant échoué, le syndicat a appelé à la grève." },
+        { "s": "Le temps le permettant, la cérémonie se déroulera dans les jardins du château." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "独立分词从句的句法结构与语义", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "participiale-clause",
+        "owner": { "point": "participe-present", "rule": "ppres-clause" },
+        "peers": [{ "point": "gerondif", "rule": "ger-absolute-clause" }]
+      }
+    },
+    {
+      "id": "ppres-clause-passive-agree-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-clause",
+      "claim": "及物动词独立过去分词表被动完成，须与自带独立主语性数配合（不说 *Les réparations effectués）。",
+      "cue": "及物动词表被动完成",
+      "wrong": ["Les réparations effectués, le pont a rouvert."],
+      "examples": [
+        "Les preuves réun{a:ies}, le juge a pu clore l'instruction."
+      ],
+      "drills": [
+        { "s": "Les réparations effectués, le pont a pu rouvrir à la circulation." },
+        { "s": "Les preuves réunies, le juge a pu clore l'instruction." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "独立过去分词从句的被动完成与配合", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "ppres-clause-active-etre-une-fois",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ppres-clause",
+      "claim": "以 être 作助动词的不及物动词用于独立过去分词从句表主动完成（La nuit tombée），常配 une fois / sitôt 等时间标记并与自带主语配合。",
+      "cue": "以 être 作助动词的不及物动词则表主动完成",
+      "examples": [
+        "{k:Une fois} les invités part{a:is}, la maison a retrouvé son calme.",
+        "La nuit tomb{a:ée}, les voyageurs ont allumé leurs lanternes."
+      ],
+      "drills": [
+        { "s": "Une fois les invités partis, nous avons tout rangé." },
+        { "s": "La nuit tombée, les bergers ont allumé un grand feu devant la cabane." },
+        { "s": "Une fois les délégations arrivées, la conférence d'ouverture a commencé." },
+        { "s": "Une fois les spectateurs sorti, les techniciens ont démonté la scène." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 类动词独立过去分词的主动完成义", "status": "unchecked" }
+      ],
+      "from": ["A-09", "O-02"]
+    },
+    {
+      "id": "ppres-neg-pronoun-order-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-neg-pronouns",
+      "claim": "现在分词与复合分词否定须将 ne 与 pas / plus / rien 夹在分词或助动词两侧（不说 *Ne pas sachant），代词置于 ne 与分词/助动词之间。",
+      "cue": "夹在分词或助动词两侧",
+      "wrong": ["Ne pas sachant la réponse, il a préféré se taire."],
+      "examples": [
+        "N'{v:ayant} {k:rien} {v:compris} à la consigne, il a demandé des précisions.",
+        "{k:Ne} {c:s'}{v:étant} {k:pas} {v:inscrit} à temps, Paul n'a pas pu voter.",
+        "{k:Ne} {c:le} {v:voyant} {k:pas} arriver, son amie lui a téléphoné."
+      ],
+      "drills": [
+        { "s": "Ne connaissant pas le code d'accès, le livreur a appelé le secrétariat." },
+        { "s": "Le dossier restait confidentiel ; ne le sachant pas, Marc en a parlé devant tous." },
+        { "s": "Ne pas ayant reçu la convocation à temps, Nadia n'a pas pu voter." },
+        { "s": "N'ayant pas lu le règlement en entier, les participants ont ignoré cette clause." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词与复合分词的否定及代词语序", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "ppres-neg-literary-drop-pas",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ppres-neg-pronouns",
+      "claim": "正式书面语中 pouvoir、savoir、oser、cesser 的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
+      "cue": "否定现在分词偶可省略 pas",
+      "examples": [
+        "{k:Ne} {v:pouvant} assister à la cérémonie, le maire s'est fait représenter."
+      ],
+      "drills": [
+        { "s": "Dans une lettre officielle : « Ne pouvant assister à la séance de jeudi, je donne procuration à mon adjoint. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvoir 等动词否定式省 pas 的书面语体", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "ppres-oral-rewrite-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ppres-register-oral",
+      "claim": "日常口语推荐将分词改回 qui + 变位动词或 comme / parce que 完整从句，与书面分词按语体分工。",
+      "cue": "更自然且推荐把修饰名词的现在分词改回",
+      "examples": [
+        "Tu connais un garagiste {c:qui} {v:répare} les vélos électriques ?",
+        "{k:Comme} je ne {v:connais} pas bien le quartier, je prends le métro.",
+        "{k:Parce qu'}elle {v:a raté} le premier train, elle arrivera vers midi."
+      ],
+      "drills": [
+        { "s": "À l'oral, on dit simplement : « Tu connais un garagiste qui répare les voitures électriques ? »" },
+        { "s": "Au téléphone, Julien m'a dit : « Comme je n'ai pas de voiture, je viendrai en train. »" },
+        { "s": "— Pourquoi tu ne viens pas dîner avec nous ? — Parce que je dois finir un rapport urgent." },
+        { "s": "À l'oral, entre amis, on dit plutôt : « Comme je ne trouve pas de place, j'arrive dans dix minutes. »" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在分词与从句的语体对应", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "ppres-oral-mix-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ppres-register-oral",
+      "claim": "不得把关系代词 qui 或连词 comme 与现在分词混搭（不说 *qui sachant 或 *comme n'ayant pas）。",
+      "cue": "切勿把连词、关系代词和现在分词混搭在一起",
+      "wrong": [
+        "qui sachant",
+        "comme n'ayant pas",
+        "Je cherche un voisin qui sachant réparer mon vélo."
+      ],
+      "examples": [
+        "Tu connais un garagiste {c:qui} {v:répare} les vélos électriques ?"
+      ],
+      "drills": [
+        { "s": "Dans une conversation, on dirait plutôt : « J'ai un collègue qui sachant réparer ce genre d'imprimante. »" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "从句引导词后须接变位动词而非分词", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "ppres-formal-ads-letters",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ppres-formal-letters",
+      "claim": "招聘启事、行政通告与正式书信推荐用现在分词与否定复合分词作凝练表达，修饰阴性或复数岗位名词仍不配合。",
+      "cue": "推荐用现在分词与复合分词作凝练表达",
+      "examples": [
+        "Entreprise recherche ingénieure {v:maîtrisant} l'anglais technique.",
+        "N'{v:ayant} pas {v:obtenu} de confirmation, je me permets de vous relancer.",
+        "Les abonnés {v:possédant} une carte jeune bénéficient d'une réduction."
+      ],
+      "drills": [
+        { "s": "Offre d'emploi : cabinet juridique recherche assistante maîtrisant parfaitement l'anglais." },
+        { "s": "N'ayant pas reçu de confirmation de votre part, je me permets de vous relancer au sujet de ma candidature." },
+        { "s": "Les usagers disposant d'une carte annuelle bénéficient d'un accès prioritaire." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "公文信函与招聘广告中的分词句式", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "ppres-preps-invariable",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ppres-preps-nouns",
+      "claim": "源于现在分词的固化介词（pendant、durant、concernant、moyennant、suivant、touchant）按介词保持不变，读到能认。",
+      "cue": "固化为介词的",
+      "examples": [
+        "Veuillez trouver {k:ci-joint} les documents {p:concernant} votre dossier."
+      ],
+      "drills": [
+        { "s": "Veuillez trouver ci-joint les pièces justificatives concernant votre demande de remboursement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "由现在分词转化而来的介词", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "ppres-nouns-legal-ayants-droit",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ppres-preps-nouns",
+      "claim": "固化为名词的 -ant 词（un étudiant、un commerçant、法律术语 un ayant droit / des ayants droit）按名词词类变性数，并非分词例外，读到能认。",
+      "cue": "法律名词 un ayant droit",
+      "examples": [
+        "Les {a:ayants droit} de l'auteur ont autorisé cette réédition."
+      ],
+      "drills": [
+        { "s": "Après le décès du peintre, ses ayants droit ont créé une fondation pour préserver ses toiles." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "ayant droit 等固化法律名词复数", "status": "unchecked" }
+      ],
+      "from": ["A-03"]
+    },
+    {
+      "id": "ppres-etant-donne-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ppres-preps-nouns",
+      "claim": "Étant donné 置于名词前作因果介词短语时现代推荐不变，偶见配合亦属可接受变体。",
+      "cue": "现代推荐不变",
+      "examples": [
+        "{k:Étant donné} la hausse des prix, le budget a été révisé."
+      ],
+      "drills": [
+        { "s": "Étant donné les circonstances exceptionnelles, le délai d'inscription a été prolongé." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique", "topic": "étant donné 的配合与不变用法", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "ppres-soi-disant-ci-joint",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ppres-preps-nouns",
+      "claim": "soi-disant 原则上不变；书信边界 ci-joint / ci-inclus 视位置决定不变、两可或配合，读到能认。",
+      "cue": "书信边界",
+      "examples": [
+        "Ces {k:soi-disant} experts n'ont fourni aucune preuve chiffrée.",
+        "Vous trouverez la facture {a:ci-jointe} pour votre comptabilité."
+      ],
+      "drills": [
+        { "s": "Ces soi-disant spécialistes n'ont fourni aucune preuve chiffrée." },
+        { "s": "Veuillez trouver la facture ci-jointe relative à votre commande du mois de mars." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "soi-disant 与 ci-joint 的配合规则", "status": "unchecked" }
+      ],
+      "from": ["F-22", "A-10"]
+    },
+    {
+      "id": "ppres-nonagent-verbal-adj",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ppres-nonagent-adj",
+      "claim": "une rue passante、une soirée dansante、des couleurs voyantes 等施事非动作发出者的动形容词按形容词配合，读到能认。",
+      "cue": "所修饰的名词并不是该动作的发出者",
+      "examples": [
+        "Ce commerce est installé dans une rue très pass{a:ante} du centre-ville.",
+        "Le club organise une soirée dans{a:ante} samedi soir.",
+        "Ils ont choisi des affiches aux couleurs très voy{a:antes}."
+      ],
+      "drills": [
+        { "s": "Cette boulangerie est située dans une rue très passante près du marché." },
+        { "s": "L'association organise une soirée dansante au profit de l'école du quartier." },
+        { "s": "Les randonneurs portent des vestes aux couleurs très voyantes par temps de brouillard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动形容词与被修饰名词的非施事关系", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "ayants droit 是否构成「现在分词不变」的语法例外",
+      "positions": {
+        "fable": "初稿以 ayants droit 说明「现在分词永不变形」不成立。",
+        "astra": "动词性现在分词不作性数配合本身正确，ayants droit 是固化法律名词，应按当前词类处理，错误在于跨词类泛化。"
+      },
+      "ruling": "采纳 Astra：去掉「永不变形」绝对措辞，并在 ppres-preps-nouns 明确固化介词与法律名词按当前词类处理。",
+      "reason": "区分动词性分词与已转类名词才能准确解释为什么 ayants droit 变复数而 les personnes ayant un billet 不配合。",
+      "items": ["ppres-nouns-legal-ayants-droit", "ppres-vs-adj-joint-criteria"],
+      "candidates": ["F-21", "A-03"]
+    },
+    {
+      "id": "D2",
+      "topic": "「有状语就是现在分词」与 mv62zb 的判定标准",
+      "positions": {
+        "fable": "沿用旧讲义「后带宾语或状语即现在分词」。",
+        "astra": "动形容词有时也可带地点/介词补语，单凭「有状语」易误判，须联合宾语、否定、程度副词与动作/性质语义判断。"
+      },
+      "ruling": "采纳 Astra：ppres-vs-adj 改为联合判断并补同动词最小对立题，重构 mv62zb 为带直接宾语的明确用例。",
+      "reason": "防止把 accueillante dans ce quartier 等合法动形容词误归为现在分词。",
+      "items": ["ppres-vs-adj-joint-criteria", "ppres-vs-adj-same-verb-pair", "ppres-vs-adj-agree-error"],
+      "candidates": ["F-08", "A-01", "A-02"]
+    },
+    {
+      "id": "D3",
+      "topic": "ppres-neg-pronouns 的分层与 detail 规则边界",
+      "positions": {
+        "fable": "原处于 detail 层，且题量不足 3 题。",
+        "opus": "现在分词否定与代词语序属主动掌握的 must 考点，detail 层不挂 must/error，应移至 advanced，仅书面省 pas 标 recognize。"
+      },
+      "ruling": "采纳 Opus：将 ppres-neg-pronouns 移至 advanced 层并补足题量，detail 层保留 ppres-preps-nouns 与 ppres-nonagent-adj。",
+      "reason": "既满足 detail 不挂 must/error 契约，又不影响 src/store/grammar-tiered.test.ts 既有锁定规则。",
+      "items": ["ppres-neg-pronoun-order-error", "ppres-neg-literary-drop-pas", "ppres-nonagent-verbal-adj"],
+      "candidates": ["F-18", "O-01", "O-03"]
+    }
+  ]
+}
