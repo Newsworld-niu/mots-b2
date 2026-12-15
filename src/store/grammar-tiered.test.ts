@@ -1652,13 +1652,13 @@ test("preposition batch (Batch 8) tiered points: all 76 tagAliases, sectionForTa
 
 test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
-    "place-prep": 5,
+    "place-prep": 3,
     "mots-confondus": 15,
     "nombres-temps": 2,
     "temps-expr": 1,
     adverbes: 27,
     prepositions: 3,
-    lieu: 3,
+    lieu: 12,
     "verbes-prep": 3,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {

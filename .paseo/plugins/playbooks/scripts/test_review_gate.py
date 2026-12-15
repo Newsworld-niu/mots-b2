@@ -69,12 +69,32 @@ class GateTest(unittest.TestCase):
         self.assertEqual(len(list(self.root.glob(".git/paseo-gate/test/*/01-check.log"))), 2)
 
     def test_fail_and_tail(self):
-        self.declare(self.python("print('x'*15000+'end1'); exit(1)"),
-                     self.python("import sys; print('y'*15000+'end2',file=sys.stderr); exit(3)", infra_exit_codes=[3]))
+        self.declare(self.python("print('x'*15000+'end1'); exit(1)", name="first"),
+                     self.python("import sys; print('y'*15000+'end2',file=sys.stderr); exit(3)",
+                                 name="second", infra_exit_codes=[3]))
         report = self.check("fail")
         for tail in ("end1", "end2"):
             self.assertIn(tail, report)
+        # Each failed command log section must carry a command-name heading and truncation mark
+        h1 = report.index("--- first")
+        h2 = report.index("--- second")
+        self.assertLess(h1, report.index("end1"))
+        self.assertLess(report.index("end1"), h2)
+        self.assertLess(h2, report.index("end2"))
+        self.assertIn("已截断", report[h1:h2])
+        self.assertIn("已截断", report[h2:])
         self.check("fail", True)
+
+    def test_short_fail_log_has_header_without_truncation_mark(self):
+        self.declare(self.python("print('short-err-alpha'); exit(1)", name="alpha"),
+                     self.python("print('short-err-beta'); exit(1)", name="beta"))
+        report = self.check("fail")
+        h1 = report.index("--- alpha")
+        h2 = report.index("--- beta")
+        self.assertLess(h1, report.index("short-err-alpha"))
+        self.assertLess(report.index("short-err-alpha"), h2)
+        self.assertLess(h2, report.index("short-err-beta"))
+        self.assertNotIn("已截断", report[h1:])
 
     def test_infra(self):
         self.declare(self.python("exit(3)", infra_exit_codes=[3]))

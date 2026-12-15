@@ -113,18 +113,47 @@ def execute(root, item, path, remaining):
     return ("fail" if code else "pass"), code
 
 
+def format_log_section(name, log, share):
+    if share <= 1:
+        return ""
+    header_full = f"\n--- {name} ---\n"
+    header_trunc = f"\n--- {name}（已截断，仅显示尾部） ---\n…"
+    if share <= len(header_full):
+        short_header = f"\n--- {name} ---"
+        return short_header[:share]
+    with log.open("rb") as f:
+        size = f.seek(0, os.SEEK_END)
+        max_full = share - len(header_full)
+        if size <= 4 * max(1, max_full):
+            f.seek(0)
+            text = f.read().decode(errors="replace")
+            if len(text) <= max_full:
+                return header_full + text
+            tail = text
+        else:
+            max_trunc = max(0, share - len(header_trunc))
+            f.seek(max(0, size - 4 * max(1, max_trunc) - 4))
+            tail = f.read().decode(errors="replace")
+    max_trunc = share - len(header_trunc)
+    if max_trunc > 0:
+        return header_trunc + tail[-max_trunc:]
+    short_trunc = f"\n--- {name}（已截断） ---"
+    return short_trunc if len(short_trunc) <= share else f"\n--- {name} ---"[:share]
+
+
 def report(status, count, lines, logs):
     title = f"审查前门禁：{status}（{CONFIG}，{count} 条命令）"
     budget = 12000 - len(title) - len(LOCAL) - 2
     body = "\n".join(lines)
     if len(body) > budget:
         body = body[:budget - 1] + "…"
-    share = (budget - len(body)) // max(1, len(logs))
-    if share > 1:
-        for log in logs:
-            with log.open("rb") as f:
-                f.seek(max(0, f.seek(0, os.SEEK_END) - 4 * share))
-                body += "\n" + f.read().decode(errors="replace")[-(share - 1):]
+    for idx, entry in enumerate(logs):
+        remaining = budget - len(body)
+        if remaining <= 1:
+            break
+        name, log = entry if isinstance(entry, tuple) else (entry.stem, entry)
+        share = remaining // (len(logs) - idx)
+        body += format_log_section(name, log, share)
     return "\n".join([title, body, LOCAL])
 
 
@@ -157,7 +186,7 @@ def main():
                     lines.append(f"{name} {state} 退出码={code} {time.monotonic()-start:.2f}s {log}")
                     if state != "pass":
                         if log.exists():
-                            logs.append(log)
+                            logs.append((name, log))
                         if status != "fail":
                             status = state
             finally:
