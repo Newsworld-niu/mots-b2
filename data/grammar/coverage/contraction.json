@@ -194,7 +194,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
       ],
-      "from": ["F-06"]
+      "from": ["F-06"],
+      "cross": {
+        "topic": "compound-prep-a-contraction",
+        "owner": { "point": "contraction", "rule": "a-contract" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      }
     },
     {
       "id": "a-contract-pronouns-auquel",
@@ -313,7 +318,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
       ],
-      "from": ["F-10"]
+      "from": ["F-10"],
+      "cross": {
+        "topic": "compound-prep-de-contraction",
+        "owner": { "point": "contraction", "rule": "de-contract" },
+        "peers": [{ "point": "lieu", "rule": "lieu-locutions-de" }]
+      }
     },
     {
       "id": "de-contract-de-le-err",
@@ -1078,7 +1088,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
       ],
-      "from": ["F-41", "A-04"]
+      "from": ["F-41", "A-04"],
+      "cross": {
+        "topic": "article-city-contraction",
+        "owner": { "point": "contraction", "rule": "place-names-contract" },
+        "peers": [{ "point": "place-prep", "rule": "pp-article-cities" }]
+      }
     },
     {
       "id": "place-names-contract-japon-err",
@@ -1139,7 +1154,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
       ],
-      "from": ["O-06"]
+      "from": ["O-06"],
+      "cross": {
+        "topic": "country-gender-prep",
+        "owner": { "point": "place-prep", "rule": "pp-country-fem-vowel" },
+        "peers": [
+          { "point": "art-gender", "rule": "gender-by-meaning" },
+          { "point": "articles-nuances", "rule": "art-titles-names" },
+          { "point": "contraction", "rule": "place-names-contract" }
+        ]
+      }
     },
     {
       "id": "surnames-no-contract-le-la",

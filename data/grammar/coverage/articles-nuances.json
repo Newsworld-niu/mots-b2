@@ -1400,7 +1400,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "国名前的冠词与介词 en", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名前的冠词与介词 en", "status": "unchecked" }
       ],
-      "from": ["F-60"]
+      "from": ["F-60"],
+      "cross": {
+        "topic": "country-gender-prep",
+        "owner": { "point": "place-prep", "rule": "pp-country-fem-vowel" },
+        "peers": [
+          { "point": "art-gender", "rule": "gender-by-meaning" },
+          { "point": "articles-nuances", "rule": "art-titles-names" },
+          { "point": "contraction", "rule": "place-names-contract" }
+        ]
+      }
     },
     {
       "id": "art-titles-languages",
