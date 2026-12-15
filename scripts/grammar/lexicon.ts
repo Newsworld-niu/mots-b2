@@ -20,6 +20,10 @@ interface Syntax {
   modals: WordList;
   marking: (WordList & { number: "singular" | "plural"; gender?: "m" | "f" })[];
   circumstances: WordList;
+  temporal: WordList;
+  temporalModifiers: WordList;
+  negativeWords: WordList;
+  prepositionalUses: WordList;
 }
 export const syntax = readJson<Syntax>("data/grammar/checks/syntax.json");
 export const wordLists = [
@@ -37,6 +41,10 @@ export const wordLists = [
   syntax.modals,
   ...syntax.marking,
   syntax.circumstances,
+  syntax.temporal,
+  syntax.temporalModifiers,
+  syntax.negativeWords,
+  syntax.prepositionalUses,
 ];
 for (const list of wordLists) {
   assert.ok(list.words.length && new Set(list.words).size === list.words.length, list.source);
@@ -67,6 +75,11 @@ const governing = set(syntax.governing);
 const locutions = set(syntax.locutions);
 const predicative = set(syntax.predicative);
 const circumstances = set(syntax.circumstances);
+const temporal = set(syntax.temporal);
+const temporalModifiers = set(syntax.temporalModifiers);
+const negativeWords = set(syntax.negativeWords);
+export const prepositionalUses = set(syntax.prepositionalUses);
+export const pronounWords = closedClass("pronoun");
 const adverbs = closedClass("adverb");
 
 /** The words of a text, with elided de and le apart from the word they precede. */
@@ -195,6 +208,14 @@ export function adjunct(form: string) {
 }
 /** The second half of a negation, which stands between an auxiliary and its participle. */
 export const negator = (form: string) => negators.has(form);
+/** A word that closes a negation opened by ne: the auxiliaries of negation, personne and aucun. */
+export const negationEnd = (form: string) => negators.has(form) || negativeWords.has(form);
+/** tout, tous, toutes, chacun, chacune: they float, or stand for the subject or object themselves. */
+export const floatingQuantifier = (form: string) => floating.has(form);
+/** A noun of time that forms an adjunct without a preposition: ce soir, la semaine prochaine, ce jour-là. */
+export const temporalNoun = (form: string) => singulars(form.replace(/-(?:là|ci)$/, "")).some((w) => temporal.has(w));
+/** An adjective that locates such a noun of time: la semaine prochaine, l'année suivante. */
+export const temporalModifier = (form: string) => temporalModifiers.has(form);
 
 const singulars = (form: string) => [form, ...undo(form, plural)];
 /** Nouns that also introduce a complete clause: la raison que…, à condition que…, histoire que… */

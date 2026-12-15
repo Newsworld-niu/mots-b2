@@ -6,12 +6,19 @@ import { agree as agreeParticiple, startsWithFrenchVowel } from "../../src/lib/c
 import {
   adjunct,
   adverbial,
+  complements,
+  conjunctions,
   determiners,
+  floatingQuantifier,
   indirectReflexive,
   marking,
+  negationEnd,
   negator,
   prepositions,
+  pronounWords,
   split,
+  temporalModifier,
+  temporalNoun,
   word,
 } from "./lexicon.ts";
 
@@ -19,6 +26,8 @@ export type Tense = "pres" | "imp" | "fut" | "cond" | "subj";
 interface Verb {
   i: string;
   a: "a" | "e" | "ae";
+  /** The entry of a pronominal verb (se lever), whose plain verb has an entry of its own. */
+  p?: number;
   pp: string;
   f: Record<Tense, string[]>;
   alt?: Record<string, string[]>;
@@ -77,17 +86,15 @@ for (const v of verbs) {
 
 const clitics = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ne|se|me|te|le|la|les|lui|leur|y|en|ce) |[jnstmcl]')*$/u;
 const adverbs = (text: string) => text.split(" ").filter(Boolean).every(adverbial);
-export const pronouns = ["je", "tu", "il|elle|on", "nous", "vous", "ils|elles"];
 export const subject = /^(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ce) |[jc]')/;
-/** The fixed text without the object pronouns that close it: what is left ends with the subject. */
-const beforePronouns = (before: string) =>
-  before.replace(/(?:^|[ '])(?:(?:ne|se|me|te|le|la|les|lui|leur|y|en) |[nsmtl]')+$/u, " ");
-export function subjectPerson(before: string) {
-  const context = beforePronouns(before);
-  if (/\bj'$/i.test(context)) return 0;
-  if (/(?:^|[ '])(?:ce\s*|c')$/i.test(context)) return 2;
-  return pronouns.findIndex((p) => new RegExp("(?:^|[ ’'])(" + p + ")\\s*$", "iu").test(context));
-}
+/** The person of each subject pronoun, and of each stressed pronoun in a coordinated subject. */
+const subjectPronouns: Record<string, number> = { je: 0, "j'": 0, tu: 1, il: 2, elle: 2, on: 2, ce: 2, "c'": 2, nous: 3, vous: 4, ils: 5, elles: 5 };
+const stressedPronouns: Record<string, number> = { moi: 0, toi: 1, lui: 2, elle: 2, nous: 3, vous: 4, eux: 5, elles: 5 };
+const pronounPerson = (form: string) => (Object.hasOwn(subjectPronouns, form) ? subjectPronouns[form] : -1);
+
+/** The words of a text and its commas. Elided words (j', qu', l'…) stand apart from the next word. */
+export const words = (text: string) =>
+  text.replace(/[’‘]/g, "'").match(/aujourd'hui|quelqu'une?s?|presqu'île|jusqu'(?:à|au|aux)|[\p{L}-]+'?|,/gu) ?? [];
 
 /** A whole editable verb group only. An unknown token does not license a guess
  * based on a homographic auxiliary or a participle taken in isolation. */
@@ -105,7 +112,7 @@ export function analyze(input: string): Analysis[] {
     if (tail && !tail.startsWith(" ")) continue;
     const embedded = prefix.match(subject)?.[0];
     const inverted = suffix.match(/^-(?:t-)?(je|tu|il|elle|on|nous|vous|ils|elles)(?= |$)/)?.[1];
-    const person = subjectPerson(inverted ?? embedded ?? "");
+    const person = pronounPerson((inverted ?? embedded ?? "").trim());
     for (const f of finite.get(token[0]) ?? []) {
       if (person >= 0 && f.person !== person) continue;
       const head = { ...f, prefix, suffix, finite: f.verb, middle: "" };
@@ -195,29 +202,256 @@ export function governed(after: string): Governed {
 }
 
 const reflexives = ["me", "te", "se", "nous", "vous", "se"];
-/** The pronouns and ne that close the fixed text. A leading nous or vous may be the subject. */
-const fixedPronouns = /(?<!\p{L})(?:(?:ne|me|te|se|le|la|les|lui|leur|y|en|nous|vous) |[nmtsl]')+$/u;
-/** Object and reflexive pronouns between the subject and the verb: those in
- * the fixed text before the blank when the subject is there too, then those
- * typed inside the blank. */
-export function objectClitics(before: string, prefix: string, person: number) {
-  // After a subject in the fixed text, every pronoun typed before the verb is
-  // an object or a reflexive: nous [nous verrons]. Only a blank that holds its
-  // own subject opens with it.
-  const inside = subjectPerson(before) >= 0 ? prefix : prefix.replace(subject, "");
-  const outside = inside === prefix ? before.match(fixedPronouns)?.[0] : "";
-  const fixed = outside?.match(/\p{L}+'?/gu) ?? [];
-  // nous and vous at the head of the fixed pronouns are the subject itself.
-  if ((person === 3 || person === 4) && fixed[0] === reflexives[person]) fixed.shift();
-  return [...fixed, ...(inside.match(/\p{L}+'?/gu) ?? [])].filter((c) => !/^n[e']$/.test(c));
+
+/** A word that may be a noun or an adjective of a noun phrase: neither a function
+ * word nor a verb form the lexicon knows in no other use. Names are such words. */
+function nominal(form: string) {
+  if (form === ",") return false;
+  const known = word(form);
+  return !known.closed && !(finiteReadings(form).length > 0 && !known.noun && !known.adjective);
+}
+/** An infinitive: the verb index or the lexicon names it, or it has the shape of
+ * one and no other reading. */
+export function infinitiveForm(form: string) {
+  const known = word(form);
+  if (infinitiveVerbs(form).length || known.verb) return true;
+  return /(?:er|ir|re)$/.test(form) && !known.noun && !known.adjective && !known.closed && !known.other;
+}
+/** Pronouns that may follow a preposition: pour nous, contre eux, sans cela. */
+const prepositional = (form: string) =>
+  pronounWords.has(form) && !/^(?:je|tu|il|on|ils|me|te|se|y|qui|quoi|dont|où|lequel|laquelle|lesquels|lesquelles|auquel|duquel)$/.test(form);
+const partitive = /^(?:de|d'|du|des)$/;
+/** Where the complement of a preposition ends: a pronoun, an adverb of time or
+ * place, or one noun, with or without its determiner. -1 when it is something
+ * else (an infinitive, an incomplete phrase), or when another noun or
+ * adjective follows: in sans doute raison or pour l'instant raison, the second
+ * word may belong to the phrase or be the object itself. */
+function complementEnd(tokens: string[], start: number) {
+  const first = tokens[start];
+  if (first === undefined) return -1;
+  if (prepositional(first) || adjunct(first)) return start + 1;
+  let k = start;
+  if (/^tou(?:t|te|s|tes)$/.test(first) && determiners.has(tokens[k + 1] ?? "")) k++;
+  if (determiners.has(tokens[k]) && !partitive.test(tokens[k])) k++;
+  const noun = tokens[k];
+  if (noun === undefined || !nominal(noun) || infinitiveForm(noun) || nominal(tokens[k + 1] ?? ",")) return -1;
+  return k + 1;
+}
+const preposition = (form: string) => prepositions.has(form) || /^(?:au|aux|d'|jusqu'(?:à|au|aux))$/.test(form);
+/** Words that open another clause: a subordinating conjunction or a relative pronoun. */
+const subordinator = (form: string) =>
+  /^(?:que|qu'|qui|dont|où|quand|lorsque|lorsqu'|puisque|puisqu'|quoique|quoiqu'|parce|tandis|afin|lequel|laquelle|lesquels|lesquelles)$/.test(form);
+
+export interface ObjectAfter {
+  /** absent: only adverbs of time, place or manner, the second half of a
+   * negation and complete prepositional phrases stand between the verb and the
+   * end of its clause. present: a noun phrase with its own determiner does.
+   * unknown: anything else, which may or may not be the object (a bare noun or
+   * adjective, a partitive, a noun complement, a time phrase, an infinitive). */
+  status: "present" | "absent" | "unknown";
+  /** A prepositional phrase stands there. */
+  prepositional: boolean;
+}
+/** What the words after a verb show of its direct object, up to the end of its clause. */
+export function objectAfter(rest: string): ObjectAfter {
+  const tokens = words(rest);
+  let prepositional = false;
+  const result = (status: ObjectAfter["status"]) => ({ status, prepositional });
+  for (let i = 0; i < tokens.length; ) {
+    const token = tokens[i];
+    if (token === ",") {
+      // A comma closes the clause before a new one, or opens an incise.
+      const next = tokens[i + 1];
+      if (next === undefined || subordinator(next) || conjunctions.has(next) || pronounPerson(next) >= 0) break;
+      if (adjunct(next) || preposition(next)) {
+        i++;
+        continue;
+      }
+      return result("unknown");
+    }
+    if (subordinator(token)) break;
+    // ne … pas, jamais, guère, point: plus and rien may also be the object (il a plus, il n'a rien).
+    if (adjunct(token) || (negator(token) && !/^(?:plus|rien)$/.test(token))) {
+      i++;
+      continue;
+    }
+    if (partitive.test(token)) return result("unknown");
+    if (preposition(token)) {
+      // pour que, avant que, sans que: the preposition opens another clause.
+      if (/^qu(?:e|')$/.test(tokens[i + 1] ?? "")) break;
+      const end = complementEnd(tokens, i + 1);
+      // A complement after the noun may belong to it or be the object: pour son frère des cadeaux.
+      if (end < 0 || /^(?:de|d'|du|des|à|au|aux)$/.test(tokens[end] ?? "")) return result("unknown");
+      prepositional = true;
+      i = end;
+      continue;
+    }
+    if (determiners.has(token)) {
+      let end = i + 1;
+      while (end < tokens.length && nominal(tokens[end])) end++;
+      const named = tokens.slice(i + 1, end);
+      // A noun of time may be an adjunct (il rentrera ce soir) or the object (il passera la soirée).
+      if (!named.length || named.some((t) => temporalNoun(t) || infinitiveForm(t))) return result("unknown");
+      return result("present");
+    }
+    return result("unknown");
+  }
+  return result("absent");
+}
+
+export interface Subject {
+  /** fixed: the subject stands in the text before the blank; blank: it opens
+   * the blank; unknown: the clause does not show where it is. */
+  site: "fixed" | "blank" | "unknown";
+  /** The person of a pronoun or of coordinated subjects; -1 for a noun, a name or relative qui. */
+  person: number;
+  /** The gender and number the subject shows, when it shows them. */
+  gender?: "m" | "f";
+  plural?: boolean;
+  /** The subject pronoun that opens the blank. */
+  lead: string;
+  /** The subject when it is a single personal pronoun, in the fixed text or in the blank. */
+  pronoun?: string;
+  /** ne and the object or reflexive pronouns between the subject and the blank, in the fixed text. */
+  fixed: string[];
+  /** Those typed in the blank before the verb. */
+  typed: string[];
+}
+type Agreement = Pick<Subject, "person" | "gender" | "plural" | "pronoun">;
+/** The words that open a subordinate clause, or a comma: the clause of the blank starts after the last one. */
+const opener = /,|(?:^|[ '])(?:que|quand|lorsque|puisque|quoique|si|comme|où|dont|qui) |(?<!jus|quel|pres)qu'|(?:^|[ '])s'(?=ils? )/gu;
+const objectPronoun = /^(?:ne|n'|me|m'|te|t'|se|s'|le|la|les|l'|lui|leur|y|en|nous|vous)$/;
+const typedPronouns = (text: string) =>
+  /^(?:(?:ne|me|te|se|le|la|les|lui|leur|y|en|nous|vous) |[nmtsl]')*/.exec(text)![0].match(/\p{L}+'?/gu) ?? [];
+function pronounSubject(form: string): Agreement {
+  const person = pronounPerson(form);
+  // Elle and elles are feminine. Every other pronoun takes the unmarked
+  // masculine; the other gender of je, tu, nous and vous is the agreement rule's.
+  return { person, gender: /^elles?$/.test(form) ? "f" : "m", plural: person >= 3, pronoun: form };
+}
+/** An adverb, a noun of time or a prepositional phrase at the head of the
+ * clause, before its subject: avant qu'un jour vous…, quand la semaine
+ * prochaine mon frère…, d'ici demain tu… */
+function adjunctAt(tokens: string[], i: number) {
+  const token = tokens[i];
+  if (adjunct(token) || (adverbial(token) && !negationEnd(token) && !floatingQuantifier(token) && token !== "ne"))
+    return { end: i + 1 };
+  let j = i;
+  if (/^tou(?:s|tes)$/.test(token) && determiners.has(tokens[j + 1] ?? "")) j++;
+  if (determiners.has(tokens[j]) && !partitive.test(tokens[j]) && !/^(?:au|aux)$/.test(tokens[j])) j++;
+  if (temporalNoun(tokens[j] ?? "")) {
+    j++;
+    while (j < tokens.length && temporalModifier(tokens[j])) j++;
+    return { end: j, time: tokens.slice(i, j) };
+  }
+  if (preposition(token)) {
+    const end = complementEnd(tokens, i + 1);
+    if (end > i + 1) return { end };
+  }
+}
+/** A noun phrase, a name or an indefinite pronoun as a subject. Its gender is
+ * the determiner's, or that of its only noun in the lexicon. */
+function nounPhrase(tokens: string[]): Agreement | undefined {
+  if (!tokens.length) return;
+  let [first, ...named] = tokens;
+  if (/^tou(?:t|te|s|tes)$/.test(first) && determiners.has(named[0] ?? "")) [first, ...named] = named;
+  if (tokens.length === 1 && /^(?:chacun|chacune|rien|tout|cela|ça|ceci|quiconque)$/.test(first)) return { person: 2, plural: false };
+  if (!determiners.has(first) || partitive.test(first)) return tokens.every(nominal) ? { person: -1 } : undefined;
+  // Nouns and adjectives, possibly with a noun complement: la fille de mes voisins.
+  const complete =
+    named.length > 0 &&
+    nominal(named[0]) &&
+    nominal(named.at(-1)!) &&
+    named.every((t) => nominal(t) || complements.has(t) || determiners.has(t));
+  if (!complete) return;
+  const shown = marking(first);
+  if (!shown) return { person: -1 };
+  // les filles, l'équipe, mon amie: only the noun itself can tell.
+  const genders = named.length === 1 ? [...word(named[0]).genders] : [];
+  return { person: -1, plural: shown.plural, gender: shown.gender ?? (genders.length === 1 ? genders[0] : undefined) };
+}
+/** Coordinated subjects take the plural of the first person present among them,
+ * then of the second, else of the third: Marie et moi → nous, Paul et toi → vous. */
+function subjectPhrase(tokens: string[]): Agreement | undefined {
+  const parts: string[][] = [[]];
+  for (const token of tokens) if (/^(?:et|ou|ni)$/.test(token)) parts.push([]);
+  else parts.at(-1)!.push(token);
+  if (parts.length === 1) return nounPhrase(tokens);
+  const persons = parts.map((part) =>
+    part.length === 1 && Object.hasOwn(stressedPronouns, part[0]) ? stressedPronouns[part[0]] : nounPhrase(part) ? 2 : -1,
+  );
+  if (persons.includes(-1)) return;
+  const person = persons.some((p) => p === 0 || p === 3) ? 3 : persons.some((p) => p === 1 || p === 4) ? 4 : 5;
+  // The coordinated subjects do not decide the gender alone.
+  return { person, plural: true };
+}
+/** Where the subject of the blank's verb stands, what it shows, and the
+ * pronouns between it and the verb. Every rule that places ne, chooses an
+ * auxiliary or agrees a participle reads the subject here. */
+export function subjectOf(before: string, blank = ""): Subject {
+  const text = before.replace(/[’‘]/g, "'");
+  let start = 0,
+    relative = false;
+  for (const m of text.matchAll(opener)) {
+    start = m.index + m[0].length;
+    relative = /qui $/.test(m[0]);
+  }
+  const tokens = words(text.slice(start));
+  let k = tokens.length;
+  while (k > 0 && objectPronoun.test(tokens[k - 1])) k--;
+  // After et, ou or ni, lui, nous and vous are the last of coordinated subjects: Paul et lui, Marie et vous vous…
+  if (k < tokens.length && /^(?:et|ou|ni)$/.test(tokens[k - 1] ?? "") && Object.hasOwn(stressedPronouns, tokens[k])) k++;
+  const head = tokens.slice(0, k);
+  const trailing = tokens.slice(k);
+  const lead = subject.exec(blank)?.[0] ?? "";
+  const unknown: Subject = { site: "unknown", person: -1, lead: "", fixed: trailing, typed: typedPronouns(blank.slice(lead.length)) };
+  // After a subject in the fixed text, every pronoun typed before the verb is an
+  // object or a reflexive: nous [nous verrons]. A blank that opens with another
+  // subject pronoun contradicts it.
+  const fixed = (agreement: Agreement, pronouns: string[]): Subject =>
+    lead && !/^(?:nous|vous) $/.test(lead)
+      ? unknown
+      : { ...agreement, site: "fixed", lead: "", fixed: pronouns, typed: typedPronouns(blank) };
+  const last = head.at(-1);
+  if (last !== undefined && pronounPerson(last) >= 0 && !/^(?:et|ou|ni)$/.test(head.at(-2) ?? "")) return fixed(pronounSubject(last), trailing);
+  let i = 0,
+    time: string[] | undefined;
+  for (let next = head.length ? adjunctAt(head, 0) : undefined; next; next = i < head.length ? adjunctAt(head, i) : undefined) {
+    i = next.end;
+    time = next.time ?? time;
+  }
+  const rest = head.slice(i);
+  if (rest.length) {
+    const agreement = subjectPhrase(rest);
+    return agreement ? fixed(agreement, trailing) : unknown;
+  }
+  // Relative qui is the subject itself: la personne qui me [comprenne].
+  if (relative) return fixed({ person: -1 }, trailing);
+  // A nous or vous that closes the fixed text is the subject: nous [nous levions].
+  if (/^(?:nous|vous)$/.test(trailing[0] ?? "")) return fixed(pronounSubject(trailing[0]), trailing.slice(1));
+  if (!trailing.length && lead)
+    return { ...pronounSubject(lead.trim()), site: "blank", lead, fixed: [], typed: typedPronouns(blank.slice(lead.length)) };
+  // Without another subject, the noun of time is the subject: quand l'heure [viendra].
+  const agreement = time && !lead ? nounPhrase(time) : undefined;
+  return agreement ? fixed(agreement, trailing) : unknown;
+}
+/** The person of the subject before the blank, when a pronoun or coordinated subjects show it. */
+export const subjectPerson = (before: string) => subjectOf(before).person;
+/** Object and reflexive pronouns between the subject and the verb: those in the
+ * fixed text after the subject, then those typed inside the blank. */
+export function objectClitics(before: string, prefix: string) {
+  const s = subjectOf(before, prefix);
+  return [...s.fixed, ...s.typed].filter((c) => !/^n[e']$/.test(c));
 }
 /** A pronoun is reflexive only in the person of the subject: tu te lèves, but tu me vois. */
 export function reflexive(clitics: string[], person: number) {
   return clitics.some((c) => c.replace(/'$/, "e") === reflexives[person]);
 }
-/** être with the participle of a verb conjugated with avoir is a passive, not a compound tense. */
+/** être with the participle of a verb conjugated with avoir is a passive, not a
+ * compound tense. The entry of a pronominal verb takes être only as such: la
+ * main sera levée is a passive. */
 export function compoundTense(m: Analysis, clitics: string[]) {
-  return m.finite.i !== "être" || m.verb.a.includes("e") || reflexive(clitics, m.person);
+  return m.finite.i !== "être" || reflexive(clitics, m.person) || (!m.verb.p && m.verb.a.includes("e"));
 }
 /** The participle after avoir agrees with a direct object placed before it.
  * Forms are returned only when the pronouns settle the agreement. */
@@ -229,42 +463,47 @@ function participlesWithAvoir(verb: Verb, objects: string[]) {
   // le, an indirect object, or me, te and vous read as one man.
   return [verb.pp];
 }
-
-
-/** The gender the participle takes from the subject of a verb conjugated with
- * être, in the number of the verb. Undefined when the text does not show it:
- * a name, coordinated nouns, a noun the lexicon gives both genders or none. */
-function subjectGender(before: string, prefix: string, plural: boolean): "m" | "f" | undefined {
-  const context = beforePronouns(before);
-  const pronoun =
-    /(?:^|[ '])(je|tu|il|elle|on|nous|vous|ils|elles|ce)\s*$|(?:^|[ '])([jc])'$/u.exec(context) ?? subject.exec(prefix);
-  // Elle and elles are feminine. Every other pronoun takes the unmarked
-  // masculine; the other gender of je, tu, nous and vous is the agreement rule's.
-  // Coordinated with another subject, it does not decide alone: lui et elles.
-  if (pronoun && /(?:^| )(?:et|ou|ni) \S+\s*$/.test(context)) return;
-  if (pronoun) return /^elles? ?$/.test(pronoun[1] ?? pronoun[0]) ? "f" : "m";
-  const group = split(context.split(/,|(?:^|[ '])(?:que|quand|lorsque|puisque|si|comme|où|dont|qui) |qu'/).at(-1)!);
-  if (/^tou(?:t|te|s|tes)$/.test(group[0])) group.shift();
-  const [determiner, ...named] = group;
-  const shown = determiner ? marking(determiner) : undefined;
-  if (!shown || !named.length || shown.plural !== plural || named.some((t) => /^(?:et|ou|ni)$/.test(t))) return;
-  if (shown.gender) return shown.gender;
-  // les filles, l'équipe, mon amie: only the noun itself can tell.
-  const genders = named.length === 1 ? [...word(named[0]).genders] : [];
-  return genders.length === 1 ? genders[0] : undefined;
+const avoir = auxiliaries.find((v) => v.i === "avoir")!;
+const etre = auxiliaries.find((v) => v.i === "être")!;
+/** The auxiliary of a verb's compound tenses in its context, or undefined when
+ * the context does not settle it. */
+function auxiliaryOf(verb: Verb, pronominal: boolean, objects: string[], after: string): Verb | undefined {
+  if (pronominal) return etre;
+  // Without its reflexive pronoun, the entry of a pronominal verb is the plain
+  // verb: tu lèveras la main → tu auras levé la main.
+  if (verb.p) {
+    const plain = verbs.find((v) => v.i === verb.i && !v.p);
+    return plain && auxiliaryOf(plain, false, objects, after);
+  }
+  if (verb.a !== "ae") return verb.a === "e" ? etre : avoir;
+  // sortir, monter, passer…: avoir with a direct object, être without one.
+  if (objects.some((c) => /^(?:le|la|les|l')$/.test(c))) return avoir;
+  // me, te, nous, vous, lui, leur, y and en may be direct or indirect objects, or adverbial.
+  if (objects.length) return;
+  const { status } = objectAfter(after);
+  return status === "present" ? avoir : status === "absent" ? etre : undefined;
+}
+/** The rest of a negation opened by ne stands after the blank, possibly after adverbs: ne viendras toujours pas. */
+export function negationFollows(after: string) {
+  for (const token of words(after)) {
+    if (negationEnd(token)) return true;
+    if (!adverbial(token)) return false;
+  }
+  return false;
 }
 
 export function futureAlternatives(m: Analysis, before: string, after: string) {
   if (m.tense !== "fut") return [];
-  const clitics = objectClitics(before, m.prefix, m.person);
+  // Without its subject, neither the person, the gender nor the function of the pronouns is known.
+  const s = subjectOf(before, m.prefix);
+  if (s.site === "unknown") return [];
+  const clitics = [...s.fixed, ...s.typed].filter((c) => !/^n[e']$/.test(c));
   if (m.participle) {
     if (!compoundTense(m, clitics)) return [];
     return forms(m.verb, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + (m.middle ? " " + m.middle.trim() : "")));
   }
   // ne … pas around the blank: pas would have to move in front of the participle.
-  const next = /^\s*([\p{L}'-]+)/u.exec(after)?.[1];
-  const negated = /(?:^|[ '])(?:ne |n')/.test((before.match(fixedPronouns)?.[0] ?? "") + m.prefix);
-  if (negated && next && negator(next)) return [];
+  if ([...s.fixed, ...s.typed].some((c) => /^n[e']$/.test(c)) && negationFollows(after)) return [];
   const pronominal = reflexive(clitics, m.person);
   // The participle of a reflexive verb agrees with its subject only when the
   // pronoun is the direct object. It may not be: with a verb that takes it as
@@ -274,20 +513,17 @@ export function futureAlternatives(m: Analysis, before: string, after: string) {
   const settled = !following || adjunct(following) || (prepositions.has(following) && !determiners.has(following));
   if (pronominal && (indirectReflexive.has(m.verb.i) || !settled)) return [];
   const objects = clitics.filter((c) => c.replace(/'$/, "e") !== reflexives[m.person]);
+  // A reflexive verb with a second object pronoun agrees with that object.
+  if (pronominal && objects.some((c) => /^(?:le|la|les|l')$/.test(c))) return [];
+  const aux = auxiliaryOf(m.verb, pronominal, objects, after);
+  if (!aux) return [];
   const plural = m.person >= 3;
-  const gender = subjectGender(before, m.prefix, plural);
-  return auxiliaries.flatMap((aux) => {
-    const etre = aux.i === "être";
-    if (pronominal ? !etre : !m.verb.a.includes(etre ? "e" : "a")) return [];
-    // A reflexive verb with a second object pronoun agrees with that object.
-    if (pronominal && objects.some((c) => /^(?:le|la|les|l')$/.test(c))) return [];
-    // An unagreed participle is not a form of the verb: without the gender, none is given.
-    if (etre && !gender) return [];
-    const agreed = etre ? [agree(m.verb, gender === "f", plural)] : participlesWithAvoir(m.verb, objects);
-    return agreed.flatMap((pp) =>
-      forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp)),
-    );
-  });
+  // The gender of the subject's head noun, in the number of the verb.
+  const gender = s.plural === undefined || s.plural === plural ? s.gender : undefined;
+  // An unagreed participle is not a form of the verb: without the gender, none is given.
+  if (aux === etre && !gender) return [];
+  const agreed = aux === etre ? [agree(m.verb, gender === "f", plural)] : participlesWithAvoir(m.verb, objects);
+  return agreed.flatMap((pp) => forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp)));
 }
 
 export const clause = (before: string) =>

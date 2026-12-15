@@ -97,5 +97,21 @@
   "circumstances": {
     "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives de temps et de lieu formées avec où",
     "words": ["moment", "instant", "heure", "jour", "époque", "date", "période", "cas", "fois", "temps", "endroit", "lieu", "point", "stade", "mesure"]
+  },
+  "temporal": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : ce soir, la semaine prochaine, un jour, cette année, lundi",
+    "words": ["jour", "soir", "matin", "nuit", "semaine", "mois", "an", "année", "fois", "lendemain", "veille", "week-end", "midi", "après-midi", "été", "hiver", "printemps", "automne", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+  },
+  "temporalModifiers": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : adjectifs de repérage (prochain, dernier, suivant, passé, même, entier)",
+    "words": ["prochain", "prochaine", "prochains", "prochaines", "dernier", "dernière", "derniers", "dernières", "suivant", "suivante", "suivants", "suivantes", "passé", "passée", "passés", "passées", "même", "mêmes", "entier", "entière", "entiers", "entières"]
+  },
+  "negativeWords": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les pronoms et déterminants indéfinis négatifs qui accompagnent ne : personne, aucun",
+    "words": ["personne", "aucun", "aucune"]
+  },
+  "prepositionalUses": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Verbes transitifs directs employés sans objet avec un complément prépositionnel : donner sur, donner dans, faire avec, faire sans, fournir à, connaître de",
+    "words": ["donner", "faire", "fournir", "connaître"]
   }
 }

@@ -2,7 +2,17 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { atlasQuestion, questions } from "./questions.ts";
 import { adverbial, word } from "./lexicon.ts";
-import { analyze, governed, indicativeDistractors, joins, objectClitics, reflexive, withPrefix } from "./morphology.ts";
+import {
+  analyze,
+  governed,
+  indicativeDistractors,
+  joins,
+  objectAfter,
+  objectClitics,
+  reflexive,
+  subjectOf,
+  withPrefix,
+} from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
 
 function make(before: string, answer: string, after = ".", options?: string[], hint = "") {
@@ -119,6 +129,41 @@ for (const sentence of [
   "C'est le seul signe qu'il [fait] froid.",
   // A participle that does not agree with the feminine antecedent is not in a relative.
   "C'est la seule preuve qu'il [a] donné sans compter.",
+  // Prepositional phrases and adverbs may stand before the object: the scan goes to the end of the clause.
+  "C'est le meilleur signe qu'elle [a] depuis longtemps des doutes.",
+  "C'est la meilleure preuve qu'il [a] toujours sur lui son passeport.",
+  "C'est le seul signe qu'il [connaît] depuis toujours la vérité.",
+  "C'est la meilleure preuve qu'il [fait] pour nous tous ces efforts.",
+  "C'est le meilleur indice qu'il [a] chez lui une arme.",
+  "C'est la plus grande preuve qu'il [connaît] par cœur la leçon.",
+  "C'est la seule preuve qu'il [a] sans doute raison.",
+  "Il a agi pour la seule raison qu'il [avait] sans doute peur.",
+  "C'est la seule preuve qu'il [fait] avec soin son travail.",
+  "C'est la seule personne sûre qu'il [a] sans doute raison.",
+  // The same object at the end of the clause.
+  "C'est la meilleure preuve qu'il [a] toujours son passeport sur lui.",
+  // Whatever follows a prepositional phrase may be its complement or the object itself.
+  "C'est la meilleure preuve qu'il [a], depuis toujours, des doutes.",
+  "C'est la seule preuve qu'il [a] pour l'instant raison.",
+  "C'est la meilleure preuve qu'elle [a] pour lui de l'affection.",
+  "C'est la meilleure preuve qu'il [a] à cœur ce projet.",
+  "C'est la seule preuve qu'il [a] à faire.",
+  "C'est la seule preuve qu'il [a] du talent.",
+  // A verb used without its object before a prepositional complement: donner sur, faire avec.
+  "C'est la seule preuve que la maison [donnait] sur la mer.",
+  "C'est la seule preuve qu'il [fait] avec.",
+  // que after an infinitive or another verb between it and the superlative
+  // belongs to that verb, whatever the clause shows: la seule à savoir que…
+  "Elle est la seule à savoir qu'il [a] sans doute tort.",
+  "Elle est la seule à savoir qu'il [connaît] par cœur le poème.",
+  "Elle est la seule à montrer qu'il [fait] sans cesse des efforts.",
+  "Il est le seul à savoir qu'elle [a] pour mission de nous aider.",
+  "C'est le meilleur moyen de montrer qu'il [a] à faire.",
+  "C'est le meilleur moyen de savoir qu'il [a] toujours sur lui son passeport.",
+  // Even a clause without its object: these relatives are not told apart from a complement of the infinitive.
+  "C'est la seule façon de faire que je [connaisse].",
+  "C'est la seule raison de vivre que j'[aie].",
+  "C'est la seule machine à laver que j'[aie] achetée.",
 ]) test("no relative on a superlative in " + sentence, () => assert.deepEqual(found(sentence), []));
 
 for (const [sentence, indicative] of [
@@ -166,11 +211,13 @@ for (const [sentence, indicative] of [
   ["C'est le meilleur moment que nous [ayons] passé.", "avons"],
   ["C'est la seule question qu'il [puisse] poser.", "peut"],
   ["C'est le meilleur temps que nous [ayons] eu.", "avons"],
-  // A clause that lacks its object is a relative even after an infinitive.
-  ["C'est la seule façon de faire que je [connaisse].", "connais"],
-  ["C'est la seule raison de vivre que j'[aie].", "ai"],
-  ["C'est la seule machine à laver que j'[aie] achetée.", "ai"],
   ["C'est le plus sûr moyen que je [connaisse].", "connais"],
+  // Prepositional phrases and adverbs up to the end of the clause leave the object missing.
+  ["C'est la seule preuve que nous [ayons] pour l'instant.", "avons"],
+  ["C'est la seule preuve que nous [ayons] ici.", "avons"],
+  ["C'est la seule preuve qu'il [ait] en tête.", "a"],
+  ["C'est le meilleur argument qu'il [ait] contre nous.", "a"],
+  ["C'est la seule preuve qu'il [ait], mais elle suffit.", "a"],
   // An interrogative word opens the clause in which the phrase is an attribute.
   ["Dis-moi pourquoi c'est le seul livre que tu [aies] lu.", "as"],
   ["Je me demande si c'est la seule solution que nous [ayons].", "avons"],
@@ -293,19 +340,19 @@ test("a pronoun is reflexive only in the person of the subject, and avoir agrees
       expected.map((form) => "future missing " + form),
       sentence,
     );
-  assert.ok(reflexive(objectClitics("dès que nous nous ", "", 3), 3));
-  assert.ok(!reflexive(objectClitics("dès que vous nous ", "", 4), 4));
-  assert.ok(!reflexive(objectClitics("", "tu me ", 1), 1));
-  assert.ok(reflexive(objectClitics("quand elle se ", "", 2), 2));
-  assert.ok(reflexive(objectClitics("quand ils se ", "", 5), 5));
+  assert.ok(reflexive(objectClitics("dès que nous nous ", ""), 3));
+  assert.ok(!reflexive(objectClitics("dès que vous nous ", ""), 4));
+  assert.ok(!reflexive(objectClitics("", "tu me "), 1));
+  assert.ok(reflexive(objectClitics("quand elle se ", ""), 2));
+  assert.ok(reflexive(objectClitics("quand ils se ", ""), 5));
 });
 
 test("nous and vous typed after their subject are reflexive, not a second subject", () => {
-  assert.ok(reflexive(objectClitics("dès que nous ", "nous ", 3), 3));
-  assert.ok(reflexive(objectClitics("dès que vous ", "vous ", 4), 4));
-  assert.ok(reflexive(objectClitics("quand ", "nous nous ", 3), 3));
-  assert.ok(!reflexive(objectClitics("quand ", "nous ", 3), 3));
-  assert.ok(!reflexive(objectClitics("dès que tu ", "nous ", 1), 1));
+  assert.ok(reflexive(objectClitics("dès que nous ", "nous "), 3));
+  assert.ok(reflexive(objectClitics("dès que vous ", "vous "), 4));
+  assert.ok(reflexive(objectClitics("quand ", "nous nous "), 3));
+  assert.ok(!reflexive(objectClitics("quand ", "nous "), 3));
+  assert.ok(!reflexive(objectClitics("dès que tu ", "nous "), 1));
   for (const [sentence, expected] of [
     ["Dès que nous [nous verrons].", ["future missing nous serons vus"]],
     ["Quand nous [nous reverrons], je te le dirai.", ["future missing nous serons revus"]],
@@ -411,6 +458,140 @@ test("no compound tense around a blank that pas or plus follows", () => {
   assert.deepEqual(found("Tant que tu [ne viendras pas]."), ["future missing ne seras pas venu"]);
   assert.deepEqual(found("Tant qu'elle [ne sera pas revenue]."), ["future missing ne reviendra pas"]);
   assert.deepEqual(found("Dès qu'il [viendra] plus tôt."), ["future missing sera venu"]);
+});
+
+test("the subject is found after adjuncts of time and in coordinated subjects", () => {
+  const where = (before: string, blank = "") => {
+    const { site, person, gender, plural, lead, fixed, typed } = subjectOf(before, blank);
+    return { site, person, gender, plural, lead, fixed, typed };
+  };
+  assert.deepEqual(where("je crains qu'un jour ", "vous partiez"), {
+    site: "blank", person: 4, gender: "m", plural: true, lead: "vous ", fixed: [], typed: [],
+  });
+  assert.equal(where("quand la semaine prochaine mon frère ").gender, "m");
+  assert.equal(where("dès que ce soir ma sœur ").gender, "f");
+  assert.deepEqual(where("quand cette année paul "), {
+    site: "fixed", person: -1, gender: undefined, plural: undefined, lead: "", fixed: [], typed: [],
+  });
+  assert.deepEqual(where("avant que marie et moi nous "), {
+    site: "fixed", person: 3, gender: undefined, plural: true, lead: "", fixed: ["nous"], typed: [],
+  });
+  assert.equal(where("avant que paul et toi ", "vous leviez").person, 4);
+  assert.deepEqual(where("dès que paul et toi ", "vous lèverez").typed, ["vous"]);
+  assert.equal(where("quand paul et lui ").person, 5);
+  // A noun of time with no other subject is the subject.
+  assert.equal(where("quand l'heure ").gender, "f");
+  // A verb in the clause before the blank: the subject is not known.
+  assert.equal(where("quand la fille qui habite ici ").site, "unknown");
+  // No subject before a blank that holds none either.
+  assert.equal(where("quand ").site, "unknown");
+});
+
+test("the words after a verb show its object, its absence, or nothing certain", () => {
+  for (const [rest, status] of [
+    ["", "absent"],
+    [" encore", "absent"],
+    [" contre eux", "absent"],
+    [" pour l'instant", "absent"],
+    [" depuis longtemps des doutes", "unknown"],
+    [" toujours sur lui son passeport", "present"],
+    [" par cœur la leçon", "present"],
+    [" sans doute raison", "unknown"],
+    [" pour l'instant raison", "unknown"],
+    [" de la fièvre", "unknown"],
+    [" à faire", "unknown"],
+    [" ce soir", "unknown"],
+    [" la poubelle", "present"],
+    [", je partirai", "absent"],
+    [", la porte sera fermée", "unknown"],
+    [", depuis toujours, des doutes", "unknown"],
+    [" quand il part", "absent"],
+  ] as const)
+    assert.equal(objectAfter(rest).status, status, rest);
+  assert.ok(objectAfter(" sur la mer").prepositional);
+});
+
+test("ne explétif follows a subject typed after adjuncts of time", () => {
+  for (const [sentence, expected] of [
+    ["Je crains qu'un jour [vous partiez].", "vous ne partiez"],
+    ["Avant qu'enfin [nous partions].", "nous ne partions"],
+    ["Avant que demain [nous partions].", "nous ne partions"],
+    ["Je crains que demain [il pleuve].", "il ne pleuve"],
+    ["Je crains qu'un jour il [parte].", "ne parte"],
+    ["Avant que la semaine prochaine nous [partions].", "ne partions"],
+    ["Avant que la nuit [tombe].", "ne tombe"],
+  ]) assert.deepEqual(found(sentence), ["ne missing " + expected], sentence);
+  // After coordinated subjects, a fixed nous or vous keeps ne outside the blank.
+  for (const sentence of ["Avant que Marie et moi nous [levions].", "Avant que Paul et toi vous [leviez]."])
+    assert.deepEqual(found(sentence), [], sentence);
+  assert.deepEqual(found("Je crains qu'elle et moi [nous perdions]."), ["ne missing ne nous perdions"]);
+});
+
+test("the gender of the participle is that of the subject's noun, not of an adjunct before it", () => {
+  for (const [sentence, expected] of [
+    ["Quand la semaine prochaine mon frère [partira].", ["sera parti"]],
+    ["Dès que cette fois mon frère [reviendra].", ["sera revenu"]],
+    ["Quand cette année Paul [viendra].", []],
+    ["Dès que ce soir ma sœur [partira].", ["sera partie"]],
+    ["Quand ce matin la lettre [arrivera].", ["sera arrivée"]],
+    ["Quand la semaine prochaine [arrivera].", ["sera arrivée"]],
+    ["Quand l'été [arrivera].", ["sera arrivé"]],
+  ] as [string, string[]][])
+    assert.deepEqual(found(sentence), expected.map((form) => "future missing " + form), sentence);
+});
+
+test("coordinated subjects make nous and vous in the blank reflexive", () => {
+  for (const sentence of [
+    "Dès que Marie et moi [nous lèverons].",
+    "Dès que Paul et toi [vous lèverez].",
+  ]) assert.deepEqual(found(sentence), [], sentence);
+  for (const sentence of [
+    "Dès que Marie et moi [nous serons vus].",
+    "Dès que Paul et toi [vous serez vus].",
+    "Dès que mon frère et moi nous [serons retrouvés].",
+  ])
+    assert.deepEqual(inspect(cloze(sentence, undefined, "用先将来时")).hits, [], sentence);
+});
+
+test("a negation after adverbs keeps the compound tense from being generated", () => {
+  for (const sentence of [
+    "Tant que tu ne [viendras] toujours pas.",
+    "Tant qu'elles ne [partiront] toujours pas.",
+    "Tant qu'elle ne [reviendra] même plus.",
+    "Tant qu'il [ne finira] vraiment pas.",
+    "Dès qu'elle [ne se lèvera] toujours pas.",
+    "Tant qu'il ne [pleuvra] guère.",
+    "Tant que tu ne [verras] personne.",
+  ]) assert.deepEqual(found(sentence), [], sentence);
+});
+
+test("the auxiliary follows the construction: a direct object, a pronominal use", () => {
+  for (const [sentence, expected] of [
+    // Verbs with both auxiliaries: avoir with a direct object, être without one, nothing when unsure.
+    ["Quand ta mère [sortira].", ["sera sortie"]],
+    ["Quand il [sortira] la poubelle.", ["aura sorti"]],
+    ["Quand il [montera] à Paris.", ["sera monté"]],
+    ["Quand elle [passera] son permis.", ["aura passé"]],
+    ["Quand ta mère [sortira], je partirai.", ["sera sortie"]],
+    ["Quand ta mère [sortira], la porte sera fermée.", []],
+    ["Quand il [rentrera] ce soir.", []],
+    ["Quand il [sortira] du cinéma.", []],
+    ["Quand il y [montera].", []],
+    ["Quand tu [la sortiras].", ["l'auras sortie"]],
+    // The entry of a pronominal verb without its pronoun is the plain verb.
+    ["Dès que tu [lèveras] la main.", ["auras levé"]],
+    ["Dès qu'elle [habillera] l'enfant.", ["aura habillé"]],
+    ["Dès qu'elle [embrassera] son fils.", ["aura embrassé"]],
+    ["Quand la main [sera levée].", []],
+  ] as [string, string[]][])
+    assert.deepEqual(found(sentence), expected.map((form) => "future missing " + form), sentence);
+});
+
+test("a reflexive pronoun that is an indirect object leaves the participle invariable", () => {
+  assert.deepEqual(found("Dès que nous [nous serons parlé]."), ["future missing nous parlerons"]);
+  assert.deepEqual(found("Nous [nous sommes parlé]."), []);
+  // Agreement concerns a personal pronoun alone, not coordinated subjects.
+  assert.deepEqual(found("Marie et moi, nous [sommes venus]."), ["agreement missing sommes venues"]);
 });
 
 for (const [before, answer, after, expected] of [

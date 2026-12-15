@@ -9,8 +9,10 @@ import {
   conjunctions,
   determiners,
   governsClause,
+  indirectReflexive,
   locution,
   modals,
+  prepositionalUses,
   prepositions,
   split,
   takesClause,
@@ -27,14 +29,17 @@ import {
   finiteReadings,
   futureAlternatives,
   governed,
+  infinitiveForm,
   infinitiveVerbs,
   inflections,
   joins,
+  objectAfter,
   objectClitics,
   participleVerbs,
   reflexive,
   samePredicate,
   subject,
+  subjectOf,
   subjectPerson,
   withPrefix,
   type Analysis,
@@ -120,14 +125,6 @@ function capacities(form: string, at: Position) {
     genders: known.genders,
   };
 }
-/** An infinitive right after à or de, which a noun would follow as au, du or
- * with a determiner: the verb index or the lexicon names it, or it has the
- * shape of one and no other reading. */
-function infinitive(form: string) {
-  const known = word(form);
-  if (infinitiveVerbs(form).length || known.verb) return true;
-  return /(?:er|ir|re)$/.test(form) && !known.noun && !known.adjective && !known.closed && !known.other;
-}
 /** The present participles that are never adjectives (those are savant, and
  * none for avoir and être), so they keep their complement: sachant que… Other
  * forms in -ant cannot be told from adjectives without the verb's valency. */
@@ -151,7 +148,7 @@ function nounPhrases(tokens: string[], article: string | undefined, at: Position
       if (last || complements.has(rest[i + 1])) return [];
     } else if (determiners.has(token)) {
       if (last) return [];
-    } else if (/^(?:à|de|d')$/.test(rest[i - 1]) && infinitive(token)) verbal = true;
+    } else if (/^(?:à|de|d')$/.test(rest[i - 1]) && infinitiveForm(token)) verbal = true;
     else if (capacities(token, at)) nouns.push(token);
     else return [];
   }
@@ -229,20 +226,25 @@ function predicates(m: Analysis, after: string) {
   return participleVerbs(next.participle).map((verb) => ({ verb, participle: next.participle, last: verb, rest }));
 }
 /** A verb that cannot do without its object, and none in sight, neither as a
- * pronoun nor after the verb: the clause lacks what que stands for. */
+ * pronoun nor anywhere after the verb up to the end of the clause: the clause
+ * lacks what que stands for. */
 function lacksObject(verb: Analysis["verb"], clitics: string[], rest: string) {
   if (!transitive.has(verb.i) || clitics.some((c) => !/^(?:lui|leur|y)$/.test(c))) return false;
   const [next, ...more] = split(rest.split(",")[0]).filter((t) => !adjunct(t));
-  if (!next) return true;
-  if (/^d(?:e|')$/.test(next)) {
+  if (next && /^d(?:e|')$/.test(next)) {
     // An infinitive after de completes the noun, never these verbs: la seule
     // chance que nous ayons de réussir. A noun there is the object: de la fièvre.
     const [first, second] = more.filter((t) => !/^(?:y|en|lui|leur|me|te|se|nous|vous|[mts]')$/.test(t));
     if (/^(?:le|la|les|l')$/.test(first ?? "")) return infinitiveVerbs(second ?? "").length > 0;
-    return infinitive(first ?? "");
+    return infinitiveForm(first ?? "");
   }
-  // à and en may open the object itself, or an infinitive that has one: à manger.
-  return prepositions.has(next) && !complements.has(next);
+  // Adverbs and prepositional phrases may stand before the object: qu'elle a
+  // depuis longtemps des doutes, qu'il a sans doute raison. Only a clause that
+  // has nothing else up to its end lacks it: la seule preuve que nous ayons
+  // contre eux. After a verb that also takes a prepositional complement
+  // without an object, the phrase may be that complement: que la maison donne sur la mer.
+  const { status, prepositional } = objectAfter(rest);
+  return status === "absent" && !(prepositional && prepositionalUses.has(verb.i));
 }
 /** que is a relative pronoun only if the clause lacks the object or the place it stands for. */
 function relativeClause(trigger: RegExpMatchArray, before: string, value: string, after: string, ms: Analysis[]) {
@@ -259,7 +261,7 @@ function relativeClause(trigger: RegExpMatchArray, before: string, value: string
   let open = false,
     proven = false;
   for (const m of ms) {
-    const clitics = objectClitics(before, m.prefix, m.person);
+    const clitics = objectClitics(before, m.prefix);
     // The object is already there: qu'on le remarque.
     if (clitics.some((c) => /^(?:le|la|les|l')$/.test(c))) continue;
     for (const predicate of predicates(m, after)) {
@@ -302,13 +304,15 @@ function superlativeRelative(before: string, trigger: RegExpMatchArray, value: s
       !phrases.every((p) => p.adjacent && (governsClause(p.adjacent) || locution(p.adjacent) || circumstance(p.adjacent)))
     );
   if (relative === "qui ") return !verbal;
-  // que may also open a complete clause: after a verb (la seule à montrer
-  // que…), after an adjective that takes one (la seule personne sûre que…),
-  // after a noun that takes one (la seule raison que…), or in a locution with
-  // the noun of the complement (le premier de sorte que…). Then only a clause
-  // shown to lack its object is a relative.
+  // After a verb between the superlative and que (la seule à savoir que…, le
+  // meilleur moyen de montrer que…), que belongs to that verb: no evidence
+  // about the clause makes it a relative on the superlative.
+  if (phrases.some((p) => p.verbal)) return false;
+  // que may also open a complete clause after an adjective that takes one (la
+  // seule personne sûre que…), after a noun that takes one (la seule raison
+  // que…), or in a locution with the noun of the complement (le premier de
+  // sorte que…). Then only a clause shown to lack its object is a relative.
   const ambiguous =
-    verbal ||
     takesClause(split(words).at(-1) ?? "") ||
     phrases.every((p) => p.nouns.some(governsClause) || (p.adjacent !== undefined && locution(p.adjacent)));
   return !ambiguous || clause.proven;
@@ -339,7 +343,7 @@ function sentenceReadings(value: string) {
 function compoundReading(q: Question, m: Analysis) {
   // A simple passive (seront envoyées) is not a futur antérieur. In
   // auxiliary-only blanks the participle can be in the fixed right context.
-  const clitics = objectClitics(clause(q.before), m.prefix, m.person);
+  const clitics = objectClitics(clause(q.before), m.prefix);
   if (m.participle) return compoundTense(m, clitics);
   if (!["avoir", "être"].includes(m.finite.i)) return false;
   const next = governed(q.after);
@@ -378,12 +382,13 @@ function expletive(before: string, value: string, after: string, ms: Analysis[])
   )
     return [];
   // ne follows the subject and precedes every other pronoun. After an elided
-  // subject or a fixed pronoun, reflexive nous and vous included, it would
-  // have to be inserted outside the blank.
-  if (/(?:^|[ '])[cj]'$/.test(before) || objectClitics(before, "", subjectPerson(before)).length) return [];
-  // Only a blank that opens its clause holds the subject: avant que [nous
-  // partions]. After a subject, nous and vous are objects: nous [nous levions].
-  const [left] = (/(?:^|[ '])qu(?:e |')$/.test(before) && value.match(subject)) || [""];
+  // subject or a pronoun in the fixed text, reflexive nous and vous included,
+  // it would have to be inserted outside the blank. Where the subject is not
+  // known, neither is the place of ne.
+  const s = subjectOf(before, value);
+  if (s.site === "unknown" || s.fixed.length || /(?:^|[ '])[cj]'$/.test(before)) return [];
+  // A blank that holds the subject keeps it before ne: qu'un jour [vous ne partiez].
+  const left = s.lead;
   const group = value.slice(left.length);
   const hasNe = /^(?:ne |n')/.test(group);
   if (hasNe && /\bqu(?:e |')/.test(group + " " + after)) return [];
@@ -495,7 +500,14 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
     case "agreement":
       return ms.flatMap((m) => {
         if (!m.participle || m.finite.i !== "être" || m.verb.pp === "été") return [];
-        const numbers = /\b(?:on|vous)\s*$/.test(before) ? [false, true] : [m.person >= 3];
+        // The gender left open is that of a personal pronoun alone, not of a
+        // noun or of coordinated subjects: mon frère et moi nous serons retrouvés.
+        const s = subjectOf(before, m.prefix);
+        const pronoun = s.pronoun ?? "";
+        if (!/^(?:je|j'|tu|nous|vous|on)$/.test(pronoun)) return [];
+        // A reflexive pronoun that is an indirect object leaves the participle invariable: nous nous sommes parlé.
+        if (indirectReflexive.has(m.verb.i) && reflexive([...s.fixed, ...s.typed], m.person)) return [];
+        const numbers = /^(?:on|vous)$/.test(pronoun) ? [false, true] : [m.person >= 3];
         return numbers.flatMap((plural) =>
           [true, false].map((f) => value.slice(0, -m.participle!.length) + agree(m.verb, f, plural)),
         );
