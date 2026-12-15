@@ -76,9 +76,9 @@
       "claim": "vingt 和 cent 同时满足被前面数字相乘且后不再接其他数词时加复数 -s（quatre-vingts、deux cents）；单独 cent 或后接数词（含 mille）时不加 -s。",
       "cue": "同时满足「被前面数字相乘」且「后不再接其他数词」时加复数",
       "examples": [
-        "Il y a trois cent{a:s} élèves dans cette école.",
+        "Il y a trois cent{a:s} élèves dans cette école, et mon grand-père fête ses quatre-vingt{a:s} ans.",
         "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
-        "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros."
+        "Ce projet coûte deux cent{a:s} millions d'euros, le budget atteint quatre-vingt{a:s} milliards et chaque billet coûte cent euros."
       ],
       "drills": [
         { "s": "Il y a deux cents personnes dans la salle." },
@@ -89,7 +89,7 @@
         { "s": "Pour cette sortie scolaire, chaque famille verse cent euros." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord de vingt et cent", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — VINGT, CENT et MILLE : emploi des déterminants numéraux", "topic": "accord de vingt et cent", "status": "checked", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21532/la-grammaire/les-determinants/determinants-numeraux/pluriel-de-vingt-de-cent-et-de-mille" }
       ],
       "from": ["F-N01", "A-N01"],
       "cross": {
@@ -106,14 +106,14 @@
       "claim": "million 和 milliard 是名词而非数词，因此其前的 vingt 与 cent 被相乘时仍保留复数 -s（deux cents millions、quatre-vingts milliards）。",
       "cue": "由于 million / milliard 是名词，其前仍加 s",
       "examples": [
-        "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros."
+        "Ce projet coûte deux cent{a:s} millions d'euros, le budget atteint quatre-vingt{a:s} milliards et chaque billet coûte cent euros."
       ],
       "drills": [
         { "s": "Ce chantier d'autoroute coûte deux cents millions d'euros." },
         { "s": "Le budget annuel atteint quatre-vingts milliards d'euros." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt et cent suivis de million / milliard", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — VINGT, CENT et MILLE : emploi des déterminants numéraux", "topic": "vingt et cent suivis de million / milliard", "status": "checked", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21532/la-grammaire/les-determinants/determinants-numeraux/pluriel-de-vingt-de-cent-et-de-mille" }
       ],
       "from": ["F-N03", "A-N02"]
     },
@@ -183,6 +183,8 @@
       "cue": "21、31、41、51、61 和 71 用连词 {k:et} 连接",
       "examples": [
         "Cette classe compte vingt {k:et} un étudiants.",
+        "Le mois de juillet compte trente {k:et} un jours, l'immeuble a quarante {k:et} un étages et la salle cinquante {k:et} un rangs.",
+        "Le théâtre offre soixante {k:et} un sièges au balcon et quatre-vingt-un fauteuils au parterre.",
         "Il y avait soixante {k:et} onze invités, puis quatre-vingt-onze."
       ],
       "drills": [
@@ -191,6 +193,7 @@
         { "s": "Ce bus de banlieue porte le numéro quatre-vingt-onze." },
         { "s": "Cette classe de français compte vingt et un étudiants." },
         { "s": "Il reste exactement cinquante et un billets pour le spectacle de samedi." },
+        { "s": "Cette petite bibliothèque municipale prête soixante et un ouvrages rares." },
         { "s": "Notre village se situe à 41 kilomètres de Lyon.", "answer": "Notre village se situe à quarante et un kilomètres de Lyon." }
       ],
       "refs": [
@@ -225,14 +228,14 @@
       "claim": "修饰阴性名词时，复合数词末位的 un 随名词变为阴性 une（vingt et une pages、trente et une lettres）。",
       "cue": "修饰阴性名词时，末位 un 变为 {a:une}",
       "examples": [
-        "Ce dossier compte vingt {k:et} {a:une} pages numérotées."
+        "Ce dossier compte vingt {k:et} {a:une} pages numérotées, et ce recueil trente {k:et} {a:une} lettres."
       ],
       "drills": [
         { "s": "Ce dossier administratif comporte vingt et une pages numérotées." },
         { "s": "Le recueil rassemble trente et une lettres échangées entre deux sœurs." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord en genre de un / une dans les numéraux composés", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Déterminant numéral se terminant par UN", "topic": "accord en genre de un / une dans les numéraux composés", "status": "checked", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25228/la-grammaire/les-determinants/determinants-numeraux/determinant-numeral-se-terminant-par-un" }
       ],
       "from": ["F-N05", "A-N05"]
     },
@@ -244,10 +247,12 @@
       "claim": "在 mille 前面修饰阴性名词时，传统多写 vingt et un mille pages，现代亦可见 vingt et une mille pages，读到能认。",
       "cue": "在 mille 前面，传统多写 vingt et un mille pages",
       "examples": [
-        "Cette encyclopédie compte vingt et un mille pages."
+        "Cette encyclopédie compte vingt et un mille pages.",
+        "Dans l'usage actuel, on lit aussi : « Cette collection réunit vingt et {a:une} mille photographies. »"
       ],
       "drills": [
-        { "s": "Cette encyclopédie rassemble vingt et un mille pages illustrées." }
+        { "s": "Cette encyclopédie rassemble vingt et un mille pages illustrées." },
+        { "s": "Dans l'usage contemporain, on rencontre aussi : « Cette médiathèque conserve vingt et une mille brochures illustrées. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt et un / une devant mille", "status": "unchecked" }
@@ -262,7 +267,7 @@
       "claim": "具体日期用定冠词 le + 数字 + 月份（不加介词）：每月 1 号用序数词 le premier（le 1er），2–31 号用基数词。",
       "cue": "每月 1 号用序数词 le {a:premier}",
       "examples": [
-        "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai."
+        "La fête du Travail a lieu {a:le} premier mai, le salon ouvre {a:le} 1er juin, et mon anniversaire tombe {a:le} deux mai."
       ],
       "drills": [
         { "s": "Nous partons le 3 février." },
@@ -286,7 +291,7 @@
         "Mon anniversaire, c'est le deuxième mai."
       ],
       "examples": [
-        "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai."
+        "La fête du Travail a lieu {a:le} premier mai, le salon ouvre {a:le} 1er juin, et mon anniversaire tombe {a:le} deux mai."
       ],
       "drills": [
         { "s": "Mon anniversaire, c'est le deux mai." }
@@ -330,7 +335,6 @@
       "drills": [
         { "s": "Le lundi, je fais toujours du sport." },
         { "s": "Mon avion décolle vendredi prochain à 14 heures." },
-        { "s": "Notre assemblée générale extraordinaire se tiendra le vendredi 14 mars à 18 heures." },
         { "s": "Le salon du livre ouvrira ses portes le lundi 3 juin à dix heures." }
       ],
       "refs": [
@@ -347,6 +351,7 @@
       "cue": "年份用 {p:en}（en 1998）；年代用",
       "examples": [
         "On part {p:en} juillet et on revient fin août.",
+        "Le stage commence début mars, s'interrompt {k:mi-avril} et se conclut {p:au} mois de juin.",
         "Ce pont a été inauguré {p:en} 1998, et ce groupe est né {p:dans} les années 1980."
       ],
       "drills": [
@@ -354,6 +359,7 @@
         { "s": "Ce pont suspendu a été inauguré en 1998." },
         { "s": "Le chantier du musée se termine fin octobre." },
         { "s": "La nouvelle exposition ouvrira ses portes début mars." },
+        { "s": "Les résultats d'admission seront publiés mi-juin sur le site de l'université." },
         { "s": "Ce festival de musique a lieu en juillet.", "answer": "Ce festival de musique a lieu au mois de juillet." },
         { "s": "Ce groupe de rock est devenu célèbre dans les années 1980." },
         { "s": "La musique électronique s'est popularisée en les années quatre-vingt." }
@@ -371,7 +377,8 @@
       "claim": "四季均为阳性：printemps 用 au printemps（不用 *en printemps），夏秋冬通用用 en été / en automne / en hiver。",
       "cue": "printemps 用 {p:au} printemps",
       "examples": [
-        "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts."
+        "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts.",
+        "Les touristes affluent {p:en} été et les feuilles tombent {p:en} automne."
       ],
       "drills": [
         { "s": "Au printemps, les jours rallongent." },
@@ -394,10 +401,12 @@
       "claim": "通用语境表示夏秋冬推荐用 en，但强调具体季节节点时 à l'automne / à l'été / à l'hiver 同样规范成立，不得判错。",
       "cue": "强调具体季节节点时 {p:à} l'automne",
       "examples": [
-        "La nouvelle saison culturelle démarre {p:à} l'automne prochain."
+        "La nouvelle saison culturelle démarre {p:à} l'automne prochain.",
+        "Les travaux reprendront {p:à} l'été prochain et s'achèveront {p:à} l'hiver suivant."
       ],
       "drills": [
-        { "s": "La nouvelle exposition du musée ouvrira ses portes à l'automne prochain." }
+        { "s": "La nouvelle exposition du musée ouvrira ses portes à l'automne prochain." },
+        { "s": "Le festival d'art contemporain aura lieu à l'été prochain et à l'hiver suivant dans deux musées partenaires." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à l'automne / à l'été / à l'hiver", "status": "unchecked" }
@@ -417,7 +426,6 @@
       ],
       "drills": [
         { "s": "Quelle heure est-il ? — Il est neuf heures et quart." },
-        { "s": "La représentation théâtrale dure deux heures, avec un entracte de quinze minutes." },
         { "s": "Ce film documentaire dure à deux heures sans interruption." }
       ],
       "refs": [
@@ -435,11 +443,11 @@
       "kind": "condition",
       "strength": "must",
       "rule": "nt-clock-basic",
-      "claim": "12 小时制用 et quart（不加 le）、et demie、moins le quart；正午与午夜直说 midi / minuit，不加 heures。",
+      "claim": "12 小时制用 et quart（不加 le）、moins le quart（半点 et demie 配合见 nt-demi-agree）；正午与午夜直说 midi / minuit，不加 heures。",
       "cue": "12 小时制用 {k:et quart}（不加 le）",
       "examples": [
         "{v:Il est} huit heures {k:et quart}, et le cours commence {p:à} neuf heures.",
-        "Rendez-vous {p:à} dix heures {k:moins le quart}, et nous déjeunons {p:à} midi."
+        "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le train part {p:à} trois heures {k:et demie}, avant minuit."
       ],
       "drills": [
         { "s": "Rendez-vous à huit heures moins le quart." },
@@ -479,7 +487,7 @@
       "claim": "million、milliard 是阳性名词：≥ 2 加复数 -s（< 2 不加，如 1,5 million），直接接名词须加 de / d'。",
       "cue": "数量达到或超过 2 加复数 {a:s}",
       "examples": [
-        "La ville compte deux million{a:s} {p:d'}habitants.",
+        "La ville compte deux million{a:s} {p:d'}habitants, et ce budget atteint trois milliard{a:s} {p:d'}euros.",
         "Cette ligne transporte 1,5 million {p:de} voyageurs par jour."
       ],
       "drills": [
@@ -506,7 +514,7 @@
       "cue": "million 和 milliard 是名词，直接接名词前须加 de / d'",
       "wrong": ["La France a soixante-huit millions habitants."],
       "examples": [
-        "La ville compte deux million{a:s} {p:d'}habitants."
+        "La ville compte deux million{a:s} {p:d'}habitants, et ce budget atteint trois milliard{a:s} {p:d'}euros."
       ],
       "drills": [
         { "s": "La ville compte deux millions d'habitants." }
@@ -527,7 +535,6 @@
         "Ce projet dispose de deux million{a:s} cinq cent mille euros."
       ],
       "drills": [
-        { "s": "Le budget annuel de la commune atteint deux millions cinq cent mille euros." },
         { "s": "Cette métropole recense trois millions deux cent mille d'habitants." }
       ],
       "refs": [
@@ -544,13 +551,15 @@
       "cue": "留意三处特殊拼写：premier / première",
       "examples": [
         "Mon bureau se trouve au cinquième étage, dans le neuvième arrondissement.",
-        "C'est la 1re fois qu'elle monte sur la 2e marche du podium."
+        "C'est la 1re fois qu'elle monte sur la 2e marche du podium.",
+        "Le coureur a fini 1er l'an dernier, 2e en avril et 3e à la quatrième étape."
       ],
       "drills": [
         { "s": "Mon bureau se trouve au cinquième étage, juste en face de l'ascenseur." },
         { "s": "Nous habitons dans le neuvième arrondissement de Paris." },
         { "s": "Elle a remporté la quatrième étape du tour cycliste." },
         { "s": "C'est la 1er fois que je visite le château de Chambord." },
+        { "s": "Selon les conventions typographiques françaises, les rangs suivants après 1er s'abrègent 2e et 3e." },
         { "s": "Ce cycliste a franchi la ligne en vingt-deuxième position." }
       ],
       "refs": [
@@ -566,10 +575,12 @@
       "claim": "两者之中更自然偏用 second(e)，三者及以上常偏用 deuxième，但两者日常多可互换，仅属倾向而非硬性正误界限。",
       "cue": "两者之中更自然偏用 {a:second}(e)",
       "examples": [
-        "Il a remporté la {a:seconde} manche, puis fini vingt-{a:deuxième} au classement général."
+        "Il a remporté la {a:seconde} manche, puis fini vingt-{a:deuxième} au classement général.",
+        "Cette série comporte quatre tomes : j'en suis déjà au {a:deuxième} volume."
       ],
       "drills": [
-        { "s": "Le tournoi se joue en deux manches : il a remporté la première manche et perdu la seconde." }
+        { "s": "Le tournoi se joue en deux manches : il a remporté la première manche et perdu la seconde." },
+        { "s": "Cette trilogie compte trois romans : le deuxième tome se déroule entièrement à Marseille." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "nuance d'usage entre second et deuxième", "status": "unchecked" }
@@ -586,16 +597,17 @@
       "examples": [
         "Ouvrez le livre à la page quatre-vingt, cinquième ligne.",
         "Mon grand-père a quatre-vingt{a:s} ans et habite au numéro deux cent.",
-        "Ce monument a été inauguré en l'an mille neuf cent."
+        "Ce monument a été inauguré en l'an mille neuf cent.",
+        "Pour rejoindre le port, prenez le bus de la ligne quatre-vingt."
       ],
       "drills": [
-        { "s": "Pour retrouver cette citation, ouvrez votre manuel à la page quatre-vingt." },
+        { "s": "L'Exposition universelle de Paris a ouvert ses portes en l'an mille neuf cent." },
         { "s": "Veuillez consulter le tableau figurant à la page deux cents du rapport." },
         { "s": "Le secrétariat est installé au numéro deux cent de l'avenue Pasteur." },
-        { "s": "Ouvrez le livre à la page 80.", "answer": "Ouvrez le livre à la page quatre-vingt." }
+        { "s": "Prenez la ligne 80 pour aller au port.", "answer": "Prenez la ligne quatre-vingt pour aller au port." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "invariabilité de vingt et cent à valeur ordinale", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — VINGT, CENT et MILLE : emploi des déterminants numéraux", "topic": "invariabilité de vingt et cent à valeur ordinale (page, numéro, année)", "status": "checked", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21532/la-grammaire/les-determinants/determinants-numeraux/pluriel-de-vingt-de-cent-et-de-mille" }
       ],
       "from": ["F-N24", "A-N10"],
       "cross": {
@@ -612,7 +624,7 @@
       "claim": "表达「在某世纪」用缩合介词 au + 大写罗马数字序数（Ier、XVe、XXIe）+ siècle，不用 en。",
       "cue": "表达「在某世纪」用缩合介词 {p:au} + 大写罗马数字序数",
       "examples": [
-        "Nous vivons {p:au} XXIe siècle.",
+        "Nous vivons {p:au} XXIe siècle, mais ce théâtre romain a été bâti {p:au} Ier siècle.",
         "L'imprimerie moderne s'est développée en Europe {p:au} XVe siècle."
       ],
       "drills": [
@@ -730,8 +742,7 @@
       "drills": [
         { "s": "Annonce en gare : « Le TGV à destination de Bordeaux partira à quatorze heures quinze. »" },
         { "s": "Le vol pour Toulouse décolle à dix-huit heures trente." },
-        { "s": "Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente." },
-        { "s": "Le concert commence à 20 h 30.", "answer": "Le concert commence à vingt heures trente." }
+        { "s": "Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "lecture de l'heure sur 24 heures et zéro heure", "status": "unchecked" }
@@ -746,10 +757,13 @@
       "claim": "12 小时制需消歧时在钟点后加 du matin、de l'après-midi 或 du soir，且不与 24 小时制叠加。",
       "cue": "日常 12 小时制需消歧时在钟点后加 {p:du} matin",
       "examples": [
-        "Il se lève {p:à} six heures {p:du} matin et rentre {p:à} huit heures {p:du} soir."
+        "Il se lève {p:à} six heures {p:du} matin et rentre {p:à} huit heures {p:du} soir.",
+        "Son rendez-vous est fixé {p:à} trois heures {p:de} l'après-midi."
       ],
       "drills": [
-        { "s": "En 12 heures, pour préciser 20 h 00 sans ambiguïté, on dit « huit heures du soir »." }
+        { "s": "En 12 heures, pour préciser 20 h 00 sans ambiguïté, on dit « huit heures du soir »." },
+        { "s": "En 12 heures, pour préciser 6 h 00 sans ambiguïté, on dit « six heures du matin »." },
+        { "s": "En 12 heures, pour préciser 15 h 00 sans ambiguïté, on dit « trois heures de l'après-midi »." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "précision du matin / de l'après-midi / du soir", "status": "unchecked" }
@@ -765,13 +779,15 @@
       "cue": "准时 {p:à} l'heure、早到 {p:en} avance",
       "examples": [
         "Il arrive {p:à} l'heure, parfois {p:en} avance, et rarement {p:en} retard.",
-        "La cérémonie débute {p:à} dix heures {a:précises}."
+        "La cérémonie débute {p:à} dix heures {a:précises}.",
+        "À l'oral, on dit aussi : « Le train est parti à huit heures {k:pile} ! »"
       ],
       "drills": [
         { "s": "Grâce au tramway, je suis arrivé à l'heure au bureau." },
         { "s": "Le train de Marseille a un problème technique ; il va arriver en retard." },
         { "s": "Claire aime arriver en avance à l'aéroport pour passer les contrôles sans stress." },
-        { "s": "La cérémonie officielle débute à dix heures précises : arrivez un peu avant." }
+        { "s": "La cérémonie officielle débute à dix heures précises : arrivez un peu avant." },
+        { "s": "Dans une conversation quotidienne : « Ne tarde pas, le film démarre à vingt heures pile. »" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "à l'heure / en avance / en retard / heures précises", "status": "unchecked" }
@@ -786,10 +802,11 @@
       "claim": "表示「大约在几点」的约略时刻用介词 vers + 钟点（或 aux alentours de + 钟点）。",
       "cue": "表示「大约在几点」的约略时刻用介词 {p:vers} + 钟点",
       "examples": [
-        "Nos amis arriveront {p:vers} dix-neuf heures."
+        "Nos amis arriveront {p:vers} dix-neuf heures.",
+        "Le concert devrait se terminer {p:aux alentours de} vingt-deux heures."
       ],
       "drills": [
-        { "s": "Je ne connais pas l'heure exacte, mais nos invités arriveront vers dix-neuf heures." },
+        { "s": "La réunion plénière s'achèvera aux alentours de dix-huit heures selon l'ordre du jour." },
         { "s": "Le débat se terminera vers vingt et une heures, selon la durée des questions." }
       ],
       "refs": [
@@ -832,13 +849,15 @@
       "cue": "带数字的复数间隔须用 tous les deux jours",
       "wrong": ["Je fais du sport chaque deux jours."],
       "examples": [
-        "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes."
+        "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
+        "Elle relit ses notes {a:chaque} soir avant de se coucher."
       ],
       "drills": [
-        { "s": "En été, il faut arroser les tomates chaque deux jours." }
+        { "s": "En été, il faut arroser les tomates chaque deux jours." },
+        { "s": "Pour progresser régulièrement, elle lit un article de presse chaque matin." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "chaque devant un numéral pluriel : usage normatif vs oral", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — CHAQUE JOUR, TOUS LES JOURS : emploi des déterminants indéfinis", "topic": "chaque devant un singulier vs tous les + numéral pluriel", "status": "checked", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23632/la-grammaire/les-determinants/determinants-indefinis/emploi-des-determinants-indefinis-chaque-et-tous-pour-exprimer-la-periodicite" }
       ],
       "from": ["F-N19", "A-N22"]
     },
@@ -850,8 +869,8 @@
       "claim": "常态频率「每……几次」用 次数 + fois par + 无冠词单数时间名词（deux fois par semaine），区分单个时间窗内的计数（trois fois en une semaine）。",
       "cue": "「每……几次」用 次数 + fois {p:par} + 无冠词单数时间名词",
       "examples": [
-        "Je vais à la piscine deux fois {p:par} semaine.",
-        "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine."
+        "Je vais à la piscine deux fois {p:par} semaine et je rends visite à mes cousins deux fois {p:par} an.",
+        "En juillet, j'ai pris le train trois fois {p:en} une semaine, alors que ce journal ancien ne paraissait qu'une fois la semaine ou une fois l'an."
       ],
       "drills": [
         { "s": "Ma fille suit des cours de piano deux fois par semaine." },
@@ -877,10 +896,14 @@
       "claim": "频率搭配（par an、tous les jours、un jour sur deux）通常使用短形 an / jour，与 mots-confondus 的 an/année、jour/journée 分工呼应。",
       "cue": "无冠词单数时间名词",
       "examples": [
+        "Je vais à la piscine deux fois {p:par} semaine et je rends visite à mes cousins deux fois {p:par} an.",
+        "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
         "Cette infirmière travaille {k:un jour sur deux}."
       ],
       "drills": [
-        { "s": "Toute la famille se retrouve en Bretagne une fois par an." }
+        { "s": "Toute la famille se retrouve en Bretagne une fois par an." },
+        { "s": "Mon oncle promène son chien tous les jours avant le petit déjeuner." },
+        { "s": "Cette infirmière travaille un jour sur deux, en alternance avec sa collègue." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "emploi des formes courtes an / jour dans la fréquence", "status": "unchecked" }
@@ -900,10 +923,11 @@
       "claim": "传统书面语中亦见 deux fois la semaine / une fois l'an 表示频率，读到能认，不判错。",
       "cue": "传统书面亦见 deux fois la semaine",
       "examples": [
-        "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine."
+        "En juillet, j'ai pris le train trois fois {p:en} une semaine, alors que ce journal ancien ne paraissait qu'une fois la semaine ou une fois l'an."
       ],
       "drills": [
-        { "s": "Dans un récit traditionnel : « Autrefois, le facteur ne passait dans ce hameau qu'une fois la semaine. »" }
+        { "s": "Dans un récit traditionnel : « Autrefois, le facteur ne passait dans ce hameau qu'une fois la semaine. »" },
+        { "s": "Dans un texte littéraire : « Cette cloche ancienne ne sonnait qu'une fois l'an, la nuit de Noël. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "deux fois la semaine / une fois l'an", "status": "unchecked" }
@@ -919,8 +943,8 @@
       "cue": "直接用定冠词 {a:le} + 时段（le matin、l'après-midi",
       "examples": [
         "Je préfère courir {a:le} matin avant le travail.",
-        "Sophie fait ses courses {a:le} samedi matin, mais ce soir nous restons chez nous.",
-        "Le technicien passe {p:en} matinée, et nous passons toute la {a:soirée} ensemble."
+        "Sophie fait ses courses {a:le} samedi matin, mais ce matin je reste chez moi et ce soir nous sortons.",
+        "Le technicien passe {p:en} matinée, le colis arrive {p:en} soirée et nous passons toute la {a:soirée} ensemble."
       ],
       "drills": [
         { "s": "Je préfère courir le matin avant d'aller au travail." },
@@ -930,7 +954,8 @@
         { "s": "Le marché du quartier est très animé le matin, surtout le dimanche." },
         { "s": "D'habitude je pars tôt, mais ce matin je travaille depuis la maison." },
         { "s": "Comme il pleut dehors, nous avons passé toute la soirée à jouer aux cartes au salon." },
-        { "s": "Le technicien passera en matinée, entre neuf heures et midi." }
+        { "s": "Le technicien passera en matinée, entre neuf heures et midi." },
+        { "s": "Mon frère révise mieux ses leçons dans le soir quand tout est silencieux." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "moments de la journée (le matin vs en matinée / soirée)", "status": "unchecked" }
@@ -942,7 +967,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "nt-time-of-day",
-      "claim": "受英语 in the morning / in the evening 影响写成 *dans le matin / *dans le soir 是错误的，习惯时段不加介词（le matin / le soir），表示晚间时段内可用 en soirée。",
+      "claim": "受英语 in the morning / in the evening 影响写成 *dans le matin / *dans le soir 是错误的，习惯时段不加介词（le matin / le soir），表示晚间时段内可用 en soirée / dans la soirée。",
       "cue": "法语习惯时段 le matin、le soir 前不加介词",
       "wrong": ["Je travaille dans le matin."],
       "examples": [
@@ -965,13 +990,12 @@
       "cue": "1990 年正字法允许将复合数词各部分均以连字符相连",
       "examples": [
         "Ce manuel coûte vingt-et-un euros.",
-        "Le billet coûte trois-cent-cinquante euros.",
+        "Le billet coûte trois-cent-cinquante euros, et la collecte atteint quatre-mille euros.",
         "Dans les exemples de l'OQLF, on trouve deux-millions-sept-cent-mille euros."
       ],
       "drills": [
         { "s": "Selon les rectifications orthographiques de 1990, le nombre 350 peut aussi s'écrire trois-cent-cinquante." },
-        { "s": "Selon les rectifications de 1990, le nombre 4 200 peut s'écrire quatre-mille-deux-cents." },
-        { "s": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille vingt-et-un-mille visiteurs par mois. »" },
+        { "s": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille quatre-mille-vingt-et-un visiteurs par mois. »" },
         { "s": "Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille." }
       ],
       "refs": [
@@ -980,7 +1004,7 @@
           "title": "Banque de dépannage linguistique — Trait d'union dans les numéraux composés : rectifications",
           "topic": "1990 年正字法复合数词连字符及 million 连写",
           "status": "checked",
-          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23725"
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23163/lorthographe/rectifications-de-lorthographe/rectifications-liees-au-trait-dunion-et-soudure/rectifications-liees-aux-numeraux-composes"
         }
       ],
       "from": ["F-N25", "A-N06"]
@@ -1000,8 +1024,7 @@
       "drills": [
         { "s": "En Belgique et en Suisse romande, le nombre 70 se dit couramment septante." },
         { "s": "Dans plusieurs cantons de Suisse romande, le nombre 80 se dit huitante." },
-        { "s": "À Genève comme à Bruxelles, le nombre 90 correspond à nonante." },
-        { "s": "À Bruxelles, la boulangère rend la monnaie et annonce : « Cela fait septante-cinq centimes. »" }
+        { "s": "À Genève comme à Bruxelles, le nombre 90 correspond à nonante." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "numéraux régionaux septante / huitante / nonante", "status": "unchecked" }
@@ -1017,12 +1040,13 @@
       "cue": "常用 {k:huit jours} 指「一周」",
       "examples": [
         "Le médecin m'a dit de revenir dans {k:huit jours}.",
-        "Nous partons en vacances pour {k:une quinzaine} de jours.",
+        "Nous partons en vacances pour {k:quinze jours}, soit {k:une quinzaine} de jours.",
         "On se retrouve {k:lundi en huit}, soit {k:d'aujourd'hui en huit}."
       ],
       "drills": [
         { "s": "Un médecin dit à son patient : « Revenez me voir dans huit jours », ce qui signifie dans une semaine." },
         { "s": "Lorsque l'agence annonce un délai d'« une quinzaine de jours », il s'agit d'environ deux semaines." },
+        { "s": "L'artisan nous a prévenus : « Les travaux dureront quinze jours », c'est-à-dire deux semaines." },
         { "s": "Si nous sommes lundi et qu'on vous donne rendez-vous « lundi en huit », la rencontre aura lieu lundi prochain." },
         { "s": "Nous nous reverrons d'aujourd'hui en huit, à la même heure dans cette salle." }
       ],

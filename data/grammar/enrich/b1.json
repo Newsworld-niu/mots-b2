@@ -7898,9 +7898,9 @@
       "decide": [
         "动作或状态是从过去某时开始、此刻仍在继续，或完成动作的结果仍在吗？ → 用 depuis（或句首 Ça fait / Il y a / Voilà … que）+ 现在时；完成且结果仍在、累计完成量或否定「多久没做」可配复合过去时（ne…plus 仍配现在时）；过去参照点用未完成过去时 / 愈过去时；后接从句用 depuis que",
         "说的是「从今以后」的新状态或新规定吗？ → 用副词 désormais 或 dorénavant（单独置句首或动词后，不说 *depuis maintenant），或 à partir de maintenant / dès à présent",
-        "说的是一个时间点（「多久前」或「多久后」）吗？ → 从现在往前推用 il y a + 时长（配过去时），往后推通常用 dans + 时长；以过去或将来另一参照点推算，通常用 时长 + plus tard / après（往后）、时长 + plus tôt / avant（往前）或 au bout de + 时长",
+        "说的是一个时间点（「多久前」或「多久后」）吗？ → 从现在往前推用 il y a + 时长（配过去时），往后推通常用 dans + 时长；以过去或将来另一参照点推算，通常用 时长 + plus tard / après（往后）、时长 + plus tôt / avant / auparavant（往前）或 au bout de + 时长",
         "说的是起止点、区间还是截止期限？ → 将来或正式起点用 à partir de / dès，终点用 jusqu'à / jusqu'en，区间用 de…à / du…au / entre…et；最迟在某时之内用 d'ici，早于某点用 avant，公文时限用 sous + 时长，不到某时长用 en moins de",
-        "强调「完成一件有终点的事总共花了多久」吗？ → 用 en + 时长（配 mettre … à / prendre / il faut … pour），与只表持续的 pendant 和表将来的 dans 区分开",
+        "强调「完成一件有终点的事总共花了多久」吗？ → 用 en + 时长（配 mettre … à / pour、prendre、il faut … pour），与只表持续的 pendant 和表将来的 dans 区分开",
         "其余表示「持续多久」→ 实际持续的有界时段用 pendant + 时长（动词后常可省略，句首推荐保留；书面见 durant / au cours de）；预计停留、借用或预定节点用 pour + 时长 / 时间点（含 en avoir pour）"
       ],
       "walk": {
@@ -7962,9 +7962,9 @@
               "完成动作且结果仍在（车已离站）→ 复合过去时 + depuis"
             ],
             [
-              "{p:Depuis} lundi, j'{v:ai lu} trois livres en entier.",
-              "从周一到现在，我完整读完了三本书。",
-              "从起点至今的累计完成量 → 复合过去时 + depuis"
+              "{p:Depuis} lundi, j'{v:ai lu} trois livres en entier et je {v:suis allé} deux fois à la piscine.",
+              "从周一到现在，我完整读完了三本书，还去了两次游泳池。",
+              "从起点至今的累计完成量或重复次数 → 复合过去时 + depuis"
             ]
           ]
         },
@@ -7985,9 +7985,9 @@
               "过去的时间点 → il y a + 时长"
             ],
             [
-              "Le train part {p:dans} cinq minutes, dépêche-toi !",
-              "火车五分钟后发车，快点！",
-              "从说话此刻算起的将来时间点 → dans + 时长"
+              "Le train part {p:dans} cinq minutes, et les résultats tomberont {p:dans} trois jours.",
+              "火车五分钟后发车，成绩将在三天后公布。",
+              "从说话此刻算起的将来时间点（配现在时或将来时）→ dans + 时长"
             ],
             [
               "Dans cette rue, {k:il y a} une boulangerie qui a ouvert {k:il y a} trois ans.",
@@ -8011,15 +8011,15 @@
           "tier": "core",
           "group": "五大时间介词主干",
           "h": "pendant 有界时段、省略与 an / année",
-          "text": "{p:pendant} + 时长说明动作实际持续的一段有起止边界的时间，不限时态（过去、现在、将来均可）。当持续时长紧跟在动词后时，{p:pendant} 常可省略（J'ai dormi huit heures）；但置于句首、强调整段期间或避免歧义时，推荐保留 {p:pendant}。搭配时间名词时注意短长形分工：计数常用 an / jour，强调整段持续或带 tout / 形容词时用阴性长形 année / journée（主讲见「易混词辨析」）。",
+          "text": "{p:pendant} + 时长说明动作实际持续的一段有起止边界的时间，不限时态（过去、现在、将来均可）。当持续时长紧跟在动词后时，{p:pendant} 常可省略（J'ai dormi huit heures）；但置于句首、强调整段期间或避免歧义时，推荐保留 {p:pendant}。搭配时间名词时注意短长形倾向：纯计数多用阳性短形 an / jour，强调整段持续过程或带 toute la / 描述性形容词时多用阴性长形 année / journée（边界：dernier / prochain 不固定绑定长短形，如 l'an dernier 与 l'année dernière 均常见；书面偶见 tout le jour；主讲见「易混词辨析」）。",
           "formula": [
             "动词（不限时态）+ ({p:pendant}) + 时长（动词后常可省，句首推荐保留）"
           ],
           "ex": [
             [
-              "J'ai vécu à Lyon {p:pendant} cinq ans.",
-              "我在里昂生活过五年。",
-              "已结束的有界持续经历 → pendant"
+              "J'ai vécu à Lyon {p:pendant} cinq ans, et je resterai à Nantes {p:pendant} deux mois.",
+              "我在里昂生活过五年，接下来将在南特待两个月。",
+              "已结束或将来的有界持续经历（不限时态）→ pendant"
             ],
             [
               "Après cette randonnée, j'{v:ai dormi} huit heures d'affilée.",
@@ -8029,12 +8029,17 @@
             [
               "{p:Pendant} trois jours, le vent a soufflé sans relâche sur la côte.",
               "大风接连三天在海岸刮个不停。",
-              "位于句首时推荐保留 pendant"
+              "位于句首时推荐保留 pendant，计数多用短形 jour"
             ],
             [
               "Hier, il a plu {p:pendant} toute la {a:journée}.",
               "昨天一整天都在下雨。",
               "强调整段持续过程并带 toute la → 阴性长形 journée"
+            ],
+            [
+              "Elle a préparé ce concours {p:pendant} toute l'{a:année}, après avoir révisé trois {a:jours} par semaine.",
+              "她整整一年都在备考这场选拔，之前每周复习三天。",
+              "强调整年过程带 toute l' 用阴性长形 année；纯计数多用短形 jour / an"
             ]
           ]
         },
@@ -8063,6 +8068,11 @@
               "Ce rapport est attendu {p:pour} lundi matin au plus tard.",
               "这份报告预计最迟周一上午提交。",
               "pour + 时间点表预定交付节点"
+            ],
+            [
+              "J'ai réservé une table {p:pour} demain soir près de la fenêtre.",
+              "我预订了明天晚上靠窗的桌子。",
+              "pour demain 直接接时间点表约定安排"
             ]
           ]
         },
@@ -8071,16 +8081,16 @@
           "tier": "core",
           "group": "五大时间介词主干",
           "h": "en 完成耗时、耗时动词与三词辨析",
-          "text": "{p:en} + 时长表示完成一件有明确终点的事情总共耗费的时间（{p:en} deux heures 两小时做完 vs {p:pendant} deux heures 持续做两小时、未必做完 vs {p:dans} deux heures 两小时以后；en 与 pendant 只在动作有终点且语境强调完工时对立）。提问完工耗时用 {p:En} combien de temps… ?。表达耗时还常用三组动词句型：{v:mettre} + 时长 + {p:à} + 不定式（人作主语）、{v:prendre} + 时长（事作主语）与 {k:il faut} + 时长 + {p:pour} + 不定式。",
+          "text": "{p:en} + 时长表示完成一件有明确终点的事情总共耗费的时间（{p:en} deux heures 两小时做完 vs {p:pendant} deux heures 持续做两小时、未必做完 vs {p:dans} deux heures 两小时以后；en 与 pendant 只在动作有终点且语境强调完工时对立）。提问完工耗时用 {p:En} combien de temps… ?。表达耗时还常用三组动词句型：{v:mettre} + 时长 + {p:à} / {p:pour} + 不定式（教学更常教 à，pour 同样成立；主语可为人，也可为事物如 Ça mettra du temps à…）、{v:prendre} + 时长（常以事物作主语，可带间宾：Ce dossier me prend deux heures）与 {k:il faut} + 时长 + {p:pour} + 不定式。",
           "formula": [
             "完工耗时：{p:en} + 时长；提问：{p:En} combien de temps… ?",
-            "{v:mettre} + 时长 + {p:à} + 不定式 / {v:prendre} + 时长 / {k:il faut} + 时长 + {p:pour} + 不定式"
+            "{v:mettre} + 时长 + {p:à} / {p:pour} + 不定式 / {v:prendre} + 时长 / {k:il faut} + 时长 + {p:pour} + 不定式"
           ],
           "ex": [
             [
-              "Elle a couru le marathon {p:en} quatre heures.",
-              "她四个小时跑完了马拉松。",
-              "有明确终点的完工耗时 → en"
+              "Elle a couru le marathon {p:en} quatre heures. — {p:En} combien de temps as-tu fini ce roman ?",
+              "她四个小时跑完了马拉松。——你花多久读完这本小说的？",
+              "有明确终点的完工耗时用 en，提问用 En combien de temps"
             ],
             [
               "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure.",
@@ -8089,8 +8099,13 @@
             ],
             [
               "Paul {v:met} vingt minutes {p:à} rejoindre la gare, et ce trajet {v:prend} dix minutes à vélo.",
-              "保罗步行去火车站要二十分钟，这段路骑车要十分钟。",
-              "人作主语用 mettre … à + 不定式；事作主语用 prendre + 时长"
+              "保罗去火车站要花二十分钟，这段路骑车要十分钟。",
+              "mettre + 时长 + à（亦可用 pour）+ 不定式；事物耗时常用 prendre + 时长"
+            ],
+            [
+              "Ils ont mis deux bonnes heures {p:pour} tout ranger, et cette mise à jour {v:met} dix minutes {p:à} se terminer.",
+              "他们花了整整两个小时才把东西收拾完，这次更新要十分钟才能完成。",
+              "mettre + 时长接不定式可用 pour 或 à，人或事物均可作主语"
             ],
             [
               "{k:Il faut} deux heures {p:pour} atteindre le sommet.",
@@ -8119,6 +8134,11 @@
               "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois.",
               "朱利安已经三个月没碰过吉他了。",
               "否定中断三个月至今 → 复合过去时 + depuis"
+            ],
+            [
+              "Depuis son déménagement, elle {k:n'}{v:a} {k:jamais} {v:manqué} un seul concert de sa chorale.",
+              "自从搬家以来，她从未错过合唱团的一场音乐会。",
+              "ne … jamais + depuis 表自某起点至今从未发生 → 复合过去时"
             ],
             [
               "Mon oncle {k:ne} {v:fume} {k:plus} {p:depuis} trois ans.",
@@ -8153,6 +8173,11 @@
               "完成至今多久及否定中断用复合过去时"
             ],
             [
+              "{k:Voici} dix ans {k:que} ce festival existe dans notre ville.",
+              "这个艺术节在我们城市已存在十年。",
+              "Voici + 时长 + que 同样用于句首突出持续时长"
+            ],
+            [
               "{k:Depuis} le temps {k:que} j'attendais cette exposition, je ne veux pas la manquer !",
               "这场展览我盼了这么久，可不想错过！",
               "Depuis + 时长 + que 在带后续主句或感叹句中合法（读到能认）"
@@ -8176,9 +8201,19 @@
               "sa rénovation 是名词短语 → 介词 depuis"
             ],
             [
+              "Je connais ce quartier {p:depuis} longtemps, et il pleut {p:depuis} hier.",
+              "我认识这个街区很久了，而且从昨天起就一直在下雨。",
+              "depuis 可直接接时间副词（longtemps、hier）"
+            ],
+            [
               "{k:Depuis que} je fais du sport, je dors beaucoup mieux.",
               "自从开始运动以来，我睡得好多了。",
-              "后接完整从句 → 连词 depuis que"
+              "后接持续状态从句 → 连词 depuis que + 现在时"
+            ],
+            [
+              "Le quartier est plus calme {k:depuis qu'}on {v:a rendu} la rue piétonne.",
+              "自从把这条街改成步行街以来，街区安静多了。",
+              "元音前省音为 depuis qu'，从句表过去一次性起点用复合过去时"
             ],
             [
               "L'usine a fermé en 2019 ; {p:depuis}, le lieu abrite un musée.",
@@ -8217,6 +8252,11 @@
               "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement.",
               "到那时为止，她已经两周没睡好觉了。",
               "过去否定延续中断 → 愈过去时"
+            ],
+            [
+              "Quand je suis arrivé à la gare, {k:il y avait} déjà dix minutes {k:que} le train {v:était parti}.",
+              "我赶到火车站时，火车已经开走十分钟了。",
+              "过去参照框架 il y avait … que + 肯定式愈过去时表当时已先完成多久"
             ]
           ]
         },
@@ -8225,10 +8265,10 @@
           "tier": "advanced",
           "group": "参照推算与起止期限",
           "h": "参照点前后推算：plus tard / plus tôt",
-          "text": "在过去或将来叙事中，以文中另一参照点往后推通常不用 dans，改用「时长 + {k:plus tard} / {k:après}」或「{p:au bout de} + 时长」（经过……之后），注意 plus tard / plus tôt 须置时长之后。以另一参照点往前推用「时长 + {k:plus tôt} / {k:avant}」（区别于从此刻往前推的 il y a）；不接具体时长表「此前」用独立副词 {k:auparavant}。",
+          "text": "在过去或将来叙事中，以文中另一参照点往后推通常不用 dans，改用「时长 + {k:plus tard} / {k:après}」或「{p:au bout de} + 时长」（经过……之后），注意 plus tard / plus tôt 须置时长之后。以另一参照点往前推用「时长 + {k:plus tôt} / {k:avant} / {k:auparavant}」（区别于从此刻往前推的 il y a）；{k:auparavant} 既可独立使用表「此前」，也可置于时长之后（如 deux mois auparavant）。",
           "formula": [
             "往后推：时长 + {k:plus tard} / {k:après} 或 {p:au bout de} + 时长（通常不用 dans）",
-            "往前推：时长 + {k:plus tôt} / {k:avant}；无时长副词：{k:auparavant}"
+            "往前推：时长 + {k:plus tôt} / {k:avant} / {k:auparavant}；独立副词：{k:auparavant}"
           ],
           "ex": [
             [
@@ -8242,6 +8282,11 @@
               "从将来参照点往后推 → trois mois plus tard"
             ],
             [
+              "Elle a passé l'entretien le 10 mars et a reçu la réponse deux jours {k:après}.",
+              "她三月十日参加面试，两天后收到了回复。",
+              "以文中参照点往后推亦可用「时长 + après」"
+            ],
+            [
               "{p:Au bout de} dix minutes, le train {v:est reparti}.",
               "过了十分钟，火车重新开动了。",
               "叙事中经过某段时间后 → au bout de"
@@ -8249,12 +8294,17 @@
             [
               "Il a soutenu sa thèse en juin : il l'avait déposée trois mois {k:plus tôt}.",
               "他六月进行了答辩：三个月前他就提交了论文。",
-              "从过去参照点往前推 → 时长 + plus tôt / avant"
+              "从过去参照点往前推 → 时长 + plus tôt / avant / auparavant"
+            ],
+            [
+              "Il avait réservé son billet une semaine {k:avant}, comme il l'avait déjà fait un an {k:auparavant}.",
+              "他提前一周订好了票，正如一年前他做过的那样。",
+              "往前推可用「时长 + avant」或「时长 + auparavant」（auparavant 可置时长后）"
             ],
             [
               "En 2020, elle a dirigé le musée ; {k:auparavant}, elle enseignait à Lille.",
               "2020 年她主持了博物馆；在此之前，她在里尔任教。",
-              "不接时长表「此前」用独立副词 auparavant"
+              "auparavant 既可独立使用表「此前」，也可放在时长之后"
             ]
           ]
         },
@@ -8308,9 +8358,14 @@
               "强调「一到某点就」用 dès"
             ],
             [
-              "Ce contrat reste valable {p:jusqu'en} 2028.",
-              "这份合同有效期至 2028 年。",
-              "年份前用 en，终点写作 jusqu'en"
+              "Ce contrat reste valable {p:jusqu'en} 2028, et cette exposition dure {p:jusqu'en} octobre.",
+              "这份合同有效期至 2028 年，这场展览将持续至十月。",
+              "年份与月份前用 en，终点写作 jusqu'en"
+            ],
+            [
+              "Les inscriptions ouvrent {p:à partir des} vacances de printemps et courent {p:jusqu'aux} examens de juin.",
+              "报名从春假起开放，一直持续到六月考试。",
+              "遇复数定冠词 les 分别缩合为 à partir des 与 jusqu'aux"
             ],
             [
               "Le festival se déroule {p:du} 5 {p:au} 12 juillet, {p:de} dix heures {p:à} minuit, et les ateliers ont lieu {p:entre} quatorze {k:et} seize heures.",
@@ -8333,17 +8388,27 @@
             [
               "Merci de renvoyer ce formulaire {p:d'ici} vendredi soir.",
               "请在周五晚上之前寄回这份表格。",
-              "从现在算起的将来截止期限 → d'ici"
+              "从现在算起的将来截止期限 → d'ici + 时间点"
             ],
             [
-              "Hier, elle a envoyé son dossier {p:avant} midi.",
-              "昨天她中午前就把材料寄出去了。",
-              "过去语境表早于某点用 avant，不用面向将来的 d'ici"
+              "Le technicien aura réparé la chaudière {p:d'ici} trois jours.",
+              "技术人员最迟三天内就会把锅炉修好。",
+              "d'ici 也可直接接时长表「最迟在……之内」"
+            ],
+            [
+              "Hier, elle a envoyé son dossier {p:avant} midi, et demain elle rentrera {p:avant} dix-huit heures.",
+              "昨天她中午前就把材料寄出去了，明天她会在十八点前回来。",
+              "avant 通用表早于某时间点，过去和将来均可用"
             ],
             [
               "Toute réclamation doit être adressée au service client {p:sous} quarante-huit heures.",
               "任何申诉须在四十八小时内提交客服部门。",
               "正式合同与通知时限推荐用 sous + 时长"
+            ],
+            [
+              "Votre carte sera livrée {p:dans un délai de} cinq jours ouvrés.",
+              "您的卡片将在五个工作日内送达。",
+              "日常与服务通知亦常见 dans un délai de + 时长表办理时限"
             ],
             [
               "Avec la fibre, ce fichier se télécharge {p:en moins de} trente secondes.",
@@ -8413,9 +8478,9 @@
           ],
           "ex": [
             [
-              "Inquiet, il n'a pas fermé l'œil {p:de} la nuit.",
-              "他心里不安，一整夜都没合眼。",
-              "否定句 de + 时段表「整整一夜都没」（读到能认）"
+              "Inquiet, il n'a pas fermé l'œil {p:de} la nuit, et il n'a rien mangé {p:de} toute la journée.",
+              "他心里不安，一整夜都没合眼，而且一整天什么也没吃。",
+              "否定句 de + 时段（de la nuit / de toute la journée）表「整整……都没」（读到能认）"
             ],
             [
               "La banque propose d'étaler ce remboursement {p:sur} dix ans.",
@@ -8469,7 +8534,7 @@
             ],
             [
               "{p:en}",
-              "完成有终点动作的总耗时（配 mettre … à / prendre / il faut）",
+              "完成有终点动作的总耗时（配 mettre … à / pour、prendre、il faut）",
               "{p:En} combien de temps… ?",
               "Il a lu le livre {p:en} deux jours."
             ],
@@ -8673,56 +8738,61 @@
         { "match": "Le train est parti depuis dix minutes : le quai est maintenant vide.", "g": "te-depuis-present" },
         { "match": "Ma sœur a déménagé à Bordeaux depuis trois mois et elle s'y plaît déjà beaucoup.", "g": "te-depuis-present" },
         { "match": "Depuis lundi matin, j'ai lu trois romans policiers en entier.", "g": "te-depuis-present" },
-        { "match": "Depuis janvier, mon frère a publié quatre articles scientifiques au total.", "g": "te-depuis-present" },
+        { "match": "Depuis janvier, mon frère a appelé quatre fois ce service client sans obtenir de réponse.", "g": "te-depuis-present" },
         { "match": "Dans ce quartier, il y a une librairie indépendante qui a ouvert ses portes il y a deux ans.", "g": "te-ilya-dans" },
         { "match": "Dans son journal intime de 2018, elle notait qu'elle soutiendrait sa thèse dans deux mois.", "g": "te-ilya-dans" },
         { "match": "À l'oral, pour donner une estimation approximative : « Cette réparation devrait prendre dans les deux heures. »", "g": "te-ilya-dans" },
         { "match": "Pendant trois jours, le vent a soufflé sans relâche sur toute la côte.", "g": "te-pendant-duree" },
-        { "match": "Pendant toute la semaine dernière, la neige a recouvert les routes de montagne.", "g": "te-pendant-duree" },
         { "match": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud.", "g": "te-pendant-duree" },
+        { "match": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant toute l'année.", "g": "te-pendant-duree" },
         { "match": "Ne t'inquiète pas, j'en ai pendant cinq minutes pour imprimer ce dossier.", "g": "te-pour-prevu" },
         { "match": "L'agence nous loue cet appartement pour trois mois, du 1er juin au 31 août.", "g": "te-pour-prevu" },
         { "match": "Ce réglage me prendra dix minutes environ.", "g": "te-pour-prevu" },
         { "match": "Le professeur demande ce devoir pour lundi matin au plus tard.", "g": "te-pour-prevu" },
-        { "match": "La livraison du mobilier est prévue pour jeudi matin.", "g": "te-pour-prevu" },
+        { "match": "J'ai déjà réservé une table pour demain soir au restaurant du coin.", "g": "te-pour-prevu" },
+        { "match": "La conférence commence dans quinze minutes : rejoignons vite l'amphithéâtre.", "g": "te-en-accomplish" },
         { "match": "Chaque matin, Clara met trente minutes à rejoindre son bureau en métro.", "g": "te-en-accomplish" },
         { "match": "Chaque matin, Clara met vingt minutes pour aller à la gare à pied.", "g": "te-en-accomplish" },
         { "match": "Ce dossier complexe me prend deux heures chaque soir après le dîner.", "g": "te-en-accomplish" },
         { "match": "Il faut deux heures pour monter jusqu'au sommet du massif.", "g": "te-en-accomplish" },
         { "match": "— En combien de temps avez-vous repeint tout le salon ? — En une seule journée.", "g": "te-en-accomplish" },
-        { "match": "Depuis son déménagement en 2021, Claire n'habite plus à Lyon : elle vit désormais à Nantes.", "g": "te-depuis-neg-pc" },
+        { "match": "Depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation.", "g": "te-depuis-neg-pc" },
         { "match": "Depuis sa retraite en 2022, mon père ne travaille plus le week-end : il jardine maintenant.", "g": "te-depuis-neg-pc" },
-        { "match": "Je n'ai pas revu mes cousins pendant leur départ à Montréal en 2022.", "g": "te-depuis-neg-pc" },
-        { "match": "Voilà trois semaines que le chantier bloque cette avenue.", "g": "te-ca-fait-voila-que" },
+        { "match": "Je n'ai pas revu mes cousins pendant leur départ pour Montréal en 2022.", "g": "te-depuis-neg-pc" },
+        { "match": "Dans une lettre officielle adressée au maire : « Cela fait maintenant cinq ans que notre association entretient ce jardin partagé. »", "g": "te-ca-fait-voila-que" },
         { "match": "Voilà dix ans que cette librairie organise des lectures chaque jeudi.", "g": "te-ca-fait-voila-que" },
         { "match": "Ça fait déjà cinq ans que nous n'avons pas revu nos amis de lycée.", "g": "te-ca-fait-voila-que" },
         { "match": "Il a quitté Marseille il y a deux ans.", "g": "te-ca-fait-voila-que" },
         { "match": "Depuis deux heures qu'elle attend son tour à la mairie, elle commence à perdre patience !", "g": "te-ca-fait-voila-que" },
-        { "match": "L'usine a fermé ses portes en 2019 ; depuis, le bâtiment abrite un centre culturel.", "g": "te-depuis-que" },
+        { "match": "Je connais cette libraire depuis longtemps, bien avant son déménagement rue Victor-Hugo.", "g": "te-depuis-que" },
         { "match": "Marc a obtenu sa mutation en 2023 ; depuis, il travaille dans notre agence de Nantes.", "g": "te-depuis-que" },
         { "match": "Dans un récit historique : « La charte fut signée en 1848 ; depuis lors, la commune célèbre cet anniversaire chaque été. »", "g": "te-depuis-que" },
-        { "match": "Quand la panne d'électricité est survenue, nous travaillions sur ce rapport depuis deux heures.", "g": "te-depuis-imparfait" },
+        { "match": "Quand le rideau s'est enfin levé, il y avait déjà vingt minutes que le public attendait dans le silence.", "g": "te-depuis-imparfait" },
+        { "match": "Lorsque nous sommes arrivés à la gare, il y avait déjà vingt minutes que le dernier train était parti.", "g": "te-depuis-imparfait" },
         { "match": "Lorsque le train est enfin entré en gare, les voyageurs attendaient sur le quai depuis quarante minutes.", "g": "te-depuis-imparfait" },
         { "match": "Quand l'orage a éclaté hier soir, nous avons marché dans la montagne depuis trois heures.", "g": "te-depuis-imparfait" },
         { "match": "Lorsque je l'ai croisé en 2021, cela faisait cinq ans que je ne l'avais pas vu.", "g": "te-depuis-imparfait" },
         { "match": "Quand l'averse a commencé, nous attendions le bus depuis vingt minutes.", "g": "te-depuis-imparfait" },
         { "match": "Nous avons frappé à la porte ; au bout de quelques instants, le gardien est venu ouvrir.", "g": "te-ref-plus-tard" },
-        { "match": "Paul a soutenu sa thèse en juin 2023 : il avait déposé son manuscrit trois mois plus tôt.", "g": "te-ref-plus-tard" },
         { "match": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois plus tôt.", "g": "te-ref-plus-tard" },
         { "match": "Le musée a rouvert en avril après avoir lancé les travaux plus tôt six mois.", "g": "te-ref-plus-tard" },
         { "match": "En 2020, Claire a pris la direction du musée ; auparavant, elle avait dirigé une galerie à Lille.", "g": "te-ref-plus-tard" },
         { "match": "Le règlement vient d'être voté : dès à présent, le tri sélectif s'applique dans tous les bureaux.", "g": "te-desormais-dorenavant" },
         { "match": "Désormais, la médiathèque ouvre aussi le dimanche matin.", "g": "te-desormais-dorenavant" },
         { "match": "À partir du 1er septembre prochain, la bibliothèque ouvrira à huit heures.", "g": "te-a-partir-durant" },
+        { "match": "Le nouveau tarif réduit s'appliquera à partir des vacances d'été.", "g": "te-a-partir-durant" },
         { "match": "Pour éviter les embouteillages, nous prendrons la route dès l'aube demain matin.", "g": "te-a-partir-durant" },
         { "match": "L'exposition consacrée aux impressionnistes reste ouverte jusqu'au 30 novembre.", "g": "te-a-partir-durant" },
         { "match": "Le contrat de location est valable jusqu'à 2028, avec possibilité de renouvellement.", "g": "te-a-partir-durant" },
+        { "match": "La piscine municipale reste ouverte chaque soir jusqu'à les fêtes de fin d'année.", "g": "te-a-partir-durant" },
+        { "match": "Cette exposition temporaire est prolongée jusqu'en octobre au musée des Beaux-Arts.", "g": "te-a-partir-durant" },
         { "match": "Les inscriptions sont ouvertes du 5 au 20 juin, de neuf heures à midi.", "g": "te-a-partir-durant" },
         { "match": "La livraison du colis est prévue entre quatorze et seize heures, et le guichet ouvre de neuf heures à midi.", "g": "te-a-partir-durant" },
         { "match": "Nous devons envoyer le dossier complet d'ici vendredi soir : il reste trois jours.", "g": "te-deadline-dici-sous" },
+        { "match": "Le chantier touche à sa fin : les clés seront remises aux habitants d'ici trois jours au plus tard.", "g": "te-deadline-dici-sous" },
         { "match": "Hier, elle a envoyé son mémoire avant midi, deux heures plus tôt que prévu.", "g": "te-deadline-dici-sous" },
-        { "match": "Dans un avis administratif : « Toute réclamation doit être transmise sous quarante-huit heures. »", "g": "te-deadline-dici-sous" },
         { "match": "Conformément au contrat, le service après-vente répond à toute demande sous huit jours.", "g": "te-deadline-dici-sous" },
+        { "match": "Après validation de votre dossier, l'attestation est envoyée dans un délai de dix jours ouvrés.", "g": "te-deadline-dici-sous" },
         { "match": "Avec ce nouveau four, la pizza cuit en moins de dix minutes.", "g": "te-deadline-dici-sous" },
         { "match": "Dans un rapport officiel : « Les chercheurs ont observé ce glacier durant trois décennies consécutives. »", "g": "te-durant-au-cours" },
         { "match": "Dans un texte littéraire : « Cet artisan a travaillé le bois des années durant dans son atelier familial. »", "g": "te-durant-au-cours" },

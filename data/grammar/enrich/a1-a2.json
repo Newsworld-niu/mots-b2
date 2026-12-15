@@ -19619,9 +19619,9 @@
           ],
           "ex": [
             [
-              "Il y a trois cent{a:s} élèves dans cette école.",
-              "这所学校有三百名学生。",
-              "cent 被乘且位于数字末尾 → 加 s"
+              "Il y a trois cent{a:s} élèves dans cette école, et mon grand-père fête ses quatre-vingt{a:s} ans.",
+              "这所学校有三百名学生，我爷爷庆祝八十大寿。",
+              "cent 与 vingt 被乘且位于数字末尾 → 加 s"
             ],
             [
               "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
@@ -19629,9 +19629,9 @@
               "vingt 后有数字不加 s；mille 作数词不变形"
             ],
             [
-              "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros.",
-              "这个项目耗资两亿欧元，每张票一百欧元。",
-              "million 前 cent 照常加 s；单独 cent 不加 s"
+              "Ce projet coûte deux cent{a:s} millions d'euros, le budget atteint quatre-vingt{a:s} milliards et chaque billet coûte cent euros.",
+              "这个项目耗资两亿欧元，预算达到八百亿，每张票一百欧元。",
+              "million / milliard 前 cent 与 vingt 照常加 s；单独 cent 不加 s"
             ],
             [
               "Le voilier navigue à trois mille{a:s} marins, et ce traité date de l'an {a:mil}.",
@@ -19662,14 +19662,29 @@
               "71 用 et；91 不用 et"
             ],
             [
-              "Ce dossier compte vingt {k:et} {a:une} pages numérotées.",
-              "这份档案共有二十一页编号页。",
-              "阴性名词 pages 前末位用 une"
+              "Le mois de juillet compte trente {k:et} un jours, l'immeuble a quarante {k:et} un étages et la salle cinquante {k:et} un rangs.",
+              "七月有三十一天，这栋楼有四十一层，大厅有五十一排。",
+              "31、41、51 同样用 et 连接"
+            ],
+            [
+              "Le théâtre offre soixante {k:et} un sièges au balcon et quatre-vingt-un fauteuils au parterre.",
+              "剧场楼座有六十一个座位，正厅有八十一个扶手椅。",
+              "61 用 et（soixante et un），81 不用 et（quatre-vingt-un）"
+            ],
+            [
+              "Ce dossier compte vingt {k:et} {a:une} pages numérotées, et ce recueil trente {k:et} {a:une} lettres.",
+              "这份档案共有二十一页编号页，这本集子收有三十一封信。",
+              "阴性名词 pages / lettres 前末位用 une"
             ],
             [
               "Cette encyclopédie compte vingt et un mille pages.",
               "这部百科全书共有两万一千页。",
-              "mille 前传统保持 un，现代亦见 une（读到能认）"
+              "mille 前传统保持 un（读到能认）"
+            ],
+            [
+              "Dans l'usage actuel, on lit aussi : « Cette collection réunit vingt et {a:une} mille photographies. »",
+              "在现代用法中也能读到：「这套藏品收有两万一千张照片。」",
+              "mille 前修饰阴性名词时，现代亦可见 vingt et une mille（读到能认）"
             ]
           ]
         },
@@ -19685,9 +19700,9 @@
           ],
           "ex": [
             [
-              "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai.",
-              "劳动节在五月一日，我的生日在五月二日。",
-              "1 号用 premier，2 号起用基数词"
+              "La fête du Travail a lieu {a:le} premier mai, le salon ouvre {a:le} 1er juin, et mon anniversaire tombe {a:le} deux mai.",
+              "劳动节在五月一日，展会六月一日开幕，我的生日在五月二日。",
+              "1 号用 premier 或缩写 1er，2 号起用基数词"
             ],
             [
               "Les cérémonies ont lieu {a:le} huit mai et {a:le} onze novembre.",
@@ -19723,14 +19738,29 @@
               "单独月份用 en；月底用 fin + 月份"
             ],
             [
+              "Le stage commence début mars, s'interrompt {k:mi-avril} et se conclut {p:au} mois de juin.",
+              "实习三月初开始，四月中旬暂停，六月份结束。",
+              "月初 début、月中 mi-、月底 fin 直连月份；au mois de 亦表在某月"
+            ],
+            [
               "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts.",
               "春天常下雨；冬天白天很短。",
               "printemps 用 au；通用冬季推荐用 en"
             ],
             [
+              "Les touristes affluent {p:en} été et les feuilles tombent {p:en} automne.",
+              "夏天游客云集，秋天树叶飘落。",
+              "通用夏季与秋季推荐用 en（en été / en automne）"
+            ],
+            [
               "La nouvelle saison culturelle démarre {p:à} l'automne prochain.",
               "新的文化季将于今年秋天拉开帷幕。",
               "强调季节时间节点时 à l'automne 规范成立"
+            ],
+            [
+              "Les travaux reprendront {p:à} l'été prochain et s'achèveront {p:à} l'hiver suivant.",
+              "工程将于明年夏天重启，并在次年冬天完工。",
+              "强调具体季节时间节点时，à l'été 与 à l'hiver 同样规范成立"
             ],
             [
               "Ce pont a été inauguré {p:en} 1998, et ce groupe est né {p:dans} les années 1980.",
@@ -19756,9 +19786,9 @@
               "报时用 il est，在几点用 à，过一刻用 et quart"
             ],
             [
-              "Rendez-vous {p:à} dix heures {k:moins le quart}, et nous déjeunons {p:à} midi.",
-              "差一刻十点见，我们中午十二点吃午饭。",
-              "差一刻用 moins le quart，midi 不加 heures"
+              "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le train part {p:à} trois heures {k:et demie}, avant minuit.",
+              "差一刻十点见，我们中午十二点吃午饭，火车三点半发车，在午夜前到达。",
+              "差一刻用 moins le quart，半点用 et demie，midi / minuit 不加 heures"
             ],
             [
               "La pièce commence {p:à} vingt heures et {v:dure} deux heures.",
@@ -19784,9 +19814,9 @@
           ],
           "ex": [
             [
-              "La ville compte deux million{a:s} {p:d'}habitants.",
-              "这座城市有两百万居民。",
-              "million 是名词：复数加 s，直连名词加 d'"
+              "La ville compte deux million{a:s} {p:d'}habitants, et ce budget atteint trois milliard{a:s} {p:d'}euros.",
+              "这座城市有两百万居民，这项预算达到三十亿欧元。",
+              "million 与 milliard 是名词：≥ 2 加 s，直连名词加 de / d'"
             ],
             [
               "Cette ligne transporte 1,5 million {p:de} voyageurs par jour.",
@@ -19822,9 +19852,19 @@
               "阴性「第一」缩写为 1re，「第二」规范缩写为 2e"
             ],
             [
+              "Le coureur a fini 1er l'an dernier, 2e en avril et 3e à la quatrième étape.",
+              "这位选手去年拿了第一，四月拿了第二，在第四赛段获得第三。",
+              "规范缩写为 1er / 1re、2e、3e；quatre 去 -e 加 -ième 为 quatrième"
+            ],
+            [
               "Il a remporté la {a:seconde} manche, puis fini vingt-{a:deuxième} au classement général.",
               "他赢下两盘中的第二盘，总排名第二十二。",
               "两者中更自然用 seconde；复合序数须用 deuxième"
+            ],
+            [
+              "Cette série comporte quatre tomes : j'en suis déjà au {a:deuxième} volume.",
+              "这套丛书共有四卷：我目前已读至第二卷。",
+              "三者及以上通常更自然用 deuxième（日常亦可与 second 互换）"
             ]
           ]
         },
@@ -19852,6 +19892,11 @@
               "Ce monument a été inauguré en l'an mille neuf cent.",
               "这座纪念碑落成于一九零零年。",
               "年份作序数 → cent 不加 s"
+            ],
+            [
+              "Pour rejoindre le port, prenez le bus de la ligne quatre-vingt.",
+              "去港口请乘坐八十路公交车。",
+              "路线编号作序数 → quatre-vingt 不加 s"
             ]
           ]
         },
@@ -19867,9 +19912,9 @@
           ],
           "ex": [
             [
-              "Nous vivons {p:au} XXIe siècle.",
-              "我们生活在 21 世纪。",
-              "世纪前用 au，不用 en"
+              "Nous vivons {p:au} XXIe siècle, mais ce théâtre romain a été bâti {p:au} Ier siècle.",
+              "我们生活在 21 世纪，而这座罗马剧场建于公元 1 世纪。",
+              "世纪前用 au，1 世纪写作 Ier siècle"
             ],
             [
               "L'imprimerie moderne s'est développée en Europe {p:au} XVe siècle.",
@@ -19941,6 +19986,11 @@
               "Il se lève {p:à} six heures {p:du} matin et rentre {p:à} huit heures {p:du} soir.",
               "他早上六点起床，晚上八点回家。",
               "12 小时制加 du matin / du soir 区分早晚"
+            ],
+            [
+              "Son rendez-vous est fixé {p:à} trois heures {p:de} l'après-midi.",
+              "他的预约定在下午三点。",
+              "12 小时制表示下午在钟点后加 de l'après-midi"
             ]
           ]
         },
@@ -19966,9 +20016,19 @@
               "précises 与阴性复数 heures 配合"
             ],
             [
+              "À l'oral, on dit aussi : « Le train est parti à huit heures {k:pile} ! »",
+              "口语里也会说：「火车八点整准时发车了！」",
+              "口语表整点用不变词 pile（不加复数 s）"
+            ],
+            [
               "Nos amis arriveront {p:vers} dix-neuf heures.",
               "我们的朋友大约十九点到达。",
               "约略钟点用 vers + 钟点"
+            ],
+            [
+              "Le concert devrait se terminer {p:aux alentours de} vingt-deux heures.",
+              "音乐会预计在二十二点左右结束。",
+              "约略钟点亦可用 aux alentours de + 钟点"
             ]
           ]
         },
@@ -19984,9 +20044,9 @@
           ],
           "ex": [
             [
-              "Je vais à la piscine deux fois {p:par} semaine.",
-              "我每周去两次游泳池。",
-              "常态频率用 fois par + 无冠词单数名词"
+              "Je vais à la piscine deux fois {p:par} semaine et je rends visite à mes cousins deux fois {p:par} an.",
+              "我每周去两次游泳池，每年去看望表亲两次。",
+              "常态频率用 fois par + 无冠词单数名词（年常用短形 an）"
             ],
             [
               "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
@@ -19994,14 +20054,19 @@
               "规范写法带数字间隔用 tous les / toutes les"
             ],
             [
+              "Elle relit ses notes {a:chaque} soir avant de se coucher.",
+              "她每天晚上睡前都会重温笔记。",
+              "chaque 规范接单数名词（chaque soir、chaque matin）"
+            ],
+            [
               "Cette infirmière travaille {k:un jour sur deux}.",
               "这位护士每隔一天上班一次。",
               "un jour sur deux 与 tous les deux jours 等价"
             ],
             [
-              "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine.",
-              "这一周我坐了三次火车，而从前火车每周只经过一趟。",
-              "单个时间窗内计数可用 en une semaine；传统 une fois la semaine 读到能认"
+              "En juillet, j'ai pris le train trois fois {p:en} une semaine, alors que ce journal ancien ne paraissait qu'une fois la semaine ou une fois l'an.",
+              "七月里我一周之内坐了三次火车，而那份旧报刊每周或每年才出一期。",
+              "单个时间窗内计数可用 en une semaine；传统书面 une fois la semaine / une fois l'an 读到能认"
             ]
           ]
         },
@@ -20022,14 +20087,14 @@
               "习惯在早上直接用 le matin，不加 dans"
             ],
             [
-              "Sophie fait ses courses {a:le} samedi matin, mais ce soir nous restons chez nous.",
-              "索菲每周六上午采购，但今晚我们待在家里。",
-              "每周习惯用 le；当日今晚用 ce soir"
+              "Sophie fait ses courses {a:le} samedi matin, mais ce matin je reste chez moi et ce soir nous sortons.",
+              "索菲每周六上午采购，但今早我待在家里，今晚我们出门。",
+              "每周习惯用 le；当日用 ce matin / ce soir"
             ],
             [
-              "Le technicien passe {p:en} matinée, et nous passons toute la {a:soirée} ensemble.",
-              "技术人员上午时段上门，我们整个晚上一起度过。",
-              "时段内与持续活动用 -ée 阴性长形"
+              "Le technicien passe {p:en} matinée, le colis arrive {p:en} soirée et nous passons toute la {a:soirée} ensemble.",
+              "技术人员上午时段上门，包裹傍晚时段送到，我们整个晚上一起度过。",
+              "时段内与持续活动用 -ée 阴性长形（en matinée / en soirée / toute la soirée）"
             ]
           ]
         },
@@ -20049,9 +20114,9 @@
               "1990 正字法允许 et 两侧加连字符（读到能认）"
             ],
             [
-              "Le billet coûte trois-cent-cinquante euros.",
-              "这张票售价三百五十欧元。",
-              "1990 全连字符写法，cent 后有数字仍不加 s（读到能认）"
+              "Le billet coûte trois-cent-cinquante euros, et la collecte atteint quatre-mille euros.",
+              "这张票售价三百五十欧元，募款达到四千欧元。",
+              "1990 全连字符写法，cent 后有数字不加 s，mille 不变形（读到能认）"
             ],
             [
               "Dans les exemples de l'OQLF, on trouve deux-millions-sept-cent-mille euros.",
@@ -20094,7 +20159,7 @@
           "h": "传统周期：huit jours / quinzaine",
           "text": "法语传统按首尾计天，常用 {k:huit jours} 指「一周」（dans huit jours 一周后），用 {k:quinze jours} 或 {k:une quinzaine} (de jours) 指「两周 / 约半个月」。从某天起算一周后惯用 {k:lundi en huit}、{k:d'aujourd'hui en huit}（两周后用 en quinze）。日常与书面常见，读到能认。",
           "formula": [
-            "{k:huit jours} = 一周；{k:quinze jours} / {k:une quinzaine} = 两周；{k:lundi en huit} = 下周一"
+            "{k:huit jours} = 一周；{k:quinze jours} / {k:une quinzaine} = 两周；{k:lundi en huit} = 从该周一再过一周"
           ],
           "ex": [
             [
@@ -20103,9 +20168,9 @@
               "huit jours 惯指一周（读到能认）"
             ],
             [
-              "Nous partons en vacances pour {k:une quinzaine} de jours.",
-              "我们出去度大约两周的假。",
-              "une quinzaine de jours 惯指两周（读到能认）"
+              "Nous partons en vacances pour {k:quinze jours}, soit {k:une quinzaine} de jours.",
+              "我们出去度两周假，也就是大约半个月。",
+              "quinze jours 与 une quinzaine de jours 惯指两周（读到能认）"
             ],
             [
               "On se retrouve {k:lundi en huit}, soit {k:d'aujourd'hui en huit}.",
@@ -20413,31 +20478,34 @@
         { "match": "Dans un ouvrage d'histoire : « L'armistice fut signé en mil neuf cent dix-huit. »", "g": "nt-vingt-cent-mille" },
         { "match": "Ce dossier administratif comporte vingt et une pages numérotées.", "g": "nt-et-un-hyphens" },
         { "match": "Le recueil rassemble trente et une lettres échangées entre deux sœurs.", "g": "nt-et-un-hyphens" },
+        { "match": "Cette petite bibliothèque municipale prête soixante et un ouvrages rares.", "g": "nt-et-un-hyphens" },
         { "match": "Cette encyclopédie rassemble vingt et un mille pages illustrées.", "g": "nt-et-un-hyphens" },
+        { "match": "Dans l'usage contemporain, on rencontre aussi : « Cette médiathèque conserve vingt et une mille brochures illustrées. »", "g": "nt-et-un-hyphens" },
         { "match": "La cérémonie commémorative a lieu le onze novembre devant le monument.", "g": "nt-date-weekday" },
         { "match": "La victoire de 1945 est célébrée l'huit mai chaque année.", "g": "nt-date-weekday" },
-        { "match": "Notre assemblée générale extraordinaire se tiendra le vendredi 14 mars à 18 heures.", "g": "nt-date-weekday" },
         { "match": "Le salon du livre ouvrira ses portes le lundi 3 juin à dix heures.", "g": "nt-date-weekday" },
+        { "match": "Les résultats d'admission seront publiés mi-juin sur le site de l'université.", "g": "nt-month-year-season" },
         { "match": "Ce groupe de rock est devenu célèbre dans les années 1980.", "g": "nt-month-year-season" },
         { "match": "La musique électronique s'est popularisée en les années quatre-vingt.", "g": "nt-month-year-season" },
         { "match": "La nouvelle exposition du musée ouvrira ses portes à l'automne prochain.", "g": "nt-month-year-season" },
-        { "match": "La représentation théâtrale dure deux heures, avec un entracte de quinze minutes.", "g": "nt-clock-basic" },
+        { "match": "Le festival d'art contemporain aura lieu à l'été prochain et à l'hiver suivant dans deux musées partenaires.", "g": "nt-month-year-season" },
         { "match": "Ce film documentaire dure à deux heures sans interruption.", "g": "nt-clock-basic" },
         { "match": "À l'oral, pour indiquer 7 h 45, on entend parfois : « Il est huit heures moins un quart. »", "g": "nt-clock-basic" },
         { "match": "À l'oral familier, un collègue regarde sa montre et lance : « Dépêche-toi, c'est midi ! »", "g": "nt-clock-basic" },
         { "match": "Cette ligne de métro transporte 1,5 million de passagers chaque jour.", "g": "nt-million-milliard" },
-        { "match": "Le budget annuel de la commune atteint deux millions cinq cent mille euros.", "g": "nt-million-milliard" },
         { "match": "Cette métropole recense trois millions deux cent mille d'habitants.", "g": "nt-million-milliard" },
         { "match": "Mon bureau se trouve au cinquième étage, juste en face de l'ascenseur.", "g": "nt-ordinal-and-num-order" },
         { "match": "Nous habitons dans le neuvième arrondissement de Paris.", "g": "nt-ordinal-and-num-order" },
         { "match": "Elle a remporté la quatrième étape du tour cycliste.", "g": "nt-ordinal-and-num-order" },
         { "match": "C'est la 1er fois que je visite le château de Chambord.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Selon les conventions typographiques françaises, les rangs suivants après 1er s'abrègent 2e et 3e.", "g": "nt-ordinal-and-num-order" },
         { "match": "Ce cycliste a franchi la ligne en vingt-deuxième position.", "g": "nt-ordinal-and-num-order" },
         { "match": "Le tournoi se joue en deux manches : il a remporté la première manche et perdu la seconde.", "g": "nt-ordinal-and-num-order" },
-        { "match": "Pour retrouver cette citation, ouvrez votre manuel à la page quatre-vingt.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Cette trilogie compte trois romans : le deuxième tome se déroule entièrement à Marseille.", "g": "nt-ordinal-and-num-order" },
+        { "match": "L'Exposition universelle de Paris a ouvert ses portes en l'an mille neuf cent.", "g": "nt-num-as-ordinal-invar" },
         { "match": "Veuillez consulter le tableau figurant à la page deux cents du rapport.", "g": "nt-num-as-ordinal-invar" },
         { "match": "Le secrétariat est installé au numéro deux cent de l'avenue Pasteur.", "g": "nt-num-as-ordinal-invar" },
-        { "match": "Ouvrez le livre à la page 80.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Prenez la ligne 80 pour aller au port.", "g": "nt-num-as-ordinal-invar" },
         { "match": "Ces vestiges romains datent du Ier siècle de notre ère.", "g": "nt-century-roman" },
         { "match": "La Révolution française a profondément transformé l'Europe en XVIIIe siècle.", "g": "nt-century-roman" },
         { "match": "Fondée au VIe siècle av. J.-C., la ville de Marseille est la plus ancienne cité de France.", "g": "nt-century-roman" },
@@ -20448,26 +20516,29 @@
         { "match": "Le vol pour Toulouse décolle à dix-huit heures trente.", "g": "nt-24h-clock" },
         { "match": "Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente.", "g": "nt-24h-clock" },
         { "match": "En 12 heures, pour préciser 20 h 00 sans ambiguïté, on dit « huit heures du soir ».", "g": "nt-24h-clock" },
-        { "match": "Le concert commence à 20 h 30.", "g": "nt-24h-clock" },
-        { "match": "Je ne connais pas l'heure exacte, mais nos invités arriveront vers dix-neuf heures.", "g": "nt-punctual-approx-time" },
+        { "match": "En 12 heures, pour préciser 6 h 00 sans ambiguïté, on dit « six heures du matin ».", "g": "nt-24h-clock" },
+        { "match": "En 12 heures, pour préciser 15 h 00 sans ambiguïté, on dit « trois heures de l'après-midi ».", "g": "nt-24h-clock" },
+        { "match": "La réunion plénière s'achèvera aux alentours de dix-huit heures selon l'ordre du jour.", "g": "nt-punctual-approx-time" },
         { "match": "Le débat se terminera vers vingt et une heures, selon la durée des questions.", "g": "nt-punctual-approx-time" },
         { "match": "La cérémonie officielle débute à dix heures précises : arrivez un peu avant.", "g": "nt-punctual-approx-time" },
+        { "match": "Dans une conversation quotidienne : « Ne tarde pas, le film démarre à vingt heures pile. »", "g": "nt-punctual-approx-time" },
         { "match": "Cette semaine a été chargée : j'ai pris le train trois fois en une semaine, alors que d'habitude je ne voyage pas.", "g": "nt-frequency-tous-par" },
+        { "match": "Pour progresser régulièrement, elle lit un article de presse chaque matin.", "g": "nt-frequency-tous-par" },
         { "match": "Cette infirmière travaille un jour sur deux, en alternance avec sa collègue.", "g": "nt-frequency-tous-par" },
         { "match": "Dans un récit traditionnel : « Autrefois, le facteur ne passait dans ce hameau qu'une fois la semaine. »", "g": "nt-frequency-tous-par" },
+        { "match": "Dans un texte littéraire : « Cette cloche ancienne ne sonnait qu'une fois l'an, la nuit de Noël. »", "g": "nt-frequency-tous-par" },
         { "match": "D'habitude je pars tôt, mais ce matin je travaille depuis la maison.", "g": "nt-time-of-day" },
         { "match": "Comme il pleut dehors, nous avons passé toute la soirée à jouer aux cartes au salon.", "g": "nt-time-of-day" },
         { "match": "Le technicien passera en matinée, entre neuf heures et midi.", "g": "nt-time-of-day" },
         { "match": "Selon les rectifications orthographiques de 1990, le nombre 350 peut aussi s'écrire trois-cent-cinquante.", "g": "nt-1990-hyphens" },
-        { "match": "Selon les rectifications de 1990, le nombre 4 200 peut s'écrire quatre-mille-deux-cents.", "g": "nt-1990-hyphens" },
-        { "match": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille vingt-et-un-mille visiteurs par mois. »", "g": "nt-1990-hyphens" },
+        { "match": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille quatre-mille-vingt-et-un visiteurs par mois. »", "g": "nt-1990-hyphens" },
         { "match": "Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille.", "g": "nt-1990-hyphens" },
         { "match": "En Belgique et en Suisse romande, le nombre 70 se dit couramment septante.", "g": "nt-francophone-numbers" },
         { "match": "Dans plusieurs cantons de Suisse romande, le nombre 80 se dit huitante.", "g": "nt-francophone-numbers" },
         { "match": "À Genève comme à Bruxelles, le nombre 90 correspond à nonante.", "g": "nt-francophone-numbers" },
-        { "match": "À Bruxelles, la boulangère rend la monnaie et annonce : « Cela fait septante-cinq centimes. »", "g": "nt-francophone-numbers" },
         { "match": "Un médecin dit à son patient : « Revenez me voir dans huit jours », ce qui signifie dans une semaine.", "g": "nt-calendar-idioms" },
         { "match": "Lorsque l'agence annonce un délai d'« une quinzaine de jours », il s'agit d'environ deux semaines.", "g": "nt-calendar-idioms" },
+        { "match": "L'artisan nous a prévenus : « Les travaux dureront quinze jours », c'est-à-dire deux semaines.", "g": "nt-calendar-idioms" },
         { "match": "Si nous sommes lundi et qu'on vous donne rendez-vous « lundi en huit », la rencontre aura lieu lundi prochain.", "g": "nt-calendar-idioms" },
         { "match": "Nous nous reverrons d'aujourd'hui en huit, à la même heure dans cette salle.", "g": "nt-calendar-idioms" }
       ]

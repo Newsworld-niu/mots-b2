@@ -189,5 +189,7 @@
   {"text":"Le dernier métro passe à minuit et demie.","rule":"DEMI","match":"demie","offset":35,"why":"minuit et demi 推荐阳性写法，阴性变体 minuit et demie 历史上与现代均可见，按 8c 裁决 D-N02 两套均接受。"},
   {"text":"Le musée ferme ses portes à midi et demie le samedi.","rule":"DEMI","match":"demie","offset":36,"why":"midi et demi 推荐阳性写法，阴性变体 midi et demie 历史上与现代均可见，按 8c 裁决 D-N02 两套均接受。"},
   {"text":"Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente.","rule":"ACCORD_SUJET_VERBE","match":"lit","offset":39,"why":"主语为时刻表达 0 h 30（单数整体「这个时刻读作……」），动词 se lit 用第三人称单数，LT 误将数字 30 当复数主语。"},
-  {"text":"Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille.","rule":"FR_SPELLING_RULE","match":"OQLF","offset":23,"why":"OQLF 为魁北克法语办公室（Office québécois de la langue française）标准简称，LT 词典未收录。"}
+  {"text":"Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille.","rule":"FR_SPELLING_RULE","match":"OQLF","offset":23,"why":"OQLF 为魁北克法语办公室（Office québécois de la langue française）标准简称，LT 词典未收录。"},
+  {"text":"L'Exposition universelle de Paris a ouvert ses portes en l'an mille neuf cent.","rule":"CENT","match":"cent","offset":73,"why":"l'an mille neuf cent 中数词表示年份序数，cent 不加复数 s（OQLF 21532 / Le Bon Usage）。"},
+  {"text":"Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille quatre-mille-vingt-et-un visiteurs par mois. »","rule":"D_N","match":"un visiteurs","offset":106,"why":"quatre-mille-vingt-et-un 为 1990 正字法全连字符复合数词（4021），修饰复数名词 visiteurs 完全合法，LT 误将末尾 -un 拆成单数不定冠词。"}
 ]

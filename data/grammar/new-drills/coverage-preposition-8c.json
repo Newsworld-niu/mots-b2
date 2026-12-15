@@ -15,10 +15,10 @@
       {
         "k": "t",
         "s": "— [Depuis combien de temps] travailles-tu dans ce laboratoire ? — Depuis trois ans.",
-        "a": [],
+        "a": ["Depuis combien d'années"],
         "h": "询问从过去持续至今有多久（4 个词）",
         "z": "——你在这家实验室工作多久了？——三年了。",
-        "y": "答句给出持续至今的时长（Depuis trois ans）→ 提问用 Depuis combien de temps",
+        "y": "答句给出持续至今的时长（Depuis trois ans）→ 提问常用 Depuis combien de temps（针对答句中的 ans，Depuis combien d'années 亦合乎语境）",
         "g": "te-depuis-present"
       },
       {
@@ -55,11 +55,11 @@
       },
       {
         "k": "t",
-        "s": "Depuis janvier, mon frère [a publié] quatre articles scientifiques au total.",
+        "s": "Depuis janvier, mon frère [a appelé] quatre fois ce service client sans obtenir de réponse.",
         "a": [],
-        "h": "publier（今年一月以来的累计完成量）",
-        "z": "从一月起至今，我哥哥总共发表了四篇学术论文。",
-        "y": "强调从起点（Depuis janvier）至今的累计完成量（quatre articles au total）→ 复合过去时 a publié",
+        "h": "appeler（今年一月以来已累计拨打的次数）",
+        "z": "从一月起至今，我哥哥已经给这家客服打了四次电话，却没收到答复。",
+        "y": "强调从起点（Depuis janvier）至今的重复次数（quatre fois）→ 复合过去时 a appelé",
         "g": "te-depuis-present"
       },
       {
@@ -104,22 +104,25 @@
         "g": "te-pendant-duree"
       },
       {
-        "k": "f",
-        "s": "{Pendant toute la semaine dernière}, la neige a recouvert les routes de montagne.",
-        "r": [],
-        "z": "上周一整周，积雪覆盖了山区公路。",
-        "y": "持续时长置于句首并强调整段期间（toute la semaine dernière）时推荐保留 Pendant，原句正确",
+        "s": "Hier, il a plu sans arrêt pendant [toute la journée], alors nous sommes restés au chaud.",
+        "z": "昨天雨一整天下个不停，所以我们待在暖和的屋里。",
+        "x": [
+          ["toute la jour", "句首 Hier, il a plu sans arrêt pendant 强调整天降雨过程，且 jour 为阳性短形不能配阴性 toute la，须用 toute la journée"],
+          ["tous les jours", "句首 Hier 指昨天这一天，不是每天的常态习惯，不能用 tous les jours"],
+          ["chaque jour", "句首 Hier 指昨天这一天的降雨过程，不是每天的习惯，不能用 chaque jour"]
+        ],
+        "y": "强调整段持续过程并带 toute la 时多用阴性长形 toute la journée（与 mots-confondus 衔接）",
         "g": "te-pendant-duree"
       },
       {
-        "s": "Hier, il a plu sans arrêt pendant toute la [journée], alors nous sommes restés au chaud.",
-        "z": "昨天雨一整天下个不停，所以我们待在暖和的屋里。",
+        "s": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant [toute l'année].",
+        "z": "在里昂生活五年之后，她整整一年都在备考这场选拔。",
         "x": [
-          ["jour", "前面有阴性限定词 toute la 且强调整段下雨过程，不能用阳性计数短形 jour"],
-          ["an", "前面有阴性限定词 toute la 且句首是 Hier，不能用阳性名词 an"],
-          ["matin", "前面有阴性限定词 toute la，不能用阳性短形 matin"]
+          ["tout l'an", "本句 elle a préparé son concours pendant ___ 强调整年备考过程，现代法语用阴性长形 toute l'année，不说 *tout l'an"],
+          ["tous les ans", "介词 pendant 后接完整持续时段 toute l'année，不接表频率的 tous les ans"],
+          ["toute l'an", "本句 elle a préparé son concours pendant ___ 中 an 为阳性短形，不能配阴性 toute，须用 toute l'année"]
         ],
-        "y": "带 toute la 强调整段持续过程时用阴性长形 journée（与 mots-confondus 衔接）",
+        "y": "纯计数常用短形 cinq ans，强调整年持续过程带 toute l' 用阴性长形 toute l'année",
         "g": "te-pendant-duree"
       },
       {
@@ -144,10 +147,11 @@
         "h": "用固定短语 J'en ai … 改写（保留「大约十分钟」的意思与 environ）",
         "a": [
           "J'en ai pour dix minutes environ.",
-          "J'en ai pour environ dix minutes."
+          "J'en ai pour environ dix minutes.",
+          "J'en ai environ pour dix minutes."
         ],
         "z": "我大约需要十分钟调好这个设置。",
-        "y": "表达预计花费多久可用固定短语 en avoir pour + 时长 → J'en ai pour dix minutes environ.",
+        "y": "表达预计花费多久可用固定短语 en avoir pour + 时长（environ 可置于时长前后，口语亦可置于 pour 前）→ J'en ai pour dix minutes environ.",
         "g": "te-pour-prevu"
       },
       {
@@ -163,41 +167,52 @@
       },
       {
         "k": "t",
-        "s": "La livraison du mobilier est prévue [pour] jeudi matin.",
+        "s": "J'ai déjà réservé une table [pour] demain soir au restaurant du coin.",
         "a": [],
-        "h": "预定在某时间点（介词，1 个词）",
-        "z": "家具预计周四上午送达。",
-        "y": "être prévu pour + 时间点表示预定在某时 → pour jeudi matin",
+        "h": "预定在明天晚上（介词，1 个词）",
+        "z": "我已经订好了街角餐厅明天晚上的桌子。",
+        "y": "réserver … pour + 时间点（pour demain soir）表示定在某时安排好",
         "g": "te-pour-prevu"
+      },
+      {
+        "s": "La conférence commence [dans] quinze minutes : rejoignons vite l'amphithéâtre.",
+        "z": "讲座十五分钟后开始：我们快去阶梯教室吧。",
+        "x": [
+          ["en", "本句 commence ___ quinze minutes（rejoignons vite）指从此刻起十五分钟后开始，不能受英语 in 影响误用表完工耗时的 en"],
+          ["pendant", "本句 commence ___ quinze minutes 指向十五分钟后的起点，不是持续十五分钟的过程，不用 pendant"],
+          ["depuis", "本句 rejoignons vite 说明讲座尚未开始，不能用表过去延续至今的 depuis"]
+        ],
+        "y": "表示「从现在起多久后开始」（将来时间点）须用 dans；en 用于完成有终点任务的耗时，不能混淆",
+        "g": "te-en-accomplish"
       },
       {
         "s": "Chaque matin, Clara met trente minutes [à] rejoindre son bureau en métro.",
         "z": "每天早上，克拉拉坐地铁到办公室要花三十分钟。",
         "x": [
-          ["pour", "动词 mettre 后接时长再接不定式 rejoindre 固定搭配介词 à，不用 pour"],
-          ["de", "句中 Clara met trente minutes 后接不定式 rejoindre 须用介词 à，不用 de"],
-          ["en", "trente minutes 后面接不定式 rejoindre 须用介词 à，不用 en"]
+          ["par", "句中 Clara met trente minutes 后接不定式 rejoindre 可用 à 或 pour，不能用 par"],
+          ["de", "句中 Clara met trente minutes 后接不定式 rejoindre 可用 à 或 pour，不能用 de"],
+          ["en", "trente minutes 后面接不定式 rejoindre 可用 à 或 pour，不能用 en"]
         ],
-        "y": "固定结构 mettre + 时长 + à + 不定式 → met trente minutes à rejoindre",
+        "y": "mettre + 时长后接不定式可用 à 或 pour（教学更常教 à），此处填 à → met trente minutes à rejoindre",
         "g": "te-en-accomplish"
       },
       {
         "k": "f",
         "s": "Chaque matin, Clara met vingt minutes {pour} aller à la gare à pied.",
-        "r": ["à"],
+        "r": [],
         "z": "每天早上，克拉拉步行去火车站要花二十分钟。",
-        "y": "mettre + 时长后接不定式固定用介词 à（il faut + 时长才配 pour），应改为 à",
+        "y": "mettre + 时长后接不定式可用 à，也可用 pour（教学更常教 à，pour 同样规范成立），原句正确",
         "g": "te-en-accomplish"
       },
       {
         "s": "Ce dossier complexe me [prend] deux heures chaque soir après le dîner.",
         "z": "这份复杂的材料每晚饭后都要花掉我两个小时。",
         "x": [
-          ["met", "主语是事物 Ce dossier complexe 且带间宾 me，不能用主语须为人的 mettre"],
-          ["fait", "主语 Ce dossier complexe 占用 me 两小时，表事物耗时用 prendre，不用 faire"],
-          ["passe", "passer + 时长的主语是人（je passe deux heures），不能以事物 Ce dossier 作主语配 me"]
+          ["met", "句中带间接宾语 me（占用我两小时），事物耗时带间宾用 prendre（prendre + 时长 + à qqn），mettre 表耗时不带间宾 me"],
+          ["fait", "主语 Ce dossier complexe 占用 me 两小时，表占用某人时间用 prendre，不用 faire"],
+          ["passe", "passer + 时长表某人度过或花费时间，不以事物作主语并带间宾 me 构成 *me passe deux heures"]
         ],
-        "y": "事物作主语表耗时用 prendre + 时长（prendre deux heures à qqn）→ me prend deux heures",
+        "y": "事物占用某人时间常用 prendre + 时长 + à qqn（带间宾 me）→ me prend deux heures",
         "g": "te-en-accomplish"
       },
       {
@@ -221,15 +236,15 @@
         "g": "te-en-accomplish"
       },
       {
-        "s": "Depuis son déménagement en 2021, Claire [n'habite plus] à Lyon : elle vit désormais à Nantes.",
-        "z": "自从 2021 年搬家以来，克莱尔不再住里昂了：她如今住在南特。",
-        "h": "ne plus habiter",
+        "s": "Depuis sa création en 2018, ce festival [n'a jamais annulé] une seule représentation.",
+        "z": "自从 2018 年创办以来，这个艺术节从未取消过一场演出。",
+        "h": "ne jamais annuler",
         "x": [
-          ["n'habitait plus", "后半句 elle vit désormais à Nantes 以现在为参照，说明「不再住里昂」的状态持续至今，用现在时而非未完成过去时"],
-          ["n'habitera plus", "Depuis son déménagement en 2021 说明从 2021 年起至今已不再住里昂，不用将来时"],
-          ["n'habiterait plus", "这里陈述 désormais 确立的现实状况，没有假设条件，不用条件式"]
+          ["n'annule jamais", "Depuis sa création en 2018 与 une seule représentation 统计自 2018 年至今从未发生过的经历，ne … jamais 搭配 depuis 须用复合过去时 n'a jamais annulé，不用现在时"],
+          ["n'annulera jamais", "Depuis sa création en 2018 回顾从 2018 年至今的记录，不能用将来时"],
+          ["n'annulait jamais", "Depuis sa création en 2018 以此刻为终点统计至今从未发生，不用未完成过去时"]
         ],
-        "y": "ne…plus 表示戒除或终止后持续至今的状态，配 depuis 用现在时 → n'habite plus",
+        "y": "否定句 ne … jamais 表示自某起点（Depuis sa création en 2018）至今从未发生，配复合过去时 → n'a jamais annulé",
         "g": "te-depuis-neg-pc"
       },
       {
@@ -243,21 +258,21 @@
       },
       {
         "k": "f",
-        "s": "Je n'ai pas revu mes cousins {pendant} leur départ à Montréal en 2022.",
-        "r": ["depuis"],
+        "s": "Je n'ai pas revu mes cousins {pendant} leur départ pour Montréal en 2022.",
+        "r": ["depuis", "après"],
         "z": "自从我表亲们 2022 年去蒙特利尔以后，我就没再见过他们。",
-        "y": "leur départ en 2022 是过去起点而非持续时长，否定句表「自某起点至今没再做」应改为 depuis",
+        "y": "leur départ pour Montréal en 2022 是过去时间起点而非持续时段，不能用 pendant，可改为 depuis（自该起点起至今）或 après（在该起点之后）",
         "g": "te-depuis-neg-pc"
       },
       {
-        "s": "[Voilà] trois semaines que le chantier bloque cette avenue.",
-        "z": "这处施工已经堵住这条大道三个星期了。",
+        "s": "Dans une lettre officielle adressée au maire : « [Cela fait] maintenant cinq ans que notre association entretient ce jardin partagé. »",
+        "z": "致市长的正式公函：「本协会维护这处共享花园至今已有五年。」",
         "x": [
-          ["Pendant", "pendant 表有界时段，不能构成「Pendant + 时长 + que」来强调持续至今（bloque）"],
-          ["Dans", "dans + 时长指将来时间点，不能构成「Dans + 时长 + que」搭配现在时 bloque"],
-          ["Pour", "pour 表预计时长，不能构成「Pour + 时长 + que」搭配现在时 bloque"]
+          ["Ça fait", "题干标明 Dans une lettre officielle adressée au maire（正式公函），口语化的 Ça fait 与正式公函语体不符，正式书面采用 Cela fait（或 Voilà / Il y a）"],
+          ["Pendant", "pendant 不能构成「时长 + que」句首强调框架搭配现在时 entretient"],
+          ["Dans", "dans 表将来时间点，既与 maintenant 和现在时 entretient 冲突，也不能构成「时长 + que」框架"]
         ],
-        "y": "句首强调持续至今的时长用 Voilà / Voici / Ça fait / Il y a + 时长 + que + 现在时",
+        "y": "正式公函与书面语体中，句首时长前置框架用 Cela fait / Voilà / Il y a … que，区别于日常口语的 Ça fait … que",
         "g": "te-ca-fait-voila-que"
       },
       {
@@ -299,14 +314,14 @@
         "g": "te-ca-fait-voila-que"
       },
       {
-        "s": "L'usine a fermé ses portes en 2019 ; [depuis], le bâtiment abrite un centre culturel.",
-        "z": "工厂在 2019 年关停了；从那以后，这栋建筑成了一座文化中心。",
+        "s": "Je connais cette libraire [depuis longtemps], bien avant son déménagement rue Victor-Hugo.",
+        "z": "我认识这位书店老板很久了，早在她搬到维克多·雨果街之前。",
         "x": [
-          ["pendant", "pendant 是介词，必须后接名词或时长，不能单独放在分号与逗号之间修饰 abrite"],
-          ["dans", "dans 是介词且须后接时长，不能单独放在分号后修饰现在时 abrite"],
-          ["il y a", "il y a 表过去时间点时须后接时长并配过去时，不能单独修饰现在时 abrite"]
+          ["depuis que longtemps", "longtemps 是时间副词而非带主语和变位动词的从句，depuis 后不加连词 que"],
+          ["pendant longtemps", "现在时 connais 表示认识至今仍在继续，不能用表已结有界时段的 pendant longtemps"],
+          ["il y a longtemps", "现在时 connais 表示持续至今的状态，不能用配过去时定位过去时间点的 il y a longtemps"]
         ],
-        "y": "depuis 可单独作时间副词，意为「从那以后（至今）」",
+        "y": "depuis 可直接接时间副词（depuis longtemps / depuis hier），后不加 que",
         "g": "te-depuis-que"
       },
       {
@@ -330,15 +345,26 @@
         "g": "te-depuis-que"
       },
       {
-        "s": "Quand la panne d'électricité est survenue, nous [travaillions] sur ce rapport depuis deux heures.",
-        "z": "停电发生时，我们写这份报告已经写了两个小时。",
-        "h": "travailler",
+        "s": "Quand le rideau s'est enfin levé, [il y avait] déjà vingt minutes que le public attendait dans le silence.",
+        "z": "当大幕终于拉开时，观众已经在寂静中等待了二十分钟。",
         "x": [
-          ["avons travaillé", "Quand la panne est survenue 是过去参照时刻，当时仍在持续的工作须用未完成过去时 travaillions，不用复合过去时"],
-          ["travaillons", "前句 est survenue 把参照点定在过去而非此刻，不能用现在时"],
-          ["travaillerons", "前句 est survenue 说明事情发生在过去，不能用将来时"]
+          ["il y a", "前句 s'est enfin levé 与 attendait 把参照点定在过去，句首时长框架须用未完成过去时 il y avait，不用现在时 il y a"],
+          ["pendant", "pendant 不能构成「时长 + que」句首时长框架搭配 attendait"],
+          ["dans", "dans 表将来时间点，既与过去时 attendait 冲突，也不构成「时长 + que」框架"]
         ],
-        "y": "持续到过去参照时刻（est survenue）仍在进行的动作 → 未完成过去时 travaillions + depuis",
+        "y": "过去参照点的句首时长框架除 ça faisait / cela faisait 外，也常用 il y avait + 时长 + que",
+        "g": "te-depuis-imparfait"
+      },
+      {
+        "s": "Lorsque nous sommes arrivés à la gare, il y avait déjà vingt minutes que le dernier train [était parti].",
+        "z": "当我们赶到火车站时，末班火车已经开走二十分钟了。",
+        "h": "partir",
+        "x": [
+          ["est parti", "前句 sommes arrivés 与 il y avait déjà vingt minutes que 把参照点定在过去，表到当时为止已先开走二十分钟须用愈过去时 était parti，不用复合过去时"],
+          ["partait", "前句 sommes arrivés 与 il y avait déjà vingt minutes que 说明 le dernier train 在抵达前二十分钟已开走（瞬间完成），表到当时已先完成多久用愈过去时 était parti，不用未完成过去时 partait"],
+          ["part", "sommes arrivés 与 il y avait 把参照点定在过去，不能用现在时 part"]
+        ],
+        "y": "过去参照框架（il y avait … que）表示到当时为止「已先完成多久」→ 肯定式配愈过去时 était parti",
         "g": "te-depuis-imparfait"
       },
       {
@@ -373,10 +399,12 @@
       {
         "k": "x",
         "q": "Quand l'averse a commencé, nous attendions le bus depuis vingt minutes.",
-        "h": "用 Ça faisait … que 改写前半句时长（把 quand l'averse a commencé 放在句末）",
+        "h": "用 Ça faisait … que 改写持续时长（把 quand l'averse a commencé 放在句末）",
         "a": [
           "Ça faisait vingt minutes que nous attendions le bus quand l'averse a commencé.",
-          "Cela faisait vingt minutes que nous attendions le bus quand l'averse a commencé."
+          "Cela faisait vingt minutes que nous attendions le bus quand l'averse a commencé.",
+          "Ça faisait vingt minutes que nous attendions le bus, quand l'averse a commencé.",
+          "Cela faisait vingt minutes que nous attendions le bus, quand l'averse a commencé."
         ],
         "z": "阵雨下起来时，我们等公交车已经等了二十分钟。",
         "y": "过去参照点的持续时长可用 Ça faisait / Cela faisait + 时长 + que + 未完成过去时改写",
@@ -394,31 +422,20 @@
         "g": "te-ref-plus-tard"
       },
       {
-        "s": "Paul a soutenu sa thèse en juin 2023 : il avait déposé son manuscrit trois mois [plus tôt].",
-        "z": "保罗于 2023 年 6 月进行了论文答辩：他在三个月前提交了论文稿。",
-        "x": [
-          ["il y a", "il y a 须置于时长前且从说话此刻往前推，既不能放在 trois mois 后，也不以 juin 2023 为参照"],
-          ["dans", "avait déposé 是比 juin 2023 更早的过去动作，不能用表之后的 dans"],
-          ["depuis", "depuis 须置于时长前且表延续，不能放在 trois mois 后表达早于 juin 2023 三个月"]
-        ],
-        "y": "以过去另一参照点（en juin 2023）往前推一段时长，用「时长 + plus tôt / avant」→ trois mois plus tôt",
-        "g": "te-ref-plus-tard"
-      },
-      {
         "k": "t",
         "s": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois [plus tôt].",
-        "a": ["avant"],
+        "a": ["avant", "auparavant"],
         "h": "从过去参照点（en mai）往前推「之前」",
         "z": "这家书店在五月重新开业，此前它因装修停业了两个月。",
-        "y": "以文中另一参照点（en mai）往前推两个月，用 deux mois plus tôt 或 deux mois avant",
+        "y": "以文中另一参照点（en mai）往前推两个月，用 deux mois plus tôt、deux mois avant 或 deux mois auparavant",
         "g": "te-ref-plus-tard"
       },
       {
         "k": "f",
         "s": "Le musée a rouvert en avril après avoir lancé les travaux {plus tôt six mois}.",
-        "r": ["six mois plus tôt", "six mois avant"],
+        "r": ["six mois plus tôt", "six mois avant", "six mois auparavant"],
         "z": "博物馆在六个月前启动修缮工程后，于四月重新开放。",
-        "y": "plus tôt 须放在时长后面（不能前置），应改为 six mois plus tôt（或 six mois avant）",
+        "y": "plus tôt、avant 与 auparavant 表早于参照点某段时长时均置于时长之后，应改为 six mois plus tôt（或 six mois avant / six mois auparavant）",
         "g": "te-ref-plus-tard"
       },
       {
@@ -429,7 +446,7 @@
           ["avant de", "avant de 后面必须直接接不定式，不能单独置于逗号前修饰带主语的句子"],
           ["depuis", "avait dirigé 是早于 2020 年的先前经历，不能用表「从那以后」的 depuis"]
         ],
-        "y": "不带具体时长而表「此前、在这之前」时，用独立副词 auparavant",
+        "y": "auparavant 可独立使用表「此前、在这之前」（也可置于时长之后，如 deux mois auparavant）",
         "g": "te-ref-plus-tard"
       },
       {
@@ -447,20 +464,34 @@
         "k": "x",
         "q": "Désormais, la médiathèque ouvre aussi le dimanche matin.",
         "h": "用 À partir de maintenant 改写句首",
-        "a": ["À partir de maintenant, la médiathèque ouvre aussi le dimanche matin."],
+        "a": [
+          "À partir de maintenant, la médiathèque ouvre aussi le dimanche matin.",
+          "À partir de maintenant la médiathèque ouvre aussi le dimanche matin."
+        ],
         "z": "从现在起，多媒体图书馆周日上午也开放。",
-        "y": "désormais 表「从今以后」，句首可换用短语 À partir de maintenant",
+        "y": "désormais 表「从今以后」，句首可换用短语 À partir de maintenant（带或不带逗号均接受）",
         "g": "te-desormais-dorenavant"
       },
       {
         "s": "[À partir du] 1er septembre prochain, la bibliothèque ouvrira à huit heures.",
-        "z": "从明年九月一日起，图书馆将于八点开放。",
+        "z": "从即将到来的九月一日起，图书馆将于八点开放。",
         "x": [
           ["Depuis le", "1er septembre prochain 和 ouvrira 是将来的起点，不用表过去起点延续至今的 Depuis le"],
           ["Il y a le", "il y a 后接时长配过去时表「多久前」，不能接将来日期 1er septembre prochain"],
           ["Pendant le", "1er septembre prochain 是新规生效的起点而非持续时段，不用 Pendant le"]
         ],
         "y": "将来或正式通知中的起点「从……起」用 à partir de，遇阳性单数定冠词 le 缩合为 à partir du",
+        "g": "te-a-partir-durant"
+      },
+      {
+        "s": "Le nouveau tarif réduit s'appliquera [à partir des] vacances d'été.",
+        "z": "新的优惠票价将从暑假起实行。",
+        "x": [
+          ["à partir de les", "在复数定冠词 les 前，de 与 les 必须缩合为 des → à partir des vacances d'été"],
+          ["à partir du", "vacances 为复数名词，不能用单数缩合冠词 du，须用 à partir des"],
+          ["depuis les", "将来时 s'appliquera 指向未来的生效起点，不能用表过去延续至今的 depuis les"]
+        ],
+        "y": "将来起点 à partir de 遇复数定冠词 les 缩合为 à partir des → à partir des vacances d'été",
         "g": "te-a-partir-durant"
       },
       {
@@ -494,6 +525,26 @@
         "g": "te-a-partir-durant"
       },
       {
+        "k": "f",
+        "s": "La piscine municipale reste ouverte chaque soir {jusqu'à les} fêtes de fin d'année.",
+        "h": "改正「直到……」的缩合形式",
+        "r": ["jusqu'aux"],
+        "z": "市立游泳馆每晚开放，一直持续到年末节日。",
+        "y": "在复数定冠词 les 前，jusqu'à 与 les 必须缩合为 jusqu'aux → jusqu'aux fêtes de fin d'année",
+        "g": "te-a-partir-durant"
+      },
+      {
+        "s": "Cette exposition temporaire est prolongée [jusqu'en] octobre au musée des Beaux-Arts.",
+        "z": "这场临时展览在美术馆延期展出至十月。",
+        "x": [
+          ["jusque en", "在元音开头的 en 前，jusque 须省音写作 jusqu' → jusqu'en octobre"],
+          ["jusqu'au", "单独月份 octobre 前不带定冠词 le（用 en octobre），终点不用 jusqu'au，须用 jusqu'en"],
+          ["jusqu'aux", "月份 octobre 为无冠词单数（en octobre），终点不用复数缩合 jusqu'aux"]
+        ],
+        "y": "月份前用介词 en，表示「直到某月」写作 jusqu'en（jusque + en 省音）→ jusqu'en octobre",
+        "g": "te-a-partir-durant"
+      },
+      {
         "s": "Les inscriptions sont ouvertes [du] 5 au 20 juin, de neuf heures à midi.",
         "z": "报名时间为六月五日至二十日，上午九点至十二点。",
         "x": [
@@ -524,6 +575,17 @@
         "g": "te-deadline-dici-sous"
       },
       {
+        "s": "Le chantier touche à sa fin : les clés seront remises aux habitants [d'ici] trois jours au plus tard.",
+        "z": "工程接近尾声：钥匙最迟将在三天内交给住户。",
+        "x": [
+          ["depuis", "将来时 seront remises 与 au plus tard 指向未来三天内的最迟期限，不能用表过去延续至今的 depuis"],
+          ["il y a", "seront remises 为将来时，不能用定位过去时间点的 il y a"],
+          ["pendant", "seront remises 是交钥匙的瞬间动作且带 au plus tard 表最迟期限，不用持续时段介词 pendant"]
+        ],
+        "y": "d'ici 也可直接接时长（d'ici trois jours）表从此刻起「最迟在……之内」",
+        "g": "te-deadline-dici-sous"
+      },
+      {
         "s": "Hier, elle a envoyé son mémoire [avant] midi, deux heures plus tôt que prévu.",
         "z": "昨天她中午前就把论文发出去了，比原计划早了两小时。",
         "x": [
@@ -535,22 +597,22 @@
         "g": "te-deadline-dici-sous"
       },
       {
-        "s": "Dans un avis administratif : « Toute réclamation doit être transmise [sous] quarante-huit heures. »",
-        "z": "行政通告：「任何申诉须在四十八小时内提交。」",
-        "x": [
-          ["depuis", "doit être transmise 规定提交时限，不是从过去持续至今，不用 depuis"],
-          ["il y a", "il y a + 时长配过去时表「多久以前」，不能与 doit être transmise 规定未来时限"],
-          ["pendant", "quarante-huit heures 是行政通告规定的最迟期限而非动作持续时长，不用 pendant"]
-        ],
-        "y": "正式通知与行政公文中推荐用 sous + 时长表示「在……期限内」→ sous quarante-huit heures",
-        "g": "te-deadline-dici-sous"
-      },
-      {
         "k": "f",
         "s": "Conformément au contrat, le service après-vente répond à toute demande {sous huit jours}.",
         "r": [],
         "z": "按照合同约定，售后服务部在八日内答复各项申请。",
         "y": "正式合同与公文中常用 sous + 时长表答复或处理时限（sous huit jours），原句正确",
+        "g": "te-deadline-dici-sous"
+      },
+      {
+        "s": "Après validation de votre dossier, l'attestation est envoyée [dans un délai de] dix jours ouvrés.",
+        "z": "材料审核通过后，证明将在十个工作日内寄出。",
+        "x": [
+          ["depuis un délai de", "est envoyée 规定办理寄送时限，不能用表过去延续至今的 depuis 构成 *depuis un délai de"],
+          ["il y a un délai de", "il y a + 时长配过去时表「多久以前」，不能与 est envoyée 构成办理时限短语"],
+          ["à un délai de", "本句 l'attestation est envoyée ___ dix jours ouvrés 表示「在十个工作日内」，固定短语是 dans un délai de，不说 *à un délai de"]
+        ],
+        "y": "日常与服务通知中亦常用 dans un délai de + 时长表示办理或寄送时限",
         "g": "te-deadline-dici-sous"
       },
       {
@@ -728,11 +790,34 @@
         "g": "nt-et-un-hyphens"
       },
       {
+        "s": "Cette petite bibliothèque municipale prête [soixante et un] ouvrages rares.",
+        "z": "这家小型市立图书馆外借六十一部珍本图书。",
+        "h": "61（传统拼写）",
+        "x": [
+          ["soixante-un", "提示 61 属于 21–71 系列，须保留连词 et，不能省去 et 写成 *soixante-un"],
+          ["soixantes et un", "提示 61 中十位数 soixante 不变形，不加复数 s"],
+          ["soixante et uns", "提示 61 中复合数词里的 un 不加复数 s"]
+        ],
+        "y": "61 属于 21、31、41、51、61、71 系列，须用连词 et 连接 → soixante et un",
+        "g": "nt-et-un-hyphens"
+      },
+      {
         "k": "f",
         "s": "Cette encyclopédie rassemble {vingt et un mille} pages illustrées.",
         "r": [],
         "z": "这部百科全书收录了两万一千页插图。",
         "y": "在 mille 前面，传统写法常用 vingt et un mille pages（现代亦见 vingt et une mille pages），读到能认，原句正确",
+        "g": "nt-et-un-hyphens"
+      },
+      {
+        "s": "Dans l'usage contemporain, on rencontre aussi : « Cette médiathèque conserve [vingt et une mille] brochures illustrées. »",
+        "z": "在当代用法中亦常见：「这家多媒体图书馆保存着两万一千册插图小册子。」",
+        "x": [
+          ["vingt et unes mille", "本句 conserve ___ brochures illustrées 中复合数词的 une 不加复数 s，不能写 *vingt et unes mille"],
+          ["vingt et une milles", "本句 conserve ___ brochures illustrées 中数词 mille 不变形、不加复数 s，不能写 *milles"],
+          ["vingt-une mille", "本句 conserve ___ brochures illustrées 中 21 须保留连词 et，不能省掉 et 写成 *vingt-une mille"]
+        ],
+        "y": "在 mille 前修饰阴性名词时，传统多写 vingt et un mille，现代亦常见 vingt et une mille，读到能认",
         "g": "nt-et-un-hyphens"
       },
       {
@@ -755,17 +840,6 @@
         "g": "nt-date-weekday"
       },
       {
-        "s": "Notre assemblée générale extraordinaire se tiendra [le] vendredi 14 mars à 18 heures.",
-        "z": "我们的特别全体大会将于三月十四日星期五十八点举行。",
-        "x": [
-          ["au", "星期后接具体日期 14 mars 时用定冠词 le，不用 au"],
-          ["en", "具体日期 vendredi 14 mars 前不用介词 en"],
-          ["à", "具体日期 vendredi 14 mars 前不加介词 à，直接用定冠词 le"]
-        ],
-        "y": "单次星期若后接具体日期（vendredi 14 mars），须加定冠词 le → le vendredi 14 mars",
-        "g": "nt-date-weekday"
-      },
-      {
         "k": "t",
         "s": "Le salon du livre ouvrira ses portes [le] lundi 3 juin à dix heures.",
         "a": [],
@@ -773,6 +847,17 @@
         "z": "书展将于六月三日星期一十点开幕。",
         "y": "星期后紧跟具体日期（3 juin）时，即使指单次事件也要加定冠词 le → le lundi 3 juin",
         "g": "nt-date-weekday"
+      },
+      {
+        "s": "Les résultats d'admission seront publiés [mi-juin] sur le site de l'université.",
+        "z": "录取结果将于六月中旬在大学官网公布。",
+        "x": [
+          ["en mi-juin", "本句 seront publiés ___ sur le site 表示「六月中旬」，mi- + 月份前不加介词 en，直接写 mi-juin"],
+          ["au mi-juin", "mi- + 月份（mi-juin）直接作时间状语，不能加缩合冠词 au"],
+          ["dans mi-juin", "本句 seront publiés ___ sur le site 表示「六月中旬」，mi- + 月份前不加介词 dans"]
+        ],
+        "y": "月初、月中、月底常用 début / mi- / fin + 月份（不加介词和冠词）→ mi-juin",
+        "g": "nt-month-year-season"
       },
       {
         "s": "Ce groupe de rock est devenu célèbre [dans les années] 1980.",
@@ -788,9 +873,9 @@
       {
         "k": "f",
         "s": "La musique électronique s'est popularisée {en les années} quatre-vingt.",
-        "r": ["dans les années"],
+        "r": ["dans les années", "pendant les années", "durant les années", "au cours des années"],
         "z": "电子音乐在八十年代普及开来。",
-        "y": "表示「在……年代」不用 *en les années，应改为 dans les années quatre-vingt",
+        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代」应改为 dans les années（亦可用 pendant / durant les années 或 au cours des années）",
         "g": "nt-month-year-season"
       },
       {
@@ -802,15 +887,12 @@
         "g": "nt-month-year-season"
       },
       {
-        "s": "La représentation théâtrale dure [deux heures], avec un entracte de quinze minutes.",
-        "z": "这场戏剧演出时长两小时，含十五分钟中场休息。",
-        "x": [
-          ["à deux heures", "动词 dure 表示持续时长，直接接 deux heures，不加表钟点时刻的 à"],
-          ["en deux heures", "动词 dure 后直接接时长补语，不加表完工耗时的 en"],
-          ["dans deux heures", "动词 dure 表示演出总时长，不能接表「两小时后」的 dans deux heures"]
-        ],
-        "y": "区分定时（à + 钟点）与时长（durer 直接接时长，不加 à）→ dure deux heures",
-        "g": "nt-clock-basic"
+        "k": "f",
+        "s": "Le festival d'art contemporain aura lieu {à l'été prochain et à l'hiver suivant} dans deux musées partenaires.",
+        "r": [],
+        "z": "当代艺术节将在两家合作博物馆于明年夏天及次年冬天举行。",
+        "y": "通用夏冬季常用 en été / en hiver，但强调具体季节节点时 à l'été 与 à l'hiver 同样规范成立，原句正确",
+        "g": "nt-month-year-season"
       },
       {
         "k": "f",
@@ -848,17 +930,6 @@
           ["1,5 milliard de", "句中已有 de passagers，选项再带 de 会造成重复"]
         ],
         "y": "法语小数小于 2 时 million / milliard 保持单数 → 1,5 million de passagers",
-        "g": "nt-million-milliard"
-      },
-      {
-        "s": "Le budget annuel de la commune atteint deux millions [cinq cent mille] euros.",
-        "z": "该市镇的年度预算达到两百五十万欧元。",
-        "x": [
-          ["cinq cent mille d'", "deux millions 后紧跟零头数词 cinq cent mille 再接名词 euros，不再加 de / d'"],
-          ["de cinq cent mille", "deux millions 后接零头数词 cinq cent mille 时，两者之间不加 de"],
-          ["cinq cents mille", "本句 deux millions ___ euros 中，cent 后紧跟数词 mille，不加复数 s → cinq cent mille"]
-        ],
-        "y": "million 后还有零头数词再接名词时不加 de，且 cent 后接 mille 不加 s → deux millions cinq cent mille euros",
         "g": "nt-million-milliard"
       },
       {
@@ -907,6 +978,17 @@
         "g": "nt-ordinal-and-num-order"
       },
       {
+        "s": "Selon les conventions typographiques françaises, les rangs suivants après 1er s'abrègent [2e et 3e].",
+        "z": "按照法语排版规范，紧随 1er 之后的序数名次缩写为 2e 和 3e。",
+        "x": [
+          ["2ème et 3ème", "题干标明 Selon les conventions typographiques françaises，法语规范排版缩写为 2e、3e，不采用非规范的 2ème、3ème"],
+          ["2er et 3er", "题干问 les rangs suivants après 1er（第 2、第 3），后缀 -er 仅用于阳性第一 1er，其余须写 2e、3e"],
+          ["2re et 3re", "题干问 les rangs suivants après 1er（第 2、第 3），后缀 -re 仅用于阴性第一 1re，其余须写 2e、3e"]
+        ],
+        "y": "法语序数词规范缩写：第一为 1er（阳）/ 1re（阴），第二起加小写 e 写作 2e、3e",
+        "g": "nt-ordinal-and-num-order"
+      },
+      {
         "s": "Ce cycliste a franchi la ligne en [vingt-deuxième] position.",
         "z": "这位自行车手以第二十二名冲过终点线。",
         "x": [
@@ -926,14 +1008,25 @@
         "g": "nt-ordinal-and-num-order"
       },
       {
-        "s": "Pour retrouver cette citation, ouvrez votre manuel à la page [quatre-vingt].",
-        "z": "要查这段引文，请把教材翻到第八十页。",
+        "s": "Cette trilogie compte trois romans : le [deuxième] tome se déroule entièrement à Marseille.",
+        "z": "这部三部曲共有三部小说：第二卷的故事完全发生在马赛。",
         "x": [
-          ["quatre-vingts", "page ___ 作页码序数使用，vingt 即使在末尾也不加复数 s → page quatre-vingt"],
-          ["quatre-vingt-s", "本句 à la page ___ 作页码序数不加复数 s，也没有 -s 这种连字符写法"],
-          ["quatre-vingtième", "法语报页码用「page + 基数词」（page quatre-vingt），不用序数词放 page 后"]
+          ["deuxème", "本句 trois romans : le ___ tome 需填序数词 deuxième，基数词 deux 须加完整后缀 -ième，不能漏掉 i 写成 *deuxème"],
+          ["deuxièmes", "后面名词 tome 为单数，序数词 deuxième 保持单数不加复数 s"],
+          ["deuzième", "本句 trois romans : le ___ tome 需填序数词 deuxième，deux 保留字母 x 写作 deuxième，不改写为 z"]
         ],
-        "y": "vingt / cent 用于页码、编号、门牌或年份（起序数作用）时不加 s → page quatre-vingt",
+        "y": "共有三者及以上（trois romans）时，日常语用倾向偏用 deuxième（与 second 互不判错）",
+        "g": "nt-ordinal-and-num-order"
+      },
+      {
+        "s": "L'Exposition universelle de Paris a ouvert ses portes en l'an [mille neuf cent].",
+        "z": "巴黎世界博览会于一九零零年开幕。",
+        "x": [
+          ["mille neuf cents", "年份 l'an mille neuf cent 起序数作用（第 1900 年），cent 位于末尾也不加复数 s"],
+          ["milles neuf cent", "本句 en l'an ___ 中数词 mille 不变形、不加复数 s，不能写 *milles"],
+          ["mille neufs cent", "本句 en l'an ___ 中数词 neuf 不变形、不加复数 s，不能写 *neufs"]
+        ],
+        "y": "年份（l'an mille neuf cent）起序数作用，cent 即使被乘且居末也不加复数 s",
         "g": "nt-num-as-ordinal-invar"
       },
       {
@@ -955,11 +1048,11 @@
       },
       {
         "k": "x",
-        "q": "Ouvrez le livre à la page 80.",
-        "h": "把页码 80 改写成法国本土法语字母拼写",
-        "a": ["Ouvrez le livre à la page quatre-vingt."],
-        "z": "请把书翻到第八十页。",
-        "y": "页码作序数，quatre-vingt 不加复数 s → Ouvrez le livre à la page quatre-vingt.",
+        "q": "Prenez la ligne 80 pour aller au port.",
+        "h": "把路线编号 80 改写成法国本土法语字母拼写",
+        "a": ["Prenez la ligne quatre-vingt pour aller au port."],
+        "z": "请乘八十路公交车去港口。",
+        "y": "路线编号作序数，quatre-vingt 不加复数 s → Prenez la ligne quatre-vingt pour aller au port.",
         "g": "nt-num-as-ordinal-invar"
       },
       {
@@ -976,9 +1069,10 @@
       {
         "k": "f",
         "s": "La Révolution française a profondément transformé l'Europe {en} XVIIIe siècle.",
-        "r": ["au"],
-        "z": "法国大革命深刻地改变了十八世纪的欧洲。",
-        "y": "年份用 en，世纪前须用缩合介词 au → au XVIIIe siècle",
+        "h": "用 1 个缩合介词改正",
+        "r": ["au", "du"],
+        "z": "法国大革命深刻地改变了十八世纪的欧洲（在十八世纪深刻地改变了欧洲）。",
+        "y": "世纪前不用 en：作时间状语「在十八世纪」用 au（au XVIIIe siècle），作定语「十八世纪的欧洲」亦可用 du（l'Europe du XVIIIe siècle）",
         "g": "nt-century-roman"
       },
       {
@@ -1018,10 +1112,10 @@
       {
         "k": "t",
         "s": "Le musée ferme ses portes à [midi et demi] le samedi.",
-        "a": ["midi et demie"],
+        "a": ["midi et demie", "midi trente"],
         "h": "中午十二点半（用 midi，不含数字）",
         "z": "博物馆周六中午十二点半闭馆。",
-        "y": "midi 与 minuit 推荐按阳性写 midi et demi，阴性 midi et demie 亦可见，均接受",
+        "y": "midi 推荐按阳性写 midi et demi，阴性 midi et demie 与口语常用 midi trente 均成立并接受",
         "g": "nt-demi-agree"
       },
       {
@@ -1068,23 +1162,36 @@
         "g": "nt-24h-clock"
       },
       {
-        "k": "x",
-        "q": "Le concert commence à 20 h 30.",
-        "h": "用官方 24 小时制字母拼写改写钟点（直接读分钟数）",
-        "a": ["Le concert commence à vingt heures trente."],
-        "z": "音乐会二十点三十分开始。",
-        "y": "官方 24 小时制直接拼出小时与分钟数字 → Le concert commence à vingt heures trente.",
+        "s": "En 12 heures, pour préciser 6 h 00 sans ambiguïté, on dit « six heures [du matin] ».",
+        "z": "在 12 小时制里，为了明确指早上六点，会说「six heures du matin」。",
+        "x": [
+          ["de le matin", "本句 six heures ___（préciser 6 h 00）中阳性单数 matin 前，de 与 le 必须缩合为 du → du matin"],
+          ["au matin", "本句 six heures ___（préciser 6 h 00）补充上午时段固定用 du matin，不用 au matin"],
+          ["en matin", "本句 six heures ___（préciser 6 h 00）补充上午时段固定用 du matin，不用 en matin"]
+        ],
+        "y": "12 小时制指明上午在钟点后加 du matin → six heures du matin",
         "g": "nt-24h-clock"
       },
       {
-        "s": "Je ne connais pas l'heure exacte, mais nos invités arriveront [vers] dix-neuf heures.",
-        "z": "我不知道确切时间，不过客人大约十九点到。",
+        "s": "En 12 heures, pour préciser 15 h 00 sans ambiguïté, on dit « trois heures [de l'après-midi] ».",
+        "z": "在 12 小时制里，为了明确指下午三点，会说「trois heures de l'après-midi」。",
         "x": [
-          ["dans", "dans 后面接时长而非具体钟点 dix-neuf heures"],
-          ["depuis", "arriveront 为将来时且 dix-neuf heures 是约略到达时刻，不能用 depuis"],
-          ["pendant", "dix-neuf heures 是到达时刻而非持续时长，不用 pendant"]
+          ["du l'après-midi", "本句 trois heures ___（préciser 15 h 00）中 après-midi 以元音开头带 l'，介词 de 后写作 de l'après-midi，不能缩合为 *du l'après-midi"],
+          ["à l'après-midi", "本句 trois heures ___（préciser 15 h 00）补充下午时段固定用 de l'après-midi，不用 à l'après-midi"],
+          ["en l'après-midi", "本句 trois heures ___（préciser 15 h 00）补充下午时段固定用 de l'après-midi，不用 en l'après-midi"]
         ],
-        "y": "表示「大约在几点」的约略时刻用 vers + 钟点（或 aux alentours de）→ vers dix-neuf heures",
+        "y": "12 小时制指明下午在钟点后加 de l'après-midi → trois heures de l'après-midi",
+        "g": "nt-24h-clock"
+      },
+      {
+        "s": "La réunion plénière s'achèvera [aux alentours de] dix-huit heures selon l'ordre du jour.",
+        "z": "根据议程，全体会议大约将在十八点左右结束。",
+        "x": [
+          ["à les alentours de", "本句 s'achèvera ___ dix-huit heures 中，复数定冠词 les 前 à 与 les 必须缩合为 aux → aux alentours de"],
+          ["en alentours de", "本句 s'achèvera ___ dix-huit heures 表示「大约在十八点」，固定短语是 aux alentours de，不说 *en alentours de"],
+          ["aux alentours à", "本句 s'achèvera ___ dix-huit heures 中，固定短语 aux alentours de 用介词 de 衔接钟点，不用 à"]
+        ],
+        "y": "表示「大约在几点」除 vers 外，也常用 aux alentours de + 钟点 → aux alentours de dix-huit heures",
         "g": "nt-punctual-approx-time"
       },
       {
@@ -1108,14 +1215,36 @@
         "g": "nt-punctual-approx-time"
       },
       {
+        "s": "Dans une conversation quotidienne : « Ne tarde pas, le film démarre à vingt heures [pile]. »",
+        "z": "日常对话：「别磨蹭，电影二十点整开场。」",
+        "x": [
+          ["piles", "口语表整点的 pile 为不变副词，修饰 vingt heures 时不加复数 s"],
+          ["précis", "形容词 précis 修饰阴性复数 vingt heures 时须配合为 précises，不能用阳性单数 précis"],
+          ["précise", "vingt heures 为阴性复数，不能用单数 précise"]
+        ],
+        "y": "口语强调「整点、准点」常用不变副词 pile（vingt heures pile）",
+        "g": "nt-punctual-approx-time"
+      },
+      {
         "s": "Cette semaine a été chargée : j'ai pris le train trois fois [en une semaine], alors que d'habitude je ne voyage pas.",
         "z": "这一周很忙：我一周之内坐了三次火车，而平时我并不出差。",
         "x": [
           ["par semaine", "句首 Cette semaine a été chargée 和后半句 d'habitude je ne voyage pas 说明只是这一周内的计数，不是每周常态频率，不用 par semaine"],
-          ["toutes les semaines", "trois fois ___ 后不能再直接接 toutes les semaines，且这并非每周习惯"],
-          ["chaque semaine", "trois fois ___ 后不接 chaque semaine，且后句已说明平时并不出差"]
+          ["toutes les semaines", "句首 Cette semaine a été chargée 和后半句 d'habitude je ne voyage pas 说明只是这一周内的三次，并非每周常态频率，不用 toutes les semaines"],
+          ["chaque semaine", "句首 Cette semaine a été chargée 和后半句 d'habitude je ne voyage pas 说明只是这一周内的临时计数，不是每周常态频率，不用 chaque semaine"]
         ],
         "y": "常态频率用 fois par semaine，而单个时间窗内的计数可用 en une semaine / dans la semaine",
+        "g": "nt-frequency-tous-par"
+      },
+      {
+        "s": "Pour progresser régulièrement, elle lit un article de presse [chaque] matin.",
+        "z": "为了稳步进步，她每天早上都读一篇报刊文章。",
+        "x": [
+          ["tous les", "后面名词 matin 为单数，tous les 须接复数名词（tous les matins），不能直接接单数 matin"],
+          ["toutes les", "matin 为阳性单数，toutes les 须接阴性复数名词，不能修饰 matin"],
+          ["chaques", "本句 elle lit un article de presse ___ matin 中限定词 chaque 始终单数不加复数 s，没有 *chaques"]
+        ],
+        "y": "chaque 规范接单数名词（chaque matin / chaque soir），与接复数名词的 tous les 互补",
         "g": "nt-frequency-tous-par"
       },
       {
@@ -1133,6 +1262,17 @@
         "r": [],
         "z": "传统叙述：「从前，邮递员每周只来这个小村一趟。」",
         "y": "日常频率常用 fois par + 无冠词单数，书面或传统用法亦可见 une fois la semaine / une fois l'an，读到能认，原句正确",
+        "g": "nt-frequency-tous-par"
+      },
+      {
+        "s": "Dans un texte littéraire : « Cette cloche ancienne ne sonnait qu'une fois [l'an], la nuit de Noël. »",
+        "z": "文学文本：「这口古钟每年只在圣诞夜敲响一次。」",
+        "x": [
+          ["le an", "an 以元音开头，定冠词 le 须省音写作 l' → une fois l'an"],
+          ["par l'an", "本句 ne sonnait qu'une fois ___ 中用 par 表频率须接无冠词单数（par an），不与定冠词叠用写成 *par l'an"],
+          ["la an", "本句 ne sonnait qu'une fois ___ 中 an 为阳性名词且以元音开头，不能用阴性冠词 la，须省音写作 l'an"]
+        ],
+        "y": "传统书面语中亦见 une fois l'an / deux fois la semaine 表示频率，读到能认",
         "g": "nt-frequency-tous-par"
       },
       {
@@ -1178,22 +1318,11 @@
         "g": "nt-1990-hyphens"
       },
       {
-        "s": "Selon les rectifications de 1990, le nombre 4 200 peut s'écrire [quatre-mille-deux-cents].",
-        "z": "按照 1990 年正字法，数字 4 200 可以写作 quatre-mille-deux-cents。",
-        "x": [
-          ["quatre-milles-deux-cents", "按照 rectifications 拼写 nombre 4 200 时，数词 mille 仍不变形、不加复数 s"],
-          ["quatre-mille-deux-cent", "按照 rectifications 拼写 nombre 4 200 时，cent 被乘且居末，仍须加复数 s"],
-          ["quatres-mille-deux-cents", "按照 rectifications 拼写 nombre 4 200 时，quatre 是不变数词，不加复数 s"]
-        ],
-        "y": "1990 全连字符写法下，mille 仍不变形、末尾被乘的 cents 仍加 s → quatre-mille-deux-cents",
-        "g": "nt-1990-hyphens"
-      },
-      {
         "k": "f",
-        "s": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille {vingt-et-un-mille} visiteurs par mois. »",
+        "s": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille {quatre-mille-vingt-et-un} visiteurs par mois. »",
         "r": [],
-        "z": "采用 1990 年修订拼写的出版物：「该博物馆每月接待两万一千名参观者。」",
-        "y": "1990 年正字法允许在 et 与 mille 两侧也加连字符（vingt-et-un-mille），与传统写法均合法，原句正确",
+        "z": "采用 1990 年修订拼写的出版物：「该博物馆每月接待四千零二十一名参观者。」",
+        "y": "1990 年正字法允许在 mille 与 et 两侧也加连字符（quatre-mille-vingt-et-un），mille 仍不变形，原句正确",
         "g": "nt-1990-hyphens"
       },
       {
@@ -1241,14 +1370,6 @@
         "g": "nt-francophone-numbers"
       },
       {
-        "k": "f",
-        "s": "À Bruxelles, la boulangère rend la monnaie et annonce : « Cela fait {septante-cinq} centimes. »",
-        "r": [],
-        "z": "在布鲁塞尔，面包店女店员找零并报数：「一共七十五生丁。」",
-        "y": "septante-cinq 是比利时与瑞士法语区标准的「七十五」说法，读到能认，原句正确",
-        "g": "nt-francophone-numbers"
-      },
-      {
         "s": "Un médecin dit à son patient : « Revenez me voir dans huit jours », ce qui signifie dans [une semaine].",
         "z": "医生对病人说：「dans huit jours 再来复诊」，意思是一周后。",
         "x": [
@@ -1268,6 +1389,17 @@
           ["trois semaines", "une quinzaine 对应约十五天（两周），不是三周"]
         ],
         "y": "quinze jours 与 une quinzaine (de jours) 在法语中惯指「两周 / 约半个月」，读到能认",
+        "g": "nt-calendar-idioms"
+      },
+      {
+        "s": "L'artisan nous a prévenus : « Les travaux dureront [quinze jours] », c'est-à-dire deux semaines.",
+        "z": "工匠提前告诉我们：「工程将持续 quinze jours」，也就是两周。",
+        "x": [
+          ["huit jours", "题干后半句说明 c'est-à-dire deux semaines（两周），huit jours 在法语传统计法中指一周，不是两周"],
+          ["quinze semaines", "题干后半句说明 c'est-à-dire deux semaines（两周），不是十五周"],
+          ["huit semaines", "题干后半句说明 c'est-à-dire deux semaines（两周），不是八周"]
+        ],
+        "y": "法语传统按首尾计天，quinze jours 惯指「两周」，读到能认",
         "g": "nt-calendar-idioms"
       },
       {

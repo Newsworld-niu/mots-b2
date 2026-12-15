@@ -159,11 +159,11 @@
       "claim": "从某起点至今的累计完成量或重复次数（如 Depuis lundi, j'ai lu trois livres）中，depuis 搭配复合过去时。",
       "cue": "从某起点到现在的累计完成量或重复次数",
       "examples": [
-        "{p:Depuis} lundi, j'{v:ai lu} trois livres en entier."
+        "{p:Depuis} lundi, j'{v:ai lu} trois livres en entier et je {v:suis allé} deux fois à la piscine."
       ],
       "drills": [
         { "s": "Depuis lundi matin, j'ai lu trois romans policiers en entier." },
-        { "s": "Depuis janvier, mon frère a publié quatre articles scientifiques au total." }
+        { "s": "Depuis janvier, mon frère a appelé quatre fois ce service client sans obtenir de réponse." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis et bilan accompli au passé composé", "status": "unchecked" }
@@ -209,7 +209,7 @@
       "claim": "dans + 时长通常从说话此刻往后推，指向将来的时间点，配将来时或表即将发生的现在时。",
       "cue": "通常从说话此刻往后推，指向将来的时间点",
       "examples": [
-        "Le train part {p:dans} cinq minutes, dépêche-toi !"
+        "Le train part {p:dans} cinq minutes, et les résultats tomberont {p:dans} trois jours."
       ],
       "drills": [
         { "s": "Le train part dans cinq minutes, dépêche-toi !" },
@@ -267,7 +267,7 @@
       "claim": "pendant + 时长说明动作实际持续的一段有界期间，不限时态。",
       "cue": "说明动作实际持续的一段有起止边界的时间，不限时态",
       "examples": [
-        "J'ai vécu à Lyon {p:pendant} cinq ans."
+        "J'ai vécu à Lyon {p:pendant} cinq ans, et je resterai à Nantes {p:pendant} deux mois."
       ],
       "drills": [
         { "s": "Hier, j'ai travaillé pendant huit heures sans pause." },
@@ -312,8 +312,7 @@
         "{p:Pendant} trois jours, le vent a soufflé sans relâche sur la côte."
       ],
       "drills": [
-        { "s": "Pendant trois jours, le vent a soufflé sans relâche sur toute la côte." },
-        { "s": "Pendant toute la semaine dernière, la neige a recouvert les routes de montagne." }
+        { "s": "Pendant trois jours, le vent a soufflé sans relâche sur toute la côte." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "maintien de pendant en tête de phrase", "status": "unchecked" }
@@ -325,13 +324,19 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "te-pendant-duree",
-      "claim": "搭配时间名词时，计数常用短形 an / jour，强调整段持续或带 tout / 形容词时用阴性长形 année / journée（主讲见 mots-confondus）。",
-      "cue": "强调整段持续或带 tout / 形容词时用阴性长形",
+      "claim": "搭配时间名词时，纯计数多用阳性短形 an / jour，强调整段持续或带 toute la / 描述性形容词时多用阴性长形 année / journée（dernier / prochain 不固定绑定，书面偶见 tout le jour；主讲见 mots-confondus）。",
+      "cue": "纯计数多用阳性短形 an / jour",
       "examples": [
-        "Hier, il a plu {p:pendant} toute la {a:journée}."
+        "J'ai vécu à Lyon {p:pendant} cinq ans, et je resterai à Nantes {p:pendant} deux mois.",
+        "{p:Pendant} trois jours, le vent a soufflé sans relâche sur la côte.",
+        "Hier, il a plu {p:pendant} toute la {a:journée}.",
+        "Elle a préparé ce concours {p:pendant} toute l'{a:année}, après avoir révisé trois {a:jours} par semaine."
       ],
       "drills": [
-        { "s": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud." }
+        { "s": "J'ai fait mes études à Lyon pendant trois ans." },
+        { "s": "L'hiver dernier, il a neigé sans interruption pendant trois jours." },
+        { "s": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud." },
+        { "s": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant toute l'année." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "an / année 与 jour / journée 搭配时长表达", "status": "unchecked" }
@@ -392,11 +397,12 @@
       "claim": "pour 也可直接接具体时间点（pour lundi、pour demain），表示定在某时交付或安排好。",
       "cue": "还可直接接具体时间点（pour demain、pour lundi",
       "examples": [
-        "Ce rapport est attendu {p:pour} lundi matin au plus tard."
+        "Ce rapport est attendu {p:pour} lundi matin au plus tard.",
+        "J'ai réservé une table {p:pour} demain soir près de la fenêtre."
       ],
       "drills": [
         { "s": "Le professeur demande ce devoir pour lundi matin au plus tard." },
-        { "s": "La livraison du mobilier est prévue pour jeudi matin." }
+        { "s": "J'ai déjà réservé une table pour demain soir au restaurant du coin." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "pour + repère temporel fixé", "status": "unchecked" }
@@ -411,7 +417,7 @@
       "claim": "en + 时长表示完成有终点任务的耗时，与强调过程的 pendant（仅在有终点且强调完工时对立）及指向将来的 dans 区分；提问用 En combien de temps… ?。",
       "cue": "表示完成一件有明确终点的事情总共耗费的时间",
       "examples": [
-        "Elle a couru le marathon {p:en} quatre heures.",
+        "Elle a couru le marathon {p:en} quatre heures. — {p:En} combien de temps as-tu fini ce roman ?",
         "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure."
       ],
       "drills": [
@@ -419,6 +425,7 @@
         { "s": "Cette traductrice expérimentée a traduit tout l'article en une matinée." },
         { "s": "Après le concert, nous avons discuté sur la place pendant deux heures." },
         { "s": "C'est un véritable record : le mécanicien a réparé le moteur en deux heures seulement." },
+        { "s": "Demain matin, l'équipe peindra tout le salon en trois heures grâce au pistolet à peinture." },
         { "s": "Hier soir, le chef a préparé tout le dîner dans quarante minutes seulement." },
         { "s": "— En combien de temps avez-vous repeint tout le salon ? — En une seule journée." }
       ],
@@ -439,7 +446,7 @@
         "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure."
       ],
       "drills": [
-        { "s": "Demain matin, l'équipe peindra tout le salon en trois heures grâce au pistolet à peinture." }
+        { "s": "La conférence commence dans quinze minutes : rejoignons vite l'amphithéâtre." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "混淆 en 与 dans 的典型错误", "status": "unchecked" }
@@ -451,10 +458,11 @@
       "kind": "condition",
       "strength": "must",
       "rule": "te-en-accomplish",
-      "claim": "表达耗费时间常用三组动词句型：人作主语用 mettre + 时长 + à + 不定式，事作主语用 prendre + 时长，无人称用 il faut + 时长 + pour + 不定式。",
-      "cue": "{v:mettre} + 时长 + {p:à} + 不定式（人作主语）",
+      "claim": "表达耗费时间常用三组动词句型：mettre + 时长 + à / pour + 不定式（教学更常教 à，pour 同样成立，人或事物均可作主语）、prendre + 时长（常以事物作主语，可带间宾）与 il faut + 时长 + pour + 不定式。",
+      "cue": "{v:mettre} + 时长 + {p:à} / {p:pour} + 不定式",
       "examples": [
         "Paul {v:met} vingt minutes {p:à} rejoindre la gare, et ce trajet {v:prend} dix minutes à vélo.",
+        "Ils ont mis deux bonnes heures {p:pour} tout ranger, et cette mise à jour {v:met} dix minutes {p:à} se terminer.",
         "{k:Il faut} deux heures {p:pour} atteindre le sommet."
       ],
       "drills": [
@@ -464,7 +472,7 @@
         { "s": "Il faut deux heures pour monter jusqu'au sommet du massif." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "constructions mettre du temps à / prendre du temps / il faut … pour", "status": "unchecked" }
+        { "source": "other", "title": "Trésor de la langue française informatisé (TLFi) — mettre", "topic": "mettre + durée + à / pour + infinitif", "status": "checked", "url": "https://www.cnrtl.fr/definition/mettre" }
       ],
       "from": ["F-T10", "A-T16"]
     },
@@ -477,7 +485,8 @@
       "cue": "表达「从过去某起点或某段时间以来一直没有发生某事」",
       "examples": [
         "Je ne l'{v:ai} pas {v:vu} {p:depuis} Noël.",
-        "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois."
+        "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois.",
+        "Depuis son déménagement, elle {k:n'}{v:a} {k:jamais} {v:manqué} un seul concert de sa chorale."
       ],
       "drills": [
         { "s": "Je ne l'ai pas vu depuis Noël." },
@@ -486,7 +495,8 @@
         { "s": "Je n'ai pas reçu de nouvelles de Romain depuis l'été dernier." },
         { "s": "Nous n'avons pas pris l'avion depuis cinq ans." },
         { "s": "Je ne l'ai pas vu depuis six mois : j'espère enfin le retrouver cette semaine." },
-        { "s": "Je n'ai pas revu mes cousins pendant leur départ à Montréal en 2022." }
+        { "s": "Je n'ai pas revu mes cousins pendant leur départ pour Montréal en 2022." },
+        { "s": "Depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "négation + passé composé + depuis", "status": "unchecked" }
@@ -509,7 +519,6 @@
         "Mon oncle {k:ne} {v:fume} {k:plus} {p:depuis} trois ans."
       ],
       "drills": [
-        { "s": "Depuis son déménagement en 2021, Claire n'habite plus à Lyon : elle vit désormais à Nantes." },
         { "s": "Depuis sa retraite en 2022, mon père ne travaille plus le week-end : il jardine maintenant." }
       ],
       "refs": [
@@ -527,14 +536,15 @@
       "examples": [
         "{k:Ça fait} cinq ans {k:que} j'{v:habite} dans ce quartier.",
         "{k:Il y a} vingt minutes {k:que} nous {v:attendons} le serveur.",
-        "{k:Voilà} deux ans {k:qu'}il {v:est parti} et {k:cela fait} six mois {k:que} je ne l'{v:ai} pas {v:vu}."
+        "{k:Voilà} deux ans {k:qu'}il {v:est parti} et {k:cela fait} six mois {k:que} je ne l'{v:ai} pas {v:vu}.",
+        "{k:Voici} dix ans {k:que} ce festival existe dans notre ville."
       ],
       "drills": [
         { "s": "J'habite dans ce quartier depuis cinq ans.", "answer": "Ça fait cinq ans que j'habite dans ce quartier." },
         { "s": "Cela fait déjà trois quarts d'heure que j'ai attendu devant le cinéma, où es-tu ?" },
         { "s": "Ça fait déjà vingt minutes que nous attendons le serveur." },
         { "s": "Il y a cinq ans que je travaille dans cette entreprise.", "answer": "Je travaille dans cette entreprise depuis cinq ans." },
-        { "s": "Voilà trois semaines que le chantier bloque cette avenue." },
+        { "s": "Voilà dix ans que cette librairie organise des lectures chaque jeudi." },
         { "s": "Ça fait déjà cinq ans que nous n'avons pas revu nos amis de lycée." },
         { "s": "Il a quitté Marseille il y a deux ans.", "answer": "Voilà deux ans qu'il a quitté Marseille." }
       ],
@@ -563,7 +573,7 @@
         "{k:Voilà} deux ans {k:qu'}il {v:est parti} et {k:cela fait} six mois {k:que} je ne l'{v:ai} pas {v:vu}."
       ],
       "drills": [
-        { "s": "Voilà dix ans que cette librairie organise des lectures chaque jeudi." }
+        { "s": "Dans une lettre officielle adressée au maire : « Cela fait maintenant cinq ans que notre association entretient ce jardin partagé. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "registre de ça fait … que vs cela fait / il y a / voilà … que", "status": "unchecked" }
@@ -597,12 +607,15 @@
       "cue": "接带主语和变位动词的完整从句，须用连词 {k:depuis que}",
       "examples": [
         "Cette bibliothèque accueille plus de lecteurs {p:depuis} sa rénovation.",
-        "{k:Depuis que} je fais du sport, je dors beaucoup mieux."
+        "Je connais ce quartier {p:depuis} longtemps, et il pleut {p:depuis} hier.",
+        "{k:Depuis que} je fais du sport, je dors beaucoup mieux.",
+        "Le quartier est plus calme {k:depuis qu'}on {v:a rendu} la rue piétonne."
       ],
       "drills": [
         { "s": "Depuis que je vais au travail à vélo, je me sens beaucoup moins stressé." },
         { "s": "Le quartier est beaucoup plus calme depuis qu'on a rendu la rue piétonne." },
         { "s": "Cette bibliothèque accueille beaucoup plus de lecteurs depuis sa rénovation." },
+        { "s": "Je connais cette libraire depuis longtemps, bien avant son déménagement rue Victor-Hugo." },
         { "s": "Depuis que nous habitons près de la mer, nous faisons de la voile tous les week-ends." },
         { "s": "J'ai arrêté le café le soir. Maintenant, je dors beaucoup mieux.", "answer": "Depuis que j'ai arrêté le café le soir, je dors beaucoup mieux." },
         { "s": "Depuis que je fais du sport, je dors beaucoup mieux." }
@@ -647,7 +660,6 @@
         "L'usine a fermé en 2019 ; {p:depuis}, le lieu abrite un musée."
       ],
       "drills": [
-        { "s": "L'usine a fermé ses portes en 2019 ; depuis, le bâtiment abrite un centre culturel." },
         { "s": "Marc a obtenu sa mutation en 2023 ; depuis, il travaille dans notre agence de Nantes." }
       ],
       "refs": [
@@ -684,7 +696,6 @@
         "Quand je l'ai rencontré, il {v:habitait} à Nantes {p:depuis} trois ans."
       ],
       "drills": [
-        { "s": "Quand la panne d'électricité est survenue, nous travaillions sur ce rapport depuis deux heures." },
         { "s": "Lorsque le train est enfin entré en gare, les voyageurs attendaient sur le quai depuis quarante minutes." },
         { "s": "Quand l'orage a éclaté hier soir, nous avons marché dans la montagne depuis trois heures." }
       ],
@@ -707,9 +718,12 @@
       "cue": "否定表「到当时为止已多久没做」或已先完成多久，则配愈过去时",
       "examples": [
         "{k:Ça faisait} vingt minutes {k:que} nous {v:attendions} quand le train est arrivé.",
-        "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement."
+        "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement.",
+        "Quand je suis arrivé à la gare, {k:il y avait} déjà dix minutes {k:que} le train {v:était parti}."
       ],
       "drills": [
+        { "s": "Quand le rideau s'est enfin levé, il y avait déjà vingt minutes que le public attendait dans le silence." },
+        { "s": "Lorsque nous sommes arrivés à la gare, il y avait déjà vingt minutes que le dernier train était parti." },
         { "s": "Lorsque je l'ai croisé en 2021, cela faisait cinq ans que je ne l'avais pas vu." },
         { "s": "Quand l'averse a commencé, nous attendions le bus depuis vingt minutes.", "answer": "Ça faisait vingt minutes que nous attendions le bus quand l'averse a commencé." }
       ],
@@ -736,6 +750,7 @@
       "examples": [
         "Il est arrivé à midi et il est reparti deux heures {k:plus tard}.",
         "Le chantier débutera dans six mois et le musée rouvrira trois mois {k:plus tard}.",
+        "Elle a passé l'entretien le 10 mars et a reçu la réponse deux jours {k:après}.",
         "{p:Au bout de} dix minutes, le train {v:est reparti}."
       ],
       "drills": [
@@ -749,7 +764,9 @@
         { "s": "Nous avons frappé à la porte ; au bout de quelques instants, le gardien est venu ouvrir." }
       ],
       "refs": [
-        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — après / bout / tard", "topic": "时长 + plus tard / après 与 au bout de + 时长", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9A3393" }
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — après", "topic": "时长 + après 与 après + 时长", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9A2289" },
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — bout", "topic": "au bout de + 时长", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9B1888" },
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — tard", "topic": "时长 + plus tard", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9T0314" }
       ],
       "from": ["F-T16", "A-T17", "A-T18"]
     },
@@ -765,7 +782,9 @@
         "Il est arrivé à midi et il est reparti deux heures {k:plus tard}."
       ],
       "drills": [
-        { "s": "Je reviens après vingt minutes exactement, attends-moi ici." }
+        { "s": "Je reviens après vingt minutes exactement, attends-moi ici." },
+        { "s": "Elle a déposé son dossier lundi et elle a reçu la réponse trois jours plus tard." },
+        { "s": "Les épreuves du concours auront lieu dans quatre mois et les résultats seront publiés dans trois semaines." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "dans 与 plus tard / après 的参照点分工", "status": "unchecked" }
@@ -777,20 +796,20 @@
       "kind": "condition",
       "strength": "must",
       "rule": "te-ref-plus-tard",
-      "claim": "以另一参照点往前推用「时长 + plus tôt / avant」（plus tôt 置时长后），不接具体时长表「此前」用独立副词 auparavant。",
-      "cue": "以另一参照点往前推用「时长 +",
+      "claim": "以另一参照点往前推用「时长 + plus tôt / avant / auparavant」（须置时长后）；auparavant 既可独立使用表「此前」，也可置于时长之后。",
+      "cue": "既可独立使用表「此前」，也可置于时长之后",
       "examples": [
         "Il a soutenu sa thèse en juin : il l'avait déposée trois mois {k:plus tôt}.",
+        "Il avait réservé son billet une semaine {k:avant}, comme il l'avait déjà fait un an {k:auparavant}.",
         "En 2020, elle a dirigé le musée ; {k:auparavant}, elle enseignait à Lille."
       ],
       "drills": [
-        { "s": "Paul a soutenu sa thèse en juin 2023 : il avait déposé son manuscrit trois mois plus tôt." },
         { "s": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois plus tôt." },
         { "s": "Le musée a rouvert en avril après avoir lancé les travaux plus tôt six mois." },
         { "s": "En 2020, Claire a pris la direction du musée ; auparavant, elle avait dirigé une galerie à Lille." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "repérage antérieur plus tôt / avant / auparavant", "status": "unchecked" }
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — auparavant", "topic": "auparavant 独立使用及置于时长之后（un mois, un an auparavant）", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9A3168" }
       ],
       "from": ["F-T17", "A-T19"]
     },
@@ -853,13 +872,17 @@
       "examples": [
         "{p:À partir de} lundi prochain, le magasin restera ouvert {p:jusqu'à} vingt heures.",
         "Nous partirons {p:dès} l'aube pour éviter les embouteillages.",
-        "Ce contrat reste valable {p:jusqu'en} 2028."
+        "Ce contrat reste valable {p:jusqu'en} 2028, et cette exposition dure {p:jusqu'en} octobre.",
+        "Les inscriptions ouvrent {p:à partir des} vacances de printemps et courent {p:jusqu'aux} examens de juin."
       ],
       "drills": [
         { "s": "À partir du 1er septembre prochain, la bibliothèque ouvrira à huit heures." },
+        { "s": "Le nouveau tarif réduit s'appliquera à partir des vacances d'été." },
         { "s": "Pour éviter les embouteillages, nous prendrons la route dès l'aube demain matin." },
         { "s": "L'exposition consacrée aux impressionnistes reste ouverte jusqu'au 30 novembre." },
-        { "s": "Le contrat de location est valable jusqu'à 2028, avec possibilité de renouvellement." }
+        { "s": "Le contrat de location est valable jusqu'à 2028, avec possibilité de renouvellement." },
+        { "s": "La piscine municipale reste ouverte chaque soir jusqu'à les fêtes de fin d'année." },
+        { "s": "Cette exposition temporaire est prolongée jusqu'en octobre au musée des Beaux-Arts." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bornes temporelles à partir de / dès / jusqu'à / jusqu'en", "status": "unchecked" }
@@ -899,10 +922,12 @@
       "cue": "指从说话此刻算起「最迟在……之内」",
       "examples": [
         "Merci de renvoyer ce formulaire {p:d'ici} vendredi soir.",
-        "Hier, elle a envoyé son dossier {p:avant} midi."
+        "Le technicien aura réparé la chaudière {p:d'ici} trois jours.",
+        "Hier, elle a envoyé son dossier {p:avant} midi, et demain elle rentrera {p:avant} dix-huit heures."
       ],
       "drills": [
         { "s": "Nous devons envoyer le dossier complet d'ici vendredi soir : il reste trois jours." },
+        { "s": "Le chantier touche à sa fin : les clés seront remises aux habitants d'ici trois jours au plus tard." },
         { "s": "Hier, elle a envoyé son mémoire avant midi, deux heures plus tôt que prévu." }
       ],
       "refs": [
@@ -915,14 +940,15 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "te-deadline-dici-sous",
-      "claim": "行政公文或合同规定办结答复时限推荐用 sous + 时长（如 sous 48 heures、sous huit jours），日常亦见 dans un délai de。",
+      "claim": "行政公文或合同规定办结答复时限推荐用 sous + 时长（如 sous huit jours），日常亦见 dans un délai de。",
       "cue": "推荐用 {p:sous} + 时长（sous 48 heures",
       "examples": [
-        "Toute réclamation doit être adressée au service client {p:sous} quarante-huit heures."
+        "Toute réclamation doit être adressée au service client {p:sous} quarante-huit heures.",
+        "Votre carte sera livrée {p:dans un délai de} cinq jours ouvrés."
       ],
       "drills": [
-        { "s": "Dans un avis administratif : « Toute réclamation doit être transmise sous quarante-huit heures. »" },
-        { "s": "Conformément au contrat, le service après-vente répond à toute demande sous huit jours." }
+        { "s": "Conformément au contrat, le service après-vente répond à toute demande sous huit jours." },
+        { "s": "Après validation de votre dossier, l'attestation est envoyée dans un délai de dix jours ouvrés." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "sous + délai en style administratif et commercial", "status": "unchecked" }
@@ -1014,7 +1040,7 @@
       "claim": "否定句中可用 de + 带冠词时间段（de la nuit、de toute la journée）强调「整整……都没……」，偏书面或强调语气，读到能认。",
       "cue": "可用 {p:de} + 带冠词时间段（de la nuit",
       "examples": [
-        "Inquiet, il n'a pas fermé l'œil {p:de} la nuit."
+        "Inquiet, il n'a pas fermé l'œil {p:de} la nuit, et il n'a rien mangé {p:de} toute la journée."
       ],
       "drills": [
         { "s": "Inquiet avant son examen, Romain n'a pas fermé l'œil de la nuit." },

@@ -4355,7 +4355,9 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
   const teNew = raw8c.drills["temps-expr"];
   const ntNew = raw8c.drills["nombres-temps"];
   const totalNew = teNew.length + ntNew.length;
-  assert.ok(totalNew >= 80 && totalNew <= 130, `8c total new drills ${totalNew} outside 80..130`);
+  assert.ok(totalNew >= 80 && totalNew <= 150, `8c total new drills ${totalNew} outside 80..150`);
+  assert.equal(teNew.length, 70, "temps-expr new drills count");
+  assert.equal(ntNew.length, 70, "nombres-temps new drills count");
   for (const [pid, arr] of [
     ["temps-expr", teNew],
     ["nombres-temps", ntNew],
@@ -4575,6 +4577,91 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     [],
     "negative fixtures must pass cleanly",
   );
-  // Real atlas scan across ALL 144 + 135 = 279 retained drills of 8c
+  // Real atlas scan across ALL retained drills of 8c
   assert.deepEqual(scanLegalVariants8c([...te.drills, ...nt.drills]), []);
+
+  // 8. Rework R1–R4 positive/negative regression assertions
+  // R1: mettre + duration + pour + inf. is valid; mettre is not restricted to human subjects
+  const d1p1ybao = drillById(te, "temps-expr:1p1ybao");
+  assert.equal(d1p1ybao.k, "f");
+  assert.deepEqual(d1p1ybao.r, []);
+  assert.equal(gradeWritten(d1p1ybao, "pour").result, "right");
+  assert.equal(gradeWritten(d1p1ybao, "de").result, "wrong");
+  const dU0c1g5 = drillById(te, "temps-expr:u0c1g5");
+  assert.equal(dU0c1g5.k, "c");
+  assert.ok(!dU0c1g5.o.includes("pour"), "u0c1g5 must not list pour as a distractor");
+  const d14dbux3 = drillById(te, "temps-expr:14dbux3");
+  assert.equal(d14dbux3.k, "c");
+  assert.ok(d14dbux3.o.includes("met"), "14dbux3 keeps met distractor");
+  assert.match(d14dbux3.e?.met ?? "", /\bme\b/u, "14dbux3 met reason must point to indirect object me");
+  assert.doesNotMatch(d14dbux3.e?.met ?? "", /人作主语|须为人/u);
+  const enAccRule = te.rules.find((r) => r.id === "te-en-accomplish")!;
+  assert.match(enAccRule.text, /\{p:à\}\s*\/\s*\{p:pour\}/u, "te-en-accomplish must allow à / pour");
+  assert.doesNotMatch(enAccRule.text, /主语须为人|人作主语/u);
+
+  // R2: duration + auparavant accepted; rule no longer restricts auparavant to duration-less use
+  const d1ul1flb = drillById(te, "temps-expr:1ul1flb");
+  assert.equal(d1ul1flb.k, "t");
+  for (const ok of ["plus tôt", "avant", "auparavant"]) assert.equal(gradeWritten(d1ul1flb, ok).result, "right", `1ul1flb ${ok}`);
+  assert.equal(gradeWritten(d1ul1flb, "il y a").result, "wrong");
+  const dTjpymo = drillById(te, "temps-expr:tjpymo");
+  assert.equal(dTjpymo.k, "f");
+  for (const ok of ["six mois plus tôt", "six mois avant", "six mois auparavant"])
+    assert.equal(gradeWritten(dTjpymo, ok).result, "right", `tjpymo ${ok}`);
+  assert.equal(gradeWritten(dTjpymo, "plus tôt six mois").result, "wrong");
+  assert.doesNotMatch(refRule.text, /不接具体时长|无时长副词用 auparavant/u);
+  const refFormulaText = Array.isArray(refRule.formula) ? refRule.formula.join("\n") : (refRule.formula ?? "");
+  assert.doesNotMatch(refFormulaText, /无时长副词用 auparavant/u);
+
+  // R3: all 11 written/fix/transform drills accept legal forms and reject real errors
+  const r3Cases: readonly [typeof te, string, readonly string[], readonly string[]][] = [
+    [te, "temps-expr:x09kf3", ["depuis", "après"], ["pendant"]],
+    [nt, "nombres-temps:15qfit3", ["au", "du"], ["en"]],
+    [nt, "nombres-temps:nv27vi", ["dans les années", "pendant les années", "durant les années", "au cours des années"], ["en les années"]],
+    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée"], ["dans le matin"]],
+    [nt, "nombres-temps:wp4c0", ["le soir", "en soirée", "dans la soirée"], ["dans le soir"]],
+    [nt, "nombres-temps:a4zsto", ["par mois", "le mois", "chaque mois", "tous les mois"], ["par le mois"]],
+    [te, "temps-expr:1t5wpfd", ["Désormais", "Dorénavant", "Maintenant"], ["Depuis maintenant"]],
+    [te, "temps-expr:k5p9tg", ["Désormais", "Dorénavant", "Maintenant", "À présent"], ["Depuis maintenant"]],
+    [nt, "nombres-temps:xh2d79", ["midi et demi", "midi et demie", "midi trente"], ["midi et demis"]],
+    [
+      te,
+      "temps-expr:14xtnt5",
+      [
+        "L'année dernière, nous sommes restés deux semaines en Corse.",
+        "Nous sommes restés deux semaines en Corse l'année dernière.",
+        "L'année dernière nous sommes restés deux semaines en Corse.",
+      ],
+      ["L'année dernière, nous sommes restés depuis deux semaines en Corse."],
+    ],
+    [
+      te,
+      "temps-expr:yoxptn",
+      [
+        "Je travaille dans cette entreprise depuis cinq ans.",
+        "Je travaille depuis cinq ans dans cette entreprise.",
+        "Depuis cinq ans, je travaille dans cette entreprise.",
+        "Depuis cinq ans je travaille dans cette entreprise.",
+      ],
+      ["Je travaille dans cette entreprise il y a cinq ans."],
+    ],
+  ];
+  for (const [pt, id, rights, wrongs] of r3Cases) {
+    const dr = drillById(pt, id);
+    assert.equal(dr.k === "t" || dr.k === "f" || dr.k === "x", true, `${id} must be written`);
+    if (dr.k === "t" || dr.k === "f" || dr.k === "x") {
+      for (const ans of rights) assert.equal(gradeWritten(dr, ans).result, "right", `${id} must accept "${ans}"`);
+      for (const bad of wrongs) assert.equal(gradeWritten(dr, bad).result, "wrong", `${id} must reject "${bad}"`);
+    }
+  }
+
+  // R4: no over-strong syntactic assertions in 1088f7a or te-pendant-duree
+  const d1088f7a = drillById(nt, "nombres-temps:1088f7a");
+  assert.equal(d1088f7a.k, "c");
+  for (const reason of Object.values(d1088f7a.e ?? {})) {
+    assert.doesNotMatch(reason, /不能再直接接|不接 chaque semaine/u, `1088f7a over-strong reason: ${reason}`);
+  }
+  const pendRule = te.rules.find((r) => r.id === "te-pendant-duree")!;
+  assert.match(pendRule.text, /dernier\s*\/\s*prochain/u, "te-pendant-duree must note dernier/prochain exception");
+  assert.match(pendRule.text, /tout le jour/u, "te-pendant-duree must note literary tout le jour");
 });

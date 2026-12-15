@@ -55,5 +55,35 @@
     "cue": "保留前句的具体方位介词",
     "starts": "devant",
     "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
+  },
+  "temps-expr:195t0il": {
+    "cue": "用 Voilà … que 改写",
+    "starts": "Voilà",
+    "source": "data/grammar/coverage/temps-expr.json#te-fronted-duration-frames"
+  },
+  "temps-expr:rccdv2": {
+    "cue": "用 À partir de maintenant 改写句首",
+    "starts": "À partir de",
+    "source": "data/grammar/coverage/temps-expr.json#te-desormais-dorenavant-register"
+  },
+  "temps-expr:1158w50": {
+    "cue": "用固定短语 J'en ai … 改写",
+    "starts": "J'en ai",
+    "source": "data/grammar/coverage/temps-expr.json#te-en-avoir-pour"
+  },
+  "nombres-temps:xh2d79": {
+    "cue": "用 midi",
+    "starts": "midi",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-midi-minuit-et-demi"
+  },
+  "nombres-temps:bnwczo": {
+    "cue": "用 en",
+    "starts": "en",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-time-of-day-habit-vs-ee"
+  },
+  "nombres-temps:1ds2i69": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous les",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
   }
 }

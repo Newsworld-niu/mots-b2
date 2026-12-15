@@ -297,7 +297,7 @@
    {"k": "f", "s": "J'attends le bus {il y a} vingt minutes.", "r": ["depuis"], "z": "我等公交车已经二十分钟了。", "y": "持续至今用 depuis + 现在时", "g": "t0"},
    {"k": "f", "s": "Ils ont construit leur maison {en} six mois.", "r": [], "z": "他们用六个月建好了房子。", "y": "en + 时长：完成所需时间，原句正确", "g": "r3"},
    {"k": "f", "s": "Je reviens {après} vingt minutes exactement, attends-moi ici.", "r": ["dans"], "z": "我整整二十分钟后回来，在这儿等我。", "y": "从说话此刻（attends-moi ici）算起「二十分钟后」的确切将来时间点用 dans（exactement 排除表「之内」的 d'ici），不用 après", "g": "t4"},
-   {"k": "x", "q": "Il y a cinq ans que je travaille dans cette entreprise.", "a": ["Je travaille dans cette entreprise depuis cinq ans.", "Depuis cinq ans, je travaille dans cette entreprise."], "h": "用 depuis 改写", "z": "我在这家公司工作五年了。", "y": "il y a … que = depuis，动词用现在时", "g": "r0"}
+   {"k": "x", "q": "Il y a cinq ans que je travaille dans cette entreprise.", "a": ["Je travaille dans cette entreprise depuis cinq ans.", "Je travaille depuis cinq ans dans cette entreprise.", "Depuis cinq ans, je travaille dans cette entreprise.", "Depuis cinq ans je travaille dans cette entreprise."], "h": "用 depuis 改写", "z": "我在这家公司工作五年了。", "y": "il y a … que = depuis，动词用现在时（depuis cinq ans 可置句尾、动词后或句首，带或不带逗号均接受）", "g": "r0"}
   ],
   "discours-indirect": [
    {"s": "Elle a dit : « Je suis fatiguée. » → Elle a dit qu'elle [était] fatiguée.", "x": [["est", "书面规则：主句为过去时，原话的现在时变为未完成过去时"], ["serait", "条件式对应原话的将来时"], ["a été", "复合过去时不对应原话的现在时"]], "h": "现在时 → ?", "z": "她说她累了。", "y": "主句过去时：现在时 → 未完成过去时 était", "g": "r0"},
