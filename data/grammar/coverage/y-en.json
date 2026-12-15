@@ -211,7 +211,7 @@
       "cross": {
         "topic": "chez-person-as-place",
         "owner": { "point": "lieu", "rule": "lieu-maison-chez" },
-        "peers": [{ "point": "y-en", "rule": "y-place-and-a-thing" }]
+        "peers": [{ "point": "y-en", "rule": "y-place-and-a-thing" }, { "point": "toniques", "rule": "ton-after-prep" }]
       },
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "chez + 人作处所状语与 y 的替代", "status": "unchecked" }

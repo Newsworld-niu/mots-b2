@@ -374,7 +374,24 @@
       "from": [
         "F-01",
         "A-01"
-      ]
+      ],
+      "cross": {
+        "topic": "chez-person-as-place",
+        "owner": {
+          "point": "lieu",
+          "rule": "lieu-maison-chez"
+        },
+        "peers": [
+          {
+            "point": "y-en",
+            "rule": "y-place-and-a-thing"
+          },
+          {
+            "point": "toniques",
+            "rule": "ton-after-prep"
+          }
+        ]
+      }
     },
     {
       "id": "ton-prep-subject-err",
@@ -660,7 +677,20 @@
       ],
       "from": [
         "F-33"
-      ]
+      ],
+      "cross": {
+        "topic": "entre-parmi-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-after-prep"
+        },
+        "peers": [
+          {
+            "point": "lieu",
+            "rule": "lieu-entre-parmi"
+          }
+        ]
+      }
     },
     {
       "id": "ton-prep-thing-boundary",

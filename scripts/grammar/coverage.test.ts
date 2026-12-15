@@ -1864,7 +1864,7 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     "a-person-no-y-tonic": ["pronoms-objet#obj-penser-a-tonic", "y-en#y-no-person"],
     "a-thing-y-vs-coi": ["y-en#y-place-and-a-thing", "pronoms-objet#obj-coi-basic"],
     "causative-clitic-placement": ["causatif#caus-pronoun-pos", "double-pronoms#dp-causatif-faire", "pronoms-objet#obj-faire-laisser-place"],
-    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "clitic-cod-pp-agree": ["pronoms-objet#obj-cod-agree-bridge", "double-pronoms#dp-compound-inf"],
     "clitic-compound-neg-order": ["pronoms-objet#obj-place-simple-compound", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
     "clitic-infinitive-placement": ["pronoms-objet#obj-place-inf", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
@@ -3835,10 +3835,10 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     assert.ok(!ppCoreIds.includes(advId), `place-prep: ${advId} must not be in core`);
   }
 
-  // 3. Exact cross-topic signatures across all 8 topics
+  // 3. Exact cross-topic signatures across all 9 topics (entre-parmi-tonic was linked when 5c added toniques)
   const expectedCross8b: Record<string, [string, ...string[]]> = {
     "article-city-contraction": ["contraction#place-names-contract", "place-prep#pp-article-cities"],
-    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "compound-prep-a-contraction": ["contraction#a-contract", "lieu#lieu-route-direction"],
     "compound-prep-de-contraction": ["contraction#de-contract", "lieu#lieu-locutions-de"],
     "country-gender-prep": [
@@ -3848,6 +3848,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       "contraction#place-names-contract",
     ],
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
   };
@@ -4469,15 +4470,17 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
   const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as { entries: { point: string }[] };
   assert.equal(ltBase.entries.filter((x) => (BATCH_5C as readonly string[]).includes(x.point)).length, 0, "5c lt-baseline items must be cleared");
 
-  // 8. Exact cross-link signatures across all 29 topics
+  // 8. Exact cross-link signatures across all 31 topics (29 from 5c plus 2 shared with 8b lieu)
   const expectedCross5c: Record<string, [string, ...string[]]> = {
     "celui-relative-antecedent": ["relatifs#rel-celui-antecedent", "poss-dem#dem-pron-celui"],
     "certain-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-certains"],
     "cest-a-tonic-de-inf": ["toniques#ton-etre-a", "mise-en-relief#mr-prep-fronted"],
     "cest-qui-coordinated-subject": ["mise-en-relief#mr-cest-qui", "toniques#ton-cest-qui-coord"],
     "chacun-possessive-agreement": ["poss-dem#poss-on-chacun", "indefinis#indef-chaque-chacun"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
     "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
+    "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "etre-a-possession": ["toniques#ton-etre-a", "poss-dem#poss-emphatic-a-moi"],
     "forbidden-double-pron-tonic-a": ["double-pronoms#dp-forbidden-combo", "toniques#ton-after-prep"],
     "generic-on-soi": ["toniques#ton-soi-generic", "indefinis#indef-on-readings", "passif-autres#pa-on-active"],
@@ -4505,7 +4508,8 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
 
   // 9. Every newly added related edge is actually used by a cross topic
   const addedRelated5c: Record<string, readonly string[]> = {
-    toniques: ["y-en", "double-pronoms", "pronominaux", "poss-dem", "indefinis", "passif-autres", "verbes-prep"],
+    toniques: ["y-en", "double-pronoms", "pronominaux", "poss-dem", "indefinis", "passif-autres", "verbes-prep", "lieu"],
+    lieu: ["toniques"],
     "poss-dem": ["pronoms-objet", "double-pronoms", "articles-nuances"],
     indefinis: ["toniques", "adverbes", "adj-place", "y-en", "relatifs", "relatifs-composes", "passif-autres"],
     "y-en": ["indefinis"],
