@@ -381,7 +381,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
       ],
-      "from": ["F-14"]
+      "from": ["F-14"],
+      "cross": {
+        "topic": "quelque-approx-number",
+        "owner": {
+          "point": "proportion",
+          "rule": "prop-approx-words"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-literary-variants"
+          }
+        ]
+      }
     },
     {
       "id": "prop-approx-plus-de-la-moitie",

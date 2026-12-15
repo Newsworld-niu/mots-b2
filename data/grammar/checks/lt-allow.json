@@ -177,5 +177,12 @@
   {"text":"Il est probable que le train a du retard ce soir.","rule":"IL_EST_IMPORTANT_QUE_SUBJ","match":"a","offset":29,"why":"肯定句 il est probable que 表示高概率判断，规范接直陈式现在时 a，LT 误套虚拟式规则。"},
   {"text":"Bien qu'elles se soient téléphoné, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"téléphoné","offset":24,"why":"téléphoner à quelqu’un 中相互代词 se 作间接宾语，过去分词 téléphoné 不配合。"},
   {"text":"Bien qu'elles se soient parlé longuement hier soir, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"},
-  {"text":"Bien qu'elles se soient parlé longuement, elles restent en désaccord.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"}
+  {"text":"Bien qu'elles se soient parlé longuement, elles restent en désaccord.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"},
+  {"text":"Nos enfants dorment déjà, mais les leurs jouent encore dans le salon.","rule":"PAS_DE_VERBE_APRES_POSSESSIF_DEMONSTRATIF","match":"jouent","offset":41,"why":"les leurs 是复数主有代词（代替 leurs enfants），充当复数动词 jouent 的主语，LanguageTool 误将其判为限定词。"},
+  {"text":"Elle est restée toute seule, mais elle semble tout heureuse.","rule":"TOUS_TOUT","match":"tout heureuse","offset":46,"why":"heureuse 以哑音 h 开头，副词 tout 在元音或哑音 h 开头的阴性形容词前保持不变（OQLF BDL「Tout employé comme adverbe」）。"},
+  {"text":"Elle est tout heureuse.","rule":"TOUS_TOUT","match":"tout heureuse","offset":9,"why":"heureuse 以哑音 h 开头，副词 tout 在元音或哑音 h 开头的阴性形容词前保持不变（OQLF BDL「Tout employé comme adverbe」）。"},
+  {"text":"Dans la foule, je n'ai reconnu que toi, ni lui ni elle n'étaient là.","rule":"ACCORD_R_PERS_VERBE","match":"elle n'étaient","offset":50,"why":"ni lui ni elle 为并列否定主语（指两人均不在场），谓语用复数 n'étaient 完全合规范，LanguageTool 误将 elle 单独判为主语。"},
+  {"text":"Il préfère ne rien dire et ne déranger personne.","rule":"NE_IMP_PAS","match":"déranger","offset":30,"why":"ne déranger personne 是由 préferer 支配的否定不定式，否定词由句末 personne 承担，不加 pas，也并非命令式。"},
+  {"text":"Dans certains textes suivant la tolérance de 1976, on rencontre « elle est toute heureuse » à côté de « elle est tout heureuse ».","rule":"TOUS_TOUT","match":"tout heureuse","offset":113,"why":"heureuse 以哑音 h 开头，常规规范中修饰阴性形容词的副词 tout 在元音或哑音 h 前保持不变（OQLF BDL「Tout employé comme adverbe」）。"},
+  {"text":"Dans l'expression figée « À tous égards, ce bilan est positif », la liaison fait prononcer « tous » /tuz/.","rule":"FR_SPELLING_RULE","match":"tuz","offset":101,"why":"双斜线中的 /tuz/ 是 tous 发生联诵时的音标转写，并非拼写错误。"}
 ]

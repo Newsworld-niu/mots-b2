@@ -1,0 +1,2282 @@
+{
+  "point": "toniques",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "介词后用重读代词"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "主语代词误放介词后"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "eux/elles 与混合群体"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "句首句末复指主语"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "第三人称重读可直接作主语"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "moi/toi 不单独充当主语"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "重复强调宾语"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "无动词回答与追问"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "c'est + 重读代词"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "ce sont eux 与 c'est eux"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "比较 que 后用重读"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "comme/ni/sauf/ne…que 后"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "附和反驳四分法"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "moi pas、moi non 口语变体"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "être à 表归属"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "c'est à moi de 表轮到"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "penser à 类动词接人"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "parler à 类仍用 lui/leur"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "de + 具体人与 en"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "双代词禁配改写"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "代动词 + à/de + 人"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "c'est moi qui 动词人称"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "并列主语总结代词"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "toi et moi, on 口语总结"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "泛指主语配 soi"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "chacun 后 soi 与 lui"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "on = nous 用 nous"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "en soi、cela va de soi"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "-même(s) 与 vous-même(s)"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "moi-même 与 même moi"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "lui 的两种身份"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "介词后指物少用重读"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "entre eux、d'entre eux"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "moi seul、lui seul"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "nous autres 圈子限定"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "quant à moi 引出立场"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "肯定命令式 -moi / -toi"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "介词支配与并列人称"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "脱位复指与对比主语之别"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "带 seul/même 的直接主语"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "短答与极性回应"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "限制或并列宾语重读"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "动词决定间宾或介词补语"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "确定人与 en 的偏好"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "双代词阻断与代动词补语"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "泛指不定式与 soi"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "chacun 回指歧义选择"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "on 指具体群体的回指"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "并列人称优先级"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "尊称 vous 的 même 单复数"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "命令式遇 en 的省音"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "归属与轮到之别"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "c'était/ce sera/ce n'est pas + 重读"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "形容词 + de/à + 重读"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "à lui seul 一己之力"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "nous deux、eux tous"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "selon moi、malgré lui"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "moi qui croyais 感叹句"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "Lui, mentir ? 感叹不定式"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "fier de lui 回指歧义"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "moi 放并列末位礼貌习惯"
+    }
+  ],
+  "items": [
+    {
+      "id": "ton-prep-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "介词（avec、chez、pour、sans、à côté de、derrière 等）后接人称代词或并列人称时用重读代词。",
+      "cue": "介词（avec、chez、pour、sans",
+      "examples": [
+        "Tu viens au cinéma avec {c:nous} ?",
+        "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
+        "Je dîne chez {c:eux} ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Tu viens au cinéma avec nous ?"
+        },
+        {
+          "s": "Mes voisins sont sympas, je dîne souvent chez eux."
+        },
+        {
+          "s": "Ma mère adore le chocolat, alors j'ai préparé ce gâteau pour elle."
+        },
+        {
+          "s": "Tu as une place libre à côté de toi ?"
+        },
+        {
+          "s": "Nicolas marche devant, je suis juste derrière lui."
+        },
+        {
+          "s": "Ils sont partis sans moi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "介词后的重读人称代词",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "重读人称代词的句法位置",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01",
+        "A-01"
+      ]
+    },
+    {
+      "id": "ton-prep-subject-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "介词后误用主语代词（avec je、pour il、avec ils、Ce cadeau est pour il.）是错误的。",
+      "cue": "不能放在介词后",
+      "examples": [
+        "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
+        "Je dîne chez {c:eux} ce soir."
+      ],
+      "wrong": [
+        "avec je",
+        "pour il",
+        "avec ils",
+        "Ce cadeau est pour il."
+      ],
+      "drills": [
+        {
+          "s": "Tu veux venir au marché avec je ce matin ?"
+        },
+        {
+          "s": "Le facteur a laissé ce colis pour il."
+        },
+        {
+          "s": "Je suis allé au restaurant avec ils."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "弱式主语代词与重读代词分工",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "ton-prep-de-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "parler de 等带 de 的动词接具体个体的人时，在动词后用 de + 重读代词。",
+      "cue": "parler de 等带 de 的动词",
+      "examples": [
+        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "C'est un collègue remarquable : toute l'équipe parle souvent de lui."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "de + 具体人用重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19"
+      ],
+      "cross": {
+        "topic": "de-person-tonic-vs-en",
+        "owner": {
+          "point": "y-en",
+          "rule": "en-person-boundary"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-after-prep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-prep-de-person-vs-en-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ton-after-prep",
+      "claim": "指具体确定的人时，规范表达推荐用 de + 重读代词（口语中亦常见 en 回指，不作硬错）。",
+      "cue": "规范表达推荐用 de + 重读代词",
+      "examples": [
+        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "En évoquant sa professeure de piano, Claire dit qu'elle parle souvent d'elle avec gratitude."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "en 指代具体人的语体边界",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "ton-prep-double-pron-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "双宾语代词禁用组合不能并排前置，须保留直接宾语代词并将间接宾语改写为动词后的 à + 重读代词。",
+      "cue": "双宾语代词禁用组合改写",
+      "examples": [
+        "Il m'a présenté {p:à} {c:elle}, puis nous nous sommes adressés {p:à} {c:eux}."
+      ],
+      "drills": [
+        {
+          "s": "Mon directeur ne connaissait pas encore Julie : il m'a présenté à elle ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "双宾语代词禁用组合改写",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-20",
+        "A-08"
+      ],
+      "cross": {
+        "topic": "forbidden-double-pron-tonic-a",
+        "owner": {
+          "point": "double-pronoms",
+          "rule": "dp-forbidden-combo"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-after-prep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-prep-pronominal-tonic",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "代词式动词接 à / de + 人时（如 se méfier de、s'adresser à），不与 lui / leur 并排，须在动词后写介词 + 重读代词。",
+      "cue": "代词式动词接 à / de + 人",
+      "examples": [
+        "Il m'a présenté {p:à} {c:elle}, puis nous nous sommes adressés {p:à} {c:eux}."
+      ],
+      "drills": [
+        {
+          "s": "Cet interlocuteur a déjà trahi ses promesses : nos partenaires se méfient beaucoup de lui."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "代动词介词补语接人",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-21",
+        "A-08"
+      ],
+      "cross": {
+        "topic": "pronominal-prep-person-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-after-prep"
+        },
+        "peers": [
+          {
+            "point": "pronominaux",
+            "rule": "pron-imperatif"
+          },
+          {
+            "point": "pronominaux",
+            "rule": "pron-prepositions-impersonal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-prep-adj-a-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "形容词带介词 de / à 接人时（fier de、fidèle à），在介词后用重读代词。",
+      "cue": "形容词带 à / de + 人",
+      "examples": [
+        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "Sophie a remporté le premier prix : ses parents sont très fiers d'elle."
+        },
+        {
+          "s": "Malgré les critiques, cette journaliste reste fidèle à eux, ses anciens collègues."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "形容词补语中的重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "ton-prep-adj-ambiguous",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "ton-after-prep",
+      "claim": "fier de lui 在语境可能指向主语或第三者时，更自然地补充上下文或改用 lui-même 消歧。",
+      "cue": "fier de lui 出现指向主语或第三者的歧义",
+      "examples": [
+        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "Pour éviter toute ambiguïté après avoir félicité son frère, Marc précise que son frère est fier de lui-même."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "第三人称回指歧义与 même 消歧",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-08"
+      ]
+    },
+    {
+      "id": "ton-prep-entre-dentre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-after-prep",
+      "claim": "entre 与 d'entre 后接复数人称代词时，用重读代词（entre eux、d'entre eux）。",
+      "cue": "entre、d'entre、selon、malgré、quant à 等）后面",
+      "examples": [
+        "Trois d'entre {c:eux} en ont discuté entre {c:eux} avant le vote."
+      ],
+      "drills": [
+        {
+          "s": "Parmi ces dix candidats, trois d'entre eux ont déjà travaillé à l'étranger."
+        },
+        {
+          "s": "Les deux voisins ont réglé ce désaccord entre eux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "entre / d'entre 后接重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "ton-prep-thing-boundary",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "ton-after-prep",
+      "claim": "介词后指代无生命事物时少用重读代词，更自然地改用副词（如 avec）或 y / en。",
+      "cue": "介词后指代无生命事物时更自然地改用副词",
+      "examples": [
+        "Cette valise est lourde, mais je pars quand même avec ; quant {p:à} {c:moi}, je préfère voyager léger."
+      ],
+      "drills": [
+        {
+          "s": "Cette valise est un peu lourde, mais je pars quand même avec."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "重读代词指人的限制与副词替代",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "ton-prep-quant-a",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ton-after-prep",
+      "claim": "议论或正式书面引出个人立场时，推荐用 quant à + 重读代词（quant à moi）。",
+      "cue": "推荐用 quant à moi 引出立场",
+      "examples": [
+        "Cette valise est lourde, mais je pars quand même avec ; quant {p:à} {c:moi}, je préfère voyager léger."
+      ],
+      "drills": [
+        {
+          "s": "Mes collègues préfèrent le télétravail ; quant à moi, je travaille mieux au bureau."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quant à 引出话题",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "ton-prep-selon-malgre",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ton-after-prep",
+      "claim": "观点与让步介词 selon、malgré 后接重读代词（selon lui、malgré elle），在论述中更自然。",
+      "cue": "selon moi、malgré elle 等也更自然",
+      "examples": [
+        "Selon {c:moi}, elle a réussi malgré {c:eux}."
+      ],
+      "drills": [
+        {
+          "s": "Ce chercheur a convaincu le jury : selon lui, l'expérience reste fiable malgré les délais."
+        },
+        {
+          "s": "Claire avait déconseillé ce départ, mais la décision a été prise malgré elle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "selon / malgré 后接重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-05"
+      ]
+    },
+    {
+      "id": "ton-eux-elles-gender",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-eux-elles",
+      "claim": "复数第三人称重读代词全阴性用 elles，全阳性或男女混合用 eux。",
+      "cue": "指代多个女性时，重读代词用",
+      "examples": [
+        "Mes deux tantes habitent à Lyon : je passe Noël chez {c:elles}.",
+        "Claire et Thomas arrivent bientôt : nous dînons avec {c:eux}."
+      ],
+      "drills": [
+        {
+          "s": "Mes deux tantes habitent à Bordeaux : je passe Noël chez elles."
+        },
+        {
+          "s": "Claire et Thomas sont en retard : nous allons commencer sans eux."
+        },
+        {
+          "s": "Sophie, Emma et leur frère adorent le sport : j'ai acheté trois billets pour eux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "复数重读代词 eux 与 elles",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "ton-eux-elles-mixed-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-eux-elles",
+      "claim": "男女混合群体误用阴性复数 elles（Paul et Marie ? Je dîne chez elles ce soir.）是错误的。",
+      "cue": "男女混合的一群人要用阳性复数 eux",
+      "examples": [
+        "Claire et Thomas arrivent bientôt : nous dînons avec {c:eux}."
+      ],
+      "wrong": [
+        "Paul et Marie ? Je dîne chez elles ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Mes sœurs viennent ce week-end, je vais au musée avec eux."
+        },
+        {
+          "s": "Marie et son mari tiennent une boulangerie : tout le quartier achète du pain chez eux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "男女混合复数用 eux",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "ton-dislocation-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-emphasis-standalone",
+      "claim": "左脱位或句末复指强调主语时，重读代词置于句首或句末并保留原主语代词（Moi, je…；Lui, il…；Je viens, moi）。",
+      "cue": "左脱位或句末复指强调主语时",
+      "examples": [
+        "{c:Moi}, je préfère le thé au café.",
+        "{c:Moi}, il ne m'a pas prévenu, mais je viens, {c:moi}."
+      ],
+      "drills": [
+        {
+          "s": "Moi, je préfère le thé."
+        },
+        {
+          "s": "Lui, il mange de tout, mais sa femme est végétarienne."
+        },
+        {
+          "s": "Toi, tu arrives toujours à l'heure !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "主语左脱位与右脱位复指",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-04",
+        "A-02"
+      ],
+      "cross": {
+        "topic": "tonic-left-dislocation",
+        "owner": {
+          "point": "mise-en-relief",
+          "rule": "mr-dislocation"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-emphasis-standalone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-third-person-direct-subject",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ton-emphasis-standalone",
+      "claim": "第三人称重读代词 lui / eux 在鲜明对比或并列中可直接作变位动词主语，无需补加 il / ils。",
+      "cue": "第三人称直接对比主语",
+      "examples": [
+        "{c:Lui} travaille le dimanche, {c:eux} se reposent."
+      ],
+      "drills": [
+        {
+          "s": "Dans cet atelier, lui dessine les plans et sa sœur réalise les maquettes."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "第三人称重读代词直接作主语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05",
+        "A-02"
+      ]
+    },
+    {
+      "id": "ton-moi-toi-no-bare-subject",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ton-emphasis-standalone",
+      "claim": "不带 seul 等限定成分时，第一、二人称重读代词 moi / toi 不能单独充当变位动词主语，须保留 je / tu。",
+      "cue": "不带 seul 等限定成分时不能单独作变位动词主语",
+      "examples": [
+        "{c:Moi}, je préfère le thé au café."
+      ],
+      "drills": [
+        {
+          "s": "Tu habites à Marseille."
+        },
+        {
+          "s": "Moi, je préfère le thé au café."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "第一二人称重读代词作主语限制",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "ton-emphasis-object-redouble",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ton-emphasis-standalone",
+      "claim": "口语中可将重读代词置于句首或句末与宾语代词呼应以强调宾语，正式书面语更自然地用强调句。",
+      "cue": "复指强调宾语",
+      "examples": [
+        "{c:Moi}, il ne m'a pas prévenu, mais je viens, {c:moi}."
+      ],
+      "drills": [
+        {
+          "s": "À l'oral, pour insister sur le destinataire : « Moi, le directeur ne m'a rien annoncé. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "宾语脱位强调的语体差异",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "ton-standalone-reply",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-emphasis-standalone",
+      "claim": "不带动词的简短回答（— Moi !）与追问（Et toi ?）使用重读代词。",
+      "cue": "不带动词的简短回答",
+      "examples": [
+        "— Qui veut le dernier croissant ? — {c:Moi} !",
+        "Je rentre en métro. Et {c:toi} ?"
+      ],
+      "drills": [
+        {
+          "s": "— Qui veut le dernier croissant ? — Moi !"
+        },
+        {
+          "s": "— Je rentre en métro. Et toi ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "独立句与省略答句中的重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-08",
+        "A-04"
+      ]
+    },
+    {
+      "id": "ton-seul-focus",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ton-emphasis-standalone",
+      "claim": "重读代词后接 seul(e)（如 lui seul）突出排他性「唯独某人」，比普通主语更自然。",
+      "cue": "加限定成分 moi seul / lui seul",
+      "examples": [
+        "{c:Lui} seul connaît le code de l'immeuble."
+      ],
+      "drills": [
+        {
+          "s": "Parmi tous les techniciens, lui seul connaît le mot de passe du serveur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "重读代词与 seul 的搭配",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "ton-nous-deux-tous",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ton-emphasis-standalone",
+      "claim": "重读代词后接数词或 tous（nous deux、eux tous）限定人数与全体，表达更自然具体。",
+      "cue": "加限定成分 moi seul / lui seul、nous deux",
+      "examples": [
+        "Nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel."
+      ],
+      "drills": [
+        {
+          "s": "Nos amis ont choisi le train, mais nous deux, nous partons à vélo dès demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "重读代词加数词与 tous",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "ton-a-lui-seul",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ton-emphasis-standalone",
+      "claim": "à lui seul / à elle seule 表示「单凭一己之力」，在叙事与议论中更自然地表达强调。",
+      "cue": "以及 à lui seul / à elle seule",
+      "examples": [
+        "{p:À} {c:elle} seule, cette chercheuse a traduit tout le recueil."
+      ],
+      "drills": [
+        {
+          "s": "À elle seule, cette bénévole a organisé toute la collecte du quartier."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "à lui seul 强调结构",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "ton-cest-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-cest",
+      "claim": "介绍或指认某人时，c'est 后接重读代词，不用主语代词。",
+      "cue": "介绍或指认某人时，c'est",
+      "examples": [
+        "— Qui a préparé ce gâteau ? — {c:C'est} {c:lui} !",
+        "N'aie pas peur, {c:c'est} {c:nous} !"
+      ],
+      "drills": [
+        {
+          "s": "— Qui a cassé le vase ? — C'est elle !"
+        },
+        {
+          "s": "— Qui a oublié son parapluie ? — C'est moi, je l'ai laissé près de la porte."
+        },
+        {
+          "s": "— Qui a préparé ce repas ? — C'est il !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "c'est 后接重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "ton-cest-tense-neg",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-cest",
+      "claim": "c'est 变化时态或否定时（c'était、ce sera、ce n'est pas）后同样接重读代词。",
+      "cue": "其他时态、否定形式",
+      "examples": [
+        "Ce n'était pas Paul au téléphone, c'était {c:moi}, et demain ce sera {c:toi}."
+      ],
+      "drills": [
+        {
+          "s": "Ne cherche pas ailleurs : ce n'était pas Paul au téléphone, c'était moi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "呈现结构各时态与否定后的重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "ton-cest-nous-vous-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-cest",
+      "claim": "nous / vous 前误用复数 Ce sont（*Ce sont nous）是错误的，须用单数 C'est nous / C'est vous。",
+      "cue": "nous 和 vous 前面只用单数 C'est",
+      "examples": [
+        "N'aie pas peur, {c:c'est} {c:nous} !"
+      ],
+      "wrong": [
+        "Ce sont nous"
+      ],
+      "drills": [
+        {
+          "s": "Ce sont nous qui avons réservé cette salle pour la réunion."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "c'est nous / c'est vous 单数强制",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "ton-ce-sont-eux-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ton-cest",
+      "claim": "复数第三人称 eux / elles 前书面语推荐用 Ce sont eux / Ce sont elles，口语亦常见 C'est eux / C'est elles。",
+      "cue": "书面语推荐用 Ce sont",
+      "examples": [
+        "{c:Ce sont} {c:elles} qui dirigent le laboratoire."
+      ],
+      "drills": [
+        {
+          "s": "Marc et Paul sont montés sur le podium : dans l'article officiel, on lit que ce sont eux qui ont remporté le prix."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Dictionnaire de l'Académie française — C'est / Ce sont",
+          "topic": "ce sont eux 与口语 c'est eux",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10"
+      ]
+    },
+    {
+      "id": "ton-comp-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-comparative",
+      "claim": "比较结构 plus / moins / aussi … que（元音前 qu'）后接人称代词时用重读代词。",
+      "cue": "比较结构里，被比较的人称代词放在 que 后面",
+      "examples": [
+        "Elle est plus grande {k:que} {c:toi}.",
+        "Il travaille aussi sérieusement {k:qu'}{c:eux}."
+      ],
+      "drills": [
+        {
+          "s": "Elle est plus grande que toi."
+        },
+        {
+          "s": "Tu parles français mieux que lui."
+        },
+        {
+          "s": "Ma sœur est beaucoup plus grande que moi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "比较连词 que 后接重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "ton-comme-ni-sauf-ne-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-comparative",
+      "claim": "comme、sauf、ni … ni 以及 ne … que 限制宾语或并列宾语结构中，离开动词前槽位的人称代词用重读代词。",
+      "cue": "comme、sauf、ni … ni 以及 ne … que",
+      "examples": [
+        "Tout le monde est venu sauf {c:lui}, et personne ne chante comme {c:elle}.",
+        "Dans la foule, je {k:n'}ai reconnu {k:que} {c:toi}, ni {c:lui} ni {c:elle} n'étaient là."
+      ],
+      "drills": [
+        {
+          "s": "Tout le monde a accepté l'invitation, sauf lui, qui voyageait ce soir-là."
+        },
+        {
+          "s": "Dans cette grande salle pleine d'invités, je n'ai reconnu que toi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "限制与并列宾语使用重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-12",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "ne-que-coord-tonic-blocker",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-special-constructions"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-comparative"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-polarity-four-way",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-aussi-non-plus",
+      "claim": "附和与反驳四分：肯定同意 moi aussi、肯定反驳 pas moi、否定同意 moi non plus、否定反驳 moi si。",
+      "cue": "用重读代词回应对方的话分四种情况",
+      "examples": [
+        "— J'adore ce film. — {c:Moi} aussi !",
+        "— Je n'aime pas le poisson. — {c:Moi} non plus.",
+        "— Je ne parle pas allemand. — {c:Moi} {k:si}.",
+        "— Je vais courir ce soir. — Pas {c:moi}."
+      ],
+      "drills": [
+        {
+          "s": "— J'adore ce film. — Moi aussi !"
+        },
+        {
+          "s": "— Je n'aime pas le poisson. — Moi non plus."
+        },
+        {
+          "s": "— Je n'aime pas le jazz. — Moi si, j'adore !"
+        },
+        {
+          "s": "— Je vais courir sous la pluie ce soir. — Pas moi, je reste au chaud !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "极性短答四分法",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13",
+        "A-04"
+      ]
+    },
+    {
+      "id": "ton-neg-agree-aussi-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-aussi-non-plus",
+      "claim": "附和否定句误用 moi aussi（*moi aussi、— Je ne fume pas. — Moi aussi.）是错误的，须用 moi non plus。",
+      "cue": "附和否定句要说 moi non plus",
+      "examples": [
+        "— Je n'aime pas le poisson. — {c:Moi} non plus."
+      ],
+      "wrong": [
+        "moi aussi",
+        "— Je ne fume pas. — Moi aussi."
+      ],
+      "drills": [
+        {
+          "s": "— Je n'ai pas reçu le message. — Moi aussi, je n'ai rien reçu."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "附和否定句用 non plus",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "ton-etre-a-possession",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-etre-a",
+      "claim": "être à + 重读代词表示物品归属某人（Ce stylo est à lui）。",
+      "cue": "说明某件东西属于谁",
+      "examples": [
+        "Ce stylo est {p:à} {c:lui}.",
+        "Excuse-moi, ce parapluie est {p:à} {c:toi} ?"
+      ],
+      "drills": [
+        {
+          "s": "Ce stylo est à lui."
+        },
+        {
+          "s": "Tu reconnais cette veste bleue ? Elle est à toi ?"
+        },
+        {
+          "s": "C'est le sac de Julien."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "être à 表示归属",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15"
+      ],
+      "cross": {
+        "topic": "etre-a-possession",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-etre-a"
+        },
+        "peers": [
+          {
+            "point": "poss-dem",
+            "rule": "poss-emphatic-a-moi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-cest-a-moi-de-turn",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ton-etre-a",
+      "claim": "c'est à + 重读代词 + de + 不定式表示「轮到 / 该由某人做」，与表物品归属的 être à 区分。",
+      "cue": "表示「轮到 / 该由某人做某事」",
+      "examples": [
+        "J'ai déjà joué : maintenant, {c:c'est} {p:à} {c:toi} {p:de} décider."
+      ],
+      "drills": [
+        {
+          "s": "J'ai déjà fait la vaisselle hier soir : ce soir, c'est à toi de la faire !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "c'est à qqn de + 不定式",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-16",
+        "A-15"
+      ],
+      "cross": {
+        "topic": "cest-a-tonic-de-inf",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-etre-a"
+        },
+        "peers": [
+          {
+            "point": "mise-en-relief",
+            "rule": "mr-prep-fronted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-penser-a-tonic",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ton-penser-a",
+      "claim": "penser à、tenir à、s'intéresser à 等动词接人时不前置 lui / leur，须留在动词后写 à + 重读代词。",
+      "cue": "不能提到动词前变成 lui / leur",
+      "examples": [
+        "Mes grands-parents habitent loin, mais je pense souvent {p:à} {c:eux}.",
+        "C'est mon meilleur ami : je tiens beaucoup {p:à} {c:lui}.",
+        "Les journalistes s'intéressent beaucoup {p:à} {c:elle}."
+      ],
+      "drills": [
+        {
+          "s": "Mes grands-parents habitent loin, mais je pense souvent à eux."
+        },
+        {
+          "s": "C'est mon meilleur ami : je tiens beaucoup à lui."
+        },
+        {
+          "s": "Chloé vient de gagner la compétition : les journalistes s'intéressent à elle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "penser à 类动词接人用重读代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17",
+        "A-06"
+      ],
+      "cross": {
+        "topic": "penser-a-tonic-person",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-penser-a-tonic"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-penser-a"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-coi-person-pronoun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-parler-a-keeps-coi",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ton-penser-a",
+      "claim": "téléphoner à、parler à、répondre à 等常规间宾动词接人仍前置 lui / leur，与 penser à 类区分。",
+      "cue": "常规间接宾语动词接人时仍前置 lui / leur",
+      "examples": [
+        "Nadia attend ma réponse : je {c:lui} téléphone dès midi."
+      ],
+      "drills": [
+        {
+          "s": "Nadia attend notre confirmation : je vais lui téléphoner dès midi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "间宾代词与介词重读代词的动词分组",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-18",
+        "A-06"
+      ]
+    },
+    {
+      "id": "ton-penser-a-clitic-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-penser-a",
+      "claim": "对 penser à 类动词误将人称前置成 lui（Je lui pense souvent.）是错误的，须写 Je pense souvent à lui.。",
+      "cue": "penser à 后面的人不能提到动词前",
+      "examples": [
+        "Mes grands-parents habitent loin, mais je pense souvent {p:à} {c:eux}."
+      ],
+      "wrong": [
+        "Je lui pense souvent."
+      ],
+      "drills": [
+        {
+          "s": "Mon frère vit au Canada maintenant, mais je lui pense tous les jours."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "penser à 禁用前置 lui",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "ton-cest-qui-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-cest-qui-coord",
+      "claim": "c'est + 重读代词 + qui 强调主语时，从句动词随重读代词的人称和数变位（C'est moi qui suis / C'est toi qui as）。",
+      "cue": "qui 后面的动词要按重读代词的人称变位",
+      "examples": [
+        "{c:C'est} {c:moi} {c:qui} {v:suis} responsable de ce projet."
+      ],
+      "drills": [
+        {
+          "s": "Ne t'inquiète pas : c'est moi qui suis chargé d'accueillir les invités ce soir."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "c'est moi qui 动词人称配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "ton-cest-qui-person-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-cest-qui-coord",
+      "claim": "c'est moi / toi qui 后误按第三人称变位（C'est moi qui est responsable.）是错误的。",
+      "cue": "qui 代替的是 moi，动词要按第一人称变位成 suis",
+      "examples": [
+        "{c:C'est} {c:moi} {c:qui} {v:suis} responsable de ce projet."
+      ],
+      "wrong": [
+        "C'est moi qui est responsable."
+      ],
+      "drills": [
+        {
+          "s": "C'est toi qui a trouvé la bonne clé dès le premier essai."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "c'est moi qui 配合常见错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "ton-coord-subject-summary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-cest-qui-coord",
+      "claim": "并列主语按人称优先级用复数代词总结：含第一人称 moi 用 nous，含第二人称 toi 且无 moi 用 vous。",
+      "cue": "按人称优先级用复数主语代词总结",
+      "examples": [
+        "Paul et {c:moi}, {c:nous} partons demain matin.",
+        "Toi et {c:lui}, {c:vous} restez ici."
+      ],
+      "drills": [
+        {
+          "s": "Ma sœur et moi, nous habitons ensemble."
+        },
+        {
+          "s": "Toi et lui, vous présenterez la deuxième partie de l'exposé demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "并列主语人称优先级",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23",
+        "A-12"
+      ],
+      "cross": {
+        "topic": "cest-qui-coordinated-subject",
+        "owner": {
+          "point": "mise-en-relief",
+          "rule": "mr-cest-qui"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-cest-qui-coord"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-coord-moi-last-politeness",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ton-cest-qui-coord",
+      "claim": "并列人称时出于礼貌更自然地把 moi 放在最后（Claire et moi）。",
+      "cue": "出于礼貌更自然地把 moi 放在最后",
+      "examples": [
+        "Paul et {c:moi}, {c:nous} partons demain matin."
+      ],
+      "drills": [
+        {
+          "s": "Pour préparer cette exposition, Claire et moi, nous avons trié toutes les archives."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "并列人称词序的礼貌习惯",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-09"
+      ]
+    },
+    {
+      "id": "ton-soi-generic-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-soi-generic",
+      "claim": "泛指主语（on、tout le monde、personne）及泛指不定式结构回指主语自身时，介词后用 soi。",
+      "cue": "主语是泛指的 on、tout le monde、personne",
+      "examples": [
+        "Après le travail, chacun rentre chez {c:soi}.",
+        "Il faut avoir confiance en {c:soi}."
+      ],
+      "drills": [
+        {
+          "s": "Dans le train, on garde toujours son sac près de soi."
+        },
+        {
+          "s": "Personne ne doit penser uniquement à soi."
+        },
+        {
+          "s": "Quand on est malade, on préfère rester chez soi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "泛指主语与不定式后的 soi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-25",
+        "A-09"
+      ],
+      "cross": {
+        "topic": "generic-on-soi",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-soi-generic"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-on-readings"
+          },
+          {
+            "point": "passif-autres",
+            "rule": "pa-on-active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-soi-generic-lui-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ton-soi-generic",
+      "claim": "泛指不定式结构误用具体第三人称 lui-même（Il faut avoir confiance en lui-même.）是错误的，须用 soi。",
+      "cue": "没有具体指某人时，回指自身的重读代词用 soi",
+      "examples": [
+        "Il faut avoir confiance en {c:soi}."
+      ],
+      "wrong": [
+        "Il faut avoir confiance en lui-même."
+      ],
+      "drills": [
+        {
+          "s": "Pour réussir un examen oral, il faut avant tout avoir confiance en lui-même."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "泛指不定式禁用 lui-même",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-25",
+        "A-09"
+      ]
+    },
+    {
+      "id": "ton-soi-chacun-definite",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "ton-soi-generic",
+      "claim": "chacun 回指已确定群体时，偏泛指或避免歧义推荐用 soi，偏指具体个体且语境明晰时也可用 lui / elle。",
+      "cue": "当 chacun 回指前文已确定的具体群体时",
+      "examples": [
+        "Après la réunion, chacun des candidats est rentré chez {c:soi} ou chez {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "Après le concert, chacun est rentré chez soi."
+        },
+        {
+          "s": "Dans ce métier, chacun doit avoir confiance en soi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Emploi des pronoms soi et lui / elle après chacun",
+          "topic": "chacun 后 soi 与 lui/elle 的选择",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-26",
+        "A-10"
+      ]
+    },
+    {
+      "id": "ton-on-equals-nous-tonic",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ton-soi-generic",
+      "claim": "口语中 on 指具体群体「我们」（= nous）时，介词后回指自身用 nous（chez nous），不用 soi。",
+      "cue": "口语里 on 指具体的「我们」（= nous）时",
+      "examples": [
+        "Paul a confiance en {c:lui}, et ce soir on dîne chez {c:nous}."
+      ],
+      "drills": [
+        {
+          "s": "Ce soir, Léa et moi, on n'a pas envie de sortir : on dîne tranquillement chez nous."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "on 指代 nous 时的重读代词回指",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-27",
+        "A-11"
+      ]
+    },
+    {
+      "id": "ton-meme-vous-number",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-meme-emphatic",
+      "claim": "重读代词后加 -même(s) 强调亲自完成；尊称单个对象用 vous-même（不加 s），指多人用 vous-mêmes。",
+      "cue": "尊称一个人时写",
+      "examples": [
+        "J'ai réparé ce vélo {c:moi-même}.",
+        "Vous pouvez vérifier {c:vous-même}, monsieur, ou le faire {c:vous-mêmes}, les enfants."
+      ],
+      "drills": [
+        {
+          "s": "Monsieur le directeur, vous pouvez vérifier ce dossier vous-même avant la signature."
+        },
+        {
+          "s": "Les enfants, vous êtes assez grands pour ranger votre chambre vous-mêmes."
+        },
+        {
+          "s": "Personne ne m'a aidé : j'ai réparé cette vieille horloge moi-même."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "vous-même 与 vous-mêmes 单复数",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-29",
+        "A-13"
+      ],
+      "cross": {
+        "topic": "meme-emphatic-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-meme-emphatic"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-meme-quelconque"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ton-moi-meme-vs-meme-moi",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ton-meme-emphatic",
+      "claim": "区分后置强调「亲自 / 本人」的 moi-même 与前置表「甚至连我也」的 même moi。",
+      "cue": "后置 {c:moi-même} 表示「我亲自 / 本人」",
+      "examples": [
+        "J'ai réparé ce vélo {c:moi-même}.",
+        "{k:Même} {c:moi}, je n'ai pas compris cette énigme."
+      ],
+      "drills": [
+        {
+          "s": "Ce film était si émouvant que même moi, qui ne pleure jamais au cinéma, j'avais les larmes aux yeux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "副词 même 与强调构词 -même 辨析",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30"
+      ]
+    },
+    {
+      "id": "ton-lui-tonic-vs-coi",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ton-lui-two-roles",
+      "claim": "区分介词 / c'est 后只指男性的重读代词 lui（指女性用 elle）与动词前男女通用的间宾代词 lui。",
+      "cue": "同一个词形 lui 有两种身份",
+      "examples": [
+        "Je {c:lui} téléphone, à ma sœur, puis je dîne avec {c:elle}.",
+        "Je {c:lui} parle souvent, à Paul, et je pars en vacances avec {c:lui}."
+      ],
+      "drills": [
+        {
+          "s": "Ma sœur habite à Lyon : je lui écris chaque semaine et je passe l'été chez elle."
+        },
+        {
+          "s": "J'ai téléphoné à Claire ce matin, puis je suis allé déjeuner avec elle."
+        },
+        {
+          "s": "Mon amie Nadia arrive demain : je vais lui prêter mes clés et aller au musée avec elle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "重读代词 lui 与间宾代词 lui 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "ton-imp-aff-moi-toi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ton-imperative-moi",
+      "claim": "肯定命令式动词后第一、二人称单数宾语或自反代词改用带连字符的重读形式 -moi / -toi。",
+      "cue": "肯定命令式里，置于动词后带连字符",
+      "examples": [
+        "Attends-{c:moi} devant la gare et repose-{c:toi} un peu !"
+      ],
+      "drills": [
+        {
+          "s": "Tu pars déjà ? Attends-moi deux minutes, je prends mon manteau !"
+        },
+        {
+          "s": "Il est déjà huit heures : lève-toi vite pour ne pas rater le bus !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "肯定命令式后的 moi 与 toi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-37"
+      ]
+    },
+    {
+      "id": "ton-imp-en-elision",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "ton-imperative-moi",
+      "claim": "肯定命令式后紧接代词 en 时，-moi / -toi 须省音回 -m'en / -t'en（Donne-m'en ! Va-t'en !）。",
+      "cue": "肯定命令式后紧接代词",
+      "examples": [
+        "Donne-{c:m'en} une part et va-{c:t'en} sans tarder !"
+      ],
+      "drills": [
+        {
+          "s": "Ces cerises sont délicieuses : donne-m'en une poignée, s'il te plaît !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "肯定命令式 m'en / t'en 省音",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-14"
+      ]
+    },
+    {
+      "id": "ton-moi-pas-non-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "随意口语中反驳肯定句的 moi pas / moi non（相当于 pas moi），读到能认。",
+      "cue": "随意口语中反驳肯定句常见",
+      "examples": [
+        "— Tu veux du gâteau ? — {c:Moi} pas, merci ; {c:moi} non, je n'ai plus faim."
+      ],
+      "drills": [
+        {
+          "s": "À l'oral familier, dans « — Tu prends un dessert ? — Moi pas. », la réplique « Moi pas » équivaut à Pas moi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "口语 moi pas 与 moi non",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "ton-coord-on-spoken-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "口语中并列主语用 on 总结（Toi et moi, on …），读到能认。",
+      "cue": "并列主语常以 on 总结",
+      "examples": [
+        "{c:Toi} et {c:moi}, on part tôt demain matin."
+      ],
+      "drills": [
+        {
+          "s": "À l'oral courant : « Toi et moi, on va prendre le premier train demain matin. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "口语并列主语接 on",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "ton-seul-meme-direct-subj-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "第一、二人称重读代词带 seul / même 限定时在正式语体中可直接作动词主语（Moi seul sais），读到能认。",
+      "cue": "第一、二人称重读代词带 seul / même 限定时",
+      "examples": [
+        "{c:Moi} seul sais où se trouve la clé, et {c:nous} autres, nous gardons le secret."
+      ],
+      "drills": [
+        {
+          "s": "Dans un registre soutenu : « Moi seul connais l'emplacement exact de ce manuscrit. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Moi seul 直接作主语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "ton-nous-autres-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "nous autres / vous autres 表示特定群体「我们这些人」，读到能认。",
+      "cue": "表示特定圈子「我们这些人」",
+      "examples": [
+        "{c:Moi} seul sais où se trouve la clé, et {c:nous} autres, nous gardons le secret."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Nous autres, les habitants du quartier, nous tenons à ce parc », « Nous autres » sert à délimiter un groupe."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "nous autres 与 vous autres 用法",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "ton-moi-qui-exclam-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "感叹关系构式 moi qui croyais … 表达意外反差或委屈，读到能认。",
+      "cue": "感叹关系句",
+      "examples": [
+        "{c:Moi} qui croyais qu'il viendrait ! {c:Lui}, mentir ? Impossible !"
+      ],
+      "drills": [
+        {
+          "s": "Dans l'exclamation « Moi qui croyais qu'il viendrait tôt ! », la tournure « Moi qui… » exprime la surprise déçue."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "moi qui 感叹关系构式",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "ton-lui-infinitive-exclam-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ton-literary-spoken-uses",
+      "claim": "重读代词加独立不定式的感叹反问句（Lui, mentir ?），读到能认。",
+      "cue": "重读代词加不定式的独立感叹句",
+      "examples": [
+        "{c:Moi} qui croyais qu'il viendrait ! {c:Lui}, mentir ? Impossible !"
+      ],
+      "drills": [
+        {
+          "s": "Dans l'exclamation « Lui, mentir ? Je ne le croirai jamais ! », la tournure « Lui, mentir ? » exprime l'incrédulité."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "独立不定式感叹反问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-07"
+      ]
+    },
+    {
+      "id": "ton-soi-fixed-idioms-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ton-soi-idioms",
+      "claim": "固定书面短语 en soi、cela va de soi、de soi-même 与名词 un chez-soi 中的 soi，读到能认。",
+      "cue": "固定书面短语与名词化表达里",
+      "examples": [
+        "Cette proposition n'est pas mauvaise en {c:soi}, et cela va de {c:soi} qu'il faut la discuter.",
+        "Après des années d'hôtel, elle apprécie son chez-{c:soi}, où les idées viennent de {c:soi}-même."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Cette idée n'est pas mauvaise en soi, mais elle coûte trop cher », « en soi » signifie en elle-même."
+        },
+        {
+          "s": "Dans « Vous êtes invité à la cérémonie, cela va de soi », l'expression « cela va de soi » signifie c'est évident."
+        },
+        {
+          "s": "Après deux ans de colocation, Nadia rêve enfin d'avoir un vrai chez-soi où tout fonctionne de soi-même."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "固定表达中的 soi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "第一、二人称重读代词直接作主语的限定边界",
+      "positions": {
+        "fable": "初稿笼统将 moi / toi 不单独作主语列为硬性禁用规则，未区分带 seul / même 限定的情形。",
+        "astra": "指出 Moi seul sais / Toi seul peux 在规范法语中合法，建议限定在「不带 seul 等限定成分时」并将带 seul/même 直接作主语定为 recognize。",
+        "opus": "赞同 Astra，认为应明确 Moi seul 合法且不得作错项，避免过度归纳。"
+      },
+      "ruling": "采纳 Astra 与 Opus：moi/toi 禁用规则明确限定为「不带 seul 等限定成分时」（must）；Moi seul + 动词放 detail 定 recognize，且登记进 choice-guards.json 不得作干扰项。",
+      "reason": "避免用绝对禁令误伤 Moi seul sais 等规范法语句式。",
+      "items": [
+        "ton-moi-toi-no-bare-subject",
+        "ton-seul-focus",
+        "ton-seul-meme-direct-subj-rec"
+      ],
+      "candidates": [
+        "F-06",
+        "F-34",
+        "A-03"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "左脱位复指与第三人称对比主语分开讲解",
+      "positions": {
+        "fable": "初稿沿用旧讲义在 ton-emphasis-standalone 中笼统写「主语代词不能省」。",
+        "astra": "指出左脱位（Lui, il…）与第三人称直接对比主语（Lui travaille, eux dorment）属于两种不同句法结构，应分开讲解，不可说成删掉 il 即可。",
+        "opus": "赞同 Astra，并要求修正旧讲义的过泛公式。"
+      },
+      "ruling": "采纳 Astra：改写 ton-emphasis-standalone，将左/右脱位复指与第三人称对比直接主语分条讲清，并补充对比主语练习。",
+      "reason": "纠正旧讲义与法语真实句法的直接冲突，防止学习者把 Lui travaille 误判为病句。",
+      "items": [
+        "ton-dislocation-subject",
+        "ton-third-person-direct-subject"
+      ],
+      "candidates": [
+        "F-04",
+        "F-05",
+        "A-02"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "泛指主语 soi 与已确定群体 chacun 后 soi / lui 的分层裁决",
+      "positions": {
+        "fable": "初稿把 chacun 后接 soi 与泛指 on 一并列为 must，旧题 1rop7b6 仅收 soi、1rzsjxa 将 lui 当错项。",
+        "astra": "指出 chacun 回指已确定群体时，soi 与 lui/elle 按泛指倾向与消歧需要选用，宜定为 preferred；1rop7b6 须加收 lui，1rzsjxa 须撤掉 lui 错项。",
+        "opus": "赞同 Astra，并强调不可写成「随意互换」，要写清泛指 / 消歧推荐 soi、具体个体明晰可用 lui / elle。"
+      },
+      "ruling": "采纳 Astra 与 Opus：泛指 on / personne / 不定式配 soi 定 must；chacun 回指已确定群体定 preferred，修订 1rop7b6 与 1rzsjxa，并将 chacun…lui 登记进 samples.json 与 choice-guards.json。",
+      "reason": "准确反映 Le Bon Usage 与 OQLF 对 chacun 后 soi / lui 分布的规范描写，消除旧题误判。",
+      "items": [
+        "ton-soi-generic-subject",
+        "ton-soi-chacun-definite"
+      ],
+      "candidates": [
+        "F-25",
+        "F-26",
+        "A-09",
+        "A-10"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "c'est à moi de + 不定式的强度与互链",
+      "positions": {
+        "fable": "初稿将 c'est à moi de 表「轮到」定为 preferred。",
+        "astra": "指出对端 mise-en-relief#cest-a-toi-de 已定为 must，且与 être à 表归属构成高频核心辨析，建议升为 must 并双向互链。",
+        "opus": "赞同 Astra，认为两处口径应保持一致。"
+      },
+      "ruling": "采纳 Astra：c'est à moi de + 不定式取 must，与 mise-en-relief#mr-prep-fronted 建立双向互链 cest-a-tonic-de-inf。",
+      "reason": "保持全库跨点强度一致，确保高频结构进入默认层考核。",
+      "items": [
+        "ton-cest-a-moi-de-turn"
+      ],
+      "candidates": [
+        "F-16",
+        "A-15"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "de + 具体人用重读代词与口语 en 指人的拆档",
+      "positions": {
+        "fable": "初稿将 de + 具体人与 en 合并为一条 must 考点。",
+        "astra": "建议拆成两条：会构造 de + 重读代词为 must，具体人与口语 en 指人的语体取舍为 preferred，不把口语 en 指人判成硬错。",
+        "opus": "赞同 Astra，与 y-en 的 en-person-boundary 口径衔接。"
+      },
+      "ruling": "采纳 Astra：拆分为 ton-prep-de-person（must，回指 de-person-tonic-vs-en）与 ton-prep-de-person-vs-en-pref（preferred），不以 en 指人作为硬错判罚。",
+      "reason": "既保证规范产出，又避免过度简化当代口语中 en 回指人的合法用法。",
+      "items": [
+        "ton-prep-de-person",
+        "ton-prep-de-person-vs-en-pref"
+      ],
+      "candidates": [
+        "F-19",
+        "A-07"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "规则升级与 detail 承接结构",
+      "positions": {
+        "fable": "主张将 ton-meme-emphatic 与 ton-lui-two-roles 由 detail 升至 advanced，并新增 detail 规则承接口语/书面识读项。",
+        "astra": "同意升级并建议新增 1 条 advanced 规则专门承载肯定命令式 -moi / -toi 与 -m'en / -t'en。",
+        "opus": "赞同上述调整，确保三层非空且 detail 层只含识读规则、不带须认领错形。"
+      },
+      "ruling": "三方一致：ton-meme-emphatic 与 ton-lui-two-roles 升 advanced（id 不变），新增 ton-imperative-moi（advanced）及两条 detail 识读规则 ton-literary-spoken-uses、ton-soi-idioms。",
+      "reason": "使高频必须掌握内容进入默认练习池，同时满足三层非空与 detail 识读契约。",
+      "items": [
+        "ton-meme-vous-number",
+        "ton-lui-tonic-vs-coi",
+        "ton-imp-aff-moi-toi",
+        "ton-moi-pas-non-rec",
+        "ton-soi-fixed-idioms-rec"
+      ],
+      "candidates": [
+        "F-28",
+        "F-29",
+        "F-31",
+        "F-37",
+        "A-14"
+      ]
+    }
+  ]
+}

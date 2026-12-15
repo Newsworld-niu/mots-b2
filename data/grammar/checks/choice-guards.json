@@ -17,5 +17,14 @@
   {"point":"pronominaux","form":"s'est en allée?|se sont en allé|rapp(?:elle|elles|elons|elez|ellent|eler|elé)\\s+d(?:e\\b|')|^Assois-toi$|^Assoyez-vous$|^fait s'asseoir$|^fait se taire$","source":"data/grammar/coverage/pronominaux.json"},
   {"point":"passif-autres","form":"^On a été cambriolé","source":"data/grammar/coverage/passif-autres.json"},
   {"point":"passif-autres","form":"^il s'interdit$","allOptions":true,"source":"data/grammar/coverage/passif-autres.json"},
-  {"point":"pronominaux","form":"^évanouir$","allOptions":true,"source":"data/grammar/coverage/pronominaux.json"}
+  {"point":"pronominaux","form":"^évanouir$","allOptions":true,"source":"data/grammar/coverage/pronominaux.json"},
+  {"point":"toniques","tag":"ton-soi-generic","stem":"chacun","form":"^lui$","source":"data/grammar/coverage/toniques.json#ton-soi-chacun-definite"},
+  {"point":"toniques","tag":"ton-aussi-non-plus","form":"^(moi pas|moi non)$","source":"data/grammar/coverage/toniques.json#ton-moi-pas-non-rec"},
+  {"point":"toniques","tag":"ton-cest","form":"^[Cc]'est eux\\b","source":"data/grammar/coverage/toniques.json#ton-ce-sont-eux-register"},
+  {"point":"toniques","form":"^(Moi|Toi) seul(e)?\\s+","source":"data/grammar/coverage/toniques.json#ton-moi-toi-no-bare-subject"},
+  {"point":"poss-dem","tag":"dem-pron-celui","form":"^(celui|celle|ceux|celles)\\s+(publiée?|écrite?|choisie?|reçue?|faite?|envoyée?|signée?|prise?)s?$","source":"data/grammar/coverage/poss-dem.json#dem-celui-participle-prep-rec"},
+  {"point":"poss-dem","tag":"poss-adj-leur","stem":"manteau|chapeau|passeport|valise|voiture|téléphone","form":"^(leur (manteau|chapeau|passeport|valise|voiture|téléphone)|leurs (manteaux|chapeaux|passeports|valises|voitures|téléphones))$","source":"data/grammar/coverage/poss-dem.json#poss-adj-leur-distributive"},
+  {"point":"poss-dem","tag":"poss-on-chacun","stem":"ont chacun|vont chacun|avaient chacun|présentent chacun","form":"^(son|sa|ses|leur|leurs)$","source":"data/grammar/coverage/poss-dem.json#poss-appositive-chacun-rec"},
+  {"point":"indefinis","tag":"indef-tout-adverb","stem":"heureuse|étonnée|étonnées|émue|émues|inquiète|inquiètes|entière|entières","form":"^toutes?$","source":"data/grammar/coverage/indefinis.json#indef-tout-toleration-liaison-paris-rec"},
+  {"point":"indefinis","form":"^(si on|si l'on|où on|où l'on|et on|et l'on)$","source":"data/grammar/coverage/indefinis.json#indef-lon-euphonic-rec"}
 ]

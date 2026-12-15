@@ -1,0 +1,2458 @@
+{
+  "point": "indefinis",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "tout + 限定词四形"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "tout + 无冠词单数名词"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "tous les + 数词 + 时间"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "tous deux 书面并提"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "代词 tout 与 tous / toutes"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "tous 在复合时态和不定式前位置"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "tous 与直宾 les 呼应"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "tout ce qui / tout ce que"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "tous 形容词与代词读音"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "副词 tout 现行配合"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "tout contents 与 tous contents"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "tout autre 与 toute autre"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "chaque 与 tous les 区分"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "chacun(e) 配单数"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "后置 chaque 识读"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "quelques 与 quelques-un(e)s"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "quelque 单数与约数"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "数量不定代词配 en"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "plusieurs 不分阴阳不加 de"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "quelques / plusieurs / certains 区分"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "前置 différents / divers"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "aucun 与 ne 连用不加 pas"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "aucun 仅复数名词复数"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "personne / rien 作主宾语"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "rien / personne 复合时态位置"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "书面 nul、pas un、d'aucuns"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "不定代词 + de + 阳单形容词"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "quelqu'un d'autre 结构"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "quelque chose 配阳性单数"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "不定代词作关系从句先行词"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "certains 复数不加 des"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "un certain 与后置 certain"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "d'autres 与 des autres"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "l'un l'autre 相互代词"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "autrui 与 autre chose"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "n'importe 与介词位置"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "quiconque、qui que ce soit"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "quelque part 与 nulle part"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "un tel 与 de tels"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "tel que 与 tel quel"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "même 三种用法"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "quelconque 中性与评价义"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "on 的三种读法"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "书面增音变体 l'on"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "tout 量词与程度副词之别"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "tous 语音随语法功能"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "副词 tout 的 1976 容许写法"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "浮动量词与宾语复指边界"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "后置 chaque 仅作识读"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "chacun 同位语与主语区分"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "en 与限定群体补语"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "quelque 约数与单数"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "仅复数名词配 aucuns / aucunes"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "否定代词 personne 与同形名词"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "中性短语与普通名词配合区分"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "中性先行词介词后用 quoi"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "certain 前后置辨义"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "d'autres 与确定集合缩合"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "任选义 n'importe 介词位置"
+    },
+    {
+      "id": "A-16",
+      "by": "astra",
+      "text": "on 单数动词与语义表语识别"
+    },
+    {
+      "id": "A-17",
+      "by": "astra",
+      "text": "si on 与 si l'on 均合法"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "personne 与 une personne 区分"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "on n'a 联诵防漏 ne"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "sans + aucun / rien 不加 ne"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "否定词连用不加 pas"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "ne rien faire / ne voir personne"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "aucun de / d'entre 限定群体"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "quelqu'un 与 n'importe qui 辨析"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "les quelques 仅有的几个"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "à tous égards 联诵读 [tuz]"
+    },
+    {
+      "id": "O-10",
+      "by": "opus",
+      "text": "rien à faire 紧凑结构"
+    },
+    {
+      "id": "O-11",
+      "by": "opus",
+      "text": "l'un et l'autre 两者都"
+    },
+    {
+      "id": "O-12",
+      "by": "opus",
+      "text": "tout Paris 借代全城居民"
+    },
+    {
+      "id": "O-13",
+      "by": "opus",
+      "text": "无动词简答不加 ne"
+    },
+    {
+      "id": "O-14",
+      "by": "opus",
+      "text": "le même … que 相同比较"
+    }
+  ],
+  "items": [
+    {
+      "id": "indef-tout-det-four-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tout-adj",
+      "claim": "tout 置于限定词前随名词取四形（tout le / toute la / tous les / toutes les），tous les + 基数词 + 复数时间名词表固定周期。",
+      "cue": "随名词性数取四形",
+      "examples": [
+        "{a:Toute} la famille s'est réunie pour Noël.",
+        "Pendant la canicule, nous fermons {a:toutes} les fenêtres dès le matin.",
+        "Le pain est cuit au feu de bois {a:tous} les matins.",
+        "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Toute la famille s'est réunie pour Noël."
+        },
+        {
+          "s": "Pendant la canicule, nous fermons toutes les fenêtres dès le matin."
+        },
+        {
+          "s": "Dans cette boulangerie, le pain est cuit au feu de bois tous les matins."
+        },
+        {
+          "s": "Dans ce village de montagne, la navette passe tous les deux jours."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "不定形容词 tout 四形与周期表达",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01",
+        "F-03"
+      ]
+    },
+    {
+      "id": "indef-tous-deux-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "indef-tout-adj",
+      "claim": "书面语表达「两人一起」推荐用 tous deux / toutes deux（口语常见 tous les deux，均合法）。",
+      "cue": "书面语表示「两人 / 三人一起」推荐用",
+      "examples": [
+        "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Dans ce récit soutenu, les deux sœurs sont parties toutes deux dès l'aube."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "tous deux 与 tous les deux",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "indef-tout-vs-tous-pron",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tout-pron",
+      "claim": "代词 tout 指「一切事物」配单数动词，tous / toutes 指「大家 / 全体」配复数动词。",
+      "cue": "指「一切事情」",
+      "examples": [
+        "Ne t'inquiète pas, {c:tout} va s'arranger.",
+        "Mes sœurs vivent à l'étranger, mais elles rentrent {c:toutes} en août.",
+        "Merci infiniment pour {c:tout}, et un grand merci à {c:tous} !"
+      ],
+      "drills": [
+        {
+          "s": "Tout est déjà prêt pour l'exposition de demain matin."
+        },
+        {
+          "s": "Mes sœurs vivent à l'étranger, mais elles rentrent toutes en août."
+        },
+        {
+          "s": "Avant de conclure cette soirée, je voudrais dire un grand merci à tous pour votre présence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "代词 tout 与 tous / toutes 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "indef-tous-sing-verb-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-tout-pron",
+      "claim": "指「一切」配单数动词时误写复数 tous（Ne t'en fais pas, tous va s'arranger.）是错误的，须写 tout。",
+      "cue": "指一切且配单数动词用 tout",
+      "examples": [
+        "Ne t'inquiète pas, {c:tout} va s'arranger."
+      ],
+      "wrong": [
+        "Ne t'en fais pas, tous va s'arranger."
+      ],
+      "drills": [
+        {
+          "s": "Ne t'en fais pas, tous va s'arranger d'ici la fin de la semaine."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "tout 与 tous 混用错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "indef-tous-floating-coref",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tout-pron",
+      "claim": "浮动量词 tout / tous / toutes 在复合时态中置于助动词与分词之间，作不定式直宾置于不定式前；确定前指全体宾语用 les … tous 呼应。",
+      "cue": "作浮动量词时",
+      "examples": [
+        "J'ai goûté ces fromages, je {c:les} ai {c:tous} aimés et je veux {c:tout} comprendre."
+      ],
+      "drills": [
+        {
+          "s": "J'ai invité mes anciens camarades de lycée et ils sont tous venus."
+        },
+        {
+          "s": "J'ai goûté ces fromages régionaux et je les ai tous trouvés excellents."
+        },
+        {
+          "s": "Ce dossier est complexe, mais avant de signer je veux tout comprendre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "浮动量词 tout / tous 位置与宾语复指",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-06",
+        "F-07",
+        "A-04"
+      ]
+    },
+    {
+      "id": "indef-tout-ce-qui-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tout-pron",
+      "claim": "tout ce qui（主语）/ tout ce que（宾语）表示「一切……的事物」，动词随单数 ce 变位。",
+      "cue": "表示「一切……的事物」，动词随单数 ce 变位",
+      "examples": [
+        "{c:Tout ce qui} brille n'est pas or, et je note {c:tout ce que} tu dis."
+      ],
+      "drills": [
+        {
+          "s": "Ne t'inquiète pas : tout ce qui figure sur cette liste est déjà prêt."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "tout ce qui / tout ce que 中性结构",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "indef-chaque-vs-tous-les",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-chaque-chacun",
+      "claim": "chaque 直接接无冠词单数名词；修饰复数名词表「每个」须用 tous les / toutes les。",
+      "cue": "直接接无冠词的单数名词，不能接复数名词",
+      "examples": [
+        "Dans cette bibliothèque, {a:chaque} étudiant peut emprunter cinq livres."
+      ],
+      "drills": [
+        {
+          "s": "Chaque matin, je prends le même bus."
+        },
+        {
+          "s": "Tous les étés, cette petite station balnéaire accueille des milliers de visiteurs."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Chaque, chacun",
+          "topic": "chaque 接单数与 tous les 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "indef-chaque-plural-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-chaque-chacun",
+      "claim": "chaque 后误接复数名词（*chaque classes、Il va à la salle de sport chaque jours.）是错误的。",
+      "cue": "chaque 后接单数名词；要配复数名词改用 tous les jours",
+      "examples": [
+        "Dans cette bibliothèque, {a:chaque} étudiant peut emprunter cinq livres."
+      ],
+      "wrong": [
+        "chaque classes",
+        "Il va à la salle de sport chaque jours."
+      ],
+      "drills": [
+        {
+          "s": "À la fin du trimestre, chaque classes présente une courte pièce de théâtre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Chaque, chacun",
+          "topic": "chaque 禁接复数名词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "indef-chacun-singular-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-chaque-chacun",
+      "claim": "chacun(e) 作主语配单数动词和 son / sa / ses；作复数主语同位语时动词随复数主语配合。",
+      "cue": "作句子主语时（含 chacun de + 复数）",
+      "examples": [
+        "J'ai invité mes trois nièces : {c:chacune} a choisi son dessert préféré.",
+        "Les participants ont {c:chacun} présenté un exposé bref."
+      ],
+      "drills": [
+        {
+          "s": "Chacun doit apporter son propre repas."
+        },
+        {
+          "s": "Ces valises se ressemblent beaucoup, mais chacune ont une étiquette de couleur différente."
+        },
+        {
+          "s": "Pour ce projet collectif, les trois ingénieurs ont chacun rédigé un chapitre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Chacun",
+          "topic": "chacun 主语与同位语配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14",
+        "A-06"
+      ],
+      "cross": {
+        "topic": "chacun-possessive-agreement",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-on-chacun"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-chaque-chacun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-quelques-vs-quelques-uns",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelques-plusieurs",
+      "claim": "quelques 修饰复数名词对应代词 quelques-un(e)s，语义上区分少量 quelques、较多数 plusieurs 与部分 certain(e)s。",
+      "cue": "语义上：quelques 偏少（两三个）",
+      "examples": [
+        "J'ai relu ses lettres et j'{c:en} ai gardé {c:quelques-unes} dans un tiroir.",
+        "Parmi mes collègues, {a:quelques} débutants hésitent, {a:plusieurs} experts approuvent et {c:certains} proposent un compromis."
+      ],
+      "drills": [
+        {
+          "s": "J'ai quelques questions à vous poser."
+        },
+        {
+          "s": "Parmi ces livres, quelques-uns sont très rares."
+        },
+        {
+          "s": "J'ai relu ces vingt propositions : seules quelques-unes méritent un vote immédiat, tandis que plusieurs demandent encore un examen."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "quelques / quelques-uns / plusieurs / certains 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-16",
+        "F-20"
+      ]
+    },
+    {
+      "id": "indef-qty-pron-with-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelques-plusieurs",
+      "claim": "数量不定代词作直宾时动词前配合代词 en，接限定群体补语用 de / d'entre（plusieurs d'entre eux）。",
+      "cue": "数量代词作直接宾语时，动词前配合代词",
+      "examples": [
+        "J'ai relu ses lettres et j'{c:en} ai gardé {c:quelques-unes} dans un tiroir.",
+        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+      ],
+      "drills": [
+        {
+          "s": "J'ai relu toutes ses lettres et j'en ai gardé quelques-unes dans un tiroir."
+        },
+        {
+          "s": "Parmi les étudiants inscrits à l'atelier, plusieurs d'entre eux viennent déjà de Lyon."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "en 与数量代词及限定群体补语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-18",
+        "A-07"
+      ],
+      "cross": {
+        "topic": "en-indefinite-pronouns-retain",
+        "owner": {
+          "point": "y-en",
+          "rule": "en-quantity-adj-nuances"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelques-plusieurs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-plusieurs-invar-no-de",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "indef-quelques-plusieurs",
+      "claim": "plusieurs 阴阳同形、直接接无限定复数名词时阻断 de / des（接限定群体才用 de / d'entre）。",
+      "cue": "直接接无限定复数名词时不加 de 或 des",
+      "examples": [
+        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+      ],
+      "drills": [
+        {
+          "s": "Plusieurs personnes ont posé la même question."
+        },
+        {
+          "s": "Depuis son installation à Marseille, Karim s'est fait plusieurs amis."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "plusieurs 无阴性、不加 de",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "indef-plusieurs-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-quelques-plusieurs",
+      "claim": "plusieurs 误加阴性词尾或直接加 de 接无限定名词（*plusieures、*plusieurs de guides、J'ai plusieurs d'amis à Paris.）是错误的。",
+      "cue": "plusieurs 是不定形容词，直接接复数名词，不加 de",
+      "examples": [
+        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+      ],
+      "wrong": [
+        "plusieures",
+        "plusieurs de guides",
+        "J'ai plusieurs d'amis à Paris."
+      ],
+      "drills": [
+        {
+          "s": "Nous avons visité plusieures villes médiévales pendant notre séjour en Dordogne."
+        },
+        {
+          "s": "Pour préparer son voyage, il a lu plusieurs de guides touristiques."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "plusieurs 常见错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "indef-differents-divers-pref",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "indef-quelques-plusieurs",
+      "claim": "前置无冠词的 différents / divers + 复数名词表「若干不同的 / 各种」，作此义时直接前置不加 des 更自然。",
+      "cue": "直接前置而不加 des 更自然",
+      "examples": [
+        "Le musée expose {a:divers} objets anciens venus de {a:différents} pays."
+      ],
+      "drills": [
+        {
+          "s": "Au cours de son enquête, la journaliste a consulté divers dossiers et rencontré différents témoins."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "前置不定限定词 différents / divers",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "indef-aucun-with-ne",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-aucun-personne-rien",
+      "claim": "ne … aucun(e) 表「没有任何」，常规接单数名词且与 ne 连用不加 pas。",
+      "cue": "本身含否定意义，不再加 pas",
+      "examples": [
+        "Le maire {k:n'}a fourni {k:aucune} explication après l'annulation."
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai aucune idée de l'heure qu'il est."
+        },
+        {
+          "s": "Le maire n'a fourni aucune explication après l'annulation du concert."
+        },
+        {
+          "s": "Ce trimestre, l'association n'a reçu aucunes subventions de la région."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "ne … aucun(e) 否定结构",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "indef-aucun-double-pas-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-aucun-personne-rien",
+      "claim": "aucun 与 ne 连用时误叠加 pas（*Je n'ai pas reçu aucun courrier、Je n'ai pas aucune idée.）是错误的。",
+      "cue": "aucun(e) 本身已构成否定，与 ne 连用时不再加 pas",
+      "examples": [
+        "Le maire {k:n'}a fourni {k:aucune} explication après l'annulation."
+      ],
+      "wrong": [
+        "Je n'ai pas reçu aucun courrier",
+        "Je n'ai pas aucune idée."
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai pas reçu aucun courrier depuis deux semaines."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "aucun 禁叠 pas",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "indef-personne-rien-subj-obj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-aucun-personne-rien",
+      "claim": "personne 与 rien 可作主语（放句首并保留 ne）或作宾语（ne + 动词 + personne / rien）。",
+      "cue": "和 aucun(e) 可作主语",
+      "examples": [
+        "{k:Personne} {k:n'}a répondu et {k:rien} {k:ne} fonctionne."
+      ],
+      "drills": [
+        {
+          "s": "Personne n'a compris la question."
+        },
+        {
+          "s": "Malgré le redémarrage, rien ne fonctionne sur cet ordinateur."
+        },
+        {
+          "s": "Quelqu'un a répondu à ton message."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "否定代词 personne / rien 主宾语功能",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "indef-personne-vs-une-personne",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "indef-aucun-personne-rien",
+      "claim": "区分无冠词阳性单数否定代词 personne 与带冠词固定阴性普通名词 une personne。",
+      "cue": "区分无冠词、语法阳性单数的否定代词",
+      "examples": [
+        "{k:Personne} {k:n'}est parfait, mais Paul est {a:une} personne très attentive."
+      ],
+      "drills": [
+        {
+          "s": "Dans ce bureau, personne n'est absent, et Paul reste une personne très ponctuelle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "代词 personne 与名词 une personne 的语法性区别",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-01",
+        "A-10"
+      ]
+    },
+    {
+      "id": "indef-neutral-de-masc-adj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelquun-de-adj",
+      "claim": "中性未特定不定代词 quelqu'un / quelque chose / personne / rien 接形容词须加 de / d' 且形容词配阳性单数（对比固定阴性普通名词 une personne）。",
+      "cue": "中性未特定不定代词",
+      "examples": [
+        "C'est quelque chose {p:de} sérieux et {p:d'}important.",
+        "Je ne connais personne {p:de} compétent ici, mais je cherche quelqu'un {p:d'}autre."
+      ],
+      "drills": [
+        {
+          "s": "J'ai rencontré quelqu'un d'intéressant hier."
+        },
+        {
+          "s": "Rien de nouveau depuis hier ?"
+        },
+        {
+          "s": "Julien est une personne très sérieuse, et il m'a confié quelque chose de sérieux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "不定代词 + de + 阳性单数形容词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-27",
+        "A-11"
+      ],
+      "cross": {
+        "topic": "indef-de-adj-vs-personne-fem",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-quelquun-de-adj"
+        },
+        "peers": [
+          {
+            "point": "adj-agree",
+            "rule": "adj-regular"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-quelque-chose-fem-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-quelquun-de-adj",
+      "claim": "误随阴性词 chose 将形容词变阴性（C'est quelque chose de sérieuse.）是错误的，须用阳性单数 sérieux。",
+      "cue": "quelque chose + de 后的形容词用阳性单数",
+      "examples": [
+        "C'est quelque chose {p:de} sérieux et {p:d'}important."
+      ],
+      "wrong": [
+        "C'est quelque chose de sérieuse."
+      ],
+      "drills": [
+        {
+          "s": "Il faut que je te parle, c'est quelque chose de sérieux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quelque chose 配合常见错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "indef-quelquun-dautre-masc-pred",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelquun-de-adj",
+      "claim": "quelqu'un d'autre / rien d'autre 须加 d'，且 quelque chose 作主语时表语与过去分词配阳性单数。",
+      "cue": "作主语时同样按阳性单数配合表语与过去分词",
+      "examples": [
+        "Je ne connais personne {p:de} compétent ici, mais je cherche quelqu'un {p:d'}autre.",
+        "Quelque chose d'étrange est arriv{a:é} hier soir."
+      ],
+      "drills": [
+        {
+          "s": "Ce poste reste libre : l'équipe doit recruter quelqu'un d'autre avant la fin du mois."
+        },
+        {
+          "s": "Ce matin, quelque chose d'inattendu est arrivée pendant la conférence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "quelque chose 阳性单数配合与 d'autre",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-28",
+        "F-29",
+        "A-11"
+      ]
+    },
+    {
+      "id": "indef-antecedent-qui-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelquun-de-adj",
+      "claim": "quelqu'un / quelque chose / personne / rien 作关系从句先行词时，主语位接 qui、直宾位接 que。",
+      "cue": "作关系从句先行词时，主语位接",
+      "examples": [
+        "Je connais quelqu'un {c:qui} peut t'aider et j'ai quelque chose {p:à} {c:quoi} je pense souvent."
+      ],
+      "drills": [
+        {
+          "s": "Je cherche quelqu'un qui sache réparer cette machine à écrire ancienne."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "不定代词作简单关系从句先行词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30"
+      ],
+      "cross": {
+        "topic": "indefinite-relative-qui",
+        "owner": {
+          "point": "relatifs",
+          "rule": "rel-qui-subject"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelquun-de-adj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-antecedent-prep-quoi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-quelquun-de-adj",
+      "claim": "quelque chose / rien 作介词后关系从句先行词时，关系代词用中性 quoi（quelque chose à quoi）。",
+      "cue": "作介词后关系先行词时，关系代词用中性",
+      "examples": [
+        "Je connais quelqu'un {c:qui} peut t'aider et j'ai quelque chose {p:à} {c:quoi} je pense souvent."
+      ],
+      "drills": [
+        {
+          "s": "Parmi tous ces souvenirs, il y a quelque chose à quoi je repense souvent."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "中性先行词后介词 + quoi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30",
+        "A-12"
+      ],
+      "cross": {
+        "topic": "indefinite-prep-quoi",
+        "owner": {
+          "point": "relatifs-composes",
+          "rule": "rc-rien-quoi"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelquun-de-adj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-certains-plural-no-des",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "indef-certains",
+      "claim": "复数 certain(e)s 表「某些、一部分」时直接修饰复数名词或作代词，阻断不定冠词 des。",
+      "cue": "阻断不定冠词 des",
+      "examples": [
+        "Parmi les candidates retenues, {c:certaines} parlent trois langues.",
+        "{c:Certains} préfèrent le train, {c:d'autres} choisissent l'avion."
+      ],
+      "drills": [
+        {
+          "s": "Certains aiment la ville, d'autres préfèrent la campagne."
+        },
+        {
+          "s": "Parmi les candidates retenues, certaines parlent déjà trois langues."
+        },
+        {
+          "s": "Dans cette région, des certains producteurs vendent directement au marché."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "复数 certain(e)s 不加 des",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "indef-certain-pos-meaning",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "indef-certains",
+      "claim": "单数前置 un(e) certain(e) + 名词表「某种 / 一段」，后置名词 + certain(e) 表「确凿无疑的」。",
+      "cue": "单数时须区分位置与词义",
+      "examples": [
+        "Après un {a:certain} temps d'attente, le projet a connu un succès {a:certain}."
+      ],
+      "drills": [
+        {
+          "s": "L'enquête a demandé un certain temps, mais son résultat est désormais certain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "certain 前置与后置辨义",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-32",
+        "A-13"
+      ],
+      "cross": {
+        "topic": "certain-position-meaning",
+        "owner": {
+          "point": "adj-place",
+          "rule": "adj-meaning-shift"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-certains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-tous-pron-sound",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tous-pronunciation",
+      "claim": "tous 作常规不定形容词（后接限定词 + 名词）读 [tu]；单独作不定代词（含元音前）读清音 [tus]，不读 [tuz]。",
+      "cue": "拼写相同的 tous 读音取决于词性",
+      "examples": [
+        "Le marché a lieu {a:tous} les samedis et j'ai relu {a:tous} ces rapports.",
+        "Les bénévoles sont {c:tous} arrivés : bienvenue à {c:tous} !"
+      ],
+      "drills": [
+        {
+          "s": "Dans « Le marché a lieu tous les samedis sur la place », le mot « tous » se prononce /tu/."
+        },
+        {
+          "s": "Dans « Les bénévoles sont tous arrivés dès huit heures », le mot « tous » se prononce /tus/."
+        },
+        {
+          "s": "Dans « La séance est ouverte, bienvenue à tous ! », le mot « tous » se prononce /tus/."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "tous 词性与读音 [tu] vs [tus]",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09",
+        "A-02"
+      ],
+      "cross": {
+        "topic": "tout-adv-vs-tous-pron",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-tous-pronunciation"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-tout-agree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-dautres-vs-des-autres",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "indef-autre-dautres",
+      "claim": "泛指复数「别的」用 d'autres，确定集合「其余那些人的」用缩合 des autres（de + les autres）。",
+      "cue": "泛指复数「别的」写作",
+      "examples": [
+        "Peux-tu me conseiller {p:d'}autres livres du même auteur ?",
+        "Nadia est arrivée ; nous attendons des nouvelles {p:des} autres invités."
+      ],
+      "drills": [
+        {
+          "s": "Si cette date ne vous convient pas, nous pouvons proposer d'autres créneaux la semaine prochaine."
+        },
+        {
+          "s": "Nadia est déjà arrivée ; nous attendons des nouvelles des autres invités."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "d'autres 与 des autres 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33",
+        "A-14"
+      ]
+    },
+    {
+      "id": "indef-des-autres-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-autre-dautres",
+      "claim": "泛指复数「别的」误写 des autres（Tu as des autres questions ?）是错误的，须写 d'autres。",
+      "cue": "泛指复数「别的」用 d'autres",
+      "examples": [
+        "Peux-tu me conseiller {p:d'}autres livres du même auteur ?"
+      ],
+      "wrong": [
+        "Tu as des autres questions ?"
+      ],
+      "drills": [
+        {
+          "s": "Après son déménagement, Julien s'est vite fait des autres amis dans son nouveau club de tennis."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "d'autres 常见误用",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "indef-lun-lautre-recip",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-autre-dautres",
+      "claim": "相互代词 l'un l'autre / les uns les autres 带介词时，介词置于两词中间（l'un à l'autre）。",
+      "cue": "带介词时介词夹在中间",
+      "examples": [
+        "Ces deux voisins s'aident {c:l'un l'autre} et se parlent {c:l'un} {p:à} {c:l'autre} chaque matin."
+      ],
+      "drills": [
+        {
+          "s": "Depuis dix ans, ces deux chercheurs s'écrivent l'un à l'autre chaque mois."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "相互代词 l'un l'autre 介词位置",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "indef-lun-et-lautre-pref",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "indef-autre-dautres",
+      "claim": "对照两项时 l'un et l'autre（两者都，常配复数动词）与 l'un ou l'autre（两者之一）表达更自然。",
+      "cue": "表达更自然",
+      "examples": [
+        "{c:L'un et l'autre} sont venus pour respecter {c:autrui} et parler d'autre chose."
+      ],
+      "drills": [
+        {
+          "s": "Paul et Marc avaient tous deux été invités : l'un et l'autre sont venus à la cérémonie."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "l'un et l'autre 的数配合与语义",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-11"
+      ]
+    },
+    {
+      "id": "indef-autrui-autre-chose-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "indef-autre-dautres",
+      "claim": "书面泛指「他人」推荐用无冠词的 autrui（宾语或介词后），日常「别的事情」更自然用 autre chose。",
+      "cue": "书面泛指「他人」推荐用",
+      "examples": [
+        "{c:L'un et l'autre} sont venus pour respecter {c:autrui} et parler d'autre chose."
+      ],
+      "drills": [
+        {
+          "s": "Dans cet essai philosophique, le respect d'autrui passe avant l'intérêt personnel."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "autrui 与 autre chose 用法",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "indef-nimporte-prep-nulle-part",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-nimporte-nulle-part",
+      "claim": "n'importe 系列带介词时介词置于 n'importe 前（à n'importe qui、dans n'importe quelle salle）；地点用 quelque part 与 ne … nulle part（不加 pas）。",
+      "cue": "与介词连用时，介词置于 n'importe 之前",
+      "examples": [
+        "Tu peux venir {k:n'importe} quand et entrer {p:dans} {k:n'importe} quelle salle.",
+        "J'ai cherché mes lunettes quelque part dans la maison, mais je {k:ne} les trouve nulle part."
+      ],
+      "drills": [
+        {
+          "s": "Avec cette carte d'abonnement, on peut entrer dans n'importe quelle salle du musée."
+        },
+        {
+          "s": "J'ai cherché mes lunettes partout dans l'appartement, mais je ne les trouve nulle part."
+        },
+        {
+          "s": "Pour obtenir un renseignement fiable, ne pose pas cette question n'importe à qui."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "n'importe 介词位置与 nulle part",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-36",
+        "F-38",
+        "A-15"
+      ]
+    },
+    {
+      "id": "indef-quelquun-vs-nimporte-qui",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "indef-nimporte-nulle-part",
+      "claim": "区分指未定某人 / 某物的 quelqu'un / quelque chose 与任选义「随便谁 / 随便什么」的 n'importe qui / quoi。",
+      "cue": "区分指某个未定对象「某人 / 某物」的",
+      "examples": [
+        "Ne confie pas ce code {p:à} {k:n'importe} qui : demande plutôt à {c:quelqu'un} de confiance."
+      ],
+      "drills": [
+        {
+          "s": "Ce document est confidentiel : je ne peux pas le confier à n'importe qui, il me faut quelqu'un de fiable."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "存在未定与任选义不定代词对比",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-07"
+      ]
+    },
+    {
+      "id": "indef-un-tel-de-tels",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tel",
+      "claim": "表示「如此、这样的」单数用 un(e) tel(le)，复数须用 de tels / de telles。",
+      "cue": "复数前面用介词 de",
+      "examples": [
+        "Je n'ai jamais vu une {a:telle} foule devant le musée !",
+        "Notre équipe a fourni {p:de} {a:tels} efforts pour éviter {p:de} {a:tels} risques."
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai jamais vu une telle foule !"
+        },
+        {
+          "s": "Je ne comprends pas pourquoi il a pris de tels risques."
+        },
+        {
+          "s": "Notre équipe a fourni un tel effort pour ce projet."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "un tel 与 de tels 配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-39"
+      ]
+    },
+    {
+      "id": "indef-des-tels-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indef-tel",
+      "claim": "复数误写 *des tels 是错误的，须用 de tels / de telles。",
+      "cue": "不用 *des tels",
+      "examples": [
+        "Notre équipe a fourni {p:de} {a:tels} efforts pour éviter {p:de} {a:tels} risques."
+      ],
+      "wrong": [
+        "des tels"
+      ],
+      "drills": [
+        {
+          "s": "Je ne comprends pas pourquoi il a pris de tels risques."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "de tels 禁用 des tels",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-39"
+      ]
+    },
+    {
+      "id": "indef-tel-que-vs-tel-quel",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "indef-tel",
+      "claim": "书面对比中更自然地分清 tel(le)(s) que（像……那样）与 tel(le)(s) quel(le)(s)（原封不动地）。",
+      "cue": "书面对比中更自然地分清",
+      "examples": [
+        "Des villes {a:telles} que Lyon attirent les visiteurs ; nous gardons cette salle {a:telle} {a:quelle}."
+      ],
+      "drills": [
+        {
+          "s": "Ne modifiez rien au texte original : nous publions cette lettre telle quelle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "tel que 与 tel quel 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "indef-meme-three-uses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-meme-quelconque",
+      "claim": "区分 même 三种用法：冠词+名词前表「相同的」（le même jour）、名词后表「就在当天 / 本身」（le jour même）、副词表「甚至」（même）。",
+      "cue": "分清 {a:même} 的三种用法",
+      "examples": [
+        "Camille et son frère ont exactement les {a:mêmes} goûts musicaux {k:que} leurs parents.",
+        "Prenez un exemple {a:quelconque} tiré du journal du jour {a:même} ; {k:même} un débutant le comprend."
+      ],
+      "drills": [
+        {
+          "s": "Camille et son frère ne se ressemblent pas, mais ils ont exactement les mêmes goûts musicaux."
+        },
+        {
+          "s": "Nous avons reçu la réponse le soir même, et même les organisateurs ont été surpris."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "même 形容词与副词三种位置辨义",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-41"
+      ],
+      "cross": {
+        "topic": "meme-position-meaning",
+        "owner": {
+          "point": "adj-place",
+          "rule": "adj-meaning-shift"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-meme-quelconque"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-le-meme-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-meme-quelconque",
+      "claim": "比较相同对象用 le / la / les même(s) … que（区分重读代词后置 -même(s) 强调本人）。",
+      "cue": "比较相同对象用",
+      "examples": [
+        "Camille et son frère ont exactement les {a:mêmes} goûts musicaux {k:que} leurs parents."
+      ],
+      "drills": [
+        {
+          "s": "Ma collègue prend tous les matins le même bus que moi pour aller à la gare."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "le même … que 比较结构",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-14"
+      ],
+      "cross": {
+        "topic": "meme-emphatic-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-meme-emphatic"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-meme-quelconque"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-quelconque-postposed",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "indef-meme-quelconque",
+      "claim": "后置 quelconque 中性义表「随便哪一个」，在评价语境中更自然地读作「平庸的」。",
+      "cue": "在评价语境中更自然地读作「平庸的、一般的」",
+      "examples": [
+        "Prenez un exemple {a:quelconque} tiré du journal du jour {a:même} ; {k:même} un débutant le comprend.",
+        "Ce roman m'a paru assez {a:quelconque} malgré la publicité."
+      ],
+      "drills": [
+        {
+          "s": "Pour illustrer votre exposé, prenez un exemple quelconque tiré de la presse."
+        },
+        {
+          "s": "Dans la critique « Malgré un budget énorme, le scénario reste assez quelconque », l'adjectif « quelconque » signifie médiocre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quelconque 中性与贬义用法",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-42"
+      ]
+    },
+    {
+      "id": "indef-tout-adv-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-tout-adverb",
+      "claim": "程度副词 tout 在阳性形容词及元音或哑音 h 开头阴性形容词前不变，仅在辅音或嘘音 h 开头阴性形容词前配合为 toute / toutes。",
+      "cue": "现行常规用法中在阳性单复数形容词前",
+      "examples": [
+        "Elle est restée {a:toute} seule, mais elle semble {a:tout} heureuse.",
+        "La petite fille était {a:toute} honteuse devant les invités."
+      ],
+      "drills": [
+        {
+          "s": "Après la chute de neige, elle est rentrée toute rouge de froid dans la cuisine."
+        },
+        {
+          "s": "Devant la surprise préparée par ses amis, Claire est restée tout étonnée."
+        },
+        {
+          "s": "Ces jeunes voyageurs se sentent tout seuls dans cette grande gare la nuit."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Tout employé comme adverbe",
+          "topic": "副词 tout 的现行配合规则",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10",
+        "A-01"
+      ],
+      "cross": {
+        "topic": "tout-adverb-agreement",
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-tout-agree"
+        },
+        "peers": [
+          {
+            "point": "adj-agree",
+            "rule": "adj-agree-edge-cases"
+          },
+          {
+            "point": "indefinis",
+            "rule": "indef-tout-adverb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-tout-contents-vs-tous",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "indef-tout-adverb",
+      "claim": "区分修饰程度的副词 tout（Ils sont tout contents「非常高兴」）与指代全体的代词 tous（Ils sont tous contents「全都高兴」）。",
+      "cue": "分清程度副词",
+      "examples": [
+        "Ils sont {a:tout} contents de cette nouvelle, et ils sont {c:tous} arrivés à l'heure."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Ils sont tout contents de leur voyage », le mot « tout » est un adverbe qui signifie tout à fait."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "副词 tout 与代词 tous 对立",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-11",
+        "A-01"
+      ]
+    },
+    {
+      "id": "indef-on-three-readings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-on-readings",
+      "claim": "不定代词 on 有三种主要读法：泛指「人们」、不明施事「有人」及口语「我们」（= nous）。",
+      "cue": "有三种主要读法",
+      "examples": [
+        "En France, {c:on} boit souvent un café après le repas, et {c:on} a frappé à la porte.",
+        "Mes amis et moi, {c:on} {v:est} très contents : demain, {c:on} {v:part} ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Dans « On a sonné à l'interphone pendant que je cuisinais », le pronom « On » correspond à quelqu'un."
+        },
+        {
+          "s": "« Mes amis et moi, on part tôt demain matin pour éviter les embouteillages. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "不定代词 on 的语义值三分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-43"
+      ],
+      "cross": {
+        "topic": "indefinite-on-readings",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-on-readings"
+        },
+        "peers": [
+          {
+            "point": "passif-autres",
+            "rule": "pa-on-active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-on-singular-verb-pred",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-on-readings",
+      "claim": "on 作主语时动词始终用第三人称单数，泛指时配重读代词 soi；指具体人群时表语形容词可按语义配合（仅作识别，不并入 on-agreement）。",
+      "cue": "作主语时变位动词均用第三人称单数",
+      "examples": [
+        "Mes amis et moi, {c:on} {v:est} très contents : demain, {c:on} {v:part} ensemble."
+      ],
+      "drills": [
+        {
+          "s": "« Mes amis et moi, on part tôt demain matin pour éviter les embouteillages. »"
+        },
+        {
+          "s": "Paul et moi, on est très contents d'avoir terminé ce travail avant l'orage."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "on 单数动词与表语语义配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-16"
+      ],
+      "cross": {
+        "topic": "generic-on-soi",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-soi-generic"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-on-readings"
+          },
+          {
+            "point": "passif-autres",
+            "rule": "pa-on-active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-on-na-liaison-ne",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-on-readings",
+      "claim": "元音前 on a 与否定 on n'a 联诵同音，书面否定句不可漏写否定副词 n'。",
+      "cue": "联诵读音相同，否定句不可漏写 n'",
+      "examples": [
+        "Dépêche-toi, {c:on} {k:n'}a pas le temps et {c:on} {k:n'}est jamais trop prudent."
+      ],
+      "drills": [
+        {
+          "s": "Dépêchez-vous, on a pas encore réservé les billets pour le spectacle de samedi !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "on a 与 on n'a 联诵拼写辨别",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "indef-rien-personne-compound-pos",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-neg-position-combos",
+      "claim": "复合时态与不定式中 rien 作宾语在过去分词 / 不定式前（n'ai rien vu、ne rien dire），personne 在后（n'ai vu personne、ne déranger personne）。",
+      "cue": "位置相反",
+      "examples": [
+        "Je {k:n'}ai {k:rien} entendu et je {k:n'}ai vu {k:personne} dans le couloir.",
+        "Il préfère {k:ne} {k:rien} dire et {k:ne} déranger {k:personne}."
+      ],
+      "drills": [
+        {
+          "s": "Hier soir au musée, nous n'avons rien vu d'anormal dans la galerie."
+        },
+        {
+          "s": "Malgré son appel répété, Julie n'a personne trouvé dans l'atelier fermé."
+        },
+        {
+          "s": "Pour rester discret pendant la séance, il a choisi de ne rien dire et de ne déranger personne."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "rien 与 personne 在复合时态和不定式中的语序",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-25",
+        "O-05"
+      ]
+    },
+    {
+      "id": "indef-neg-combos-sans-elliptic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indef-neg-position-combos",
+      "claim": "sans 后接 aucun / rien 不加 ne，多否定连用不加 pas，aucun 接限定群体用 aucun d'entre eux，无动词简答单用 Personne / Rien 不加 ne。",
+      "cue": "后直接接 aucun / rien / personne 不加 ne",
+      "examples": [
+        "Elle est partie {p:sans} {k:rien} dire et {p:sans} {k:aucun} regret ; {k:personne} {k:n'}a {k:rien} remarqué.",
+        "{k:Aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire."
+      ],
+      "drills": [
+        {
+          "s": "Elle a accepté la mission sans aucun doute, et personne n'a rien objecté."
+        },
+        {
+          "s": "— Qui est resté après la réunion ? — Personne, et aucun d'entre eux n'a rien à ajouter."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "sans 否定搭配、多否定连用与省略简答",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-03",
+        "O-04",
+        "O-06",
+        "O-13"
+      ]
+    },
+    {
+      "id": "indef-rien-a-faire-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "indef-neg-position-combos",
+      "claim": "rien / quelque chose / personne + à + 不定式（rien à faire、rien à ajouter）结构紧凑，更自然地替代冗长从句。",
+      "cue": "更自然地替代冗长从句",
+      "examples": [
+        "{k:Aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire."
+      ],
+      "drills": [
+        {
+          "s": "Pendant ce dimanche pluvieux, je n'ai rien à faire avant le dîner."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "不定代词 + à + 不定式补语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-10"
+      ]
+    },
+    {
+      "id": "indef-aucun-pluralia-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "indef-aucun-pluralia",
+      "claim": "仅复数名词（frais、archives、vacances）前 aucun(e) 用复数 aucuns / aucunes，读到能认。",
+      "cue": "习惯仅以复数形式存在",
+      "examples": [
+        "L'annulation est possible sans {k:aucuns} frais jusqu'à la veille.",
+        "Nous n'avons retrouvé {k:aucunes} archives de cette époque, ni pris {k:aucunes} vacances."
+      ],
+      "drills": [
+        {
+          "s": "Avec ce billet flexible, vous pouvez modifier votre date sans aucuns frais."
+        },
+        {
+          "s": "Dans ce vieux bâtiment, les historiens n'ont découvert aucunes archives antérieures à 1850."
+        },
+        {
+          "s": "Épuisé par la saison touristique, le boulanger n'a pris aucunes vacances depuis deux ans."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "aucuns / aucunes 与仅复数名词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23",
+        "A-09"
+      ]
+    },
+    {
+      "id": "indef-tout-sans-det-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "indef-tout-sans-det",
+      "claim": "规章告示与书面泛指「任何一位 / 凡是」时，推荐用 tout / toute + 无冠词单数名词（Tout candidat、À tout moment）。",
+      "cue": "推荐用 {a:tout} / {a:toute} 直接修饰无冠词单数名词",
+      "examples": [
+        "{a:Tout} candidat doit présenter une pièce d'identité.",
+        "{a:Toute} question complémentaire peut être envoyée à {a:tout} moment par courriel."
+      ],
+      "drills": [
+        {
+          "s": "Sur l'avis affiché à l'entrée : « Tout candidat doit présenter une pièce d'identité en cours de validité. »"
+        },
+        {
+          "s": "Conformément au règlement, toute demande incomplète sera renvoyée à son auteur."
+        },
+        {
+          "s": "Grâce à ce service en ligne, les abonnés peuvent consulter leurs factures à tout moment."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "无冠词 tout + 单数名词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "indef-tout-autre-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "indef-tout-rare",
+      "claim": "une tout autre histoire（副词，全然不同的）与 toute autre solution（限定词，任何其他的）词类不同，读到能认。",
+      "cue": "意为「全然不同的」",
+      "examples": [
+        "C'est une {a:tout} autre histoire, mais {a:toute} autre solution reste envisageable."
+      ],
+      "drills": [
+        {
+          "s": "Dans « C'est une tout autre histoire », le mot « tout » est un adverbe invariable qui signifie complètement."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Tout autre",
+          "topic": "tout autre 与 toute autre 辨析",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-12"
+      ],
+      "cross": {
+        "topic": "tout-autre-vs-toute-autre",
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-tout-agree"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-tout-rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-tout-toleration-liaison-paris-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "indef-tout-rare",
+      "claim": "1976 年教育容许令允许副词 tout 元音前阴性偶配（toute heureuse），固定短语 à tous égards 联诵读 [tuz]，tout Paris 指全城居民，读到能认。",
+      "cue": "依法国 1976 年教育容许令",
+      "examples": [
+        "À {a:tous} égards, {a:tout} Paris a applaudi cette exposition.",
+        "Dans certains textes suivant la tolérance de 1976, on rencontre « elle est toute heureuse » à côté de « elle est {a:tout} heureuse »."
+      ],
+      "drills": [
+        {
+          "s": "Dans une édition suivant la tolérance grammaticale de 1976 : « À cette nouvelle, elle est toute heureuse. »"
+        },
+        {
+          "s": "Dans l'expression figée « À tous égards, ce bilan est positif », la liaison fait prononcer « tous » /tuz/."
+        },
+        {
+          "s": "Dans « Tout Paris parlait de cette première au théâtre », « Tout Paris » désigne l'ensemble des habitants de Paris."
+        }
+      ],
+      "refs": [
+        {
+          "source": "other",
+          "title": "Arrêté ministériel du 28 décembre 1976 relatif aux tolérances grammaticales ou orthographiques",
+          "topic": "副词 tout 容许写法、à tous égards 与 tout Paris",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-03",
+        "O-09",
+        "O-12"
+      ]
+    },
+    {
+      "id": "indef-lon-euphonic-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "indef-literary-variants",
+      "claim": "书面语在 si、et、ou、où、que 后常出现增音变体 l'on（si l'on、où l'on），与 si on 均合法，读到能认。",
+      "cue": "书面语在 si、et、ou、où、que 后常出现增音变体",
+      "examples": [
+        "Si {c:l'on} observe ce quartier où {c:l'on} vit au calme, on comprend son succès."
+      ],
+      "drills": [
+        {
+          "s": "Dans un article de revue : « Si l'on compare les chiffres sur dix ans, le progrès paraît évident. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "增音形式 l'on",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-44",
+        "A-17"
+      ],
+      "cross": {
+        "topic": "literary-lon-euphonic",
+        "owner": {
+          "point": "passif-autres",
+          "rule": "pa-literary-passive-variants"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-literary-variants"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-postposed-chaque-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "indef-literary-variants",
+      "claim": "商业标价或口语偶见后置 chaque（trois euros chaque），规范产出用 chacun，读到能认。",
+      "cue": "商业标价或口语偶见后置 chaque",
+      "examples": [
+        "Dans ce marché, les vendeurs annoncent parfois « trois euros chaque » au lieu de « trois euros chacun »."
+      ],
+      "drills": [
+        {
+          "s": "Sur une étiquette de marché « Ces melons coûtent quatre euros chaque », la forme normée correspondante est chacun."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Chaque, chacun",
+          "topic": "后置 chaque 的规范边界",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15",
+        "A-05"
+      ]
+    },
+    {
+      "id": "indef-quelque-sg-approx-les-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "indef-literary-variants",
+      "claim": "书面语 quelque + 单数表「某种」、不变副词 quelque + 数词表「大约」以及 les quelques 表「仅有的几个」，读到能认。",
+      "cue": "不变副词 quelque + 数词表「大约」",
+      "examples": [
+        "Il y a {a:quelque} trente ans, {a:les quelques} témoins gardaient encore {a:quelque} espoir."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Ce bâtiment a été inauguré il y a quelque trente ans », le mot invariable « quelque » signifie environ."
+        },
+        {
+          "s": "Dans « Les quelques témoins gardaient encore quelque espoir », « quelque espoir » signifie un peu d'espoir."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quelque 单数、约数与 les quelques",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17",
+        "A-08",
+        "O-08"
+      ],
+      "cross": {
+        "topic": "quelque-approx-number",
+        "owner": {
+          "point": "proportion",
+          "rule": "prop-approx-words"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-literary-variants"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indef-nul-pas-un-quiconque-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "indef-literary-variants",
+      "claim": "书面否定词 nul / pas un / d'aucuns 与泛指关系代词 quiconque / qui que ce soit，读到能认。",
+      "cue": "书面否定词",
+      "examples": [
+        "{k:Nul} n'est censé ignorer la loi, et {c:quiconque} entre ici ou {c:qui que ce soit} doit la respecter ; {k:pas un} ne proteste, même si {c:d'aucuns} s'en étonnent."
+      ],
+      "drills": [
+        {
+          "s": "Dans la maxime juridique « Nul n'est censé ignorer la loi », le pronom littéraire « Nul » équivaut à Personne."
+        },
+        {
+          "s": "Dans « Quiconque franchit cette ligne doit présenter son badge », le pronom « Quiconque » signifie toute personne qui."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "书面否定不定词 nul / pas un 与 quiconque",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-26",
+        "F-37"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "副词 tout 现行常规与 1976 年教育容许令的分层裁决",
+      "positions": {
+        "fable": "主张将 indef-tout-adverb 升至 advanced，按现行规范教元音或哑音 h 前不变（tout heureuse）、辅音或嘘音 h 前配合（toute seule / toute honteuse）。",
+        "astra": "指出法国 1976 年教育容许令允许元音前阴性偶尔配合（toute heureuse），不可将容许形式当作错项判罚，建议单列 detail 识读并入 choice-guards.json。",
+        "opus": "赞同 Astra，认为常规写法定 must、1976 容许写法定 recognize，既不判错也不说成首选。"
+      },
+      "ruling": "采纳三方共识：indef-tout-adverb 升 advanced（must，扩端 tout-adverb-agreement）；1976 容许写法放 detail（indef-tout-rare，recognize），并登记 choice-guards.json 禁止把 toute / toutes 用作元音前阴性形容词干扰项。",
+      "reason": "遵循法国现行主流拼写与 1976 教育容许令双重事实，避免把合法容许写法误判为错误。",
+      "items": [
+        "indef-tout-adv-agreement",
+        "indef-tout-toleration-liaison-paris-rec"
+      ],
+      "candidates": [
+        "F-10",
+        "A-01",
+        "A-03"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "浮动量词 tous 与直宾 les 呼应的适用边界",
+      "positions": {
+        "fable": "初稿概括为复数直宾与 tous 同现须配 les。",
+        "astra": "指出 les … tous 呼应限于有确定前指的全体宾语，不应要求所有宾语都带 les。",
+        "opus": "赞同 Astra，建议在讲义中明确「确定前指的全体宾语」这一限定条件。"
+      },
+      "ruling": "采纳 Astra 与 Opus：限定 les … tous 呼应适用于有确定前指的全体宾语，并与不定式前位置合并为一条清晰的 must 考点。",
+      "reason": "防止过度泛化，确保不定宾语与无定复数不被误套 les … tous。",
+      "items": [
+        "indef-tous-floating-coref"
+      ],
+      "candidates": [
+        "F-06",
+        "F-07",
+        "A-04"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "plusieurs 直接接名词与接限定群体补语的区分",
+      "positions": {
+        "fable": "旧讲义和旧题曾使用「plusieurs 后不加 de」的绝对化表述。",
+        "astra": "指出 plusieurs de mes amis / plusieurs d'entre eux 接限定群体完全合法，原绝对说法有误，应限定为「直接接无限定复数名词时不加 de」。",
+        "opus": "赞同 Astra，同步修订相关旧题解析并新增 plusieurs d'entre eux 练习。"
+      },
+      "ruling": "采纳 Astra 与 Opus：消除旧题中「plusieurs 后不能加 de」的过泛措辞，区分无限定名词（不加 de）与限定群体（plusieurs de / d'entre）。",
+      "reason": "纠正旧讲义与旧题对 plusieurs de + 限定词的误伤。",
+      "items": [
+        "indef-plusieurs-invar-no-de",
+        "indef-qty-pron-with-en",
+        "indef-plusieurs-err"
+      ],
+      "candidates": [
+        "F-18",
+        "F-19",
+        "A-07"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "中性不定代词阳单配合边界与 adj-agree 窄互链",
+      "positions": {
+        "fable": "主张在 indefinis 主讲 quelque chose de + 阳单形容词，不在 adj-agree 建立互链。",
+        "astra": "主张在 indefinis 明确对比中性不定代词与固定阴性名词 une personne，并与 adj-agree#adj-regular 建立窄互链。",
+        "opus": "最初倾向不接 adj-agree，但认可若窄接只声明 une personne 一侧且补足辨析题即可行。"
+      },
+      "ruling": "采纳窄接方案：新建 indef-de-adj-vs-personne-fem（owner indefinis#indef-quelquun-de-adj，peer adj-agree#adj-regular），adj-agree 侧仅新增窄互链 item 不改原讲义，indefinis 侧补充 une personne sérieuse vs quelque chose de sérieux 辨析题。",
+      "reason": "在不侵入 adj-agree 原讲义的前提下打通「中性不定代词 vs 固定阴性名词」双向检索。",
+      "items": [
+        "indef-neutral-de-masc-adj",
+        "indef-personne-vs-une-personne",
+        "indef-quelquun-dautre-masc-pred"
+      ],
+      "candidates": [
+        "F-27",
+        "F-29",
+        "A-10",
+        "A-11",
+        "O-01"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "后置 chaque 与书面增音变体 l'on 的识读定档",
+      "positions": {
+        "fable": "将后置 chaque 与 l'on 列入考点并倾向仅识读。",
+        "astra": "强调后置 chaque 只作识读、规范产出用 chacun；si on 与 si l'on 均合法，须进 choice-guards.json 防互判为错。",
+        "opus": "赞同 Astra，并建议将 l'on 与 passif-autres#pa-literary-passive-variants 双向互链。"
+      },
+      "ruling": "三方一致：后置 chaque 与 l'on 均归 detail 规则 indef-literary-variants（recognize），建立 literary-lon-euphonic 互链并登记 si on / si l'on 选项守卫。",
+      "reason": "贴合当代法语实际语料，同时避免将合法的 l'on 或 on 当作干扰项判罚。",
+      "items": [
+        "indef-postposed-chaque-rec",
+        "indef-lon-euphonic-rec"
+      ],
+      "candidates": [
+        "F-15",
+        "F-44",
+        "A-05",
+        "A-17"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "indef-on-readings 独立讲法与不并入 on-agreement",
+      "positions": {
+        "fable": "主张在 indefinis 新增 advanced 规则讲 on 的三种读法。",
+        "astra": "指出只讲 on 的三单动词与语义配合识别，沿用 passif-autres 先例不加入既有 topic on-agreement，避免扰动跨批锁定。",
+        "opus": "赞同 Astra，补充 on n'a 联诵防漏 n'，并与 passif-autres 与 toniques 分别建立 indefinite-on-readings 与 generic-on-soi 互链。"
+      },
+      "ruling": "三方一致：新增 indef-on-readings（advanced），不并入 on-agreement，完成与 passif-autres#pa-on-active、toniques#ton-soi-generic 的双向互链。",
+      "reason": "聚焦不定代词语义读法与书写易错点，同时遵循 5d 对 on-agreement 签名的冻结先例。",
+      "items": [
+        "indef-on-three-readings",
+        "indef-on-singular-verb-pred",
+        "indef-on-na-liaison-ne"
+      ],
+      "candidates": [
+        "F-43",
+        "A-16",
+        "O-02"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "修正旧讲义两处过泛表述（chacun 同位语与 à tous égards 联诵）",
+      "positions": {
+        "fable": "旧讲义 indef-chaque-chacun 未区分主语与同位语，indef-tous-pronunciation 把形容词 tous 一概说成读 [tu]。",
+        "astra": "指出复数主语同位语 chacun 后动词仍用复数（Les participants ont chacun présenté…），应明确区分。",
+        "opus": "指出固定短语 à tous égards 等元音前联诵读 [tuz]，应修正旧讲义绝对表述并将固定联诵放 detail 识读。"
+      },
+      "ruling": "采纳 Astra 与 Opus：同步改写 indef-chaque-chacun 与 indef-tous-pronunciation，补充同位语 chacun 练习，并将 à tous égards 联诵归入 indef-tout-rare。",
+      "reason": "消除讲义过度归纳，确保常规规则与固定例外口径一致。",
+      "items": [
+        "indef-chacun-singular-agree",
+        "indef-tous-pron-sound",
+        "indef-tout-toleration-liaison-paris-rec"
+      ],
+      "candidates": [
+        "F-09",
+        "F-14",
+        "A-02",
+        "A-06",
+        "O-09"
+      ]
+    }
+  ]
+}

@@ -838,7 +838,20 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en 与不定数量代词的搭配留位", "status": "unchecked" }
       ],
-      "from": ["F-13", "A-04"]
+      "from": ["F-13", "A-04"],
+      "cross": {
+        "topic": "en-indefinite-pronouns-retain",
+        "owner": {
+          "point": "y-en",
+          "rule": "en-quantity-adj-nuances"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelques-plusieurs"
+          }
+        ]
+      }
     },
     {
       "id": "imp-aff-postposition-and-s-error",
