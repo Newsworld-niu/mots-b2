@@ -476,7 +476,7 @@
     "ps-fut-fit-pairs": [
       { "form": "fut（être）+ 表语", "example": "L'attente fut longue", "drill": "passe-simple:16azd6c", "shows": "fut longue" },
       { "form": "fut + 被动过去分词", "example": "fut inaugurée", "drill": "passe-simple:kh5ny7", "shows": "fut inaugurée" },
-      { "form": "fit（faire）+ 宾语", "example": "firent leur entrée", "drill": "passe-simple:4bep1h", "shows": "fit un discours" },
+      { "form": "fit（faire）+ 宾语", "example": "fit une halte", "drill": "passe-simple:4bep1h", "shows": "fit un discours" },
       { "form": "firent + 宾语", "example": "firent leur entrée", "drill": "passe-simple:13s0d29", "shows": "firent une déclaration" },
       { "form": "fit + 不定式", "example": "fit construire", "drill": "passe-simple:18hviez", "shows": "fit construire" },
       { "form": "vit（≠ vint）", "example": "vit le navire partir", "drill": "passe-simple:1e0g76s", "shows": "vint enfin le clocher" },

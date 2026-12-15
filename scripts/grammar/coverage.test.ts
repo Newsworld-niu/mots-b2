@@ -4405,6 +4405,10 @@ test("3c coverage claims: each named form is backed by the item's own example an
         ];
         if (!shown.some((t) => normCoverageText(t).includes(normCoverageText(row.shows))))
           gaps.push(`${item.id} [${row.form}]: drill ${row.drill} does not show "${row.shows}"`);
+        // A row headed by one exact form (« fit（faire）+ 宾语 ») needs that form in its example too, not a sibling such as « firent ».
+        const head = normCoverageText(row.form).match(/^(\p{Script=Latin}+)\s*[（+]/u)?.[1].toLowerCase();
+        if (head && words(row.shows).includes(head) && !words(row.example).includes(head))
+          gaps.push(`${item.id} [${row.form}]: example "${row.example}" shows another form than "${head}"`);
       }
     }
   }
