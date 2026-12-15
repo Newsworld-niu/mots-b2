@@ -60,7 +60,7 @@
         "s": "Tout le monde sourit [sur] cette vieille photo de classe prise en 1998.",
         "z": "在这张拍于 1998 年的老毕业照上，大家都在微笑。",
         "x": [
-          ["en", "cette vieille photo 带指示限定词 cette，介词 en 不接带限定词的名词短语"],
+          ["en", "表示照片画面上用 sur，在 cette vieille photo 前不用 en"],
           ["chez", "chez 后接人、职业或机构名，不接物体名词 cette vieille photo"],
           ["entre", "entre 须接多个并列对象，不能接单个名词短语 cette vieille photo"]
         ],
@@ -88,7 +88,7 @@
         "s": "À huit heures précises, les élèves arrivent [à] l'école primaire avec leur cartable.",
         "z": "八点整，学生们背着书包到达小学。",
         "x": [
-          ["en", "l'école primaire 带定冠词 l'，介词 en 不能接带定冠词的名词短语"],
+          ["en", "表示去上学这一常规场所去向用 à，在 l'école primaire 前不用 en"],
           ["chez", "chez 后接人、职业或机构品牌名，不接普通公共场所 l'école primaire"],
           ["au", "l'école primaire 为阴性且已带定冠词 l'，不能叠用阳性缩合 au"]
         ],
@@ -110,7 +110,7 @@
         "s": "En plein été, la climatisation fonctionne très bien [dans] cette bibliothèque municipale.",
         "z": "盛夏时节，这家市立图书馆里的空调运转得很好。",
         "x": [
-          ["en", "cette bibliothèque 带指示限定词 cette，介词 en 不能接带限定词的名词短语"],
+          ["en", "表示身处公共建筑内部空间用 dans，在 cette bibliothèque municipale 前不用 en"],
           ["sur", "前文 la climatisation fonctionne 说明在建筑物内部空间，不用表示屋顶表面的 sur"],
           ["chez", "chez 后接人、职业或机构品牌名，不接普通公共建筑 cette bibliothèque"]
         ],
@@ -143,7 +143,7 @@
         "s": "Cet été, mes parents partent deux semaines [à] la mer pour se reposer.",
         "z": "今年夏天，我父母去海边待两周休息。",
         "x": [
-          ["en", "la mer 带定冠词 la，介词 en 不能接带定冠词的名词短语"],
+          ["en", "去海边度假在 la mer 前用 à（表海上航行才用无冠词的 en mer），不能说 *en la mer"],
           ["chez", "chez 后接人、职业或机构名，不接自然名词 la mer"],
           ["au", "la mer 为阴性且已带定冠词 la，不能叠用阳性缩合 au"]
         ],
@@ -198,7 +198,7 @@
         "s": "Quand il fait chaud, les habitants descendent [à] la plage dès la fin de l'après-midi.",
         "z": "天气炎热时，居民们下午晚些时候就下到海滩去。",
         "x": [
-          ["en", "la plage 带定冠词 la，介词 en 不接带定冠词的名词短语"],
+          ["en", "表示去海滩在 la plage 前用 à，不用 en（不能说 *en la plage）"],
           ["chez", "chez 后接人、职业或机构名，不接 la plage"],
           ["au", "la plage 为阴性且已带定冠词 la，不能叠用阳性缩合 au"]
         ],
@@ -228,9 +228,9 @@
       {
         "k": "f",
         "s": "Pendant ses vacances, elle lit un roman {dans le} soleil sur la terrasse.",
-        "r": ["au", "sous le"],
+        "r": ["au", "sous le", "en plein"],
         "z": "假期里，她在露台的阳光下读小说。",
-        "y": "表示「在阳光下」日常常用 au soleil（强调置身阳光照耀下时 sous le soleil 也成立），不用 *dans le soleil",
+        "y": "表示「在阳光下」日常常用 au soleil（强调置身阳光照耀下或烈日下时 sous le soleil、en plein soleil 也成立），不用 *dans le soleil",
         "g": "lieu-place-a-dans-en"
       },
       {
@@ -309,7 +309,7 @@
         "s": "Quand la pluie redouble, les passagers se réfugient à l'abri [dans] le bateau.",
         "z": "雨势加大时，乘客们躲进船舱避雨。",
         "x": [
-          ["en", "le bateau 带定冠词 le，介词 en 不接带定冠词的名词短语"],
+          ["en", "表示躲进船舱内部在 le bateau 前用 dans（表乘船出行方式才用无冠词的 en bateau），不能说 *en le bateau"],
           ["chez", "chez 后接人、职业或机构名，不接交通工具 le bateau"],
           ["au", "le bateau 已带定冠词 le，不能叠用阳性缩合 au"]
         ],
@@ -331,7 +331,7 @@
         "s": "Après la tempête de neige, une épaisse couche blanche s'est accumulée [sur] le toit du wagon.",
         "z": "暴风雪过后，车厢顶上积起了一层厚厚的白雪。",
         "x": [
-          ["en", "le toit du wagon 带定冠词 le，介词 en 不接带定冠词的名词短语"],
+          ["en", "表示积雪覆盖在车顶表面，在 le toit du wagon 前用 sur，不用 en"],
           ["chez", "chez 后接人、职业或机构名，不接物体名词 le toit du wagon"],
           ["au", "le toit du wagon 已带定冠词 le，不能叠用阳性缩合 au"]
         ],
@@ -644,7 +644,7 @@
         "z": "你周日常去外公外婆家吗？——是的，我每周都在那儿吃午饭。",
         "x": [
           ["à", "后接人称对象 tes grands-parents 表示「去某人家」须用 chez，不用 à"],
-          ["en", "介词 en 不接带主有限定词的人称名词 tes grands-parents"],
+          ["en", "表示去某人家里在 tes grands-parents 前须用 chez，不用 en"],
           ["dans", "表示去某人家里不能用 dans 接人称名词 tes grands-parents"]
         ],
         "y": "去某人家用 chez + 人（整体作地点时答句用 y 替代）→ chez tes grands-parents",
@@ -704,7 +704,7 @@
         "s": "Selon cette enquête, le temps passé sur écran augmente fortement [chez] les adolescents.",
         "z": "根据这项调查，青少年群体在屏幕上花费的时间大幅增加。",
         "x": [
-          ["en", "les adolescents 带复数定冠词 les，介词 en 不接带定冠词的人称群体"],
+          ["en", "表示「在某群体中」在 les adolescents 前须用 chez，不用 en"],
           ["à", "les adolescents 带复数冠词 les，à 与 les 不能分写为 *à les，且此处表群体范围用 chez"],
           ["au", "les adolescents 为复数且已带 les，不能叠用阳性单数缩合 au"]
         ],
@@ -1250,7 +1250,7 @@
         "s": "Chaque été, nos cousins prennent le bac pour passer une semaine [à] l'île d'Oléron.",
         "z": "每年夏天，我们表兄弟都坐渡轮去奥莱龙岛待一周。",
         "x": [
-          ["en", "l'île d'Oléron 带定冠词 l'，介词 en 不能接带定冠词的名词短语"],
+          ["en", "明确写出 l'île d'Oléron 时按视角用 à（或 sur / dans），不用 en（不能说 *en l'île d'Oléron）"],
           ["au", "l'île d'Oléron 为阴性且已带 l'，不能用阳性缩合 au"],
           ["aux", "l'île d'Oléron 为单数岛名，不能用复数 aux"]
         ],
@@ -1261,7 +1261,7 @@
         "s": "Des archéologues fouillent un ancien palais [dans] l'île de Crète.",
         "z": "考古学家们正在克里特岛发掘一座古宫殿。",
         "x": [
-          ["en", "l'île de Crète 带定冠词 l'，介词 en 不能接带定冠词的名词短语"],
+          ["en", "明确写出 l'île de Crète 时用 dans（或 sur / à），不用 en（en Crète 不带 l'île de）"],
           ["au", "l'île de Crète 为阴性且已带 l'，不能用阳性缩合 au"],
           ["aux", "l'île de Crète 为单数岛名，不能用复数 aux"]
         ],
@@ -1503,7 +1503,7 @@
         "s": "Charlottetown est la capitale provinciale située {en} l'Île-du-Prince-Édouard.",
         "r": ["à", "sur", "dans"],
         "z": "夏洛特敦是爱德华王子岛省的省会。",
-        "y": "en 不能接带定冠词 l' 的省名；含岛屿意义的加拿大省名按省名规范推荐 à l'Île-du-Prince-Édouard（从岛屿地理视角亦常用 sur，偶见 dans）",
+        "y": "l'Île-du-Prince-Édouard 前不用 en；含岛屿意义的加拿大省名按省名规范推荐 à l'Île-du-Prince-Édouard（从岛屿地理视角亦常用 sur，偶见 dans）",
         "g": "pp-states-provinces"
       },
       {

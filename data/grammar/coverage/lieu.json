@@ -341,7 +341,7 @@
       "kind": "boundary",
       "strength": "preferred",
       "rule": "lieu-transport-dans",
-      "claim": "骑乘类交通工具传统推荐 à（à vélo、à moto、à cheval），当代亦广泛使用 en vélo / en moto；船类按视角并存 en bateau、dans le bateau 与 sur le bateau。",
+      "claim": "骑乘类交通工具传统推荐 à（如 à vélo），当代亦广泛使用 en（如 en moto）；船类按视角并存 en bateau、dans le bateau 与 sur le bateau。",
       "cue": "骑乘类交通工具传统推荐用 {p:à}",
       "examples": [
         "Mon voisin va au travail {p:à} vélo (ou {p:en} vélo) ; cet été, nous traversons la baie {p:en} bateau et dînons {p:sur} le bateau.",

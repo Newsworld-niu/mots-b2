@@ -3860,7 +3860,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
   };
   const roadSurRe = /^sur\s+(?:la\s+rue|l'avenue|cette\s+rue|cette\s+avenue)\b/iu;
   const nullePartMidRe =
-    /^(?:(?:n'|ne\s+)\S+\s+)?nulle\s+part\s+(?:vu|allés?|allées?|trouvés?|trouvées?|revus?|constatés?|mentionnés?|croisés?)\b/iu;
+    /^(?:(?:n['’]|ne\s+)(?:(?!pas(?![\p{L}\p{M}]))\S+\s+){1,4})?nulle\s+part\s+(?:vus?|vues?|allés?|allées?|trouvés?|trouvées?|revus?|revues?|constatés?|constatées?|mentionnés?|mentionnées?|croisés?|croisées?)(?![\p{L}\p{M}])/iu;
   const islandDualRe = /^(?:à\s+la|en)\s+(?:Martinique|Guadeloupe|Réunion|Jamaïque)\b/iu;
   const haitiDualRe = /^(?:en|à)\s+Haïti\b/iu;
   const stateMascDualRe = /^(?:dans\s+le|au)\s+(?:Texas|Colorado|Montana|Vermont)\b/iu;
@@ -3893,7 +3893,15 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
   assert.equal(errorTargetsPhrase(...spanOf("Du miel {de la} Provence."), femOriginDefRe), true);
   assert.equal(errorTargetsPhrase(...spanOf("Du vin {de} Chili."), femOriginDefRe), false);
   assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {nulle part} vu."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il n'est {nulle part} allé."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {nulle part trouvé}."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il {n'est nulle part allé}."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Elle {n'en a nulle part trouvé}."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Je {ne l'y ai nulle part trouvé}."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {nulle part} croisé."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("La cour {n'a nulle part constaté} d'infraction."), nullePartMidRe), true);
   assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {pas} vu nulle part."), nullePartMidRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Il n'est {pas} allé nulle part."), nullePartMidRe), false);
 
   const lieuPt = pointById("lieu");
   for (const d of lieuPt.drills) {
@@ -4108,7 +4116,9 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
   assert.equal(soleilFix.k, "f");
   assert.equal(gradeWritten(soleilFix, "au").result, "right");
   assert.equal(gradeWritten(soleilFix, "sous le").result, "right");
+  assert.equal(gradeWritten(soleilFix, "en plein").result, "right");
   assert.equal(gradeWritten(soleilFix, "dans le").result, "wrong");
+  assert.equal(gradeWritten(soleilFix, "en").result, "wrong");
 
   const dedansType = drillById(lieuPt, "lieu:1p19hfy");
   assert.equal(dedansType.k, "t");
