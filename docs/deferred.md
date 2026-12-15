@@ -170,3 +170,4 @@
 | run_a9909b-R24 | open | quick | data/grammar/checks/samples.json（8b 新增样本） | 部分样本来源只有书名加主题，宜注明未逐条核对原文。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 L。首次提出于第 2 次分诊。 |
 | run_a9909b-R26 | open | t123 | lieu:1c2r9zw；scripts/grammar/variants.ts 的 instructions 结构 | 题目靠提示「按常规放在分词后」排除插入式，答案句首不固定，现有 starts / tense / structure 表达不了语序限制，未登记 instructions.json。待检查器增加语序类结构后补登记。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 N。首次提出于第 3 次分诊。 |
 | run_a9909b-R27 | open | quick | data/grammar/checks/samples.json 的 place-prep:1vh2rvz | 出处为 OQLF 岛名通则页，未直接举该省。建议另引 OQLF 省名页支持 à，并补 sur / dans 地理读法的出处，判分不受影响。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 L。首次提出于第 3 次分诊。 |
+| run_e363b7-R2 | open | quick | src/styles/pages-core.css:1088 .prompt-spell .blank；src/pages/Learn.tsx:693 SpellPrompt | 手机宽度下的有图拼写题，句末长词组（如 dormir chez les habitants）填进空里后，句号可能单独占一行。 | run_e363b7、PR 待回填 | 2026-12-15 | 主类型 R（窄屏换行，归类表无专类，同 run_a9909b-R16 归显示兼容）。首次提出于第 1 次审查。 |
