@@ -450,7 +450,7 @@ class Rework(unittest.TestCase):
         self.loop += 1
         self.lane = "backend_hard"
         self.rounds(2, ["R2"])
-        self.assertIn("OUTCOME limit_review", self.submit(["R3"]))
+        self.assertIn("OUTCOME limit_review", self.submit(["R3", "R4"]))
         result = self.decide("ask-t3_triage_backend-1")
         self.assertIn("MODE repair", self.activate(result))
         self.loop += 1
@@ -575,3 +575,138 @@ class Rework(unittest.TestCase):
         self.write("history.json", h)
         result = self.decide("loop-q3_review-q2_fix-2", scopes={"R1": "module"})
         self.assertEqual(result["decision"], "escalate")
+
+    def test_untrusted_earlier_blocker_snapshot(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R3"])
+        h = self.read("history.json")
+        h["rounds"][0]["blocking_ids"].append("R99")
+        self.write("history.json", h)
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R3": "src/r3"})
+        self.assertEqual(result["decision"], "escalate")
+        self.assertIn("历史阻塞快照不符", result["comment"])
+
+    def test_recurrence_after_intervening_round(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R1"])
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
+
+    def test_recurrence_mixed_with_new_blocker(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R1", "R3"])
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R1": "src/r1", "R3": "src/r3"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
+
+    def test_cross_lane_budget_recurrence_narrows(self):
+        self.lane = "routine"
+        self.rounds(2)
+        self.submit(outcome="replan")
+        self.loop += 1
+        self.lane = "backend_hard"
+        self.rounds(2, ["R2"])
+        self.assertIn("OUTCOME limit_review", self.submit(["R3"]))
+        first = self.decide("ask-t3_triage_backend-1")
+        self.assertIn("规则1", first["comment"])
+        self.assertIn("MODE repair", self.activate(first))
+        self.loop += 1
+        self.assertIn("OUTCOME limit_review", self.submit(fable=["R2"]))
+        result = self.decide("ask-t3_triage_backend-2", scopes={"R2": "src/r2"})
+        self.assertEqual(result["decision"], "answered")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮1", result["comment"])
+        self.assertIn("MODE withdraw", self.activate(result))
+
+    def test_recurrence_after_replan_lane_switch(self):
+        self.lane = "routine"
+        self.rounds(1, ["R1"])
+        self.submit(outcome="replan")
+        self.loop += 1
+        self.lane = "backend_hard"
+        self.rounds(2, ["R2"])
+        self.rounds(1, ["R3"])
+        self.assertIn("OUTCOME limit_review", self.submit(["R1"]))
+        result = self.decide("ask-t3_triage_backend-1", scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "answered")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
+
+    def test_recurrence_from_environment_round(self):
+        self.lane = "complex"
+        self.assertIn("OUTCOME limit_review", self.submit(["R1"], original="error", gate_item="R1"))
+        self.assertEqual(self.decide("ask-t3_triage_complex-1")["decision"], "escalate")
+        self.assertIn("MODE repair", self.activate(human="服务已恢复"))
+        self.loop += 1
+        self.rounds(1, ["R2"])
+        self.rounds(1, ["R3"])
+        self.submit(["R1"])
+        result = self.decide("loop-t3_triage_complex-t2_fix_complex-3", scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
+
+    def test_missing_earlier_snapshot_disallows_new_blocker_extension(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R3"])
+        h = self.read("history.json")
+        self.assertEqual(h["rounds"][0].pop("blocking_ids"), ["R1"])
+        self.write("history.json", h)
+        gate = "loop-q3_review-q2_fix-2"
+        escalated = self.decide(gate)
+        self.assertEqual(escalated["decision"], "escalate")
+        self.assertIn("规则3", escalated["comment"])
+        self.assertNotIn("规则1", escalated["comment"])
+        narrowed = self.decide(gate + "~2", scopes={"R3": "src/r3"})
+        self.assertEqual(narrowed["decision"], "approved")
+        self.assertIn("规则2", narrowed["comment"])
+        self.assertIn("累计加轮0", narrowed["comment"])
+
+    def test_count_decrease_with_recurrence_still_extends(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2", "R3"])
+        self.submit(["R1"])
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则1", result["comment"])
+        self.assertIn("累计加轮1", result["comment"])
+        h = self.read("history.json")
+        self.assertEqual(h["rounds"][0].pop("blocking_ids"), ["R1"])
+        self.write("history.json", h)
+        reduced = self.decide("loop-q3_review-q2_fix-2~2", scopes={"R1": "src/r1"})
+        self.assertEqual(reduced["decision"], "approved")
+        self.assertIn("规则1", reduced["comment"])
+        self.assertIn("累计加轮1", reduced["comment"])
+
+    def test_recurrence_manual_old_still_narrows(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R1"])
+        result = self.decide("loop-q3_review-q2_fix-2", old=["R1"], scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
+
+    def test_genuinely_new_blocker_still_extends(self):
+        self.rounds(1, ["R1"])
+        self.rounds(1, ["R2"])
+        self.submit(["R3"])
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R3": "src/r3"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则1", result["comment"])
+        self.assertIn("累计加轮1", result["comment"])
+
+    def test_persistent_blocker_still_narrows(self):
+        self.rounds(2, ["R1"])
+        self.submit(["R1"])
+        result = self.decide("loop-q3_review-q2_fix-2", scopes={"R1": "src/r1"})
+        self.assertEqual(result["decision"], "approved")
+        self.assertIn("规则2", result["comment"])
+        self.assertIn("累计加轮0", result["comment"])
