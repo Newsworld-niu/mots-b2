@@ -447,6 +447,129 @@ function Quiz({
   if (!entry) return <span className="spinner" />;
   const target = kind === "dictation" && sentence ? sentence.hidden : spellTarget(entry);
 
+  const promptEl = (
+    <section className="prompt">
+      {kind === "meaning" && (
+        <div className="prompt-word">
+          <h2 className="headword" lang="fr">
+            {entry.w}
+          </h2>
+          <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
+        </div>
+      )}
+      {(kind === "cloze" || kind === "dictation") && (
+        <div className="prompt-cloze">
+          {sentence ? (
+            <>
+              {/* dictation: the sentence is shown below, with the blank itself as the place to type */}
+              {kind === "cloze" && (
+                <p className="cloze" lang="fr">
+                  {sentence.before}
+                  <span className="blank">{pending ? sentence.hidden : "\u3000\u3000\u3000"}</span>
+                  {sentence.after}
+                </p>
+              )}
+              {kind === "cloze" && pureFr && !pending && !peekZh ? (
+                <div className="cloze-fr-cue">
+                  <p className="muted" lang="fr">
+                    {frenchClueFor(entry)}
+                  </p>
+                  <button type="button" className="link small" onClick={() => setPeekZh(true)}>
+                    偷看中文翻译
+                  </button>
+                </div>
+              ) : (
+                (kind === "cloze" || pending) && <p className="cloze-zh">{entry.ex[0].zh}</p>
+              )}
+            </>
+          ) : (
+            <p className="cloze-gloss">
+              <span className="pos">{entry.senses[0].pos}</span> {entry.senses[0].zh}
+            </p>
+          )}
+          {kind === "dictation" && (
+            <div className="cloze-listen">
+              <button className="btn btn-ghost" onClick={() => playSentence()}>
+                <Volume2 size={17} /> 再听一遍
+              </button>
+              <button className="link" onClick={() => playSentence(0.7)}>
+                慢速
+              </button>
+              <VoicePick
+                entry={entry}
+                value={exVoice}
+                onPick={(v) => {
+                  onExVoice(v);
+                  exVoiceRef.current = v;
+                  void playSentence(1, v);
+                }}
+              />
+            </div>
+          )}
+        </div>
+      )}
+      {kind === "picture" && (
+        <div className="prompt-picture">
+          <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />
+          <p className="cloze" lang="fr">
+            {sentence ? (
+              <>
+                {sentence.before}
+                <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
+                {sentence.after}
+              </>
+            ) : (
+              entry.senses[0].zh
+            )}
+          </p>
+          {sentence && pending && <p className="cloze-zh">{entry.ex[0].zh}</p>}
+        </div>
+      )}
+      {kind === "listen" && (
+        <div className="prompt-listen">
+          <button className="listen-orb" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent)} aria-label="再听一遍">
+            <Volume2 size={40} strokeWidth={1.6} />
+            <span />
+          </button>
+          <button className="link" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, 0.7)}>
+            慢速再听
+          </button>
+        </div>
+      )}
+      {kind === "spell" && <SpellPrompt entry={entry} refw={ref} hints={hints} pending={pending} />}
+      {kind === "gender" && (
+        <div className="prompt-word prompt-gender">
+          <h2 className="headword" lang="fr">
+            <span className={`blank-art ${pending ? articleTone(entry.art) : ""}`}>{pending ? entry.art : "\u00a0"}</span> {entry.w}
+          </h2>
+          <p className="gender-zh">{entry.senses[0].zh}</p>
+          <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} size="sm" label="听发音" />
+        </div>
+      )}
+      {kind === "collocation" && collocation && (
+        <div className="prompt-cloze prompt-collocation">
+          <p className="cloze" lang="fr">
+            {collocation.before}
+            <span className="blank">{pending ? collocation.hidden : "\u3000\u3000\u3000"}</span>
+            {collocation.after}
+          </p>
+          {collocation.zh && <p className="cloze-zh">{collocation.zh}</p>}
+        </div>
+      )}
+      {kind === "register" && (
+        <div className="prompt-word prompt-register">
+          <h2 className="headword" lang="fr">
+            {entry.w}
+          </h2>
+          <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
+          <p className="gender-zh">
+            <span className="pos">{entry.senses[0].pos}</span> {entry.senses[0].zh}
+          </p>
+        </div>
+      )}
+    </section>
+  );
+
   return (
     <div className={`quiz quiz-${kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
       <p className="stage-label">
@@ -460,187 +583,82 @@ function Quiz({
         )}
       </p>
 
-      <section className="prompt">
-        {kind === "meaning" && (
-          <div className="prompt-word">
-            <h2 className="headword" lang="fr">
-              {entry.w}
-            </h2>
-            <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
-          </div>
-        )}
-        {(kind === "cloze" || kind === "dictation") && (
-          <div className="prompt-cloze">
-            {sentence ? (
-              <>
-                {/* dictation: the sentence is shown below, with the blank itself as the place to type */}
-                {kind === "cloze" && (
-                  <p className="cloze" lang="fr">
-                    {sentence.before}
-                    <span className="blank">{pending ? sentence.hidden : "\u3000\u3000\u3000"}</span>
-                    {sentence.after}
-                  </p>
-                )}
-                {kind === "cloze" && pureFr && !pending && !peekZh ? (
-                  <div className="cloze-fr-cue">
-                    <p className="muted" lang="fr">
-                      {frenchClueFor(entry)}
-                    </p>
-                    <button type="button" className="link small" onClick={() => setPeekZh(true)}>
-                      偷看中文翻译
-                    </button>
-                  </div>
-                ) : (
-                  (kind === "cloze" || pending) && <p className="cloze-zh">{entry.ex[0].zh}</p>
-                )}
-              </>
-            ) : (
-              <p className="cloze-gloss">
-                <span className="pos">{entry.senses[0].pos}</span> {entry.senses[0].zh}
-              </p>
-            )}
-            {kind === "dictation" && (
-              <div className="cloze-listen">
-                <button className="btn btn-ghost" onClick={() => playSentence()}>
-                  <Volume2 size={17} /> 再听一遍
-                </button>
-                <button className="link" onClick={() => playSentence(0.7)}>
-                  慢速
-                </button>
-                <VoicePick
-                  entry={entry}
-                  value={exVoice}
-                  onPick={(v) => {
-                    onExVoice(v);
-                    exVoiceRef.current = v;
-                    void playSentence(1, v);
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        )}
-        {kind === "picture" && (
-          <div className="prompt-picture">
-            <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />
-            <p className="cloze" lang="fr">
-              {sentence ? (
-                <>
-                  {sentence.before}
-                  <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
-                  {sentence.after}
-                </>
-              ) : (
-                entry.senses[0].zh
-              )}
-            </p>
-            {sentence && pending && <p className="cloze-zh">{entry.ex[0].zh}</p>}
-          </div>
-        )}
-        {kind === "listen" && (
-          <div className="prompt-listen">
-            <button className="listen-orb" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent)} aria-label="再听一遍">
-              <Volume2 size={40} strokeWidth={1.6} />
-              <span />
-            </button>
-            <button className="link" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, 0.7)}>
-              慢速再听
-            </button>
-          </div>
-        )}
-        {kind === "spell" && <SpellPrompt entry={entry} refw={ref} hints={hints} />}
-        {kind === "gender" && (
-          <div className="prompt-word prompt-gender">
-            <h2 className="headword" lang="fr">
-              <span className={`blank-art ${pending ? articleTone(entry.art) : ""}`}>{pending ? entry.art : "\u00a0"}</span> {entry.w}
-            </h2>
-            <p className="gender-zh">{entry.senses[0].zh}</p>
-            <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} size="sm" label="听发音" />
-          </div>
-        )}
-        {kind === "collocation" && collocation && (
-          <div className="prompt-cloze prompt-collocation">
-            <p className="cloze" lang="fr">
-              {collocation.before}
-              <span className="blank">{pending ? collocation.hidden : "\u3000\u3000\u3000"}</span>
-              {collocation.after}
-            </p>
-            {collocation.zh && <p className="cloze-zh">{collocation.zh}</p>}
-          </div>
-        )}
-        {kind === "register" && (
-          <div className="prompt-word prompt-register">
-            <h2 className="headword" lang="fr">
-              {entry.w}
-            </h2>
-            <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
-            <p className="gender-zh">
-              <span className="pos">{entry.senses[0].pos}</span> {entry.senses[0].zh}
-            </p>
-          </div>
-        )}
-      </section>
-
-      {kind === "gender" ? (
-        <ul className="options options-gender">
-          {ARTICLE_CHOICES.map((a, i) => {
-            const isAnswer = isArticleCorrect(a, ref.g);
-            const chosen = pending?.value === a;
-            const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
-            return (
-              <li key={a}>
-                <button className={`option option-art ${articleTone(a)} ${cls}`} data-option={a} onClick={() => submit(a, isAnswer)} disabled={!!pending}>
-                  <kbd>{i + 1}</kbd>
-                  <span lang="fr">{a}</span>
-                  {pending && isAnswer && <Check size={20} className="option-mark" />}
-                  {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : kind === "register" && entry.register ? (
-        <ul className="options options-register">
-          {REGISTER_CHOICES.map((r, i) => {
-            const isAnswer = r.value === entry.register;
-            const chosen = pending?.value === r.value;
-            const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
-            return (
-              <li key={r.value}>
-                <button className={`option option-reg reg-${r.value} ${cls}`} data-option={r.value} onClick={() => submit(r.value, isAnswer)} disabled={!!pending}>
-                  <kbd>{i + 1}</kbd>
-                  <span lang="fr">{r.label}</span>
-                  <small className="option-reg-hint">{r.hint}</small>
-                  {pending && isAnswer && <Check size={20} className="option-mark" />}
-                  {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : isTyped(kind) ? (
-        <SpellInput target={target} sentence={kind === "dictation" && sentence ? sentence : undefined} pending={pending} hints={hints} onHint={() => setHints((h) => Math.min(target.length - 1, h + 1))} onSubmit={(v) => {
-          const verdict = articleVerdict(v, target);
-          submit(v, verdict === "exact" || verdict === "accent", verdict === "accent", verdict === "article");
-        }} onGiveUp={giveUp} />
+      {isTyped(kind) ? (
+        <div className="spell-stage">
+          {promptEl}
+          <SpellInput
+            target={target}
+            sentence={kind === "dictation" && sentence ? sentence : undefined}
+            pending={pending}
+            hints={hints}
+            onHint={() => setHints((h) => Math.min(target.length - 1, h + 1))}
+            onSubmit={(v) => {
+              const verdict = articleVerdict(v, target);
+              submit(v, verdict === "exact" || verdict === "accent", verdict === "accent", verdict === "article");
+            }}
+            onGiveUp={giveUp}
+          />
+        </div>
       ) : (
-        <ul className={`options ${kind === "meaning" ? "options-zh" : "options-en"}`}>
-          {options.map((o, i) => {
-            const isAnswer = o.id === ref.id;
-            const chosen = pending?.value === o.id;
-            const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
-            return (
-              <li key={o.id}>
-                <button className={`option ${cls}`} data-option={o.id} onClick={() => submit(o.id, isAnswer)} disabled={!!pending}>
-                  <kbd>{i + 1}</kbd>
-                  <span lang={kind === "meaning" ? "zh" : "fr"}>{kind === "meaning" ? o.zh : o.word}</span>
-                  {pending && isAnswer && <Check size={20} className="option-mark" />}
-                  {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          {promptEl}
+          {kind === "gender" ? (
+            <ul className="options options-gender">
+              {ARTICLE_CHOICES.map((a, i) => {
+                const isAnswer = isArticleCorrect(a, ref.g);
+                const chosen = pending?.value === a;
+                const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
+                return (
+                  <li key={a}>
+                    <button className={`option option-art ${articleTone(a)} ${cls}`} data-option={a} onClick={() => submit(a, isAnswer)} disabled={!!pending}>
+                      <kbd>{i + 1}</kbd>
+                      <span lang="fr">{a}</span>
+                      {pending && isAnswer && <Check size={20} className="option-mark" />}
+                      {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : kind === "register" && entry.register ? (
+            <ul className="options options-register">
+              {REGISTER_CHOICES.map((r, i) => {
+                const isAnswer = r.value === entry.register;
+                const chosen = pending?.value === r.value;
+                const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
+                return (
+                  <li key={r.value}>
+                    <button className={`option option-reg reg-${r.value} ${cls}`} data-option={r.value} onClick={() => submit(r.value, isAnswer)} disabled={!!pending}>
+                      <kbd>{i + 1}</kbd>
+                      <span lang="fr">{r.label}</span>
+                      <small className="option-reg-hint">{r.hint}</small>
+                      {pending && isAnswer && <Check size={20} className="option-mark" />}
+                      {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul className={`options ${kind === "meaning" ? "options-zh" : "options-en"}`}>
+              {options.map((o, i) => {
+                const isAnswer = o.id === ref.id;
+                const chosen = pending?.value === o.id;
+                const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
+                return (
+                  <li key={o.id}>
+                    <button className={`option ${cls}`} data-option={o.id} onClick={() => submit(o.id, isAnswer)} disabled={!!pending}>
+                      <kbd>{i + 1}</kbd>
+                      <span lang={kind === "meaning" ? "zh" : "fr"}>{kind === "meaning" ? o.zh : o.word}</span>
+                      {pending && isAnswer && <Check size={20} className="option-mark" />}
+                      {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
       )}
 
       {!pending && !isTyped(kind) && (
@@ -672,7 +690,7 @@ function Quiz({
   );
 }
 
-function SpellPrompt({ entry, refw, hints }: { entry: Entry; refw: WordRef; hints: number }) {
+function SpellPrompt({ entry, refw, hints, pending }: { entry: Entry; refw: WordRef; hints: number; pending?: ActiveSession["pending"] }) {
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
   const sentence = entry.ex[0] ? gap(entry.ex[0].en, entry.w, entry.ex[0].hl) : null;
@@ -681,14 +699,14 @@ function SpellPrompt({ entry, refw, hints }: { entry: Entry; refw: WordRef; hint
     <div className={`prompt-spell ${atlas.img(entry) ? "" : "is-text"}`}>
       {/* a text plate would print the answer: only a real picture is shown here */}
       {atlas.img(entry) ? <Illustration src={atlas.img(entry)} word={entry.w} topic={refw.topic} eager className="spell-art" /> : null}
-      <div>
+      <div className="prompt-spell-body">
         <p className="spell-zh">
           <span className="pos">{entry.senses[0].pos}</span> {entry.senses[0].zh}
         </p>
         {sentence && (
           <p className="cloze cloze-sm" lang="fr">
             {sentence.before}
-            <span className="blank">{"\u3000\u3000\u3000"}</span>
+            <span className="blank">{pending ? sentence.hidden : "\u00a0"}</span>
             {sentence.after}
           </p>
         )}
@@ -700,38 +718,69 @@ function SpellPrompt({ entry, refw, hints }: { entry: Entry; refw: WordRef; hint
 
 /**
  * The answer is typed in one visible field, and nothing else changes with the mouse or the focus. In a dictation
- * the field sits in the sentence, in place of the missing word; for a spelling it stands alone.
+ * the field sits in the sentence, in place of the missing word; for a spelling it stands alone. Once answered,
+ * static semantic text (<del>/<ins> or accepted answer) replaces the input; giving up on a spelling hides it cleanly.
  */
 function SpellInput({ target, sentence, pending, hints, onHint, onSubmit, onGiveUp }: { target: string; sentence?: { before: string; after: string }; pending?: { correct: boolean; value: string }; hints: number; onHint: () => void; onSubmit: (v: string) => void; onGiveUp: () => void }) {
   const [value, setValue] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const prefix = target.slice(0, hints);
   useEffect(() => {
+    if (pending) return;
     if (hints && !normalize(value).startsWith(normalize(prefix))) setValue(prefix);
     input.current?.focus();
-  }, [hints]); // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = pending ? pending.value : value;
-  const field = (
+  }, [hints, pending]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const gaveUp = !!pending && !pending.value.trim();
+  if (!sentence && gaveUp) return null;
+
+  const slot = !pending ? (
+    <input
+      ref={input}
+      className="spell-field"
+      style={{ width: `${Math.max(5, Math.max(target.length, value.length) + 2)}ch` }}
+      lang="fr"
+      value={value}
+      onChange={(e) => setValue(e.target.value.slice(0, target.length + 6))}
+      autoFocus
+      autoCapitalize="off"
+      autoCorrect="off"
+      autoComplete="off"
+      spellCheck={false}
+      enterKeyHint="done"
+      aria-label={sentence ? `填上听到的词，${target.length} 个字符` : `拼写，${target.length} 个字符`}
+    />
+  ) : gaveUp ? (
     <>
-      <input
-        ref={input}
-        className={`spell-field ${pending ? (pending.correct ? "is-ok" : "is-bad") : ""}`}
-        style={{ width: `${Math.max(5, Math.max(target.length, shown.length) + 2)}ch` }}
-        lang="fr"
-        value={shown}
-        onChange={(e) => !pending && setValue(e.target.value.slice(0, target.length + 6))}
-        autoFocus
-        autoCapitalize="off"
-        autoCorrect="off"
-        autoComplete="off"
-        spellCheck={false}
-        enterKeyHint="done"
-        aria-label={sentence ? `填上听到的词，${target.length} 个字符` : `拼写，${target.length} 个字符`}
-        readOnly={!!pending}
-      />
-      {pending && !pending.correct && <ins className="spell-right">{target}</ins>}
+      <span className="spell-sr" lang="zh">
+        正确答案：
+      </span>
+      <ins className="spell-right spell-reveal" lang="fr">
+        {target}
+      </ins>
+    </>
+  ) : pending.correct ? (
+    <span className="spell-ok" lang="fr">
+      {pending.value}
+    </span>
+  ) : (
+    <>
+      <span className="spell-sr" lang="zh">
+        你的回答：
+      </span>
+      <del className="spell-wrong" lang="fr">
+        {pending.value}
+      </del>
+      {sentence ? " " : null}
+      <span className="spell-sr" lang="zh">
+        正确答案：
+      </span>
+      <ins className="spell-right" lang="fr">
+        {target}
+      </ins>
     </>
   );
+
   return (
     <form
       className="spell"
@@ -743,11 +792,11 @@ function SpellInput({ target, sentence, pending, hints, onHint, onSubmit, onGive
       {sentence ? (
         <p className="cloze spell-sentence" lang="fr">
           {sentence.before}
-          {field}
+          {slot}
           {sentence.after}
         </p>
       ) : (
-        <p className="spell-alone">{field}</p>
+        <div className="spell-alone">{slot}</div>
       )}
       {!pending && <AccentKeys input={input} value={value} onChange={(v) => setValue(v.slice(0, target.length + 6))} />}
       {!pending && (

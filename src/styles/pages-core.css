@@ -1078,9 +1078,15 @@
   width: 100%;
   max-width: 640px;
   display: grid;
-  grid-template-columns: 132px 1fr;
+  grid-template-columns: 132px minmax(0, 1fr);
   gap: 22px;
   align-items: center;
+}
+.prompt-spell-body {
+  min-width: 0;
+}
+.prompt-spell .blank {
+  max-width: 100%;
 }
 .spell-art {
   border-radius: 20px;
@@ -1095,7 +1101,7 @@
 }
 @media (min-width: 760px) {
   .prompt-spell {
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 32px;
   }
 }
@@ -1194,6 +1200,7 @@
 
 .spell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-bottom: 24px;
   position: relative;
@@ -1251,8 +1258,12 @@
 }
 .spell-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+}
+.spell-actions .btn {
+  white-space: nowrap;
 }
 
 .accent-keys {
