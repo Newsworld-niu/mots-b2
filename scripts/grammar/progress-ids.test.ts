@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EXPRESSIONS } from "../../src/lib/expressions.ts";
+import { fillDrill } from "../../src/lib/drill-fill.ts";
 import { drillIdentity, legacyDrillId } from "../../src/lib/drill-id.ts";
 import type { ChoiceDrill, Drill, GrammarData } from "../../src/lib/grammar.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
@@ -164,35 +165,107 @@ test("AutoExamples.restore handles TypeDrill, FixDrill and TransformDrill and st
   assert.equal(xOnlyQ.q, editedMain);
   assert.equal(xOnlyQ.s, "On a pris le train.");
 
-  // Unprojectable blanks must still throw (never silently return original)
-  assert.throws(
-    () =>
-      examples.restore({
-        k: "t",
-        w: "train",
-        s: "J'ai pris le train.",
-        b: [18, 19], // "." only — no letters
-        a: ["."],
-        h: "",
-        y: "",
-        z: "",
-      }),
-    /Cannot project automatic blank/,
-  );
-  assert.throws(
-    () =>
-      examples.restore({
-        k: "f",
-        w: "train",
-        s: "J'ai pris le train.",
-        b: [18, 19],
-        r: ["!"],
-        h: "",
-        y: "",
-        z: "",
-      }),
-    /Cannot project automatic blank/,
-  );
+  // Elision boundaries on TypeDrill (k: "t") and FixDrill (k: "f") keep the apostrophe,
+  // preserving drillIdentity and fillDrill round-trip without duplicating the apostrophe.
+  const elisionPublished = "Cette plante a besoin d'eau tous les deux jours.";
+  const elisionEdited = "Cette plante a besoin d’eau tous les deux jours.";
+  const elisionExamples = new AutoExamples([{ ...first, example: ["eau", elisionPublished] }]);
+  elisionExamples.analyse("eau", elisionEdited);
+
+  const elisionTypeOriginal: Drill = {
+    k: "t",
+    w: "eau",
+    s: elisionPublished,
+    b: [22, 24],
+    a: ["d'"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const elisionTypeRestored = elisionExamples.restore(elisionTypeOriginal);
+  assert.equal(elisionTypeRestored.k, "t");
+  assert.equal(elisionTypeRestored.s, elisionEdited);
+  assert.deepEqual(elisionTypeRestored.b, [22, 24]);
+  assert.equal(elisionTypeRestored.s.slice(...elisionTypeRestored.b), "d’");
+  assert.deepEqual(elisionTypeRestored.a, ["d’"]);
+  assert.deepEqual(drillIdentity(elisionTypeRestored), drillIdentity(elisionTypeOriginal));
+  assert.equal(fillDrill(elisionTypeRestored, "d'"), elisionPublished);
+  assert.equal(fillDrill(elisionTypeRestored, "de"), "Cette plante a besoin de eau tous les deux jours.");
+
+  const elisionFixOriginal: Drill = {
+    k: "f",
+    w: "eau",
+    s: elisionPublished,
+    b: [22, 24],
+    r: ["de"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const elisionFixRestored = elisionExamples.restore(elisionFixOriginal);
+  assert.equal(elisionFixRestored.k, "f");
+  assert.equal(elisionFixRestored.s, elisionEdited);
+  assert.deepEqual(elisionFixRestored.b, [22, 24]);
+  assert.equal(elisionFixRestored.s.slice(...elisionFixRestored.b), "d’");
+  assert.deepEqual(drillIdentity(elisionFixRestored), drillIdentity(elisionFixOriginal));
+  assert.equal(fillDrill(elisionFixRestored, "d'"), elisionPublished);
+  assert.equal(fillDrill(elisionFixRestored, "de"), "Cette plante a besoin de eau tous les deux jours.");
+
+  // Multi-word elision blank with spacing/quote typography edits ("de l'")
+  const partitivePublished = "Je ne bois jamais de l'alcool.";
+  const partitiveEdited = "‘Je ne bois jamais de l’\u00a0alcool.’";
+  const partitiveExamples = new AutoExamples([{ ...second, example: ["alcool", partitivePublished] }]);
+  partitiveExamples.analyse("alcool", partitiveEdited);
+  const partitiveFixOriginal: Drill = {
+    k: "f",
+    w: "alcool",
+    s: partitivePublished,
+    b: [18, 23],
+    r: ["d'"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const partitiveFixRestored = partitiveExamples.restore(partitiveFixOriginal);
+  assert.equal(partitiveFixRestored.k, "f");
+  assert.equal(partitiveFixRestored.s.slice(...partitiveFixRestored.b), "de l’");
+  assert.deepEqual(drillIdentity(partitiveFixRestored), drillIdentity(partitiveFixOriginal));
+  assert.equal(fillDrill(partitiveFixRestored, "d'"), "‘Je ne bois jamais d'alcool.’");
+
+  // Unprojectable punctuation-only blanks (including apostrophe-only) must still throw
+  for (const badSpan of [
+    [18, 19] as [number, number], // "." only
+    [1, 2] as [number, number], // "'" only
+  ]) {
+    assert.throws(
+      () =>
+        examples.restore({
+          k: "t",
+          w: "train",
+          s: "J'ai pris le train.",
+          b: badSpan,
+          a: ["J'ai pris le train.".slice(...badSpan)],
+          h: "",
+          y: "",
+          z: "",
+        }),
+      /Cannot project automatic blank/,
+    );
+    assert.throws(
+      () =>
+        examples.restore({
+          k: "f",
+          w: "train",
+          s: "J'ai pris le train.",
+          b: badSpan,
+          r: ["!"],
+          h: "",
+          y: "",
+          z: "",
+        }),
+      /Cannot project automatic blank/,
+    );
+  }
 });
 
 test("multi-hop changes target just one live drill across points, and retirement is explicit", () => {

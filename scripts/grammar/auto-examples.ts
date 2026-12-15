@@ -4,14 +4,27 @@ import type { Binding } from "./drill-ledger.ts";
 
 type Span = [number, number];
 
-// Automatic blanks start and end on letters. Match by letter ordinal, retaining combining marks
-// and all punctuation inside the new span. Called only between equivalent surfaces.
+// Mirror src/lib/drill-id.ts markPunctuation so identity-bearing elision apostrophes
+// and lexical hyphens remain 1-to-1 with UTF-16 offsets across equivalent surfaces.
+function markPunctuation(s: string) {
+  return s
+    .replace(/[’‘`ʼ]/gu, "'")
+    .replace(/(?<![\p{L}\p{M}\p{N}])'((?:[^']|(?<=[\p{L}\p{M}\p{N}])')+)'(?![\p{L}\p{M}\p{N}])/gu, " $1 ")
+    .replace(/[‐‑]/gu, "-")
+    .replace(/(?<![\p{L}\p{M}\p{N}])-|-(?![\p{L}\p{M}\p{N}])/gu, " ");
+}
+
+// Automatic blanks contain letters/digits and may include lexical elision apostrophes or hyphens
+// at their boundaries (e.g. "d'", "de l'"). Match by identity-unit ordinal across equivalent surfaces.
 function projectSpan(from: string, to: string, [start, end]: Span): Span {
-  // U+02BC is an apostrophe classified as a Unicode letter. Do not count it as a new letter.
-  const letters = (s: string) => [...s.replaceAll("ʼ", "'").matchAll(/[\p{L}\p{N}]\p{M}*/gu)];
-  const offset = letters(from.slice(0, start)).length;
-  const count = letters(from.slice(start, end)).length;
-  const target = letters(to);
+  const markedFrom = markPunctuation(from);
+  const markedTo = markPunctuation(to);
+  const blank = markedFrom.slice(start, end);
+  if (!/[\p{L}\p{N}]/u.test(blank)) throw new Error("Cannot project automatic blank in " + to);
+  const units = (s: string) => [...s.matchAll(/[\p{L}\p{N}]\p{M}*|['-]/gu)];
+  const offset = units(markedFrom.slice(0, start)).length;
+  const count = units(blank).length;
+  const target = units(markedTo);
   const last = target[offset + count - 1];
   if (!count || !last) throw new Error("Cannot project automatic blank in " + to);
   return [target[offset].index, last.index + last[0].length];

@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createConnection, createServer, type AddressInfo, type Socket } from "node:net";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { pathToFileURL } from "node:url";
 import { atlasPath, baseFile, resolveBase, root } from "./check-base.ts";
@@ -99,6 +101,45 @@ export function formatFailureExcerpts(
   return output;
 }
 
+async function createMergedStreamPair(): Promise<{ childStream: Socket; parentRead: Socket }> {
+  const canUseUnixSocket = process.platform !== "win32" && join(tmpdir(), "rg-123456", "s").length <= 95;
+  const server = createServer();
+  let tempDir: string | undefined;
+  try {
+    let connect: () => Socket;
+    if (canUseUnixSocket) {
+      tempDir = mkdtempSync(join(tmpdir(), "rg-"));
+      const sockPath = join(tempDir, "s");
+      await new Promise<void>((resolveListen, rejectListen) => {
+        server.once("error", rejectListen);
+        server.listen(sockPath, resolveListen);
+      });
+      connect = () => createConnection(sockPath);
+    } else {
+      await new Promise<void>((resolveListen, rejectListen) => {
+        server.once("error", rejectListen);
+        server.listen(0, "127.0.0.1", resolveListen);
+      });
+      const { port } = server.address() as AddressInfo;
+      connect = () => createConnection({ host: "127.0.0.1", port });
+    }
+    const accepted = new Promise<Socket>((resolveAccept, rejectAccept) => {
+      server.once("connection", resolveAccept);
+      server.once("error", rejectAccept);
+    });
+    const childStream = connect();
+    const connected = new Promise<void>((resolveConnect, rejectConnect) => {
+      childStream.once("error", rejectConnect);
+      childStream.once("connect", resolveConnect);
+    });
+    const [parentRead] = await Promise.all([accepted, connected]);
+    return { childStream, parentRead };
+  } finally {
+    server.close();
+    if (tempDir) rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
 export async function runCapturedStep(
   command: string,
   args: string[],
@@ -108,11 +149,86 @@ export async function runCapturedStep(
     excerptLimit?: number;
     stdout?: { write: (chunk: Uint8Array | string) => unknown };
     stderr?: { write: (chunk: Uint8Array | string) => unknown };
+    mergeStreams?: boolean;
   } = {},
 ): Promise<{ code: number; excerpt: string }> {
+  const mergeStreams =
+    options.mergeStreams ??
+    ((options.stdout === undefined && options.stderr === undefined) ||
+      (options.stdout !== undefined && options.stdout === options.stderr));
+  const collector = createExcerptCollector(options.excerptLimit ?? DEFAULT_STEP_EXCERPT_LIMIT);
+
+  if (mergeStreams) {
+    const target = options.stdout ?? options.stderr ?? process.stdout;
+    const decoder = new StringDecoder("utf8");
+    const { childStream, parentRead } = await createMergedStreamPair();
+
+    return new Promise((resolveStep) => {
+      let settled = false;
+      let childClosed = false;
+      let readEnded = false;
+      let closeStatus: number | null = null;
+      let closeSignal: NodeJS.Signals | null = null;
+
+      const finish = (code: number) => {
+        if (settled) return;
+        settled = true;
+        collector.push(decoder.end());
+        resolveStep({ code, excerpt: collector.finish() });
+      };
+
+      const maybeFinish = () => {
+        if (!childClosed || !readEnded || settled) return;
+        if (closeSignal) {
+          const msg = `命令被信号终止 ${closeSignal}\n`;
+          target.write(msg);
+          collector.push(msg);
+          finish(3);
+          return;
+        }
+        finish(closeStatus ?? 3);
+      };
+
+      parentRead.on("data", (chunk: Buffer) => {
+        target.write(chunk);
+        collector.push(decoder.write(chunk));
+      });
+      parentRead.on("end", () => {
+        readEnded = true;
+        maybeFinish();
+      });
+      parentRead.on("error", () => {
+        readEnded = true;
+        maybeFinish();
+      });
+
+      // Share one kernel stream for child fd 1 and fd 2 so interleaved stdout/stderr writes
+      // keep the exact chronological order written by the child process.
+      const child = spawn(command, args, {
+        cwd: options.cwd ?? root,
+        env: options.env ?? process.env,
+        stdio: ["inherit", childStream, childStream],
+      });
+      childStream.destroy();
+
+      child.on("error", (error) => {
+        parentRead.destroy();
+        const msg = String(error) + "\n";
+        target.write(msg);
+        collector.push(msg);
+        finish(3);
+      });
+      child.on("close", (status, signal) => {
+        childClosed = true;
+        closeStatus = status;
+        closeSignal = signal;
+        maybeFinish();
+      });
+    });
+  }
+
   const stdout = options.stdout ?? process.stdout;
   const stderr = options.stderr ?? process.stderr;
-  const collector = createExcerptCollector(options.excerptLimit ?? DEFAULT_STEP_EXCERPT_LIMIT);
   const outDecoder = new StringDecoder("utf8");
   const errDecoder = new StringDecoder("utf8");
 

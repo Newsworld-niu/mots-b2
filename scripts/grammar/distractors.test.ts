@@ -108,23 +108,78 @@ test("typing drills distinguish function word du from fake devoir participle via
     return { k: "t", s, b: [start, start + 2], a, h, z: "中文", y: "解析" };
   };
   // Legitimate determiner / contracted article cases (must not report A1)
-  assert.deepEqual(checkDistractors(data(typeDrill("Je bois du café.", "de + le 缩合")), idx), []);
-  assert.deepEqual(checkDistractors(data(typeDrill("Il a du pain.", "不可数名词")), idx), []);
-  assert.deepEqual(checkDistractors(data(typeDrill("Il a du pain.", "")), idx), []);
-  assert.deepEqual(checkDistractors(data(typeDrill("Il a du courage.", "")), idx), []);
-  assert.deepEqual(checkDistractors(data(typeDrill("La réunion du 15 mai.", "")), idx), []);
+  for (const d of [
+    typeDrill("Je bois du café.", "de + le 缩合"),
+    typeDrill("Il a du pain.", "不可数名词"),
+    typeDrill("Il a du pain.", ""),
+    typeDrill("Il a du courage.", ""),
+    typeDrill("La réunion du 15 mai.", ""),
+    // Homonymous noun/infinitive (pouvoir, savoir, dîner): resolved by function-word hint or non-avoir slot
+    typeDrill("Il a du pouvoir.", "部分冠词"),
+    typeDrill("Il a du savoir-faire.", ""),
+    typeDrill("L'abus du pouvoir.", ""),
+    typeDrill("Il a du pouvoir.", "", ["du", "de"]),
+    // Degree adverb + masculine singular adjective + masculine singular noun
+    typeDrill("Il a du très bon pain.", "部分冠词"),
+    typeDrill("Il a du très bon pain.", ""),
+    typeDrill("Il a du vraiment grand courage.", ""),
+    typeDrill("Il a du très grand pouvoir.", "部分冠词"),
+    typeDrill("Il a du tout petit matériel.", ""),
+    // Non-infinitive adverb-homonym noun phrase
+    typeDrill("Il a du mal à comprendre.", ""),
+    typeDrill("Ça fait du bien.", ""),
+    // Capitalized proper nouns
+    typeDrill("Ces étudiants sont originaires du Cambodge.", "介词"),
+    typeDrill("Les vins du Beaujolais.", ""),
+  ]) {
+    assert.deepEqual(
+      checkDistractors(data(d), idx),
+      [],
+      `expected no A1 for «${d.s}» (h=${d.h})`,
+    );
+  }
 
-  // Fake conjugation (devoir pp) or missing nominal complement after du (must report A1)
+  // Fake conjugation (devoir pp), verb structure, or missing/unknown nominal complement after du (must report A1)
   for (const d of [
     typeDrill("Il a du venir.", "devoir"),
     typeDrill("Il a du venir.", ""),
+    typeDrill("Il a du venir.", "部分冠词"),
     typeDrill("Il a du.", ""),
     typeDrill("Il l'a du.", ""),
+    typeDrill("Il ne l'a pas du.", ""),
     typeDrill("Il a du, selon moi, partir.", ""),
     typeDrill("Il a du le faire.", ""),
     typeDrill("Il a du se lever.", ""),
     typeDrill("Il a du 50 euros.", ""),
     typeDrill("Il a du pain.", "devoir"),
+    typeDrill("Il a du pouvoir.", "devoir"),
+    // Homonymous infinitive/noun after avoir without function-word evidence or followed by an infinitive
+    typeDrill("Il a du pouvoir.", ""),
+    typeDrill("Il a du pouvoir.", "注意拼写"),
+    typeDrill("Il a du manger.", "注意拼写"),
+    typeDrill("Il a du pouvoir partir.", "部分冠词"),
+    // Adverb(s) + infinitive after avoir
+    typeDrill("Il a du rapidement partir.", "注意拼写"),
+    typeDrill("Il a du rapidement partir.", ""),
+    typeDrill("Il a du rapidement partir.", "部分冠词"),
+    typeDrill("Il a du très rapidement partir.", "注意拼写"),
+    typeDrill("Il a du bien travailler.", ""),
+    typeDrill("Il a du vite se lever.", "注意拼写"),
+    typeDrill("Il a du mal comprendre.", "注意拼写"),
+    typeDrill("Il a du tout faire.", ""),
+    typeDrill("Il a du rapidement manger.", "注意拼写"),
+    typeDrill("Il a du son succès à son travail.", ""),
+    // Known non-masculine-singular or non-nominal words
+    typeDrill("Il a du rapidement.", "部分冠词"),
+    typeDrill("Il a du très.", "部分冠词"),
+    typeDrill("Il a du table.", ""),
+    typeDrill("Il a du pains.", ""),
+    // Unknown lowercase word must never default to noun without independent function-word evidence
+    typeDrill("Il a du zblorg.", ""),
+    typeDrill("Il a du zblorg.", "注意拼写"),
+    typeDrill("Je bois du zblorg.", ""),
+    typeDrill("Il a du zblorg partir.", "部分冠词"),
+    typeDrill("Il a du très bon zblorg.", ""),
   ]) {
     assert.ok(
       checkDistractors(data(d), idx).some((i) => i.code === "A1"),

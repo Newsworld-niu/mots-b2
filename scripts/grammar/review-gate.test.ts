@@ -225,28 +225,29 @@ test("mid-step failure excerpts stay bounded at the tail with step name and caus
   assert.ok(excerpt.includes("END-REASON: AssertionError"));
   assert.ok(excerpt.includes("已截断"));
 
-  // Full streaming output, stdout/stderr order, exit code semantics (normal, spawn failure, signal)
-  const order: string[] = [];
-  const captureStream = (tag: string) => ({
+  // Full streaming output, separate stream routing, exit code semantics (normal, spawn failure, signal)
+  const outChunks: string[] = [];
+  const errChunks: string[] = [];
+  const captureStream = (target: string[]) => ({
     write(chunk: Uint8Array | string) {
-      order.push(`${tag}:${typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8")}`);
+      target.push(typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8"));
       return true;
     },
   });
   const normal = await runCapturedStep(
     process.execPath,
     ["-e", "process.stdout.write('out1\\n'); process.stderr.write('err1\\n'); process.exit(1);"],
-    { cwd: root, stdout: captureStream("O"), stderr: captureStream("E") },
+    { cwd: root, stdout: captureStream(outChunks), stderr: captureStream(errChunks) },
   );
   assert.equal(normal.code, 1);
-  assert.ok(order.some((x) => x.includes("O:out1")));
-  assert.ok(order.some((x) => x.includes("E:err1")));
+  assert.equal(outChunks.join(""), "out1\n");
+  assert.equal(errChunks.join(""), "err1\n");
   assert.ok(normal.excerpt.includes("out1") && normal.excerpt.includes("err1"));
 
   const missingCmd = await runCapturedStep("/nonexistent-review-gate-binary-xyz", [], {
     cwd: root,
-    stdout: captureStream("O"),
-    stderr: captureStream("E"),
+    stdout: captureStream([]),
+    stderr: captureStream([]),
   });
   assert.equal(missingCmd.code, 3);
   assert.match(missingCmd.excerpt, /ENOENT/);
@@ -254,10 +255,76 @@ test("mid-step failure excerpts stay bounded at the tail with step name and caus
   const signaled = await runCapturedStep(
     process.execPath,
     ["-e", "process.kill(process.pid, 'SIGTERM')"],
-    { cwd: root, stdout: captureStream("O"), stderr: captureStream("E") },
+    { cwd: root, stdout: captureStream([]), stderr: captureStream([]) },
   );
   assert.equal(signaled.code, 3);
   assert.match(signaled.excerpt, /SIGTERM/);
+
+  // Merged-log mode preserves exact chronological write order across synchronous interleaved stdout/stderr writes,
+  // full real-time output, bounded excerpts, and exit/error/signal semantics.
+  const expectedSequence = Array.from({ length: 10 }, (_, i) => `O${i} E${i} `).join("");
+  const interleaveCode =
+    "const fs = require('node:fs'); for (let i = 0; i < 10; i++) { fs.writeSync(1, `O${i} `); fs.writeSync(2, `E${i} `); } process.exit(1);";
+  const mergedLive: string[] = [];
+  const mergedSink = captureStream(mergedLive);
+  const mergedRes = await runCapturedStep(process.execPath, ["-e", interleaveCode], {
+    cwd: root,
+    stdout: mergedSink,
+    stderr: mergedSink,
+  });
+  assert.equal(mergedRes.code, 1);
+  assert.equal(mergedLive.join(""), expectedSequence);
+  assert.equal(mergedRes.excerpt, expectedSequence.trim());
+
+  // Verify default merged path (as used by main() with no explicit stdout/stderr) preserves exact order too.
+  const defaultMergedProc = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      "-e",
+      `import { runCapturedStep } from "./scripts/grammar/review-gate.ts";
+       const res = await runCapturedStep(process.execPath, ["-e", ${JSON.stringify(interleaveCode)}]);
+       process.stdout.write("\\nEXCERPT:" + JSON.stringify(res));`,
+    ],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(defaultMergedProc.status, 0, defaultMergedProc.stderr);
+  const [livePart, excerptJson] = defaultMergedProc.stdout.split("\nEXCERPT:");
+  assert.equal(livePart, expectedSequence);
+  assert.deepEqual(JSON.parse(excerptJson), { code: 1, excerpt: expectedSequence.trim() });
+
+  // Bounded excerpt in merged mode keeps full live stream while truncating only the returned excerpt.
+  const longMergedLive: string[] = [];
+  const longMerged = await runCapturedStep(
+    process.execPath,
+    [
+      "-e",
+      "const fs = require('node:fs'); fs.writeSync(1, 'HEAD-O '); fs.writeSync(2, 'HEAD-E\\n'); fs.writeSync(1, 'x'.repeat(2000)); fs.writeSync(2, '\\nTAIL-E'); process.exit(1);",
+    ],
+    { cwd: root, stdout: captureStream(longMergedLive), mergeStreams: true, excerptLimit: 200 },
+  );
+  assert.equal(longMerged.code, 1);
+  assert.equal(longMergedLive.join(""), "HEAD-O HEAD-E\n" + "x".repeat(2000) + "\nTAIL-E");
+  assert.ok(longMerged.excerpt.length <= 200);
+  assert.ok(longMerged.excerpt.startsWith("HEAD-O HEAD-E"));
+  assert.ok(longMerged.excerpt.endsWith("TAIL-E"));
+
+  const mergedMissing = await runCapturedStep("/nonexistent-review-gate-binary-xyz", [], {
+    cwd: root,
+    stdout: captureStream([]),
+    mergeStreams: true,
+  });
+  assert.equal(mergedMissing.code, 3);
+  assert.match(mergedMissing.excerpt, /ENOENT/);
+
+  const mergedSignaled = await runCapturedStep(
+    process.execPath,
+    ["-e", "process.kill(process.pid, 'SIGTERM')"],
+    { cwd: root, stdout: captureStream([]), mergeStreams: true },
+  );
+  assert.equal(mergedSignaled.code, 3);
+  assert.match(mergedSignaled.excerpt, /SIGTERM/);
 
   // Mid-pipeline failure followed by 15000 chars of passing steps still produces named bounded failure excerpt
   const res = await aggregateAsync(local, async (name) => {

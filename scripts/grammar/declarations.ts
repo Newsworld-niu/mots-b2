@@ -5,22 +5,9 @@ import { resolve } from "node:path";
 import { atlasPath, readJson, root } from "./check-base.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import { type Question } from "./questions.ts";
+import { compareBudgetRelaxations, type Budget, type HintPolicy } from "./quality-history.ts";
 
-export interface HintPolicy {
-  point: string;
-  tags: string[];
-  tense: string[];
-  choices: string[];
-}
-export interface Budget {
-  file: string;
-  point: string;
-  min: number;
-  max: number;
-  minCorrect: number;
-  maxCorrect: number;
-  reason: string;
-}
+export type { Budget, HintPolicy };
 export const hints = readJson<HintPolicy[]>("data/grammar/checks/hints.json");
 export const budgets = readJson<Budget[]>("data/grammar/checks/budgets.json");
 const policies = new Map(hints.map((h) => [h.point, h]));
@@ -92,17 +79,7 @@ export function validateBudgets() {
 }
 
 export function relaxations(previous: Budget[], current = budgets) {
-  const notes: string[] = [];
-  for (const old of previous) {
-    const key = budgetKey(old);
-    const b = current.find((x) => budgetKey(x) === key);
-    if (!b) notes.push("removed " + key);
-    else if (old.min > b.min || old.max < b.max || old.minCorrect > b.minCorrect || old.maxCorrect < b.maxCorrect) {
-      notes.push(JSON.stringify({ old, b }));
-      assert.notEqual(b.reason.trim(), old.reason.trim(), "explain relaxed budget: " + key);
-    }
-  }
-  return notes;
+  return compareBudgetRelaxations(previous, current);
 }
 
 interface ChoiceGuard {

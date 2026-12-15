@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import type { ConjVerb } from "../../src/lib/conjugation.ts";
 import { drillIdentity } from "../../src/lib/drill-id.ts";
 import { answerOf, stripGrammarMarks, type ChoiceDrill, type GrammarData, type TypeDrill } from "../../src/lib/grammar.ts";
@@ -111,79 +112,206 @@ export function buildConjIndex(conj: { verbs: Record<string, ConjVerb> }) {
   return { legal, fake, fakeVerbs, infinitives, auxAvoir };
 }
 
-// Closed-class words that cannot begin a noun phrase directly after a determiner like "du".
-const NON_NOMINAL_AFTER_DET = new Set([
-  ...DETERMINERS,
-  "je",
-  "j'",
-  "tu",
-  "il",
-  "elle",
-  "on",
+interface LexiqueWord {
+  nounMs: boolean;
+  nomMsFreq: number;
+  adjMs: boolean;
+  adjMsFreq: number;
+  adv: boolean;
+  advFreq: number;
+  inf: boolean;
+}
+
+interface SlotLexicon {
+  words: Map<string, LexiqueWord>;
+  knownWords: Set<string>;
+  closedNonNominal: Set<string>;
+  syntaxAdverbs: Set<string>;
+  degreeAdvs: Set<string>;
+  negators: Set<string>;
+  floating: Set<string>;
+}
+
+let cachedSlotLexicon: SlotLexicon | undefined;
+
+function parseLexiqueFreq(raw: string | undefined): number {
+  if (!raw) return 0;
+  const n = Number.parseFloat(raw.replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function getSlotLexicon(): SlotLexicon {
+  if (cachedSlotLexicon) return cachedSlotLexicon;
+
+  const syntax = JSON.parse(
+    readFileSync(new URL("../../data/grammar/checks/syntax.json", import.meta.url), "utf8"),
+  ) as {
+    closed: { class: string; words: string[] }[];
+    degrees: { words: string[] };
+    negators: { words: string[] };
+    floating: { words: string[] };
+  };
+  const closedByClass = (name: string) => syntax.closed.find((c) => c.class === name)?.words ?? [];
+  const closedNonNominal = new Set<string>([
+    ...DETERMINERS,
+    ...closedByClass("determiner"),
+    ...closedByClass("preposition"),
+    ...closedByClass("conjunction"),
+    ...closedByClass("pronoun"),
+    "j'",
+    "m'",
+    "t'",
+    "s'",
+    "n'",
+    "l'",
+    "d'",
+    "qu'",
+  ]);
+  const degreeAdvs = new Set<string>(syntax.degrees.words);
+  const negators = new Set<string>(syntax.negators.words);
+  const floating = new Set<string>(syntax.floating.words);
+  const syntaxAdverbs = new Set<string>([...closedByClass("adverb"), ...degreeAdvs, ...negators]);
+
+  const wordsMap = new Map<string, LexiqueWord>();
+  const knownWords = new Set<string>();
+  const ensure = (w: string): LexiqueWord => {
+    let rec = wordsMap.get(w);
+    if (!rec) {
+      rec = { nounMs: false, nomMsFreq: 0, adjMs: false, adjMsFreq: 0, adv: false, advFreq: 0, inf: false };
+      wordsMap.set(w, rec);
+    }
+    return rec;
+  };
+
+  // Independent POS/gender/number/infinitive lexicon from Lexique 3.83 (CC BY-SA 4.0).
+  const rawLexique = gunzipSync(
+    readFileSync(new URL("../../references/lexique/Lexique383.tsv.gz", import.meta.url)),
+  ).toString("latin1");
+  const lines = rawLexique.split("\n");
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const cols = line.split("\t");
+    if (cols.length < 11) continue;
+    // Latin-1 (U+0000..U+00FF) has no combining marks, so toLowerCase() is already NFC.
+    const ortho = cols[0].trim().toLowerCase();
+    if (!ortho) continue;
+    knownWords.add(ortho);
+    const cgram = cols[3];
+    const genre = cols[4];
+    const nombre = cols[5];
+    const freq = parseLexiqueFreq(cols[6]) + parseLexiqueFreq(cols[7]);
+    const infover = cols[10];
+    if (cgram === "NOM" && genre !== "f" && nombre !== "p") {
+      const rec = ensure(ortho);
+      rec.nounMs = true;
+      if (freq > rec.nomMsFreq) rec.nomMsFreq = freq;
+    } else if (cgram === "ADJ" && genre !== "f" && nombre !== "p") {
+      const rec = ensure(ortho);
+      rec.adjMs = true;
+      if (freq > rec.adjMsFreq) rec.adjMsFreq = freq;
+    } else if (cgram === "ADV") {
+      const rec = ensure(ortho);
+      rec.adv = true;
+      if (freq > rec.advFreq) rec.advFreq = freq;
+    } else if ((cgram === "VER" || cgram === "AUX") && /(?:^|;|")inf(?:;|"|$)/.test(infover)) {
+      const rec = ensure(ortho);
+      rec.inf = true;
+    }
+  }
+
+  // Augment with single-word entries from the repo's B2 lexicon index (e.g. modern nouns like "wifi").
+  const atlasIndex = JSON.parse(
+    readFileSync(new URL("../../public/atlas/index.json", import.meta.url), "utf8"),
+  ) as { words: { 1: string; 9: string[] }[] };
+  for (const item of atlasIndex.words) {
+    const lemma = lower(item[1]);
+    if (!lemma || /\s/.test(lemma)) continue;
+    knownWords.add(lemma);
+    for (const tag of item[9]) {
+      if (tag === "n.m." || tag === "n.m./f.") {
+        const rec = ensure(lemma);
+        rec.nounMs = true;
+        if (rec.nomMsFreq < 1) rec.nomMsFreq = 1;
+      } else if (tag === "adj.") {
+        const rec = ensure(lemma);
+        rec.adjMs = true;
+        if (rec.adjMsFreq < 1) rec.adjMsFreq = 1;
+      } else if (tag === "adv.") {
+        const rec = ensure(lemma);
+        rec.adv = true;
+        if (rec.advFreq < 1) rec.advFreq = 1;
+      }
+    }
+  }
+
+  cachedSlotLexicon = { words: wordsMap, knownWords, closedNonNominal, syntaxAdverbs, degreeAdvs, negators, floating };
+  return cachedSlotLexicon;
+}
+
+const PRE_INF_CLITICS = new Set([
+  "le",
+  "la",
+  "les",
+  "lui",
+  "leur",
+  "me",
+  "te",
+  "se",
   "nous",
   "vous",
-  "ils",
-  "elles",
-  "me",
-  "m'",
-  "te",
-  "t'",
-  "se",
-  "s'",
-  "lui",
   "y",
+  "en",
   "ne",
-  "n'",
-  "qui",
-  "dont",
-  "où",
-  "quoi",
-  "ça",
-  "cela",
-  "ceci",
-  "dans",
-  "sur",
-  "sous",
-  "chez",
-  "vers",
-  "contre",
-  "entre",
-  "devant",
-  "derrière",
-  "mais",
-  "car",
-  "donc",
-  "ni",
-  "si",
-  "quand",
-  "comme",
-  "lorsque",
-  "parce",
   "pas",
+  "plus",
   "jamais",
-  "guère",
-  "beaucoup",
-  "très",
-  "trop",
-  "assez",
-  "déjà",
-  "encore",
-  "toujours",
-  "souvent",
-  "parfois",
-  "presque",
-  "seulement",
-  "vraiment",
-  "probablement",
-  "sûrement",
-  "vite",
-  "hier",
-  "demain",
-  "aujourd'hui",
-  "ici",
-  "là",
+  "rien",
 ]);
-const ADV_BEFORE_INF = new Set(["bien", "mal", "tout", "mieux", "peu", "plus", "rien"]);
+
+interface RightToken {
+  raw: string;
+  lower: string;
+  isNumber: boolean;
+  isElided: boolean;
+}
+
+const LEADING_ELIDED = /^(?:qu|jusqu|puisqu|lorsqu|quoiqu|presqu|[ldsnmtjc])['’]/iu;
+
+function tokenizeRightClause(after: string, maxTokens = 8): RightToken[] {
+  if (!/^\s+/.test(after)) return [];
+  const clause = after.trimStart().split(/[,.;:!?()«»"“”„—–…→]/u, 1)[0];
+  const tokens: RightToken[] = [];
+  let rest = clause;
+  while (rest && tokens.length < maxTokens) {
+    rest = rest.trimStart();
+    if (!rest) break;
+    const elidedMatch = rest.match(LEADING_ELIDED);
+    if (elidedMatch) {
+      const raw = elidedMatch[0];
+      tokens.push({ raw, lower: lower(raw).replaceAll("’", "'"), isNumber: false, isElided: true });
+      rest = rest.slice(raw.length);
+      continue;
+    }
+    const numMatch = rest.match(/^\d+(?:er|e|ème)?(?=\s|$)/iu);
+    if (numMatch) {
+      const raw = numMatch[0];
+      tokens.push({ raw, lower: lower(raw), isNumber: true, isElided: false });
+      rest = rest.slice(raw.length);
+      continue;
+    }
+    const wordMatch = rest.match(/^[\p{Script=Latin}]+(?:[-'’][\p{Script=Latin}]+)*/u);
+    if (wordMatch) {
+      const raw = wordMatch[0];
+      tokens.push({ raw, lower: lower(raw).replaceAll("’", "'"), isNumber: false, isElided: false });
+      rest = rest.slice(raw.length);
+      continue;
+    }
+    break;
+  }
+  return tokens;
+}
+
 const VERB_HINT =
   /动词|变位|过去分词|现在分词|复合过去时|愈过去时|先将来时|过去条件式|过去虚拟式|虚拟式|条件式|未完成过去时|简单将来时|直陈式/;
 const FUNC_HINT = /冠词|介词|限定词|缩合|\b(?:de|à)\s*\+\s*(?:le|les)\b/i;
@@ -201,29 +329,6 @@ function isFunctionWordTypingSlot(
   const hasFuncHint = FUNC_HINT.test(hint);
   if (VERB_HINT.test(hint) && !hasFuncHint) return false;
 
-  const before = d.s.slice(0, d.b[0]);
-  const after = d.s.slice(d.b[1]);
-  // A determiner/article slot must introduce a following nominal constituent, not end a clause.
-  const nextMatch = after.match(/^\s+(?:([\p{Script=Latin}]+['’])|([\p{Script=Latin}]+)|(\d+))/u);
-  if (!nextMatch || nextMatch[1]) return false;
-
-  const prevTokens = lower(before).match(/\p{Script=Latin}+['’]?/gu) ?? [];
-  const prev = prevTokens[prevTokens.length - 1] ?? "";
-  const prev2 = prevTokens[prevTokens.length - 2] ?? "";
-  const afterAuxAvoir = idx.auxAvoir.has(prev);
-  // Direct-object clitic + avoir ("Il l'a dû") cannot take a partitive determiner ("il y a du pain" uses "y").
-  if (afterAuxAvoir && /^(?:l['’]|le|la|les)$/.test(prev2)) return false;
-
-  if (nextMatch[3]) return !afterAuxAvoir;
-
-  const nextWord = lower(nextMatch[2]);
-  if (NON_NOMINAL_AFTER_DET.has(nextWord)) return false;
-  if (afterAuxAvoir && ADV_BEFORE_INF.has(nextWord)) {
-    const rest = after.slice(nextMatch[0].length);
-    const second = rest.match(/^\s+([\p{Script=Latin}]+)/u);
-    if (second && idx.infinitives.has(lower(second[1]))) return false;
-  }
-
   const otherDetAnswer = d.a.some(
     (a) =>
       a !== option &&
@@ -231,10 +336,132 @@ function isFunctionWordTypingSlot(
         .split(/\s+/)
         .every((w) => DETERMINERS.has(w)),
   );
-  if (idx.infinitives.has(nextWord)) {
-    if (afterAuxAvoir) return false;
-    return hasFuncHint || otherDetAnswer;
+  const hasFuncEvidence = hasFuncHint || otherDetAnswer;
+
+  const lex = getSlotLexicon();
+  const isAdvWord = (w: string) => lex.syntaxAdverbs.has(w) || Boolean(lex.words.get(w)?.adv);
+
+  const before = d.s.slice(0, d.b[0]);
+  const prevTokens = lower(before).match(/\p{Script=Latin}+['’]?/gu) ?? [];
+  let auxIdx = prevTokens.length - 1;
+  for (let skipped = 0; skipped < 3 && auxIdx >= 0; skipped++) {
+    const tok = prevTokens[auxIdx].replaceAll("’", "'");
+    if (idx.auxAvoir.has(tok) || !isAdvWord(tok)) break;
+    auxIdx--;
   }
+  const afterAuxAvoir = auxIdx >= 0 && idx.auxAvoir.has(prevTokens[auxIdx].replaceAll("’", "'"));
+  const beforeAux = auxIdx > 0 ? prevTokens[auxIdx - 1] : "";
+  // Direct-object clitic + avoir ("Il l'a dû") cannot take a partitive determiner ("il y a du pain" uses "y").
+  if (afterAuxAvoir && /^(?:l['’]|le|la|les)$/.test(beforeAux)) return false;
+
+  const after = d.s.slice(d.b[1]);
+  const toks = tokenizeRightClause(after);
+  if (!toks.length || toks[0].isElided) return false;
+  if (toks[0].isNumber) return !afterAuxAvoir;
+
+  const infoOf = (t: RightToken) => lex.words.get(t.lower);
+  const isInf = (t: RightToken) => idx.infinitives.has(t.lower) || Boolean(infoOf(t)?.inf);
+  const isClosed = (t: RightToken) => lex.closedNonNominal.has(t.lower);
+  const isAdv = (t: RightToken) => isAdvWord(t.lower);
+  const isVerbAdv = (t: RightToken) => {
+    if (!isAdv(t)) return false;
+    if (lex.floating.has(t.lower) || lex.negators.has(t.lower) || lex.degreeAdvs.has(t.lower)) return true;
+    const info = infoOf(t);
+    return !info?.adjMs || info.advFreq >= info.adjMsFreq;
+  };
+  const isNounMs = (t: RightToken) => {
+    const info = infoOf(t);
+    if (!info?.nounMs || isClosed(t)) return false;
+    if (info.adv && info.nomMsFreq < 1) return false;
+    if (lex.syntaxAdverbs.has(t.lower) && info.advFreq > info.nomMsFreq * 4) return false;
+    return true;
+  };
+  const isAdjMs = (t: RightToken) => {
+    const info = infoOf(t);
+    if (!info?.adjMs || isClosed(t)) return false;
+    return info.adjMsFreq > 0.5 || !info.adv;
+  };
+  const isDegreeOrModifierAdv = (t: RightToken) =>
+    lex.degreeAdvs.has(t.lower) ||
+    t.lower === "tout" ||
+    (isAdv(t) && !isClosed(t) && (!infoOf(t)?.adjMs || (infoOf(t)?.advFreq ?? 0) >= (infoOf(t)?.adjMsFreq ?? 0)));
+  const isProperNoun = (t: RightToken) =>
+    /^\p{Lu}/u.test(t.raw) && !isClosed(t) && !(isInf(t) && !isNounMs(t));
+  const isPreInfClitic = (t: RightToken) => t.isElided || PRE_INF_CLITICS.has(t.lower);
+
+  const startsWithInfinitiveChain = (start: number): boolean => {
+    let k = start;
+    while (k < toks.length && (isVerbAdv(toks[k]) || isPreInfClitic(toks[k]))) k++;
+    return k < toks.length && isInf(toks[k]);
+  };
+
+  // 1. Verb-structure check after auxiliary avoir: "avoir + dû + [adv/clitic]* + infinitive".
+  if (afterAuxAvoir) {
+    let k = 0;
+    while (k < toks.length && (isVerbAdv(toks[k]) || isPreInfClitic(toks[k]))) k++;
+    if (k < toks.length && isInf(toks[k])) {
+      const target = toks[k];
+      // Pure infinitive ("venir", "partir") or modifier + infinitive ("rapidement partir", "bien manger", "le faire").
+      if (!isNounMs(target) || k > 0) return false;
+      // Homonymous infinitive/noun right after avoir (e.g. "pouvoir", "manger"):
+      // a following infinitive ("pouvoir partir") is verbal; otherwise require independent function-word evidence.
+      if (startsWithInfinitiveChain(k + 1)) return false;
+      return hasFuncEvidence;
+    }
+  }
+
+  // 2. Modified noun phrase: (ADV_degree* ADJ_ms)+ (NOUN_ms | ProperNoun)
+  // Checked before rejecting closed-class "tout" so "du tout petit matériel" works while "du tout faire" is rejected above.
+  {
+    let pos = 0;
+    let sawAdj = false;
+    let lastAdjWasNoun = false;
+    while (pos < toks.length) {
+      let advStart = pos;
+      let advCount = 0;
+      while (pos < toks.length && advCount < 2 && isDegreeOrModifierAdv(toks[pos])) {
+        pos++;
+        advCount++;
+      }
+      if (pos < toks.length && isAdjMs(toks[pos])) {
+        lastAdjWasNoun = isNounMs(toks[pos]);
+        pos++;
+        sawAdj = true;
+        if (pos < toks.length && (isNounMs(toks[pos]) || isProperNoun(toks[pos]))) {
+          if (afterAuxAvoir && isInf(toks[pos]) && startsWithInfinitiveChain(pos + 1)) return false;
+          return true;
+        }
+        if (pos < toks.length && (toks[pos].lower === "et" || toks[pos].lower === "ou")) pos++;
+        continue;
+      }
+      pos = advStart;
+      break;
+    }
+    if (sawAdj && pos === toks.length && lastAdjWasNoun && (!afterAuxAvoir || hasFuncEvidence)) return true;
+  }
+
+  if (isClosed(toks[0])) return false;
+
+  // 3. Direct masculine-singular noun or proper noun head.
+  if (isProperNoun(toks[0])) return !afterAuxAvoir || hasFuncEvidence;
+  if (isNounMs(toks[0])) {
+    if (afterAuxAvoir && isInf(toks[0])) return false;
+    return true;
+  }
+  // Predominantly-adverb homonyms that are also substantial nouns (e.g. "Ça fait du bien.", "Il a du bien." with hint).
+  const firstInfo = infoOf(toks[0]);
+  if (firstInfo?.nounMs && firstInfo.nomMsFreq >= 5 && !isClosed(toks[0]) && !lex.negators.has(toks[0].lower) && (!afterAuxAvoir || hasFuncEvidence)) {
+    return true;
+  }
+
+  // 4. Known non-nominal word (e.g. pure adverb, pure infinitive, feminine/plural-only noun) is never a valid slot.
+  const firstKnown = lex.knownWords.has(toks[0].lower) || isInf(toks[0]) || isAdv(toks[0]);
+  if (firstKnown) return false;
+
+  // 5. Unknown lowercase word: never assume it is a noun without explicit function-word evidence,
+  // and still reject if followed by a pure infinitive after avoir (e.g. misspelled adverb + infinitive).
+  if (!hasFuncEvidence) return false;
+  if (afterAuxAvoir && toks.slice(1).some((t) => isInf(t) && !isNounMs(t))) return false;
   return true;
 }
 
