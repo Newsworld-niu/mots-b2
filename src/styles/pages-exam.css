@@ -775,6 +775,11 @@
   width: 100%;
   margin: 0 auto;
 }
+/* Keep feedback in flow below .spell-stage so sticky bottom never covers results when tall content overflows the viewport. */
+.quiz-spell .feedback,
+.quiz-dictation .feedback {
+  position: static;
+}
 .spell-sr {
   position: absolute;
   width: 1px;

@@ -944,6 +944,34 @@ await ctxComm.close();
       ex: [{ fr: "Pendant notre voyage, nous préférons dormir chez les habitants.", zh: "旅行时我们更喜欢住民宿。" }],
       created: 1,
     },
+    "u-dormirlong": {
+      w: "dormir chez les habitants",
+      pos: "v.",
+      zh: "住在当地居民家中；住民宿",
+      ex: [
+        {
+          fr: "Pendant notre voyage en France, nous préférons dormir chez les habitants pour découvrir la vie quotidienne de la région.",
+          zh: "在法国旅行期间，我们更喜欢住民宿以了解当地的日常生活。",
+        },
+      ],
+      created: 1,
+    },
+    "u-dicttall": {
+      w: "dormir chez les habitants",
+      pos: "loc.",
+      zh: "住在当地居民家中；住民宿",
+      senses: [
+        { pos: "loc.", zh: "寄宿在当地人家中体验风土人情" },
+        { pos: "loc.", zh: "旅行时选择民宿而非酒店" },
+      ],
+      ex: [
+        {
+          fr: "Pendant notre long voyage en France cet été, nous préférons vraiment dormir chez les habitants pour découvrir calmement la vie quotidienne, la cuisine familiale et les traditions locales de toute la région.",
+          zh: "今年夏天在法国长途旅行期间，我们更喜欢住民宿，以便从容了解当地的日常生活、家常美食与地方传统。",
+        },
+      ],
+      created: 1,
+    },
   };
   const measureSpell = async (p) =>
     p.evaluate(async () => {
@@ -980,15 +1008,38 @@ await ctxComm.close();
       };
       const zh = textBox(document.querySelector(".spell-zh"));
       const cloze = textBox(document.querySelector(".cloze"));
+      const clozeBox = box(document.querySelector(".cloze"));
+      const art = box(document.querySelector(".prompt-spell .spell-art"));
       const field = box(document.querySelector(".spell-field"));
       const wrong = textBox(document.querySelector(".spell-wrong"));
       const right = textBox(document.querySelector(".spell-right"));
+      const rightBox = box(document.querySelector(".spell-right"));
       const keys = box(document.querySelector(".accent-keys"));
       const actions = box(document.querySelector(".spell-actions"));
       const buttons = [...document.querySelectorAll(".spell-actions button")].map((b) => box(b));
       const feedback = box(document.querySelector(".feedback"));
       const blank = document.querySelector(".prompt .blank")?.textContent ?? null;
-      return { vw, zh, cloze, field, wrong, right, keys, actions, buttons, feedback, blank, styles: { wrong: styleOf(".spell-wrong"), right: styleOf(".spell-right") } };
+      return {
+        vw,
+        vh: window.innerHeight,
+        sh: document.documentElement.scrollHeight,
+        ox: document.documentElement.scrollWidth - vw,
+        scrollY: window.scrollY,
+        zh,
+        cloze,
+        clozeBox,
+        art,
+        field,
+        wrong,
+        right,
+        rightBox,
+        keys,
+        actions,
+        buttons,
+        feedback,
+        blank,
+        styles: { wrong: styleOf(".spell-wrong"), right: styleOf(".spell-right") },
+      };
     });
 
   // Desktop 1280×900: no-image wrapped example spell alignment, wrong stacked diff, and give-up
@@ -1158,6 +1209,150 @@ await ctxComm.close();
     JSON.stringify({ field: pmDictGiveUp.field, wrong: pmDictGiveUp.wrong, right: pmDictGiveUp.right }),
   );
   await ctxSpellPhone.close();
+
+  // Phone 390×844 tall overflow: pictured spell (exact long-example case) & tall dictation keep results above feedback without scrolling
+  for (const theme of ["light", "dark"]) {
+    const ctxTall = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
+    const seedPage = await ctxTall.newPage();
+    seedPage.on("pageerror", (e) => errors.push(`spell-tall-seed-${theme}: ${e.message}`));
+    // Seed IndexedDB + localStorage on a static same-origin asset before booting the app so no init/unload writes race.
+    await seedPage.goto(BASE + "manifest.webmanifest", { waitUntil: "domcontentloaded" });
+    await seedPage.evaluate(
+      async ([c, th]) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 300;
+        canvas.height = 300;
+        const g = canvas.getContext("2d");
+        g.fillStyle = "#789";
+        g.fillRect(0, 0, 300, 300);
+        const dataUrl = canvas.toDataURL("image/png");
+        await new Promise((resolve, reject) => {
+          const req = indexedDB.open("word-atlas-images", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("images")) req.result.createObjectStore("images");
+          };
+          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction("images", "readwrite");
+            tx.objectStore("images").put(dataUrl, "francais-b2-lexicon:u-dormirlong");
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+            tx.onerror = () => reject(tx.error);
+          };
+        });
+        localStorage.setItem("word-atlas:settings", JSON.stringify({ onboarded: true, splash: false, theme: th, sfx: false, autoplay: false }));
+        localStorage.setItem(
+          "word-atlas:v2:francais-b2-lexicon",
+          JSON.stringify({
+            version: 2,
+            datasetId: "francais-b2-lexicon",
+            cards: {},
+            days: {},
+            bookmarks: [],
+            mistakes: [],
+            custom: c,
+            session: {
+              id: `s-tall-${th}`,
+              started: Date.now(),
+              steps: [
+                { id: "u-dormirlong", kind: "spell" },
+                { id: "u-dicttall", kind: "dictation" },
+                { id: "maison", kind: "intro" },
+              ],
+              index: 0,
+              graded: {},
+              newIds: [],
+              reviewIds: ["u-dormirlong", "u-dicttall"],
+            },
+          }),
+        );
+      },
+      [spellCustom, theme],
+    );
+    await seedPage.close();
+
+    const pt = await ctxTall.newPage();
+    pt.on("pageerror", (e) => errors.push(`spell-tall-${theme}: ${e.message}`));
+    await pt.goto(BASE + "#/learn");
+    await pt.waitForSelector(".prompt-spell .spell-art", { timeout: COLD_BOOT_TIMEOUT_MS });
+    await pt.waitForSelector(".spell-field", { timeout: 10000 });
+    await pt.locator(".spell-field").fill("dormir chez les habitents");
+    await pt.keyboard.press("Enter");
+    await pt.waitForSelector(".spell-wrong", { timeout: 10000 });
+    await pt.waitForSelector(".feedback", { timeout: 10000 });
+    const mImgWrong = await measureSpell(pt);
+    check(
+      `spell (390px ${theme} pictured long example wrong): no scroll needed, art left of text, example/wrong/right text bottom <= feedback top`,
+      mImgWrong.sh > mImgWrong.vh &&
+        mImgWrong.scrollY === 0 &&
+        mImgWrong.ox === 0 &&
+        mImgWrong.art &&
+        mImgWrong.cloze &&
+        mImgWrong.wrong &&
+        mImgWrong.right &&
+        mImgWrong.rightBox &&
+        mImgWrong.feedback &&
+        mImgWrong.art.r <= mImgWrong.cloze.x &&
+        mImgWrong.wrong.b <= mImgWrong.right.y &&
+        mImgWrong.cloze.b <= mImgWrong.feedback.y &&
+        mImgWrong.wrong.b <= mImgWrong.feedback.y &&
+        mImgWrong.right.b <= mImgWrong.feedback.y &&
+        mImgWrong.rightBox.b <= mImgWrong.feedback.y &&
+        inBounds(mImgWrong, [mImgWrong.art, mImgWrong.cloze, mImgWrong.wrong, mImgWrong.right]),
+      JSON.stringify({
+        vh: mImgWrong.vh,
+        sh: mImgWrong.sh,
+        scrollY: mImgWrong.scrollY,
+        artR: mImgWrong.art?.r,
+        clozeX: mImgWrong.cloze?.x,
+        clozeB: mImgWrong.cloze?.b,
+        wrongB: mImgWrong.wrong?.b,
+        rightB: mImgWrong.right?.b,
+        rightBoxB: mImgWrong.rightBox?.b,
+        fbY: mImgWrong.feedback?.y,
+      }),
+    );
+
+    if (theme === "light") {
+      await pt.getByRole("button", { name: /继续/ }).click();
+      await pt.waitForSelector(".spell-sentence .spell-field", { timeout: 10000 });
+      await pt.locator(".spell-sentence .spell-field").fill("dormir chez les habitents");
+      await pt.keyboard.press("Enter");
+      await pt.waitForSelector(".spell-sentence .spell-wrong", { timeout: 10000 });
+      await pt.waitForSelector(".feedback", { timeout: 10000 });
+      const mDictTall = await measureSpell(pt);
+      check(
+        "dictation (390px tall overflow wrong): no scroll needed, sentence/wrong/right text bottom <= feedback top",
+        mDictTall.sh > mDictTall.vh &&
+          mDictTall.scrollY === 0 &&
+          mDictTall.ox === 0 &&
+          mDictTall.cloze &&
+          mDictTall.wrong &&
+          mDictTall.right &&
+          mDictTall.rightBox &&
+          mDictTall.feedback &&
+          mDictTall.cloze.b <= mDictTall.feedback.y &&
+          mDictTall.wrong.b <= mDictTall.feedback.y &&
+          mDictTall.right.b <= mDictTall.feedback.y &&
+          mDictTall.rightBox.b <= mDictTall.feedback.y &&
+          inBounds(mDictTall, [mDictTall.clozeBox, mDictTall.wrong, mDictTall.right]),
+        JSON.stringify({
+          vh: mDictTall.vh,
+          sh: mDictTall.sh,
+          scrollY: mDictTall.scrollY,
+          clozeB: mDictTall.cloze?.b,
+          wrongB: mDictTall.wrong?.b,
+          rightB: mDictTall.right?.b,
+          rightBoxB: mDictTall.rightBox?.b,
+          fbY: mDictTall.feedback?.y,
+        }),
+      );
+    }
+    await ctxTall.close();
+  }
 }
 
 check("no uncaught page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
