@@ -58,10 +58,11 @@ test("final option checks distinguish errors, alternate readings, and hints", ()
 });
 
 test("only visible whole words count, not the answer, option or post-answer fields", () => {
-  const d = { ...choice, h: "l’école", z: "samedi", y: "voiture" };
-  for (const text of ["samedi voiture", "jeter parcs", "vais va", "条件式"])
-    assert.equal(hasVisibleClue(d, "va", text, keywords), false);
-  for (const text of ["JE", "école", "主语不符"]) assert.equal(hasVisibleClue(d, "va", text, keywords), true);
+  const d = { ...choice, h: "l’école 复数名词", z: "samedi", y: "voiture" };
+  for (const text of ["samedi voiture", "jeter parcs", "vais va", "条件式", "用va不对", "用vais不对", "配samedi使用", "配voiture使用"])
+    assert.equal(hasVisibleClue(d, "va", text, keywords), false, text);
+  for (const text of ["JE", "école", "主语不符", "本句配parc使用", "本句配PARC使用", "这里用l’école才对", "提示要求「复数名词」"])
+    assert.equal(hasVisibleClue(d, "va", text, keywords), true, text);
 });
 
 test("new choices and any option or explanation change require clues across the question", () => {

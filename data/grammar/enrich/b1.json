@@ -17472,14 +17472,22 @@
     "lieu": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "表达人或物的位置，法语首先看空间形态（围合内部、接触表面、上方悬空）以及后面是否带名词：介词必须接名词，地点副词则单独使用。核心层先掌握 dans / sur / à、封闭交通工具用 dans、sur 与 au-dessus de 及介词与地点副词的切换；进阶层攻克带 de 的位置短语与缩合、entre / parmi、方向范围介词及 ne … nulle part；细节层补充道路媒介微差、à la maison 与 dans la maison 以及 à travers / au travers de。",
-      "motto": "里 dans 表 sur，上方 au-dessus de；副词不接名词；ne … nulle part 放分词后",
+      "related": [
+        "prepositions",
+        "y-en",
+        "relatifs",
+        "adverbes",
+        "negation-nuances",
+        "relatifs-composes"
+      ],
+      "intro": "表达人或物的位置，法语首先看空间关系与搭配（围合内部、表面、场所功能、上方基准）以及后面是否带名词：介词必须接名词，地点副词则单独使用。核心层先掌握 dans / sur / à、场所 à / dans / en 成对搭配、交通工具、表面与上下方及紧靠 contre、介词与地点副词的切换；进阶层攻克带 de 的位置短语与关系从句保留、entre / parmi、内外范围与相对方位、方向起止途经距离、à travers 与 au travers de、à la / dans la maison 与 chez、以及 ne … nulle part；细节层补充道路地址零介词、朝向义 sur、网络变体及 là- / ci- 与介词 + dessus / dessous 组合。",
+      "motto": "里 dans 面 sur，高出 au-dessus de；副词不接名词；ne … nulle part 常放分词后",
       "decide": [
         "先看后面有没有接名词？ → 没有名词时，不用纯介词或悬空带 de 的短语，改用地点副词（dedans、dehors、dessus、dessous、en haut、en bas、loin、près、ailleurs 等）；后面有名词时，不用 dessus / dessous / dedans / dehors，改用对应介词或介词短语",
-        "后面有名词，分清空间关系：在围合空间里（含封闭交通工具 dans le train / le bus，及 dans la rue、dans un fauteuil、dans le journal）用 dans；贴着表面或开阔平面（sur la table、sur la place、sur une chaise、sur Internet）用 sur；上方 / 下方不接触用 au-dessus de / au-dessous de；固定媒介与地形用 à（à la télévision、à la radio、à la campagne、à la montagne）",
-        "表达相对位置、范围或方向吗？ → 两者之间用 entre，多个或集合名词之中用 parmi；穿过用 à travers；朝向用 vers，起点用 à partir de，终点用 jusqu'à；在……之外用 hors de / en dehors de，越过用 au-delà de，附近用 aux alentours de / dans les environs de",
-        "检查复合短语里的缩合与是否多余加 de → 带 de 的短语（au-dessus de、à côté de、au coin de、au bout de 等）接 le / les 缩合为 du / des；jusqu'à 接 le / les 缩合为 jusqu'au / jusqu'aux；devant、derrière、entre、parmi、à travers、vers 后不加 de",
-        "遇到 partout / quelque part / ailleurs / nulle part 时，看肯否定与时态 → 否定「哪儿都不」用 ne … nulle part（不加 pas）；复合时态中 nulle part 放在过去分词之后"
+        "后面有名词，分清空间与场所搭配：围合空间、书报、封闭交通工具内部（dans le train / le bus）用 dans；静态表面、开阔平面、图像屏幕、公路大道用 sur；泛指广电、楼层、场所功能用 à，抽象状态与无冠词交通方式用 en；高出 / 低于基准不接触用 au-dessus de / au-dessous de，紧靠竖直面用 contre",
+        "表达相对位置、范围或路线吗？ → 有限明确个体之间用 entre，多个或集合名词之中用 parmi；区域内外与方位用 à l'intérieur / hors de / au-delà de / au nord de vs dans le nord de；方向、起止、途经、距离用 vers / de … à / à partir de / jusqu'à / par / à + 距离 de；穿过用 à travers",
+        "检查缩合、多加 de 与关系从句 → 带 de 的位置短语（à côté de、au bord de 等）接 le / les 缩合为 du / des；jusqu'à 接 le / les 缩合为 jusqu'au / jusqu'aux；devant、derrière、chez、entre、parmi、à travers、vers 后不加 de；关系从句需明示具体方位时保留「介词 + lequel」",
+        "遇到 chez、maison 或 nulle part 时 → 去某人家、职业从业者或机构用 chez（可配 de / jusque / par chez）；在家用 à la maison，强调屋内用 dans la maison；否定「哪儿都不」用 ne … nulle part（不加 pas，前不加 à，复合时态常规放过去分词之后）"
       ],
       "walk": {
         "s": "Dans le train, j'ai rangé ma valise au-dessus de mon siège ; en arrivant au bout du quai, je n'ai vu mon ami nulle part, car il m'attendait dehors.",
@@ -17487,11 +17495,11 @@
         "steps": [
           [
             "为什么说 Dans le train，不说 Sur le train？",
-            "人在火车、公交车等封闭交通工具车厢内部，法语视为在空间内部，用 dans"
+            "人在火车、公交车等封闭交通工具车厢内部，带限定词时用 dans（无冠词表方式才用 en train）"
           ],
           [
-            "行李放在座位上方，为什么用 au-dessus de，不用 sur 或 dessus？",
-            "行李架悬在上方不接触座面用 au-dessus de；后面接了名词 mon siège，不能单用副词 dessus"
+            "行李放在座位上方，为什么用 au-dessus de，不用 dessus？",
+            "行李架高出座面且不接触，用 au-dessus de；后面接了名词 mon siège，不能单用副词 dessus"
           ],
           [
             "au bout du quai 里为什么是 du，不是 de le？",
@@ -17499,7 +17507,7 @@
           ],
           [
             "je n'ai vu mon ami nulle part 为什么没有 pas，而且 nulle part 放最后？",
-            "nulle part 与 ne 构成否定不加 pas；复合时态里放在过去分词 vu 之后"
+            "nulle part 与 ne 构成否定不加 pas；复合时态里常规放在过去分词 vu 之后"
           ],
           [
             "句尾为什么用 dehors，不用 en dehors de？",
@@ -17512,23 +17520,87 @@
           "id": "lieu-dans-sur-a",
           "tier": "core",
           "group": "核心空间与词类切换",
-          "h": "dans（围合内部）vs sur（表面 / 开放平面）vs à（固定媒介与地形）",
-          "text": "三个高频地点介词各有空间意象：{p:dans} 指在围合或有边界的空间内部（dans la rue、dans un fauteuil 扶手椅、dans un journal / un livre 书报刊内容）；{p:sur} 指贴着表面或开阔平面（sur la table、sur la place 广场、sur une chaise 普通椅子、sur Internet）；{p:à} 用于一批常见媒介与地形固定搭配（{p:à} la télévision、{p:à} la radio、{p:à} la campagne、{p:à} la montagne；具体电视台或电台名才用 sur，如 sur Arte）。",
+          "h": "dans、sur、à 的核心空间与媒介搭配",
+          "text": "三个高频地点介词各有侧重：{p:dans} 指在围合或有边界的空间内部，用于带扶手的座椅（dans un fauteuil）、书报刊内容（dans un journal / un livre）及角落空间（dans le coin / dans un coin）；搭配街道 rue 时，欧洲法语推荐用 {p:dans} la rue，但魁北克法语亦常见 sur la rue，两者均成立。{p:sur} 指贴着表面或开阔平面，用于广场（sur la place）、普通椅子（sur une chaise）、竖直面与顶面（sur le mur、sur le toit）、平面图像与屏幕（sur la photo、sur la carte；屏幕常见 {p:sur} l'écran，也常与 {p:à} l'écran 并存，如 s'afficher à l'écran）以及较开阔的道路（sur le boulevard、sur la route、sur l'autoroute、sur le chemin）；表示「在网上」时，{p:sur} Internet 日常更自然常见，但 OQLF 亦认可 dans Internet。{p:à} 用于泛指广电媒介（{p:à} la télévision、{p:à} la radio；具体电视台或电台名改用 sur，如 sur Arte）、楼层（{p:au} premier / troisième étage）与拐角定位（{p:au} coin de la rue）。",
           "formula": [
-            "{p:dans} + 围合空间 / 书报（dans la rue、dans un fauteuil、dans le journal）",
-            "{p:sur} + 表面 / 开放平面（sur la place、sur une chaise、sur Internet）",
-            "{p:à} + la télévision / la radio / la campagne / la montagne"
+            "{p:dans} + 围合空间 / 书报 / 扶手椅 / 角落（dans un fauteuil、dans le journal；rue 欧洲推荐 dans，亦见 sur）",
+            "{p:sur} + 表面 / 广场 / 椅子 / 墙顶 / 图像 / 公路大道（sur le mur、sur le toit、sur la photo、sur le boulevard；屏幕 sur / à l'écran 并存，Internet 用 sur 常见亦见 dans）",
+            "{p:à} + la télévision / la radio · 楼层 {p:au} 2e étage · 街角 {p:au} coin de la rue"
           ],
           "ex": [
             [
               "Les enfants jouent {p:dans} la rue et il y a un marché {p:sur} la place.",
               "孩子们在街上玩，广场上有集市。",
-              "街道两侧围合用 dans；广场是开阔平面用 sur"
+              "欧洲法语街道常用 dans（魁北克亦常见 sur）；广场用 sur"
             ],
             [
               "J'ai vu ce reportage {p:à} la télévision et j'ai lu un article {p:sur} Internet.",
               "我在电视上看了这个报道，又在网上读了一篇文章。",
-              "电视固定 à la télévision；网络用 sur Internet"
+              "广电媒介用 à la télévision；网络常用 sur Internet（亦见 dans Internet）"
+            ],
+            [
+              "Mon père lit {p:dans} un journal assis {p:dans} son fauteuil, tandis que sa fille s'assoit {p:sur} une chaise.",
+              "我父亲坐在扶手椅里看报纸，而他女儿坐在一把椅子上。",
+              "书报与围合扶手椅用 dans，普通平面椅子用 sur"
+            ],
+            [
+              "Le tableau est accroché {p:sur} le mur, la neige fond {p:sur} le toit et son bureau est {p:au} troisième étage.",
+              "画挂在墙上，雪在屋顶上融化，他的办公室在三楼。",
+              "竖直墙面与顶面用 sur，楼层用 au … étage"
+            ],
+            [
+              "On te reconnaît {p:sur} la photo, le trajet s'affiche {p:sur} l'écran (ou {p:à} l'écran) et des travaux ralentissent la circulation {p:sur} le boulevard.",
+              "在照片上一眼就能认出你，路线显示在屏幕上，大道上的施工让交通变慢。",
+              "照片与 boulevard / route / autoroute / chemin 用 sur；屏幕 sur l'écran 与 à l'écran 并存"
+            ],
+            [
+              "Au Québec, on entend aussi {p:sur} la rue Sainte-Catherine et on consulte ce dossier {p:dans} Internet.",
+              "在魁北克，也能听到 sur la rue Sainte-Catherine，并会说在网上查阅这份档案。",
+              "sur la rue 与 dans Internet 均为 OQLF 认可的合法用法"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-place-a-dans-en",
+          "tier": "core",
+          "group": "核心空间与词类切换",
+          "h": "场所 à、dans 与无冠词 en 及成对搭配",
+          "text": "公共场所前，{p:à} 侧重常规功能或去向（à l'école、à la banque、à la bibliothèque），{p:dans} 强调身处建筑空间内部（dans le hall、dans la banque），而无冠词的 {p:en} 用于概括性的区域或状态场所（en ville、en classe、en prison、en banlieue）。几组高频名词随介词切换词义：{p:au} lit（卧床休息 / 生病）vs {p:dans} le lit（在被窝或床铺物理空间里）；{p:à} table（入座用餐）vs {p:sur} la table（在桌面上）；{p:à} la mer（去海边度假）vs {p:en} mer（海上航行，书面亦见 sur mer）vs {p:dans} la mer（在海水里，plonger 亦见 plonger à la mer）；{p:à} la montagne（去山区）与 {p:en} montagne（山地环境中活动）；{p:à} la plage（去海滩）vs {p:sur} la plage（在沙滩表面上）。另有一批高频自然与处所搭配：{p:au} soleil（在阳光下，强调置身阳光照耀下时亦见 sous le soleil）、{p:à} l'ombre（在阴凉处，实际树影中也可见 dans l'ombre）、{p:sous} la pluie（在雨中）、{p:à} l'étranger（在国外）、{p:à} la campagne（在乡下）。",
+          "formula": [
+            "场所对比：{p:à} l'école（功能去向）↔ {p:dans} l'école（建筑内）↔ {p:en} ville / en classe / en banlieue（无冠词）",
+            "成对辨义：{p:au} lit / {p:dans} le lit · {p:à} table / {p:sur} la table · {p:à} la mer / {p:en} mer / {p:dans} la mer · {p:à} / {p:sur} la plage",
+            "常见搭配：{p:au} soleil（亦见 sous le soleil）· {p:à} l'ombre（亦见 dans l'ombre）· {p:sous} la pluie · {p:à} l'étranger · {p:à} la campagne"
+          ],
+          "ex": [
+            [
+              "L'après-midi, Paul travaille {p:à} la bibliothèque ; quand il pleut, il attend ses amis {p:dans} le hall.",
+              "下午保罗在图书馆学习；下雨时他在大厅里等朋友。",
+              "常规活动场所用 à，强调建筑内部空间用 dans"
+            ],
+            [
+              "Mes collègues déjeunent {p:en} ville et les élèves restent {p:en} classe jusqu'à seize heures.",
+              "我同事们在城里吃午饭，学生们在教室里上课到十六点。",
+              "en ville、en classe 无冠词表概括场所"
+            ],
+            [
+              "À midi, toute la famille passe {p:à} table, tandis que les assiettes sont déjà {p:sur} la table ; son frère, grippé, reste {p:au} lit, bien au chaud {p:dans} son lit.",
+              "中午全家人入座吃饭，盘子早已摆在桌上；他哥哥感冒卧床，待在暖和的被窝里。",
+              "à table（入席）vs sur la table（桌面）；au lit（卧床）vs dans son lit（床铺内）"
+            ],
+            [
+              "En août, nous partons {p:à} la mer : les enfants nagent {p:dans} la mer, un voilier navigue {p:en} mer et nos voisins s'allongent {p:sur} la plage.",
+              "八月我们去海边：孩子们在海里游泳，一艘帆船在海上航行，邻居们躺在沙滩上。",
+              "à la mer（海边）、dans la mer（水中）、en mer（海上）、sur la plage（沙滩表面）"
+            ],
+            [
+              "En été, on préfère lire {p:à} l'ombre plutôt qu'{p:au} soleil, marcher {p:en} montagne ou voyager {p:à} l'étranger ; aujourd'hui, nous rentrons {p:sous} la pluie.",
+              "夏天大家宁可在阴凉处看书也不晒太阳，喜欢在山地徒步或出国旅行；今天我们冒雨回家。",
+              "à l'ombre、au soleil、en montagne、à l'étranger、sous la pluie 均为高频自然与处所搭配"
+            ],
+            [
+              "Cet été, mes cousins partent {p:à} la plage dès le matin, tandis que mon frère préfère la randonnée {p:en} montagne.",
+              "今年夏天，我表兄弟一大早就去海滩，而我哥哥更喜欢在山地徒步。",
+              "去海滩用 à la plage，在山地环境中活动用 en montagne"
             ]
           ]
         },
@@ -17536,21 +17608,43 @@
           "id": "lieu-transport-dans",
           "tier": "core",
           "group": "核心空间与词类切换",
-          "h": "人在封闭交通工具内用 dans（不用 sur）",
-          "text": "法语把火车、公共汽车、地铁、飞机等封闭交通工具看作人待在里面的立体车厢空间，带限定词时表示「在车 / 飞机上」用 {p:dans}（dans le train、dans le bus、dans ce bus、dans le métro、dans l'avion），不像英语说 on the train（sur le train 反而指爬到火车车顶表面上）。",
+          "h": "交通工具：dans、en、上下车与骑乘类",
+          "text": "封闭交通工具（火车、公交、地铁、飞机、汽车）区分两条线：带限定词强调身处车厢或机舱内部用 {p:dans}（dans le train、dans ce bus、dans le métro、dans l'avion）；无冠词概括出行方式用 {p:en}（en train、en bus、en voiture、en avion），不接冠词。上下封闭交通工具用 {p:monter dans}（monter dans le bus / le train）与 {p:descendre de}（descendre du train / de l'avion）。骑乘类交通工具传统推荐用 {p:à}（à vélo、à moto、à cheval），当代日常中 en vélo、en moto 亦广泛使用；船类按视角并存 en bateau（出行方式）、dans le bateau（船舱内部）与 sur le bateau（甲板 / 船上）。注意辨认：{p:sur} + 车辆名词既可指物体在车顶表面（de la neige sur le toit du wagon），也常表话题义「关于……」（un essai sur le train），读到能认并注意不与车厢处所义混淆。",
           "formula": [
-            "封闭交通工具内部（带限定词）→ {p:dans} le train / le bus / le métro / l'avion"
+            "封闭工具内部（带限定词）→ {p:dans} le train / le bus / le métro / l'avion；出行方式（无冠词）→ {p:en} train / bus / voiture",
+            "上下车：monter {p:dans} le train ↔ descendre {p:du} train / {p:de} l'avion",
+            "骑乘与船：推荐 {p:à} vélo / moto / cheval（亦见 en vélo）；{p:en} / {p:dans le} / {p:sur le} bateau"
           ],
           "ex": [
             [
-              "J'ai oublié mes lunettes {p:dans} le train et il y a beaucoup de monde {p:dans} le bus.",
-              "我把眼镜忘在火车上了，而且公交车里人很多。",
-              "车厢内部用 dans，不用 sur"
+              "J'ai oublié mes lunettes {p:dans} le train, mais demain je voyage {p:en} bus.",
+              "我把眼镜忘在火车上了，不过明天我坐公交出行。",
+              "带限定词车厢内用 dans le train，无冠词方式用 en bus"
             ],
             [
               "Les passagers attendent patiemment {p:dans} l'avion avant le décollage.",
               "乘客们起飞前在机舱里耐心等待。",
-              "机舱内部同样用 dans l'avion"
+              "机舱内部用 dans l'avion"
+            ],
+            [
+              "Les voyageurs montent {p:dans} le tramway à la station Nord et descendent {p:du} train à Lyon.",
+              "旅客们在北站上有轨电车，并在里昂下火车。",
+              "上封闭车辆用 monter dans，下车用 descendre de（du）"
+            ],
+            [
+              "Mon voisin va au travail {p:à} vélo (ou {p:en} vélo) ; cet été, nous traversons la baie {p:en} bateau et dînons {p:sur} le bateau.",
+              "我邻居骑自行车上班；今年夏天我们乘船横渡海湾并在船上吃晚饭。",
+              "骑乘传统推荐 à vélo（亦见 en vélo）；船类 en / sur / dans 并存"
+            ],
+            [
+              "Ce journaliste publie un essai {p:sur} le train à grande vitesse, tandis que la neige s'accumule {p:sur} le toit du wagon.",
+              "这位记者发表一篇关于高铁的随笔，此时雪正积在车厢顶上。",
+              "sur + 车辆可表话题义「关于」或字面「在车顶表面」，读到能认"
+            ],
+            [
+              "En ville, certains livreurs se déplacent {p:en} vélo ou {p:en} moto ; pendant l'orage, les passagers s'abritent {p:dans} le bateau.",
+              "在城里，有些配送员骑自行车或摩托车出行；暴风雨期间，乘客们躲在船舱里。",
+              "当代日常亦常见 en vélo / en moto；强调船舱内部用 dans le bateau"
             ]
           ]
         },
@@ -17558,22 +17652,38 @@
           "id": "lieu-sur-vs-au-dessus",
           "tier": "core",
           "group": "核心空间与词类切换",
-          "h": "接触表面 sur vs 上下方不接触 au-dessus de / au-dessous de",
-          "text": "中文的「上面 / 下面」在法语里严格区分是否接触：{p:sur}（以及 {p:sous}）表示紧贴表面或直接在下方；{p:au-dessus de}（在……上方）与 {p:au-dessous de}（在……下方）表示隔开一段距离、不接触表面，且 de 遇定冠词 le / les 须缩合为 du / des（au-dessus du lavabo、au-dessus des nuages、au-dessous du laboratoire）。",
+          "h": "sur / sous、上方下方与紧靠 contre",
+          "text": "静态放置贴着表面用 {p:sur}（sur la table），在下方用 {p:sous}（sous la table）。注意 {p:sur} 与 {p:sous} 并不以接触为排他条件：表示上空、跨越、笼罩或处于天空 / 树荫之下时，同样可用 sur 或 sous（un pont sur la Seine、les nuages sur la ville、marcher sous un ciel clair）。当需要明确强调「高出 / 低于某一基准且隔开不接触」（如海拔、温度基准、上下楼层或悬空位置）时，用 {p:au-dessus de}、{p:au-dessous de} 或 {p:en dessous de}，遇定冠词 le / les 缩合为 du / des（au-dessus du niveau de la mer、en dessous de zéro、au-dessus du lavabo）。紧靠或倚靠在竖直表面上用 {p:contre}（appuyer son vélo contre le mur），后直接接名词、不加 de。",
           "formula": [
-            "贴着表面：{p:sur} la table ↔ 上方不接触：{p:au-dessus de} la table（du / des）",
-            "下方不接触：{p:au-dessous de}（du / des）"
+            "静态接触：{p:sur} / {p:sous} la table（跨越 / 笼罩亦可用 {p:sur} la Seine / {p:sous} un ciel clair）",
+            "明确高出 / 低于且不接触：{p:au-dessus de} / {p:au-dessous de} / {p:en dessous de}（遇 le / les → du / des）",
+            "紧靠竖直面：{p:contre} + 名词（不加 de，如 contre le mur）"
           ],
           "ex": [
             [
               "Le serveur a posé deux verres {p:sur} la table, juste {p:au-dessous de} la lampe.",
               "服务员把两只杯子放在桌上，正好在吊灯正下方。",
-              "杯子贴桌面用 sur；在吊灯下方不接触用 au-dessous de"
+              "杯子贴桌面用 sur；明确位于吊灯正下方不接触用 au-dessous de"
             ],
             [
               "L'avion vole {p:au-dessus des} nuages et un miroir est accroché {p:au-dessus du} lavabo.",
               "飞机在云层上方飞行，洗手池上方挂着一面镜子。",
-              "悬空不接触用 au-dessus de，并与 les / le 缩合"
+              "高出并隔开不接触用 au-dessus de，并与 les / le 缩合"
+            ],
+            [
+              "Ce vieux pont en pierre passe {p:sur} la Seine et les randonneurs marchent {p:sous} un ciel clair.",
+              "这座老石桥横跨在塞纳河上，徒步者们在晴朗的天空下行走。",
+              "跨越、上空与笼罩语境中 sur / sous 也可不接触"
+            ],
+            [
+              "En janvier, la température descend souvent {p:en dessous de} zéro et le refuge se situe à deux mille mètres {p:au-dessus du} niveau de la mer.",
+              "一月份气温常降到零度以下，而木屋位于海拔两千米处。",
+              "温度和海拔基准须用 en dessous de / au-dessus du"
+            ],
+            [
+              "Léa appuie son vélo {p:contre} le mur de la cour.",
+              "莱娅把自行车靠在院墙上。",
+              "紧靠竖直表面用 contre，后不加 de"
             ]
           ]
         },
@@ -17581,11 +17691,12 @@
           "id": "lieu-adv-vs-prep",
           "tier": "core",
           "group": "核心空间与词类切换",
-          "h": "地点介词（接名词）vs 地点副词（单用不接名词）",
-          "text": "介词（dans、sur、sous）和带 de 的介词短语（près de、loin de、en haut de、en bas de、à l'intérieur de）后面必须接名词；如果省略名词单独收尾，要换成对应的地点副词（dedans、dehors、dessus、dessous、en haut、en bas、près、loin、devant、derrière），此外还有本身不接名词也不加 à 的地点副词 ici、là、là-bas、ailleurs（别处）、partout（到处）、quelque part（某处）。不要把副词直接拿来接名词（不说 *dessus le lit、*dedans la boîte）。",
+          "h": "地点介词（接名词）vs 地点副词（单用）",
+          "text": "介词（dans、sur、sous）和带 de 的介词短语（près de、loin de、en haut de、en bas de、à l'intérieur de）后面必须接名词；如果省略名词单独收尾，要换成对应的地点副词（dedans、dehors、dessus、dessous、en haut、en bas、près、loin、devant、derrière）。不要把副词直接拿来接名词（不说 *dessus le lit、*dedans la boîte）。还有一组本身不接名词、前面也不加 à 的地点副词：ici、là、là-bas、ailleurs（别处）、partout（到处）、quelque part（某处）。在复合时态中，这些地点副词常规放在过去分词之后（Nous avons déjeuné dehors、Je l'ai cherché partout，与 B1「副词」一致）。注意区分地点副词 {a:ailleurs}（在 / 去别处）与 {k:d'ailleurs}（作连接副词意为「此外、顺便一提」，作处所义表来源「从别处」）。",
           "formula": [
             "接名词用介词：{p:sur} le lit / {p:sous} le lit / {p:dans} la boîte / près {p:de} la gare",
-            "不接名词用副词：dessus / dessous / dedans / dehors / près / loin / ailleurs / partout / là-bas"
+            "单用地点副词（复合时态常放过去分词后）：dessus / dessous / dedans / dehors / près / loin / ici / là / là-bas / partout / quelque part",
+            "{a:ailleurs}（去 / 在别处，前不加 à）↔ {k:d'ailleurs}（此外；或来源「从别处」）"
           ],
           "ex": [
             [
@@ -17597,6 +17708,26 @@
               "Il fait trop chaud ici, allons {a:ailleurs} ; la gare n'est pas {a:loin}.",
               "这儿太热，我们去别处吧；火车站不远。",
               "ailleurs 前不加 à；loin 单独作表语不加 de"
+            ],
+            [
+              "Comme il faisait beau, nous avons déjeuné {a:dehors} et nous avons laissé les vélos {a:là-bas}.",
+              "因为天气很好，我们在外面吃了午饭，并把自行车停在了那边。",
+              "复合时态中地点副词 dehors、là-bas 放在过去分词之后"
+            ],
+            [
+              "J'ai cherché mon cahier {a:partout}, il doit être {a:quelque part} dans le salon.",
+              "我到处找了我的笔记本，它一定在客厅某处。",
+              "partout 与 quelque part 前不加 à"
+            ],
+            [
+              "Ce parc est trop bruyant, allons {a:ailleurs} ; {k:d'ailleurs}, il va bientôt fermer.",
+              "这个公园太吵，我们去别处吧；此外，它很快就要关门。",
+              "ailleurs 表地点「别处」，d'ailleurs 表衔接「此外」"
+            ],
+            [
+              "Ces artisans viennent {a:d'ailleurs} et apportent un savoir-faire original.",
+              "这些工匠来自别处，带来独特的手艺。",
+              "d'ailleurs 搭配 venir 等来源动词时表示处所来源「从别处」"
             ]
           ]
         },
@@ -17604,11 +17735,12 @@
           "id": "lieu-locutions-de",
           "tier": "advanced",
           "group": "位置短语、方向与否定",
-          "h": "带 de 的位置短语与缩合（对比不加 de 的 devant / derrière / chez）",
-          "text": "表示相对位置的复合介词短语大多以 {p:de} 结尾，后接阳性单数或复数定冠词时必须缩合为 du / des：en face de、à côté de、près de、loin de、au milieu de、au bord de、au coin de、au bout de、le long de、autour de。相反，简单介词 {p:devant}、{p:derrière}、{p:chez} 后直接接名词，不加 de（devant l'amphithéâtre，不说 *devant de）。",
+          "h": "带 de 的位置短语缩合与不加 de 的简单介词",
+          "text": "表示相对位置的复合介词短语大多以 {p:de} 结尾，后接名词不得漏 de，遇阳性单数或复数定冠词时必须缩合为 du / des（与「缩合冠词」一致）：en face de、à côté de、près de、loin de、au milieu de、au bord de、au coin de、au bout de、le long de、autour de。相反，简单介词 {p:devant}、{p:derrière}、{p:chez}、{p:contre} 后直接接名词，不加 de（devant l'amphithéâtre，不说 *devant de）。在关系从句中，当句子需要保留「在下面、在前面、在后面、在旁边」等具体方位关系时，必须保留方位介词并接复合关系代词（{p:sous} {c:lequel}、{p:derrière} {c:lequel}、{p:à côté} {c:duquel}，与 B2「复合关系代词」一致），不能笼统改用 où。",
           "formula": [
-            "带 de（遇 le / les → du / des）：à côté / en face / au bord / au coin / au bout / au milieu / le long / autour + {p:de}",
-            "不加 de：{p:devant} / {p:derrière} / {p:chez} + 名词"
+            "带 de（遇 le / les → du / des）：à côté / en face / près / loin / au bord / au coin / au bout / au milieu / le long / autour + {p:de}",
+            "不加 de：{p:devant} / {p:derrière} / {p:chez} / {p:contre} + 名词",
+            "具体方位关系从句：{p:sous} / {p:devant} / {p:derrière} + {c:lequel}（不可省作 où）"
           ],
           "ex": [
             [
@@ -17620,6 +17752,16 @@
               "Les étudiants attendent {p:devant} l'amphithéâtre, et la fontaine est {p:au milieu des} arbres.",
               "学生们在阶梯教室前等候，喷泉在树丛中央。",
               "devant 后不加 de；au milieu de + les → des"
+            ],
+            [
+              "On se promène {p:le long de} la rivière, puis on s'assoit {p:en face de} la mairie.",
+              "我们沿着河散步，然后坐在市政厅对面。",
+              "le long de 与 en face de 后均保留 de"
+            ],
+            [
+              "L'arbre {p:sous} {c:lequel} nous pique-niquons est vieux, et le banc {p:derrière} {c:lequel} joue le chien est neuf.",
+              "我们在下面野餐的那棵树很老，小狗在后面玩耍的长椅是新的。",
+              "保留 sous / derrière 等具体方位关系时须用「方位介词 + lequel」"
             ]
           ]
         },
@@ -17627,11 +17769,11 @@
           "id": "lieu-entre-parmi",
           "tier": "advanced",
           "group": "位置短语、方向与否定",
-          "h": "两者之间 entre vs 多者 / 集合之中 parmi",
-          "text": "{p:entre} 和 {p:parmi} 后均直接接名词、不加 de，但对象数量不同：{p:entre} 用于明确列出的两者之间（entre Paul et Marie、entre Lyon et Marseille）或有限的几个并列个体之间；{p:parmi} 用于三个以上的复数名词或表示人群、群体的单数集合名词之中（parmi les invités、parmi la foule）。",
+          "h": "entre 与 parmi 的数量与人称代词边界",
+          "text": "{p:entre} 和 {p:parmi} 后均直接接名词、不加 de，但语义与对象不同：{p:entre} 不仅限于两者，既用于明确列出的两者之间（entre Paul et Marie），也用于三个以上有限且彼此区分的个体之间（entre Paris, Lyon et Marseille、entre amis）；{p:parmi} 用于数量较多的复数名词或表示群体的单数集合名词之中（parmi les invités、parmi la foule、parmi le public），不用于明确列出的两个人之间。接人称代词时，二者后用复数重读代词（entre nous、entre eux、parmi nous、parmi elles），不接单个单数人称代词（涉及两个单数个体须并列为 entre toi et moi）。",
           "formula": [
-            "{p:entre} + A et B（两者之间，不加 de）",
-            "{p:parmi} + 复数名词 / 集合名词（多者之中，不加 de）"
+            "{p:entre} + 两者或有限明确并列个体 / 复数重读代词（不加 de：entre Paris, Lyon et Marseille、entre nous）",
+            "{p:parmi} + 复数名词 / 集合名词 / 复数重读代词（不加 de：parmi la foule、parmi eux）"
           ],
           "ex": [
             [
@@ -17640,9 +17782,19 @@
               "明确两人之间 → entre"
             ],
             [
+              "Le TGV assure une liaison rapide {p:entre} Paris, Lyon et Marseille.",
+              "高铁在巴黎、里昂和马赛之间提供快速连接。",
+              "entre 不限两者，可用于多个明确并列的城市"
+            ],
+            [
               "J'ai tout de suite repéré notre guide {p:parmi} la foule.",
               "我在人群中一眼就认出了我们的向导。",
-              "集合名词 la foule 之中 → parmi"
+              "单数集合名词 la foule 之中 → parmi"
+            ],
+            [
+              "Restons discrets {p:entre} nous : aucun candidat {p:parmi} eux ne connaît le sujet.",
+              "这件事我们之间保密：他们当中没有哪位考生知道题目。",
+              "entre 与 parmi 后均接复数重读代词"
             ]
           ]
         },
@@ -17650,22 +17802,132 @@
           "id": "lieu-direction-scope",
           "tier": "advanced",
           "group": "位置短语、方向与否定",
-          "h": "范围与方向介词（intérieur / hors de / au-delà / à travers / vers / jusqu'à）",
-          "text": "描述内外范围与行进路线时，区分带 de 与不带 de 的两组搭配：带 de（须按规缩合）的有 {p:à l'intérieur de} / {p:à l'extérieur de}、{p:hors de} / {p:en dehors de}（在……之外）、{p:au-delà de}（越过、超出）、{p:aux alentours de} / {p:dans les environs de}（在……附近）以及起点 {p:à partir de}；不带 de 的有 {p:à travers}（穿过）、{p:vers}（朝向）以及终点 {p:jusqu'à}（遇 le / les 缩合为 jusqu'au / jusqu'aux）。",
+          "h": "内外范围、周边与相对方位（au nord de）",
+          "text": "描述空间内外范围与周边时，以下复合短语均以 {p:de} 结尾并按规缩合为 du / des：{p:à l'intérieur de} / {p:à l'extérieur de}（在……内部 / 外部）、{p:hors de} / {p:en dehors de}（在……之外）、{p:au-delà de}（越过、超出）以及 {p:aux alentours de} / {p:dans les environs de}（在……附近）。表达东西南北方位时须区分内外：{p:au nord / sud / est / ouest de} 常规指在某地之外的北 / 南 / 东 / 西边（Lille est au nord de Paris）；{p:dans le nord / sud / est / ouest de} 指在某地境内的北部 / 南部 / 东部 / 西部（Lille est dans le nord de la France）。",
           "formula": [
-            "带 de（缩合 du / des）：à l'intérieur / extérieur / hors / en dehors / au-delà / aux alentours / à partir + {p:de}",
-            "不带 de：{p:à travers} + 名词 · {p:vers} + 名词 · {p:jusqu'à}（jusqu'au / jusqu'aux）"
+            "范围与周边（均带 de，缩合 du / des）：à l'intérieur / extérieur / hors / en dehors / au-delà / aux alentours / dans les environs + {p:de}",
+            "相对方位：{p:au nord de} X（在 X 以北，在 X 外部）↔ {p:dans le nord de} X（在 X 北部，在 X 境内）"
           ],
           "ex": [
-            [
-              "Le sentier passe {p:à travers} la forêt et continue {p:jusqu'aux} plages du sud.",
-              "小路穿过森林，一直通到南部的海滩。",
-              "à travers 不加 de；jusqu'à + les → jusqu'aux"
-            ],
             [
               "Ils habitent {p:en dehors de} la ville, {p:aux alentours de} Dijon.",
               "他们住在城外，在第戎附近。",
               "在……之外与在……附近均带 de"
+            ],
+            [
+              "Pour votre sécurité, restez {p:à l'intérieur du} bâtiment et {p:hors du} chantier.",
+              "出于安全考虑，请留在建筑内部并远离工地。",
+              "à l'intérieur de 与 hors de 遇 le 缩合为 du"
+            ],
+            [
+              "La zone protégée s'étend bien {p:au-delà de} la rivière.",
+              "保护区的范围远远超出这条河。",
+              "超出界限用 au-delà de"
+            ],
+            [
+              "Lille se situe {p:au nord de} Paris, mais {p:dans le nord de} la France.",
+              "里尔位于巴黎以北，同时位于法国北部境内。",
+              "在巴黎外部之北用 au nord de；在法国境内北部用 dans le nord de"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-route-direction",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "方向、起止、途经与距离介词",
+          "text": "描述行进路线、起止点与距离时，区分各介词是否带 de 与是否缩合：表示朝向用简单介词 {p:vers}（不加 de）或 {p:en direction de}（带 de 并缩合）；表示起止区间用 {p:de} … {p:à} …（de Paris à Marseille），明确计算起点用 {p:à partir de}（缩合 du / des）；表示终点「直到……」用 {p:jusqu'à}，遇 le / les 缩合为 {p:jusqu'au} / {p:jusqu'aux}（且 jusque 遇元音须省音，与「缩合冠词」一致）；表示途经某地或某通道用 {p:par}（passer par Lyon）；表示与某地相距多远用 {p:à} + 距离 / 时间 + {p:de}（à cinq minutes de la gare、à deux kilomètres du port）。",
+          "formula": [
+            "朝向：{p:vers} + 名词（无 de）· {p:en direction de}（du / des）",
+            "起止与途经：{p:de} … {p:à} … · {p:à partir de}（du / des）· {p:jusqu'à}（jusqu'au / jusqu'aux）· 途经 {p:par}",
+            "距离：{p:à} + 距离 / 时间 + {p:de}（à deux kilomètres du port）"
+          ],
+          "ex": [
+            [
+              "En fin d'après-midi, les randonneurs marchent {p:vers} la vallée, {p:en direction du} refuge.",
+              "傍晚时分，徒步者们朝山谷走去，方向对着山间木屋。",
+              "vers 不加 de；en direction de + le → du"
+            ],
+            [
+              "Le sentier est balisé {p:à partir du} lac et continue {p:jusqu'aux} plages du sud.",
+              "这条小径从湖边起设有路标，一直延伸到南部的海滩。",
+              "起点 à partir du，终点 jusqu'à + les → jusqu'aux"
+            ],
+            [
+              "Ce train direct va {p:de} Paris {p:à} Marseille en passant {p:par} Lyon.",
+              "这趟直达列车从巴黎开往马赛，途经里昂。",
+              "起止区间 de … à …，途经用 par"
+            ],
+            [
+              "La bibliothèque se trouve {p:à} cinq minutes {p:de} la gare et {p:à} deux kilomètres {p:du} port.",
+              "图书馆离火车站五分钟路程，离港口两公里。",
+              "距离表达用 à + 时间/距离 + de（du）"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-au-travers-de",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "à travers 与书面 au travers de",
+          "text": "日常和书面通用的「穿过、透过」是 {p:à travers} + 名词，后面直接接名词、不加 de（à travers la forêt、à travers la fenêtre，不说 *à travers de）。较书面的变体 {p:au travers de} 则必须带 de 并按规缩合（au travers de la fenêtre、au travers des nuages），常暗含穿过某种阻碍或缝隙，这类书面形式读到能认即可。",
+          "formula": [
+            "通用：{p:à travers} + 名词（无 de）↔ 书面辨认：{p:au travers de} + 名词（必带 de，du / des）"
+          ],
+          "ex": [
+            [
+              "Elle regarde la pluie tomber {p:à travers} la fenêtre.",
+              "她透过窗户看着雨落下来。",
+              "à travers 后不加 de"
+            ],
+            [
+              "Le sentier passe {p:à travers} la forêt avant de rejoindre la route.",
+              "小路穿过森林后接上公路。",
+              "通用穿过某地用 à travers + 名词"
+            ],
+            [
+              "Un rayon de soleil perce {p:au travers des} nuages épais.",
+              "一束阳光穿透厚重的云层。",
+              "书面 au travers de 必须带 de 并与 les 缩合，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-maison-chez",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "à la / dans la maison 与 chez",
+          "text": "{p:à} la maison 表示日常概念的「在家、回家」（接近 chez moi / chez nous）；{p:dans} la maison 则强调具体的物理空间「在房屋内部」（常与室外或花园相对）。去某人家里、某职业从业者处或某品牌 / 机构处，用 {p:chez} + 人名 / 重读代词 / 职业 / 机构名（chez mes parents、chez toi、chez le boulanger、chez le médecin、chez Renault），不用 à 直接接人；且「chez + 人」整体表示地点时，可用代词 y 代替（与 A2「y 和 en」一致）。chez 还可与来源、终点、途经介词构成复合介词：{p:de chez}（从某人家 / 处出来）、{p:jusque chez}（一直到某人家）、{p:par chez}（经过某人家 / 一带）。此外，{p:chez} 另有引申用法，表示「在某作家作品中」或「在某一群体身上」（chez Balzac、chez les adolescents），读到能认。",
+          "formula": [
+            "{p:à} la maison（在家）↔ {p:dans} la maison（在屋子里面，相对室外）",
+            "{p:chez} + 人 / 重读代词 / 职业 / 机构（整体作地点可换 y）；复合：{p:de chez} / {p:jusque chez} / {p:par chez}",
+            "引申辨认：{p:chez} Balzac（在巴尔扎克作品中）· {p:chez} les jeunes（在年轻人中）"
+          ],
+          "ex": [
+            [
+              "Aujourd'hui, je travaille {p:à} la maison, mais il fait frais {p:dans} la maison quand il fait chaud dehors.",
+              "今天我在家办公，而外面很热时屋子里面依然很凉快。",
+              "在家办公用 à la maison；与室外对比强调屋内空间用 dans la maison"
+            ],
+            [
+              "Demain, je dîne {p:chez} mes parents, puis je passe {p:chez} le boulanger et {p:chez} Renault.",
+              "明天我去父母家吃晚饭，再去面包师那儿和雷诺门店一趟。",
+              "chez 后可接人、职业或机构品牌名"
+            ],
+            [
+              "Tu vas souvent {p:chez} ta tante ? — Oui, j'{c:y} passe tous les dimanches.",
+              "你常去你姑妈家吗？——是的，我每个周日都去那儿。",
+              "chez + 人整体作地点，可用 y 替代"
+            ],
+            [
+              "Elle sort {p:de chez} le médecin et m'accompagne {p:jusque chez} moi ; parfois, elle passe {p:par chez} nos voisins.",
+              "她从医生那儿出来并陪我一直走到我家；有时她会经过我们邻居那一带。",
+              "复合介词 de chez、jusque chez、par chez"
+            ],
+            [
+              "{p:Chez} Balzac, la description des lieux compte beaucoup, et ce goût se retrouve {p:chez} de nombreux lecteurs.",
+              "在巴尔扎克的作品中，场景描写分量很重，而且这种趣味在许多读者身上也能见到。",
+              "chez 表作品或群体引申义，读到能认"
             ]
           ]
         },
@@ -17673,10 +17935,11 @@
           "id": "lieu-nulle-part",
           "tier": "advanced",
           "group": "位置短语、方向与否定",
-          "h": "否定地点副词 ne … nulle part（不加 pas，复合时态放分词后）",
-          "text": "与 quelque part（某处）相对的否定表达是 {k:ne} … {k:nulle part}（哪儿也不 / 哪儿都没；与 B1「泛指词」及 B2「否定的细微差别」一致）。三处要点：nulle part 本身含否定，不再加 pas；part 是阴性名词，须写作 nulle（不写 nul）；前面不加介词 à；在复合时态中与 personne 一样放在过去分词之后（Je ne l'ai trouvé nulle part、Nous ne sommes allés nulle part）。",
+          "h": "否定地点副词 ne … nulle part",
+          "text": "与 quelque part（某处）相对的否定表达是 {k:ne} … {k:nulle part}（哪儿也不 / 哪儿都没；与 B1「泛指词」及 B2「否定的细微差别」一致）。构成要点：nulle part 本身含否定，不再加 pas；part 是阴性名词，须写作 nulle（不写 nul）；前面不加介词 à；与不定式连用时放在不定式后（je ne veux sortir nulle part），也可单独作省略答语（— Tu vas où ? — Nulle part.）。在复合时态中，常规推荐把 nulle part 放在过去分词之后（Je ne l'ai trouvé nulle part、Nous ne sommes allés nulle part）。书面语或正式报告中，当过去分词后紧接较长补语时，偶尔可见 nulle part 插在助动词与分词之间，这类书面语序读到能认即可；短句插入式学者意见不一，不作主动推广，也不作必错项判罚。",
           "formula": [
-            "主语 + {k:ne} + 助动词 + 过去分词 + {k:nulle part}（不加 pas，前不加 à）"
+            "否定构成：{k:ne} … {k:nulle part}（不加 pas，阴性 nulle，前不加 à；省略答语：Nulle part.）",
+            "复合时态常规推荐：主语 + {k:ne} + 助动词 + 过去分词 + {k:nulle part}（不定式置于不定式后）"
           ],
           "ex": [
             [
@@ -17687,7 +17950,17 @@
             [
               "Comme il a plu, nous {k:ne} sommes allés {k:nulle part}.",
               "因为下雨，我们哪儿也没去。",
-              "复合过去时里 nulle part 放在过去分词 allés 之后"
+              "复合过去时里常规把 nulle part 放在过去分词 allés 之后"
+            ],
+            [
+              "Ce soir, je {k:ne} veux sortir {k:nulle part}. — Tu vas où ? — {k:Nulle part}.",
+              "今晚我哪儿都不想出门。——你去哪儿？——哪儿也不去。",
+              "不定式结构放不定式后，省略答语可单用 Nulle part"
+            ],
+            [
+              "Dans ce rapport, les enquêteurs {k:n'}ont {k:nulle part} mentionné l'origine exacte du retard.",
+              "在这份报告中，调查人员在任何地方都未提及延误的确切原因。",
+              "书面语带较长后置补语时偶尔可见插入式，读到能认"
             ]
           ]
         },
@@ -17695,66 +17968,66 @@
           "id": "lieu-street-media-nuances",
           "tier": "detail",
           "group": "地点表达微差",
-          "h": "道路与平面媒介介词微差（avenue vs boulevard / route，photo / écran）",
-          "text": "核心层讲过街道与广场，其他道路名称也按围合感与开阔感区分：两侧楼宇围合的林荫大街常用 {p:dans}（dans l'avenue），较宽敞开放的环城大道和公路常用 {p:sur}（sur le boulevard、sur la route、sur l'autoroute）；照片、地图等平面图像与屏幕界面上的内容用 {p:sur}（sur la photo、sur la carte、sur l'écran）。",
+          "h": "道路地址零介词、朝向 sur 与网络变体",
+          "text": "除了常规街道与公路表达，道路与媒介还有三处细微偏好与辨认项：林荫大道 avenue 搭配 {p:dans} 或 {p:sur} 均成立（欧洲日常多用 dans l'avenue 更自然，魁北克亦常见 sur l'avenue）；报出带具体路名的住址或施工位置时，法语也常省略介词与冠词（J'habite 18, avenue Pasteur、des travaux boulevard Voltaire）。表示窗户、阳台或建筑「朝向、面对……」时用 {p:sur}（donner sur le jardin、une vue sur la cour），读到能认。网络表达中，规范指南（OQLF）除高频的 sur Internet / sur le Web 外，亦认可 {p:dans} Internet / {p:dans} le Web / {p:dans} le site Web 以避免与「关于网络」混淆，读到能认。",
           "formula": [
-            "{p:dans} l'avenue ↔ {p:sur} le boulevard / la route / l'autoroute",
-            "{p:sur} la photo / la carte / l'écran"
+            "avenue：{p:dans} / {p:sur} 皆可；具体路名地址可零介词（J'habite 18, avenue Pasteur）",
+            "朝向辨认：donner {p:sur} le jardin · vue {p:sur} la cour；网络辨认：{p:dans} le site Web / {p:dans} Internet"
           ],
           "ex": [
             [
-              "Le café se trouve {p:dans} l'avenue Foch, juste après le feu {p:sur} le boulevard.",
-              "咖啡馆在福煦大街上，就在环城大道的红绿灯过去一点。",
-              "avenue 常用 dans；boulevard 用 sur"
+              "Le café se trouve {p:dans} l'avenue Foch, et sa sœur habite 18, avenue Pasteur.",
+              "咖啡馆在福煦大街上，她妹妹住在巴斯德大街 18 号。",
+              "avenue 可用 dans（或 sur）；具体地址可零介词"
             ],
             [
-              "On te reconnaît tout de suite {p:sur} la photo et le message s'affiche {p:sur} l'écran.",
-              "在照片上一眼就能认出你，消息也显示在屏幕上。",
-              "平面图像与屏幕用 sur"
+              "Notre balcon donne {p:sur} le jardin intérieur, loin du bruit.",
+              "我们的阳台朝向内院花园，远离喧嚣。",
+              "朝向义 donner sur，读到能认"
+            ],
+            [
+              "On trouve cette fiche pratique {p:dans} le site Web de la mairie comme {p:sur} le Web.",
+              "在市政府网站内或网上都能找到这份实用指南。",
+              "dans le site Web / dans Internet 为 OQLF 认可变体，读到能认"
             ]
           ]
         },
         {
-          "id": "lieu-maison-chez",
+          "id": "lieu-adv-compounds-detail",
           "tier": "detail",
           "group": "地点表达微差",
-          "h": "à la maison（「在家」）vs dans la maison（「在房子里面」）",
-          "text": "{p:à} la maison 表示日常概念的「在家、在自己家里」，意思接近 chez moi / chez nous，强调归属与日常居所；{p:dans} la maison 则强调具体的物理空间「在房屋内部」（与花园或室外相对）。同样地，去某人家里直接用 {p:chez} + 人或重读代词（chez mes parents、chez toi），不用 à + 人。",
+          "h": "là- / ci- 与介词 + dessus 组合",
+          "text": "阅读与日常对话中常出现几类复合副词与介词组合，读到能认即可：第一类是以 {a:là-} 与书面 {a:ci-} 构成的复合地点副词（là-dedans 在那里面、là-dessus 在那上面 / 关于那事、là-dessous 在那下面、là-haut 在高处 / 楼上；书面公文中的 ci-dessus 如上所述、ci-dessous 如下所示）。公文另常见 {a:ci-joint}（「随函附上」），它并非单纯的地点副词：位于名词之后作形容词时须随性数配合（les pièces ci-jointes、la lettre ci-jointe），置于句首或无冠词名词前作副词时保持不变（Ci-joint les pièces、ci-joint copie de la lettre）。第二类是介词与 dessus / dessous / dedans / dehors 组合构成的复合介词或书面副词：{p:par-dessus}（翻过、越过上方）、{p:par-dessous}（从下方穿过）、{p:de dessus} / {p:de dessous}（从上方 / 下方移开）以及书面副词 {a:au-dedans} / {a:au-dehors}（在内部 / 外部）。",
           "formula": [
-            "{p:à} la maison（在家 ≈ chez soi）↔ {p:dans} la maison（在房屋内部，相对室外）"
+            "复合地点副词（读到能认）：{a:là-dedans} / {a:là-dessus} / {a:là-dessous} / {a:là-haut} · 书面 {a:ci-dessus} / {a:ci-dessous}",
+            "公文 {a:ci-joint}（读到能认）：名词后配合（les pièces ci-jointes）；句首或无冠词名词前不变（Ci-joint les pièces）",
+            "介词组合（读到能认）：{p:par-dessus} / {p:par-dessous} / {p:de dessus} / {p:de dessous} + 名词 · {a:au-dedans} / {a:au-dehors}"
           ],
           "ex": [
             [
-              "Aujourd'hui je travaille {p:à} la maison, et demain je dîne {p:chez} mes parents.",
-              "今天我在家办公，明天我去父母家吃晚饭。",
-              "泛指在家用 à la maison；某人家用 chez"
+              "Ne laisse pas tes clés {a:là-dedans} ; tu trouveras l'adresse exacte {a:ci-dessous}.",
+              "别把钥匙留在那里面；你会在下文看到确切地址。",
+              "là-dedans 与书面 ci-dessous，读到能认"
             ],
             [
-              "Il fait frais {p:dans} la maison même quand le soleil tape fort dehors.",
-              "哪怕外面烈日当头，屋子里面依然很凉快。",
-              "与室外对比、强调建筑内部空间 → dans la maison"
-            ]
-          ]
-        },
-        {
-          "id": "lieu-au-travers-de",
-          "tier": "detail",
-          "group": "地点表达微差",
-          "h": "à travers（不加 de）vs 书面 au travers de（加 de）",
-          "text": "日常和书面通用的「穿过、透过」是 {p:à travers} + 名词，后面直接接名词、不加 de（à travers la forêt、à travers la fenêtre，不说 *à travers de）。较书面的变体 {p:au travers de} 则必须带 de（au travers de la fenêtre、au travers des nuages），常暗含穿过某种阻碍或缝隙。",
-          "formula": [
-            "通用：{p:à travers} + 名词（无 de）↔ 书面：{p:au travers de} + 名词（必带 de）"
-          ],
-          "ex": [
-            [
-              "Elle regarde la pluie tomber {p:à travers} la fenêtre.",
-              "她透过窗户看着雨落下来。",
-              "à travers 后不加 de"
+              "Pose ce paquet {a:là-dessus} et glisse les cartons {a:là-dessous} ; on entend du bruit {a:là-haut}, comme indiqué {a:ci-dessus}.",
+              "把这个包裹放在那上面，把纸箱塞到那下面；高处传来声响，如上文所述。",
+              "là-dessus / là-dessous / là-haut 与书面 ci-dessus 均为复合地点副词，读到能认"
             ],
             [
-              "Un rayon de soleil perce {p:au travers des} nuages épais.",
-              "一束阳光穿透厚重的云层。",
-              "书面 au travers de 必须带 de 并与 les 缩合"
+              "Veuillez consulter les pièces {a:ci-jointes} ; {a:ci-joint} copie du contrat signé.",
+              "请查阅随函附上的材料；兹附已签署合同的副本。",
+              "公文 ci-joint 位于名词后作形容词须配合，置于句首或无冠词名词前作副词不变，读到能认"
+            ],
+            [
+              "Le chat saute {p:par-dessus} le muret et un courant d'air passe {p:par-dessous} la porte.",
+              "猫跳过矮墙，一股穿堂风从门底吹进来。",
+              "par-dessus 与 par-dessous 后可接名词，读到能认"
+            ],
+            [
+              "Le technicien retire la poussière {p:de dessus} l'étagère et {p:de dessous} l'armoire ; le calme règne {a:au-dedans} comme {a:au-dehors}.",
+              "技术员清掉架子上方和柜子底下的灰尘；屋里屋外一片宁静。",
+              "de dessus / de dessous + 名词与书面副词 au-dedans / au-dehors，读到能认"
             ]
           ]
         }
@@ -17778,7 +18051,7 @@
             [
               "{p:sur}",
               "dessus",
-              "在上面（接触）"
+              "在上面（静态放置常接触；跨越 / 笼罩可不接触）"
             ],
             [
               "{p:sous}",
@@ -17788,7 +18061,7 @@
             [
               "{p:au-dessus de} / {p:au-dessous de}",
               "au-dessus / au-dessous",
-              "在上方 / 下方（不接触）"
+              "在上方 / 下方（明确隔开不接触）"
             ],
             [
               "{p:devant} / {p:derrière}",
@@ -17818,6 +18091,42 @@
           ]
         },
         {
+          "title": "常见场所与自然环境成对搭配",
+          "tag": "lieu-place-a-dans-en",
+          "headers": [
+            "名词",
+            "功能 / 概括搭配",
+            "物理空间 / 表面对照"
+          ],
+          "rows": [
+            [
+              "lit（床）",
+              "{p:au} lit（卧床休息 / 生病）",
+              "{p:dans} le lit（在被窝 / 床铺内）"
+            ],
+            [
+              "table（桌）",
+              "{p:à} table（入座用餐）",
+              "{p:sur} la table（放在桌面上）"
+            ],
+            [
+              "mer（海）",
+              "{p:à} la mer（海边度假）/ {p:en} mer（海上航行）",
+              "{p:dans} la mer（在海水里）"
+            ],
+            [
+              "plage / montagne",
+              "{p:à} la plage / {p:à} la montagne（去海滩 / 山区）",
+              "{p:sur} la plage（沙滩上）/ {p:en} montagne（山地活动）"
+            ],
+            [
+              "天气与处所",
+              "{p:au} soleil · {p:à} l'ombre · {p:sous} la pluie",
+              "{p:à} l'étranger · {p:en} ville · {p:en} banlieue"
+            ]
+          ]
+        },
+        {
           "title": "常见复合位置短语缩合速查",
           "tag": "lieu-locutions-de",
           "headers": [
@@ -17840,26 +18149,27 @@
               "au-dessus de / au-dessous de / hors de / à l'intérieur de",
               "du / des",
               "au-dessus {p:des} nuages、hors {p:du} chantier"
-            ],
-            [
-              "jusqu'à（以 à 结尾）",
-              "jusqu'au / jusqu'aux",
-              "jusqu'{p:au} feu、jusqu'{p:aux} plages"
             ]
           ]
         }
       ],
       "pitfalls": [
         {
-          "wrong": "J'ai lu un roman sur le train.",
-          "right": "J'ai lu un roman {p:dans} le train.",
-          "why": "受英语 on the train 影响用了 sur。法语把人在火车、公交车车厢里看作在封闭空间内部，用 dans。",
+          "wrong": "Pendant ses vacances, elle lit un livre dans le soleil.",
+          "right": "Pendant ses vacances, elle lit un livre {p:au} soleil.",
+          "why": "按「在阳光里」直译用了 dans le soleil。法语表示「在阳光下」日常常用 au soleil（强调置身阳光照耀下时 sous le soleil 也成立；反义常用 à l'ombre，雨中用 sous la pluie）。",
+          "tag": "lieu-place-a-dans-en"
+        },
+        {
+          "wrong": "Il y a trop de monde sur le métro aux heures de pointe.",
+          "right": "Il y a trop de monde {p:dans} le métro aux heures de pointe.",
+          "why": "受英语 on the subway 影响用了 sur。人在地铁、火车、公交车等封闭交通工具车厢内，带限定词时用 dans（无冠词表方式用 en）。",
           "tag": "lieu-transport-dans"
         },
         {
-          "wrong": "La lampe pend sur la table.",
-          "right": "La lampe pend {p:au-dessus de} la table.",
-          "why": "中文「桌子上」和「桌子上方」容易混。sur 表示紧贴表面接触；吊灯悬在上方不接触用 au-dessus de。",
+          "wrong": "Ce village est situé à mille mètres sur le niveau de la mer.",
+          "right": "Ce village est situé à mille mètres {p:au-dessus du} niveau de la mer.",
+          "why": "按中文「在海平面上」用了 sur。表示高出海拔或温度等基准刻度且不接触时，须用 au-dessus de（遇 le 缩合为 au-dessus du）。",
           "tag": "lieu-sur-vs-au-dessus"
         },
         {
@@ -17871,33 +18181,45 @@
         {
           "wrong": "Les étudiants attendent devant de l'amphithéâtre.",
           "right": "Les étudiants attendent {p:devant} l'amphithéâtre.",
-          "why": "按 à côté de、en face de 类推多加了 de。devant、derrière、entre、parmi、vers 都是简单介词，直接接名词不加 de。",
+          "why": "按 à côté de、en face de 类推多加了 de。devant、derrière、chez、entre、parmi、vers 都是简单介词，直接接名词不加 de。",
           "tag": "lieu-locutions-de"
         },
         {
-          "wrong": "Je ne l'ai nulle part trouvé.",
-          "right": "Je {k:ne} l'ai trouvé {k:nulle part}.",
-          "why": "把 nulle part 放在了助动词和分词之间。复合时态里 nulle part 与 personne 一样放在过去分词之后，且不加 pas。",
-          "tag": "lieu-nulle-part"
+          "wrong": "Elle est assise parmi Paul et Marie.",
+          "right": "Elle est assise {p:entre} Paul et Marie.",
+          "why": "把「在……之间」和「在人群之中」混为一谈。明确列出的两个人之间用 entre，复数多者或集合名词之中才用 parmi。",
+          "tag": "lieu-entre-parmi"
         },
         {
           "wrong": "Elle regarde la pluie à travers de la fenêtre.",
           "right": "Elle regarde la pluie {p:à travers} la fenêtre.",
           "why": "混淆了 à travers 和书面变体 au travers de。à travers 后不加 de；要带 de 须写作 au travers de。",
           "tag": "lieu-au-travers-de"
+        },
+        {
+          "wrong": "Demain matin, je dois aller au dentiste.",
+          "right": "Demain matin, je dois aller {p:chez} le dentiste.",
+          "why": "按「去诊所 / 去某处」直译用了 au。法语去某人家或某职业从业者处（医生、牙医、理发师等）须用 chez + 人或职业名词。",
+          "tag": "lieu-maison-chez"
+        },
+        {
+          "wrong": "Je ne l'ai pas trouvé nulle part.",
+          "right": "Je {k:ne} l'ai trouvé {k:nulle part}.",
+          "why": "习惯性在否定句里加了 pas。nulle part 与 ne 搭配已构成完整否定，不能再加 pas。",
+          "tag": "lieu-nulle-part"
         }
       ],
       "pairs": [
         {
           "a": "Le marché a lieu dans la rue.",
           "b": "Le marché a lieu sur la place.",
-          "d": "街道两侧有建筑围合，用 dans la rue；广场是开阔平面，用 sur la place",
+          "d": "街道欧洲常用 dans la rue（魁北克亦见 sur la rue）；广场是开阔平面，用 sur la place",
           "tag": "lieu-dans-sur-a"
         },
         {
           "a": "Le numéro est sur la porte.",
           "b": "Le numéro est au-dessus de la porte.",
-          "d": "sur 表示紧贴门面接触；au-dessus de 表示悬在门框上方不接触",
+          "d": "sur 表示贴在门面上；au-dessus de 表示高出门框、与门面隔开",
           "tag": "lieu-sur-vs-au-dessus"
         },
         {
@@ -17909,7 +18231,7 @@
         {
           "a": "Je l'ai vu quelque part.",
           "b": "Je ne l'ai vu nulle part.",
-          "d": "肯定句表「在某处」用 quelque part；否定句表「哪儿都没」用 ne … nulle part（不加 pas，放分词 vu 后）",
+          "d": "肯定句表「在某处」用 quelque part；否定句表「哪儿都没」用 ne … nulle part（不加 pas，常规放分词 vu 后）",
           "tag": "lieu-nulle-part"
         }
       ],
@@ -17929,11 +18251,11 @@
         { "match": "J'ai vu ce reportage à la télévision.", "g": "lieu-dans-sur-a" },
         { "match": "J'ai lu cette enquête passionnante dans un journal régional.", "g": "lieu-dans-sur-a" },
         { "match": "Les auditeurs ont entendu cette nouvelle ce matin à la radio.", "g": "lieu-dans-sur-a" },
-        { "match": "Depuis sa retraite, mon oncle vit à la campagne, loin du bruit.", "g": "lieu-dans-sur-a" },
+        { "match": "Depuis sa retraite, mon oncle vit à la campagne, loin du bruit.", "g": "lieu-place-a-dans-en" },
         { "match": "Tu trouveras facilement les horaires des musées sur Internet.", "g": "lieu-dans-sur-a" },
         { "match": "Le soir, mon père aime lire dans son grand fauteuil en velours.", "g": "lieu-dans-sur-a" },
         { "match": "Nadia s'est assise dans une chaise en bois près de la fenêtre.", "g": "lieu-dans-sur-a" },
-        { "match": "Chaque hiver, cette famille passe deux semaines à la montagne pour skier.", "g": "lieu-dans-sur-a" },
+        { "match": "Chaque hiver, cette famille passe deux semaines à la montagne pour skier.", "g": "lieu-place-a-dans-en" },
         { "match": "On se promène le long de la rivière.", "g": "lieu-locutions-de" },
         { "match": "Il s'est assis entre Paul et Marie.", "g": "lieu-entre-parmi" },
         { "match": "La pharmacie se trouve au coin de la rue.", "g": "lieu-locutions-de" },
@@ -17947,15 +18269,15 @@
         { "match": "Ce village isolé se situe loin des grandes routes, à plus de trente kilomètres.", "g": "lieu-locutions-de" },
         { "match": "Les étudiants attendent leur professeur devant de l'amphithéâtre.", "g": "lieu-locutions-de" },
         { "match": "Cette petite boulangerie se trouve juste à côté du théâtre.", "g": "lieu-locutions-de" },
-        { "match": "Le sentier passe à travers la forêt.", "g": "lieu-direction-scope" },
-        { "match": "Pour aller à la gare, continuez tout droit jusqu'au feu.", "g": "lieu-direction-scope" },
-        { "match": "En fin d'après-midi, les randonneurs se dirigent vers la vallée.", "g": "lieu-direction-scope" },
+        { "match": "Le sentier passe à travers la forêt.", "g": "lieu-au-travers-de" },
+        { "match": "Pour aller à la gare, continuez tout droit jusqu'au feu.", "g": "lieu-route-direction" },
+        { "match": "En fin d'après-midi, les randonneurs se dirigent vers la vallée.", "g": "lieu-route-direction" },
         { "match": "Pour profiter du calme, nos voisins ont choisi de vivre en dehors de la ville.", "g": "lieu-direction-scope" },
         { "match": "Nous avons loué un gîte aux alentours de Dijon pour le week-end.", "g": "lieu-direction-scope" },
-        { "match": "Sur ce sentier balisé, les distances sont calculées à partir du refuge, point de départ de l'itinéraire.", "g": "lieu-direction-scope", "tier": "detail" },
+        { "match": "Sur ce sentier balisé, les distances sont calculées à partir du refuge, point de départ de l'itinéraire.", "g": "lieu-route-direction" },
         { "match": "Pour des raisons de sécurité, les visiteurs doivent rester hors du chantier.", "g": "lieu-direction-scope" },
-        { "match": "La zone protégée s'étend bien au-delà de la rivière.", "g": "lieu-direction-scope", "tier": "detail", "z": "保护区的范围远远超出这条河。" },
-        { "match": "Cette piste cyclable continue jusqu'aux plages du sud.", "g": "lieu-direction-scope" },
+        { "match": "La zone protégée s'étend bien au-delà de la rivière.", "g": "lieu-direction-scope", "z": "保护区的范围远远超出这条河。" },
+        { "match": "Cette piste cyclable continue jusqu'aux plages du sud.", "g": "lieu-route-direction" },
         { "match": "Elle regarde la pluie tomber à travers de la fenêtre.", "g": "lieu-au-travers-de" },
         { "match": "Les photos au flash sont interdites à l'intérieur le musée.", "g": "lieu-direction-scope" },
         { "match": "Des tables ont été installées à l'extérieur du café dès les beaux jours.", "g": "lieu-direction-scope" },
@@ -17976,15 +18298,15 @@
         { "match": "Les contrôleurs vérifient les titres de transport des voyageurs dans le métro.", "g": "lieu-transport-dans" },
         { "match": "J'aime lire un roman dans le train quand je rentre chez mes parents.", "g": "lieu-transport-dans" },
         { "match": "Hier matin, j'ai rencontré un ancien camarade de lycée sur le bus.", "g": "lieu-transport-dans" },
-        { "match": "Nous avons discuté pendant tout le voyage sur le train de Paris à Nantes.", "g": "lieu-transport-dans" },
+        { "match": "Nous avons dormi pendant tout le voyage sur le train de nuit entre Paris et Nice.", "g": "lieu-transport-dans" },
         { "match": "Les passagers attendent patiemment dans l'avion avant le décollage.", "g": "lieu-transport-dans" },
         { "match": "L'avion vole au-dessus des nuages.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "Un grand miroir rond est accroché au mur, juste au-dessus du lavabo.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "Les mouettes tournent lentement au-dessus du port.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "Le serveur a posé deux verres d'eau fraîche sur la table.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "La lampe suspendue éclaire bien parce qu'elle se trouve juste au-dessus de la table.", "g": "lieu-sur-vs-au-dessus" },
-        { "match": "Dans le salon, un grand lustre en verre pend sur la table basse.", "g": "lieu-sur-vs-au-dessus" },
-        { "match": "Pose simplement la lettre au-dessus de mon bureau, je la lirai ce soir.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Ce refuge de montagne se trouve à deux mille mètres sur le niveau de la mer.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Étalez un peu de beurre au-dessus de cette tartine encore chaude.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "Un panneau lumineux est fixé au-dessus de l'entrée principale du cinéma.", "g": "lieu-sur-vs-au-dessus" },
         { "match": "Le chat n'est pas sur le lit, il est dessous.", "g": "lieu-adv-vs-prep" },
         { "match": "— Tu as posé les dossiers sur l'étagère ? — Oui, je les ai laissés dessus.", "g": "lieu-adv-vs-prep" },
@@ -18001,11 +18323,94 @@
         { "match": "Comme il a plu tout le week-end, nous ne sommes allés nulle part.", "g": "lieu-nulle-part" },
         { "match": "Elle cherche un exemplaire d'occasion de ce roman, mais elle n'en a trouvé nulle part.", "g": "lieu-nulle-part" },
         { "match": "Dimanche dernier, Karim était malade : il n'est allé nulle part.", "g": "lieu-nulle-part" },
-        { "match": "Cet ancien voisin a quitté le quartier il y a deux ans et je ne l'ai nulle part revu.", "g": "lieu-nulle-part" },
+        { "match": "Cet ancien voisin a quitté le quartier il y a deux ans et je ne l'ai revu nul part.", "g": "lieu-nulle-part" },
         { "match": "Cette pièce détachée est introuvable : je ne l'ai pas trouvée nulle part.", "g": "lieu-nulle-part" },
         { "match": "Après vingt-deux heures, nous avons cherché un restaurant ouvert, mais nous n'en avons trouvé nulle part.", "g": "lieu-nulle-part" },
         { "match": "Hier, il est allé quelque part.", "g": "lieu-nulle-part" },
-        { "match": "Je l'ai croisé quelque part.", "g": "lieu-nulle-part" }
+        { "match": "Je l'ai croisé quelque part.", "g": "lieu-nulle-part" },
+        { "match": "Un vieux portrait de famille est accroché sur le mur du salon.", "g": "lieu-dans-sur-a" },
+        { "match": "Après la tempête, deux tuiles ont glissé sur le toit de la grange.", "g": "lieu-dans-sur-a" },
+        { "match": "Le cabinet d'architecture se trouve au troisième étage de cet immeuble.", "g": "lieu-dans-sur-a" },
+        { "match": "Des travaux ralentissent la circulation sur le boulevard Voltaire depuis lundi.", "g": "lieu-dans-sur-a" },
+        { "match": "La date du rendez-vous s'affiche clairement sur l'écran du guichet.", "g": "lieu-dans-sur-a" },
+        { "match": "Tout le monde sourit sur cette vieille photo de classe prise en 1998.", "g": "lieu-dans-sur-a" },
+        { "match": "Le chat s'est roulé en boule dans un coin calme de la cuisine.", "g": "lieu-dans-sur-a" },
+        { "match": "À Montréal, une petite librairie vient d'ouvrir sur la rue Saint-Denis.", "g": "lieu-dans-sur-a" },
+        { "match": "À huit heures précises, les élèves arrivent à l'école primaire avec leur cartable.", "g": "lieu-place-a-dans-en" },
+        { "match": "Les élèves restent en classe jusqu'à la sonnerie de seize heures.", "g": "lieu-place-a-dans-en" },
+        { "match": "En plein été, la climatisation fonctionne très bien dans cette bibliothèque municipale.", "g": "lieu-place-a-dans-en" },
+        { "match": "Fiévreux depuis hier soir, Lucas doit rester au lit toute la journée.", "g": "lieu-place-a-dans-en" },
+        { "match": "Le dîner est prêt : les enfants passent tout de suite à table.", "g": "lieu-place-a-dans-en" },
+        { "match": "Cet été, mes parents partent deux semaines à la mer pour se reposer.", "g": "lieu-place-a-dans-en" },
+        { "match": "Après trois jours de navigation en mer, l'équipage aperçoit enfin la côte.", "g": "lieu-place-a-dans-en" },
+        { "match": "Malgré les vagues, les nageurs plongent courageusement dans la mer.", "g": "lieu-place-a-dans-en" },
+        { "match": "Avant de partir randonner en montagne, vérifiez bien la météo et prenez une carte.", "g": "lieu-place-a-dans-en" },
+        { "match": "En plein mois de juillet, nous déjeunons à l'ombre du grand platane pour éviter la chaleur.", "g": "lieu-place-a-dans-en" },
+        { "match": "Quand il fait chaud, les habitants descendent à la plage dès la fin de l'après-midi.", "g": "lieu-place-a-dans-en" },
+        { "match": "Les serviettes sèchent tranquillement sur la plage, tout près des dunes.", "g": "lieu-place-a-dans-en" },
+        { "match": "Nous avons marché vingt minutes sous la pluie sans parapluie.", "g": "lieu-place-a-dans-en" },
+        { "match": "Pendant ses vacances, elle lit un roman dans le soleil sur la terrasse.", "g": "lieu-place-a-dans-en" },
+        { "match": "Après ses études, Nadia souhaite travailler deux ans à l'étranger avant de rentrer en France.", "g": "lieu-place-a-dans-en" },
+        { "match": "Pour réduire son empreinte carbone, Claire se rend à Lyon en train.", "g": "lieu-transport-dans" },
+        { "match": "Dépêchez-vous de monter dans le bus, les portes vont se fermer !", "g": "lieu-transport-dans" },
+        { "match": "Nous descendons du train à la gare de Bordeaux Saint-Jean.", "g": "lieu-transport-dans" },
+        { "match": "Chaque matin, Romain va au bureau à vélo quand il ne pleut pas.", "g": "lieu-transport-dans" },
+        { "match": "Pour éviter les bouchons, mon cousin se rend au bureau en moto chaque matin.", "g": "lieu-transport-dans" },
+        { "match": "Pour rejoindre cette petite île sans pont, les habitants voyagent en bateau.", "g": "lieu-transport-dans" },
+        { "match": "Quand la pluie redouble, les passagers se réfugient à l'abri dans le bateau.", "g": "lieu-transport-dans" },
+        { "match": "Cet été, nous traversons la baie en bateau et nous dînons sur le bateau au coucher du soleil.", "g": "lieu-transport-dans" },
+        { "match": "Après la tempête de neige, une épaisse couche blanche s'est accumulée sur le toit du wagon.", "g": "lieu-transport-dans" },
+        { "match": "Cette historienne a publié une étude passionnante sur le train à vapeur au XIXe siècle.", "g": "lieu-transport-dans" },
+        { "match": "Les ingénieurs construisent un nouveau pont piéton sur la Garonne.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Cette nuit, le thermomètre est descendu en dessous de zéro dans les vallées.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Il a appuyé son échelle contre le mur du garage pour nettoyer la gouttière.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Les cyclistes ont garé leurs vélos contre de la grille du parc.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Comme la soirée était douce, nos invités ont dîné dehors, sous la pergola.", "g": "lieu-adv-vs-prep" },
+        { "match": "Ce quartier est devenu trop cher : nous cherchons un logement ailleurs ; d'ailleurs, mon bureau déménage bientôt.", "g": "lieu-adv-vs-prep" },
+        { "match": "Cette bibliothèque est très calme ; d'ailleurs, elle reste ouverte jusqu'à vingt-deux heures.", "g": "lieu-adv-vs-prep" },
+        { "match": "Ces chercheurs viennent d'ailleurs pour comparer leurs méthodes avec les nôtres.", "g": "lieu-adv-vs-prep" },
+        { "match": "La péniche glisse sous un vieux pont : le pont sous lequel elle passe date du XVIIIe siècle.", "g": "lieu-locutions-de" },
+        { "match": "Pour échapper au froid, le chat s'est blotti dans le lit, tout au fond sous la couette.", "g": "lieu-place-a-dans-en" },
+        { "match": "Les passants s'arrêtent devant une ancienne vitrine : la vitrine devant laquelle ils s'attardent expose des maquettes.", "g": "lieu-locutions-de" },
+        { "match": "Ce réseau ferroviaire assure des liaisons rapides entre Paris, Lyon, Marseille et Nice.", "g": "lieu-entre-parmi" },
+        { "match": "Deux voisins se disputent depuis des mois : le dialogue entre eux est rompu.", "g": "lieu-entre-parmi" },
+        { "match": "Vingt candidats se sont présentés au concours et seuls trois parmi eux ont réussi l'oral.", "g": "lieu-entre-parmi" },
+        { "match": "Au dîner, Sophie était assise parmi Paul et Marie.", "g": "lieu-entre-parmi" },
+        { "match": "Bruxelles se trouve au nord de Paris, de l'autre côté de la frontière belge.", "g": "lieu-direction-scope" },
+        { "match": "Lille est une grande ville universitaire située dans le nord de la France.", "g": "lieu-direction-scope" },
+        { "match": "L'Espagne est un pays voisin situé dans le sud de la France.", "g": "lieu-direction-scope" },
+        { "match": "Après le carrefour, prenez la route qui monte en direction du col.", "g": "lieu-route-direction" },
+        { "match": "La ligne de bus directe circule de la gare à l'université toutes les dix minutes.", "g": "lieu-route-direction" },
+        { "match": "Pour éviter les péages, nous sommes passés par les routes départementales.", "g": "lieu-route-direction" },
+        { "match": "Notre hôtel se trouve à cinq cents mètres de la plage.", "g": "lieu-route-direction" },
+        { "match": "Le musée d'art moderne se situe à dix minutes du centre-ville à pied.", "g": "lieu-route-direction" },
+        { "match": "On entend les voix des voisins à travers la cloison très fine.", "g": "lieu-au-travers-de" },
+        { "match": "Dans ce récit littéraire, un rayon de lune perce au travers des branches enneigées.", "g": "lieu-au-travers-de" },
+        { "match": "Aujourd'hui, je ne vais pas au bureau : je travaille à la maison.", "g": "lieu-maison-chez" },
+        { "match": "Dehors, il gèle, mais il fait très bon dans la maison grâce à la cheminée.", "g": "lieu-maison-chez" },
+        { "match": "Demain après-midi, le facteur passe par chez mes parents pour déposer un colis.", "g": "lieu-maison-chez" },
+        { "match": "Tu passes souvent chez tes grands-parents le dimanche ? — Oui, j'y déjeune chaque semaine.", "g": "lieu-maison-chez" },
+        { "match": "Mon frère sort tout juste de chez le coiffeur avec une nouvelle coupe.", "g": "lieu-maison-chez" },
+        { "match": "Comme il faisait nuit, mon voisin m'a raccompagné jusque chez moi.", "g": "lieu-maison-chez" },
+        { "match": "Ma tante travaille depuis dix ans chez Michelin à Clermont-Ferrand.", "g": "lieu-maison-chez" },
+        { "match": "Demain matin, je dois aller au dentiste pour un contrôle annuel.", "g": "lieu-maison-chez" },
+        { "match": "Chez Victor Hugo, les thèmes sociaux occupent une place centrale.", "g": "lieu-maison-chez" },
+        { "match": "Selon cette enquête, le temps passé sur écran augmente fortement chez les adolescents.", "g": "lieu-maison-chez" },
+        { "match": "Après cette longue semaine de travail, je ne veux sortir nulle part ce soir.", "g": "lieu-nulle-part" },
+        { "match": "— Où partez-vous pour les vacances d'hiver ? — Nulle part, nous restons tranquillement à la maison.", "g": "lieu-nulle-part" },
+        { "match": "Dans cet arrêt ancien, la cour n'a nulle part constaté d'infraction aux statuts de l'association.", "g": "lieu-nulle-part" },
+        { "match": "Le nouveau musée se trouve dans l'avenue des Champs-Élysées.", "g": "lieu-street-media-nuances" },
+        { "match": "Mon dentiste a déplacé son cabinet : il reçoit désormais 14, avenue Pasteur.", "g": "lieu-street-media-nuances" },
+        { "match": "Nous avons réservé une chambre calme qui donne sur le jardin intérieur.", "g": "lieu-street-media-nuances" },
+        { "match": "Les formulaires d'inscription sont téléchargeables dans le site Web de la préfecture.", "g": "lieu-street-media-nuances" },
+        { "match": "Tu trouveras la liste complète des pièces à fournir dans le tableau ci-dessous.", "g": "lieu-adv-compounds-detail" },
+        { "match": "Range d'abord tes outils dans cette caisse, ils seront à l'abri là-dedans.", "g": "lieu-adv-compounds-detail" },
+        { "match": "Ne pose pas ta tasse là-dessus, la peinture du meuble n'est pas encore sèche.", "g": "lieu-adv-compounds-detail" },
+        { "match": "Veuillez trouver les pièces ci-jointes ; ci-joint copie de votre attestation d'inscription.", "g": "lieu-adv-compounds-detail" },
+        { "match": "Le ballon est passé par-dessus la haie et a atterri dans le jardin du voisin.", "g": "lieu-adv-compounds-detail" },
+        { "match": "En hiver, un filet d'air froid passe par-dessous la porte d'entrée.", "g": "lieu-adv-compounds-detail" },
+        { "match": "Il a retiré une vieille boîte de dessous l'armoire du couloir.", "g": "lieu-adv-compounds-detail" },
+        { "match": "La façade paraît austère, mais l'édifice est richement décoré au-dedans.", "g": "lieu-adv-compounds-detail" }
       ]
     },
     "modaux": {

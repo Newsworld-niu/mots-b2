@@ -3,7 +3,7 @@ import { createServer as createSocket } from "node:net";
 import { resolve } from "node:path";
 import { createServer } from "vite";
 import { chromium } from "playwright";
-import { pickBrowser, routeSlug } from "./ui-shot-lib.mjs";
+import { isValidLocalRoute, pickBrowser, PROJECT_ROOT, resolveRouteUrl, routeSlug } from "./ui-shot-lib.mjs";
 
 // Match scripts/e2e.mjs SETTINGS so the welcome screen doesn't hide the route.
 const SETTINGS = JSON.stringify({ onboarded: true, splash: false, theme: "dark", sfx: false, autoplay: false });
@@ -29,7 +29,8 @@ async function start(out) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const port = await freePort();
     const server = await createServer({
-      configFile: "vite.config.ts",
+      root: PROJECT_ROOT,
+      configFile: resolve(PROJECT_ROOT, "vite.config.ts"),
       cacheDir: resolve(out, ".vite-cache"),
       server: { host, port, strictPort: true, hmr: false },
     });
@@ -65,7 +66,7 @@ async function capture(browser, result, route, viewport, out, full) {
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push("console: " + msg.text());
     });
-    await page.goto(result.url + route, { waitUntil: "load" });
+    await page.goto(resolveRouteUrl(result.url, route), { waitUntil: "load" });
     await page.locator("#root > *").first().waitFor({ state: "attached", timeout: 30000 });
     // App.tsx shows a route skeleton before the page can mount its own spinner.
     await page
@@ -95,7 +96,7 @@ async function main([flag, dir, ...args]) {
     !dir ||
     dir.startsWith("--") ||
     !routes.length ||
-    routes.some((r) => r.startsWith("--")) ||
+    routes.some((r) => r.startsWith("--") || !isValidLocalRoute(r)) ||
     new Set(routes.map(routeSlug)).size !== routes.length
   ) {
     console.error("Usage: node scripts/ui-shot.mjs --out <DIR> [--full] <route…> (use distinct route slugs)");

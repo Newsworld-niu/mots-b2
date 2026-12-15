@@ -1085,7 +1085,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "国名阴阳性与介词 en / au", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名阴阳性与介词 en / au", "status": "unchecked" }
       ],
-      "from": ["O-08"]
+      "from": ["O-08"],
+      "cross": {
+        "topic": "country-gender-prep",
+        "owner": { "point": "place-prep", "rule": "pp-country-fem-vowel" },
+        "peers": [
+          { "point": "art-gender", "rule": "gender-by-meaning" },
+          { "point": "articles-nuances", "rule": "art-titles-names" },
+          { "point": "contraction", "rule": "place-names-contract" }
+        ]
+      }
     },
     {
       "id": "clipped-word-gender-orig",

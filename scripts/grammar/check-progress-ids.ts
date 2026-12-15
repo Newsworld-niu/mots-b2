@@ -6,7 +6,7 @@ import { drillIdentity, legacyDrillId } from "../../src/lib/drill-id.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import { EXPR_ID, EXPRESSIONS, type Expression } from "../../src/lib/expressions.ts";
 import { CUSTOM_EXPR_ID } from "../../src/lib/study-items-schema.ts";
-import { atlasPath, baseFile, mergeBase, missingBase, parseBase, readJson, root } from "./check-base.ts";
+import { atlasPath, baseFile, missingBase, parseBase, readJson, resolveBase, root } from "./check-base.ts";
 import { changesPath, DrillLedger, ledgerPath, parseLedger, type Change } from "./drill-ledger.ts";
 
 const exprPath = "data/expression-ids.json";
@@ -73,10 +73,12 @@ export function checkHistory(base: Publication, current: Publication) {
 }
 
 function main() {
-  const base = mergeBase();
-  if (!base) return missingBase();
+  const resolved = resolveBase();
+  if (!resolved.base) return missingBase(resolved.reason, "进度键只增不改检查");
+  const base = resolved.base;
   const atlas = baseFile(base, atlasPath);
-  if (atlas === undefined) return missingBase();
+  if (atlas === undefined)
+    return missingBase(`基准提交 ${base.slice(0, 8)} 缺少 ${atlasPath}`, "进度键只增不改检查");
   const previous = <T>(path: string) => parseBase<T>(baseFile(base, path) ?? "[]", path);
   const current = publication();
   checkHistory({

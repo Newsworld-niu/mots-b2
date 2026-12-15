@@ -5,7 +5,7 @@
   "description": "法语词图（基础到 B2）：以 word-atlas 的界面与交互为基准，词条来自可追溯的教材索引与补充资料。",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5190",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && tsc -p tsconfig.scripts.json --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5191",
     "lint": "eslint src server/src worker",
     "css:check": "tsx scripts/check-css-tokens.ts",

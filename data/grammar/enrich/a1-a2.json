@@ -3,6 +3,14 @@
     "art-gender": {
       "format": "tiered",
       "category": "determiner",
+      "related": [
+        "adj-agree",
+        "contraction",
+        "pluriel",
+        "poss-dem",
+        "place-prep",
+        "articles-nuances"
+      ],
       "intro": "法语每个名词都有阴阳性，冠词、形容词、过去分词和代词都要随之配合。阴阳性大多没有固定道理可循，最好连同不定冠词一起记（{a:une} maison、{a:un} problème）。核心层先掌握基本冠词、定与不定、省音连诵和常见词尾倾向；进阶层攻克嘘音 h、高频词尾例外、同形异义词、l' 掩盖的阴阳性、按词义与缩略词判断阴阳性，以及人称名词阴性与通性 / 固定性别名词；细节层补充职业名词阴性化与少数书面双性词。",
       "motto": "名词连 un / une 一起记；l' 藏阴阳，词尾助判断，例外与双义词单独背",
       "decide": [
@@ -986,6 +994,14 @@
     "contraction": {
       "format": "tiered",
       "category": "determiner",
+      "related": [
+        "partitif",
+        "negation",
+        "place-prep",
+        "pronoms-objet",
+        "articles-nuances",
+        "lieu"
+      ],
       "intro": "介词 {p:à}、{p:de} 后面紧跟定冠词 le、les 时必须缩合成一个词（{p:au}、{p:aux}、{p:du}、{p:des}），跟 la、l' 时不缩合。核心层先掌握 à、de 与定冠词的缩合规则，并分清 du / des 的几种身份；进阶层攻克动词原形前代词 le / les 不缩合、嘘音 h 与前置形容词的边界、否定句变 de、de 后吸收泛指冠词，以及运动疼痛时间区间、食物风味与国名地名里的固定缩合；细节层补充姓氏 Le / La 与画家绰号的区分。",
       "motto": "le / les 作冠词必缩 au / aux / du / des；la、l'、代词与姓氏不缩；否定泛指变 de",
       "decide": [
@@ -4948,14 +4964,14 @@
     "place-prep": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "说「在 / 去」某地和「从某地来」时，介词取决于地名的类型、单复数、阴阳性与首字母：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音开头的阳性国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，两组介词一一对称。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外（le Mexique、le Cambodge）、元音开头的阳性国家（l'Iran、l'Irak）、产地冠词取舍、岛屿及法国大区山脉；细节层补充带定冠词的城市名以及北美州省与海外省边界。",
-      "motto": "城市、无冠词岛 à/de，复数 aux/des；元音国 en/d'；阴 en/de 阳 au/du，产地阴省阳留",
+      "intro": "表达「在 / 去」某地与「从某地来」时，介词取决于地名的类别、单复数、阴阳性、首音以及国名前是否带有限定词构成具体限定结构：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音或嘘音 h 开头的阳性单数国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，并与动词框架及动词固有介词区分开。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外、元音开头阳性国家、产地类别与确指国名的对比、带限定国名与同名地名、岛屿与海外省领地、大区山川城区、法国省名倾向、自带冠词城市及北美州省；细节层补充城市前的 en、dans 与口语 sur。",
+      "motto": "城市、无冠词岛 à/de，复数 aux/des；元音国 en/d'；阴 en/de 阳 au/du，限定改 dans",
       "decide": [
-        "先看表达「在 / 去」还是「从……来 / 产地」？ → 「在 / 去」用 à / en / au / aux / dans le(s)，「从……来 / 产地」用对称的 de / d' / du / des",
-        "是普通城市，还是不带冠词的岛国或城邦（Cuba、Chypre、Madagascar、Singapour）？ → 直接用 à / de（元音前 d'）；自带定冠词的城市保留冠词，遇到 Le / Les 须缩合（Le Havre → au / du Havre，La Rochelle → à / de La Rochelle）",
-        "是法国大区或山脉吗？ → 阴性大区常用 en / de（元音前 d'：en Bretagne、d'Alsace）；阳性地区常用 dans le / du（dans le Jura、du Périgord）；复数山脉用 dans les / des（dans les Alpes、des Pyrénées）",
-        "是国家或大洲：先看复数，再看首字母 → 复数国名与群岛用 aux / des（aux États-Unis、des Pays-Bas）；各大洲和元音开头的单数国家无论阴阳，在 / 去都用 en，来源用 d'（en Italie、en Iran、d'Iran）",
-        "辅音开头的单数国家，判断阴阳性 → 以 -e 结尾多为阴性，用 en / de（产地省冠词：de France）；其余及 -e 结尾阳性例外（Mexique、Cambodge、Mozambique 等）为阳性，用 au / du（产地保留冠词：du Brésil）"
+        "先看动词与结构：是动词本身支配 à / de（penser à la France、parler de l'Italie）或 partir pour（目的地），还是地点介词「在 / 去」与「从……来」？ → 动词固有介词保留国名定冠词；地点表达按下列步骤选介词",
+        "国名前带有限定词构成具体限定结构（dans la France du XIXe siècle、dans une Italie…、dans tout le Japon）吗？ → 改用 dans + 限定词；若是名称本身自带成分（Corée du Sud、Nouvelle-Zélande）或无冠词的固定形容词搭配（en France métropolitaine / occupée）仍可用 en",
+        "是城市还是岛屿 / 城邦？ → 普通城市与无冠词单数岛国（Cuba、Madagascar、Singapour）用 à / de（Haïti 例外，en Haïti 与 à Haïti 皆可且 en 更常用）；自带定冠词城市遇 Le / Les 须缩合（au / du Havre、aux / des Sables-d'Olonne），La 不缩合（à La Rochelle）",
+        "是法国大区、省名、山脉还是北美州省？ → 阴性 / 元音大区用 en / de，辅音阳性历史地区常用 dans le / du，复数山脉用 dans les / des；法国省名依当地习惯区分 dans le(s) / en / dans la；北美州省按阴阳、元音与岛屿区分，并承认 au / dans le 等两可形式",
+        "是普通国家或大洲？ → 复数用 aux / des；各大洲及元音开头的单数国家用 en / d'；辅音或嘘音 h 开头的单数国家看阴阳性：多以 -e 结尾为阴性用 en / de（产地类别多省冠词，确指该国整体时常保留 de la，部分固定或并存搭配如 histoire de France 也省冠词），其余及 -e 阳性例外（Mexique、Cambodge 等）用 au / du"
       ],
       "walk": {
         "s": "Ce chef travaille au Havre ; il vient du Mexique et prépare ses plats avec du beurre de Normandie.",
@@ -4963,7 +4979,7 @@
         "steps": [
           [
             "城市 Le Havre 前为什么用 au，不用 à？",
-            "Le Havre 自带阳性定冠词 Le，与 à 缩合成 au Havre"
+            "Le Havre 自带阳性定冠词 Le，与 à 缩合成 au Havre，仅城名保留大写"
           ],
           [
             "Mexique 以 -e 结尾，为什么用 du，不用 de？",
@@ -4974,8 +4990,8 @@
             "la Normandie 是法国阴性大区"
           ],
           [
-            "说产地时，为什么是 de Normandie，不是 de la Normandie？",
-            "说产地时，阴性国家和地区省去冠词 → du beurre de Normandie"
+            "说特产产地时，为什么是 de Normandie，不是 de la Normandie？",
+            "说农产品类别产地时，阴性国家和地区省去冠词 → du beurre de Normandie（确指该地区整体如 le climat de la Normandie 时常保留冠词，部分固定表达也省冠词）"
           ]
         ]
       },
@@ -4985,9 +5001,9 @@
           "tier": "core",
           "group": "「在 / 去」与「从……来」主干",
           "h": "普通城市前的「在 / 去」用 à",
-          "text": "不带冠词的普通城市名，表示「在某城」或「去某城」都用介词 {p:à}，不加冠词。即便城市名以元音开头（Amsterdam、Athènes）或词尾带 -s（Athènes、Londres、Cannes），它仍是单数城市名，直接用 {p:à}，不缩合也不变 aux。",
+          "text": "不带冠词的普通城市名，表示「在某城」或「去某城」都用介词 {p:à}，不加冠词。即便城市名以元音开头（Amsterdam、Athènes、Avignon），也不加 l'；词尾带 -s 的单数城市名（Athènes、Londres、Cannes、Nantes、Bruxelles）依然是单数城市，直接用 {p:à}，不缩合也不变 aux（区别于自带复数冠词的地名，如 Les Sables-d'Olonne）。",
           "formula": [
-            "普通城市名（含元音开头、-s 结尾单数城市）→ {p:à} + 城市名"
+            "普通城市名（含元音开头、-s 结尾单数城市）→ {p:à} + 城市名（不加冠词、不变 aux）"
           ],
           "ex": [
             [
@@ -5012,10 +5028,11 @@
           "tier": "core",
           "group": "「在 / 去」与「从……来」主干",
           "h": "阴性国家与各大洲的「在 / 去」用 en",
-          "text": "阴性单数国家（大多以 -e 结尾：la France、la Chine、la Suisse、la Corée du Sud、la Nouvelle-Zélande）表示「在 / 去」用 {p:en}，不加冠词。各大洲名称均以元音开头，表示「在 / 去」同样统一用 {p:en}（en Europe、en Asie、en Afrique、en Amérique du Sud、en Océanie、en Antarctique），且 en 与元音连诵。",
+          "text": "带冠词的阴性单数国家（大多以 -e 结尾：la France、la Chine、la Suisse、la Corée du Sud、la Nouvelle-Zélande）表示「在 / 去」一般用 {p:en} 且省去冠词（少数带冠词的阴性岛国如 à la Barbade、à la Grenade 见岛屿规则）。各大洲名称均以元音开头，表示「在 / 去」同样用 {p:en}（en Europe、en Asie、en Afrique、en Amérique du Sud、en Océanie、en Antarctique），且 en 与元音连诵。注意边界：国名作主语或直接宾语时须保留定冠词（La Suisse m'attire、J'aime la France），进入地点介词结构时才省冠词。",
           "formula": [
             "阴性单数国家（多以 -e 结尾）→ {p:en} + 国名（无冠词）",
-            "各大洲（均元音开头）→ {p:en} Europe / Asie / Afrique / Amérique / Océanie / Antarctique"
+            "各大洲（均元音开头）→ {p:en} Europe / Asie / Afrique / Amérique / Océanie / Antarctique",
+            "主语 / 直接宾语边界：保留定冠词（{a:La} France / J'aime {a:l'}Italie）"
           ],
           "ex": [
             [
@@ -5032,6 +5049,11 @@
               "Ils rêvent de voyager trois mois {p:en} Amérique du Sud.",
               "他们梦想去南美洲旅行三个月。",
               "大洲以元音开头 → en"
+            ],
+            [
+              "{a:La} Suisse m'attire beaucoup : je rêve de vivre {p:en} Suisse.",
+              "瑞士非常吸引我：我梦想在瑞士生活。",
+              "国名作主语保留定冠词 La Suisse，作地点用 en Suisse"
             ]
           ]
         },
@@ -5039,10 +5061,10 @@
           "id": "pp-country-masc",
           "tier": "core",
           "group": "「在 / 去」与「从……来」主干",
-          "h": "辅音开头的阳性单数国家用 au",
-          "text": "不以 -e 结尾的国家大多是阳性（le Canada、le Japon、le Brésil、le Maroc、le Royaume-Uni、le Sénégal、le Vietnam）。只要以辅音开头，表示「在 / 去」时用缩合形式 {p:au}（à + le）。注意 le Royaume-Uni 指「联合王国」，核心词 Royaume 为阳性单数，用 au 而非 aux。",
+          "h": "辅音与嘘音 h 开头阳性国名用 au",
+          "text": "不以 -e 结尾的国家大多是阳性（le Canada、le Japon、le Brésil、le Maroc、le Royaume-Uni、le Sénégal、le Vietnam）。只要以辅音或嘘音 h（h aspiré，如 le Honduras）开头，表示「在 / 去」时用缩合形式 {p:au}（à + le），来源用 {p:du}（au Honduras / du Honduras，区别于元音或哑音 h 开头的 en Iran / d'Iran）。注意 le Royaume-Uni 指「联合王国」，核心词 Royaume 为阳性单数，用 au 而非 aux。",
           "formula": [
-            "辅音开头的阳性单数国家 → {p:au} + 国名（à + le 缩合）"
+            "辅音或嘘音 h 开头阳性单数国家 → {p:au} + 国名（à + le 缩合，来源 {p:du}）"
           ],
           "ex": [
             [
@@ -5054,6 +5076,11 @@
               "Mon cousin fait ses études {p:au} Royaume-Uni.",
               "我表弟在英国读书。",
               "le Royaume-Uni 为单数阳性国家 → au"
+            ],
+            [
+              "Cette équipe humanitaire travaille {p:au} Honduras et rentre {p:du} Honduras en juin.",
+              "这支人道主义团队在洪都拉斯工作，六月从洪都拉斯返回。",
+              "le Honduras 以嘘音 h 开头，按辅音阳性国用 au / du"
             ]
           ]
         },
@@ -5062,7 +5089,7 @@
           "tier": "core",
           "group": "「在 / 去」与「从……来」主干",
           "h": "复数国家与群岛用 aux",
-          "text": "国名本身是复数形式的国家与群岛（les États-Unis、les Pays-Bas、les Philippines、les Émirats arabes unis、les Antilles），表示「在 / 去」时无论首字母是元音还是辅音，都用缩合形式 {p:aux}（à + les）。",
+          "text": "国名本身是复数形式的国家与群岛（les États-Unis、les Pays-Bas、les Philippines、les Émirats arabes unis、les Antilles），表示「在 / 去」时无论首字母是元音还是辅音，都用缩合形式 {p:aux}（à + les），来源对称用 {p:des}。",
           "formula": [
             "复数国家 / 群岛 → {p:aux} + 复数地名（à + les 缩合）"
           ],
@@ -5076,6 +5103,11 @@
               "Ils vivent {p:aux} Antilles.",
               "他们住在安的列斯群岛。",
               "复数群岛 → aux"
+            ],
+            [
+              "Sa sœur travaille {p:aux} Pays-Bas et voyage souvent {p:aux} Philippines.",
+              "她姐姐在荷兰工作，经常去菲律宾旅行。",
+              "les Pays-Bas 与 les Philippines 均为复数国名 → aux"
             ]
           ]
         },
@@ -5083,11 +5115,12 @@
           "id": "pp-from-places",
           "tier": "core",
           "group": "「在 / 去」与「从……来」主干",
-          "h": "「从……来」对称体系：de / d' / du / des",
-          "text": "表示「来自、从……回来 / 出发」时，介词和「在 / 去」一一对称：用 à 或 en 的地名（普通城市、阴性国家、大洲、元音开头阳性国家）对应 {p:de} 或省音 {p:d'}，不加定冠词；用 au 的辅音开头阳性国家对应 {p:du}；用 aux 的复数国家与群岛对应 {p:des}。",
+          "h": "来源体系 de / d' / du / des 与动词框架",
+          "text": "在 venir de、revenir de、rentrer de、arriver de、partir de 等来源动词框架中，介词和「在 / 去」一一对称：用 à 或 en 的地名（普通城市、阴性国家、大洲、元音开头阳性国家）对应 {p:de} 或省音 {p:d'}，不加定冠词；用 au 的辅音或嘘音 h 开头阳性国家对应 {p:du}；用 aux 的复数国家与群岛对应 {p:des}。注意两个常见边界：partir 表示「动身去某地」时除 en / au / à 外，常用 {p:partir pour} + 带冠词国名或城市（partir pour la Grèce、partir pour le Japon、partir pour Rome），区别于表起点的 partir de；此外，penser à、s'intéresser à、consacrer un livre à、parler de、rêver de 等动词本身支配的 à / de 不是地点介词，后接国名时须保留国名定冠词（parler de la Grèce、s'intéresser à l'Italie）。",
           "formula": [
-            "对称转换：{p:à} / {p:en} → {p:de} / {p:d'}（无冠词）",
-            "{p:au} → {p:du}（de + le）；{p:aux} → {p:des}（de + les）"
+            "来源框架（venir / revenir / rentrer / arriver / partir + de）：{p:à} / {p:en} → {p:de} / {p:d'}；{p:au} → {p:du}；{p:aux} → {p:des}",
+            "动身前往：{p:partir pour} + 城市 / 带冠词国名（partir pour la Grèce / le Japon）",
+            "动词固有介词边界：penser {p:à} la France · parler {p:de} l'Italie（保留国名定冠词）"
           ],
           "ex": [
             [
@@ -5104,13 +5137,23 @@
               "Le TGV part {p:d'}Avignon à huit heures vingt.",
               "高铁八点二十分从阿维尼翁出发。",
               "元音开头城市省音为 d'Avignon"
+            ],
+            [
+              "Le train part {p:de} Lyon ce matin, et ma cousine part {p:pour} la Grèce demain.",
+              "火车今早从里昂发车，我表妹明天动身去希腊。",
+              "partir de 表起点，partir pour + 带冠词国名表目的地"
+            ],
+            [
+              "Nous parlons souvent {p:de} la Grèce et elle s'intéresse beaucoup {p:à} l'Italie.",
+              "我们常谈起希腊，而且她对意大利很感兴趣。",
+              "parler de 与 s'intéresser à 是动词固有介词，国名保留定冠词"
             ]
           ]
         },
         {
           "id": "pp-masc-e-exceptions",
           "tier": "advanced",
-          "group": "国名例外与产地",
+          "group": "国名例外、限定与产地",
           "h": "以 -e 结尾的常见阳性国名例外",
           "text": "虽然多数以 -e 结尾的国家是阴性，但有几个高频国名虽以 -e 结尾却是阳性：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize、le Suriname。它们按辅音开头的阳性国名处理，「在 / 去」用 {p:au}，「从……来」用 {p:du}。",
           "formula": [
@@ -5137,9 +5180,9 @@
         {
           "id": "pp-vowel-masc-countries",
           "tier": "advanced",
-          "group": "国名例外与产地",
+          "group": "国名例外、限定与产地",
           "h": "元音开头的阳性国名与 Israël",
-          "text": "以元音开头的阳性单数国家（l'Iran、l'Irak、l'Angola、l'Uruguay、l'Équateur、l'Afghanistan、l'Ouzbékistan）以及无冠词的元音国名 Israël，为了便于连读，「在 / 去」不用 au 而用 {p:en}，「从……来」对称用 {p:d'}（en Iran / d'Iran、en Israël / d'Israël，不说 *du Iran）。du 仅用在辅音开头的阳性国名前。",
+          "text": "以元音开头的阳性单数国家（l'Iran、l'Irak、l'Angola、l'Uruguay、l'Équateur、l'Afghanistan、l'Ouzbékistan）以及无冠词的元音国名 Israël，为了便于连读，「在 / 去」不用 au 而用 {p:en}，「从……来」对称用 {p:d'}（en Iran / d'Iran、en Israël / d'Israël，不说 *du Iran）。du 仅用在辅音或嘘音 h 开头的阳性国名前（如 du Japon、du Honduras）。",
           "formula": [
             "元音开头阳性国 / Israël：在 / 去 → {p:en}；从……来 → {p:d'}（不用 au / du）"
           ],
@@ -5158,69 +5201,134 @@
               "Elle vit {p:en} Uruguay depuis deux ans.",
               "她在乌拉圭住了两年了。",
               "l'Uruguay 元音开头 → en"
+            ],
+            [
+              "Son collègue part en mission {p:en} Israël et rentre {p:d'}Israël vendredi.",
+              "他同事去以色列公干，周五从以色列回来。",
+              "无冠词元音国名 Israël 用 en / d'"
             ]
           ]
         },
         {
           "id": "pp-origin-products",
           "tier": "advanced",
-          "group": "国名例外与产地",
-          "h": "特产与产地表达的冠词取舍",
-          "text": "说明农产品、饮品或特产的产地时，仍按「从……来」的对称规则走：阴性国家与阴性大区不加冠词，用 {p:de} / {p:d'}（les vins de France、du beurre de Bretagne、un vin blanc d'Alsace）；辅音开头的阳性国家与复数国家保留定冠词并缩合，用 {p:du} / {p:des}（le café du Brésil、du poivre du Cambodge、des tulipes des Pays-Bas）。",
+          "group": "国名例外、限定与产地",
+          "h": "产地修饰 de 与确指该国 de la 的对比",
+          "text": "说明农产品、饮品或特产的产地类别时，阴性国家与阴性大区通常省冠词，用 {p:de} / {p:d'}（les vins de France、du beurre de Bretagne、un vin blanc d'Alsace）；辅音开头的阳性国家与复数国家保留定冠词并缩合，用 {p:du} / {p:des}（le café du Brésil、du poivre du Cambodge、des tulipes des Pays-Bas）。注意区分确指倾向：当表示「属于该国 / 该地区整体」的经济、政治、地理或领土属性而非泛指商品类别时，阴性国名与大区常保留定冠词 {p:de la} / {p:de l'}（la capitale de la France、l'économie de l'Espagne、le PIB de la Suisse、le littoral de la Bretagne）；但这属于语义倾向而非铁律，部分固定或习惯搭配仍省冠词或两可并存（如 l'histoire de France / de la France、les villes de France、les régions de France、les rois de France）。",
           "formula": [
-            "阴性国 / 阴性大区产地 → {p:de} / {p:d'}（省冠词）",
-            "辅音阳性国 / 复数国产地 → {p:du} / {p:des}（保留冠词缩合）"
+            "产地类别修饰：阴性国 / 大区 → {p:de} / {p:d'}（省冠词）；辅音阳性 / 复数国 → {p:du} / {p:des}",
+            "确指该国 / 地区整体（倾向）：常保留 {p:de la} / {p:de l'}（l'économie de l'Espagne），但固定 / 并存搭配也省冠词（histoire / villes / régions / roi de France）"
           ],
           "ex": [
             [
               "J'aime le café {p:du} Brésil et les vins {p:de} France.",
               "我喜欢巴西咖啡和法国葡萄酒。",
-              "阳性国保留冠词 du；阴性国省冠词 de"
+              "阳性国保留冠词 du；阴性国表商品类别省冠词 de"
             ],
             [
               "Nous avons ouvert une bouteille de vin blanc {p:d'}Alsace.",
               "我们开了一瓶阿尔萨斯白葡萄酒。",
-              "阴性大区 l'Alsace 省冠词并省音 → d'Alsace"
+              "阴性大区 l'Alsace 表产地类别省冠词并省音 → d'Alsace"
             ],
             [
               "Au printemps, ce fleuriste vend des tulipes {p:des} Pays-Bas.",
               "春天这家花店卖荷兰郁金香。",
               "复数国名保留冠词缩合 → des Pays-Bas"
+            ],
+            [
+              "En cours, on étudie l'économie {p:de} la France et l'histoire {p:de} France, tout en parlant des vins {p:de} France.",
+              "课堂上大家学习法国经济与法国历史，同时也谈到法国葡萄酒。",
+              "确指国家经济常保留 de la France；商品类别及 histoire / régions / villes de France 等习惯搭配省冠词"
+            ]
+          ]
+        },
+        {
+          "id": "pp-modified-homonyms",
+          "tier": "advanced",
+          "group": "国名例外、限定与产地",
+          "h": "带限定成分国名与同名地名辨析",
+          "text": "当国名前带有限定词（定冠词、不定冠词、指示词或 tout 等）构成具体限定结构时，不再用 en 或 au，而改用 {p:dans} + 限定词（dans la France du XIXe siècle、dans une Italie en pleine mutation、dans tout le Japon）。注意把这类带限定词结构与两类仍用 {p:en} 的情形区分开：一是国名本身自带固定成分（la Corée du Sud、l'Afrique du Sud、la Nouvelle-Zélande、la République tchèque），二是少数无冠词的固定形容词搭配（如 en France métropolitaine、en France occupée）。遇到同名或相近的城市与国家 / 省份时，靠介词区分行政层级：城市用 {p:à}，阳性国或省用 {p:au}（à Luxembourg 卢森堡市 vs au Luxembourg 卢森堡国；à Québec 魁北克市 vs au Québec 魁北克省；à Mexico 墨西哥城 vs au Mexique 墨西哥）。",
+          "formula": [
+            "国名前带限定词的具体结构 → {p:dans} + 限定词（dans la France du XIXe siècle、dans une Italie…、dans tout le Japon）",
+            "名称自带成分（Corée du Sud / Nouvelle-Zélande）与无冠词固定搭配（en France métropolitaine）→ 仍用 {p:en}",
+            "同名层级辨析：{p:à} Luxembourg / Québec / Mexico（城）↔ {p:au} Luxembourg / Québec / Mexique（国 / 省）"
+          ],
+          "ex": [
+            [
+              "Ce roman se déroule {p:dans} la France du XIXe siècle, puis {p:dans} une Italie en pleine renaissance.",
+              "这部小说发生在十九世纪的法国，随后转入复兴中的意大利。",
+              "国名带临时后置补语，阻断 en，改用 dans + 限定词"
+            ],
+            [
+              "Sa cousine vit {p:en} Afrique du Sud et son frère travaille {p:en} Nouvelle-Zélande.",
+              "她表妹住在南非，她哥哥在新西兰工作。",
+              "du Sud / Nouvelle 为国名本身自带成分，仍用 en"
+            ],
+            [
+              "Le train s'arrête {p:à} Luxembourg, capitale située {p:au} Luxembourg.",
+              "火车停靠在位于卢森堡大公国的首都卢森堡市。",
+              "城市用 à Luxembourg，国家用 au Luxembourg"
+            ],
+            [
+              "Elle étudie {p:à} Québec, capitale provinciale située {p:au} Québec ; son ami vit {p:à} Mexico, {p:au} Mexique.",
+              "她在魁北克省省会魁北克市读书；她朋友住在墨西哥的墨西哥城。",
+              "借地理与行政层级锚区分 à Québec / au Québec 与 à Mexico / au Mexique"
             ]
           ]
         },
         {
           "id": "pp-islands",
           "tier": "advanced",
-          "group": "岛屿与地区",
-          "h": "岛国、城邦与大岛前的介词",
-          "text": "岛屿按是否带冠词和单复数区分：不带冠词的单数岛国、城邦或小岛当城市处理，用 {p:à} / {p:de}（à Cuba、à Madagascar、à Chypre、à Malte、à Singapour、à Monaco）；带阴性冠词的欧洲大岛按阴性国家处理，用 {p:en} / {p:de}（en Corse、en Sicile、en Sardaigne、en Crète）；群岛则按复数地名用 {p:aux} / {p:des}（aux Antilles、aux Baléares、aux Canaries）。",
+          "group": "岛屿、地区与省州",
+          "h": "岛屿、海外省领地与 Haïti 例外",
+          "text": "岛屿按冠词与习惯分几类：不带冠词的单数岛国、城邦或小岛一般当城市处理，用 {p:à} / {p:de}（à Cuba、à Madagascar、à Chypre、à Malte、à Singapour、à Tahiti）；但无冠词岛国 {p:Haïti} 是重要例外，en Haïti 与 à Haïti 皆成立，当代推荐用更常见的 {p:en} Haïti，来源用 {p:d'}Haïti。带阴性冠词的欧洲大岛用 {p:en} / {p:de}（en Corse、en Sicile、en Sardaigne、en Crète、en Islande）；la Jamaïque 常见 en Jamaïque，也见 à la Jamaïque。法国海外省与领地须按惯用识记：Martinique 与 Guadeloupe 用 {p:en} 或 {p:à la} 均规范有效（推荐按高频并存形式记忆），La Réunion 常用 {p:à} La Réunion（亦见 à la Réunion），另如 en Guyane、à Mayotte、en Nouvelle-Calédonie、en Polynésie française。明确写出 l'île de 时按视角用 {p:à} / {p:sur} / {p:dans} l'île de（sur l'île de Ré、à l'île d'Oléron）。少数带冠词阴性岛国名习惯保留冠词用 {p:à la}（à la Barbade、à la Grenade），读到能认。",
           "formula": [
-            "无冠词单数岛国 / 城邦 → {p:à} / {p:de}（à Cuba、à Madagascar、à Singapour）",
-            "阴性大岛 → {p:en} / {p:de}（en Corse、en Crète）；群岛 → {p:aux} / {p:des}"
+            "无冠词岛国 / 城邦 → {p:à} / {p:de}（à Cuba、à Madagascar）；例外 Haïti → {p:en} / {p:à} Haïti（来源 {p:d'}Haïti）",
+            "阴性大岛 → {p:en}（en Corse、en Sicile）；海外省 → {p:en} / {p:à la} Martinique、Guadeloupe，{p:à} La Réunion",
+            "明写 l'île de → {p:sur} / {p:à} / {p:dans} l'île de …；辨认：{p:à la} Barbade / Grenade / Jamaïque"
           ],
           "ex": [
             [
-              "Elle a fait ses études {p:à} Madagascar.",
-              "她在马达加斯加上的学。",
+              "Elle a fait ses études {p:à} Madagascar et a visité La Havane {p:à} Cuba.",
+              "她在马达加斯加上的学，还游览了古巴的哈瓦那。",
               "无冠词岛国当城市处理 → à"
             ],
             [
-              "Nous partons {p:en} Corse, puis {p:à} Malte.",
-              "我们先去科西嘉，再去马耳他。",
-              "阴性大岛 Corse → en；无冠词岛国 Malte → à"
+              "Nous partons {p:en} Corse, puis {p:à} Malte, et nos amis voyagent {p:en} Sicile.",
+              "我们先去科西嘉，再去马耳他，朋友们则在西西里旅行。",
+              "阴性大岛 Corse / Sicile → en；无冠词岛国 Malte → à"
+            ],
+            [
+              "Son père a travaillé trois ans {p:en} Haïti (on rencontre aussi {p:à} Haïti) avant de rentrer {p:d'}Haïti.",
+              "他父亲在海地工作了三年，随后从海地回国。",
+              "Haïti 可用 en 或 à，en 更常用，来源 d'Haïti"
+            ],
+            [
+              "Ils passent l'hiver {p:en} Martinique (ou {p:à la} Martinique), puis partent {p:à} La Réunion et {p:en} Nouvelle-Calédonie.",
+              "他们在马提尼克过冬，然后前往留尼汪和新喀里多尼亚。",
+              "Martinique 与 Guadeloupe 的 en / à la 均成立，并搭配海外省领地惯用介词"
+            ],
+            [
+              "Nous louons des vélos {p:sur} l'île de Ré, passons une journée {p:à} l'île d'Oléron et visitons plusieurs villages {p:dans} l'île de Crète.",
+              "我们在雷岛租自行车，在奥莱龙岛度过一天，还游览克里特岛上的几个村庄。",
+              "明写 l'île de 时按视角用 sur / à / dans l'île de"
+            ],
+            [
+              "Ce navire fait escale {p:à la} Barbade, {p:à la} Grenade et {p:à la} Jamaïque.",
+              "这艘船在巴巴多斯、格林纳达和牙买加停靠。",
+              "带冠词阴性岛国用 à la，读到能认"
             ]
           ]
         },
         {
           "id": "pp-regions-mountains",
           "tier": "advanced",
-          "group": "岛屿与地区",
-          "h": "法国大区、阳性地区与山脉",
-          "text": "法国阴性大区（la Bretagne、la Provence、la Bourgogne、l'Alsace、la Normandie）和元音开头的地区用 {p:en} / {p:de}（en Bretagne、en Alsace）。辅音开头的阳性地区常用 {p:dans le} / {p:du}（dans le Périgord、dans le Jura；习惯用法中也可见 en Périgord、en Limousin）。复数山脉与复数地区用 {p:dans les} / {p:des}（dans les Alpes、dans les Pyrénées、dans les Vosges）。",
+          "group": "岛屿、地区与省州",
+          "h": "法国大区、历史地区与山川城区",
+          "text": "法国阴性大区（la Bretagne、la Provence、la Bourgogne、l'Alsace、la Normandie）和元音开头的地区用 {p:en} / {p:de}（en Bretagne、en Alsace、d'Alsace）。辅音开头的阳性历史地区推荐用 {p:dans le} / {p:du}（dans le Périgord、dans le Jura），传统习惯中也可见 en Périgord、en Limousin。复数山脉与复数地区用 {p:dans les} / {p:des}（dans les Alpes、dans les Pyrénées、dans les Vosges）。此外，河流航行或坐落常用 {p:sur} 或 au bord de（sur la Seine、au bord de la Loire），海洋常用 {p:en} 或 dans（en Méditerranée、dans l'océan Atlantique），城市街区与行政区用 {p:dans le} / {p:la}（dans le Marais、dans le 5e arrondissement）。",
           "formula": [
-            "阴性大区 → {p:en} / {p:de}（d'）；阳性地区 → 常用 {p:dans le} / {p:du}",
-            "复数山脉 → {p:dans les} / {p:des}（dans les Alpes、dans les Pyrénées）"
+            "阴性 / 元音大区 → {p:en} / {p:de}（d'）；阳性历史地区 → 推荐 {p:dans le} / {p:du}（亦见 en）",
+            "复数山脉 → {p:dans les} / {p:des}；河流 {p:sur} / au bord de · 海洋 {p:en} / {p:dans} · 城区 {p:dans le}"
           ],
           "ex": [
             [
@@ -5236,19 +5344,57 @@
             [
               "Nous louons une maison {p:dans le} Jura cet été.",
               "今年夏天我们在汝拉地区租一栋房子。",
-              "辅音阳性地区常用 dans le"
+              "辅音阳性地区推荐 dans le"
+            ],
+            [
+              "Une péniche navigue {p:sur} la Seine, tandis que nos amis plongent {p:en} Méditerranée.",
+              "一艘平底船在塞纳河上航行，朋友们则在地中海潜水。",
+              "河流用 sur la Seine，地中海用 en Méditerranée"
+            ],
+            [
+              "Elle loue un studio {p:dans le} Marais et travaille {p:dans le} 5e arrondissement.",
+              "她在玛黑区租着一间单间公寓，在第五区工作。",
+              "街区与行政区用 dans le"
+            ]
+          ]
+        },
+        {
+          "id": "pp-departements",
+          "tier": "advanced",
+          "group": "岛屿、地区与省州",
+          "h": "法国省名的介词倾向",
+          "text": "法国省名（départements）没有一刀切的铁律，须结合词形倾向与当地习惯：辅音开头的阳性省名和复数省名通常更自然地用 {p:dans le} / {p:dans les}（dans le Var、dans le Nord、dans le Finistère、dans les Bouches-du-Rhône、dans les Yvelines）。阴性省名和元音开头省名则按当地习惯分化：不少省习惯用 {p:en}（en Vendée、en Dordogne、en Gironde、en Charente、en Corrèze），另一些省习惯用 {p:dans la} / {p:dans l'}（dans la Somme、dans la Manche、dans l'Ain），还有如 Isère、Aveyron 等省两种说法并存（en Isère / dans l'Isère），读到能认并尊重当地用法。",
+          "formula": [
+            "阳单 / 复数省名倾向 → {p:dans le}（dans le Var / Nord）· {p:dans les}（dans les Bouches-du-Rhône）",
+            "阴性 / 元音省名按习惯 → {p:en}（en Dordogne / Vendée）或 {p:dans la} / {p:dans l'}（dans la Somme / dans l'Ain）"
+          ],
+          "ex": [
+            [
+              "Nos cousins habitent {p:dans le} Var et passent l'été {p:dans les} Bouches-du-Rhône.",
+              "我们堂兄弟住在瓦尔省，夏天去罗讷河口省度假。",
+              "辅音阳性省用 dans le，复数省用 dans les"
+            ],
+            [
+              "Cette famille tient un gîte {p:en} Dordogne, tandis que ses amis louent une maison {p:en} Vendée.",
+              "这家人经营一家多尔多涅省的民宿，而他们的朋友常在旺代省租房子。",
+              "Dordogne、Vendée 按习惯用 en"
+            ],
+            [
+              "Il travaille {p:dans la} Somme, son frère vit {p:dans l'}Ain et sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère).",
+              "他在索姆省工作，他哥哥住在安省，而她妹妹在伊泽尔省读书。",
+              "Somme 习惯用 dans la，Ain 用 dans l'，Isère 则 dans l' 与 en 并存，读到能认"
             ]
           ]
         },
         {
           "id": "pp-article-cities",
-          "tier": "detail",
-          "group": "特殊地名边界",
-          "h": "自带定冠词的城市名",
-          "text": "少数城市名本身包含定冠词，冠词须大写保留；遇到阳性 Le 或复数 Les 时，与 à、de 照常缩合（与「缩合冠词」中的地名缩合规则一致）：Le Havre → {p:au} Havre / {p:du} Havre，Le Caire → {p:au} Caire / {p:du} Caire，Le Mans → {p:au} Mans / {p:du} Mans。带阴性 La 的城市名不缩合：La Rochelle → {p:à} La Rochelle / {p:de} La Rochelle，La Havane → {p:à} La Havane。",
+          "tier": "advanced",
+          "group": "岛屿、地区与省州",
+          "h": "自带定冠词的城市名：大小写与缩合",
+          "text": "少数城市名本身包含定冠词，不能省去冠词：遇到阴性 La 时不缩合，且冠词 La 须保留首字母大写（La Rochelle → {p:à} La Rochelle / {p:de} La Rochelle，La Havane → {p:à} La Havane）；遇到阳性 Le 或复数 Les 时，与 à、de 照常缩合，缩合后仅城名保留大写（与「缩合冠词」中的地名缩合规则一致）：Le Havre → {p:au} Havre / {p:du} Havre，Le Caire → {p:au} Caire / {p:du} Caire，Le Mans → {p:au} Mans / {p:du} Mans，Les Sables-d'Olonne → {p:aux} Sables-d'Olonne / {p:des} Sables-d'Olonne。",
           "formula": [
-            "Le Havre / Le Caire / Le Mans → {p:au} / {p:du} + 城名",
-            "La Rochelle / La Havane → {p:à} La / {p:de} La（不缩合）"
+            "Le Havre / Le Caire / Le Mans → {p:au} / {p:du} + 城名；Les Sables-d'Olonne → {p:aux} / {p:des}",
+            "La Rochelle / La Havane → {p:à} La / {p:de} La（不缩合，La 保留大写）"
           ],
           "ex": [
             [
@@ -5259,30 +5405,79 @@
             [
               "Elle est née {p:à} La Rochelle et a grandi {p:au} Caire.",
               "她生在拉罗谢尔，在开罗长大。",
-              "La 不缩合；Le Caire 缩合为 au Caire"
+              "La 不缩合且大写；Le Caire 缩合为 au Caire"
+            ],
+            [
+              "La course au large part {p:des} Sables-d'Olonne et arrive {p:aux} Sables-d'Olonne.",
+              "这场远洋帆船赛从莱萨布勒多洛讷出发，并在那里冲线。",
+              "自带复数冠词 Les 的城市名缩合为 des / aux"
             ]
           ]
         },
         {
           "id": "pp-states-provinces",
-          "tier": "detail",
-          "group": "特殊地名边界",
-          "h": "北美州省与法国海外省边界",
-          "text": "美国各州与加拿大各省可参照国名与地区习惯：阴性及元音开头的州省常用 {p:en}（en Californie、en Floride、en Virginie、en Ontario）；辅音开头的阳性州省常用 {p:au} 或 {p:dans le}（au Québec、au Texas；au Montana 与 dans le Montana 均常见）。法国海外省多按习惯用：现代常用 {p:en} Martinique、{p:en} Guadeloupe、{p:en} Guyane 与 {p:à} La Réunion（旧式或地区用法也可见 à la Martinique、à la Guadeloupe）。",
+          "tier": "advanced",
+          "group": "岛屿、地区与省州",
+          "h": "北美州省：阴阳性、同名州与两可表达",
+          "text": "美国各州与加拿大各省按阴阳性、首音、岛屿属性及同名消歧区分：阴性州省与元音开头省用 {p:en}（en Californie、en Floride、en Louisiane、en Alberta、en Colombie-Britannique、en Ontario）；元音开头的阳性美国州常用 {p:en}，大多亦认可 {p:dans l'}（en Arizona / dans l'Arizona、en Alabama / dans l'Alabama）。辅音开头的阳性加拿大省推荐用 {p:au}（au Québec、au Manitoba、au Nouveau-Brunswick）；辅音开头的阳性美国州（Texas、Colorado、Montana、Vermont 等）中 {p:au} 与 {p:dans le} 真实两可，复数地区 Territoires du Nord-Ouest 亦见 {p:aux} 与 {p:dans les} 两可。与城市同名的州须写 {p:dans l'État de} New York / Washington 以区分城市（à New York）。含岛屿意义的州省用 {p:à}（à l'Île-du-Prince-Édouard、à Terre-Neuve-et-Labrador、à Hawaï）。",
           "formula": [
-            "北美阴性 / 元音州省 → {p:en}；阳性州省 → {p:au} / {p:dans le}（au Québec、au Texas）",
-            "海外省现代常用：{p:en} Martinique / Guadeloupe / Guyane，{p:à} La Réunion"
+            "阴性 / 元音州省 → {p:en}（元音阳性美州亦见 {p:dans l'}）",
+            "阳性加省推荐 {p:au}（au Québec）；阳性美州 {p:au} / {p:dans le} 两可；复数 {p:aux} / {p:dans les} 两可",
+            "同名州 → {p:dans l'État de} New York / Washington；岛屿省州 → {p:à} Hawaï / {p:à l'}Île-du-Prince-Édouard"
           ],
           "ex": [
             [
-              "Elle a étudié un an {p:au} Québec avant de partir {p:en} Californie.",
-              "她在魁北克学习了一年，然后去了加利福尼亚。",
-              "阳性省 au Québec；阴性州 en Californie"
+              "Elle a étudié un an {p:au} Québec et un semestre {p:en} Ontario avant de partir {p:en} Californie.",
+              "她在魁北克学习了一年，在安大略学习了一学期，然后去了加利福尼亚。",
+              "阳性省 au Québec；元音省 en Ontario；阴性州 en Californie"
             ],
             [
-              "Mes amis passent les vacances {p:en} Martinique, puis {p:à} La Réunion.",
-              "我朋友们先去马提尼克度假，再去留尼汪。",
-              "海外省常见现代搭配"
+              "Son oncle travaille {p:au} Texas (ou {p:dans le} Texas) et passe ses vacances {p:en} Arizona (ou {p:dans l'}Arizona).",
+              "他叔叔在得克萨斯州工作，去亚利桑那州度假。",
+              "美州 au / dans le 与 en / dans l' 真实两可"
+            ],
+            [
+              "Ces chercheurs séjournent {p:aux} Territoires du Nord-Ouest (ou {p:dans les} Territoires du Nord-Ouest).",
+              "这些研究人员在西北地区驻留。",
+              "复数地区 aux 与 dans les 皆成立"
+            ],
+            [
+              "Elle habite un village {p:dans l'État de} New York, à trois heures de train de son travail {p:à} New York.",
+              "她住在纽约州的一个村子里，距她在纽约市的工作地点坐火车三小时。",
+              "与城市同名的州用 dans l'État de 区分城市 à New York"
+            ],
+            [
+              "Nous visitons les falaises {p:à l'}Île-du-Prince-Édouard, puis nous partons {p:à} Terre-Neuve-et-Labrador et {p:à} Hawaï.",
+              "我们参观爱德华王子岛的悬崖，然后前往纽芬兰与拉布拉多和夏威夷。",
+              "岛屿型北美州省用 à"
+            ]
+          ]
+        },
+        {
+          "id": "pp-city-register-detail",
+          "tier": "detail",
+          "group": "城市特殊搭配与语体",
+          "h": "城市前的 en、dans 与口语 sur",
+          "text": "除了常规的 à + 城市外，阅读和日常对话中还会见到三种特殊搭配，读到能认即可：少数法国南部古城在传统或地方习惯中可用 {p:en}（en Avignon、en Arles，与标准 à Avignon、à Arles 并存）；城市名前用 {p:dans}（dans Paris、dans tout Lyon、dans le vieux Marseille）强调「在城区内部 / 整个城市范围内」；当代口语中常见 {p:sur} + 城市名表示「往某城去 / 在某城一带」（Je monte sur Paris demain、Je travaille sur Lyon），属非正式口语，正式写作仍用 à。",
+          "formula": [
+            "地方传统：{p:en} Avignon / {p:en} Arles（与 à 并存，读到能认）",
+            "城区内部：{p:dans} Paris / dans tout Lyon；口语一带：{p:sur} Paris / {p:sur} Lyon（读到能认）"
+          ],
+          "ex": [
+            [
+              "Chaque juillet, le festival de théâtre attire un public nombreux {p:en} Avignon (comme {p:à} Avignon).",
+              "每年七月，戏剧节都在阿维尼翁吸引大批观众。",
+              "en Avignon 属传统地方用法，与 à Avignon 并存，读到能认"
+            ],
+            [
+              "On circule difficilement {p:dans} Paris aux heures de pointe, surtout {p:dans} tout le centre.",
+              "高峰期在巴黎城区内很难通行，尤其是整个市中心。",
+              "dans + 城市强调城区内部范围，读到能认"
+            ],
+            [
+              "En français parlé, on entend souvent « Je monte {p:sur} Paris demain » ou « Je travaille {p:sur} Lyon ».",
+              "在法语口语里，常能听到「我明天去巴黎」或「我在里昂一带工作」。",
+              "sur + 城市属非正式口语，读到能认"
             ]
           ]
         }
@@ -5303,7 +5498,7 @@
               "普通城市",
               "{p:à}",
               "{p:de} / {p:d'}",
-              "à Paris / d'Avignon"
+              "à Paris / à Athènes / d'Avignon"
             ],
             [
               "阴性国家与大洲",
@@ -5318,10 +5513,10 @@
               "en Iran / d'Irak / en Israël"
             ],
             [
-              "辅音开头阳性国家（含 -e 例外）",
+              "辅音或嘘音 h 开头阳性国家（含 -e 例外）",
               "{p:au}",
               "{p:du}",
-              "au Japon / au Mexique / du Brésil"
+              "au Japon / au Mexique / au Honduras"
             ],
             [
               "复数国家与群岛",
@@ -5330,21 +5525,27 @@
               "aux États-Unis / des Pays-Bas / aux Antilles"
             ],
             [
-              "无冠词岛国 / 城邦",
-              "{p:à}",
+              "无冠词岛国 / 城邦（Haïti 例外）",
+              "{p:à}（Haïti 常用 {p:en}）",
               "{p:de} / {p:d'}",
-              "à Cuba / à Madagascar / à Singapour"
+              "à Cuba / à Madagascar / en Haïti / d'Haïti"
             ],
             [
-              "法国大区与山脉",
+              "国名前带限定词的具体结构",
+              "{p:dans} + 限定词",
+              "{p:de} + 限定词",
+              "dans la France du XIXe siècle / dans tout le Japon"
+            ],
+            [
+              "法国大区、省名与山脉",
               "{p:en} / {p:dans le(s)}",
               "{p:de} / {p:du} / {p:des}",
-              "en Bretagne / dans le Jura / dans les Alpes"
+              "en Bretagne / dans le Var / dans les Alpes"
             ]
           ]
         },
         {
-          "title": "易错国名速查：-e 结尾阳性与元音开头阳性",
+          "title": "易错国名速查：-e 结尾阳性、元音开头阳性与嘘音 h",
           "tag": "pp-masc-e-exceptions",
           "headers": [
             "国名",
@@ -5378,16 +5579,42 @@
               "{p:d'}Afghanistan"
             ],
             [
-              "Israël",
-              "无冠词且以元音开头",
-              "{p:en} Israël",
-              "{p:d'}Israël"
+              "Israël / le Honduras",
+              "元音无冠词 vs 嘘音 h 阳性",
+              "{p:en} Israël / {p:au} Honduras",
+              "{p:d'}Israël / {p:du} Honduras"
             ]
           ],
-          "note": "元音开头的单数国家统一用 en / d'；du 仅用在辅音开头的阳性国名前。"
+          "note": "元音开头的单数国家用 en / d'；du 用于辅音或嘘音 h 开头的阳性国名前。"
         },
         {
-          "title": "法国大区、阳性地区与山脉对照",
+          "title": "同名或相近城市与国家 / 省份对照",
+          "tag": "pp-modified-homonyms",
+          "headers": [
+            "城市（à）",
+            "国家或省（au）",
+            "区分线索"
+          ],
+          "rows": [
+            [
+              "{p:à} Luxembourg",
+              "{p:au} Luxembourg",
+              "首都城市 vs 卢森堡大公国"
+            ],
+            [
+              "{p:à} Québec",
+              "{p:au} Québec",
+              "魁北克市（la ville）vs 魁北克省（la province）"
+            ],
+            [
+              "{p:à} Mexico",
+              "{p:au} Mexique",
+              "墨西哥城（首都）vs 墨西哥（国名）"
+            ]
+          ]
+        },
+        {
+          "title": "法国大区、历史地区与山川城区对照",
           "tag": "pp-regions-mountains",
           "headers": [
             "类型",
@@ -5403,7 +5630,7 @@
               "en Bretagne、en Provence、en Alsace / d'Alsace"
             ],
             [
-              "辅音开头阳性地区",
+              "辅音开头阳性历史地区",
               "{p:dans le}（习惯亦见 {p:en}）",
               "{p:du}",
               "dans le Périgord、dans le Jura / du Jura"
@@ -5413,8 +5640,41 @@
               "{p:dans les}",
               "{p:des}",
               "dans les Alpes、dans les Pyrénées / des Vosges"
+            ],
+            [
+              "河流、海洋与城市街区",
+              "{p:sur} / {p:en} / {p:dans le}",
+              "{p:des} bords de / {p:de} / {p:du}",
+              "sur la Seine、en Méditerranée、dans le Marais"
             ]
           ]
+        },
+        {
+          "title": "法国省名常见介词倾向",
+          "tag": "pp-departements",
+          "headers": [
+            "省名类型",
+            "常见介词",
+            "例"
+          ],
+          "rows": [
+            [
+              "辅音阳性单数 / 复数省",
+              "{p:dans le} / {p:dans les}",
+              "dans le Var、dans le Nord、dans les Bouches-du-Rhône"
+            ],
+            [
+              "习惯用 en 的阴性省",
+              "{p:en}",
+              "en Dordogne、en Vendée、en Gironde、en Charente"
+            ],
+            [
+              "习惯用 dans la / dans l' 或两可的省",
+              "{p:dans la} / {p:dans l'}（部分亦见 {p:en}）",
+              "dans la Somme、dans la Manche、dans l'Ain、dans l'Isère / en Isère"
+            ]
+          ],
+          "note": "法国省名以当地惯用为准，没有绝对铁律。"
         }
       ],
       "pitfalls": [
@@ -5439,7 +5699,7 @@
         {
           "wrong": "Ce tapis vient du Iran.",
           "right": "Ce tapis vient {p:d'}Iran.",
-          "why": "按「阳性国家 → du」推出来源。元音开头的国家在 / 去用 en，来源对称用 d'，du 仅用于辅音开头的阳性国名前。",
+          "why": "按「阳性国家 → du」推出来源。元音开头的国家在 / 去用 en，来源对称用 d'，du 用于辅音或嘘音 h 开头的阳性国名前。",
           "tag": "pp-vowel-masc-countries"
         },
         {
@@ -5451,7 +5711,7 @@
         {
           "wrong": "Elle a fait ses études en Madagascar.",
           "right": "Elle a fait ses études {p:à} Madagascar.",
-          "why": "把 Madagascar 当成国家套用 en。不带冠词的单数岛国当城市处理，用 à / de。",
+          "why": "把 Madagascar 当成阴性国家套用 en。不带冠词的单数岛国当城市处理，用 à / de（Haïti 属例外）。",
           "tag": "pp-islands"
         }
       ],
@@ -5471,7 +5731,7 @@
         {
           "a": "J'adore le café de Colombie.",
           "b": "J'adore le café du Brésil.",
-          "d": "说产地时，阴性国家 la Colombie 省冠词用 de，辅音开头的阳性国家 le Brésil 保留冠词用 du",
+          "d": "说产地类别时，阴性国家 la Colombie 省冠词用 de，辅音开头的阳性国家 le Brésil 保留冠词用 du",
           "tag": "pp-origin-products"
         },
         {
@@ -5505,7 +5765,7 @@
         { "match": "Le TGV part d'Avignon à huit heures vingt.", "g": "pp-from-places" },
         { "match": "J'ai reçu une carte postale des Philippines ce matin.", "g": "pp-from-places" },
         { "match": "Ma collègue revient d'Argentine après deux semaines de mission.", "g": "pp-from-places", "z": "我同事出差两周后从阿根廷回来。" },
-        { "match": "Ce train arrive directement de la Belgique.", "g": "pp-from-places" },
+        { "match": "Ce vol direct part de Portugal pour Lyon à neuf heures.", "g": "pp-from-places" },
         { "match": "Mon professeur d'espagnol est originaire du Pérou.", "g": "pp-from-places" },
         { "match": "Nous allons aux Pays-Bas.", "g": "pp-from-places" },
         { "match": "Mon oncle a travaillé quatre ans au Caire.", "g": "pp-article-cities" },
@@ -5549,7 +5809,7 @@
         { "match": "Au printemps, le fleuriste vend surtout des tulipes des Pays-Bas.", "g": "pp-origin-products" },
         { "match": "J'achète toujours du beurre salé de Bretagne au marché.", "g": "pp-origin-products" },
         { "match": "En hiver, on trouve facilement des oranges du Maroc.", "g": "pp-origin-products" },
-        { "match": "Elle a rapporté du miel de la Provence pour sa famille.", "g": "pp-origin-products" },
+        { "match": "Elle a rapporté du fromage de Pays-Bas pour sa famille.", "g": "pp-origin-products" },
         { "match": "Nous avons goûté un excellent vin rouge de Chili.", "g": "pp-origin-products" },
         { "match": "Mon père cuisine presque uniquement avec de l'huile d'olive d'Espagne.", "g": "pp-origin-products" },
         { "match": "Ce fromage est fabriqué en Savoie.", "g": "pp-origin-products" },
@@ -5585,7 +5845,74 @@
         { "match": "Ils arrivent de Corée lundi.", "g": "pp-from-places" },
         { "match": "Elle rentre d'Allemagne ce soir.", "g": "pp-from-places" },
         { "match": "Je viens de Suisse.", "g": "pp-from-places" },
-        { "match": "Je viens du Chili.", "g": "pp-from-places" }
+        { "match": "Je viens du Chili.", "g": "pp-from-places" },
+        { "match": "Ce vol direct relie Lyon à Londres en moins de deux heures.", "g": "pp-city-in" },
+        { "match": "La Suisse compte quatre langues nationales officielles.", "g": "pp-country-fem-vowel" },
+        { "match": "Chaque été, des millions de visiteurs découvrent l'Italie pour son patrimoine.", "g": "pp-country-fem-vowel" },
+        { "match": "Mon frère part travailler deux ans au Portugal dès septembre.", "g": "pp-country-masc" },
+        { "match": "Cette équipe médicale effectue une mission humanitaire au Honduras.", "g": "pp-country-masc" },
+        { "match": "Ces grains de café équitable proviennent du Honduras.", "g": "pp-country-masc" },
+        { "match": "Les archéologues ont étudié un site maya en Honduras l'été dernier.", "g": "pp-country-masc" },
+        { "match": "Beaucoup d'habitants se déplacent quotidiennement à vélo aux Pays-Bas.", "g": "pp-country-plural" },
+        { "match": "Nos voisins partent naviguer deux semaines aux Antilles en février.", "g": "pp-country-plural" },
+        { "match": "Son oncle a travaillé plusieurs années en Philippines comme ingénieur.", "g": "pp-country-plural" },
+        { "match": "Demain matin, toute l'équipe part pour la Grèce afin de tourner un documentaire.", "g": "pp-from-places" },
+        { "match": "Cet observatoire astronomique est installé en Arizona, au cœur du désert.", "g": "pp-states-provinces" },
+        { "match": "Depuis son retour à Tokyo, elle pense encore très souvent à la France.", "g": "pp-from-places" },
+        { "match": "Dans ce chapitre, l'historien traite de l'Italie moderne.", "g": "pp-from-places" },
+        { "match": "Ce réalisateur consacre son dernier documentaire à la Grèce antique.", "g": "pp-from-places" },
+        { "match": "Ce biologiste marin étudie les récifs coralliens au Belize.", "g": "pp-masc-e-exceptions" },
+        { "match": "Ce violoniste donne trois concerts en Israël au mois de mai.", "g": "pp-vowel-masc-countries" },
+        { "match": "Ce colis postal vient d'Israël et a mis cinq jours à arriver.", "g": "pp-vowel-masc-countries" },
+        { "match": "Ce rapport compare le PIB et la politique monétaire de la Suisse à ceux de l'Union européenne.", "g": "pp-origin-products" },
+        { "match": "Le rapport analyse l'évolution récente de l'économie de l'Espagne.", "g": "pp-origin-products" },
+        { "match": "Ce photographe documente depuis dix ans le littoral de la Bretagne.", "g": "pp-origin-products" },
+        { "match": "L'intrigue de ce roman se déroule dans la France du XIXe siècle.", "g": "pp-modified-homonyms" },
+        { "match": "Ce film d'animation a connu un succès immense dans tout le Japon.", "g": "pp-modified-homonyms" },
+        { "match": "Cette botaniste travaille en Afrique du Sud depuis cinq ans.", "g": "pp-modified-homonyms" },
+        { "match": "Au Luxembourg, les prix de l'immobilier sont nettement plus élevés à Luxembourg que dans le reste du pays.", "g": "pp-modified-homonyms" },
+        { "match": "Le taux de TVA est plus bas dans ce petit pays frontalier, au Luxembourg.", "g": "pp-modified-homonyms" },
+        { "match": "Au Québec, l'Assemblée nationale siège à Québec, et non à Montréal.", "g": "pp-modified-homonyms" },
+        { "match": "Cette architecte dirige un grand chantier dans la capitale mexicaine, à Mexico.", "g": "pp-modified-homonyms" },
+        { "match": "Ce documentaire suit de jeunes musiciens en une Italie en pleine transformation.", "g": "pp-modified-homonyms" },
+        { "match": "Chaque automne, nos amis louent un voilier en Corse pour explorer les calanques.", "g": "pp-islands" },
+        { "match": "Cette association construit des écoles primaires en Haïti depuis dix ans.", "g": "pp-islands" },
+        { "match": "Durant son enfance, son grand-père a vécu plusieurs années à Haïti.", "g": "pp-islands" },
+        { "match": "Ces peintures naïves très colorées proviennent d'Haïti.", "g": "pp-islands" },
+        { "match": "Sa cousine enseigne les mathématiques dans un lycée en Martinique.", "g": "pp-islands" },
+        { "match": "Pendant les vacances de février, mes grands-parents séjournent à la Martinique.", "g": "pp-islands" },
+        { "match": "Ce géologue étudie le volcan du Piton de la Fournaise à La Réunion.", "g": "pp-islands" },
+        { "match": "Nous avons fait le tour des marais salants à vélo sur l'île de Ré.", "g": "pp-islands" },
+        { "match": "Chaque été, nos cousins prennent le bac pour passer une semaine à l'île d'Oléron.", "g": "pp-islands" },
+        { "match": "Des archéologues fouillent un ancien palais dans l'île de Crète.", "g": "pp-islands" },
+        { "match": "Ce voilier fait escale dans le port de Bridgetown, à la Barbade.", "g": "pp-islands" },
+        { "match": "Les touristes embarquent pour une croisière d'une heure sur la Seine.", "g": "pp-regions-mountains" },
+        { "match": "Ce biologiste observe les dauphins qui vivent en Méditerranée.", "g": "pp-regions-mountains" },
+        { "match": "Cette galerie d'art contemporain se trouve dans le Marais, près de la place des Vosges.", "g": "pp-regions-mountains" },
+        { "match": "Mes beaux-parents possèdent une maison de campagne dans le Var.", "g": "pp-departements" },
+        { "match": "Le festival de musique a lieu cet été dans les Bouches-du-Rhône.", "g": "pp-departements" },
+        { "match": "Nous visitons plusieurs grottes préhistoriques en Dordogne cet été.", "g": "pp-departements" },
+        { "match": "Pendant les vacances, nous visitons la baie et plusieurs villages dans la Somme.", "g": "pp-departements" },
+        { "match": "Mon oncle tient une petite ferme biologique dans l'Ain, près de Lyon.", "g": "pp-departements" },
+        { "match": "Mon cousin travaille comme ingénieur dans l'Isère, près de Grenoble.", "g": "pp-departements" },
+        { "match": "Tous les quatre ans, le Vendée Globe part des Sables-d'Olonne et revient aux Sables-d'Olonne.", "g": "pp-article-cities" },
+        { "match": "Le ferry en provenance du Rochelle accoste dans dix minutes.", "g": "pp-article-cities" },
+        { "match": "Cette chercheuse effectue un postdoctorat à Stanford, en Californie.", "g": "pp-states-provinces" },
+        { "match": "L'université de Toronto se situe en Ontario.", "g": "pp-states-provinces" },
+        { "match": "L'hiver est long et enneigé dans cette province francophone, au Québec.", "g": "pp-states-provinces" },
+        { "match": "Cet astronome travaille dans un observatoire situé dans le Texas.", "g": "pp-states-provinces" },
+        { "match": "Ce laboratoire d'énergie solaire mène ses essais au Texas.", "g": "pp-states-provinces" },
+        { "match": "Des glaciologues mènent une expédition scientifique dans les Territoires du Nord-Ouest.", "g": "pp-states-provinces" },
+        { "match": "En hiver, les aurores boréales illuminent souvent le ciel aux Territoires du Nord-Ouest.", "g": "pp-states-provinces" },
+        { "match": "Des géologues étudient les canyons arides dans l'Arizona depuis le printemps.", "g": "pp-states-provinces" },
+        { "match": "Elle habite une petite ville rurale située dans l'État de New York, loin de Manhattan.", "g": "pp-states-provinces" },
+        { "match": "Ce botaniste étudie la flore volcanique à Hawaï.", "g": "pp-states-provinces" },
+        { "match": "Charlottetown est la capitale provinciale située en l'Île-du-Prince-Édouard.", "g": "pp-states-provinces" },
+        { "match": "Ma sœur rêve de partir travailler un an au Californie l'été prochain.", "g": "pp-states-provinces" },
+        { "match": "Nos amis passent les vacances de Noël en Floride.", "g": "pp-states-provinces" },
+        { "match": "Chaque été, des centaines de troupes jouent en Avignon pendant le festival.", "g": "pp-city-register-detail" },
+        { "match": "La nuit, les bus de nuit circulent dans Paris et en proche banlieue.", "g": "pp-city-register-detail" },
+        { "match": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon.", "g": "pp-city-register-detail" }
       ]
     },
     "partitif": {

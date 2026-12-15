@@ -648,7 +648,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "地点副词在复合时态中的位置", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法位置", "status": "unchecked" }
       ],
-      "from": ["F-19", "A-16", "O-23"]
+      "from": ["F-19", "A-16", "O-23"],
+      "cross": {
+        "topic": "place-adverb-vs-preposition",
+        "owner": { "point": "lieu", "rule": "lieu-adv-vs-prep" },
+        "peers": [{ "point": "adverbes", "rule": "adv-position-long-place-time" }]
+      }
     },
     {
       "id": "adv-pos-partout-literary-mid",
