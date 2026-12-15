@@ -7,48 +7,6 @@
       "match": "jouent"
     },
     {
-      "point": "comparatif",
-      "text": "Le magasin ferme à 19 h : mieux vaut y aller maintenant.",
-      "rule": "IL_FAUT",
-      "match": "mieux vaut"
-    },
-    {
-      "point": "comparatif",
-      "text": "Mieux vaut vérifier l'horaire du train avant de partir.",
-      "rule": "IL_FAUT",
-      "match": "Mieux vaut"
-    },
-    {
-      "point": "comparatif",
-      "text": "Dans « Ce pull est plus chaud que ma veste », le mot « plus » se prononce /ply/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "ply"
-    },
-    {
-      "point": "comparatif",
-      "text": "Dans « Ce documentaire est plus intéressant que l'article », le mot « plus » se prononce /plyz/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plyz"
-    },
-    {
-      "point": "comparatif",
-      "text": "Dans « Depuis son déménagement, il est plus heureux qu'avant », le mot « plus » se prononce /plyz/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plyz"
-    },
-    {
-      "point": "comparatif",
-      "text": "Dans « Ce dessert est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plys"
-    },
-    {
-      "point": "comparatif",
-      "text": "Dans « Cette année, elle voyage plus que son frère », le mot « plus » se prononce /plys/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plys"
-    },
-    {
       "point": "nombres-temps",
       "text": "Mon grand-père a quatre-vingts ans et habite au numéro deux cent.",
       "rule": "CENT",

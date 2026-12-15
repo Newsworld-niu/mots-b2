@@ -21,7 +21,8 @@
         "plus-que-parfait",
         "gerondif",
         "hypothese-systeme",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "comparatif"
       ],
       "rules": [
         {
@@ -1055,7 +1056,8 @@
         "anteriorite",
         "infinitif",
         "imperatif",
-        "modaux"
+        "modaux",
+        "comparatif"
       ],
       "rules": [
         {
@@ -11811,6 +11813,7 @@
         "indefinis",
         "lieu",
         "interrogation",
+        "comparaison-nuances",
         "registre-inversion",
         "cause-consequence",
         "modaux",

@@ -115,14 +115,17 @@ const LOCKED_WRONG = [
   "y-en r3 *J'y ne vais plus",
   "y-en r9 *il en y a",
   "y-en r12 *achetées",
-  // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r10 comp-poss-superlatif
+  // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r9 comp-poss-superlatif, r12 comp-lexical-davantage
   "comparatif r1 *aussi de",
   "comparatif r1 *Il travaille aussi que moi",
   "comparatif r2 *plus bon",
   "comparatif r2 *plus bien",
   "comparatif r4 *plus pire",
   "comparatif r5 *il faut mieux",
-  "comparatif r10 *ma la meilleure amie",
+  "comparatif r9 *ma la meilleure amie",
+  "comparatif r12 *d'avantage",
+  "comparatif r12 *plus supérieur",
+  "comparatif r12 *supérieur que",
   // pronoun batch (tiered point) + coverage 5d: pronominaux
   "pronominaux r2 *Paul et Marc s'ont perdus",
   "pronominaux r2 *se ne sont pas",
@@ -273,11 +276,11 @@ const LOCKED_WRONG = [
   "proportion r3 *augmenter à",
   "proportion decide3 *augmenter à",
   "proportion pf0 *augmenter à",
-  // clause batch (tiered point): comparaison-nuances r1 cn-plus-plus, r3 cn-comme-si, r5 cn-same-different
+  // clause batch (tiered point): comparaison-nuances r1 cn-plus-plus, r3 cn-comme-si, r6 cn-same-different
   "comparaison-nuances r1 *Le plus je lis…",
   "comparaison-nuances r3 *comme s'il est",
   "comparaison-nuances r3 *comme s'il serait",
-  "comparaison-nuances r5 *le même … comme",
+  "comparaison-nuances r6 *le même … comme",
   // syntax-1 batch (tiered point): passif-autres r0 pa-on-active, r3 pa-coi-no-passive, r4 pa-se-faire-invar
   "passif-autres r0 *on a été évacué l'immeuble",
   "passif-autres r3 *J'ai été offert un livre",
@@ -360,9 +363,13 @@ const LOCKED_IPA = [
   "comparatif r8 [ply]",
   "comparatif r8 [plyz]",
   "comparatif r8 [plys]",
+  "comparatif r8 [plys]",
+  "comparatif r8 [ply]",
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
   "comparatif decide4 [plys]",
+  "comparatif decide4 [plys]",
+  "comparatif decide4 [ply]",
   // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
   "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",

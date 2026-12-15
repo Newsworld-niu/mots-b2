@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { drillId } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
+import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
@@ -65,6 +66,8 @@ const REQUIRED_ALL = [
   "passif-autres",
   "lieu",
   "place-prep",
+  "comparatif",
+  "comparaison-nuances",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1173,6 +1176,15 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       "articles-nuances#art-titles-names",
       "contraction#place-names-contract",
     ],
+    "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
+    "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
+    "plus-de-number": [
+      "comparatif#comp-plus-de-num",
+      "comparaison-nuances#cn-plus-de-num",
+      "proportion#prop-approx-words",
+    ],
+    "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
+    "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -4193,4 +4205,360 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       assert.ok(rec.retired.trim().length > 0, `${oldId}: empty retirement reason`);
     }
   }
+});
+
+test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, locked pools, cross-links, legal-variant guards, sprint sync, and drill ledger", () => {
+  const BATCH_9C = ["comparatif", "comparaison-nuances"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是|严禁)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const assertPaired = (text: string, open: string, close: string, label: string) => {
+    let depth = 0;
+    for (const ch of text) {
+      if (ch === open) depth++;
+      else if (ch === close) depth--;
+      assert.ok(depth >= 0, `${label}: unmatched ${close} in ${text}`);
+    }
+    assert.equal(depth, 0, `${label}: unclosed ${open} in ${text}`);
+  };
+  const idSeq = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  // 1. Both points are required and pass full coverage contract validation.
+  assert.ok(COVERAGE_REQUIRED.includes("comparatif"), "comparatif must be in COVERAGE_REQUIRED");
+  assert.ok(COVERAGE_REQUIRED.includes("comparaison-nuances"), "comparaison-nuances must be in COVERAGE_REQUIRED");
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 2. Hardcoded three-party candidate nomination pools from Section 8.
+  const expectedCandidates9c: Record<(typeof BATCH_9C)[number], readonly string[]> = {
+    comparatif: [...idSeq("F-C", 18), ...idSeq("A-C", 16), ...idSeq("O-C", 30)],
+    "comparaison-nuances": [...idSeq("F-N", 17), ...idSeq("A-N", 15), ...idSeq("O-N", 34)],
+  };
+
+  type CrossDef = {
+    topic: string;
+    owner: { point: string; rule: string };
+    peers: { point: string; rule: string }[];
+  };
+  type Contract9c = {
+    candidates: { id: string; by: string; text: string }[];
+    items: {
+      id: string;
+      kind: string;
+      rule: string;
+      strength: string;
+      examples: string[];
+      drills?: unknown[];
+      from: string[];
+      cross?: CrossDef;
+    }[];
+    decisions: { id: string }[];
+  };
+
+  const actualCross9c: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-clause-9c.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; e?: unknown; r?: string[] }[]>;
+  };
+  const totalNew =
+    (newDrillsFile.drills.comparatif?.length ?? 0) +
+    (newDrillsFile.drills["comparaison-nuances"]?.length ?? 0);
+  assert.ok(totalNew >= 100 && totalNew <= 130, `9c new drills ${totalNew} outside 100-130`);
+
+  for (const id of BATCH_9C) {
+    const srcList = newDrillsFile.drills[id] ?? [];
+    for (const raw of srcList) {
+      const kind = raw.k ?? "c";
+      if (kind === "c") {
+        assert.ok(Array.isArray(raw.x) && raw.x.length >= 2 && raw.x.length <= 3, `${id}: choice x length`);
+        assert.equal("e" in raw, false, `${id}: choice must not have top-level e`);
+        for (const entry of raw.x) {
+          assert.ok(
+            Array.isArray(entry) &&
+              entry.length === 2 &&
+              typeof entry[0] === "string" &&
+              entry[0].trim().length > 0 &&
+              typeof entry[1] === "string" &&
+              entry[1].trim().length > 0,
+            `${id}: choice distractor must be [form, why]`,
+          );
+        }
+      }
+    }
+    const newFixes = srcList.filter((d) => d.k === "f");
+    if (newFixes.length > 0) {
+      const okRatio = newFixes.filter((d) => (d.r?.length ?? 0) === 0).length / newFixes.length;
+      assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
+    }
+
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract9c;
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...expectedCandidates9c[id]].sort(),
+      `${id}: locked candidate nomination pool`,
+    );
+    const cited = new Set(contract.items.flatMap((it) => it.from));
+    for (const cid of expectedCandidates9c[id]) {
+      assert.ok(cited.has(cid), `${id}: candidate ${cid} not claimed in any item.from`);
+    }
+    const mustCount = contract.items.filter((i) => i.strength === "must").length;
+    assert.ok(mustCount > contract.items.length / 2, `${id}: must ${mustCount}/${contract.items.length} must be majority`);
+    const kinds = new Set(contract.items.map((i) => i.kind));
+    for (const k of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(kinds.has(k), `${id}: missing item kind ${k}`);
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.examples) && item.examples.length > 0, `${id}/${item.id}: missing examples`);
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills (including recognize)`);
+      if (item.cross) {
+        const sig: [string, ...string[]] = [
+          `${item.cross.owner.point}#${item.cross.owner.rule}`,
+          ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross9c[item.cross.topic]) {
+          assert.deepEqual(actualCross9c[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+        } else {
+          actualCross9c[item.cross.topic] = sig;
+        }
+        const eps = [item.cross.owner, ...item.cross.peers];
+        for (const a of eps) {
+          for (const b of eps) {
+            if (a.point !== b.point) allCrossEndpoints.add(`${a.point}->${b.point}`);
+          }
+        }
+      }
+    }
+
+    const pt = pointById(id);
+    assert.ok((pt.related?.length ?? 0) <= 12, `${id}: related exceeds 12`);
+    for (const tier of ["core", "advanced", "detail"] as const) {
+      assert.ok(pt.rules.some((r) => r.tier === tier), `${id}: empty tier ${tier}`);
+    }
+    const groups = pt.rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of pt.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: h > 30 (${rule.h})`);
+      assertPaired(rule.h, "「", "」", `${id}/${rule.id}`);
+      assertPaired(rule.h, "（", "）", `${id}/${rule.id}`);
+      assert.ok(rule.ex.length >= 2 && rule.ex.length <= 8, `${id}/${rule.id}: ex count ${rule.ex.length} out of [2, 8]`);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${rule.id}: Han in fr example ${fr}`);
+        assert.ok(!fr.includes("↔"), `${id}/${rule.id}: ↔ in fr example ${fr}`);
+        assert.doesNotMatch(fr, /[（）]/u, `${id}/${rule.id}: fullwidth parens in fr example ${fr}`);
+      }
+      const count = pt.drills.filter((d) => d.g === rule.id).length;
+      assert.ok(count >= 3, `${id}/${rule.id}: expected >= 3 retained drills, got ${count}`);
+      assert.doesNotMatch(rule.text, ABS_RE, `${id}/${rule.id}: ABS_RE in rule.text`);
+    }
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.y ?? "", ABS_RE, `${id} drill y has ABS_RE: ${d.s}`);
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt];
+          assert.ok(typeof why === "string" && why.trim().length > 0, `${id}: empty distractor why for ${d.s} / ${opt}`);
+          assert.doesNotMatch(why, ABS_RE, `${id}: ABS_RE in distractor why for ${d.s} / ${opt}`);
+          assert.equal(personLeak(ans, opt), null, `${id}: personLeak for ${d.s}: ${ans} vs ${opt}`);
+        }
+      }
+    }
+  }
+
+  // 3. comp-poss-superlatif promoted from detail to advanced with its pitfall & ex[0] preserved.
+  const compPt = pointById("comparatif");
+  const cnPt = pointById("comparaison-nuances");
+  const possRule = compPt.rules.find((r) => r.id === "comp-poss-superlatif");
+  assert.ok(possRule, "missing comp-poss-superlatif");
+  assert.equal(possRule.tier, "advanced", "comp-poss-superlatif must be in advanced tier");
+  assert.equal(possRule.ex[0][0], "C'est mon {k:plus} beau souvenir d'enfance.");
+  assert.equal(possRule.ex[0][1], "这是我童年最美好的回忆。");
+  assert.ok((compPt.pitfalls ?? []).some((pf) => pf.tag === "comp-poss-superlatif"));
+
+  // 4. Exact cross-topic signatures across all 15 topics (3 reciprocated + 1 merged + 11 new).
+  const expectedCross9c: Record<string, [string, ...string[]]> = {
+    "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
+    "bon-bien-meilleur-mieux": [
+      "comparatif#comp-meilleur-mieux",
+      "adverbes#adv-irregular-common",
+      "mots-confondus#mc-bon-bien-adj-adv",
+    ],
+    "comme-si-anterior": ["comparaison-nuances#cn-comme-si", "imparfait#comme-si", "plus-que-parfait#pqp-comme-si"],
+    "comme-si-imparfait": ["comparaison-nuances#cn-comme-si", "imparfait#comme-si"],
+    "comme-si-no-conditionnel": ["comparaison-nuances#cn-comme-si", "cond-passe#cp-concessive-comme-si"],
+    "comparatif-gap-modifiers": [
+      "comparaison-nuances#cn-gap-modifiers",
+      "adverbes#adv-degree-intensifiers",
+      "comparatif#comp-meilleur-mieux",
+      "mots-confondus#mc-tres-beaucoup",
+    ],
+    "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
+    "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
+    "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
+    "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
+    "plus-de-number": ["comparatif#comp-plus-de-num", "comparaison-nuances#cn-plus-de-num", "proportion#prop-approx-words"],
+    "relative-subjonctif": [
+      "subj-indicatif#mood-relative-subj",
+      "comparatif#comp-superlatif-nuances",
+      "subjonctif#subj-relative-superlative",
+    ],
+    "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
+    "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
+    "vaut-mieux-advice": ["comparatif#comp-vaut-mieux", "conditionnel#cond-advice-expect"],
+  };
+  assert.deepEqual(actualCross9c, expectedCross9c);
+  for (const [pid, added] of [
+    ["comparatif", ["proportion", "conditionnel", "subj-indicatif", "subjonctif"]],
+    ["comparaison-nuances", ["adverbes", "mots-confondus", "subj-indicatif", "cond-passe"]],
+    ["adverbes", ["comparaison-nuances"]],
+    ["mots-confondus", ["comparaison-nuances"]],
+    ["adj-agree", ["comparatif", "comparaison-nuances"]],
+    ["subj-indicatif", ["comparatif", "comparaison-nuances"]],
+    ["subjonctif", ["comparatif"]],
+    ["conditionnel", ["comparatif"]],
+    ["cond-passe", ["comparaison-nuances"]],
+  ] as const) {
+    const rel = pointById(pid).related ?? [];
+    assert.ok(rel.length <= 12, `${pid}: related exceeds 12`);
+    for (const target of added) {
+      assert.ok(rel.includes(target), `${pid}: missing related ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused related ${target}`);
+    }
+  }
+
+  // 5. Frozen hits & LT baseline entries for both points reduced to 0.
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  const batchFrozen = frozen.filter(
+    (f) => f.id.startsWith("comparatif:") || f.id.startsWith("comparaison-nuances:"),
+  );
+  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9c, got ${batchFrozen.length}`);
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    items?: { point: string }[];
+  };
+  const ltList = Array.isArray(ltBase) ? ltBase : (ltBase.items ?? []);
+  const batchLt = ltList.filter((e: { point: string }) => e.point === "comparatif" || e.point === "comparaison-nuances");
+  assert.equal(batchLt.length, 0, `expected 0 lt-baseline hits for 9c, got ${batchLt.length}`);
+
+  // 6. Sprint sync: gs-70 aligns with cn-plus-plus (does not mark et plus wrong); gs-28 & gs-77 avoid absolute wording.
+  const gs70 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-70")!;
+  assert.equal(gs70.point, "comparaison-nuances");
+  assert.equal(gs70.tag, "cn-plus-plus");
+  assert.equal(gs70.category, "error");
+  assert.equal(gs70.difficulty, 5);
+  assert.doesNotMatch(gs70.prompt, /\bet plus\b/iu, "gs-70 must not penalize legal et plus");
+  assert.doesNotMatch(gs70.why, ABS_RE);
+  const gs28 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-28")!;
+  assert.doesNotMatch(gs28.why, /严禁|绝不/u);
+  const gs77 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-77")!;
+  assert.doesNotMatch(gs77.why, /铁律|绝不/u);
+
+  // 7. Section 4.4 legal variants never rejected & independent accept/reject checks via real gradeWritten.
+  const drillById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit, `missing drill ${did}`);
+    return hit;
+  };
+  const writtenDrillById = (pt: GrammarPoint, did: string) => {
+    const hit = drillById(pt, did);
+    if (hit.k !== "t" && hit.k !== "f" && hit.k !== "x") {
+      assert.fail(`expected written drill (t/f/x) for ${did}, got ${hit.k}`);
+    }
+    return hit;
+  };
+  // bz6g0h retired in drill-changes.json
+  assert.equal(compPt.drills.some((d) => d.id === "comparatif:bz6g0h"), false, "bz6g0h must be removed");
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const bzRec = changes.find((c) => c.from === "comparatif:bz6g0h");
+  assert.ok(bzRec && "retired" in bzRec && bzRec.retired.trim().length > 0, "bz6g0h must be retired in drill-changes.json");
+
+  // No drill rejects beaucoup meilleur, et plus, plutôt que + inf, pas aussi vs pas si, plus mauvais vs pire, plus petit vs moindre
+  for (const pt of [compPt, cnPt]) {
+    for (const d of pt.drills) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const dist = d.o.filter((o) => o !== ans);
+        if (/\bmeilleur/iu.test(d.s) && /\bbien\b/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /\bbeaucoup\b/iu.test(o)), `${pt.id} rejects beaucoup before meilleur: ${d.s}`);
+        }
+        if (/,\s*plus\b/iu.test(d.s) && /^plus$/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /^et\s+plus$/iu.test(o)), `${pt.id} rejects et plus: ${d.s}`);
+        }
+        if (/plutôt\s+que\s+de\b/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /^plutôt\s+que$/iu.test(o)), `${pt.id} rejects plutôt que + inf: ${d.s}`);
+        }
+        if (/^pas\s+si$/iu.test(ans)) {
+          assert.ok(!dist.includes("pas aussi"), `${pt.id} rejects pas aussi: ${d.s}`);
+        }
+        if (/^pas\s+aussi$/iu.test(ans)) {
+          assert.ok(!dist.includes("pas si"), `${pt.id} rejects pas si: ${d.s}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /\bbeaucoup\s+meilleur/iu, `${pt.id} fix marks beaucoup meilleur wrong: ${d.s}`);
+        assert.doesNotMatch(span, /^et\s+plus$/iu, `${pt.id} fix marks et plus wrong: ${d.s}`);
+      }
+    }
+  }
+
+  // Specific Section 4.4 drill fixes & independent grading samples (positive + negative)
+  const namylh = writtenDrillById(cnPt, "comparaison-nuances:namylh");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, et plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Le plus on avance dans l'enquête, le plus on découvre de nouvelles pistes.").result, "wrong");
+
+  const qu84 = writtenDrillById(cnPt, "comparaison-nuances:1qu84xg");
+  assert.equal(gradeWritten(qu84, "Plus il travaille, plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Plus il travaille, et plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Le plus il travaille, le plus il gagne d'argent.").result, "wrong");
+
+  const ond = writtenDrillById(cnPt, "comparaison-nuances:1ond22s");
+  assert.doesNotMatch(ond.h ?? "", /以\s*n\s*开头/u, "1ond22s hint must not leave notablement ambiguous");
+  assert.equal(gradeWritten(ond, "nettement").result, "right");
+  assert.equal(gradeWritten(ond, "très").result, "wrong");
+
+  const a03 = writtenDrillById(cnPt, "comparaison-nuances:1a0320v");
+  assert.equal(gradeWritten(a03, "identique").result, "right");
+  assert.equal(gradeWritten(a03, "pareille").result, "right");
+  assert.equal(gradeWritten(a03, "semblable").result, "wrong");
+  assert.equal(gradeWritten(a03, "pareil").result, "wrong");
+
+  const muk = drillById(cnPt, "comparaison-nuances:1mukl7s");
+  assert.doesNotMatch(muk.h ?? "", /\bne\b/iu, "1mukl7s hint must not leak answer ne");
+
+  const ow82 = drillById(cnPt, "comparaison-nuances:ow82gj");
+  assert.equal(ow82.k, "c");
+  assert.ok(!ow82.o.includes("en comparaison à"), "ow82gj must not use disputed en comparaison à as distractor");
+
+  const xg = drillById(compPt, "comparatif:1xgghn5");
+  assert.equal(xg.k, "c");
+  assert.ok(!xg.o.includes("dans"), "1xgghn5 must not use locative-ambiguous dans as distractor");
+
+  const jnp = drillById(compPt, "comparatif:jnphec");
+  assert.equal(jnp.k, "c");
+  assert.ok(!jnp.o.includes("dans le"), "jnphec must not use locative-ambiguous dans le as distractor");
+
+  const bgm = writtenDrillById(compPt, "comparatif:bgmsx");
+  assert.equal(gradeWritten(bgm, "du").result, "right");
+  assert.equal(gradeWritten(bgm, "au").result, "right");
+  assert.equal(gradeWritten(bgm, "dans le").result, "wrong");
+  assert.equal(gradeWritten(bgm, "de le").result, "wrong");
+
+  const ou0 = writtenDrillById(cnPt, "comparaison-nuances:ou0e97");
+  for (const ok of ["ne le prévoyais", "le prévoyais", "ne prévoyais", "prévoyais"]) {
+    assert.equal(gradeWritten(ou0, ok).result, "right", `ou0e97 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
+  assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
 });

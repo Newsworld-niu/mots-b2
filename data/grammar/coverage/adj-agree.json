@@ -1319,7 +1319,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir l'air + 形容词配合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir l'air + 形容词配合", "status": "unchecked" }
       ],
-      "from": ["F-55"]
+      "from": ["F-55"],
+      "cross": {
+        "topic": "avoir-lair-agreement",
+        "owner": { "point": "adj-agree", "rule": "adj-agree-edge-cases" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-appear-on-dirait" }
+        ]
+      }
     },
     {
       "id": "adj-edge-ou-ni",
@@ -1357,7 +1364,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "des plus 与 le plus … possible", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "des plus 与 le plus … possible", "status": "unchecked" }
       ],
-      "from": ["F-57"]
+      "from": ["F-57"],
+      "cross": {
+        "topic": "superlatif-possible-des-plus",
+        "owner": { "point": "adj-agree", "rule": "adj-agree-edge-cases" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-superlatif-ext" }
+        ]
+      }
     },
     {
       "id": "adj-edge-langues-sing",
