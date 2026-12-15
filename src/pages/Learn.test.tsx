@@ -330,3 +330,200 @@ test("Intro: 全部加到卡片 from a saved AI explanation puts it all on the c
   assert.ok(text.includes("场所") && text.includes("Ce site est utile.") && text.includes("小结：site指网站或场所。"));
   setAiCacheForTest(null);
 });
+
+function typeAndSubmit(input: HTMLInputElement, value: string) {
+  act(() => {
+    const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")!.set!;
+    set.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  act(() => {
+    if (input.form) input.form.requestSubmit();
+    else input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  });
+}
+
+test("Quiz (spell): giving up hides empty box and hanging answer, and fills the example blank", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "site", kind: "spell" },
+    { id: "lieu", kind: "intro" },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  assert.ok(document.querySelector(".spell-field"), "input is shown before answering");
+  assert.notEqual(document.querySelector(".prompt .blank")?.textContent?.trim(), "site", "blank is empty before answering");
+
+  fireEvent.click(screen.getByRole("button", { name: "不会，看卡片" }));
+  await settle();
+  act(() => go({ page: "learn" }, null));
+  await settle();
+
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "no empty input box after give-up");
+  assert.equal(document.querySelectorAll(".spell-right").length, 0, "no hanging answer next to an empty box");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "site", "example blank filled with sentence hidden form");
+  assert.ok(document.querySelector('.feedback[role="status"]')?.textContent?.includes("site"), "feedback card still exposes the answer");
+});
+
+test("Quiz (spell): typing wrong shows <del> typed word and <ins> target, fills example blank, and undo restores focused input", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "site", kind: "spell" },
+    { id: "lieu", kind: "intro" },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  const input = document.querySelector<HTMLInputElement>(".spell-field")!;
+  assert.ok(input, "spelling input present");
+  typeAndSubmit(input, "sitte");
+  await settle();
+
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "input is replaced by static result after submit");
+  assert.equal(document.querySelector(".spell-alone del")?.textContent, "sitte", "wrong input shown semantically in <del>");
+  assert.equal(document.querySelector(".spell-alone ins")?.textContent, "site", "correct answer shown semantically in <ins>");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "site", "example blank filled after wrong answer");
+
+  fireEvent.click(screen.getByRole("button", { name: /撤销/ }));
+  await settle();
+
+  assert.equal(store.get().progress.session?.pending, undefined, "pending cleared after undo");
+  const restored = document.querySelector<HTMLInputElement>(".spell-field")!;
+  assert.ok(restored, "input restored after undo");
+  assert.equal(document.activeElement === restored, true, "input regains focus after undo");
+  assert.notEqual(document.querySelector(".prompt .blank")?.textContent?.trim(), "site", "example blank cleared again after undo");
+
+  typeAndSubmit(restored, "site");
+  await settle();
+  assert.equal(store.get().progress.session?.pending?.correct, true, "can submit right answer after undo");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "site", "example blank filled after right answer");
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "no readonly input box left after right answer");
+  assert.equal(document.querySelector(".spell-alone")?.textContent, "site", "accepted answer shown cleanly");
+});
+
+test("Quiz (dictation): giving up displays target in the sentence blank with no empty box", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "site", kind: "dictation" },
+    { id: "lieu", kind: "intro" },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  assert.ok(document.querySelector(".spell-sentence .spell-field"), "dictation input in sentence before answering");
+
+  fireEvent.click(screen.getByRole("button", { name: "不会，看卡片" }));
+  await settle();
+  act(() => go({ page: "learn" }, null));
+  await settle();
+
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "no empty input box in dictation after give-up");
+  assert.equal(document.querySelectorAll(".spell-sentence del").length, 0, "no wrong-word deletion after give-up");
+  assert.equal(document.querySelector(".spell-sentence ins")?.textContent, "site", "sentence blank shows target in <ins>");
+  assert.ok(document.querySelector(".spell-sentence")?.textContent?.includes("Le ") && document.querySelector(".spell-sentence")?.textContent?.includes(" est ouvert."));
+});
+
+test("Quiz (dictation): typing wrong shows <del> and <ins> in sentence, and undo returns to focused input", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "site", kind: "dictation" },
+    { id: "lieu", kind: "intro" },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  const input = document.querySelector<HTMLInputElement>(".spell-sentence .spell-field")!;
+  typeAndSubmit(input, "sitte");
+  await settle();
+
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "input replaced by inline diff after submit");
+  assert.equal(document.querySelector(".spell-sentence del")?.textContent, "sitte", "wrong word in <del> inside sentence");
+  assert.equal(document.querySelector(".spell-sentence ins")?.textContent, "site", "target in <ins> inside sentence");
+
+  fireEvent.click(screen.getByRole("button", { name: /撤销/ }));
+  await settle();
+
+  const restored = document.querySelector<HTMLInputElement>(".spell-sentence .spell-field")!;
+  assert.ok(restored, "dictation input restored on undo");
+  assert.equal(document.activeElement === restored, true, "dictation input focused on undo");
+});
+
+test("Quiz (spell): noun with article keeps sentence form in blank and article+noun in target; no-sentence give-up keeps answer in feedback", async () => {
+  const custom = evictingAtlas(
+    [
+      testEntry("maison", "maison", "房子", {
+        art: "une",
+        g: "f",
+        senses: [{ pos: "n.f.", zh: "房子", en: "" }],
+        ex: [{ en: "Cette maison est belle.", zh: "这房子很美。" }],
+      }),
+      testEntry("bref", "bref", "简短的", { senses: [{ pos: "adj.", zh: "简短的", en: "" }], ex: [] }),
+    ],
+    { audio: (ref) => `/audio/${ref.id}.mp3` },
+  );
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "maison", kind: "spell" },
+    { id: "bref", kind: "spell" },
+  ]);
+  render(<Shell base={custom.atlas} />);
+  await settle();
+
+  const input = document.querySelector<HTMLInputElement>(".spell-field")!;
+  typeAndSubmit(input, "un maison");
+  await settle();
+
+  assert.equal(document.querySelector(".spell-alone del")?.textContent, "un maison", "typed wrong-article form shown in <del>");
+  assert.equal(document.querySelector(".spell-alone ins")?.textContent, "une maison", "full article+noun target shown in <ins>");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "maison", "example blank uses sentence hidden form, not article+noun target");
+  assert.ok(document.querySelector(".feedback-verdict")?.textContent?.includes("冠词要用 une"), "article-wrong verdict preserved");
+
+  fireEvent.click(screen.getByRole("button", { name: /继续/ }));
+  await settle();
+  fireEvent.click(screen.getByRole("button", { name: "不会，看卡片" }));
+  await settle();
+  act(() => go({ page: "learn" }, null));
+  await settle();
+
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "no empty box on no-sentence give-up");
+  assert.equal(document.querySelectorAll(".spell-right").length, 0, "no hanging answer on no-sentence give-up");
+  assert.ok(document.querySelector('.feedback[role="status"]')?.textContent?.includes("bref"), "feedback status exposes answer when no example sentence");
+});
+
+test("Quiz (spell): restored give-up session shows no empty box and fills blank; accent-only keeps ok state", async () => {
+  const custom = evictingAtlas(
+    [
+      testEntry("ecouter", "écouter", "听", { senses: [{ pos: "v.", zh: "听", en: "" }], ex: [{ en: "J'aime écouter la radio.", zh: "我喜欢听广播。" }] }),
+    ],
+    { audio: (ref) => `/audio/${ref.id}.mp3` },
+  );
+  go({ page: "learn" }, null, true);
+  // Restored session already in give-up state (pending.value === "")
+  store.progress((p) => ({
+    ...p,
+    session: {
+      id: "s-restored",
+      started: Date.now(),
+      steps: [{ id: "ecouter", kind: "spell" }],
+      index: 0,
+      graded: {},
+      newIds: [],
+      reviewIds: ["ecouter"],
+      pending: { correct: false, value: "" },
+    },
+  }));
+  const first = render(<Shell base={custom.atlas} />);
+  await settle();
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "restored give-up has no empty input box");
+  assert.equal(document.querySelectorAll(".spell-right").length, 0, "restored give-up has no hanging answer");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "écouter", "restored give-up fills example blank");
+  first.unmount();
+
+  // Accent-only answer still shows ok state and fills example blank
+  startSession([{ id: "ecouter", kind: "spell" }]);
+  render(<Shell base={custom.atlas} />);
+  await settle();
+  typeAndSubmit(document.querySelector<HTMLInputElement>(".spell-field")!, "ecouter");
+  await settle();
+  assert.equal(document.querySelectorAll(".spell-field").length, 0, "no readonly input box after accent-only answer");
+  assert.equal(document.querySelector(".spell-alone .spell-ok")?.textContent, "ecouter", "typed word shown in ok state");
+  assert.equal(document.querySelector(".prompt .blank")?.textContent, "écouter", "example blank filled with accented form");
+  assert.ok(document.querySelector(".feedback-verdict")?.textContent?.includes("只是重音不对"), "accent-only verdict preserved");
+});
