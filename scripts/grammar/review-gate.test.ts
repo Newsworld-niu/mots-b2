@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { baseEnvVar, resolveBase, root } from "./check-base.ts";
 import { aggregate, reviewContext, type Task, type Context } from "./review-gate.ts";
 
 function simulate(context: Context, codes: Partial<Record<Task, number>> = {}) {
@@ -93,4 +98,71 @@ test("local missing base fails diff checks with specific reason, valid Actions b
   assert.equal(ciResult.exit, 0);
   assert.deepEqual(ciResult.calls, ["build", "variants", "progress", "C1", "history", "LT config"]);
   assert.equal(ciResult.rows.find((r) => r.name === "LT config")?.reason, undefined);
+});
+
+test("corrupt base object makes gate:review exit non-zero while genuinely missing object skips explicitly in Actions", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "review-gate-corrupt-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+
+  const env = { ...process.env };
+  for (const key of [
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_COMMON_DIR",
+    "GITHUB_ACTIONS",
+    baseEnvVar,
+  ]) {
+    delete env[key];
+  }
+  const git = (args: string[]) =>
+    execFileSync("git", args, { cwd: dir, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+
+  git(["init", "-b", "main"]);
+  git(["config", "user.name", "Test"]);
+  git(["config", "user.email", "test@example.com"]);
+  writeFileSync(join(dir, "atlas.json"), '{"v":1}\n', "utf8");
+  git(["add", "atlas.json"]);
+  git(["commit", "-m", "first"]);
+
+  const corruptSha = "1".repeat(40);
+  const missingSha = "2".repeat(40);
+  const corruptDir = join(dir, ".git", "objects", corruptSha.slice(0, 2));
+  mkdirSync(corruptDir, { recursive: true });
+  writeFileSync(join(corruptDir, corruptSha.slice(2)), "bad object", "utf8");
+
+  assert.throws(
+    () => resolveBase({ cwd: dir, env: { GITHUB_ACTIONS: "true", [baseEnvVar]: corruptSha } }),
+    /inflate|unpack|cat-file/i,
+  );
+
+  const gateRun = spawnSync(process.execPath, ["--import", "tsx", "scripts/grammar/review-gate.ts"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...env,
+      GIT_DIR: join(dir, ".git"),
+      GITHUB_ACTIONS: "true",
+      LT_URL: "http://127.0.0.1:9",
+      [baseEnvVar]: corruptSha,
+    },
+  });
+  assert.equal(gateRun.error, undefined);
+  assert.notEqual(gateRun.status, 0, `expected non-zero exit for corrupt object, got stdout:\n${gateRun.stdout}`);
+  assert.match(gateRun.stderr, /inflate|unpack|cat-file/i);
+
+  const missing = resolveBase({ cwd: dir, env: { GITHUB_ACTIONS: "true", [baseEnvVar]: missingSha } });
+  assert.equal(missing.base, undefined);
+  assert.equal(missing.code, "unavailable");
+  const missingCtx = reviewContext(missing.base, undefined, "working", { GITHUB_ACTIONS: "true" }, missing.reason);
+  const missingResult = simulate(missingCtx);
+  assert.equal(missingResult.exit, 0);
+  for (const name of ["progress", "C1", "history"] as const) {
+    const row = missingResult.rows.find((r) => r.name === name);
+    assert.equal(row?.status, "skipped");
+    assert.equal(row?.reason, missing.reason);
+  }
+  assert.match(missingResult.rows.find((r) => r.name === "LT config")?.reason ?? "", /跳过基线只减校验/);
 });

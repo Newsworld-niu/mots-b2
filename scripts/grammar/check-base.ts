@@ -21,25 +21,120 @@ export type BaseResolution =
 const ZERO_SHA = /^0{40}(?:0{24})?$/;
 const COMMIT_SHA = /^(?:[0-9a-f]{7,40}|[0-9a-f]{64})$/i;
 
-function gitCatFileType(
-  spec: string,
-  cwd: string,
-): { status: "ok"; type: string; sha: string } | { status: "missing" } | { status: "ambiguous" } {
+type GitObjectCheck =
+  | { status: "ok"; type: string; sha: string }
+  | { status: "missing" }
+  | { status: "ambiguous" };
+
+function gitEnv(): NodeJS.ProcessEnv {
+  return { ...process.env, LC_ALL: "C" };
+}
+
+function hasGitError(stderr: string): boolean {
+  return /(?:^|\r?\n)\s*(?:error|fatal|BUG):/i.test(stderr);
+}
+
+function gitCatFileType(spec: string, cwd: string): GitObjectCheck {
   const result = spawnSync("git", ["cat-file", "--batch-check=%(objecttype) %(objectname)"], {
     cwd,
     input: spec + "\n",
     encoding: "utf8",
+    env: gitEnv(),
   });
   if (result.error) throw result.error;
+  const stderr = result.stderr.trim();
   if (result.status !== 0) {
-    throw new Error(`git cat-file 失败（退出码 ${result.status}）：${result.stderr.trim() || spec}`);
+    throw new Error(`git cat-file 失败（退出码 ${result.status ?? result.signal}）：${stderr || spec}`);
   }
   const line = result.stdout.trim();
-  if (line === `${spec} missing`) return { status: "missing" };
   if (line === `${spec} ambiguous`) return { status: "ambiguous" };
+  if (hasGitError(stderr)) {
+    throw new Error(`git cat-file 报告错误（${spec}）：${stderr}`);
+  }
+  if (line === `${spec} missing`) {
+    if (stderr) {
+      throw new Error(`git cat-file 报告异常（${spec}）：${stderr}`);
+    }
+    return { status: "missing" };
+  }
   const space = line.indexOf(" ");
   if (space <= 0) throw new Error(`无法解析 git cat-file 输出：${line}`);
   return { status: "ok", type: line.slice(0, space), sha: line.slice(space + 1) };
+}
+
+function resolveObjectBySha(sha: string, cwd: string): GitObjectCheck {
+  const query = sha.toLowerCase();
+  const disambiguate = spawnSync("git", ["rev-parse", `--disambiguate=${query}`], {
+    cwd,
+    encoding: "utf8",
+    env: gitEnv(),
+  });
+  if (disambiguate.error) throw disambiguate.error;
+  const disambiguateErr = disambiguate.stderr.trim();
+  if (disambiguate.status !== 0) {
+    throw new Error(
+      `git rev-parse --disambiguate 失败（退出码 ${disambiguate.status ?? disambiguate.signal}）：${disambiguateErr || sha}`,
+    );
+  }
+  if (hasGitError(disambiguateErr)) {
+    throw new Error(`git rev-parse --disambiguate 报告错误（${sha}）：${disambiguateErr}`);
+  }
+  const matches = [
+    ...new Set(
+      disambiguate.stdout
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((oid) => oid.startsWith(query)),
+    ),
+  ];
+  if (matches.length === 0) {
+    if (disambiguateErr) {
+      throw new Error(`git rev-parse --disambiguate 报告异常（${sha}）：${disambiguateErr}`);
+    }
+    return { status: "missing" };
+  }
+  if (matches.length > 1) return { status: "ambiguous" };
+
+  const fullSha = matches[0];
+  const typeCheck = spawnSync("git", ["-c", "advice.objectNameWarning=false", "cat-file", "-t", fullSha], {
+    cwd,
+    encoding: "utf8",
+    env: gitEnv(),
+  });
+  if (typeCheck.error) throw typeCheck.error;
+  const typeErr = typeCheck.stderr.trim();
+  if (typeCheck.status !== 0) {
+    throw new Error(`git cat-file -t 失败（退出码 ${typeCheck.status ?? typeCheck.signal}）：${typeErr || fullSha}`);
+  }
+  if (hasGitError(typeErr)) {
+    throw new Error(`git cat-file -t 报告错误（${fullSha}）：${typeErr}`);
+  }
+  const type = typeCheck.stdout.trim();
+  if (!type) throw new Error(`无法解析 git cat-file -t 输出：${fullSha}`);
+
+  if (type === "commit") {
+    const verifyCommit = spawnSync(
+      "git",
+      ["-c", "advice.objectNameWarning=false", "rev-parse", "--verify", `${fullSha}^{commit}`],
+      {
+        cwd,
+        encoding: "utf8",
+        env: gitEnv(),
+      },
+    );
+    if (verifyCommit.error) throw verifyCommit.error;
+    const verifyErr = verifyCommit.stderr.trim();
+    if (verifyCommit.status !== 0) {
+      throw new Error(
+        `git rev-parse --verify 失败（退出码 ${verifyCommit.status ?? verifyCommit.signal}）：${verifyErr || fullSha}`,
+      );
+    }
+    if (hasGitError(verifyErr)) {
+      throw new Error(`git rev-parse --verify 报告错误（${fullSha}）：${verifyErr}`);
+    }
+  }
+
+  return { status: "ok", type, sha: fullSha };
 }
 
 export function resolveBase(options: ResolveBaseOptions = {}): BaseResolution {
@@ -73,7 +168,7 @@ export function resolveBase(options: ResolveBaseOptions = {}): BaseResolution {
         reason: `${baseEnvVar} 不是合法的提交 SHA：${value}`,
       };
     }
-    const obj = gitCatFileType(value, cwd);
+    const obj = resolveObjectBySha(value, cwd);
     if (obj.status === "missing") {
       return {
         base: undefined,
@@ -109,9 +204,17 @@ export function resolveBase(options: ResolveBaseOptions = {}): BaseResolution {
     for (const ref of ["origin/main", "main"]) {
       const refObj = gitCatFileType(ref, cwd);
       if (refObj.status !== "ok") continue;
-      const result = spawnSync("git", ["merge-base", "HEAD", ref], { cwd, encoding: "utf8" });
+      const result = spawnSync("git", ["merge-base", "HEAD", ref], {
+        cwd,
+        encoding: "utf8",
+        env: gitEnv(),
+      });
       if (result.error) throw result.error;
+      const stderr = result.stderr.trim();
       if (result.status === 0 && result.stdout.trim()) {
+        if (hasGitError(stderr)) {
+          throw new Error(`git merge-base 报告错误（${ref}）：${stderr}`);
+        }
         const base = result.stdout.trim();
         if (actions && base === head) {
           return {
@@ -122,8 +225,8 @@ export function resolveBase(options: ResolveBaseOptions = {}): BaseResolution {
         }
         return { base };
       }
-      if (result.status !== 1) {
-        throw new Error(`git merge-base 失败（${ref}，退出码 ${result.status}）：${result.stderr.trim()}`);
+      if (result.status !== 1 || hasGitError(stderr)) {
+        throw new Error(`git merge-base 失败（${ref}，退出码 ${result.status ?? result.signal}）：${stderr}`);
       }
     }
   }
