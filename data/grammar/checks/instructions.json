@@ -35,5 +35,25 @@
     "cue": "带无否定意义的 ne",
     "structure": "expletive",
     "source": "data/grammar/coverage/subj-indicatif.json"
+  },
+  "lieu:nqjcd8": {
+    "cue": "用助动词 + 过去分词表示当天已完成的一次事件，以 ne … nulle part 否定并按常规放在分词后",
+    "starts": "n'est allé",
+    "source": "data/grammar/coverage/lieu.json#lieu-nulle-part-after-pp"
+  },
+  "lieu:6oli26": {
+    "cue": "按常规放在分词后，其余词序不变",
+    "starts": "Je ne l'ai croisé",
+    "source": "data/grammar/coverage/lieu.json#lieu-nulle-part-after-pp"
+  },
+  "lieu:lq90kt": {
+    "cue": "保留前句的具体方位关系",
+    "starts": "sous",
+    "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
+  },
+  "lieu:1tx4lxy": {
+    "cue": "保留前句的具体方位介词",
+    "starts": "devant",
+    "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
   }
 }

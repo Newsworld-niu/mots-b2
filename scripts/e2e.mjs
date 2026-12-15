@@ -3,6 +3,7 @@
 import { chromium } from "playwright";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
+import { captureWaitError, evaluateWaitCheck } from "./e2e-lib.mjs";
 
 const BASE = (process.env.FR_URL ?? "http://127.0.0.1:5190/").replace(/\/?$/, "/");
 const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -82,10 +83,10 @@ for (let i = 0; i < 300; i++) {
     kinds.add("option");
     answered++;
     await page.locator(".option:not([disabled])").first().click();
-  } else if (await page.locator(".spell-input").count()) {
+  } else if (await page.locator(".spell-field").count()) {
     kinds.add("spell");
     answered++;
-    await page.locator(".spell-input").first().fill("zzz");
+    await page.locator(".spell-field").first().fill("zzz");
     await page.keyboard.press("Enter");
   } else { await settle(page, 200); }
   await settle(page, 150);
@@ -453,35 +454,27 @@ check(
 check("篇章 shows the grid score (5 × 3 = 15/25)", (await p3.locator(".essay-total").first().innerText()).replace(/\s+/g, "") === "15/25");
 check("篇章 shows the corrected version", (await p3.getByText("改好的版本").count()) === 1);
 await p3.locator("summary", { hasText: "逐处修改" }).first().click();
-let essayPointErr = "";
-await p3.locator(".essay-point").first().waitFor({ state: "visible", timeout: 10000 }).catch((e) => {
-  essayPointErr = String(e?.message ?? e).split("\n")[0];
-});
+const essayPointWait = await captureWaitError(
+  p3.locator(".essay-point").first().waitFor({ state: "visible", timeout: 10000 }),
+);
 const keepNoteBtn = p3.getByRole("button", { name: /存进错句本/ }).first();
 await keepNoteBtn.waitFor({ state: "visible", timeout: 10000 });
 await keepNoteBtn.click();
-let keepNoteErr = "";
-await p3
-  .getByRole("button", { name: /已存进错句本/ })
-  .first()
-  .waitFor({ state: "visible", timeout: 10000 })
-  .catch((e) => {
-    keepNoteErr = String(e?.message ?? e).split("\n")[0];
-  });
-await p3
-  .waitForFunction(
+const keepNoteBtnWait = await captureWaitError(
+  p3.getByRole("button", { name: /已存进错句本/ }).first().waitFor({ state: "visible", timeout: 10000 }),
+);
+const keepNoteStoreWait = await captureWaitError(
+  p3.waitForFunction(
     () => (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").essayNotes?.length ?? 0) === 1,
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    keepNoteErr = keepNoteErr || String(e?.message ?? e).split("\n")[0];
-  });
-check(
-  "篇章 keeps a correction in the 错句本",
-  (await progressOf(p3))?.essayNotes?.length === 1 && (await p3.getByRole("button", { name: /已存进错句本/ }).count()) === 1,
-  [essayPointErr, keepNoteErr].filter(Boolean).join(" | "),
+  ),
 );
+const keepNoteCheck = evaluateWaitCheck(
+  (await progressOf(p3))?.essayNotes?.length === 1 && (await p3.getByRole("button", { name: /已存进错句本/ }).count()) === 1,
+  [essayPointWait, keepNoteBtnWait, keepNoteStoreWait],
+);
+check("篇章 keeps a correction in the 错句本", keepNoteCheck.ok, keepNoteCheck.detail);
 await p3.getByRole("button", { name: /照批改改一稿/ }).click();
 const second = (await p3.locator(".essay-input").inputValue()).replace("il fait beau", "il faisait beau");
 await p3.locator(".essay-input").fill(second);
@@ -493,28 +486,32 @@ await p3.getByRole("button", { name: /看范文/ }).click();
 await p3.waitForSelector(".essay-model", { timeout: 10000 }).catch(() => {});
 check("篇章 shows a model text with patterns to reuse", /Merci mille fois pour/.test(await p3.locator(".essay-model").innerText().catch(() => "")) && sent("essay_model")?.learnerText === second);
 await p3.getByRole("button", { name: /返回题目/ }).click();
-let historyErr = "";
-await p3.locator(".essay-history").waitFor({ state: "visible", timeout: 10000 }).catch((e) => {
-  historyErr = String(e?.message ?? e).split("\n")[0];
-});
-check("篇章 history lists both drafts' scores", /15\/25 → 二稿 17\/25/.test(await p3.locator(".essay-history").innerText()) && /错句本（1）/.test(await p3.locator("main").innerText()), historyErr);
+const historyWait = await captureWaitError(
+  p3.locator(".essay-history").waitFor({ state: "visible", timeout: 10000 }),
+);
+const historyText = historyWait.ok ? await p3.locator(".essay-history").innerText() : "";
+const historyCheck = evaluateWaitCheck(
+  /15\/25 → 二稿 17\/25/.test(historyText) && /错句本（1）/.test(await p3.locator("main").innerText()),
+  [historyWait],
+);
+check("篇章 history lists both drafts' scores", historyCheck.ok, historyCheck.detail);
 await p3.getByRole("button", { name: /出题并开始写/ }).click();
-let newTaskErr = "";
-await p3.waitForSelector(".essay-title", { timeout: 10000 }).catch((e) => {
-  newTaskErr = String(e?.message ?? e).split("\n")[0];
-});
-await p3
-  .waitForFunction(
+const newTaskTitleWait = await captureWaitError(p3.waitForSelector(".essay-title", { timeout: 10000 }));
+const newTaskStoreWait = await captureWaitError(
+  p3.waitForFunction(
     () => (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").essayTasks?.length ?? 0) === 1,
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    newTaskErr = newTaskErr || String(e?.message ?? e).split("\n")[0];
-  });
+  ),
+);
 const newTitle = await p3.locator(".essay-title").innerText().catch(() => "");
 const keptTasks = (await progressOf(p3))?.essayTasks?.length;
-check("篇章 opens a new AI task and keeps it", newTitle === "邀请同学参加读书会" && keptTasks === 1, `title=${newTitle} kept=${keptTasks} calls=${aiCalls.map((c) => c.name).join(",")}${newTaskErr ? ` err=${newTaskErr}` : ""}`);
+const newTaskCheck = evaluateWaitCheck(
+  newTitle === "邀请同学参加读书会" && keptTasks === 1,
+  [newTaskTitleWait, newTaskStoreWait],
+  `title=${newTitle} kept=${keptTasks} calls=${aiCalls.map((c) => c.name).join(",")}`,
+);
+check("篇章 opens a new AI task and keeps it", newTaskCheck.ok, newTaskCheck.detail);
 check("篇章 asks for the new task away from the written titles", Array.isArray(sent("essay_task")?.avoid) && !!aiTitle);
 
 // 10) 听力理解: three short recordings, read aloud at the exam's rhythm, answered and scored
@@ -584,20 +581,21 @@ check(
 check("口语 calibrates and shows the four AI criteria (0+1+1+1 = 3/20)", (await p3.locator(".essay-total").innerText().catch(() => "")).replace(/\s+/g, "") === "3/20");
 await p3.locator(".essay-box .segmented button", { hasText: /^3 ·/ }).click();
 check("口语 adds the self-rated pronunciation (6/25)", (await p3.locator(".essay-total").innerText()).replace(/\s+/g, "") === "6/25");
-let speakLogErr = "";
-await p3
-  .waitForFunction(
+const speakLogWait = await captureWaitError(
+  p3.waitForFunction(
     () =>
       (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").examLog ?? []).some(
         (r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true,
       ),
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    speakLogErr = String(e?.message ?? e).split("\n")[0];
-  });
-check("口语 updates examLog score out of 25 with typed marker", (await progressOf(p3))?.examLog?.some((r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true), speakLogErr);
+  ),
+);
+const speakLogCheck = evaluateWaitCheck(
+  Boolean((await progressOf(p3))?.examLog?.some((r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true)),
+  [speakLogWait],
+);
+check("口语 updates examLog score out of 25 with typed marker", speakLogCheck.ok, speakLogCheck.detail);
 await p3.screenshot({ path: "output/e2e/speaking-result.png", fullPage: true });
 
 // 12) Google Gemini native protocol: configured via 我的 → AI 接口 1-step wizard, then used in 篇章写作 (x-goog-api-key, never in URL)
@@ -926,6 +924,434 @@ await pc.locator(".comm-topic-page .comm-phrase").first().waitFor({ state: "visi
 check("交际: after a reload the phrase still shows 已加入卡组", (await pc.getByRole("button", { name: "「Bonjour, Madame.」已加入卡组" }).count()) === 1);
 await pc.screenshot({ path: "output/e2e/communication-topic.png", fullPage: true });
 await ctxComm.close();
+
+// 17) Spell & dictation layout: no-image centerline alignment, give-up/wrong states, and 390px long-phrase bounds
+{
+  const spellCustom = {
+    "u-long": {
+      w: "punir",
+      pos: "v.",
+      zh: "惩罚，处罚",
+      ex: [{ fr: "Hélas! si tous les héros n'ont pas été récompensés comme ils le voulaient, on voudrait punir tous les traîtres.", zh: "唉。" }],
+      created: 1,
+    },
+    "u-dormir": {
+      w: "dormir chez les habitants",
+      pos: "loc.",
+      zh: "住在当地居民家中；住民宿",
+      ex: [{ fr: "Pendant notre voyage, nous préférons dormir chez les habitants.", zh: "旅行时我们更喜欢住民宿。" }],
+      created: 1,
+    },
+    "u-dormirlong": {
+      w: "dormir chez les habitants",
+      pos: "v.",
+      zh: "住在当地居民家中；住民宿",
+      ex: [
+        {
+          fr: "Pendant notre voyage en France, nous préférons dormir chez les habitants pour découvrir la vie quotidienne de la région.",
+          zh: "在法国旅行期间，我们更喜欢住民宿以了解当地的日常生活。",
+        },
+      ],
+      created: 1,
+    },
+    "u-dicttall": {
+      w: "dormir chez les habitants",
+      pos: "loc.",
+      zh: "住在当地居民家中；住民宿",
+      senses: [
+        { pos: "loc.", zh: "寄宿在当地人家中体验风土人情" },
+        { pos: "loc.", zh: "旅行时选择民宿而非酒店" },
+      ],
+      ex: [
+        {
+          fr: "Pendant notre long voyage en France cet été, nous préférons vraiment dormir chez les habitants pour découvrir calmement la vie quotidienne, la cuisine familiale et les traditions locales de toute la région.",
+          zh: "今年夏天在法国长途旅行期间，我们更喜欢住民宿，以便从容了解当地的日常生活、家常美食与地方传统。",
+        },
+      ],
+      created: 1,
+    },
+  };
+  const measureSpell = async (p) =>
+    p.evaluate(async () => {
+      await document.fonts.ready;
+      const anims = [
+        ...(document.querySelector(".learn-stage")?.getAnimations() ?? []),
+        ...(document.querySelector(".feedback")?.getAnimations() ?? []),
+      ];
+      await Promise.all(
+        anims.map((a) =>
+          a.finished.catch((err) => {
+            if (err?.name !== "AbortError") throw err;
+          }),
+        ),
+      );
+      const vw = window.innerWidth;
+      const box = (el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: +r.left.toFixed(1), r: +r.right.toFixed(1), cx: +((r.left + r.right) / 2).toFixed(1), y: +r.top.toFixed(1), b: +r.bottom.toFixed(1) };
+      };
+      const textBox = (el) => {
+        if (!el) return null;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const r = range.getBoundingClientRect();
+        return { x: +r.left.toFixed(1), r: +r.right.toFixed(1), cx: +((r.left + r.right) / 2).toFixed(1), y: +r.top.toFixed(1), b: +r.bottom.toFixed(1) };
+      };
+      const styleOf = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const cs = getComputedStyle(el);
+        return { fontSize: cs.fontSize, fontFamily: cs.fontFamily };
+      };
+      const zh = textBox(document.querySelector(".spell-zh"));
+      const cloze = textBox(document.querySelector(".cloze"));
+      const clozeBox = box(document.querySelector(".cloze"));
+      const art = box(document.querySelector(".prompt-spell .spell-art"));
+      const field = box(document.querySelector(".spell-field"));
+      const wrong = textBox(document.querySelector(".spell-wrong"));
+      const right = textBox(document.querySelector(".spell-right"));
+      const rightBox = box(document.querySelector(".spell-right"));
+      const keys = box(document.querySelector(".accent-keys"));
+      const actions = box(document.querySelector(".spell-actions"));
+      const buttons = [...document.querySelectorAll(".spell-actions button")].map((b) => box(b));
+      const feedback = box(document.querySelector(".feedback"));
+      const blank = document.querySelector(".prompt .blank")?.textContent ?? null;
+      return {
+        vw,
+        vh: window.innerHeight,
+        sh: document.documentElement.scrollHeight,
+        ox: document.documentElement.scrollWidth - vw,
+        scrollY: window.scrollY,
+        zh,
+        cloze,
+        clozeBox,
+        art,
+        field,
+        wrong,
+        right,
+        rightBox,
+        keys,
+        actions,
+        buttons,
+        feedback,
+        blank,
+        styles: { wrong: styleOf(".spell-wrong"), right: styleOf(".spell-right") },
+      };
+    });
+
+  // Desktop 1280×900: no-image wrapped example spell alignment, wrong stacked diff, and give-up
+  const ctxSpellDesk = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "zh-CN", reducedMotion: "reduce" });
+  await ctxSpellDesk.addInitScript(
+    ([s, c]) => {
+      if (sessionStorage.getItem("spell-desk")) return;
+      sessionStorage.setItem("spell-desk", "1");
+      localStorage.setItem("word-atlas:settings", s);
+      localStorage.setItem(
+        "word-atlas:v2:francais-b2-lexicon",
+        JSON.stringify({
+          version: 2,
+          datasetId: "francais-b2-lexicon",
+          cards: {},
+          days: {},
+          bookmarks: [],
+          mistakes: [],
+          custom: c,
+          session: { id: "s-desk", started: Date.now(), steps: [{ id: "u-long", kind: "spell" }, { id: "maison", kind: "intro" }], index: 0, graded: {}, newIds: [], reviewIds: ["u-long"] },
+        }),
+      );
+    },
+    [SETTINGS, spellCustom],
+  );
+  const pd = await ctxSpellDesk.newPage();
+  pd.on("pageerror", (e) => errors.push(`spell-desk: ${e.message}`));
+  await pd.goto(BASE + "#/learn");
+  await pd.waitForSelector(".spell-field", { timeout: COLD_BOOT_TIMEOUT_MS });
+  const mTyping = await measureSpell(pd);
+  check(
+    "spell (1280px no-image): meaning, wrapped example, and input share centerline within 2px",
+    mTyping.zh && mTyping.cloze && mTyping.field && Math.abs(mTyping.zh.cx - mTyping.cloze.cx) <= 2 && Math.abs(mTyping.zh.cx - mTyping.field.cx) <= 2 && Math.abs(mTyping.cloze.cx - mTyping.field.cx) <= 2,
+    `zh=${mTyping.zh?.cx} cloze=${mTyping.cloze?.cx} field=${mTyping.field?.cx}`,
+  );
+  await pd.locator(".spell-field").fill("punnir");
+  await pd.keyboard.press("Enter");
+  await pd.waitForSelector(".spell-wrong", { timeout: 10000 });
+  const mWrong = await measureSpell(pd);
+  check(
+    "spell (1280px wrong): wrong stacks above right with matching font, centered, example filled, above feedback",
+    mWrong.field === null &&
+      mWrong.blank === "punir" &&
+      mWrong.wrong &&
+      mWrong.right &&
+      mWrong.feedback &&
+      mWrong.wrong.b <= mWrong.right.y &&
+      mWrong.right.b <= mWrong.feedback.y + 0.5 &&
+      Math.abs(mWrong.wrong.cx - mWrong.zh.cx) <= 2 &&
+      Math.abs(mWrong.right.cx - mWrong.zh.cx) <= 2 &&
+      mWrong.styles.wrong?.fontSize === mWrong.styles.right?.fontSize &&
+      mWrong.styles.wrong?.fontFamily === mWrong.styles.right?.fontFamily,
+    JSON.stringify({ blank: mWrong.blank, wrong: mWrong.wrong, right: mWrong.right, fbY: mWrong.feedback?.y, styles: mWrong.styles }),
+  );
+  await pd.getByRole("button", { name: /撤销/ }).click();
+  await pd.waitForSelector(".spell-field", { timeout: 10000 });
+  await pd.getByRole("button", { name: "不会，看卡片" }).click();
+  await pd.waitForSelector(".sheet", { timeout: 10000 });
+  await pd.keyboard.press("Escape");
+  await pd.locator(".sheet").waitFor({ state: "detached", timeout: 10000 });
+  const mGiveUp = await measureSpell(pd);
+  check(
+    "spell (1280px give-up): no empty box or hanging answer, and example blank is filled",
+    mGiveUp.field === null && mGiveUp.right === null && mGiveUp.blank === "punir",
+    JSON.stringify({ field: mGiveUp.field, right: mGiveUp.right, blank: mGiveUp.blank }),
+  );
+  await ctxSpellDesk.close();
+
+  // Phone 390×844: long phrase ("dormir chez les habitants") stays within viewport in spell & dictation
+  const ctxSpellPhone = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "zh-CN", reducedMotion: "reduce" });
+  await ctxSpellPhone.addInitScript(
+    ([s, c]) => {
+      if (sessionStorage.getItem("spell-phone")) return;
+      sessionStorage.setItem("spell-phone", "1");
+      localStorage.setItem("word-atlas:settings", s);
+      localStorage.setItem(
+        "word-atlas:v2:francais-b2-lexicon",
+        JSON.stringify({
+          version: 2,
+          datasetId: "francais-b2-lexicon",
+          cards: {},
+          days: {},
+          bookmarks: [],
+          mistakes: [],
+          custom: c,
+          session: {
+            id: "s-phone",
+            started: Date.now(),
+            steps: [
+              { id: "u-dormir", kind: "spell" },
+              { id: "u-dormir", kind: "dictation" },
+              { id: "maison", kind: "intro" },
+            ],
+            index: 0,
+            graded: {},
+            newIds: [],
+            reviewIds: ["u-dormir"],
+          },
+        }),
+      );
+    },
+    [SETTINGS, spellCustom],
+  );
+  const pp = await ctxSpellPhone.newPage();
+  pp.on("pageerror", (e) => errors.push(`spell-phone: ${e.message}`));
+  const inBounds = (m, boxes) => boxes.filter(Boolean).every((r) => r.x >= -0.5 && r.r <= m.vw + 0.5);
+
+  await pp.goto(BASE + "#/learn");
+  await pp.waitForSelector(".spell-field", { timeout: COLD_BOOT_TIMEOUT_MS });
+  const pmSpellType = await measureSpell(pp);
+  check(
+    "spell (390px long phrase typing): centered within 2px and input/keys/buttons stay within viewport",
+    pmSpellType.zh &&
+      pmSpellType.cloze &&
+      pmSpellType.field &&
+      Math.abs(pmSpellType.zh.cx - pmSpellType.cloze.cx) <= 2 &&
+      Math.abs(pmSpellType.zh.cx - pmSpellType.field.cx) <= 2 &&
+      inBounds(pmSpellType, [pmSpellType.field, pmSpellType.keys, pmSpellType.actions, ...pmSpellType.buttons]),
+    JSON.stringify({ zh: pmSpellType.zh?.cx, cloze: pmSpellType.cloze?.cx, field: pmSpellType.field, keys: pmSpellType.keys, buttons: pmSpellType.buttons }),
+  );
+  await pp.locator(".spell-field").fill("dormir chez l'habitant");
+  await pp.keyboard.press("Enter");
+  await pp.waitForSelector(".spell-wrong", { timeout: 10000 });
+  const pmSpellWrong = await measureSpell(pp);
+  check(
+    "spell (390px long phrase wrong): wrong and right stay inside 390px and above feedback",
+    pmSpellWrong.wrong &&
+      pmSpellWrong.right &&
+      pmSpellWrong.feedback &&
+      inBounds(pmSpellWrong, [pmSpellWrong.wrong, pmSpellWrong.right]) &&
+      pmSpellWrong.right.b <= pmSpellWrong.feedback.y + 0.5,
+    JSON.stringify({ wrong: pmSpellWrong.wrong, right: pmSpellWrong.right, fbY: pmSpellWrong.feedback?.y }),
+  );
+
+  await pp.getByRole("button", { name: /继续/ }).click();
+  await pp.waitForSelector(".spell-sentence .spell-field", { timeout: 10000 });
+  const pmDictType = await measureSpell(pp);
+  check(
+    "dictation (390px long phrase typing): input, accent keys, and action buttons stay within 390px",
+    pmDictType.field && inBounds(pmDictType, [pmDictType.field, pmDictType.keys, pmDictType.actions, ...pmDictType.buttons]),
+    JSON.stringify({ field: pmDictType.field, keys: pmDictType.keys, buttons: pmDictType.buttons }),
+  );
+  await pp.locator(".spell-sentence .spell-field").fill("dormir chez l'habitant");
+  await pp.keyboard.press("Enter");
+  await pp.waitForSelector(".spell-sentence .spell-wrong", { timeout: 10000 });
+  const pmDictWrong = await measureSpell(pp);
+  check(
+    "dictation (390px long phrase wrong): inline diff wraps within 390px and stays above feedback",
+    pmDictWrong.field === null &&
+      pmDictWrong.wrong &&
+      pmDictWrong.right &&
+      pmDictWrong.feedback &&
+      inBounds(pmDictWrong, [pmDictWrong.wrong, pmDictWrong.right]) &&
+      pmDictWrong.right.b <= pmDictWrong.feedback.y + 0.5,
+    JSON.stringify({ wrong: pmDictWrong.wrong, right: pmDictWrong.right, fbY: pmDictWrong.feedback?.y }),
+  );
+  await pp.getByRole("button", { name: /撤销/ }).click();
+  await pp.waitForSelector(".spell-sentence .spell-field", { timeout: 10000 });
+  await pp.getByRole("button", { name: "不会，看卡片" }).click();
+  await pp.waitForSelector(".sheet", { timeout: 10000 });
+  await pp.keyboard.press("Escape");
+  await pp.locator(".sheet").waitFor({ state: "detached", timeout: 10000 });
+  const pmDictGiveUp = await measureSpell(pp);
+  check(
+    "dictation (390px give-up): target shown directly in sentence with no empty box and within 390px",
+    pmDictGiveUp.field === null && pmDictGiveUp.wrong === null && pmDictGiveUp.right && inBounds(pmDictGiveUp, [pmDictGiveUp.right]),
+    JSON.stringify({ field: pmDictGiveUp.field, wrong: pmDictGiveUp.wrong, right: pmDictGiveUp.right }),
+  );
+  await ctxSpellPhone.close();
+
+  // Phone 390×844 tall overflow: pictured spell (exact long-example case) & tall dictation keep results above feedback without scrolling
+  for (const theme of ["light", "dark"]) {
+    const ctxTall = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
+    const seedPage = await ctxTall.newPage();
+    seedPage.on("pageerror", (e) => errors.push(`spell-tall-seed-${theme}: ${e.message}`));
+    // Seed IndexedDB + localStorage on a static same-origin asset before booting the app so no init/unload writes race.
+    await seedPage.goto(BASE + "manifest.webmanifest", { waitUntil: "domcontentloaded" });
+    await seedPage.evaluate(
+      async ([c, th]) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 300;
+        canvas.height = 300;
+        const g = canvas.getContext("2d");
+        g.fillStyle = "#789";
+        g.fillRect(0, 0, 300, 300);
+        const dataUrl = canvas.toDataURL("image/png");
+        await new Promise((resolve, reject) => {
+          const req = indexedDB.open("word-atlas-images", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("images")) req.result.createObjectStore("images");
+          };
+          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction("images", "readwrite");
+            tx.objectStore("images").put(dataUrl, "francais-b2-lexicon:u-dormirlong");
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+            tx.onerror = () => reject(tx.error);
+          };
+        });
+        localStorage.setItem("word-atlas:settings", JSON.stringify({ onboarded: true, splash: false, theme: th, sfx: false, autoplay: false }));
+        localStorage.setItem(
+          "word-atlas:v2:francais-b2-lexicon",
+          JSON.stringify({
+            version: 2,
+            datasetId: "francais-b2-lexicon",
+            cards: {},
+            days: {},
+            bookmarks: [],
+            mistakes: [],
+            custom: c,
+            session: {
+              id: `s-tall-${th}`,
+              started: Date.now(),
+              steps: [
+                { id: "u-dormirlong", kind: "spell" },
+                { id: "u-dicttall", kind: "dictation" },
+                { id: "maison", kind: "intro" },
+              ],
+              index: 0,
+              graded: {},
+              newIds: [],
+              reviewIds: ["u-dormirlong", "u-dicttall"],
+            },
+          }),
+        );
+      },
+      [spellCustom, theme],
+    );
+    await seedPage.close();
+
+    const pt = await ctxTall.newPage();
+    pt.on("pageerror", (e) => errors.push(`spell-tall-${theme}: ${e.message}`));
+    await pt.goto(BASE + "#/learn");
+    await pt.waitForSelector(".prompt-spell .spell-art", { timeout: COLD_BOOT_TIMEOUT_MS });
+    await pt.waitForSelector(".spell-field", { timeout: 10000 });
+    await pt.locator(".spell-field").fill("dormir chez les habitents");
+    await pt.keyboard.press("Enter");
+    await pt.waitForSelector(".spell-wrong", { timeout: 10000 });
+    await pt.waitForSelector(".feedback", { timeout: 10000 });
+    const mImgWrong = await measureSpell(pt);
+    check(
+      `spell (390px ${theme} pictured long example wrong): no scroll needed, art left of text, example/wrong/right text bottom <= feedback top`,
+      mImgWrong.sh > mImgWrong.vh &&
+        mImgWrong.scrollY === 0 &&
+        mImgWrong.ox === 0 &&
+        mImgWrong.art &&
+        mImgWrong.cloze &&
+        mImgWrong.wrong &&
+        mImgWrong.right &&
+        mImgWrong.rightBox &&
+        mImgWrong.feedback &&
+        mImgWrong.art.r <= mImgWrong.cloze.x &&
+        mImgWrong.wrong.b <= mImgWrong.right.y &&
+        mImgWrong.cloze.b <= mImgWrong.feedback.y &&
+        mImgWrong.wrong.b <= mImgWrong.feedback.y &&
+        mImgWrong.right.b <= mImgWrong.feedback.y &&
+        mImgWrong.rightBox.b <= mImgWrong.feedback.y &&
+        inBounds(mImgWrong, [mImgWrong.art, mImgWrong.cloze, mImgWrong.wrong, mImgWrong.right]),
+      JSON.stringify({
+        vh: mImgWrong.vh,
+        sh: mImgWrong.sh,
+        scrollY: mImgWrong.scrollY,
+        artR: mImgWrong.art?.r,
+        clozeX: mImgWrong.cloze?.x,
+        clozeB: mImgWrong.cloze?.b,
+        wrongB: mImgWrong.wrong?.b,
+        rightB: mImgWrong.right?.b,
+        rightBoxB: mImgWrong.rightBox?.b,
+        fbY: mImgWrong.feedback?.y,
+      }),
+    );
+
+    if (theme === "light") {
+      await pt.getByRole("button", { name: /继续/ }).click();
+      await pt.waitForSelector(".spell-sentence .spell-field", { timeout: 10000 });
+      await pt.locator(".spell-sentence .spell-field").fill("dormir chez les habitents");
+      await pt.keyboard.press("Enter");
+      await pt.waitForSelector(".spell-sentence .spell-wrong", { timeout: 10000 });
+      await pt.waitForSelector(".feedback", { timeout: 10000 });
+      const mDictTall = await measureSpell(pt);
+      check(
+        "dictation (390px tall overflow wrong): no scroll needed, sentence/wrong/right text bottom <= feedback top",
+        mDictTall.sh > mDictTall.vh &&
+          mDictTall.scrollY === 0 &&
+          mDictTall.ox === 0 &&
+          mDictTall.cloze &&
+          mDictTall.wrong &&
+          mDictTall.right &&
+          mDictTall.rightBox &&
+          mDictTall.feedback &&
+          mDictTall.cloze.b <= mDictTall.feedback.y &&
+          mDictTall.wrong.b <= mDictTall.feedback.y &&
+          mDictTall.right.b <= mDictTall.feedback.y &&
+          mDictTall.rightBox.b <= mDictTall.feedback.y &&
+          inBounds(mDictTall, [mDictTall.clozeBox, mDictTall.wrong, mDictTall.right]),
+        JSON.stringify({
+          vh: mDictTall.vh,
+          sh: mDictTall.sh,
+          scrollY: mDictTall.scrollY,
+          clozeB: mDictTall.cloze?.b,
+          wrongB: mDictTall.wrong?.b,
+          rightB: mDictTall.right?.b,
+          rightBoxB: mDictTall.rightBox?.b,
+          fbY: mDictTall.feedback?.y,
+        }),
+      );
+    }
+    await ctxTall.close();
+  }
+}
 
 check("no uncaught page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 writeFileSync("output/e2e/results.json", JSON.stringify(checks, null, 2));

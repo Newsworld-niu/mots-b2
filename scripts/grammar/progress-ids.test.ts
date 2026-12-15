@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EXPRESSIONS } from "../../src/lib/expressions.ts";
+import { fillDrill } from "../../src/lib/drill-fill.ts";
 import { drillIdentity, legacyDrillId } from "../../src/lib/drill-id.ts";
 import type { ChoiceDrill, Drill, GrammarData } from "../../src/lib/grammar.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
@@ -88,6 +89,182 @@ test("automatic extraction uses published typography; new offsets, options and f
       assert.deepEqual(highlight.hl, original.hl);
     }
     assert.equal(examples.analyse(d.w, "Autre " + edited).fr, "Autre " + edited);
+  }
+});
+
+test("AutoExamples.restore handles TypeDrill, FixDrill and TransformDrill and still rejects unprojectable blanks", () => {
+  const examples = new AutoExamples([
+    { ...first, example: ["train", "J'ai pris le train."] },
+    { ...second, example: ["train", "Le train est pris."] },
+  ]);
+  const editedMain = "J’ai pris le train !";
+  const editedAlt = "Le train est pris !";
+  examples.analyse("train", editedMain);
+  examples.analyse("train", editedAlt);
+
+  // TypeDrill (k: "t")
+  const typeRestored = examples.restore({
+    k: "t",
+    w: "train",
+    s: "J'ai pris le train.",
+    b: [0, 4],
+    a: ["J'ai", "j'ai"],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(typeRestored.k, "t");
+  assert.equal(typeRestored.s, editedMain);
+  assert.equal(typeRestored.s.slice(...typeRestored.b), "J’ai");
+  assert.deepEqual(typeRestored.a, ["J’ai", "j'ai"]);
+
+  // FixDrill (k: "f")
+  const fixRestored = examples.restore({
+    k: "f",
+    w: "train",
+    s: "J'ai pris le train.",
+    b: [10, 12],
+    r: ["un"],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(fixRestored.k, "f");
+  assert.equal(fixRestored.s, editedMain);
+  assert.equal(fixRestored.s.slice(...fixRestored.b), "le");
+  assert.deepEqual(fixRestored.r, ["un"]);
+
+  // TransformDrill (k: "x"): restoring both q and s, and updating matching entry in a
+  const xRestored = examples.restore({
+    k: "x",
+    w: "train",
+    q: "J'ai pris le train.",
+    s: "Le train est pris.",
+    a: ["Le train est pris.", "Le train a été pris."],
+    h: "改写为被动",
+    y: "",
+    z: "",
+  });
+  assert.equal(xRestored.k, "x");
+  assert.equal(xRestored.q, editedMain);
+  assert.equal(xRestored.s, editedAlt);
+  assert.deepEqual(xRestored.a, [editedAlt, "Le train a été pris."]);
+
+  // TransformDrill when only q matches an edited auto example (s unchanged)
+  const xOnlyQ = examples.restore({
+    k: "x",
+    w: "train",
+    q: "J'ai pris le train.",
+    s: "On a pris le train.",
+    a: ["On a pris le train."],
+    h: "",
+    y: "",
+    z: "",
+  });
+  assert.equal(xOnlyQ.k, "x");
+  assert.equal(xOnlyQ.q, editedMain);
+  assert.equal(xOnlyQ.s, "On a pris le train.");
+
+  // Elision boundaries on TypeDrill (k: "t") and FixDrill (k: "f") keep the apostrophe,
+  // preserving drillIdentity and fillDrill round-trip without duplicating the apostrophe.
+  const elisionPublished = "Cette plante a besoin d'eau tous les deux jours.";
+  const elisionEdited = "Cette plante a besoin d’eau tous les deux jours.";
+  const elisionExamples = new AutoExamples([{ ...first, example: ["eau", elisionPublished] }]);
+  elisionExamples.analyse("eau", elisionEdited);
+
+  const elisionTypeOriginal: Drill = {
+    k: "t",
+    w: "eau",
+    s: elisionPublished,
+    b: [22, 24],
+    a: ["d'"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const elisionTypeRestored = elisionExamples.restore(elisionTypeOriginal);
+  assert.equal(elisionTypeRestored.k, "t");
+  assert.equal(elisionTypeRestored.s, elisionEdited);
+  assert.deepEqual(elisionTypeRestored.b, [22, 24]);
+  assert.equal(elisionTypeRestored.s.slice(...elisionTypeRestored.b), "d’");
+  assert.deepEqual(elisionTypeRestored.a, ["d’"]);
+  assert.deepEqual(drillIdentity(elisionTypeRestored), drillIdentity(elisionTypeOriginal));
+  assert.equal(fillDrill(elisionTypeRestored, "d'"), elisionPublished);
+  assert.equal(fillDrill(elisionTypeRestored, "de"), "Cette plante a besoin de eau tous les deux jours.");
+
+  const elisionFixOriginal: Drill = {
+    k: "f",
+    w: "eau",
+    s: elisionPublished,
+    b: [22, 24],
+    r: ["de"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const elisionFixRestored = elisionExamples.restore(elisionFixOriginal);
+  assert.equal(elisionFixRestored.k, "f");
+  assert.equal(elisionFixRestored.s, elisionEdited);
+  assert.deepEqual(elisionFixRestored.b, [22, 24]);
+  assert.equal(elisionFixRestored.s.slice(...elisionFixRestored.b), "d’");
+  assert.deepEqual(drillIdentity(elisionFixRestored), drillIdentity(elisionFixOriginal));
+  assert.equal(fillDrill(elisionFixRestored, "d'"), elisionPublished);
+  assert.equal(fillDrill(elisionFixRestored, "de"), "Cette plante a besoin de eau tous les deux jours.");
+
+  // Multi-word elision blank with spacing/quote typography edits ("de l'")
+  const partitivePublished = "Je ne bois jamais de l'alcool.";
+  const partitiveEdited = "‘Je ne bois jamais de l’\u00a0alcool.’";
+  const partitiveExamples = new AutoExamples([{ ...second, example: ["alcool", partitivePublished] }]);
+  partitiveExamples.analyse("alcool", partitiveEdited);
+  const partitiveFixOriginal: Drill = {
+    k: "f",
+    w: "alcool",
+    s: partitivePublished,
+    b: [18, 23],
+    r: ["d'"],
+    h: "",
+    y: "",
+    z: "",
+  };
+  const partitiveFixRestored = partitiveExamples.restore(partitiveFixOriginal);
+  assert.equal(partitiveFixRestored.k, "f");
+  assert.equal(partitiveFixRestored.s.slice(...partitiveFixRestored.b), "de l’");
+  assert.deepEqual(drillIdentity(partitiveFixRestored), drillIdentity(partitiveFixOriginal));
+  assert.equal(fillDrill(partitiveFixRestored, "d'"), "‘Je ne bois jamais d'alcool.’");
+
+  // Unprojectable punctuation-only blanks (including apostrophe-only) must still throw
+  for (const badSpan of [
+    [18, 19] as [number, number], // "." only
+    [1, 2] as [number, number], // "'" only
+  ]) {
+    assert.throws(
+      () =>
+        examples.restore({
+          k: "t",
+          w: "train",
+          s: "J'ai pris le train.",
+          b: badSpan,
+          a: ["J'ai pris le train.".slice(...badSpan)],
+          h: "",
+          y: "",
+          z: "",
+        }),
+      /Cannot project automatic blank/,
+    );
+    assert.throws(
+      () =>
+        examples.restore({
+          k: "f",
+          w: "train",
+          s: "J'ai pris le train.",
+          b: badSpan,
+          r: ["!"],
+          h: "",
+          y: "",
+          z: "",
+        }),
+      /Cannot project automatic blank/,
+    );
   }
 });
 

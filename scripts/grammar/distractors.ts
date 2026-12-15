@@ -18,7 +18,9 @@ export type DistractorIssue = {
 };
 
 const lower = (s: string) => s.trim().normalize("NFC").toLowerCase();
-const words = (s: string) => lower(s).match(/\p{L}+/gu) ?? [];
+// Separate Latin runs from non-Latin letter runs (e.g. Han) so unspaced mixed text
+// such as "本句配parc使用" yields "parc" while preserving Chinese segment matching.
+const words = (s: string) => lower(s).match(/\p{Script=Latin}+|(?:(?!\p{Script=Latin})\p{L})+/gu) ?? [];
 
 // Shared with the automatic question generator. A spelling can be an impossible
 // conjugation and still be a legitimate function word in a determiner slot.

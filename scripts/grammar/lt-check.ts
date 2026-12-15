@@ -6,7 +6,7 @@ import { fillDrill } from "../../src/lib/drill-fill.ts";
 import { answerOf, joinOrderTokens, stripGrammarMarks, type GrammarData } from "../../src/lib/grammar.ts";
 import { COVERAGE_REQUIRED } from "./coverage.ts";
 import { hasVisibleClue, keywords } from "./distractors.ts";
-import { atlasPath, baseFile, mergeBase, missingBase, parseBase, readJson, root } from "./check-base.ts";
+import { atlasPath, baseFile, missingBase, parseBase, readJson, resolveBase, root } from "./check-base.ts";
 
 const url = process.env.LT_URL ?? "http://127.0.0.1:8081/v2/check";
 const rulesPath = "data/grammar/checks/lt-rules.json";
@@ -444,7 +444,8 @@ async function main(args: string[]) {
   const texts = extract(current);
   const allow = readJson<Allow[]>(allowPath);
   validateAllow(allow, texts);
-  const base = mergeBase();
+  const resolved = resolveBase();
+  const base = resolved.base;
   const prior = base ? baseFile(base, baselinePath) : undefined;
   const old = prior === undefined ? undefined : parseBase<{ entries: Entry[] }>(prior, baselinePath).entries;
   if (base && prior === undefined) console.log("首次引入，不做只能变小校验");
@@ -464,7 +465,8 @@ async function main(args: string[]) {
         )
       : entries;
   validateBaseline(active, texts, old);
-  if (!base && (mode === "changed" || ci)) return missingBase();
+  if (!base && (mode === "changed" || ci))
+    return missingBase(resolved.reason, ci ? "LT 基线只减校验" : "LT 增量差异检查");
   if (ci) return 0;
   let points = all;
   let reasons = ["全量"];

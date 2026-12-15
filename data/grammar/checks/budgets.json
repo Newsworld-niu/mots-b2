@@ -42,6 +42,8 @@
   {"file":"coverage-determiner.json","point":"proportion","min":42,"max":42,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-pilot.json","point":"interrogation","min":77,"max":77,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-pilot.json","point":"registre-inversion","min":38,"max":38,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
+  {"file":"coverage-preposition-8b.json","point":"lieu","min":83,"max":83,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"8b R10 补齐并列形式与辨义缺口后 lieu 共 83 题，改错题原句正确 8/13（61.5%），在三分之一到三分之二区间内。"},
+  {"file":"coverage-preposition-8b.json","point":"place-prep","min":67,"max":67,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"8b R10 补齐岛屿、省名与两可州省缺口后 place-prep 共 67 题，改错题原句正确 8/14（57.1%），在三分之一到三分之二区间内。"},
   {"file":"coverage-preposition-8d.json","point":"adverbes","min":96,"max":96,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-preposition-8d.json","point":"mots-confondus","min":99,"max":99,"minCorrect":0.3333333333333333,"maxCorrect":0.7368421052631579,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-pronominaux-passif-5d.json","point":"pronominaux","min":118,"max":118,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"按 PR #64 现有分布锁定偏高端，原句正确率须另行复核。"},

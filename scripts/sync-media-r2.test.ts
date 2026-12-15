@@ -4,7 +4,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-// @ts-expect-error -- plain ESM script without type declarations
 import * as r2 from "./sync-media-r2.mjs";
 
 test("signV4 reproduces the AWS S3 GET Object documentation example", () => {
