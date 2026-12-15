@@ -1,0 +1,548 @@
+{
+  "participe-present": {
+    "ppres-form-regular-nous": [
+      { "form": "nous … -ons → -ant（含 -iss-）", "example": "choisissant cette option", "drill": "participe-present:1th9w97", "shows": "choisissant" },
+      { "form": "-cer → ç", "example": "remplaçant", "drill": "participe-present:8ietlg", "shows": "remplaçant" },
+      { "form": "-ger → ge，a 前", "example": "mangeant", "drill": "participe-present:gia0h7", "shows": "mangeant" }
+    ],
+    "ppres-form-irreg-three": [
+      { "form": "être → étant", "example": "Étant majeur", "drill": "participe-present:vbt5pv", "shows": "Étant" },
+      { "form": "avoir → ayant（不按 nous）", "example": "ayant un passeport", "drill": "participe-present:v1g0ac", "shows": "ayant" },
+      { "form": "savoir → sachant", "example": "Ne sachant pas", "drill": "participe-present:1pukyrs", "shows": "sachant" }
+    ],
+    "ppres-form-savant-error": [
+      { "form": "savoir → sachant，非 nous savons → *savant", "example": "Ne sachant pas", "drill": "participe-present:18uznn5", "shows": "savant" }
+    ],
+    "ppres-form-defective-impersonal": [
+      { "form": "pleuvoir → pleuvant", "example": "pleuvant", "drill": "participe-present:18bfgie", "shows": "pleuvant" },
+      { "form": "falloir 无常用现在分词", "example": "Comme il fallait un visa", "drill": "participe-present:1lh53lg", "shows": "falloir" }
+    ],
+    "ppres-uses-relative-restrictive": [
+      { "form": "限定性 qui + 动词 → 现在分词", "example": "Les personnes ayant un billet", "drill": "participe-present:1ahi7uc", "shows": "souhaitant" }
+    ],
+    "ppres-uses-appositive-comma": [
+      { "form": "逗号 + 现在分词", "example": "Les guides, connaissant bien", "drill": "participe-present:1nrgxsn", "shows": "connaissant" },
+      { "form": "逗号 + 复合分词", "example": "Les lauréats, ayant tous obtenu", "drill": "participe-present:e66yy9", "shows": "ayant tous signé" }
+    ],
+    "ppres-uses-cause-simul-cond": [
+      { "form": "原因", "example": "Étant malade", "drill": "participe-present:tahtgi", "shows": "Étant malade" },
+      { "form": "同时", "example": "Avançant lentement", "drill": "participe-present:1uk8ucw", "shows": "Avançant prudemment" },
+      { "form": "条件", "example": "Disposant de tels moyens", "drill": "participe-present:18q22ib", "shows": "Disposant d'un budget" }
+    ],
+    "ppres-vs-adj-joint-criteria": [
+      { "form": "带宾语", "example": "parlant couramment anglais", "drill": "participe-present:jocl6r", "shows": "parlant couramment l'allemand" },
+      { "form": "带动作补语", "example": "obéissant aussitôt au sifflet", "drill": "participe-present:zqzazu", "shows": "travaillant sur" },
+      { "form": "可加 très", "example": "très amusante", "drill": "participe-present:19tz0iv", "shows": "très accueillante" },
+      { "form": "作表语", "example": "restent très vivants", "drill": "participe-present:1hjh0xn", "shows": "restent inquiétantes" },
+      { "form": "有状语仍为形容词", "example": "même en hiver", "drill": "participe-present:19tz0iv", "shows": "dans ce quartier calme" }
+    ],
+    "ppres-vs-adj-same-verb-pair": [
+      { "form": "同一动词作现在分词", "example": "obéissant aussitôt", "drill": "participe-present:9ouk3u", "shows": "obéissant immédiatement" },
+      { "form": "同一动词作动形容词", "example": "très obéissants", "drill": "participe-present:1bo5d8d", "shows": "obéissants" }
+    ],
+    "ppres-vs-adj-agree-error": [
+      { "form": "*collaborateurs parlants anglais（带直宾误配合）", "example": "vendeurs parlant couramment anglais", "drill": "participe-present:mefzyo", "shows": "rencontrantes des difficultés" }
+    ],
+    "ppres-comp-active-pronominal": [
+      { "form": "ayant + 过去分词", "example": "Ayant terminé", "drill": "participe-present:ut24o6", "shows": "Ayant raté" },
+      { "form": "étant + 过去分词", "example": "Étant arrivées", "drill": "participe-present:1dwl9e8", "shows": "Étant arrivées" },
+      { "form": "s'étant + 过去分词", "example": "S'étant levés", "drill": "participe-present:wrhhzk", "shows": "S'étant trompée" }
+    ],
+    "ppres-comp-passive-vs-state": [
+      { "form": "ayant été + 过去分词", "example": "Ayant été prévenue", "drill": "participe-present:11de1i2", "shows": "Ayant été avertie" },
+      { "form": "étant + 过去分词（当前被动状态作原因）", "example": "Étant retenues", "drill": "participe-present:zlr36f", "shows": "Étant retenues" }
+    ],
+    "ppres-comp-two-layer-agree": [
+      { "form": "ayant 不加 -s", "example": "les ayant lues", "drill": "participe-present:1ne5jfd", "shows": "ayants visité" },
+      { "form": "étant 不加 -s、内部过去分词随主语", "example": "Étant arrivées", "drill": "participe-present:1dwl9e8", "shows": "Étant arrivées" },
+      { "form": "前置直宾配合", "example": "les ayant lues", "drill": "participe-present:66lzar", "shows": "ayant relues" }
+    ],
+    "ppres-subject-dangling-error": [
+      { "form": "*Arrivant à la gare, le train venait de partir（悬垂）", "example": "Arrivant devant le guichet, le voyageur", "drill": "participe-present:ggreuv", "shows": "Arrivant sur le quai à huit heures, elle a appris" }
+    ],
+    "ppres-perception-vs-inf": [
+      { "form": "感知动词 + 现在分词", "example": "vus courant", "drill": "participe-present:16ujmyw", "shows": "Paul sortant" },
+      { "form": "感知动词 + 不定式", "example": "les coureurs franchir", "drill": "participe-present:16ujmyw", "shows": "Paul sortir" }
+    ],
+    "ppres-pronoun-en-vs-gerund": [
+      { "form": "副代词 en（de + 名词），如 n'en connaissant pas", "example": "n'en connaissant pas", "drill": "participe-present:v9fl7l", "shows": "n'en connaissant pas" },
+      { "form": "≠ 副动词标志 en", "example": "en quittant", "drill": "participe-present:v9fl7l", "shows": "la préposition du gérondif" }
+    ],
+    "ppres-spell-three-classes": [
+      { "form": "-quant", "example": "fabriquant des meubles", "drill": "participe-present:3w0c42", "shows": "provoquant" },
+      { "form": "-cant", "example": "convaincants", "drill": "participe-present:kvzlax", "shows": "convaincants" },
+      { "form": "-guant", "example": "fatiguant toute l'équipe", "drill": "participe-present:1v5mbzx", "shows": "fatiguant" },
+      { "form": "-gant，*très fatiguant", "example": "travail très fatigant", "drill": "participe-present:1v5mbzx", "shows": "fatigant" },
+      { "form": "-ant", "example": "précédant l'examen", "drill": "participe-present:1gh9g5", "shows": "négligeant" },
+      { "form": "-ent", "example": "la semaine précédente", "drill": "participe-present:1d4eyyc", "shows": "équivalents" }
+    ],
+    "ppres-spell-irregular-fourth": [
+      { "form": "savant", "example": "savant", "drill": "participe-present:1y4k52c", "shows": "savant" },
+      { "form": "puissant", "example": "puissant", "drill": "participe-present:5bmu42", "shows": "puissant" },
+      { "form": "vaillant", "example": "vaillant", "drill": "participe-present:733vji", "shows": "vaillant" }
+    ],
+    "ppres-spell-unchanged-counterexamples": [
+      { "form": "exigeant（-ger 保留 e）", "example": "exigeante", "drill": "participe-present:i0a2v5", "shows": "exigeante" },
+      { "form": "仍须配合", "example": "Cette professeure très exigeante", "drill": "participe-present:428uw0", "shows": "exigentes" }
+    ],
+    "ppres-spell-cognate-nouns": [
+      { "form": "un fabricant（-cant 名词）", "example": "Le fabricant local, fabriquant", "drill": "participe-present:6yfj8f", "shows": "fabricant" },
+      { "form": "un adhérent（-ent 名词）", "example": "adhérents, résidant", "drill": "participe-present:1jawb06", "shows": "adhérents" }
+    ],
+    "ppres-gerondif-object-blocker": [
+      { "form": "修饰宾语名词不加 en", "example": "une valise contenant", "drill": "participe-present:19v9dp3", "shows": "contenant" },
+      { "form": "同上，删去误加的 en", "example": "une valise contenant", "drill": "participe-present:gwx9kz", "shows": "en donnant" },
+      { "form": "副动词逻辑主语 = 主句主语", "example": "Elle a financé ses études en donnant", "drill": "participe-present:y7mz6n", "shows": "en donnant" }
+    ],
+    "ppres-gerondif-both-valid-pref": [
+      { "form": "方式 → en + 现在分词", "example": "en donnant", "drill": "participe-present:1sijcbr", "shows": "En vérifiant" },
+      { "form": "原因 → 裸分词", "example": "voulant rester concise", "drill": "participe-present:6zn84n", "shows": "Voulant apaiser" }
+    ],
+    "ppres-aller-en-pointer": [
+      { "form": "aller en + 现在分词", "example": "va en augmentant", "drill": "participe-present:ot2a3i", "shows": "en augmentant" }
+    ],
+    "ppres-clause-present-compound": [
+      { "form": "现在分词，表原因", "example": "Le directeur étant absent", "drill": "participe-present:ninmko", "shows": "Le directeur étant absent" },
+      { "form": "现在分词，表条件", "example": "La météo le permettant", "drill": "participe-present:1dp3gyo", "shows": "Le temps le permettant" },
+      { "form": "复合分词", "example": "Les discussions ayant échoué", "drill": "participe-present:1f6x478", "shows": "ayant échoué" }
+    ],
+    "ppres-clause-passive-agree-error": [
+      { "form": "*Les réparations effectués（被动完成须配合）", "example": "Les preuves réunies", "drill": "participe-present:1wtt0yq", "shows": "Les réparations effectués" }
+    ],
+    "ppres-clause-active-etre-une-fois": [
+      { "form": "La nuit tombée（être 动词主动完成）", "example": "La nuit tombée", "drill": "participe-present:1fglzps", "shows": "La nuit tombée" },
+      { "form": "une fois 标记", "example": "Une fois les invités partis", "drill": "participe-present:16vevg", "shows": "Une fois les délégations arrivées" }
+    ],
+    "ppres-neg-pronoun-order-error": [
+      { "form": "现在分词 ne … pas，*Ne pas sachant", "example": "Ne le voyant pas", "drill": "participe-present:kaay1t", "shows": "Ne connaissant pas" },
+      { "form": "复合分词 ne … pas", "example": "Ne s'étant pas inscrit", "drill": "participe-present:te2njk", "shows": "Ne pas ayant" },
+      { "form": "代词在 ne 之后", "example": "Ne le voyant pas", "drill": "participe-present:1lwbn2l", "shows": "ne le sachant pas" }
+    ],
+    "ppres-neg-literary-drop-pas": [
+      { "form": "pouvoir 省 pas：Ne pouvant assister", "example": "Ne pouvant assister", "drill": "participe-present:ikbeh4", "shows": "Ne pouvant assister" }
+    ],
+    "ppres-oral-rewrite-pref": [
+      { "form": "qui + 变位动词", "example": "un garagiste qui répare", "drill": "participe-present:1bib2qi", "shows": "un garagiste qui répare" },
+      { "form": "comme 从句", "example": "Comme je ne connais pas", "drill": "participe-present:171g68d", "shows": "Comme je n'ai pas" },
+      { "form": "parce que 从句", "example": "Parce qu'elle a raté", "drill": "participe-present:1pz4s3q", "shows": "Parce que je dois" }
+    ],
+    "ppres-oral-mix-error": [
+      { "form": "*qui sachant", "example": "un garagiste qui répare", "drill": "participe-present:1g03yny", "shows": "qui sachant" },
+      { "form": "*comme n'ayant pas", "example": "Comme je ne connais pas", "drill": "participe-present:1nmq1k3", "shows": "trouvant" }
+    ],
+    "ppres-formal-ads-letters": [
+      { "form": "招聘启事 + 阴性名词", "example": "ingénieure maîtrisant", "drill": "participe-present:10w1v2e", "shows": "assistante maîtrisant" },
+      { "form": "行政通告 + 复数名词", "example": "Les abonnés possédant", "drill": "participe-present:wvppjw", "shows": "Les usagers disposant" },
+      { "form": "书信 + 否定复合分词", "example": "N'ayant pas obtenu", "drill": "participe-present:1ven52g", "shows": "N'ayant pas reçu" }
+    ],
+    "ppres-preps-invariable": [
+      { "form": "介词 concernant", "example": "concernant votre dossier", "drill": "participe-present:1gpzgv3", "shows": "concernant" }
+    ],
+    "ppres-nouns-legal-ayants-droit": [
+      { "form": "名词化 -ant 词，复数 ayants droit", "example": "ayants droit", "drill": "participe-present:16gnjmu", "shows": "ayants droit" }
+    ],
+    "ppres-etant-donne-pref": [
+      { "form": "Étant donné + 名词", "example": "Étant donné la hausse", "drill": "participe-present:14dvgio", "shows": "Étant donné les circonstances" }
+    ],
+    "ppres-soi-disant-ci-joint": [
+      { "form": "soi-disant 不变", "example": "soi-disant experts", "drill": "participe-present:5g4oyc", "shows": "soi-disant" },
+      { "form": "ci-joint 在名词前可不变", "example": "ci-joint les documents", "drill": "participe-present:1gpzgv3", "shows": "ci-joint les pièces" },
+      { "form": "在名词后配合", "example": "la facture ci-jointe", "drill": "participe-present:1aq6076", "shows": "la facture ci-jointe" }
+    ],
+    "ppres-nonagent-verbal-adj": [
+      { "form": "une rue passante", "example": "rue très passante", "drill": "participe-present:lkstn9", "shows": "passante" },
+      { "form": "une soirée dansante", "example": "soirée dansante", "drill": "participe-present:19ge415", "shows": "dansante" },
+      { "form": "des couleurs voyantes", "example": "couleurs très voyantes", "drill": "participe-present:1xzknrq", "shows": "voyantes" }
+    ]
+  },
+  "infinitif": {
+    "inf-same-subj-direct-de": [
+      { "form": "vouloir que", "example": "je veux que tu restes", "drill": "infinitif:1sxnofh", "shows": "Je voudrais que tu viennes" },
+      { "form": "souhaiter que", "example": "souhaite que l'équipe présente", "drill": "infinitif:y8gkxt", "shows": "souhaitent que la mairie prenne" },
+      { "form": "vouloir 直接接", "example": "Je veux partir", "drill": "infinitif:101pkrc", "shows": "veut rénover" },
+      { "form": "préférer 直接接", "example": "Nous préférons reporter", "drill": "infinitif:119fpzo", "shows": "préfère de reporter" },
+      { "form": "regretter de", "example": "Nous regrettons de partir", "drill": "infinitif:cf90qi", "shows": "de ne pas pouvoir" },
+      { "form": "craindre de", "example": "Je crains de manquer", "drill": "infinitif:1sff638", "shows": "de manquer" }
+    ],
+    "inf-same-subj-pref": [
+      { "form": "同主语改不定式，不保留 que 从句", "example": "Nous préférons reporter", "drill": "infinitif:101pkrc", "shows": "rénover" }
+    ],
+    "inf-same-subj-que-err": [
+      { "form": "vouloir 等照搬 que 从句（*Je voudrais que je parte）", "example": "Je veux partir tôt", "drill": "infinitif:1sff638", "shows": "que je manque" },
+      { "form": "误加 de", "example": "Je veux partir tôt", "drill": "infinitif:119fpzo", "shows": "de reporter" }
+    ],
+    "inf-adj-de-core": [
+      { "form": "content de", "example": "content d'être", "drill": "infinitif:tzxu4d", "shows": "content voir" },
+      { "form": "heureux de", "example": "heureux et fiers d'accueillir", "drill": "infinitif:5mbs2i", "shows": "d'accueillir" },
+      { "form": "ravi de", "example": "ravi de rejoindre", "drill": "infinitif:jdlipi", "shows": "d'assister" },
+      { "form": "désolé de", "example": "désolés de vous faire", "drill": "infinitif:152no74", "shows": "de vous faire" },
+      { "form": "triste de", "example": "triste de quitter", "drill": "infinitif:1l19rt7", "shows": "de quitter" },
+      { "form": "déçu de", "example": "déçus de voir", "drill": "infinitif:asuk6v", "shows": "déçus à devoir" },
+      { "form": "fier de", "example": "fiers d'accueillir", "drill": "infinitif:1q1ogex", "shows": "d'avoir mené" },
+      { "form": "异主语 que + 虚拟式", "example": "surprise que son collègue ait", "drill": "infinitif:1wggbmo", "shows": "ravie que" }
+    ],
+    "inf-adj-de-err": [
+      { "form": "省去 de", "example": "désolés de vous faire", "drill": "infinitif:tzxu4d", "shows": "content voir" },
+      { "form": "误换为 à", "example": "désolés de vous faire", "drill": "infinitif:asuk6v", "shows": "à devoir" }
+    ],
+    "inf-conj-prep-pairs": [
+      { "form": "avant de", "example": "avant de partir", "drill": "infinitif:1avks1u", "shows": "avant d'envoyer" },
+      { "form": "pour", "example": "Pour réussir cet examen", "drill": "infinitif:pcb6n9", "shows": "pour ne pas entendre" },
+      { "form": "afin de", "example": "afin de prendre", "drill": "infinitif:12aipv5", "shows": "afin réussir" },
+      { "form": "sans 不加 de", "example": "sans dire", "drill": "infinitif:gn1v71", "shows": "dire" },
+      { "form": "de peur de", "example": "de peur d'être", "drill": "infinitif:1nnzdsj", "shows": "de peur de rater" }
+    ],
+    "inf-conj-no-inf-blocker": [
+      { "form": "bien que", "example": "Bien qu'elle soit", "drill": "infinitif:9sdq0n", "shows": "Bien qu'il soit" },
+      { "form": "quoique", "example": "Quoiqu'il soit", "drill": "infinitif:pfji72", "shows": "Quoiqu'elle connaisse" },
+      { "form": "jusqu'à ce que", "example": "jusqu'à ce qu'il trouve", "drill": "infinitif:1rgnjut", "shows": "jusqu'à ce qu'elle obtienne" }
+    ],
+    "inf-conj-dangling-err": [
+      { "form": "句首介词 + 不定式的主语照应", "example": "Pour réussir cet examen, vous devez", "drill": "infinitif:14tl66o", "shows": "vous devez planifier" }
+    ],
+    "inf-conj-generic-exception": [
+      { "form": "主句 il faut 泛指", "example": "Pour réussir ce concours, il faut", "drill": "infinitif:1837xmo", "shows": "il faut déposer" }
+    ],
+    "inf-il-faut-inf-vs-que": [
+      { "form": "il faut + 不定式（一般原则，不加 de）", "example": "Il faut lire attentivement", "drill": "infinitif:nd6c38", "shows": "il faut réduire" },
+      { "form": "il faut + 不定式（语境明示执行人）", "example": "il faut courir jusqu'au quai", "drill": "infinitif:1ixp8wp", "shows": "il faut presser le pas" },
+      { "form": "il faut que + 虚拟式", "example": "Il faut que nous partions", "drill": "infinitif:1258s32", "shows": "Il faut que nous partions" }
+    ],
+    "inf-il-me-faut-recog": [
+      { "form": "il me faut + 不定式（il + 间宾代词 + faut）", "example": "Il me faut achever", "drill": "infinitif:1bxb2p5", "shows": "Il me faut achever" }
+    ],
+    "inf-passe-anteriority": [
+      { "form": "avoir + 过去分词", "example": "avoir dit", "drill": "infinitif:1807md1", "shows": "d'avoir obtenu" },
+      { "form": "être + 过去分词", "example": "être rentrée", "drill": "infinitif:149l4v4", "shows": "être arrivées" },
+      { "form": "参照点为将来期限", "example": "avoir terminé ce rapport avant vendredi", "drill": "infinitif:1dacqc8", "shows": "avoir bouclé" }
+    ],
+    "inf-passe-apres-norm": [
+      { "form": "après + 不定式过去时", "example": "Après être rentrée", "drill": "infinitif:1sasd4c", "shows": "avoir consulté" },
+      { "form": "pour + 不定式过去时表原因", "example": "pour avoir franchi", "drill": "infinitif:k6j1w8", "shows": "pour avoir stationné" },
+      { "form": "merci de + 现在时", "example": "Merci de patienter", "drill": "infinitif:p4vd4t", "shows": "de préparer" },
+      { "form": "merci de + 过去时", "example": "merci d'avoir patienté", "drill": "infinitif:ugp910", "shows": "d'avoir participé" }
+    ],
+    "inf-passe-avant-de-legal": [
+      { "form": "avant de + 不定式过去时", "example": "avant d'avoir conclu", "drill": "infinitif:14kax1m", "shows": "avant d'avoir fini" }
+    ],
+    "inf-apres-idiom-recog": [
+      { "form": "après manger", "example": "après manger", "drill": "infinitif:3wskj", "shows": "après manger" }
+    ],
+    "inf-passe-etre-agree-err": [
+      { "form": "être + 过去分词配合", "example": "être rentrée", "drill": "infinitif:r01hjd", "shows": "être resté" }
+    ],
+    "inf-neg-merged-vs-split": [
+      { "form": "ne pas", "example": "de ne pas lui en parler", "drill": "infinitif:nq7w2l", "shows": "ne pas" },
+      { "form": "ne plus", "example": "ne plus fumer", "drill": "infinitif:1hxcprp", "shows": "ne plus fumer" },
+      { "form": "ne jamais", "example": "ne jamais trahir", "drill": "infinitif:15728ld", "shows": "ne jamais y retourner" },
+      { "form": "ne … personne", "example": "ne voir personne", "drill": "infinitif:yobqhd", "shows": "ne voir personne" },
+      { "form": "sans … rien（替代 ne）", "example": "sans rien dire", "drill": "infinitif:qmxvo8", "shows": "rien dire" }
+    ],
+    "inf-neg-scope": [
+      { "form": "ne m'a pas dit de venir（否定主句）", "example": "Elle ne m'a pas demandé de venir", "drill": "infinitif:1dploxm", "shows": "il ne m'a pas dit de sortir" },
+      { "form": "m'a dit de ne pas venir（否定不定式）", "example": "elle m'a demandé de ne pas venir", "drill": "infinitif:1dploxm", "shows": "il m'a dit de ne pas sortir" }
+    ],
+    "inf-negation-clitics": [
+      { "form": "ne pas + 宾语代词（含双代词）", "example": "ne pas lui en parler", "drill": "infinitif:ytxbox", "shows": "de ne pas lui en parler" },
+      { "form": "短副词 mieux 前置", "example": "pour mieux comprendre", "drill": "infinitif:7qxc6n", "shows": "mieux relire" }
+    ],
+    "inf-neg-order-err": [
+      { "form": "pas 误置于不定式后", "example": "de ne plus fumer", "drill": "infinitif:1pyhnt4", "shows": "ne boire pas" },
+      { "form": "宾语代词误后置", "example": "ne pas lui en parler", "drill": "infinitif:15og12c", "shows": "ne pas rencontrer le" }
+    ],
+    "inf-passive-present": [
+      { "form": "être + 过去分词", "example": "être jugées", "drill": "infinitif:qdhue2", "shows": "être jugé" }
+    ],
+    "inf-passive-past-recog": [
+      { "form": "avoir été + 过去分词", "example": "avoir été tenu", "drill": "infinitif:9sibch", "shows": "d'avoir été tenu" }
+    ],
+    "inf-preps-verb-form-boundary": [
+      { "form": "au lieu de + 不定式", "example": "Au lieu de protester", "drill": "infinitif:mo05rg", "shows": "protester" },
+      { "form": "en + 现在分词", "example": "En relisant", "drill": "infinitif:16777d0", "shows": "dialoguant" }
+    ],
+    "inf-opinion-written-pref": [
+      { "form": "que + 直陈式", "example": "Je crois que j'ai compris", "drill": "infinitif:e0f5iz", "shows": "que je recevrai" },
+      { "form": "espérer + 不定式", "example": "J'espère réussir", "drill": "infinitif:htzxyu", "shows": "obtenir" },
+      { "form": "croire + 不定式", "example": "croit connaître", "drill": "infinitif:13wnjhs", "shows": "connaître" },
+      { "form": "estimer + 不定式", "example": "estime avoir tenu", "drill": "infinitif:5055xk", "shows": "avoir répondu" },
+      { "form": "penser + 不定式", "example": "Je pense partir", "drill": "infinitif:amvotn", "shows": "avoir laissé" },
+      { "form": "dire + 不定式", "example": "dit avoir vu", "drill": "infinitif:nubx42", "shows": "avoir quitté" }
+    ],
+    "inf-opinion-meaning-shift": [
+      { "form": "dire + 直接不定式「声称」", "example": "Le témoin dit avoir vu", "drill": "infinitif:nubx42", "shows": "avoir quitté" },
+      { "form": "penser + 直接不定式", "example": "Je pense partir", "drill": "infinitif:amvotn", "shows": "avoir laissé" },
+      { "form": "penser à + 不定式「记得做」", "example": "penser à régler", "drill": "infinitif:1v9zb7", "shows": "à éteindre" }
+    ],
+    "inf-object-control-verbs": [
+      { "form": "conseiller à qqn de", "example": "lui a conseillé de réduire", "drill": "infinitif:1ylo8bw", "shows": "de marcher" },
+      { "form": "permettre à qqn de", "example": "a permis aux chercheurs d'accéder", "drill": "infinitif:vhs5du", "shows": "d'accéder" },
+      { "form": "interdire à qqn de", "example": "interdit aux visiteurs de toucher", "drill": "infinitif:xr2ibm", "shows": "à photographier" },
+      { "form": "empêcher qqn de", "example": "a empêché les coureurs de franchir", "drill": "infinitif:1r5l0vs", "shows": "de quitter" }
+    ],
+    "inf-subject-control-contrast": [
+      { "form": "promettre à qqn de", "example": "Paul a promis à Léa de revenir", "drill": "infinitif:3id1gt", "shows": "Paul a promis à Léa de revenir" }
+    ],
+    "inf-percep-agent-patient": [
+      { "form": "独立施事", "example": "J'ai vu Paul sortir", "drill": "infinitif:m4h1lt", "shows": "j'ai vu le directeur la signer" },
+      { "form": "受事（被动义）", "example": "entendu jouer cette sonate", "drill": "infinitif:1il5zj1", "shows": "jouer" },
+      { "form": "施事代词前置", "example": "nous les avons vus charger", "drill": "infinitif:1dpa3xv", "shows": "les ai entendus jouer" },
+      { "form": "显式施事时宾语代词留在不定式前", "example": "J'ai vu Paul la signer", "drill": "infinitif:m4h1lt", "shows": "le directeur la signer" }
+    ],
+    "inf-motion-venir-contrast": [
+      { "form": "运动动词 + 不定式表目的（不加 à / de）", "example": "Elle est sortie acheter", "drill": "infinitif:yheuu4", "shows": "acheter" },
+      { "form": "venir + 不定式「前来做」", "example": "Il vient chercher", "drill": "infinitif:j0mhcn", "shows": "vient réparer" },
+      { "form": "≠ venir de", "example": "vient de partir", "drill": "infinitif:j0mhcn", "shows": "vient de réparer" }
+    ],
+    "inf-percep-vs-ppres": [
+      { "form": "感知动词 + 不定式", "example": "J'ai vu Paul sortir", "drill": "infinitif:1w7hvui", "shows": "J'ai regardé l'avion décoller" }
+    ],
+    "inf-faire-laisser-overview": [
+      { "form": "faire + 不定式（不加 à / de）", "example": "a fait aménager", "drill": "infinitif:1hgm1oh", "shows": "aménager" },
+      { "form": "laisser + 不定式", "example": "Je laisse toujours les stagiaires présenter", "drill": "infinitif:1i2lhkw", "shows": "présenter" }
+    ],
+    "inf-pronominal-neg-past": [
+      { "form": "泛指用 se", "example": "il faut s'hydrater", "drill": "infinitif:1a6ecx2", "shows": "se méfier" },
+      { "form": "第三人称用 se；s'être lavé（être + 过去分词，间宾不配合）", "example": "Après s'être lavé les mains", "drill": "infinitif:1hsk3si", "shows": "s'être lavé" },
+      { "form": "随语境执行人变化", "example": "il faut te reposer", "drill": "infinitif:13c4j22", "shows": "ne pas vous inquiéter" },
+      { "form": "ne pas + 自反代词", "example": "ne pas vous inquiéter", "drill": "infinitif:13c4j22", "shows": "ne pas vous inquiéter" }
+    ],
+    "inf-pronominal-se-err": [
+      { "form": "*vous devez se préparer", "example": "vous devez vous renseigner", "drill": "infinitif:1gjrx16", "shows": "vous devez se renseigner" }
+    ],
+    "inf-preposed-cod-agree": [
+      { "form": "avoir + 前置直宾代词配合", "example": "vous avoir réveillée", "drill": "infinitif:15qjh8m", "shows": "les avoir postées" }
+    ],
+    "inf-preposed-en-faire-blocker": [
+      { "form": "en 不配合", "example": "m'en avoir envoyé", "drill": "infinitif:1p8p3p3", "shows": "avoir envoyé" },
+      { "form": "faire + 不定式的 fait 不配合", "example": "l'avoir fait attendre", "drill": "infinitif:1axnirm", "shows": "avoir faite" }
+    ],
+    "inf-preposed-percep-patient-recog": [
+      { "form": "受事前置不配合", "example": "l'avoir entendu jouer", "drill": "infinitif:11oimlq", "shows": "avoir entendu" }
+    ],
+    "inf-relative-constructions": [
+      { "form": "où + 不定式", "example": "un refuge où passer", "drill": "infinitif:gcqybp", "shows": "où passer" },
+      { "form": "介词 + qui（指人）", "example": "une amie sur qui compter", "drill": "infinitif:bh5utp", "shows": "sur qui compter" },
+      { "form": "介词 + lequel（具体指物名词）", "example": "un outil avec lequel travailler", "drill": "infinitif:2wkrft", "shows": "lequel" },
+      { "form": "avoir de quoi + 不定式", "example": "a de quoi financer", "drill": "infinitif:1et0cip", "shows": "de quoi rénover" }
+    ],
+    "inf-relative-qui-quoi-err": [
+      { "form": "指物不用 qui", "example": "un outil avec lequel travailler", "drill": "infinitif:2wkrft", "shows": "un outil avec qui" },
+      { "form": "具体名词用 lequel", "example": "un outil avec lequel travailler", "drill": "infinitif:2wkrft", "shows": "lequel" }
+    ],
+    "inf-a-passive-pending-util": [
+      { "form": "待办/被动义 à", "example": "dossiers urgents à examiner", "drill": "infinitif:ym0jxi", "shows": "à signer" },
+      { "form": "用途 à", "example": "machine à laver", "drill": "infinitif:pmqqic", "shows": "à laver" },
+      { "form": "le seul à", "example": "la seule à connaître", "drill": "infinitif:lsf9m3", "shows": "à connaître" },
+      { "form": "le premier à", "example": "le premier à saluer", "drill": "infinitif:72xze7", "shows": "la première" },
+      { "form": "le dernier à", "example": "le dernier à quitter", "drill": "infinitif:72xze7", "shows": "le dernier à signer" }
+    ],
+    "inf-a-vs-il-est-de": [
+      { "form": "il est + 形容词 + de", "example": "Il est difficile de résumer", "drill": "infinitif:4w077y", "shows": "de résumer" },
+      { "form": "具体主语 + 形容词 + à", "example": "son principe est simple à expliquer", "drill": "infinitif:9qh0gq", "shows": "à résumer" },
+      { "form": "c'est + 形容词 + à", "example": "C'est très simple à appliquer", "drill": "infinitif:1kbpxym", "shows": "à retenir" }
+    ],
+    "inf-a-concrete-de-err": [
+      { "form": "*Ce texte est difficile de résumer", "example": "son principe est simple à expliquer", "drill": "infinitif:9qh0gq", "shows": "difficile de résumer" }
+    ],
+    "inf-subject-and-notice": [
+      { "form": "作主语", "example": "Voyager seul apprend", "drill": "infinitif:1yddyiw", "shows": "Voyager" },
+      { "form": "告示（Ne pas + 不定式）", "example": "Ne pas déranger", "drill": "infinitif:3wp0i", "shows": "Ne pas entrer" },
+      { "form": "说明书", "example": "Agiter avant emploi", "drill": "infinitif:8kff2x", "shows": "Agiter" }
+    ],
+    "inf-interrogative-delib": [
+      { "form": "直接疑问 Que + 不定式", "example": "Que faire devant un retard", "drill": "infinitif:uk6167", "shows": "que faire" },
+      { "form": "间接疑问 quoi + 不定式", "example": "pas quoi répondre", "drill": "infinitif:ny0epv", "shows": "quoi choisir" }
+    ],
+    "inf-neg-comp-modern-pref": [
+      { "form": "de ne pas avoir pu", "example": "de ne pas avoir pu", "drill": "infinitif:44uynu", "shows": "ne pas avoir pu" }
+    ],
+    "inf-neg-comp-literary-recog": [
+      { "form": "de n'avoir pas + 过去分词", "example": "de n'avoir pas reçu", "drill": "infinitif:ooy17p", "shows": "n'avoir pas obtenu" }
+    ],
+    "inf-neg-omit-pas-recog": [
+      { "form": "pouvoir 省 pas：de ne pouvoir", "example": "de ne pouvoir répondre", "drill": "infinitif:kmwyua", "shows": "ne pouvoir" }
+    ],
+    "inf-exclamative-recog": [
+      { "form": "重读代词 Moi + 不定式", "example": "Moi, accepter", "drill": "infinitif:1lnwhqb", "shows": "Moi, trahir" }
+    ],
+    "inf-narrative-recog": [
+      { "form": "Et + 主语 + de + 不定式", "example": "et les enfants de courir", "drill": "infinitif:1chfhmb", "shows": "de courir" }
+    ],
+    "inf-nominalized-recog": [
+      { "form": "au lever du jour", "example": "Au lever du jour", "drill": "infinitif:tzmo1a", "shows": "Au lever du jour" }
+    ]
+  },
+  "passe-simple": {
+    "ps-er-a-endings": [
+      { "form": "-er → -a", "example": "Il parla", "drill": "passe-simple:19qno6i", "shows": "bouleversa" },
+      { "form": "-èrent（不作 *-arent）", "example": "quittèrent", "drill": "passe-simple:e8quir", "shows": "parlarent" },
+      { "form": "aller", "example": "allèrent", "drill": "passe-simple:1rkt6qa", "shows": "allèrent" }
+    ],
+    "ps-ir-re-i-endings": [
+      { "form": "choisir（不加 -iss-）→ -irent", "example": "choisirent", "drill": "passe-simple:1oq53i7", "shows": "choisirent" },
+      { "form": "sortir（-ir）→ -it", "example": "sortit", "drill": "passe-simple:1hvylu4", "shows": "sortit" },
+      { "form": "partir", "example": "partirent", "drill": "passe-simple:ftwtt2", "shows": "partèrent" },
+      { "form": "répondre（-re）", "example": "répondirent", "drill": "passe-simple:118giuc", "shows": "répondirent" },
+      { "form": "descendre（-i 型）", "example": "descendirent", "drill": "passe-simple:1durryg", "shows": "descendirent" }
+    ],
+    "ps-u-type-core": [
+      { "form": "vouloir", "example": "voulut", "drill": "passe-simple:jtmefx", "shows": "voulit" },
+      { "form": "pouvoir", "example": "put embarquer", "drill": "passe-simple:m5u0t5", "shows": "put" },
+      { "form": "savoir", "example": "le consul sut", "drill": "passe-simple:nz4clk", "shows": "surent" },
+      { "form": "croire", "example": "crut", "drill": "passe-simple:nae7xm", "shows": "crut" },
+      { "form": "vivre", "example": "vécurent", "drill": "passe-simple:isilz0", "shows": "vécurent" },
+      { "form": "lire", "example": "la lut", "drill": "passe-simple:3b1z4e", "shows": "lut" },
+      { "form": "recevoir（-u 型）", "example": "reçut", "drill": "passe-simple:l3r7e4", "shows": "reçut" },
+      { "form": "devoir → dut", "example": "dut quitter", "drill": "passe-simple:cm48iz", "shows": "dut" },
+      { "form": "falloir", "example": "il fallut", "drill": "passe-simple:1l6er5a", "shows": "fallut" }
+    ],
+    "ps-u-pp-clue-counterexamples": [
+      { "form": "mourir（mort → mourut）", "example": "mourut", "drill": "passe-simple:1khnebp", "shows": "mourut" }
+    ],
+    "ps-u-vivre-err": [
+      { "form": "*ils vivèrent（误套 -er）", "example": "vécurent", "drill": "passe-simple:isilz0", "shows": "vivèrent" },
+      { "form": "*il voulit（-u 型误套 -i）", "example": "voulut", "drill": "passe-simple:jtmefx", "shows": "voulit" }
+    ],
+    "ps-core-irreg-top": [
+      { "form": "avoir", "example": "eut l'estime", "drill": "passe-simple:3c84dm", "shows": "eut" },
+      { "form": "voir", "example": "vit revenir", "drill": "passe-simple:1mz606g", "shows": "virent" },
+      { "form": "prendre", "example": "prirent", "drill": "passe-simple:n979b5", "shows": "prirent" },
+      { "form": "mettre", "example": "mit fin", "drill": "passe-simple:1qfh4em", "shows": "mirent" },
+      { "form": "naître", "example": "naquit", "drill": "passe-simple:1yiaeqm", "shows": "naquit" },
+      { "form": "mourir", "example": "mourut à Paris", "drill": "passe-simple:1y5bycm", "shows": "mourut" },
+      { "form": "-in 型 venir", "example": "vinrent", "drill": "passe-simple:1xsnjxs", "shows": "vinrent" },
+      { "form": "tenir", "example": "tint parole", "drill": "passe-simple:1h8g3qc", "shows": "tint" }
+    ],
+    "ps-extra-families-core": [
+      { "form": "s'asseoir → s'assit", "example": "s'assit", "drill": "passe-simple:1sz0u8y", "shows": "s'assit" },
+      { "form": "suivre → suivit", "example": "suivit", "drill": "passe-simple:nt59uz", "shows": "suivit" },
+      { "form": "conclure → conclut", "example": "conclut", "drill": "passe-simple:zdnwx8", "shows": "conclut" },
+      { "form": "résoudre → résolut", "example": "résolut", "drill": "passe-simple:98nnfd", "shows": "résolut" },
+      { "form": "rire → rit", "example": "rit", "drill": "passe-simple:605v7a", "shows": "rit" }
+    ],
+    "ps-rare-families-defective-recog": [
+      { "form": "vaincre → vainquit", "example": "vainquit", "drill": "passe-simple:1tp5445", "shows": "vainquit" },
+      { "form": "clore 无常用简单过去时", "example": "la liste était déjà close", "drill": "passe-simple:nswbdz", "shows": "clore" }
+    ],
+    "ps-cer-ger-ortho": [
+      { "form": "-cer：a 前写 ç（commença）", "example": "commença", "drill": "passe-simple:1d2vd0f", "shows": "commença" },
+      { "form": "-ger：ge（rangea）", "example": "rangea", "drill": "passe-simple:132w51r", "shows": "rangea" },
+      { "form": "-èrent 前不加（partagèrent）", "example": "partagèrent", "drill": "passe-simple:j9bw1l", "shows": "partagèrent" }
+    ],
+    "ps-cer-ger-err": [
+      { "form": "-cer：a 前漏 ç（*commenca）", "example": "commença", "drill": "passe-simple:15eh9j3", "shows": "commenca" }
+    ],
+    "ps-vs-imp-aspect": [
+      { "form": "突发事件", "example": "l'horloge sonna", "drill": "passe-simple:1njef9r", "shows": "sonna" },
+      { "form": "有界时段 pendant deux heures", "example": "Pendant deux heures, il plut", "drill": "passe-simple:1ux8c5u", "shows": "Pendant deux heures, il plut" },
+      { "form": "进行中背景", "example": "Il pleuvait depuis", "drill": "passe-simple:1hdhz6z", "shows": "jouaient" }
+    ],
+    "ps-vs-imp-repetition": [
+      { "form": "有界重复 frappa trois fois", "example": "il frappa trois fois", "drill": "passe-simple:1g9z57c", "shows": "trois fois" },
+      { "form": "无界习惯 chaque soir, frappait", "example": "chaque soir il frappait", "drill": "passe-simple:1pt5h7i", "shows": "allumait" }
+    ],
+    "ps-vs-imp-state-shift": [
+      { "form": "sut", "example": "il sut la vérité", "drill": "passe-simple:1achloc", "shows": "sut" },
+      { "form": "connut", "example": "connut son futur mécène", "drill": "passe-simple:mtdth", "shows": "connut" },
+      { "form": "eut peur", "example": "eut peur", "drill": "passe-simple:1d7rl8x", "shows": "eut peur" },
+      { "form": "voulut", "example": "voulut lui montrer", "drill": "passe-simple:ykb4ab", "shows": "voulut" },
+      { "form": "put", "example": "put prévenir", "drill": "passe-simple:11l2foy", "shows": "put enfin" }
+    ],
+    "ps-vs-imp-stylistic-alt-recog": [
+      { "form": "imparfait narratif", "example": "la foule prenait", "drill": "passe-simple:17b9jfk", "shows": "prenait" },
+      { "form": "présent historique", "example": "Hugo publie", "drill": "passe-simple:uv0mq", "shows": "présent historique" }
+    ],
+    "ps-vs-imp-bg-err": [
+      { "form": "depuis 持续背景", "example": "Il pleuvait depuis deux heures", "drill": "passe-simple:1tjoz8i", "shows": "depuis des heures" }
+    ],
+    "ps-register-pc-pref": [
+      { "form": "日常语体 → 复合过去时", "example": "J'ai enfin retrouvé la clé", "drill": "passe-simple:516qdj", "shows": "passé composé" },
+      { "form": "书面叙事 → 简单过去时", "example": "s'écria-t-il", "drill": "passe-simple:1pjeo0e", "shows": "annonça-t-il" }
+    ],
+    "ps-incise-inversion": [
+      { "form": "引语内外切换时态", "example": "« J'ai enfin retrouvé la clé », s'écria-t-il", "drill": "passe-simple:1pjeo0e", "shows": "« J'ai enfin terminé le dossier », annonça-t-il" },
+      { "form": "自带 -t：répondit-elle", "example": "répondit-elle", "drill": "passe-simple:13052x9", "shows": "répondit-elle" },
+      { "form": "-a 补 -t-：s'écria-t-il", "example": "s'écria-t-il", "drill": "passe-simple:104k9fp", "shows": "s'écria-t-il" },
+      { "form": "demanda-t-elle", "example": "demanda-t-elle", "drill": "passe-simple:yf46ih", "shows": "demanda-t-elle" },
+      { "form": "annonça-t-il", "example": "annonça-t-il", "drill": "passe-simple:1pjeo0e", "shows": "annonça-t-il" }
+    ],
+    "ps-incise-apostrophe-err": [
+      { "form": "-t- 误写撇号（*s'écria-t'il）", "example": "s'écria-t-il", "drill": "passe-simple:104k9fp", "shows": "s'écria-t'il" }
+    ],
+    "ps-oral-idioms-recog": [
+      { "form": "正式讲演 ce fut un …", "example": "Ce fut un véritable honneur", "drill": "passe-simple:oq2mcu", "shows": "Ce fut un tournant" },
+      { "form": "il fut un temps", "example": "il fut un temps", "drill": "passe-simple:wszjez", "shows": "Il fut un temps" }
+    ],
+    "ps-fut-fit-pairs": [
+      { "form": "fut（être）+ 表语", "example": "L'attente fut longue", "drill": "passe-simple:16azd6c", "shows": "fut longue" },
+      { "form": "fut + 被动过去分词", "example": "fut inaugurée", "drill": "passe-simple:kh5ny7", "shows": "fut inaugurée" },
+      { "form": "fit（faire）+ 宾语", "example": "firent leur entrée", "drill": "passe-simple:4bep1h", "shows": "fit un discours" },
+      { "form": "firent + 宾语", "example": "firent leur entrée", "drill": "passe-simple:13s0d29", "shows": "firent une déclaration" },
+      { "form": "fit + 不定式", "example": "fit construire", "drill": "passe-simple:18hviez", "shows": "fit construire" },
+      { "form": "vit（≠ vint）", "example": "vit le navire partir", "drill": "passe-simple:1e0g76s", "shows": "vint enfin le clocher" },
+      { "form": "suivit（≠ sut）", "example": "suivit la côte", "drill": "passe-simple:18t2z81", "shows": "suivit" }
+    ],
+    "ps-fut-fit-err": [
+      { "form": "être 的 fut 接表语", "example": "L'attente fut longue", "drill": "passe-simple:16azd6c", "shows": "fit" },
+      { "form": "被动语态误写 faire 的 fit", "example": "fut inaugurée", "drill": "passe-simple:hbw0lw", "shows": "fit vivement critiquée" }
+    ],
+    "ps-rare-paronyms-recog": [
+      { "form": "crût（croître，≠ crut）", "example": "Le fleuve crût", "drill": "passe-simple:1oqpfku", "shows": "crût" },
+      { "form": "tut（taire）", "example": "tut ses craintes", "drill": "passe-simple:i2taaa", "shows": "tut" }
+    ],
+    "ps-homographs-core": [
+      { "form": "il vit = voir", "example": "il vit les toits", "drill": "passe-simple:90vzgp", "shows": "voir" },
+      { "form": "il vit = vivre 现时", "example": "cette autrice vit", "drill": "passe-simple:stcn8y", "shows": "vivre" },
+      { "form": "il dit", "example": "dit quelques mots", "drill": "passe-simple:dkc0pf", "shows": "dit" },
+      { "form": "finit", "example": "finit son exposé", "drill": "passe-simple:1k35297", "shows": "finit" },
+      { "form": "plut = plaire", "example": "Ce spectacle plut", "drill": "passe-simple:1mz4x54", "shows": "plaire" },
+      { "form": "≠ pleuvoir", "example": "il plut sans arrêt", "drill": "passe-simple:1mz4x54", "shows": "pleuvoir" }
+    ],
+    "ps-homographs-ai-ais": [
+      { "form": "-er → -ai：j'appelai", "example": "je l'appelai", "drill": "passe-simple:1q4m7r4", "shows": "appelai" },
+      { "form": "-ais：je marchais", "example": "je marchais", "drill": "passe-simple:1q4m7r4", "shows": "je marchais" },
+      { "form": "-ai / -ais 的 s 之差", "example": "je l'appelai", "drill": "passe-simple:18iqbhx", "shows": "je me levai" }
+    ],
+    "ps-eut-pron-rule": [
+      { "form": "avoir：il/elle eut → [y]，不读 [ø]（eu）", "example": "eut un immense succès", "drill": "passe-simple:cidjc0", "shows": "/y/" },
+      { "form": "ils/elles eurent → [yʁ]", "example": "eurent beaucoup de mal", "drill": "passe-simple:1hk5vxb", "shows": "/yʁ/" }
+    ],
+    "ps-eut-spell-err": [
+      { "form": "保留 e（读 [y]，*ut）", "example": "eut un immense succès", "drill": "passe-simple:1pfzmoy", "shows": "ut aussitôt" }
+    ],
+    "ps-stem-diff-families": [
+      { "form": "-erdre：perdu → perdit", "example": "perdit", "drill": "passe-simple:1aj0bvz", "shows": "perdit" },
+      { "form": "-ompre：rompu → rompit（-i 型，-u 分词）", "example": "rompit", "drill": "passe-simple:2d3b60", "shows": "rompit" },
+      { "form": "-indre → -ignit（peignit）", "example": "peignit", "drill": "passe-simple:nfkpeo", "shows": "peignit" },
+      { "form": "-uire → -uisit（conduisit）", "example": "conduisit", "drill": "passe-simple:y6l9gd", "shows": "conduisit" },
+      { "form": "ouvrir", "example": "ouvrit", "drill": "passe-simple:1als5f4", "shows": "ouvrit" },
+      { "form": "offrir", "example": "offrit", "drill": "passe-simple:k9rttf", "shows": "offrit" },
+      { "form": "écrire", "example": "écrivit", "drill": "passe-simple:1stedg8", "shows": "écrivit" }
+    ],
+    "ps-other-persons-recog": [
+      { "form": "je 的 -is", "example": "Je choisis", "drill": "passe-simple:16q3x5g", "shows": "Je pris" },
+      { "form": "nous 的 -âmes", "example": "nous traversâmes", "drill": "passe-simple:14d0clv", "shows": "traversâmes" },
+      { "form": "vous 的 -îtes", "example": "vous partîtes", "drill": "passe-simple:23nkc3", "shows": "comprîtes" }
+    ],
+    "ps-circumflex-vs-subj-imp-recog": [
+      { "form": "parlât", "example": "qu'il parlât", "drill": "passe-simple:e5bl2r", "shows": "parlât" },
+      { "form": "fût", "example": "qu'il fût", "drill": "passe-simple:1vup397", "shows": "fût" },
+      { "form": "无长音符为简单过去时", "example": "Le roi voulut", "drill": "passe-simple:e5bl2r", "shows": "Le roi ordonna" }
+    ],
+    "ps-pa-time-clauses-recog": [
+      { "form": "dès que + eut + 过去分词", "example": "Dès qu'il eut fini", "drill": "passe-simple:tfzfg", "shows": "eut fini" },
+      { "form": "aussitôt que + fut + 过去分词", "example": "Aussitôt qu'elle fut entrée", "drill": "passe-simple:1i7pryn", "shows": "fut entrée" }
+    ],
+    "ps-pa-a-peine-recog": [
+      { "form": "À peine eut-il franchi … que", "example": "À peine eut-il franchi la porte que", "drill": "passe-simple:1bxjgwv", "shows": "À peine eut-il franchi le seuil que" }
+    ],
+    "ps-pa-main-rapid-recog": [
+      { "form": "en un instant", "example": "En un instant, le voyageur eut vidé", "drill": "passe-simple:1agfto0", "shows": "En un instant, le voyageur eut vidé" }
+    ],
+    "ps-pa-vs-passive-pqp-recog": [
+      { "form": "fut arrivée（先过去时）", "example": "fut arrivée", "drill": "passe-simple:1jvspnf", "shows": "fut arrivée" },
+      { "form": "fut envoyée（被动简单过去时）", "example": "fut envoyée", "drill": "passe-simple:1jvspnf", "shows": "fut envoyée" },
+      { "form": "avait gelé（愈过去时）", "example": "avait gelé", "drill": "passe-simple:1n026yd", "shows": "avait gelé" }
+    ]
+  }
+}

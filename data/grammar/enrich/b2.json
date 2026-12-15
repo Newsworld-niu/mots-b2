@@ -9451,6 +9451,11 @@
               "pleuvoir 的现在分词为 pleuvant（falloir 无常用现在分词）"
             ],
             [
+              "{k:Comme} il {v:fallait} un visa, elle a reporté son départ.",
+              "因为需要签证，她推迟了行程。",
+              "falloir 无常用现在分词，表原因时改用 comme 从句（读到能认）"
+            ],
+            [
               "{v:Étant} majeur et {v:ayant} un passeport valide, il peut voyager seul.",
               "他已经成年且持有有效护照，可以独自旅行。",
               "être → étant、avoir → ayant 均不按 nous 词干推导"
@@ -9482,6 +9487,11 @@
               "Les lauréats, {v:ayant} tous obtenu la mention très bien, recevront une bourse.",
               "获奖者都获得了优秀评语，将领取一笔奖学金。",
               "逗号隔开作非限定性附加说明，补充背景信息"
+            ],
+            [
+              "Les guides, {v:connaissant} bien le massif, ont choisi un autre itinéraire.",
+              "向导们十分熟悉这片山区，选了另一条路线。",
+              "逗号隔开的现在分词作附加说明，不随 guides 加 -s"
             ],
             [
               "{v:Avançant} lentement dans le brouillard, le navire a évité les récifs.",
@@ -9525,6 +9535,11 @@
               "Ce sont des chiots très obéiss{a:ants} et calmes.",
               "这些是非常听话又温顺的小狗。",
               "同一动词 obéir 前有 très 且与形容词并列 → 动形容词，复数配合"
+            ],
+            [
+              "Ces quartiers restent très viv{a:ants} même en hiver.",
+              "这些街区即使在冬天也依然十分热闹。",
+              "虽有状语 même en hiver，但作 rester 的表语且可加 très → 动形容词，复数配合"
             ]
           ]
         },
@@ -9593,6 +9608,11 @@
               "感知动词 voir 后接现在分词 courant，突出正在进行的画面"
             ],
             [
+              "Le public a regardé les coureurs {v:franchir} la ligne d'arrivée.",
+              "观众看着选手们冲过了终点线。",
+              "感知动词后接不定式，侧重完整动作（对照上例 courant 的进行画面）"
+            ],
+            [
               "Ce dossier est délicat : n'{c:en} {v:connaissant} pas tous les détails, elle a choisi la prudence.",
               "这份档案很棘手：因为不了解其中的全部细节，她选择了谨慎行事。",
               "en 位于 n' 之后，明确为代替 de ce dossier 的副代词，而非副动词标志"
@@ -9616,9 +9636,9 @@
           ],
           "ex": [
             [
-              "Les jours {v:précédant} l'examen, il a révisé jusqu'à minuit.",
-              "考试前的那几天，他复习到半夜。",
-              "带直宾 l'examen → 现在分词 précédant（-ant）"
+              "Les jours {v:précédant} l'examen, il a révisé bien plus que la semaine {a:précédente}.",
+              "考试前的那几天，他复习得比前一周勤得多。",
+              "带直宾 l'examen → 现在分词 précédant（-ant）；只修饰 semaine → 动形容词 précédente（-ent），阴性配合"
             ],
             [
               "Ce sont des arguments très convainc{a:ants}.",
@@ -13076,6 +13096,11 @@
               "Elle croit {v:connaître} ce quartier, mais il a beaucoup changé.",
               "她以为自己了解这个街区，但这里变化很大。",
               "croire 同主语直接接不定式 connaître（也可说 qu'elle connaît）"
+            ],
+            [
+              "Je crois {k:que} j'{v:ai compris} la consigne et j'espère {v:réussir} l'exercice.",
+              "我觉得自己弄懂了题目要求，希望能做好这道练习。",
+              "同主语两式都成立：croire que + 直陈式，espérer + 直接不定式"
             ]
           ]
         },
@@ -13147,6 +13172,11 @@
               "J'ai vu Paul {c:la} {v:signer} avant son départ.",
               "我看见保罗临走前签了那份文件。",
               "句中有显式施事 Paul 时，不定式 signer 自身的宾语代词 la 留在不定式前"
+            ],
+            [
+              "Nos voisins déménageaient : nous {c:les} avons v{a:us} {v:charger} le camion.",
+              "邻居们当时正在搬家：我们看见他们往卡车上装东西。",
+              "施事代词 les 前置在感知动词前，过去分词 vus 随前置施事配合"
             ],
             [
               "J'ai entendu {v:jouer} cette sonate dans le jardin du conservatoire.",
@@ -15134,9 +15164,9 @@
           ],
           "ex": [
             [
-              "Victor Hugo {v:naquit} à Besançon en 1802.",
-              "维克多·雨果 1802 年生于贝桑松。",
-              "naître → il naquit"
+              "Victor Hugo {v:naquit} à Besançon en 1802 et {v:mourut} à Paris en 1885.",
+              "维克多·雨果 1802 年生于贝桑松，1885 年逝世于巴黎。",
+              "naître → il naquit；mourir → il mourut"
             ],
             [
               "Les soldats {v:vinrent} se placer devant la porte.",
@@ -15164,9 +15194,9 @@
               "résoudre → résolut、rire → rit"
             ],
             [
-              "La couturière {v:cousit} l'ourlet en hâte, tandis que les éloges {v:plurent} sur son atelier.",
-              "女裁缝匆忙缝好折边，赞誉也纷纷落向她的工坊。",
-              "coudre → cousit；pleuvoir 转义可用复数 plurent（读到能认）"
+              "La couturière {v:cousit} l'ourlet en hâte ; les commandes {v:plurent}, mais la liste était déjà close.",
+              "女裁缝匆忙缝好折边；订单纷至沓来，但预订名单早已截止。",
+              "coudre → cousit；pleuvoir 转义可用复数 plurent；clore 无常用简单过去时，这里用 était close（读到能认）"
             ],
             [
               "L'ambassadeur t{v:int} parole, m{v:it} fin au différend, v{v:it} revenir la paix et {v:eut} l'estime de tous.",
@@ -15324,6 +15354,11 @@
               "Les portes {v:furent} ouvertes à l'aube et les délégués {v:firent} leur entrée dans la salle.",
               "大门于黎明敞开，代表们步入大厅。",
               "furent 构被动语态（être），firent 接宾语（faire）"
+            ],
+            [
+              "L'attente {v:fut} longue, mais la foule {v:sut} garder son calme.",
+              "等待十分漫长，但人群始终保持了冷静。",
+              "fut 接表语 longue（être）；sut 来自 savoir，勿与 suivre 的 suivit 混淆"
             ]
           ]
         },

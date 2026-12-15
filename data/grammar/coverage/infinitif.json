@@ -90,7 +90,7 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "inf-same-subject",
-      "claim": "常规同主语且无对比强调时推荐改用不定式，仅被动或刻意对比强调语境偶见同主语 que + 虚拟式",
+      "claim": "常规同主语且无对比强调时推荐改用不定式，不保留 que 从句（保留从句的特殊语境见正文）",
       "cue": "常规同主语且无对比强调时",
       "examples": [
         "Nous préférons reporter la réunion plutôt que de décider dans l'urgence."
@@ -117,7 +117,8 @@
         "Je voudrais que je parte plus tôt aujourd'hui."
       ],
       "drills": [
-        { "s": "Le directeur préfère de reporter la conférence de presse à mardi prochain." }
+        { "s": "Le directeur préfère de reporter la conférence de presse à mardi prochain." },
+        { "s": "Je crains de manquer la correspondance à Lyon." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle La grammaire pour tous", "topic": "emploi de l'infinitif après les verbes de volonté", "status": "unchecked" }
@@ -314,15 +315,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-passe",
-      "claim": "不定式过去时（avoir / être / 代词 + être + 过去分词）表达动作相对语境给出的参照点已完成，参照点可以是主句动作，也可以是将来期限等",
+      "claim": "不定式过去时（avoir / être + 过去分词，代动形式见代动不定式专条）表达动作相对语境给出的参照点已完成，参照点可以是主句动作，也可以是将来期限等",
       "cue": "相对语境给出的参照点已完成",
       "examples": [
         "Je regrette d'avoir dit cela hier.",
-        "J'espère avoir terminé ce rapport avant vendredi soir."
+        "J'espère avoir terminé ce rapport avant vendredi soir.",
+        "Après être rentrée, elle s'est couchée aussitôt."
       ],
       "drills": [
         { "s": "Elle est ravie d'avoir obtenu ce poste." },
-        { "s": "D'ici vendredi soir, j'espère avoir bouclé la relecture complète de ce manuscrit." }
+        { "s": "D'ici vendredi soir, j'espère avoir bouclé la relecture complète de ce manuscrit." },
+        { "s": "Les deux alpinistes sont fières d'être arrivées au refuge avant la tombée de la nuit." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "valeur aspectuelle de l'infinitif passé", "status": "unchecked" }
@@ -389,7 +392,7 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "inf-passe",
-      "claim": "après manger 属固化熟语例外，保留不定式现在时（正文并列 après boire，读到能认）",
+      "claim": "après manger 属固化熟语例外，保留不定式现在时（同类熟语详见正文），读到能认",
       "cue": "固定熟语 après boire、après manger",
       "examples": [
         "En hiver, il aime se reposer après boire ou lire au calme après manger."
@@ -473,7 +476,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-negation",
-      "claim": "不定式否定时按「介词 + ne pas + 单/双宾语代词 + 不定式」排列，短副词（如 mieux 等）常前置紧贴不定式",
+      "claim": "不定式否定时按「介词 + ne pas + 宾语代词（含双代词）+ 不定式」排列，短副词（如 mieux 等）常前置紧贴不定式",
       "cue": "宾语代词与双代词紧贴不定式之前",
       "examples": [
         "Je te conseille de ne pas lui en parler ce soir.",
@@ -504,7 +507,8 @@
       "claim": "否定不定式不可照变位动词把 pas 放在不定式后，也不可把宾语代词后置",
       "cue": "合并放在不定式之前",
       "examples": [
-        "Il a promis de ne plus fumer dès janvier."
+        "Il a promis de ne plus fumer dès janvier.",
+        "Je te conseille de ne pas lui en parler ce soir."
       ],
       "wrong": [
         "J'ai décidé de sortir pas ce soir."
@@ -559,7 +563,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "inf-passive-preps",
-      "claim": "法语介词后接动词常规用不定式（如 au lieu de、sans 等），仅 en 后接现在分词、après 后规范接不定式过去时",
+      "claim": "法语介词后接动词常规用不定式（如 au lieu de 等），特殊之一是 en 后接现在分词（其余特殊情形见正文）",
       "cue": "法语介词后接动词常规用不定式",
       "examples": [
         "Au lieu de protester, il a choisi de commencer par écouter les habitants.",
@@ -586,14 +590,16 @@
         "Le ministre estime avoir tenu ses engagements.",
         "Elle croit connaître ce quartier, mais il a beaucoup changé.",
         "Le témoin dit avoir vu le suspect, mais le juge lui a dit de patienter.",
-        "Je pense partir tôt demain, alors je dois penser à régler mon réveil."
+        "Je pense partir tôt demain, alors je dois penser à régler mon réveil.",
+        "Je crois que j'ai compris la consigne et j'espère réussir l'exercice."
       ],
       "drills": [
         { "s": "Le porte-parole estime avoir répondu à l'ensemble des questions." },
         { "s": "J'espère que je recevrai mon visa avant le début du séminaire." },
         { "s": "Il croit connaître parfaitement la réglementation européenne." },
         { "s": "Je pense avoir laissé mes lunettes dans la salle de réunion." },
-        { "s": "Le suspect dit avoir quitté la ville la veille, mais la caméra prouve le contraire." }
+        { "s": "Le suspect dit avoir quitté la ville la veille, mais la caméra prouve le contraire." },
+        { "s": "J'espère obtenir une bourse de recherche l'an prochain." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif après les verbes déclaratifs et d'opinion", "status": "unchecked" }
@@ -605,7 +611,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "inf-opinion-both",
-      "claim": "dire + 直接不定式「声称」≠ dire à qqn de + 不定式「吩咐」；penser + 直接不定式「以为/打算」≠ penser à + 不定式「记得做」",
+      "claim": "换介词会引起义变：dire + 直接不定式「声称」（换介词后的义项见正文）；penser + 直接不定式表看法或打算 ≠ penser à + 不定式「记得做」",
       "cue": "搭配切换引起的义变",
       "examples": [
         "Le témoin dit avoir vu le suspect, mais le juge lui a dit de patienter.",
@@ -670,12 +676,13 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-perception-motion",
-      "claim": "感知动词直接接不定式，可带独立施事或受事（被动义）；施事代词及无显式施事时的受事代词可前置在感知动词前，有显式施事时不定式自身的宾语代词留在不定式前",
+      "claim": "感知动词直接接不定式，可带独立施事或受事（被动义）；施事代词可前置在感知动词前，有显式施事时不定式自身的宾语代词留在不定式前（受事代词的位置见正文）",
       "cue": "感知动词",
       "examples": [
         "J'ai vu Paul sortir du bureau vers midi.",
         "J'ai vu Paul la signer avant son départ.",
-        "J'ai entendu jouer cette sonate dans le jardin du conservatoire."
+        "J'ai entendu jouer cette sonate dans le jardin du conservatoire.",
+        "Nos voisins déménageaient : nous les avons vus charger le camion."
       ],
       "drills": [
         { "s": "Dans la cour du conservatoire, nous avons entendu jouer une sonate de Debussy." },
@@ -699,7 +706,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "inf-perception-motion",
-      "claim": "运动动词直接接不定式表目的（不加 à / de），须区分 venir + 不定式「前来做」与 venir de + 不定式「刚刚做完」",
+      "claim": "运动动词直接接不定式表目的（不加 à / de）；venir + 不定式表「前来做」，不可误作 venir de（后者用法见正文）",
       "cue": "运动动词",
       "examples": [
         "Elle est sortie acheter du pain à la boulangerie.",
@@ -726,7 +733,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "inf-perception-motion",
-      "claim": "感知动词后接不定式侧重完整动作过程或事件，对照接现在分词截取进行中瞬间",
+      "claim": "感知动词后接不定式侧重完整动作过程或事件（接现在分词的画面义见正文）",
       "cue": "对比现在分词",
       "examples": [
         "J'ai vu Paul sortir du bureau vers midi."
@@ -888,7 +895,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-relative",
-      "claim": "关系不定式包含 où + 不定式、介词 + qui（指人）/ quoi（中性先行词）/ lequel 系列（具体指物名词，常推荐，亦可见 quoi）+ 不定式与固定表达 avoir de quoi + 不定式",
+      "claim": "关系不定式包含 où + 不定式、介词 + qui（指人）/ lequel 系列（具体指物名词常推荐）+ 不定式与固定表达 avoir de quoi + 不定式（中性先行词等其余搭配见正文）",
       "cue": "三种高频句型",
       "examples": [
         "Les randonneurs cherchent un refuge où passer la nuit.",
@@ -921,7 +928,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "inf-relative",
-      "claim": "关系不定式中介词后指物不可用指人的 qui；中性先行词用 quoi，具体名词可用 quoi 且常推荐 lequel 系列",
+      "claim": "关系不定式中介词后指物不可用指人的 qui；具体指物名词常推荐 lequel 系列（其余合法写法见正文）",
       "cue": "指物时不可用指人的 qui",
       "examples": [
         "Sans dictionnaire, je n'avais rien avec quoi vérifier cette traduction.",
@@ -982,7 +989,8 @@
       ],
       "drills": [
         { "s": "Il est parfois difficile de résumer une décision de justice en quelques lignes." },
-        { "s": "Tu hésites sur cette règle ? C'est pourtant très facile à retenir avec un exemple concret." }
+        { "s": "Tu hésites sur cette règle ? C'est pourtant très facile à retenir avec un exemple concret." },
+        { "s": "Cet essai philosophique est difficile de résumer en un seul paragraphe." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est + adjectif + de vs c'est / sujet personnel + adjectif + à", "status": "unchecked" }
@@ -1043,7 +1051,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-subject-notice",
-      "claim": "直接商议疑问书面推荐 Que + 不定式（口语亦可见 quoi faire），间接疑问日常通用 quoi + 不定式",
+      "claim": "直接商议疑问书面推荐 Que + 不定式（口语说法见正文），间接疑问日常通用 quoi + 不定式",
       "cue": "日常通用 quoi + 不定式",
       "examples": [
         "Que faire devant un retard pareil et où passer la nuit ?",
@@ -1124,7 +1132,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "inf-literary-nominal",
-      "claim": "感叹不定式（重读代词/名词 + 不定式）在书面与文学对话中表达惊讶或愤慨",
+      "claim": "感叹不定式（如重读代词 Moi + 不定式，其他主语见正文）在书面与文学对话中表达愤慨等强烈情绪",
       "cue": "感叹不定式",
       "examples": [
         "Moi, accepter un tel compromis ? Jamais !"

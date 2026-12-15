@@ -4363,3 +4363,50 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
 
   assert.deepEqual(reworkGaps, [], "3c rework R8-R42 regressions:\n" + reworkGaps.join("\n"));
 });
+
+// R26: every form a 3c claim names must be shown by that item's own examples and practised by its own drills.
+// The fixture lists one row per form; a claim word without a row fails, so new wording cannot skip the check.
+test("3c coverage claims: each named form is backed by the item's own example and drill", () => {
+  type Row = { form: string; example: string; drill: string; shows: string };
+  type Item = { id: string; claim: string; examples: string[]; drills?: { s: string }[] };
+  const table = JSON.parse(
+    readFileSync("scripts/grammar/fixtures/coverage-3c-claims.json", "utf8"),
+  ) as Record<string, Record<string, Row[]>>;
+  const words = (s: string) => normCoverageText(s).toLowerCase().match(/\p{Script=Latin}+/gu) ?? [];
+  const gaps: string[] = [];
+  for (const id of ["participe-present", "infinitif", "passe-simple"]) {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, `missing point ${id}`);
+    const items = (
+      JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as { items: Item[] }
+    ).items;
+    assert.deepEqual(Object.keys(table[id]).sort(), items.map((i) => i.id).sort(), `${id}: one entry per item`);
+    for (const item of items) {
+      const rows = table[id][item.id];
+      const listed = new Set(rows.flatMap((r) => words(r.form)));
+      const unlisted = [...new Set(words(item.claim))].filter((w) => !listed.has(w));
+      if (unlisted.length) gaps.push(`${item.id}: claim names ${unlisted.join(", ")} without evidence`);
+      if (!rows.length) gaps.push(`${item.id}: no evidence rows`);
+      for (const row of rows) {
+        if (!item.examples.some((e) => normCoverageText(e).includes(normCoverageText(row.example))))
+          gaps.push(`${item.id} [${row.form}]: no example with "${row.example}"`);
+        const drill = point.drills.find((d) => d.id === row.drill);
+        const cited = drill && (item.drills ?? []).some((d) => d.s === (drill.k === "x" ? drill.q : drill.s));
+        if (!drill || !cited) {
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} is not cited`);
+          continue;
+        }
+        const shown = [
+          drill.s,
+          ...("q" in drill ? [drill.q] : []),
+          ...("o" in drill ? drill.o : []),
+          ...("r" in drill ? drill.r : []),
+          ...("a" in drill ? drill.a : []),
+        ];
+        if (!shown.some((t) => normCoverageText(t).includes(normCoverageText(row.shows))))
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} does not show "${row.shows}"`);
+      }
+    }
+  }
+  assert.deepEqual(gaps, [], "3c claim forms without example or drill:\n" + gaps.join("\n"));
+});
