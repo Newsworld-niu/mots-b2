@@ -2,12 +2,12 @@ import { scanFiles } from "./quality-scan.ts";
 
 const [check, ...files] = process.argv.slice(2);
 if (check === "history" && !files.length) {
-  const { mergeBase, missingBase } = await import("./check-base.ts");
-  const base = mergeBase();
-  if (!base) process.exitCode = missingBase();
+  const { resolveBase, missingBase } = await import("./check-base.ts");
+  const resolved = resolveBase();
+  if (!resolved.base) process.exitCode = missingBase(resolved.reason, "存量台账历史检查");
   else {
     const { reviewHistory } = await import("./quality-ledger.ts");
-    reviewHistory(base);
+    reviewHistory(resolved.base);
   }
 } else if (check === "variants" && files.length === 1 && files[0] === "--report") {
   const { reportVariants } = await import("./quality-ledger.ts");

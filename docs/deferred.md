@@ -25,14 +25,14 @@
 | pr45-pickDrills | open | t123 | src/store/grammar.ts · pickDrills | 按规则标签等权抽题，进阶标签稀释核心占比，present 从 46.2% 降至 30.8%。 | run_6c8c30、PR #45 | 2026-12-10（PR 创建日代记） | — |
 | pr47-fsrs-key | fixed | t123 | expressions-more.ts:150、expressions.ts:76 | fr 生成的 id 是 Progress.expr 的 FSRS 键。现仅标注 OQLF 不建议，属治标。更换词条需迁移旧键或引入显式 id。 | run_d4bca9、PR #47 | 2026-12-10（PR 创建日代记） | run_384b45、PR #66· 显式保留 196 个 FSRS 键，信末卡改教推荐搭配。 |
 | run_dc406c-R3 | fixed | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR #55；run_9c1a79 也遇到（其 R22，PR #59） | 2026-12-13 | run_fa6bf5、PR #67 · 导航前监听 meta，首页就绪至离开前核对请求。 |
-| run_dc406c-R4 | open | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR #55 | 2026-12-13 | run_fa6bf5、PR #67 · 已区分空差异与工作树改动，CI 真正执行 C1 需改 workflow。 |
+| run_dc406c-R4 | fixed | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR #55 | 2026-12-13 | run_fa6bf5、PR #67 · 已区分空差异与工作树改动，CI 真正执行 C1 需改 workflow。run_f31b5e、PR 待回填 · 主类型 M；新增 REVIEW_GATE_BASE 基准接口并在 deploy.yml 按 github.event.before 浅取推送前提交作基准，Actions 下基准等于 HEAD 亦显式判为缺失。 |
 | run_dc406c-R5 | open | quick | scripts/grammar/distractors.ts:20 | hasVisibleClue 用 \p{L}+ 切词，中法文无空格混排时切不出法语词。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R6 | open | quick | scripts/grammar/distractors.ts:156-181 | A1 功能词判断边界：键入题答案为 du 而 h 不含「冠词|介词|限定词」时会误报。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R7 | open | quick | scripts/ui-shot.mjs:32,68 | 配置路径依赖 cwd，路由直接字符串拼接。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R8 | open | quick | .paseo/plugins/playbooks/scripts/review_gate.py:124-127；scripts/grammar/review-gate.ts | 多命令日志拼接无命令名标题；聚合门禁尾部截断可能吞掉中段失败。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R9 | open | quick | futur 旧题干扰项 revenait | 转述语境下可能合法（既有内容）。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R10 | open | quick | coverage-tense-a.json:3488 cueillirez 错因 | 前半句「vous 要配 -ez」多余，排除点是将来词干 cueiller-。 | run_dc406c、PR #55 | 2026-12-13 | — |
-| run_dc406c-R11 | open | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR #55 | 2026-12-13 | run_fa6bf5、PR #67 · 已显式汇总跳过原因，接入 CI 仍需改 workflow。 |
+| run_dc406c-R11 | fixed | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR #55 | 2026-12-13 | run_fa6bf5、PR #67 · 已显式汇总跳过原因，接入 CI 仍需改 workflow。run_f31b5e、PR 待回填 · 主类型 M；deploy.yml 在 lexicon:grammar 校验后接入 npm run gate:review，经 env 传入 github.event.before 并在缺基准时逐项记录跳过原因。 |
 | run_3e3b25-R10 | open | quick | ant[11,31,50,72]、fa[65] 键入/转换题 | 接受不符合题面指令的答案（偏宽，只多收不误判）。 | run_3e3b25、PR #56 | 2026-12-13 | run_fa6bf5、PR #67 · 门禁已覆盖（instruction），数据待 quick 清。 |
 | run_3e3b25-R11 | open | quick | anteriorite#ant-jusqua-depuis ex[6] | depuis la maison 是空间义，不示范时间 depuis + 名词。 | run_3e3b25、PR #56 | 2026-12-13 | — |
 | run_3e3b25-R12 | open | quick | cond-passe 文学第二形式例句与新题 | Eût-il su… 的 y 写「相当于 S'il avait su」，中文却译作让步义，口径待统一。 | run_3e3b25、PR #56 | 2026-12-13 | — |

@@ -48,3 +48,49 @@ test("only GitHub Actions skips service, config failures still block, a correctn
   assert.equal(simulate(local, { LT: 3, progress: 1 }).exit, 1);
   assert.equal(simulate(local, { build: 3, history: 1 }).exit, 1);
 });
+
+test("Actions missing base propagates specific reason to every skipped check and annotates LT config", () => {
+  const reason = "REVIEW_GATE_BASE 为全零 SHA（首次推送或新建分支，无推送前提交）";
+  const ctx = reviewContext(undefined, undefined, "working", { GITHUB_ACTIONS: "true" }, reason);
+  assert.equal(ctx.base, undefined);
+  assert.equal(ctx.baseReason, reason);
+  const result = simulate(ctx);
+  assert.equal(result.exit, 0);
+  assert.deepEqual(result.calls, ["build", "variants", "LT config"]);
+  for (const name of ["progress", "C1", "history"] as const) {
+    const row = result.rows.find((r) => r.name === name);
+    assert.equal(row?.status, "skipped");
+    assert.equal(row?.reason, reason);
+  }
+  const ltConfig = result.rows.find((r) => r.name === "LT config");
+  assert.equal(ltConfig?.status, "pass");
+  assert.match(ltConfig?.reason ?? "", /跳过基线只减校验/);
+  assert.ok(ltConfig?.reason?.includes(reason));
+  const lt = result.rows.find((r) => r.name === "LT");
+  assert.equal(lt?.status, "skipped");
+  assert.ok(lt?.reason);
+
+  const failedConfig = simulate(ctx, { "LT config": 1 });
+  assert.equal(failedConfig.exit, 1);
+  assert.equal(failedConfig.rows.find((r) => r.name === "LT config")?.status, "fail");
+  assert.equal(failedConfig.rows.find((r) => r.name === "LT config")?.reason, undefined);
+});
+
+test("local missing base fails diff checks with specific reason, valid Actions base runs all diff checks cleanly", () => {
+  const reason = "REVIEW_GATE_BASE 不是合法的提交 SHA：bad-ref";
+  const localMissing = reviewContext(undefined, undefined, "working", { GITHUB_ACTIONS: "false" }, reason);
+  assert.equal(localMissing.baseReason, reason);
+  const localResult = simulate(localMissing);
+  assert.equal(localResult.exit, 1);
+  for (const name of ["progress", "C1", "history"] as const) {
+    const row = localResult.rows.find((r) => r.name === name);
+    assert.equal(row?.status, "fail");
+    assert.equal(row?.reason, reason);
+  }
+
+  const validCi = reviewContext("2daa78b6", "previous", "working", { GITHUB_ACTIONS: "true" });
+  const ciResult = simulate(validCi);
+  assert.equal(ciResult.exit, 0);
+  assert.deepEqual(ciResult.calls, ["build", "variants", "progress", "C1", "history", "LT config"]);
+  assert.equal(ciResult.rows.find((r) => r.name === "LT config")?.reason, undefined);
+});
