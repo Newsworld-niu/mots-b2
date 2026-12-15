@@ -2,12 +2,13 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { atlasPath, baseFile, mergeBase, root } from "./check-base.ts";
+import { atlasPath, baseFile, resolveBase, root } from "./check-base.ts";
 
 export type Task = "build" | "variants" | "progress" | "C1" | "history" | "LT config" | "LT";
 export interface Context {
   actions: boolean;
   base?: string;
+  baseReason?: string;
   atlasChanged: boolean;
 }
 type Row = { name: Task; status: "pass" | "fail" | "infra" | "skipped"; reason?: string };
@@ -17,40 +18,52 @@ export function reviewContext(
   previous: string | undefined,
   working: string,
   env: NodeJS.ProcessEnv,
+  baseReason?: string,
 ): Context {
   // Compare the actual file, even when git merge-base returns HEAD.
-  return {
+  const resolvedBase = previous === undefined ? undefined : base;
+  const context: Context = {
     actions: env.GITHUB_ACTIONS === "true",
-    base: previous === undefined ? undefined : base,
+    base: resolvedBase,
     atlasChanged: previous !== working,
   };
+  if (resolvedBase === undefined && baseReason) context.baseReason = baseReason;
+  return context;
 }
 
 export function aggregate(context: Context, execute: (name: Task) => number) {
   const rows: Row[] = [];
-  function run(name: Task, skip?: string) {
+  function run(name: Task, skip?: string, passNote?: string) {
     if (skip) {
       rows.push({ name, status: "skipped", reason: skip });
       return;
     }
     const code = execute(name);
-    rows.push({ name, status: code === 0 ? "pass" : code === 3 ? "infra" : "fail" });
+    const status = code === 0 ? "pass" : code === 3 ? "infra" : "fail";
+    rows.push(status === "pass" && passNote ? { name, status, reason: passNote } : { name, status });
   }
   run("build");
   run("variants");
+  const missingReason =
+    context.baseReason ??
+    (context.actions ? "GitHub Actions 缺少基准历史" : "缺少基准，请 git fetch origin main");
   for (const name of ["progress", "C1", "history"] as const) {
     if (!context.base) {
       rows.push({
         name,
         status: context.actions ? "skipped" : "fail",
-        reason: context.actions ? "GitHub Actions 缺少基准历史" : "缺少基准，请 git fetch origin main",
+        reason: missingReason,
       });
     } else run(name, name === "C1" && !context.atlasChanged ? "grammar.json 相对基准无差异" : undefined);
   }
   // lt-check validates rules, allowlist and baseline before its CI early
   // return. Locally the same invocation includes the service self-test.
   if (context.actions) {
-    run("LT config");
+    run(
+      "LT config",
+      undefined,
+      !context.base ? `仅校验静态配置，跳过基线只减校验（${missingReason}）` : undefined,
+    );
     run("LT", "GITHUB_ACTIONS=true，仅核对配置，不请求服务");
   } else run("LT");
   const exit = rows.some((r) => r.status === "fail") ? 1 : rows.some((r) => r.status === "infra") ? 3 : 0;
@@ -58,9 +71,22 @@ export function aggregate(context: Context, execute: (name: Task) => number) {
 }
 
 function main() {
-  const base = mergeBase();
-  const previous = base && baseFile(base, atlasPath);
-  const context = reviewContext(base, previous, readFileSync(resolve(root, atlasPath), "utf8"), process.env);
+  const resolved = resolveBase();
+  const previous = resolved.base ? baseFile(resolved.base, atlasPath) : undefined;
+  const baseReason = resolved.base
+    ? previous === undefined
+      ? `基准提交 ${resolved.base.slice(0, 8)} 缺少 ${atlasPath}`
+      : undefined
+    : resolved.reason;
+  if (resolved.base && previous !== undefined) console.log("门禁基准提交", resolved.base);
+  else if (baseReason) console.log("门禁基准不可用：", baseReason);
+  const context = reviewContext(
+    resolved.base,
+    previous,
+    readFileSync(resolve(root, atlasPath), "utf8"),
+    process.env,
+    baseReason,
+  );
   const commands: Record<Task, string[]> = {
     build: ["scripts/build-grammar.ts", "--check"],
     variants: ["scripts/grammar/quality-cli.ts", "variants", "--report"],
