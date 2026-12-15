@@ -15,7 +15,7 @@ import {
 } from "./declarations.ts";
 import { questions } from "./questions.ts";
 import { checkSamples, checkSource } from "./samples.ts";
-import { inspect, instructions, type Hit } from "./variants.ts";
+import { inspect, instructions, rules, type Hit } from "./variants.ts";
 
 export interface Frozen extends Hit {
   group: string;
@@ -29,6 +29,21 @@ interface Decision extends Hit {
 const dir = "data/grammar/checks/";
 function identity(h: Hit) {
   return JSON.stringify([h.source, h.id, h.kind, h.rule, h.version, h.direction, h.form, h.fingerprint]);
+}
+
+// Declared in rules.json, the only place that decides which rules just remind.
+const advisoryRules = new Set(rules.filter((r) => r.advisory !== undefined).map((r) => r.id));
+/** Findings of advisory rules that no register covers: reported for review, never a failure.
+ * Entries already registered stay subject to every check of the register. */
+export function advisories(actual: Hit[], pending: Frozen[], reviewed: Decision[]) {
+  const registered = new Set([...pending, ...reviewed].map(identity));
+  return actual.filter((h) => advisoryRules.has(h.rule) && !registered.has(identity(h)));
+}
+export function describeAdvisories(found: Hit[]) {
+  return [
+    "提醒项（只提醒、不阻断，须审查核对） " + found.length + " 条",
+    ...found.map((h) => ["提醒", h.rule, h.source, h.id, h.direction, h.form].join(" ")),
+  ];
 }
 
 export function reconcile(actual: Hit[], pending: Frozen[], reviewed: Decision[]) {
@@ -64,6 +79,8 @@ export function reconcile(actual: Hit[], pending: Frozen[], reviewed: Decision[]
     reasons.add(reason);
     if (!missing.delete(identity(entry))) stale.push(identity(entry));
   }
+  const advisory = advisories(actual, pending, reviewed);
+  for (const h of advisory) missing.delete(identity(h));
   assert.ok(
     !stale.length && !missing.size,
     "stale, duplicate or conflicting: " +
@@ -73,8 +90,11 @@ export function reconcile(actual: Hit[], pending: Frozen[], reviewed: Decision[]
       "\nunregistered: " +
       missing.size +
       " " +
-      [...missing.keys()].slice(0, 10).join("\n"),
+      [...missing.keys()].slice(0, 10).join("\n") +
+      "\n" +
+      describeAdvisories(advisory).join("\n"),
   );
+  return advisory;
 }
 
 export function compareHistory(previous: Frozen[] | undefined, pending: Frozen[]) {
@@ -122,12 +142,22 @@ export function snapshot() {
   }
   return { hits, unknown, eligible, analyzed };
 }
-export function verify(report: ReturnType<typeof snapshot>) {
+function registers() {
   const pending = readJson<Frozen[]>(dir + "frozen.json");
   const reviewed = readJson<Decision[]>(dir + "decisions.json");
   assert.ok(Array.isArray(pending) && Array.isArray(reviewed));
-  reconcile(report.hits, pending, reviewed);
-  return { pending: pending.length, reviewed: reviewed.length };
+  return { pending, reviewed };
+}
+export function verify(report: Pick<ReturnType<typeof snapshot>, "hits">) {
+  const { pending, reviewed } = registers();
+  const advisory = reconcile(report.hits, pending, reviewed);
+  return { pending: pending.length, reviewed: reviewed.length, advisory };
+}
+/** The written report: every finding says whether it only reminds. */
+export function variantReport(result: ReturnType<typeof snapshot>) {
+  const { pending, reviewed } = registers();
+  const advisory = new Set(advisories(result.hits, pending, reviewed));
+  return { ...result, hits: result.hits.map((h) => ({ ...h, advisory: advisory.has(h) })) };
 }
 
 export function reviewHistory(base: string) {
@@ -153,7 +183,7 @@ export function reviewHistory(base: string) {
 }
 
 export function reportVariants() {
-  const result = snapshot();
+  const result = variantReport(snapshot());
   const output = resolve(root, "output");
   mkdirSync(output, { recursive: true });
   writeFileSync(resolve(output, "grammar-variants.json"), JSON.stringify(result, null, 2) + "\n");
@@ -180,5 +210,8 @@ export function reportVariants() {
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   for (const key of [...counts.keys()].sort()) console.log(key, counts.get(key));
-  console.log("hits", result.hits.length, verify(result));
+  // Printed before the comparison, so a blocking finding does not hide them.
+  for (const line of describeAdvisories(result.hits.filter((h) => h.advisory))) console.log(line);
+  const { pending, reviewed, advisory } = verify(result);
+  console.log("hits", result.hits.length, { pending, reviewed, advisory: advisory.length });
 }

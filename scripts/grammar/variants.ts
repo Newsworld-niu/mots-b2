@@ -88,12 +88,15 @@ interface Rule {
     | "causative";
   source: string;
   forms?: string[];
+  /** Why an unregistered finding of this rule is only reported and does not fail the checks. */
+  advisory?: string;
 }
 export const rules = readJson<Rule[]>("data/grammar/checks/rules.json").map((rule) => {
   checkSource(rule.source);
   assert.ok(rule.id && rule.trigger && Number.isInteger(rule.version) && rule.version > 0);
   assert.ok(/^G[1-5]$/.test(rule.category), rule.category);
   if (rule.generate === "equivalent") assert.ok(rule.forms && rule.forms.length >= 2);
+  if (rule.advisory !== undefined) assert.ok(rule.advisory.trim().length >= 16, "unexplained advisory rule " + rule.id);
   return { ...rule, pattern: new RegExp(rule.trigger, "giu") };
 });
 assert.equal(new Set(rules.map((r) => r.id)).size, rules.length);
