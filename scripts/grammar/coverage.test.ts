@@ -92,7 +92,7 @@ test("each pilot has a complete coverage contract", () => {
     ) as { candidates: { id: string }[] };
     assert.deepEqual(
       contract.candidates.map((c) => c.id).sort(),
-      expected.sort(),
+      [...expected].sort(),
     );
   }
 });
@@ -1293,7 +1293,7 @@ test("syntax-2 coverage batch: complete contracts, locked nomination pools, a dr
           );
           for (const opt of built.o) {
             if (opt === ans) continue;
-            const why = built.e?.[opt];
+            const why: string | undefined = built.e?.[opt];
             assert.ok(
               typeof why === "string" && why.trim().length > 0,
               `${id}: missing distractor why for ${opt} in ${built.s}`,
@@ -1700,7 +1700,8 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
   for (const d of allRawNew) {
     const k = (d.k ?? "c") as "c" | "t" | "f" | "o" | "x";
     byKind[k]++;
-    if (k === "f" && Array.isArray((d as { r?: string[] }).r) && (d as { r: string[] }).r.length === 0) byKind.fOk++;
+    const fixReplacements = (d as { r?: string[] }).r;
+    if (k === "f" && Array.isArray(fixReplacements) && fixReplacements.length === 0) byKind.fOk++;
   }
   assert.ok(byKind.c / newCount >= 0.35, `choice ratio ${byKind.c}/${newCount} < 35%`);
   assert.ok(byKind.t / newCount >= 0.15, `type ratio ${byKind.t}/${newCount} < 15%`);
@@ -2649,7 +2650,7 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
             );
             assert.equal(personLeak(m[2], tuple[0]), null, `${id}: person leak in ${plainS}: ${tuple[0]}`);
             // Check clean word boundaries and French elision when substituting every distractor into the stem (R4)
-            const substituted = m[1] + tuple[0] + m[3];
+            const substituted: string = m[1] + tuple[0] + m[3];
             assert.doesNotMatch(substituted, /\s{2,}/u, `${id}: double space after substituting ${tuple[0]} in ${plainS}`);
             assert.doesNotMatch(substituted, /['’]\s/u, `${id}: space after apostrophe in ${substituted}`);
             if (m[3].length > 0 && !/^(?:\s|[,.;:!?»])/u.test(m[3])) {

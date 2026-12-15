@@ -246,7 +246,10 @@ export function mergeBase(options?: ResolveBaseOptions) {
 export function baseFile(base: string, path: string, cwd = root) {
   // Only a missing path counts as a first introduction. Do not hide git or JSON errors.
   const opts = { cwd, encoding: "utf8" as const, maxBuffer: 64 * 1024 * 1024 };
-  if (!execFileSync("git", ["ls-tree", "--name-only", base, "--", path], opts).trim()) return undefined;
+  const listed = execFileSync("git", ["ls-tree", "-z", "--name-only", base, "--", path], opts)
+    .split("\0")
+    .filter(Boolean);
+  if (!listed.includes(path)) return undefined;
   return execFileSync("git", ["show", base + ":" + path], opts);
 }
 
