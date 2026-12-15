@@ -1,18 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readJson } from "./check-base.ts";
 import { atlasQuestion, questions } from "./questions.ts";
 import { adverbial, word } from "./lexicon.ts";
-import {
-  analyze,
-  governed,
-  indicativeDistractors,
-  joins,
-  objectAfter,
-  objectClitics,
-  reflexive,
-  subjectOf,
-  withPrefix,
-} from "./morphology.ts";
+import { agrees, asksWhen, describesPerson, objectAfter, presentsSpeaker, readAfter, singleClause, subjectOf } from "./clauses.ts";
+import { indicativeDistractors, objectClitics, reflexive } from "./compounds.ts";
+import { analyze, governed, joins, participleVerbs, presentParticiple, withPrefix } from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
 
 function make(before: string, answer: string, after = ".", options?: string[], hint = "") {
@@ -31,6 +24,24 @@ function make(before: string, answer: string, after = ".", options?: string[], h
       : { ...base, k: "t", a: [answer] },
   );
 }
+
+/** Sentences named in the reviews of the variant rules, with the forms the rules
+ * once gave them. They are kept apart from the questions: nothing here comes
+ * from an answer set. legal lists the forms a rule may still give, all others
+ * are errors. */
+interface Negatives {
+  round: number;
+  item: string;
+  source: string;
+  reason: string;
+  cases: { sentence: string; illegal: string[]; legal?: string[]; options?: string[]; hint?: string }[];
+}
+for (const { round, item, reason, cases } of readJson<Negatives[]>("scripts/grammar/fixtures/variant-negatives.json"))
+  for (const { sentence, illegal, legal = [], options, hint } of cases)
+    test(["negative", round, item, reason, sentence, options?.join("|") ?? "", hint ?? ""].join(" · "), () => {
+      assert.ok(illegal.length && !illegal.some((form) => legal.includes(form)));
+      assert.deepEqual(inspect(cloze(sentence, options, hint)).hits.map((h) => h.form), legal);
+    });
 
 test("superlatives require an article and a relative clause", () => {
   for (const q of [
@@ -1065,4 +1076,165 @@ test("the same question can change even when its visible id does not", () => {
   ]) {
     assert.equal(inspect(make(before, "fasse", " froid.", ["fait"])).hits.length, 0);
   }
+});
+
+// The tests below cross the parts of a sentence instead of listing sentences:
+// a guard that only knows the sentences it was written for fails them.
+test("no superlative relative after a clause that is complete or cannot be read to its end", () => {
+  const antecedents = ["la seule preuve", "le meilleur signe", "le seul indice", "la plus grande preuve"];
+  const verbs = ["a", "connaît", "trouve", "montre", "fait", "cite"];
+  const tails = [
+    " que deux amis",
+    " que c'est faux",
+    ", je crois, raison",
+    ", dit-on, la vérité",
+    " pour lui, mais aussi pour nous, du respect",
+    " depuis longtemps des doutes",
+    " sans doute raison",
+    " plus de chance",
+    " toujours sur lui son passeport",
+    " trois enfants",
+    " à manger",
+  ];
+  for (const antecedent of antecedents)
+    for (const verb of verbs)
+      for (const tail of tails) {
+        const sentence = "C'est " + antecedent + " qu'il [" + verb + "]" + tail + ".";
+        assert.deepEqual(found(sentence), [], sentence);
+      }
+});
+
+test("no superlative relative when another verb stands before que", () => {
+  for (const verb of ["affirmant", "montrant", "disant", "sachant", "croyant", "à montrer", "à savoir", "affirme", "pense", "dit"])
+    for (const noun of ["le seul témoin", "le premier élève", "la seule personne"])
+      assert.deepEqual(found("C'est ainsi que " + noun + " " + verb + " que tu [mens]."), [], noun + " " + verb);
+});
+
+test("an adjunct of time never lends its gender or its place to the subject", () => {
+  const adjuncts = ["la prochaine fois", "la semaine prochaine", "cette année", "ce soir", "un beau jour", "cette journée", "toute la journée", "le mois dernier"];
+  for (const adjunct of adjuncts) {
+    for (const [subject, participle] of [["mon frère", "parti"], ["ma sœur", "partie"], ["les filles", "parties"]]) {
+      const verb = subject.startsWith("les") ? "partiront" : "partira";
+      const aux = verb === "partira" ? "sera " : "seront ";
+      const forms = inspect(cloze("Quand " + adjunct + " " + subject + " [" + verb + "].")).hits.map((h) => h.form);
+      assert.ok(forms.every((form) => form === aux + participle), adjunct + " " + subject + ": " + forms);
+    }
+    for (const [group, legal] of [["nous partions", "nous ne partions"], ["vous partiez", "vous ne partiez"]]) {
+      const forms = inspect(cloze("Avant que " + adjunct + " [" + group + "].")).hits.map((h) => h.form);
+      assert.ok(forms.every((form) => form === legal), adjunct + ": " + forms);
+    }
+  }
+});
+
+test("a verb with two auxiliaries has no compound form unless its object is proven", () => {
+  for (const verb of ["sortira", "descendra", "montera", "passera", "rentrera"])
+    for (const tail of [" un moment", " cinq minutes", " une heure plus tard", " la première", " le dernier", ", je crois, la poubelle", " la tête haute", " avec soin la poubelle", " que la poubelle", " deux étages plus bas"])
+      assert.deepEqual(found("Quand il [" + verb + "]" + tail + "."), [], verb + tail);
+});
+
+test("the second half of a negation is found behind any adverbial", () => {
+  for (const adverbial of ["", "toujours ", "sans doute ", "bien sûr ", "de toute façon ", "en effet ", "à coup sûr ", "vraiment ", "même "])
+    for (const end of ["pas", "plus", "jamais"])
+      for (const clause of ["Tant qu'elle ne [reviendra] ", "Tant qu'il [ne finira] ", "Dès qu'elles ne [partiront] "])
+        assert.deepEqual(found(clause + adverbial + end + "."), [], clause + adverbial + end);
+});
+
+test("a reflexive participle keeps its form before an object, an infinitive or a fixed phrase", () => {
+  for (const [group, tails] of [
+    ["nous sommes lavé", [" les mains", " le visage", " soigneusement les mains"]],
+    ["nous sommes fait", [" mal", " aider", " construire une maison", " des amis"]],
+    ["nous sommes rendu", [" compte de notre erreur", " service"]],
+    ["nous sommes dit", ["", " la vérité", " que c'était fini"]],
+    ["nous sommes demandé", ["", " pourquoi", " s'il viendrait"]],
+  ] as [string, string[]][])
+    for (const tail of tails) assert.deepEqual(found("Nous [nous " + group.slice(5) + "]" + tail + "."), [], group + tail);
+  // The reflexive pronoun is the direct object, and nothing shows who nous are.
+  assert.deepEqual(found("Nous [nous sommes lavés] ce matin."), ["agreement missing nous sommes lavées"]);
+});
+
+test("the reader of a clause names each part and stops at what it does not know", () => {
+  for (const [rest, kinds, end] of [
+    ["", [], "text"],
+    [" sans doute", ["locution"], "text"],
+    [" pas", ["negation"], "text"],
+    [" un moment", ["time"], "text"],
+    [" la première", ["object"], "text"],
+    [" de Paris", ["of"], "text"],
+    [" que deux amis", [], "unread"],
+    [" plus", [], "unread"],
+    [", je crois, raison", [], "comma"],
+    [", je partirai", [], "clause"],
+    [" quand il part", [], "clause"],
+  ] as [string, string[], string][]) {
+    const reading = readAfter(rest);
+    if (rest === " la première") assert.notEqual(objectAfter(rest).status, "absent");
+    else assert.deepEqual([reading.parts.map((p) => p.kind), reading.end], [kinds, end], rest);
+  }
+});
+
+test("a subject is accepted only in the person of the verb", () => {
+  const person = (before: string, blank: string, verb: number) => agrees(subjectOf(before, blank), verb);
+  assert.ok(person("que mon frère ", "", 2));
+  assert.ok(!person("que mon frère ", "nous ", 3));
+  assert.ok(!person("que la fin du mois ", "vous ", 4));
+  assert.ok(person("que marie et moi ", "nous ", 3));
+  assert.ok(person("où ", "l'on ", 2));
+  assert.ok(!person("où ", "l'on ", 0));
+  assert.ok(!person("que le rapporteur ait ", "", 2));
+});
+
+test("a blank belongs to the conjunction only within a single clause", () => {
+  assert.ok(singleClause("la semaine prochaine mon frère "));
+  assert.ok(singleClause("grâce à elle nous "));
+  assert.ok(!singleClause("30 ans tu auras un cancer et je "));
+  assert.ok(!singleClause("ils ne se blessent quand ils "));
+  for (const main of ["sais-tu ", "on n'a pas décidé de ", "je me demande ", "où et ", "depuis "]) assert.ok(asksWhen(main, "."), main);
+  for (const main of ["appelle-moi ", "il dormira encore ", "mais "]) assert.ok(!asksWhen(main, "."), main);
+  assert.ok(asksWhen("", " aux employés ?"));
+  assert.ok(!asksWhen("", " à Paris, tu m'appelleras ?"));
+});
+
+test("invariable participles have no agreed form, and present participles are known by their form", () => {
+  for (const form of ["plus", "plue", "pue", "dormie", "marchée", "suffis"]) assert.deepEqual(participleVerbs(form), [], form);
+  for (const form of ["plu", "pu", "dormi"]) assert.ok(participleVerbs(form).length, form);
+  for (const form of ["affirmant", "montrant", "disant", "étant", "ayant", "sachant", "finissant", "croyant"]) assert.ok(presentParticiple(form), form);
+  for (const form of ["intéressant", "important", "étudiant", "enfant", "grand"]) assert.ok(!presentParticiple(form), form);
+});
+
+test("the gender of a pronoun is open only when nothing in the text shows it", () => {
+  for (const [pronoun, before, after] of [
+    ["je", "Fatiguée, je ", " tôt."],
+    ["je", "Je suis infirmière. Je ", " à Lyon."],
+    ["je", "Je ", ", je suis assassiné."],
+    ["on", "Nous étions deux sœurs : on ", " ensemble."],
+    ["tu", "Marie, quand tu ", "."],
+    ["tu", "Quand tu ", ", ma chérie."],
+  ]) assert.ok(describesPerson(pronoun, before, after), before + "…" + after);
+  for (const [pronoun, before, after] of [
+    ["je", "Une amie s'est arrêtée et je ", " dans sa voiture."],
+    ["je", "La semaine prochaine, je ", "."],
+    ["tu", "La séance est facultative : tu peux venir si tu ", "."],
+  ]) assert.ok(!describesPerson(pronoun, before, after), before + "…" + after);
+  assert.ok(presentsSpeaker("Claire m'a écrit : « Je "));
+  assert.ok(presentsSpeaker("Un collègue dit : « On "));
+  assert.ok(!presentsSpeaker("On entend parfois : « On "));
+  assert.ok(!presentsSpeaker("« C'est vrai », dit-elle. Je "));
+});
+
+test("the guards keep the forms the sentence does prove", () => {
+  for (const [sentence, expected] of [
+    ["C'est la dernière chose dont les républicains [ont] besoin.", ["superlative missing aient"]],
+    ["C'est le plus vieux pont que l'on [connaît].", ["superlative missing connaisse"]],
+    ["C'est la seule réforme qu'il [ait vraiment pu] sans l'accord du conseil.", ["superlative missing a vraiment pu"]],
+    ["Dès que l'on [finira] le repas, on partira.", ["future missing aura fini"]],
+    ["Quand les vacances [viendront], on partira.", ["future missing seront venues"]],
+    ["Tant que la commission technique [n'aura pas rendu] ses conclusions, l'accès restera fermé.", ["future missing ne rendra pas"]],
+    ["Il part avant que [l'on mange].", ["ne missing l'on ne mange"]],
+    ["J'ai très peur qu'il [vienne].", ["ne missing ne vienne"]],
+    ["Avant que le froid [arrive], ferme.", ["ne missing n'arrive"]],
+    ["Excusez-moi, nous [étions passés] voir si le colis était prêt.", ["agreement missing étions passées"]],
+    ["Claire et moi, on [s'est vus] hier.", ["agreement missing s'est vues", "agreement missing s'est vu"]],
+    ["Dans l'accord écrit : « Nous [sommes convenus] de ces modalités. »", ["agreement missing sommes convenues"]],
+  ] as [string, string[]][])
+    assert.deepEqual(found(sentence), expected, sentence);
 });

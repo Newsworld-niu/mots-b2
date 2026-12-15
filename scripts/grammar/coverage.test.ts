@@ -1,4 +1,4 @@
-import { indicativeDistractors } from "./morphology.ts";
+import { indicativeDistractors } from "./compounds.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";

@@ -16,14 +16,26 @@ interface Syntax {
   predicative: WordList;
   transitive: WordList;
   adjuncts: WordList;
-  indirectReflexive: WordList;
   modals: WordList;
   marking: (WordList & { number: "singular" | "plural"; gender?: "m" | "f" })[];
   circumstances: WordList;
+  clausal: WordList;
+  possession: WordList;
+  direct: WordList;
+  temporalObjects: WordList;
+  directReflexive: WordList;
+  twoAuxiliaries: WordList;
+  places: WordList;
+  ordinals: WordList;
   temporal: WordList;
+  durations: WordList;
   temporalModifiers: WordList;
+  adverbials: WordList;
+  postverbal: WordList;
+  degrees: WordList;
   negativeWords: WordList;
-  prepositionalUses: WordList;
+  feminineNames: WordList;
+  invariable: WordList;
 }
 export const syntax = readJson<Syntax>("data/grammar/checks/syntax.json");
 export const wordLists = [
@@ -37,14 +49,26 @@ export const wordLists = [
   syntax.predicative,
   syntax.transitive,
   syntax.adjuncts,
-  syntax.indirectReflexive,
   syntax.modals,
   ...syntax.marking,
   syntax.circumstances,
+  syntax.clausal,
+  syntax.possession,
+  syntax.direct,
+  syntax.temporalObjects,
+  syntax.directReflexive,
+  syntax.twoAuxiliaries,
+  syntax.places,
+  syntax.ordinals,
   syntax.temporal,
+  syntax.durations,
   syntax.temporalModifiers,
+  syntax.adverbials,
+  syntax.postverbal,
+  syntax.degrees,
   syntax.negativeWords,
-  syntax.prepositionalUses,
+  syntax.feminineNames,
+  syntax.invariable,
 ];
 for (const list of wordLists) {
   assert.ok(list.words.length && new Set(list.words).size === list.words.length, list.source);
@@ -67,7 +91,6 @@ export const complements = set(syntax.complements);
 export const attributive = set(syntax.attributive);
 export const transitive = set(syntax.transitive);
 export const modals = set(syntax.modals);
-export const indirectReflexive = set(syntax.indirectReflexive);
 const adjuncts = set(syntax.adjuncts);
 const negators = set(syntax.negators);
 const floating = set(syntax.floating);
@@ -76,9 +99,24 @@ const locutions = set(syntax.locutions);
 const predicative = set(syntax.predicative);
 const circumstances = set(syntax.circumstances);
 const temporal = set(syntax.temporal);
+const durations = set(syntax.durations);
 const temporalModifiers = set(syntax.temporalModifiers);
 const negativeWords = set(syntax.negativeWords);
-export const prepositionalUses = set(syntax.prepositionalUses);
+const ordinals = set(syntax.ordinals);
+export const clausal = set(syntax.clausal);
+export const possession = set(syntax.possession);
+export const direct = set(syntax.direct);
+export const temporalObjects = set(syntax.temporalObjects);
+export const directReflexive = set(syntax.directReflexive);
+export const twoAuxiliaries = set(syntax.twoAuxiliaries);
+export const places = set(syntax.places);
+export const postverbal = set(syntax.postverbal);
+export const degrees = set(syntax.degrees);
+export const feminineNames = set(syntax.feminineNames);
+/** Verbs whose participle has no plural and no feminine. */
+export const invariable = set(syntax.invariable);
+/** Adverbial locutions, word by word: sans doute, de toute façon, bien sûr… */
+export const adverbials = syntax.adverbials.words.map((locution) => locution.split(" "));
 export const pronounWords = closedClass("pronoun");
 const adverbs = closedClass("adverb");
 
@@ -212,15 +250,21 @@ export const negator = (form: string) => negators.has(form);
 export const negationEnd = (form: string) => negators.has(form) || negativeWords.has(form);
 /** tout, tous, toutes, chacun, chacune: they float, or stand for the subject or object themselves. */
 export const floatingQuantifier = (form: string) => floating.has(form);
-/** A noun of time that forms an adjunct without a preposition: ce soir, la semaine prochaine, ce jour-là. */
-export const temporalNoun = (form: string) => singulars(form.replace(/-(?:là|ci)$/, "")).some((w) => temporal.has(w));
+const dated = (form: string) => singulars(form.replace(/-(?:là|ci)$/, ""));
+/** A noun of time that forms an adjunct before the subject without a preposition: ce soir, la semaine prochaine, ce jour-là. */
+export const locatingNoun = (form: string) => dated(form).some((w) => temporal.has(w));
+/** A noun of time or of duration, which may be an adjunct after the verb: ce soir, cinq minutes, un moment. */
+export const temporalNoun = (form: string) => dated(form).some((w) => temporal.has(w) || durations.has(w));
 /** An adjective that locates such a noun of time: la semaine prochaine, l'année suivante. */
 export const temporalModifier = (form: string) => temporalModifiers.has(form);
 
 const singulars = (form: string) => [form, ...undo(form, plural)];
 /** Nouns that also introduce a complete clause: la raison que…, à condition que…, histoire que… */
 export function governsClause(form: string) {
-  return singulars(form).some((w) => governing.has(w));
+  // A noun outside the lexicon with the ending of an abstract one may take a
+  // clause too: assertion, témoignage, éventualité.
+  const unknown = singulars(form).every((w) => !entries.has(w));
+  return singulars(form).some((w) => governing.has(w)) || (unknown && /(?:[ts]ion|ment|age|[ae]nce|té|tude)s?$/.test(form));
 }
 /** Nouns that make a conjunction with the preposition before them: de sorte que…, du moment que… */
 export function locution(form: string) {
@@ -230,6 +274,16 @@ export function locution(form: string) {
 export function takesClause(form: string) {
   return singulars(form).some((w) => predicative.has(w) || undo(w, feminine).some((base) => predicative.has(base)));
 }
+
+/** premier, dernière, seules…: with an article they describe the subject (elle est sortie la première). */
+export function ordinal(form: string) {
+  return singulars(form).some((w) => ordinals.has(w) || undo(w, feminine).some((base) => ordinals.has(base)));
+}
+
+/** An adjective in a form that only the feminine has: contente, fatiguée, but not jeune. */
+export const feminineAdjective = (form: string) =>
+  singulars(form).every((w) => !entries.get(w)?.has("adj.")) &&
+  singulars(form).some((w) => undo(w, feminine).some((base) => entries.get(base)?.has("adj.")));
 
 /** What a determiner shows of its noun. Undefined for a word that is not a
  * determiner of a subject, or shows nothing: de, quel, aucun… */

@@ -1,0 +1,464 @@
+[
+  {
+    "round": 2,
+    "item": "R1",
+    "source": "第 2 轮返工用例（提交 1af02f6f）",
+    "reason": "最高级与关系词之间隔着连词或状语从句",
+    "cases": [
+      {"sentence": "Elle mange le moins possible depuis qu'elle [est] malade.", "illegal": ["soit"]},
+      {"sentence": "Elle mange le moins possible depuis qu'elle [est] malade.", "illegal": ["soit"], "options": ["soit"]},
+      {"sentence": "Il parle le plus fort bien qu'il [soit] enrhumé.", "illegal": ["est"]},
+      {"sentence": "Il roule le moins vite possible vu que la route [est] glissante.", "illegal": ["soit"]},
+      {"sentence": "Je dors le plus tard possible maintenant que je [suis] en vacances.", "illegal": ["sois"]},
+      {"sentence": "Il travaille le plus dur jusqu'à ce qu'il [réussisse].", "illegal": ["réussit"]},
+      {"sentence": "Prends le plus grand sac à condition qu'il [soit] léger.", "illegal": ["est"]},
+      {"sentence": "Il a couru le plus vite si bien qu'il [est] arrivé premier.", "illegal": ["soit"]},
+      {"sentence": "C'est le plus grand parce que je crois que tu [viens].", "illegal": ["viennes"]},
+      {"sentence": "Le seul élève pense que tu [viens].", "illegal": ["viennes"]},
+      {"sentence": "Le premier sait qui [est] responsable.", "illegal": ["soit"]},
+      {"sentence": "C'est le livre le plus intéressant depuis que je [suis] ici.", "illegal": ["sois"]}
+    ]
+  },
+  {
+    "round": 2,
+    "item": "R2",
+    "source": "第 2 轮返工用例（提交 1af02f6f）",
+    "reason": "空格内的省音",
+    "cases": [
+      {"sentence": "Je ne pense pas qu'il [le soit].", "illegal": ["le est"], "legal": ["l'est"]},
+      {"sentence": "Dès que tu [le verras], appelle-moi.", "illegal": ["le auras vu"], "legal": ["l'auras vu"]},
+      {"sentence": "Avant que [ce soit] trop tard, pars.", "illegal": ["ne ce soit"], "legal": ["ce ne soit"]},
+      {"sentence": "Avant que [c'en soit] fini.", "illegal": ["ne c'en soit"], "legal": ["ce n'en soit"]}
+    ]
+  },
+  {
+    "round": 2,
+    "item": "R3",
+    "source": "第 2 轮返工用例（提交 1af02f6f）",
+    "reason": "encore 后 falloir 的固定倒装",
+    "cases": [
+      {"sentence": "Encore [fallait-il] le vouloir.", "illegal": ["il fallait"], "options": ["il fallait"]},
+      {"sentence": "Encore [il faudrait] le vouloir.", "illegal": ["faudrait-il"], "options": ["faudrait-il"]},
+      {"sentence": "Encore [aurait-il fallu] le vouloir.", "illegal": ["il aurait fallu"], "options": ["il aurait fallu"]},
+      {"sentence": "Encore [aurait-il] fallu le vouloir.", "illegal": ["il aurait"], "options": ["il aurait"]}
+    ]
+  },
+  {
+    "round": 2,
+    "item": "R4",
+    "source": "第 2 轮返工用例（提交 1af02f6f）",
+    "reason": "只挖助动词的复合时态",
+    "cases": [
+      {"sentence": "Tant que tu n'[auras] pas fini, tu resteras ici.", "illegal": ["auras eu"]},
+      {"sentence": "Tant que tu n'[auras] jamais fini, tu resteras ici.", "illegal": ["auras eu"]},
+      {"sentence": "Dès que tu [auras] déjà fini.", "illegal": ["auras eu"]},
+      {"sentence": "Tant que tu n'[auras] pas fini.", "illegal": ["auras"], "hint": "用先将来时"}
+    ]
+  },
+  {
+    "round": 3,
+    "item": "R1",
+    "source": "第 3 轮返工清单 R1",
+    "reason": "补语连词不是关系代词",
+    "cases": [
+      {"sentence": "Il est parti pour la seule raison qu'il [était] fatigué.", "illegal": ["soit"]},
+      {"sentence": "J'accepte, à la seule condition que tu [viennes] avec moi.", "illegal": ["viens"]},
+      {"sentence": "Il travaille le moins possible non qu'il [soit] paresseux.", "illegal": ["est"]},
+      {"sentence": "Il parle le plus fort histoire qu'il [soit] content.", "illegal": ["est"]},
+      {"sentence": "Il travaille le moins possible excepté qu'il [est] cher.", "illegal": ["soit"]}
+    ]
+  },
+  {
+    "round": 3,
+    "item": "R2",
+    "source": "第 3 轮返工清单 R2",
+    "reason": "空格左侧固定文字的省音",
+    "cases": [
+      {"sentence": "Je partirai dès que j'[aurai reçu] votre réponse.", "illegal": ["recevrai"]},
+      {"sentence": "Avant que j'[aie] fini.", "illegal": ["n'aie"]},
+      {"sentence": "Avant que c'[ait] été décidé.", "illegal": ["n'ait"]},
+      {"sentence": "Je ne pense pas qu'il le [soit].", "illegal": ["est"], "options": ["est"]},
+      {"sentence": "Il semble que c'[est] vrai.", "illegal": ["soit"], "options": ["soit"]},
+      {"sentence": "Dès que tu le [verras], appelle-moi.", "illegal": ["auras vu"]}
+    ]
+  },
+  {
+    "round": 3,
+    "item": "R4",
+    "source": "第 3 轮返工清单 R4",
+    "reason": "表外副词后的固定分词",
+    "cases": [
+      {"sentence": "Dès qu'il [aura] enfin fini.", "illegal": ["aura eu"]},
+      {"sentence": "Quand nous [aurons] tous fini.", "illegal": ["aurons eu"]},
+      {"sentence": "Tant que tu n'[auras] pas complètement fini.", "illegal": ["auras eu"]},
+      {"sentence": "Lorsqu'il [sera] enfin arrivé.", "illegal": ["aura été"]},
+      {"sentence": "Quand tu [auras] entièrement lu le livre.", "illegal": ["auras eu"]},
+      {"sentence": "Dès que tu [auras] soigneusement relu.", "illegal": ["auras eu"]}
+    ]
+  },
+  {
+    "round": 3,
+    "item": "R4",
+    "source": "第 3 轮返工清单 R4",
+    "reason": "宾语代词不是自反代词，avoir 与前置直接宾语配合",
+    "cases": [
+      {"sentence": "Dès que tu [me verras].", "illegal": ["me seras vu"], "legal": ["m'auras vu"]},
+      {"sentence": "Dès que je [te verrai].", "illegal": ["te serai vu"], "legal": ["t'aurai vu"]},
+      {"sentence": "Dès qu'il me [verra].", "illegal": ["sera vu"]},
+      {"sentence": "Dès qu'elle [t'appellera].", "illegal": ["te sera appelée"], "legal": ["t'aura appelé"]},
+      {"sentence": "Dès que tu [la verras].", "illegal": ["l'auras vu"], "legal": ["l'auras vue"]},
+      {"sentence": "Dès que tu [les verras].", "illegal": ["les auras vu"]}
+    ]
+  },
+  {
+    "round": 4,
+    "item": "R1",
+    "source": "第 4 轮返工清单 R1",
+    "reason": "que 属于不定式或间接疑问从句的动词",
+    "cases": [
+      {"sentence": "Elle est la seule à montrer qu'elle [est] fatiguée.", "illegal": ["soit"]},
+      {"sentence": "Dis-moi pourquoi le seul témoin affirme que tu [mens].", "illegal": ["mentes"]}
+    ]
+  },
+  {
+    "round": 4,
+    "item": "R4",
+    "source": "第 4 轮返工清单 R4",
+    "reason": "主语在空格左侧时，空格内的 nous、vous 是反身代词",
+    "cases": [
+      {"sentence": "Dès que nous [nous verrons].", "illegal": ["nous aurons vu"], "legal": ["nous serons vus"]},
+      {"sentence": "Quand nous [nous reverrons], je te le dirai.", "illegal": ["nous aurons revu"], "legal": ["nous serons revus"]},
+      {"sentence": "Dès que vous [vous lèverez].", "illegal": ["vous aurez levé"], "legal": ["vous serez levés"]},
+      {"sentence": "Dès que nous [nous serons vus].", "illegal": ["nous verrons"], "legal": ["nous serons vues"], "hint": "用先将来时"},
+      {"sentence": "Dès que vous [vous serez vus].", "illegal": ["vous verrez"], "legal": ["vous serez vue", "vous serez vu", "vous serez vues"], "hint": "用先将来时"},
+      {"sentence": "Dès que nous [nous serons retrouvés].", "illegal": ["nous retrouverons"], "legal": ["nous serons retrouvées"], "hint": "用先将来时"},
+      {"sentence": "Dès que nous [nous serons] vus.", "illegal": ["nous aurons été"], "hint": "用先将来时"},
+      {"sentence": "Avant que nous [nous levions].", "illegal": ["nous ne levions"], "legal": ["ne nous levions"]},
+      {"sentence": "Avant que vous [vous leviez].", "illegal": ["vous ne leviez"], "legal": ["ne vous leviez"]},
+      {"sentence": "Avant que nous nous [levions].", "illegal": ["ne levions"]},
+      {"sentence": "Avant que vous vous [leviez].", "illegal": ["ne leviez"]}
+    ]
+  },
+  {
+    "round": 4,
+    "item": "R4",
+    "source": "第 4 轮返工清单 R4",
+    "reason": "être 复合式的性数配合",
+    "cases": [
+      {"sentence": "Quand ma sœur [partira].", "illegal": ["sera parti"], "legal": ["sera partie"]},
+      {"sentence": "Quand Marie [viendra].", "illegal": ["sera venu"]},
+      {"sentence": "Quand les filles [arriveront].", "illegal": ["seront arrivés"], "legal": ["seront arrivées"]},
+      {"sentence": "Dès que la lettre [arrivera].", "illegal": ["sera arrivé"], "legal": ["sera arrivée"]},
+      {"sentence": "Dès qu'elle s'en [ira].", "illegal": ["sera allé"], "legal": ["sera allée"], "options": ["sera allé", "sera allée"]},
+      {"sentence": "Dès qu'elle y [ira].", "illegal": ["sera allé"], "legal": ["sera allée"], "options": ["sera allé", "sera allée"]},
+      {"sentence": "Dès qu'elle en [reviendra].", "illegal": ["sera revenu"], "legal": ["sera revenue"], "options": ["sera revenu", "sera revenue"]}
+    ]
+  },
+  {
+    "round": 4,
+    "item": "R4",
+    "source": "第 4 轮返工清单 R4",
+    "reason": "否定后半在空格右侧",
+    "cases": [
+      {"sentence": "Dès qu'elles ne [partiront] pas.", "illegal": ["seront parties"]},
+      {"sentence": "Dès que nous ne [partirons] plus.", "illegal": ["serons partis"]},
+      {"sentence": "Tant que tu ne [finiras] pas.", "illegal": ["auras fini"]}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R1",
+    "source": "第 5 轮返工清单 R1",
+    "reason": "宾语之前插有介词状语或副词短语",
+    "cases": [
+      {"sentence": "C'est le meilleur signe qu'elle [a] depuis longtemps des doutes.", "illegal": ["ait"]},
+      {"sentence": "C'est la meilleure preuve qu'il [a] toujours sur lui son passeport.", "illegal": ["ait"]},
+      {"sentence": "C'est la meilleure preuve qu'il [a] toujours son passeport sur lui.", "illegal": ["ait"]},
+      {"sentence": "C'est le seul signe qu'il [connaît] depuis toujours la vérité.", "illegal": ["connaisse"]},
+      {"sentence": "C'est la meilleure preuve qu'il [fait] pour nous tous ces efforts.", "illegal": ["fasse"]},
+      {"sentence": "C'est le meilleur indice qu'il [a] chez lui une arme.", "illegal": ["ait"]},
+      {"sentence": "C'est la plus grande preuve qu'il [connaît] par cœur la leçon.", "illegal": ["connaisse"]},
+      {"sentence": "C'est la seule preuve qu'il [a] sans doute raison.", "illegal": ["ait"]},
+      {"sentence": "Il a agi pour la seule raison qu'il [avait] sans doute peur.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [fait] avec soin son travail.", "illegal": ["fasse"]},
+      {"sentence": "C'est la seule personne sûre qu'il [a] sans doute raison.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R1",
+    "source": "第 5 轮返工清单 R1",
+    "reason": "最高级与 que 之间隔着不定式",
+    "cases": [
+      {"sentence": "Elle est la seule à savoir qu'il [a] sans doute tort.", "illegal": ["ait"]},
+      {"sentence": "Elle est la seule à savoir qu'il [connaît] par cœur le poème.", "illegal": ["connaisse"]},
+      {"sentence": "Elle est la seule à montrer qu'il [fait] sans cesse des efforts.", "illegal": ["fasse"]},
+      {"sentence": "Il est le seul à savoir qu'elle [a] pour mission de nous aider.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R4",
+    "source": "第 5 轮返工清单 R4",
+    "reason": "que 与主语之间隔着时间状语",
+    "cases": [
+      {"sentence": "Je crains qu'un jour [vous partiez].", "illegal": ["ne vous partiez"], "legal": ["vous ne partiez"]},
+      {"sentence": "Avant qu'enfin [nous partions].", "illegal": ["ne nous partions"], "legal": ["nous ne partions"]},
+      {"sentence": "Avant que demain [nous partions].", "illegal": ["ne nous partions"], "legal": ["nous ne partions"]},
+      {"sentence": "Quand la semaine prochaine mon frère [partira].", "illegal": ["sera partie"], "legal": ["sera parti"]},
+      {"sentence": "Dès que cette fois mon frère [reviendra].", "illegal": ["sera revenue"], "legal": ["sera revenu"]},
+      {"sentence": "Quand cette année Paul [viendra].", "illegal": ["sera venue"]},
+      {"sentence": "Dès que ce soir ma sœur [partira].", "illegal": ["sera parti"], "legal": ["sera partie"]},
+      {"sentence": "Quand ce matin la lettre [arrivera].", "illegal": ["sera arrivé"], "legal": ["sera arrivée"]}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R4",
+    "source": "第 5 轮返工清单 R4",
+    "reason": "并列主语",
+    "cases": [
+      {"sentence": "Avant que Marie et moi nous [levions].", "illegal": ["ne levions"]},
+      {"sentence": "Avant que Paul et toi vous [leviez].", "illegal": ["ne leviez"]},
+      {"sentence": "Dès que Marie et moi [nous lèverons].", "illegal": ["nous aurons levé"]},
+      {"sentence": "Dès que Paul et toi [vous lèverez].", "illegal": ["vous aurez levé"]},
+      {"sentence": "Dès que Marie et moi [nous serons vus].", "illegal": ["nous verrons"], "hint": "用先将来时"},
+      {"sentence": "Dès que Paul et toi [vous serez vus].", "illegal": ["vous verrez"], "hint": "用先将来时"},
+      {"sentence": "Dès que mon frère et moi nous [serons retrouvés].", "illegal": ["retrouverons"], "hint": "用先将来时"}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R4",
+    "source": "第 5 轮返工清单 R4",
+    "reason": "副词之后的否定后半",
+    "cases": [
+      {"sentence": "Tant que tu ne [viendras] toujours pas.", "illegal": ["seras venu"]},
+      {"sentence": "Tant qu'elles ne [partiront] toujours pas.", "illegal": ["seront parties"]},
+      {"sentence": "Tant qu'elle ne [reviendra] même plus.", "illegal": ["sera revenue"]},
+      {"sentence": "Tant qu'il [ne finira] vraiment pas.", "illegal": ["n'aura fini"]},
+      {"sentence": "Dès qu'elle [ne se lèvera] toujours pas.", "illegal": ["ne se sera levée"]}
+    ]
+  },
+  {
+    "round": 5,
+    "item": "R4",
+    "source": "第 5 轮返工清单 R4",
+    "reason": "助动词的选择与间接反身",
+    "cases": [
+      {"sentence": "Quand ta mère [sortira].", "illegal": ["aura sorti"], "legal": ["sera sortie"]},
+      {"sentence": "Quand il [sortira] la poubelle.", "illegal": ["sera sorti"], "legal": ["aura sorti"]},
+      {"sentence": "Dès que tu [lèveras] la main.", "illegal": ["seras levé"], "legal": ["auras levé"]},
+      {"sentence": "Dès qu'elle [habillera] l'enfant.", "illegal": ["sera habillée"], "legal": ["aura habillé"]},
+      {"sentence": "Dès qu'elle [embrassera] son fils.", "illegal": ["sera embrassée"], "legal": ["aura embrassé"]},
+      {"sentence": "Dès que nous [nous serons parlé].", "illegal": ["nous serons parlés", "nous serons parlées"], "legal": ["nous parlerons"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "第 6 轮返工清单 R1",
+    "reason": "ne … que 与 que 补语从句不证明缺宾语",
+    "cases": [
+      {"sentence": "C'est la seule preuve qu'il [n'a] que deux amis.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la seule preuve qu'il [ne connaît] que cette chanson.", "illegal": ["ne connaisse"]},
+      {"sentence": "Il a agi pour la seule raison qu'il [n'avait] que dix euros.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] que des doutes.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la meilleure preuve que vous [trouvez] qu'il a tort.", "illegal": ["trouviez"]},
+      {"sentence": "C'est la seule preuve que nous [trouvons] que cette loi est utile.", "illegal": ["trouvions"]},
+      {"sentence": "C'est la seule preuve que nous [mentionnons] que le projet avance.", "illegal": ["mentionnions"]},
+      {"sentence": "C'est le seul signe qu'il [a] trouvé que c'était faux.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "第 6 轮返工清单 R1",
+    "reason": "plus 不是 plaire、pleuvoir 的分词",
+    "cases": [
+      {"sentence": "Il a agi pour la seule raison qu'il [n'avait] plus le choix.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] plus d'argent.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] plus peur.", "illegal": ["n'ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] plus de chance.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] plus de temps.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] plus rien.", "illegal": ["n'ait"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "第 6 轮返工清单 R1",
+    "reason": "宾语之前有插入语",
+    "cases": [
+      {"sentence": "C'est la seule preuve qu'il [a], je crois, raison.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [connaît], tu sais, la vérité.", "illegal": ["connaisse"]},
+      {"sentence": "C'est la seule preuve qu'il [a] pour lui, mais aussi pour nous, du respect.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "第 6 轮返工清单 R1",
+    "reason": "que 属于现在分词",
+    "cases": [
+      {"sentence": "C'est le seul témoin affirmant que tu [mens].", "illegal": ["mentes"]},
+      {"sentence": "C'est le seul témoin montrant qu'il [a] tort.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule personne disant que tu [mens].", "illegal": ["mentes"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "第 6 轮返工清单 R4",
+    "reason": "前置时间状语不是主语，动词人称与主语矛盾",
+    "cases": [
+      {"sentence": "Quand la prochaine fois mon frère [reviendra].", "illegal": ["sera revenue"]},
+      {"sentence": "Quand la dernière fois Paul [viendra].", "illegal": ["sera venue"]},
+      {"sentence": "Dès qu'une autre fois mon frère [partira].", "illegal": ["sera partie"]},
+      {"sentence": "Quand cette journée mon frère [partira].", "illegal": ["sera partie"]},
+      {"sentence": "Quand un beau jour ma sœur [partira].", "illegal": ["sera parti"]},
+      {"sentence": "Quand ce beau matin ma sœur [partira].", "illegal": ["sera parti"]},
+      {"sentence": "Avant que la prochaine fois [vous partiez].", "illegal": ["ne vous partiez"]},
+      {"sentence": "Je crains qu'un beau jour [vous partiez].", "illegal": ["ne vous partiez"]},
+      {"sentence": "Je crains qu'une autre fois [nous partions].", "illegal": ["ne nous partions"]},
+      {"sentence": "Avant que toute la journée [nous partions].", "illegal": ["ne nous partions"]},
+      {"sentence": "Avant que la fin du mois [nous partions].", "illegal": ["ne nous partions"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "第 6 轮返工清单 R4",
+    "reason": "多词副词短语之后的否定后半",
+    "cases": [
+      {"sentence": "Tant qu'elle ne [reviendra] sans doute pas.", "illegal": ["sera revenue"]},
+      {"sentence": "Dès qu'elles ne [partiront] sans doute plus.", "illegal": ["seront parties"]},
+      {"sentence": "Tant qu'elle [ne finira] sans doute pas.", "illegal": ["n'aura fini"]},
+      {"sentence": "Dès qu'elle ne [viendra] bien sûr pas.", "illegal": ["sera venue"]},
+      {"sentence": "Tant qu'elle ne [viendra] de toute façon pas.", "illegal": ["sera venue"]},
+      {"sentence": "Tant qu'il [ne sera] sans doute pas prêt.", "illegal": ["n'aura été"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "第 6 轮返工清单 R4",
+    "reason": "两用助动词：时长、序数表语、限制式与插入语",
+    "cases": [
+      {"sentence": "Quand elle [sortira] un moment.", "illegal": ["aura sorti"]},
+      {"sentence": "Quand elle [sortira] cinq minutes.", "illegal": ["aura sorti"]},
+      {"sentence": "Quand il [descendra] un instant.", "illegal": ["aura descendu"]},
+      {"sentence": "Quand il [rentrera] une heure plus tard.", "illegal": ["aura rentré"]},
+      {"sentence": "Quand elle [sortira] la première.", "illegal": ["aura sorti"]},
+      {"sentence": "Quand il [sortira] le premier.", "illegal": ["aura sorti"]},
+      {"sentence": "Quand il [ne sortira] que la poubelle.", "illegal": ["ne sera sorti"]},
+      {"sentence": "Quand il [ne montera] que les valises.", "illegal": ["ne sera monté"]},
+      {"sentence": "Quand elle [ne passera] que l'écrit.", "illegal": ["ne sera passée"]},
+      {"sentence": "Quand il [ne descendra] que les cartons.", "illegal": ["ne sera descendu"]},
+      {"sentence": "Quand il [sortira], je crois, la poubelle.", "illegal": ["sera sorti"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "第 6 轮返工清单 R4",
+    "reason": "反身代词不是直接宾语时分词不配合",
+    "cases": [
+      {"sentence": "Nous [nous sommes lavé] les mains.", "illegal": ["nous sommes lavées", "nous sommes lavés"]},
+      {"sentence": "Tu [t'es lavé] les mains.", "illegal": ["t'es lavée"]},
+      {"sentence": "Nous [nous sommes dit] la vérité.", "illegal": ["nous sommes dites", "nous sommes dits"]},
+      {"sentence": "Vous [vous êtes acheté] une maison.", "illegal": ["vous êtes achetée", "vous êtes achetées", "vous êtes achetés"]},
+      {"sentence": "Nous [nous sommes demandé] pourquoi.", "illegal": ["nous sommes demandées", "nous sommes demandés"]},
+      {"sentence": "Je [me suis fait] mal.", "illegal": ["me suis faite"]},
+      {"sentence": "Nous [nous sommes fait] aider.", "illegal": ["nous sommes faites", "nous sommes faits"]},
+      {"sentence": "Je [me suis rendu] compte de mon erreur.", "illegal": ["me suis rendue"]},
+      {"sentence": "Je [me la suis achetée].", "illegal": ["me la suis acheté"]},
+      {"sentence": "Dès que nous [nous serons lavé] les mains.", "illegal": ["nous serons lavées", "nous serons lavés"], "legal": ["nous laverons"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "本轮自查（整库语料扫描与相邻句型探测）",
+    "reason": "que 引出完整从句",
+    "cases": [
+      {"sentence": "Le pire c'est que tu [mens].", "illegal": ["mentes"]},
+      {"sentence": "Le premier rétorque que tu [bois].", "illegal": ["boives"]},
+      {"sentence": "C'est la meilleure démonstration que tu [as] tort.", "illegal": ["aies"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] pas de pouvoir.", "illegal": ["n'ait"]},
+      {"sentence": "C'est le seul témoin croyant que tu [mens].", "illegal": ["mentes"]},
+      {"sentence": "C'est le premier jour que nous [mangeons] ici.", "illegal": ["mangions"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R1",
+    "source": "本轮自查（整库语料扫描与相邻句型探测）",
+    "reason": "où、dont 从句已经结束，或主语是 l'on",
+    "cases": [
+      {"sentence": "C'est la dernière chose dont les républicains ont besoin pour remonter la pente [est] claire.", "illegal": ["soit"]},
+      {"sentence": "Le plus triste état où l'on puisse être [réduit].", "illegal": ["réduise"]},
+      {"sentence": "Le plus triste état où [l'on puisse] tomber.", "illegal": ["l'on peux"], "legal": ["l'on peut"]},
+      {"sentence": "C'est le seul jour où je [suis] libre.", "illegal": ["suive"], "legal": ["sois"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "本轮自查（整库语料扫描与相邻句型探测）",
+    "reason": "赘词 ne 只进虚拟式从句",
+    "cases": [
+      {"sentence": "Avant que [le cours] de Saturne soit révolu, on partira.", "illegal": ["ne le cours"]},
+      {"sentence": "Le ministre voit la peur qu'[il avait] de la Chambre.", "illegal": ["il n'avait"]},
+      {"sentence": "Le chat a eu si peur qu'[il s'est caché] sous le lit.", "illegal": ["il ne s'est caché"]},
+      {"sentence": "Il est très riche ; il n'empêche qu'[il vit] simplement.", "illegal": ["il ne vit"]},
+      {"sentence": "Il faut empêcher qu'ils ne se blessent quand [ils tombent].", "illegal": ["ils ne tombent"]},
+      {"sentence": "Il ne vend aucun cheval avant qu'il ait [atteint] trois ans.", "illegal": ["n'atteint"]},
+      {"sentence": "Rappelle ton frère avant qu'il ne parte [en voyage].", "illegal": ["n'en voyage"]},
+      {"sentence": "Il parle sans crainte qu'[elle le trahisse].", "illegal": ["elle ne le trahisse"]},
+      {"sentence": "Avant que grâce à elle [nous partions], il pleuvra.", "illegal": ["ne nous partions"]},
+      {"sentence": "La peur que tu [inspires] est grande.", "illegal": ["n'inspires"]},
+      {"sentence": "La crainte que nous [ayons] est normale.", "illegal": ["n'ayons"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "本轮自查（整库语料扫描与相邻句型探测）",
+    "reason": "先将来时的从句、副词与表语",
+    "cases": [
+      {"sentence": "D'ici 30 ans tu auras un cancer et je [ne t'entendrai plus].", "illegal": ["ne t'aurai plus entendu"]},
+      {"sentence": "Quand [il fera moins] chaud, nous irons marcher.", "illegal": ["il aura moins fait"]},
+      {"sentence": "Sais-tu quand le musicien [viendra] ici ?", "illegal": ["sera venu"]},
+      {"sentence": "On n'a pas encore décidé de quand on [ira] à Nankin.", "illegal": ["sera allé"]},
+      {"sentence": "Quand cette année [viendra] le printemps, on sortira.", "illegal": ["sera venue"]},
+      {"sentence": "Quand ce soir [arrivera] ma sœur, on dînera.", "illegal": ["sera arrivé"]},
+      {"sentence": "Quand il [sera] midi, on mangera.", "illegal": ["aura été"]},
+      {"sentence": "Quand elle [sortira] la tête haute, on applaudira.", "illegal": ["aura sorti", "sera sortie"]},
+      {"sentence": "Quand il [passera] pour un fou, on rira.", "illegal": ["sera passé"]},
+      {"sentence": "Quand ils [partiront] tous, on fermera.", "illegal": ["seront partis"]},
+      {"sentence": "Quand il [viendra demain], on parlera.", "illegal": ["sera demain venu"]}
+    ]
+  },
+  {
+    "round": 6,
+    "item": "R4",
+    "source": "本轮自查（整库语料扫描与相邻句型探测）",
+    "reason": "分词不变，或文中已显示性别",
+    "cases": [
+      {"sentence": "Hier, je [suis marché] pendant deux heures.", "illegal": ["suis marchée"]},
+      {"sentence": "Je [suis perdu], je suis assassiné.", "illegal": ["suis perdue"]},
+      {"sentence": "Claire m'a écrit : « Je [suis allée] au musée. »", "illegal": ["suis allé"]},
+      {"sentence": "Nous étions deux sœurs : on [est rentrées] ensemble.", "illegal": ["est rentré", "est rentrés"]},
+      {"sentence": "Je suis infirmière. Je [suis née] à Lyon.", "illegal": ["suis né"]},
+      {"sentence": "Fatiguée, je [suis rentrée] tôt.", "illegal": ["suis rentré"]},
+      {"sentence": "Nous [nous sommes promis] de revenir.", "illegal": ["nous sommes promises"]},
+      {"sentence": "Nous [nous sommes vu] refuser l'entrée.", "illegal": ["nous sommes vus", "nous sommes vues"]},
+      {"sentence": "Vous [êtes tous venus].", "illegal": ["êtes tous venue", "êtes tous venues"]},
+      {"sentence": "Mes amis et moi, nous [sommes partis] hier.", "illegal": ["sommes parties"]},
+      {"sentence": "Je [suis prévenu] mes parents.", "illegal": ["suis prévenue"]},
+      {"sentence": "Sur le trottoir glacé, je [suis failli] tomber.", "illegal": ["suis faillie"]},
+      {"sentence": "Il me semble, ma très chère, que vous [êtes couchée].", "illegal": ["êtes couché"]}
+    ]
+  }
+]
