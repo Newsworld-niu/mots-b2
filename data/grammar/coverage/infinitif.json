@@ -55,17 +55,19 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-same-subject",
-      "claim": "意愿与情感动词前后主语不同用 que + 虚拟式；常规同主语改不定式时，vouloir / souhaiter / préférer 等直接接，regretter / craindre 等加 de",
+      "claim": "意愿与情感动词前后主语不同用 que + 虚拟式（如 vouloir / souhaiter que）；常规同主语改不定式时，vouloir / préférer 等直接接，regretter / craindre 等加 de（更多同组动词见正文）",
       "cue": "改用不定式须分清介词",
       "examples": [
         "Je veux partir tôt, mais je veux que tu restes.",
         "Je crains de manquer la correspondance à Lyon.",
+        "Nous préférons reporter la réunion plutôt que de décider dans l'urgence.",
         "La directrice souhaite que l'équipe présente un premier bilan vendredi.",
         "Nous regrettons de partir avant la fin du concert."
       ],
       "drills": [
         { "s": "Je voudrais que tu viennes avec nous." },
         { "s": "Le conseil municipal veut rénover l'ancienne médiathèque avant l'été." },
+        { "s": "Le directeur préfère de reporter la conférence de presse à mardi prochain." },
         { "s": "Les riverains souhaitent que la mairie prenne des mesures dès cet été." },
         { "s": "Je crains de manquer la correspondance à Lyon." },
         { "s": "Je regrette ne pas pouvoir assister à la remise des prix vendredi." }
@@ -131,14 +133,20 @@
       "cue": "形容词后加介词 de",
       "examples": [
         "Je suis content d'être ici avec vous.",
-        "Elle est surprise que son collègue ait déjà quitté le bureau."
+        "Nous sommes vraiment désolés de vous faire attendre.",
+        "Elle est surprise que son collègue ait déjà quitté le bureau.",
+        "Nous sommes heureux et fiers d'accueillir nos partenaires à Lyon.",
+        "Je suis triste de quitter mes collègues, mais ravi de rejoindre ce projet.",
+        "Les habitants sont déçus de voir le festival reporté à l'automne."
       ],
       "drills": [
+        { "s": "Je suis content voir que toute l'équipe partage cet avis." },
         { "s": "Nous sommes très heureux d'accueillir votre délégation à Strasbourg." },
         { "s": "Nous sommes ravis d'assister à l'inauguration demain." },
         { "s": "Je suis vraiment désolé de vous faire attendre aussi longtemps." },
         { "s": "Elle est fière d'avoir mené cette enquête jusqu'au bout." },
         { "s": "Je suis triste de quitter ce laboratoire après six années de travail passionnant." },
+        { "s": "Les organisateurs sont déçus à devoir reporter la conférence en raison de la grève." },
         { "s": "Pauline est ravie : son frère va mieux aujourd'hui." }
       ],
       "refs": [
@@ -176,8 +184,8 @@
       "claim": "成对连词常规同主语换介词短语（如 avant de、pour、afin de、sans 不加 de、de peur de 等，表格列全组对应）",
       "cue": "对应固定介词短语",
       "examples": [
-        "Il est parti sans dire au revoir.",
-        "Appelle-moi avant de partir.",
+        "Appelle-moi avant de partir ; ne quitte pas la maison sans dire au revoir.",
+        "Pour réussir cet examen, vous devez réviser chaque semaine.",
         "Il a pris un parapluie de peur d'être trempé et s'est hâté afin de prendre le bus.",
         "Vous obtiendrez cette aide à condition de déposer le dossier à temps, à moins de bénéficier d'une dispense."
       ],
@@ -202,6 +210,7 @@
       "cue": "无对应不定式",
       "examples": [
         "Bien qu'elle soit fatiguée, elle continue.",
+        "Quoiqu'il soit pressé, il prend le temps de relire son rapport.",
         "Le comité débattra jusqu'à ce qu'il trouve un compromis."
       ],
       "drills": [
@@ -287,7 +296,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "inf-il-faut",
-      "claim": "书面语中可用 il me / te / lui faut + 不定式在句中明示执行人",
+      "claim": "书面语中可用「il + 间宾代词 + faut + 不定式」（如 il me faut，详见正文）在句中明示执行人",
       "cue": "书面语中还可见 il me faut",
       "examples": [
         "Il me faut achever ce mémoire avant la fin du mois."
@@ -520,7 +529,6 @@
         "Ces candidates refusent d'être jugées sur leur âge."
       ],
       "drills": [
-        { "s": "La candidate craint d'être écartée du concours faute de justificatif." },
         { "s": "Ces candidates refusent d'être jugé uniquement sur leur ancienneté." }
       ],
       "refs": [
@@ -571,15 +579,21 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "inf-opinion-both",
-      "claim": "espérer / penser / croire / estimer / dire / affirmer 同主语时直接不定式与 que + 直陈式双通，书面语推荐直接不定式更简练",
+      "claim": "观点与陈述动词（如 espérer / croire / estimer / penser / dire 等，详正文）同主语时直接不定式与 que + 直陈式双通，书面语推荐直接不定式更简练",
       "cue": "书面语更简练推荐",
       "examples": [
         "J'espère réussir ce concours.",
-        "Le ministre estime avoir tenu ses engagements."
+        "Le ministre estime avoir tenu ses engagements.",
+        "Elle croit connaître ce quartier, mais il a beaucoup changé.",
+        "Le témoin dit avoir vu le suspect, mais le juge lui a dit de patienter.",
+        "Je pense partir tôt demain, alors je dois penser à régler mon réveil."
       ],
       "drills": [
         { "s": "Le porte-parole estime avoir répondu à l'ensemble des questions." },
-        { "s": "J'espère que je recevrai mon visa avant le début du séminaire." }
+        { "s": "J'espère que je recevrai mon visa avant le début du séminaire." },
+        { "s": "Il croit connaître parfaitement la réglementation européenne." },
+        { "s": "Je pense avoir laissé mes lunettes dans la salle de réunion." },
+        { "s": "Le suspect dit avoir quitté la ville la veille, mais la caméra prouve le contraire." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "infinitif après les verbes déclaratifs et d'opinion", "status": "unchecked" }
@@ -618,7 +632,8 @@
         "Le médecin lui a conseillé de réduire sa consommation de sel.",
         "Le directeur a permis aux chercheurs d'accéder aux archives anciennes.",
         "La pluie a empêché les coureurs de franchir le col avant midi.",
-        "La présidente a invité les élus à déposer leurs amendements avant jeudi."
+        "La présidente a invité les élus à déposer leurs amendements avant jeudi.",
+        "Le règlement interdit aux visiteurs de toucher les œuvres exposées."
       ],
       "drills": [
         { "s": "Le kinésithérapeute lui a conseillé de marcher trente minutes chaque matin." },
@@ -664,7 +679,8 @@
       ],
       "drills": [
         { "s": "Dans la cour du conservatoire, nous avons entendu jouer une sonate de Debussy." },
-        { "s": "Tes voisins répétaient au piano : je les ai entendus jouer toute l'après-midi." }
+        { "s": "Tes voisins répétaient au piano : je les ai entendus jouer toute l'après-midi." },
+        { "s": "Cette charte officielle, j'ai vu le directeur la signer devant les délégués." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "proposition infinitive après les verbes de perception", "status": "unchecked" }
@@ -762,7 +778,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "inf-pronominal",
-      "claim": "代词式动词作不定式时自反代词随逻辑主语变化（泛指或第三人称用 se；il faut 执行人由语境确定时随之变化），否定 ne pas 置于自反代词前，过去时为 m' / t' / s' / nous / vous + être 且间宾不配合",
+      "claim": "代词式动词作不定式时自反代词随逻辑主语变化（泛指或第三人称用 se，语境确定执行人时随从变化，详见正文），否定 ne pas 置于自反代词前，过去时按「随逻辑主语变化的自反代词 + être + 过去分词」构成（如 s'être lavé，间宾不配合）",
       "cue": "自反代词须随不定式的逻辑主语改变人称",
       "examples": [
         "Avant de signer le bail, vous devez vous renseigner sur les charges.",
@@ -1072,7 +1088,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "inf-neg-compound-literary",
-      "claim": "偏书面语体常见把 pas 置于助动词与过去分词之间（de n'avoir pas pu / reçu）",
+      "claim": "偏书面语体常见把 pas 置于助动词与过去分词之间（如 de n'avoir pas + 过去分词）",
       "cue": "把 pas 放在助动词与过去分词之间",
       "examples": [
         "Le rapporteur déplore de n'avoir pas reçu les annexes à temps."
@@ -1090,7 +1106,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "inf-neg-compound-literary",
-      "claim": "正式书面语中 pouvoir、savoir、oser、cesser 的否定不定式可省略 pas",
+      "claim": "正式书面语中 pouvoir 等少数动词（详见正文）的否定不定式可省略 pas（如 de ne pouvoir…）",
       "cue": "否定不定式可省略 pas",
       "examples": [
         "Je regrette de ne pouvoir répondre favorablement à votre demande."
@@ -1144,7 +1160,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "inf-literary-nominal",
-      "claim": "名词化不定式前加冠词作阳性名词使用（如 le savoir、le dîner、au lever du jour）",
+      "claim": "名词化不定式前加冠词作阳性名词使用（如 au lever du jour 等，更多示例见正文）",
       "cue": "名词化不定式",
       "examples": [
         "Au lever du jour, le savoir-faire de l'artisan se lit déjà dans chaque geste."

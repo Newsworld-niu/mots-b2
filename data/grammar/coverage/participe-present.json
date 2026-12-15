@@ -113,7 +113,7 @@
       "kind": "blocker",
       "strength": "recognize",
       "rule": "ppres-formation",
-      "claim": "无人称动词 pleuvoir 的现在分词为 pleuvant，而 falloir、faillir、clore 等残缺动词无常用现在分词，读到能认。",
+      "claim": "无人称动词 pleuvoir 的现在分词为 pleuvant，而 falloir 等残缺动词无常用现在分词（更多残缺动词见正文），读到能认。",
       "cue": "无人称与残缺动词",
       "examples": [
         "Les critiques {v:pleuvant} sur ce projet, le comité a revu sa copie."
@@ -612,8 +612,8 @@
       "kind": "error",
       "strength": "must",
       "rule": "ppres-neg-pronouns",
-      "claim": "现在分词与复合分词否定须将 ne 与 pas / personne 等否定词夹在分词或助动词两侧（不说 *Ne pas sachant），代词置于 ne 与分词/助动词之间。",
-      "cue": "夹在分词或助动词两侧",
+      "claim": "现在分词与复合分词否定须将 ne 与 pas 夹在分词或助动词两侧（不说 *Ne pas sachant；复合分词中 personne 等置于过去分词后，详见正文），代词置于 ne 与分词/助动词之间。",
+      "cue": "把 ne 与 pas 夹在分词或助动词两侧",
       "wrong": ["Ne pas sachant la réponse, il a préféré se taire."],
       "examples": [
         "N'{v:ayant} {k:rien} {v:compris} à la consigne, il a demandé des précisions.",
@@ -637,7 +637,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ppres-neg-pronouns",
-      "claim": "正式书面语中 pouvoir、savoir、oser、cesser 的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
+      "claim": "正式书面语中 pouvoir 等少数动词（详见正文）的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
       "cue": "否定现在分词偶可省略 pas",
       "examples": [
         "{k:Ne} {v:pouvant} assister à la cérémonie, le maire s'est fait représenter."
@@ -725,7 +725,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ppres-preps-nouns",
-      "claim": "源于现在分词的固化介词（pendant、durant、concernant、moyennant、suivant、touchant）按介词保持不变，读到能认。",
+      "claim": "源于现在分词的固化介词（如 concernant 等，全表见正文）按介词保持不变，读到能认。",
       "cue": "固化为介词的",
       "examples": [
         "Veuillez trouver {k:ci-joint} les documents {p:concernant} votre dossier."
@@ -743,7 +743,7 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "ppres-preps-nouns",
-      "claim": "固化为名词的 -ant 词（un étudiant、un commerçant、法律术语 un ayant droit / des ayants droit）按名词词类变性数，并非分词例外，读到能认。",
+      "claim": "固化为名词的 -ant 词（如法律术语 un ayant droit / des ayants droit，常见词另见正文）按名词词类变性数，并非分词例外，读到能认。",
       "cue": "法律名词 un ayant droit",
       "examples": [
         "Les {a:ayants droit} de l'auteur ont autorisé cette réédition."

@@ -70,7 +70,8 @@
       "examples": [
         "Les délégués choisirent la seconde proposition.",
         "Elle sortit sans prononcer un mot.",
-        "Les témoins répondirent aussitôt aux questions."
+        "Les témoins répondirent aussitôt aux questions.",
+        "À l'aube, les voyageurs descendirent vers le port et partirent avant la marée."
       ],
       "drills": [
         { "s": "Après de longues discussions, les délégués choisirent la seconde proposition." },
@@ -93,7 +94,9 @@
       "cue": "一批高频第三组动词走 -u 型",
       "examples": [
         "Ils vécurent heureux dans ce village côtier.",
-        "L'héritier dut quitter l'université, car il fallut reprendre l'atelier."
+        "L'héritier dut quitter l'université, car il fallut reprendre l'atelier.",
+        "L'écrivaine reçut la dépêche, la lut en silence et crut d'abord à une erreur.",
+        "Le témoin voulut parler, mais il ne put rien dire car il ne sut pas le nom du coupable."
       ],
       "drills": [
         { "s": "À la mort de son père, le jeune héritier dut quitter l'université." },
@@ -103,7 +106,8 @@
         { "s": "Elle ouvrit la lettre et la lut en silence." },
         { "s": "En apprenant la nouvelle, le savant ne put cacher son émotion." },
         { "s": "Tout le monde crut d'abord à une simple rumeur." },
-        { "s": "Au lendemain de la cérémonie, l'écrivain reçut des dizaines de télégrammes de félicitations." }
+        { "s": "Au lendemain de la cérémonie, l'écrivain reçut des dizaines de télégrammes de félicitations." },
+        { "s": "En entendant cette accusation, le témoin voulit protester, mais le juge l'interrompit aussitôt." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "passé simple en -u et absence d'accent sur dut", "status": "unchecked" }
@@ -160,7 +164,8 @@
       "examples": [
         "Victor Hugo naquit à Besançon en 1802.",
         "Les soldats vinrent se placer devant la porte.",
-        "En 1871, ces mesures prirent effet dans tout le pays."
+        "En 1871, ces mesures prirent effet dans tout le pays.",
+        "L'ambassadeur tint parole, mit fin au différend, vit revenir la paix et eut l'estime de tous."
       ],
       "drills": [
         { "s": "Victor Hugo naquit à Besançon en 1802." },
@@ -206,7 +211,7 @@
       "kind": "blocker",
       "strength": "recognize",
       "rule": "ps-core-irreg",
-      "claim": "较罕见族（如 vaincre → vainquit、acquérir → acquit 等）及残缺动词（falloir 仅三单，pleuvoir 表天气仅三单、转义可用复数 plurent，clore 等无常用简单过去时）须读到能认",
+      "claim": "较罕见族（如 vaincre → vainquit、acquérir → acquit 等）及残缺动词（falloir / pleuvoir 与无常用简单过去时的 clore 等，详见正文）须读到能认",
       "cue": "以上较罕见族属读到能认",
       "examples": [
         "Malgré l'hiver rigoureux, la garnison vainquit le siège et acquit le respect de toute la région.",
@@ -414,11 +419,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ps-register-incise",
-      "claim": "直接引语内外自然切换时态；插入语倒装须区分词尾自带 -t（dit-il、répondit-elle）与 -a 结尾补隔音 -t-（demanda-t-elle、annonça-t-il）",
+      "claim": "直接引语内外自然切换时态；插入语倒装须区分词尾自带 -t（如 répondit-elle）与 -a 结尾补隔音 -t-（如 s'écria-t-il、demanda-t-elle、annonça-t-il，更多示例见正文）",
       "cue": "区分词尾自带 -t",
       "examples": [
         "« J'ai enfin retrouvé la clé », s'écria-t-il en ouvrant le tiroir.",
-        "« Nous partirons à l'aube », répondit-elle sans lever les yeux."
+        "« Nous partirons à l'aube », répondit-elle sans lever les yeux.",
+        "« Le décret est signé », annonça-t-il. — « Quand entrera-t-il en vigueur ? » demanda-t-elle."
       ],
       "drills": [
         { "s": "« J'ai enfin terminé le dossier », annonça-t-il en refermant le classeur." },
@@ -463,7 +469,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ps-register-incise",
-      "claim": "简单过去时也偶见于正式讲演、口头讲故事及高频固定语（il fut un temps、ce fut un plaisir / un honneur）",
+      "claim": "简单过去时也偶见于正式讲演、口头讲故事及高频固定语（如 il fut un temps、ce fut un …，详见正文）",
       "cue": "正式讲演或口头讲故事",
       "examples": [
         "Ce fut un véritable honneur de travailler à vos côtés ; il fut un temps où cette maison accueillait toute la ville."
@@ -482,12 +488,13 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ps-fut-vs-fit",
-      "claim": "辨清 fut / furent（être，接表语/被动）与 fit / firent（faire，接宾语/不定式），以及 vint / vit、sut / suivit 等高频形近组",
+      "claim": "辨清 fut（être，接表语/被动，复数 furent 见正文）与 fit / firent（faire，接宾语/不定式），以及 vint / vit、sut / suivit 等高频形近组",
       "cue": "高频形近词",
       "examples": [
         "En 1889, la tour Eiffel fut inaugurée à Paris.",
         "Le roi fit construire un nouveau pont de pierre.",
-        "Le messager vint au port, vit le navire partir et suivit la côte à cheval."
+        "Le messager vint au port, vit le navire partir et suivit la côte à cheval.",
+        "Les portes furent ouvertes à l'aube et les délégués firent leur entrée dans la salle."
       ],
       "drills": [
         { "s": "La guerre fut longue et difficile." },
@@ -528,7 +535,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ps-fut-vs-fit",
-      "claim": "偏书面形近对 crut（croire）vs crût（croître 带长音符）、tut（taire）vs tue（tuer）等须读到能认",
+      "claim": "偏书面形近对 crut（croire）vs crût（croître 带长音符）、tut（taire）等（详见正文）须读到能认",
       "cue": "偏书面形近对需读到能认",
       "examples": [
         "Le fleuve crût durant la nuit, mais personne ne crut à une inondation et le témoin tut ses craintes."
@@ -551,8 +558,10 @@
       "cue": "三组高频同形词",
       "examples": [
         "En ouvrant les volets, il vit les toits couverts de neige.",
+        "Aujourd'hui encore, cette autrice vit dans le même village qu'elle quitta autrefois.",
         "Ce spectacle plut vivement au public, mais il plut sans arrêt toute la soirée.",
-        "Il choisit un livre et sortit aussitôt de la librairie."
+        "Il choisit un livre et sortit aussitôt de la librairie.",
+        "Le juge relut la note, finit son exposé et dit quelques mots à l'assemblée."
       ],
       "drills": [
         { "s": "Dans « En ouvrant les volets, il vit les toits couverts de neige », la forme « vit » vient du verbe voir." },
@@ -571,7 +580,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ps-homographs",
-      "claim": "第一人称单数 -er 动词简单过去时 -ai（je parlai）与未完成过去时 -ais（je parlais）差一字母 s，须依体貌分辨（读到能认）",
+      "claim": "第一人称单数 -er 动词简单过去时 -ai（如 j'appelai）与未完成过去时 -ais（如 je marchais）差一字母 s，须依体貌分辨（读到能认）",
       "cue": "第一人称单数 -er 动词的简单过去时词尾",
       "examples": [
         "Tandis que je marchais le long du quai, j'aperçus son visage et je l'appelai aussitôt."
@@ -662,7 +671,8 @@
       "cue": "其他四个人称",
       "examples": [
         "Au petit matin, nous traversâmes la rivière en barque.",
-        "Je choisis alors de partir sans me retourner."
+        "Je choisis alors de partir sans me retourner.",
+        "Vous lûtes cette dépêche et vous partîtes sur-le-champ."
       ],
       "drills": [
         { "s": "Au petit matin, nous traversâmes la rivière sur un vieux bac en bois." },
@@ -679,7 +689,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "ps-other-persons",
-      "claim": "一般规则下，第三人称单数无长音符（parla/dut/fut/eut/vint）为简单过去时，带长音符（parlât/dût/fût/eût/vînt）为虚拟式未完成过去时（例外：croître → il crût）",
+      "claim": "一般规则下，第三人称单数无长音符（如 parla / fut）为简单过去时，带长音符（如 parlât / fût，更多例见正文）为虚拟式未完成过去时（例外：croître → il crût）",
       "cue": "长音符在第三人称单数上的区分作用",
       "examples": [
         "Le roi voulut qu'il parlât et qu'il fût entendu sans délai."
@@ -698,7 +708,7 @@
       "kind": "condition",
       "strength": "recognize",
       "rule": "ps-passe-anterieur",
-      "claim": "文学先过去时（eut / fut + 过去分词）用于 dès que / aussitôt que / quand / lorsque / après que 从句表达紧接于简单过去时主句之前的完成动作",
+      "claim": "文学先过去时（eut / fut + 过去分词）用于 dès que / aussitôt que 等时间从句（另见正文 quand / lorsque / après que）表达紧接于简单过去时主句之前的完成动作",
       "cue": "紧接于简单过去时主句之前完成的动作",
       "examples": [
         "Dès qu'il eut fini sa lettre, il se leva.",
@@ -751,7 +761,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ps-passe-anterieur",
-      "claim": "先过去时用于独立主句并配 en un instant、bientôt、vite 等副词时，强调动作迅速彻底完成",
+      "claim": "先过去时用于独立主句并配 en un instant 等时间副词（另见正文）时，强调动作迅速彻底完成",
       "cue": "强调动作迅速彻底完成",
       "examples": [
         "En un instant, le voyageur eut vidé sa tasse et reprit son bâton."
@@ -772,7 +782,8 @@
       "claim": "辨清先过去时（不及物 fut arrivée）与及物被动简单过去时（fut envoyée），以及与表背景先时的愈过去时（avait gelé）的分工",
       "cue": "把先过去时与两类结构分开",
       "examples": [
-        "La dépêche fut envoyée à minuit, mais l'estafette fut arrivée avant l'aube."
+        "La dépêche fut envoyée à minuit, mais l'estafette fut arrivée avant l'aube.",
+        "L'hiver avait gelé le fleuve ; dès que le soleil eut fondu la glace, les barques repartirent."
       ],
       "drills": [
         { "s": "Dans « La lettre fut envoyée à midi, puis l'estafette fut arrivée avant le soir », « fut envoyée » est un passé simple passif." },

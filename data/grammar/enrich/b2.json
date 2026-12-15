@@ -9738,10 +9738,10 @@
           "tier": "advanced",
           "group": "独立从句、语序与语体",
           "h": "现在分词与复合分词的否定与代词语序",
-          "text": "现在分词和复合分词的否定不像不定式那样把 ne pas 合并前置，而是和变位动词一样夹在分词或助动词两侧：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:plus} / {k:personne}，以及 {k:n'}{v:ayant} / {k:n'}{v:étant} + {k:pas} / {k:rien} + 过去分词（personne、aucun、nulle part 位于过去分词之后）。宾语代词与自反代词紧贴在分词或助动词之前、位于 ne 之后（ne {c:le} sachant pas、ne {c:s'}étant pas inscrit）。正式书面语中，pouvoir、savoir、oser、cesser 的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
+          "text": "现在分词和复合分词的否定不像不定式那样把 ne pas 合并前置，而是和变位动词一样把 ne 与 pas 夹在分词或助动词两侧：简单现在分词写作 {k:ne} + (代词) + 现在分词 + {k:pas} / {k:plus} / {k:personne}；复合分词把 {k:pas} / {k:rien} 放在助动词之后（{k:n'}{v:ayant} / {k:n'}{v:étant} + {k:pas} / {k:rien} + 过去分词），而 {k:personne}、aucun、nulle part 位于过去分词之后（如 N'ayant vu personne）。宾语代词与自反代词紧贴在分词或助动词之前、位于 ne 之后（ne {c:le} sachant pas、ne {c:s'}étant pas inscrit）。正式书面语中，pouvoir、savoir、oser、cesser 的否定现在分词偶可省略 pas（如 Ne pouvant assister…），读到能认。",
           "formula": [
-            "现在分词否定：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:rien} / {k:personne}",
-            "复合分词否定：{k:ne} + (代词) + {v:ayant} / {v:étant} + {k:pas} / {k:rien} + 过去分词（书面 pouvoir 等偶省 pas）"
+            "简单现在分词否定：{k:ne} + (代词) + 现在分词 + {k:pas} / {k:plus} / {k:personne}（书面 pouvoir 等偶省 pas）",
+            "复合分词否定：{k:ne} + (代词) + {v:ayant} / {v:étant} + {k:pas} / {k:rien} + 过去分词（personne 在过去分词后）"
           ],
           "ex": [
             [
@@ -12799,6 +12799,21 @@
               "Elle est surprise {k:que} son collègue {v:ait} déjà quitté le bureau.",
               "她很惊讶同事已经离开办公室了。",
               "异主语（elle / son collègue）用 que + 虚拟式"
+            ],
+            [
+              "Nous sommes heureux et fiers {p:d'}{v:accueillir} nos partenaires à Lyon.",
+              "我们既高兴又自豪能在里昂迎接合作伙伴。",
+              "heureux、fier + de + 不定式（同主语）"
+            ],
+            [
+              "Je suis triste {p:de} {v:quitter} mes collègues, mais ravi {p:de} {v:rejoindre} ce projet.",
+              "要离开同事们让我难过，但我很高兴加入这个项目。",
+              "triste、ravi + de + 不定式（同主语）"
+            ],
+            [
+              "Les habitants sont déçus {p:de} {v:voir} le festival reporté à l'automne.",
+              "居民们对艺术节推迟到秋季感到失望。",
+              "déçu + de + 不定式（不用 à）"
             ]
           ]
         },
@@ -12815,19 +12830,19 @@
           ],
           "ex": [
             [
-              "Il est parti {p:sans} {v:dire} au revoir.",
-              "他没说再见就走了。",
-              "同主语 sans que → sans + 不定式（不加 de）"
-            ],
-            [
-              "Appelle-moi {k:avant de} {v:partir}.",
-              "走之前给我打电话。",
-              "同主语 avant que → avant de + 不定式"
+              "Appelle-moi {k:avant de} {v:partir} ; ne quitte pas la maison {p:sans} {v:dire} au revoir.",
+              "走之前给我打个电话；别连再见都不说就离开家。",
+              "同主语 avant que → avant de + 不定式；sans que → sans + 不定式（不加 de）"
             ],
             [
               "{k:Bien qu'}elle {v:soit} fatiguée, elle continue.",
               "虽然她很累，还是继续坚持。",
               "bien que 无对应不定式，同主语仍留虚拟式从句"
+            ],
+            [
+              "{k:Quoiqu'}il {v:soit} pressé, il prend le temps de relire son rapport.",
+              "尽管他很赶时间，还是会抽空重读一遍报告。",
+              "quoique 与 bien que 一样无对应不定式，同主语仍须用虚拟式"
             ],
             [
               "{p:Pour} {v:réussir} ce concours, il faut travailler avec méthode.",
@@ -13056,6 +13071,11 @@
               "Je pense {v:partir} tôt demain, alors je dois penser {p:à} {v:régler} mon réveil.",
               "我打算明天早点走，所以得记得定好闹钟。",
               "penser + 直接不定式「打算」vs penser à + 不定式「记得做」"
+            ],
+            [
+              "Elle croit {v:connaître} ce quartier, mais il a beaucoup changé.",
+              "她以为自己了解这个街区，但这里变化很大。",
+              "croire 同主语直接接不定式 connaître（也可说 qu'elle connaît）"
             ]
           ]
         },
@@ -13099,6 +13119,11 @@
               "Le syndicat a menacé la direction {p:de} {v:suspendre} les négociations.",
               "工会威胁管理层要中止谈判。",
               "主语控制：menacer qqn de 的施事者仍是主句主语 le syndicat"
+            ],
+            [
+              "Le règlement interdit aux visiteurs {p:de} {v:toucher} les œuvres exposées.",
+              "规定禁止参观者触碰展出的作品。",
+              "禁止类宾语控制：interdire à qqn de 的施事者是间接宾语 aux visiteurs"
             ]
           ]
         },
@@ -14007,17 +14032,17 @@
         {
           "match": "J'ai laissé un double des clés à ma voisine. Elle peut arroser les plantes.",
           "g": "inf-conj-pairs",
-          "h": "用目的结构合并成一句（保留 pouvoir）：J'ai laissé un double des clés à ma voisine…"
+          "h": "用含 pour 的目的结构合并成一句（换用 afin 同类结构亦可），自行判断后接不定式还是从句（保留 pouvoir，其余词序不变）：J'ai laissé un double des clés à ma voisine…"
         },
         {
           "match": "J'ai fermé la fenêtre. Je ne voulais pas entendre le bruit de la rue.",
           "g": "inf-conj-pairs",
-          "h": "用目的结构合并成一句（去掉 vouloir）：J'ai fermé la fenêtre…"
+          "h": "用含 pour 的目的结构合并成一句（换用 afin 同类结构亦可），自行判断后接不定式还是从句（去掉 vouloir，其余词序不变）：J'ai fermé la fenêtre…"
         },
         {
           "match": "Hélène a vérifié les chiffres, puis elle a transmis le bilan au comptable.",
           "g": "inf-passe",
-          "h": "用 Après 引导的句首短语合并改写：Après…"
+          "h": "用「Après + 动词」句首短语合并改写（保留动词 vérifier，不用 que 从句也不改成名词，其余词序不变）：Après…"
         },
         {
           "match": "Je vais lui envoyer ce message tout de suite.",
@@ -14159,8 +14184,8 @@
           "g": "inf-negation"
         },
         {
-          "match": "La candidate craint d'être écartée du concours faute de justificatif.",
-          "g": "inf-passive-preps"
+          "match": "Cette charte officielle, j'ai vu le directeur la signer devant les délégués.",
+          "g": "inf-perception-motion"
         },
         {
           "match": "Ces candidates refusent d'être jugé uniquement sur leur ancienneté.",
@@ -15051,6 +15076,11 @@
               "Les témoins répond{v:irent} aussitôt aux questions.",
               "证人们立刻回答了问题。",
               "常规 -re 动词 répondre 走 -i 型 → répondirent"
+            ],
+            [
+              "À l'aube, les voyageurs descend{v:irent} vers le port et part{v:irent} avant la marée.",
+              "黎明时分，旅人们下到港口，赶在涨潮前启程了。",
+              "常规 -re 动词 descendre 与第三组 partir 均走 -i 型 → descendirent、partirent"
             ]
           ]
         },
@@ -15079,6 +15109,16 @@
               "Le navigateur {v:mourut} en mer, et son équipage {v:perdit} bientôt le cap.",
               "这位航海家逝世于海上，船员很快便迷失了航向。",
               "反例：mourir（mort → mourut）与 perdre（perdu → perdit）均不照过去分词词干类推"
+            ],
+            [
+              "L'écrivaine reç{v:ut} la dépêche, la l{v:ut} en silence et cr{v:ut} d'abord à une erreur.",
+              "女作家收到电报，静静读完，起初还以为弄错了。",
+              "recevoir → reçut、lire → lut、croire → crut 均走 -u 型"
+            ],
+            [
+              "Le témoin voul{v:ut} parler, mais il ne p{v:ut} rien dire car il ne s{v:ut} pas le nom du coupable.",
+              "证人想开口，却说不出什么，因为他不知道肇事者的名字。",
+              "vouloir → voulut、pouvoir → put、savoir → sut 均走 -u 型"
             ]
           ]
         },
@@ -15127,6 +15167,11 @@
               "La couturière {v:cousit} l'ourlet en hâte, tandis que les éloges {v:plurent} sur son atelier.",
               "女裁缝匆忙缝好折边，赞誉也纷纷落向她的工坊。",
               "coudre → cousit；pleuvoir 转义可用复数 plurent（读到能认）"
+            ],
+            [
+              "L'ambassadeur t{v:int} parole, m{v:it} fin au différend, v{v:it} revenir la paix et {v:eut} l'estime de tous.",
+              "大使信守承诺，平息了争端，见证了和平重归，并赢得了众人的敬重。",
+              "tenir → tint（-in 型）、mettre → mit、voir → vit、avoir → eut"
             ]
           ]
         },
@@ -15236,6 +15281,11 @@
               "Ce {v:fut} un véritable honneur de travailler à vos côtés ; il {v:fut} un temps où cette maison accueillait toute la ville.",
               "能与您并肩工作实乃荣幸；曾几何时，这座宅邸款待过全城宾客。",
               "ce fut un honneur 与 il fut un temps 属常见固定语（读到能认）"
+            ],
+            [
+              "« Le décret est signé », {v:annonça-t-il}. — « Quand entrera-t-il en vigueur ? » {v:demanda-t-elle}.",
+              "「法令已签署，」他宣布道。——「何时生效？」她问道。",
+              "-a 结尾简单过去时插入语均补隔音 -t-（连字符不可误写撇号）"
             ]
           ]
         },
@@ -15269,6 +15319,11 @@
               "Le fleuve {v:crût} durant la nuit, mais personne ne {v:crut} à une inondation et le témoin {v:tut} ses craintes.",
               "河水夜间暴涨，却没人相信会发洪水，证人也隐忍着没说出担忧。",
               "crût（croître，带长音符）≠ crut（croire）；tut（taire，读到能认）"
+            ],
+            [
+              "Les portes {v:furent} ouvertes à l'aube et les délégués {v:firent} leur entrée dans la salle.",
+              "大门于黎明敞开，代表们步入大厅。",
+              "furent 构被动语态（être），firent 接宾语（faire）"
             ]
           ]
         },
@@ -15302,6 +15357,16 @@
               "Tandis que je march{v:ais} le long du quai, j'aperçus son visage et je l'appel{v:ai} aussitôt.",
               "我正沿着河岸散步时，望见了他的面孔，立刻喊住了他。",
               "背景用未完成过去时 marchais（-ais），主线事件用简单过去时 appelai（-ai）"
+            ],
+            [
+              "Aujourd'hui encore, cette autrice {v:vit} dans le même village qu'elle quitta autrefois.",
+              "时至今日，这位女作家仍住在她当年离开的那个村庄里。",
+              "时间词 Aujourd'hui encore 锁定 vit 为 vivre 的直陈式现在时"
+            ],
+            [
+              "Le juge relut la note, {v:finit} son exposé et {v:dit} quelques mots à l'assemblée.",
+              "法官重读笔记，结束陈述，又向全场讲了几句话。",
+              "finit 与 dit 均与简单过去时 relut 并列，属简单过去时（与现在时同形）"
             ]
           ]
         },
@@ -15385,6 +15450,11 @@
               "Le roi voulut qu'il {v:parlât} et qu'il {v:fût} entendu sans délai.",
               "国王要求他发言，并要求立即听取他的陈述。",
               "带长音符的 parlât / fût 是虚拟式未完成过去时，区别于简单过去时 parla / fut（读到能认）"
+            ],
+            [
+              "Vous l{v:ûtes} cette dépêche et vous part{v:îtes} sur-le-champ.",
+              "你们读完电报后便立刻动身了。",
+              "第二人称复数 vous 带长音符 -ûtes / -îtes（读到能认）"
             ]
           ]
         },
@@ -15423,6 +15493,11 @@
               "La dépêche {v:fut} envoy{a:ée} à minuit, mais l'estafette {v:fut} arriv{a:ée} avant l'aube.",
               "急电在午夜发出，而信使在黎明前便已赶到。",
               "fut envoyée 为及物动词被动简单过去时；fut arrivée 为不及物动词先过去时（读到能认）"
+            ],
+            [
+              "L'hiver {v:avait gelé} le fleuve ; dès que le soleil {v:eut fondu} la glace, les barques repartirent.",
+              "严冬早已冻住河面；太阳一融化坚冰，小船便重新启航。",
+              "avait gelé 表背景先时（愈过去时），eut fondu 表紧接主句的瞬间先完成（先过去时，读到能认）"
             ]
           ]
         }

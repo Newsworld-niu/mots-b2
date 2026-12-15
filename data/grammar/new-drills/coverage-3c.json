@@ -664,9 +664,9 @@
         "k": "t",
         "s": "L'avocat nous recommande de [ne pas la leur transmettre] avant vérification.",
         "a": ["ne plus la leur transmettre", "ne jamais la leur transmettre"],
-        "h": "否定（加双代词 la 与 leur）+ transmettre",
+        "h": "用 ne … pas 否定（双代词 la 与 leur）+ transmettre",
         "z": "律师建议我们在核实前不要把它转交给他们。",
-        "y": "不定式否定中 ne pas / plus / jamais 合并在前，双代词按 la 在 leur 前紧贴不定式 → ne pas la leur transmettre（按语境用 ne plus / ne jamais 语序相同，均可接受）",
+        "y": "用 ne … pas 否定不定式时，ne pas 合并在前，双代词按 la 在 leur 前紧贴不定式 → ne pas la leur transmettre（同类 ne plus / ne jamais 语序相同，亦可接受）",
         "g": "inf-negation"
       },
       {
@@ -682,16 +682,16 @@
         "g": "inf-negation"
       },
       {
-        "s": "La candidate craint [d'être écartée] du concours faute de justificatif.",
-        "z": "这名女候选人担心因缺少证明材料而被取消竞赛资格。",
+        "s": "Cette charte officielle, [j'ai vu le directeur la signer] devant les délégués.",
+        "z": "这份正式宪章，我亲眼看见主任在代表们面前签署了它。",
         "x": [
-          ["d'être écarté", "逻辑主语 La candidate 为阴性单数，被动不定式过去分词须配合写作 écartée"],
-          ["être écartée", "动词 craint 后接不定式必须加介词 de（元音前缩合为 d'）"],
-          ["d'avoir écartée", "句意为 La candidate 被取消资格（被动义），助动词须用 être 而非 avoir"]
+          ["je l'ai vu le directeur signer", "句中有显式施事 le directeur 时，指代 Cette charte 的宾语代词 la 须留在不定式 signer 之前，不能前置到感知动词 ai vu 前"],
+          ["j'ai vu le directeur signer la", "指代 Cette charte 的宾语代词 la 须紧贴在不定式 signer 之前，不能放在不定式之后"],
+          ["j'ai vu le directeur de la signer", "感知动词 voir（j'ai vu）后带显式施事 le directeur 时直接接不定式，不能加介词 de"]
         ],
-        "h": "écarter（被动义）",
-        "y": "craindre de + 被动不定式 être + 过去分词，与阴性单数逻辑主语 La candidate 配合 → d'être écartée",
-        "g": "inf-passive-preps"
+        "h": "voir + le directeur + signer（代词指代 charte）",
+        "y": "感知动词 voir 带显式施事 le directeur 时，不定式 signer 自身的宾语代词 la（指代 Cette charte）须留在不定式之前，且不加介词 de → j'ai vu le directeur la signer",
+        "g": "inf-perception-motion"
       },
       {
         "k": "f",
@@ -889,9 +889,9 @@
         "k": "t",
         "s": "Je vous prie de [ne pas vous inquiéter] pour ce léger retard.",
         "a": ["ne plus vous inquiéter"],
-        "h": "否定 + s'inquiéter（逻辑主语 vous）",
+        "h": "用 ne … pas 否定 + s'inquiéter（逻辑主语 vous）",
         "z": "请您不必为这点轻微延误而担心。",
-        "y": "宾语控制 vous 使自反代词随从作 vous，否定词 ne pas 放在自反代词前 → ne pas vous inquiéter（表「别再担心」时用 ne plus vous inquiéter 亦可接受）",
+        "y": "宾语控制 vous 使自反代词随从作 vous，用 ne … pas 否定时 ne pas 合并放在自反代词前 → ne pas vous inquiéter（同类 ne plus vous inquiéter 语序相同，亦可接受）",
         "g": "inf-pronominal"
       },
       {

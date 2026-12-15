@@ -14,7 +14,7 @@ import {
   normCoverageText,
   readCoverageDir,
 } from "./coverage.ts";
-import { personLeak } from "./written.ts";
+import { PERSON_IS_THE_POINT, personLeak } from "./written.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import type { GrammarPoint } from "../../src/lib/grammar.ts";
 
@@ -3802,8 +3802,8 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
         }
       }
     }
-    const defaultCount = countMatchingDrills(p, { cards: {} }, []);
-    const fullCount = countMatchingDrills(p, { cards: {} }, [], { includeDetail: true });
+    const defaultCount = countMatchingDrills(p, {}, []);
+    const fullCount = countMatchingDrills(p, {}, [], { includeDetail: true });
     assert.ok(fullCount > defaultCount, `${id}: includeDetail toggle must increase drill count (${defaultCount} vs ${fullCount})`);
   }
 
@@ -3831,7 +3831,9 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: new fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
     const newSurfaces = new Set<string>();
     for (const row of rows) {
-      const targetText = (row.k === "x" ? row.q : row.s ?? "").replace(/[\[\]{}]/g, "");
+      const rawText = row.k === "x" ? row.q : row.s;
+      assert.ok(typeof rawText === "string" && rawText.length > 0, `${id}: missing source text in coverage-3c.json`);
+      const targetText = rawText.replace(/[\[\]{}]/g, "");
       if (p.drills.some((d) => (d.k === "x" ? d.q : d.s) === targetText)) {
         retainedNew++;
         newSurfaces.add(targetText);
@@ -3842,6 +3844,7 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     );
     for (const d of p.drills) {
       if (d.k !== "c") continue;
+      assert.ok(typeof d.id === "string" && d.id.length > 0, `${id}: published choice drill missing id (${d.s})`);
       const ans = d.s.slice(...d.b);
       const checkClue = newSurfaces.has(d.s) || modifiedChoiceIds.has(d.id) || patchedChoiceSurfaces.has(d.s);
       for (const opt of d.o) {
@@ -3851,8 +3854,10 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
         if (checkClue) {
           assert.ok(hasVisibleClue(d, opt, why, clueKeywords), `${id}: missing visible clue on ${d.id} (${opt}): ${why}`);
         }
+        if (!PERSON_IS_THE_POINT.has(id)) {
+          assert.equal(personLeak(ans, opt), null, `${id}: person leak on ${d.id} (${ans} vs ${opt})`);
+        }
       }
-      assert.equal(personLeak(id, d.s, d.b, d.o), null, `${id}: person leak on ${d.id}`);
     }
   }
   assert.ok(retainedNew >= 120 && retainedNew <= 150, `3c retained new drills ${retainedNew} outside [120, 150]`);
@@ -4003,8 +4008,8 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
   for (const { from, to } of migrated3c) {
     const pid = from.split(":")[0];
     const p = pointById(pid);
-    const total = countMatchingDrills(p, { cards: {} }, [], { includeDetail: true });
-    const afterSkip = countMatchingDrills(p, { gramSkip: [from], cards: {} }, [], { includeDetail: true });
+    const total = countMatchingDrills(p, {}, [], { includeDetail: true });
+    const afterSkip = countMatchingDrills(p, { gramSkip: [from] }, [], { includeDetail: true });
     assert.equal(afterSkip, total - 1, `old skip ${from} must skip migrated ${to}`);
     const picked = pickDrills(p, { gramSkip: [from], cards: {} }, total, 1, [], { includeDetail: true });
     assert.ok(!picked.some((d) => drillId(pid, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
@@ -4041,7 +4046,22 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     }
   };
 
-  // R8: relaxed hints on transform drills accept afin que / afin de / Après nominalisation
+  // R8: narrowed hints on transform drills specify connector/verb scope & fixed word order
+  const checkHintScope = (pt: GrammarPoint, id: string, label: string, patterns: RegExp[], excludedByHint: string[]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    if (!d || (d.k !== "t" && d.k !== "f" && d.k !== "x")) {
+      reworkGaps.push(`${label}: missing written drill`);
+      return;
+    }
+    for (const pat of patterns) {
+      if (!pat.test(d.h)) reworkGaps.push(`${label}: hint missing scope ${pat} (got: "${d.h}")`);
+    }
+    for (const inp of excludedByHint) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "wrong") reworkGaps.push(`${label}: hint-excluded input unexpectedly graded ${got}: "${inp}"`);
+    }
+  };
+
   expectWritten(
     infPt,
     "infinitif:1fo9m13",
@@ -4051,6 +4071,18 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
       "J'ai laissé un double des clés à ma voisine afin qu'elle puisse arroser les plantes.",
     ],
     ["J'ai laissé un double des clés à ma voisine pour qu'elle peut arroser les plantes."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1fo9m13",
+    "R8 1fo9m13 hint",
+    [/含\s*pour/, /afin/, /不定式还是从句/, /其余词序不变/],
+    [
+      // Excluded by narrowed hint restricting purpose connectors to pour/afin
+      "J'ai laissé un double des clés à ma voisine de façon à ce qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine de sorte qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine de façon qu'elle puisse arroser les plantes.",
+    ],
   );
   expectWritten(
     infPt,
@@ -4062,22 +4094,54 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     ],
     ["J'ai fermé la fenêtre pour ne entendre pas le bruit de la rue."],
   );
+  checkHintScope(
+    infPt,
+    "infinitif:pcb6n9",
+    "R8 pcb6n9 hint",
+    [/含\s*pour/, /afin/, /不定式还是从句/, /其余词序不变/],
+    [
+      // Excluded by narrowed hint restricting purpose connectors to pour/afin
+      "J'ai fermé la fenêtre de façon à ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre de manière à ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre dans le but de ne pas entendre le bruit de la rue.",
+    ],
+  );
   expectWritten(
     infPt,
     "infinitif:1loclfi",
     "R8 1loclfi",
+    ["Après avoir vérifié les chiffres, Hélène a transmis le bilan au comptable."],
+    ["Après vérifier les chiffres, Hélène a transmis le bilan au comptable."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1loclfi",
+    "R8 1loclfi hint",
+    [/保留动词\s*vérifier/, /不改成名词/, /不用\s*que\s*从句/, /其余词序不变/],
     [
-      "Après avoir vérifié les chiffres, Hélène a transmis le bilan au comptable.",
+      // Excluded by narrowed hint requiring verb vérifier (no nominalization)
+      "Après la vérification des chiffres, Hélène a transmis le bilan au comptable.",
       "Après vérification des chiffres, Hélène a transmis le bilan au comptable.",
     ],
-    ["Après vérifier les chiffres, Hélène a transmis le bilan au comptable."],
   );
 
   // R9: cf90qi accepts literary omitted pas (de ne pouvoir)
   expectWritten(infPt, "infinitif:cf90qi", "R9 cf90qi", ["de ne pas pouvoir", "de ne pouvoir"], ["ne pas pouvoir"]);
 
-  // R10: 12aipv5 accepts pour réussir alongside afin de réussir
-  expectWritten(infPt, "infinitif:12aipv5", "R10 12aipv5", ["afin de réussir", "pour réussir"], ["afin réussir"]);
+  // R10: 12aipv5 fixes afin + infinitive réussir in hint, excluding other purpose prepositions
+  expectWritten(infPt, "infinitif:12aipv5", "R10 12aipv5", ["afin de réussir"], ["afin réussir"]);
+  checkHintScope(
+    infPt,
+    "infinitif:12aipv5",
+    "R10 12aipv5 hint",
+    [/保留\s*afin/, /不定式\s*réussir/],
+    [
+      // Excluded by narrowed hint fixing afin + infinitive réussir
+      "en vue de réussir",
+      "dans le but de réussir",
+      "pour réussir",
+    ],
+  );
 
   // R11: job-ad fix drills accept qui + conjugated verb
   expectWritten(ppresPt, "participe-present:1qqlfug", "R11 1qqlfug", ["maîtrisant", "qui maîtrisent"], ["maîtrisantes"]);
@@ -4108,13 +4172,23 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     if (gradeWritten(leveeDrill, "les poster").result !== "wrong") reworkGaps.push("R15 expected wrong for les poster");
   }
 
-  // R16: negative infinitive typing drills accept natural ne plus / ne jamais variants
+  // R16: negative infinitive typing drills fix ne … pas in hint while still accepting ne plus / ne jamais
   expectWritten(
     infPt,
     "infinitif:1o4bs84",
     "R16 1o4bs84",
     ["ne pas la leur transmettre", "ne plus la leur transmettre", "ne jamais la leur transmettre"],
     ["ne pas leur la transmettre", "ne la leur pas transmettre"],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1o4bs84",
+    "R16 1o4bs84 hint",
+    [/用\s*ne\s*…\s*pas\s*否定/],
+    [
+      // Excluded by narrowed hint requiring ne … pas negation
+      "ne plus jamais la leur transmettre",
+    ],
   );
   expectWritten(
     infPt,
@@ -4123,6 +4197,116 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     ["ne pas vous inquiéter", "ne plus vous inquiéter"],
     ["ne pas se inquiéter", "ne vous pas inquiéter"],
   );
+  checkHintScope(
+    infPt,
+    "infinitif:13c4j22",
+    "R16 13c4j22 hint",
+    [/用\s*ne\s*…\s*pas\s*否定/],
+    ["ne plus jamais vous inquiéter"],
+  );
+
+  // R37: infinitif transform drills with time adverbials restrict word order in hint
+  expectWritten(
+    infPt,
+    "infinitif:1wggbmo",
+    "R37 1wggbmo",
+    ["Pauline est ravie que son frère aille mieux aujourd'hui."],
+    ["Pauline est ravie que son frère va mieux aujourd'hui."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1wggbmo",
+    "R37 1wggbmo hint",
+    [/其余词序不变/],
+    ["Pauline est ravie qu'aujourd'hui son frère aille mieux."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1f7dcb5",
+    "R37 1f7dcb5",
+    ["Je préfère ne pas lui envoyer ce message tout de suite."],
+    ["Je préfère ne lui envoyer pas ce message tout de suite."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1f7dcb5",
+    "R37 1f7dcb5 hint",
+    [/其余词序不变/],
+    ["Je préfère ne pas lui envoyer tout de suite ce message."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1qo4jid",
+    "R37 1qo4jid",
+    ["Je suis ravi de collaborer avec votre équipe cette année."],
+    ["Je suis ravi collaborer avec votre équipe cette année."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1qo4jid",
+    "R37 1qo4jid hint",
+    [/其余词序不变/],
+    ["Je suis ravi de collaborer cette année avec votre équipe."],
+  );
+  checkHintScope(infPt, "infinitif:1amly3l", "R37 1amly3l hint", [/其余词序不变/], [
+    "J'espère décrocher la semaine prochaine un entretien.",
+  ]);
+  checkHintScope(infPt, "infinitif:8hmdwq", "R37 8hmdwq hint", [/其余词序不变/], [
+    "Il faut que vous renouveliez avant le quinze mai cette autorisation.",
+  ]);
+
+  // R36: ppres-neg-pronoun-order-error must not say pas / personne both flank auxiliary in compound participle
+  const ppresCov = byFile.get("data/grammar/coverage/participe-present.json") as {
+    items: { id: string; claim: string }[];
+  };
+  const negItem = ppresCov.items.find((x) => x.id === "ppres-neg-pronoun-order-error")!;
+  if (/pas\s*\/\s*personne[^。]*夹在分词或助动词两侧/.test(negItem.claim)) {
+    reworkGaps.push(`R36 ppres-neg-pronoun-order-error still puts personne around auxiliary: ${negItem.claim}`);
+  }
+  const ppresNegRule = ppresPt.rules.find((r) => r.id === "ppres-neg-pronouns")!;
+  if (!/personne.*过去分词后/.test((ppresNegRule.formula ?? []).join(" "))) {
+    reworkGaps.push("R36 ppres-neg-pronouns formula must note personne follows past participle in compound participle");
+  }
+
+  // R26: explicit-agent clitic-placement drill in inf-percep-agent-patient & missing examples across 3c points
+  const infCov = byFile.get("data/grammar/coverage/infinitif.json") as {
+    items: { id: string; drills?: { s: string }[] }[];
+  };
+  const percepItem = infCov.items.find((x) => x.id === "inf-percep-agent-patient")!;
+  const hasExplicitAgentCliticDrill = (percepItem.drills ?? []).some((dr) =>
+    infPt.drills.some(
+      (d) =>
+        d.k === "c" &&
+        d.g === "inf-perception-motion" &&
+        d.s === dr.s &&
+        /le directeur la signer/i.test(d.s) &&
+        d.o.some((o) => /l'ai vu le directeur signer/i.test(o)),
+    ),
+  );
+  if (!hasExplicitAgentCliticDrill) {
+    reworkGaps.push("R26.5 inf-percep-agent-patient missing drill with explicit agent judging infinitive clitic placement");
+  }
+  const infExText = infPt.rules.flatMap((r) => r.ex.map(([fr]) => normCoverageText(fr))).join("\n");
+  for (const [label, pat] of [
+    ["R26.2 croire example", /\bcroit\b/i],
+    ["R26.3 quoique example", /\bquoiqu/i],
+    ["R26.4 interdire example", /\binterdit\b/i],
+    ["R26.7 triste example", /\btriste\b/i],
+    ["R26.7 déçu example", /\bdéçus?\b/i],
+  ] as const) {
+    if (!pat.test(infExText)) reworkGaps.push(`R26 infinitif missing ${label}`);
+  }
+  const psExText = psPt.rules.flatMap((r) => r.ex.map(([fr]) => normCoverageText(fr))).join("\n");
+  for (const [label, pat] of [
+    ["R26.7 mettre example", /\bmit\b|\bmirent\b/i],
+    ["R26.7 recevoir example", /\breçut\b|\breçurent\b/i],
+    ["R26.7 descendre example", /\bdescendit\b|\bdescendirent\b/i],
+    ["R26.7 tenir example", /\btint\b|\btinrent\b/i],
+    ["R26.7 partir example", /\bpartit\b|\bpartirent\b/i],
+    ["R26.7 lire example", /\blut\b|\blurent\b/i],
+  ] as const) {
+    if (!pat.test(psExText)) reworkGaps.push(`R26 passe-simple missing ${label}`);
+  }
 
   // R17: order drills accept alternate natural/literary word orders while rejecting invalid orders
   expectOrder(
