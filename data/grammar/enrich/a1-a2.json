@@ -4970,14 +4970,14 @@
     "place-prep": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "表达「在 / 去」某地与「从某地来」时，介词取决于地名的类别、单复数、阴阳性、首音以及是否带有临时限定成分：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音或嘘音 h 开头的阳性单数国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，并与动词框架及动词固有介词区分开。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外、元音开头阳性国家、产地类别与确指国名的对比、带限定国名与同名地名、岛屿与海外省领地、大区山川城区、法国省名倾向、自带冠词城市及北美州省；细节层补充城市前的 en、dans 与口语 sur。",
+      "intro": "表达「在 / 去」某地与「从某地来」时，介词取决于地名的类别、单复数、阴阳性、首音以及国名前是否带有限定词构成具体限定结构：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音或嘘音 h 开头的阳性单数国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，并与动词框架及动词固有介词区分开。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外、元音开头阳性国家、产地类别与确指国名的对比、带限定国名与同名地名、岛屿与海外省领地、大区山川城区、法国省名倾向、自带冠词城市及北美州省；细节层补充城市前的 en、dans 与口语 sur。",
       "motto": "城市、无冠词岛 à/de，复数 aux/des；元音国 en/d'；阴 en/de 阳 au/du，限定改 dans",
       "decide": [
         "先看动词与结构：是动词本身支配 à / de（penser à la France、parler de l'Italie）或 partir pour（目的地），还是地点介词「在 / 去」与「从……来」？ → 动词固有介词保留国名定冠词；地点表达按下列步骤选介词",
-        "国名或地区带临时修饰语（形容词、后置补语、tout 等）吗？ → 改用 dans + 限定词（dans la France du XIXe siècle、dans tout le Japon）；若是名称本身自带成分（Corée du Sud、Nouvelle-Zélande）仍按常规国名处理",
+        "国名前带有限定词构成具体限定结构（dans la France du XIXe siècle、dans une Italie…、dans tout le Japon）吗？ → 改用 dans + 限定词；若是名称本身自带成分（Corée du Sud、Nouvelle-Zélande）或无冠词的固定形容词搭配（en France métropolitaine / occupée）仍可用 en",
         "是城市还是岛屿 / 城邦？ → 普通城市与无冠词单数岛国（Cuba、Madagascar、Singapour）用 à / de（Haïti 例外，en Haïti 与 à Haïti 皆可且 en 更常用）；自带定冠词城市遇 Le / Les 须缩合（au / du Havre、aux / des Sables-d'Olonne），La 不缩合（à La Rochelle）",
         "是法国大区、省名、山脉还是北美州省？ → 阴性 / 元音大区用 en / de，辅音阳性历史地区常用 dans le / du，复数山脉用 dans les / des；法国省名依当地习惯区分 dans le(s) / en / dans la；北美州省按阴阳、元音与岛屿区分，并承认 au / dans le 等两可形式",
-        "是普通国家或大洲？ → 复数用 aux / des；各大洲及元音开头的单数国家用 en / d'；辅音或嘘音 h 开头的单数国家看阴阳性：多以 -e 结尾为阴性用 en / de（产地省冠词，确指该国整体留 de la），其余及 -e 阳性例外（Mexique、Cambodge 等）用 au / du"
+        "是普通国家或大洲？ → 复数用 aux / des；各大洲及元音开头的单数国家用 en / d'；辅音或嘘音 h 开头的单数国家看阴阳性：多以 -e 结尾为阴性用 en / de（产地类别多省冠词，确指该国整体时常保留 de la，部分固定或并存搭配如 histoire de France 也省冠词），其余及 -e 阳性例外（Mexique、Cambodge 等）用 au / du"
       ],
       "walk": {
         "s": "Ce chef travaille au Havre ; il vient du Mexique et prépare ses plats avec du beurre de Normandie.",
@@ -4997,7 +4997,7 @@
           ],
           [
             "说特产产地时，为什么是 de Normandie，不是 de la Normandie？",
-            "说农产品类别产地时，阴性国家和地区省去冠词 → du beurre de Normandie（确指该地区整体如 le climat de la Normandie 才保留冠词）"
+            "说农产品类别产地时，阴性国家和地区省去冠词 → du beurre de Normandie（确指该地区整体如 le climat de la Normandie 时常保留冠词，部分固定表达也省冠词）"
           ]
         ]
       },
@@ -5220,10 +5220,10 @@
           "tier": "advanced",
           "group": "国名例外、限定与产地",
           "h": "产地修饰 de 与确指该国 de la 的对比",
-          "text": "说明农产品、饮品或特产的产地类别时，阴性国家与阴性大区通常省冠词，用 {p:de} / {p:d'}（les vins de France、du beurre de Bretagne、un vin blanc d'Alsace）；辅音开头的阳性国家与复数国家保留定冠词并缩合，用 {p:du} / {p:des}（le café du Brésil、du poivre du Cambodge、des tulipes des Pays-Bas）。注意区分确指用法：当表示「属于该国 / 该地区整体」的政治、地理、历史或领土属性而非泛指商品类别时，阴性国名与大区须保留定冠词 {p:de la} / {p:de l'}（la capitale de la France、l'histoire de l'Italie、le littoral de la Bretagne）。",
+          "text": "说明农产品、饮品或特产的产地类别时，阴性国家与阴性大区通常省冠词，用 {p:de} / {p:d'}（les vins de France、du beurre de Bretagne、un vin blanc d'Alsace）；辅音开头的阳性国家与复数国家保留定冠词并缩合，用 {p:du} / {p:des}（le café du Brésil、du poivre du Cambodge、des tulipes des Pays-Bas）。注意区分确指倾向：当表示「属于该国 / 该地区整体」的经济、政治、地理或领土属性而非泛指商品类别时，阴性国名与大区常保留定冠词 {p:de la} / {p:de l'}（la capitale de la France、l'économie de l'Espagne、le PIB de la Suisse、le littoral de la Bretagne）；但这属于语义倾向而非铁律，部分固定或习惯搭配仍省冠词或两可并存（如 l'histoire de France / de la France、les villes de France、les régions de France、les rois de France）。",
           "formula": [
             "产地类别修饰：阴性国 / 大区 → {p:de} / {p:d'}（省冠词）；辅音阳性 / 复数国 → {p:du} / {p:des}",
-            "确指该国 / 地区整体：阴性保留定冠词 {p:de la} / {p:de l'}（la capitale de la France、l'histoire de l'Italie）"
+            "确指该国 / 地区整体（倾向）：常保留 {p:de la} / {p:de l'}（l'économie de l'Espagne），但固定 / 并存搭配也省冠词（histoire / villes / régions / roi de France）"
           ],
           "ex": [
             [
@@ -5242,9 +5242,9 @@
               "复数国名保留冠词缩合 → des Pays-Bas"
             ],
             [
-              "On étudie la géographie {p:de} la France et l'histoire {p:de} l'Italie, tout en dégustant des vins {p:de} France.",
-              "大家一边学习法国地理和意大利历史，一边品尝法国葡萄酒。",
-              "确指国家整体用 de la / de l'，商品产地类别用 de"
+              "En cours, on étudie l'économie {p:de} la France et l'histoire {p:de} France, tout en parlant des vins {p:de} France.",
+              "课堂上大家学习法国经济与法国历史，同时也谈到法国葡萄酒。",
+              "确指国家经济常保留 de la France；商品类别及 histoire / régions / villes de France 等习惯搭配省冠词"
             ]
           ]
         },
@@ -5253,10 +5253,10 @@
           "tier": "advanced",
           "group": "国名例外、限定与产地",
           "h": "带限定成分国名与同名地名辨析",
-          "text": "国名带上临时限定成分（形容词、后置补语、指示词或 tout 等）时，不再用 en 或 au，而改用 {p:dans} + 限定词（dans la France du XIXe siècle、dans une Italie en pleine mutation、dans tout le Japon）。注意把临时限定与国名本身自带的固定成分区分开：la Corée du Sud、l'Afrique du Sud、la Nouvelle-Zélande、la République tchèque 是完整国名，仍按常规则用 {p:en}。遇到同名或相近的城市与国家 / 省份时，靠介词区分行政层级：城市用 {p:à}，阳性国或省用 {p:au}（à Luxembourg 卢森堡市 vs au Luxembourg 卢森堡国；à Québec 魁北克市 vs au Québec 魁北克省；à Mexico 墨西哥城 vs au Mexique 墨西哥）。",
+          "text": "当国名前带有限定词（定冠词、不定冠词、指示词或 tout 等）构成具体限定结构时，不再用 en 或 au，而改用 {p:dans} + 限定词（dans la France du XIXe siècle、dans une Italie en pleine mutation、dans tout le Japon）。注意把这类带限定词结构与两类仍用 {p:en} 的情形区分开：一是国名本身自带固定成分（la Corée du Sud、l'Afrique du Sud、la Nouvelle-Zélande、la République tchèque），二是少数无冠词的固定形容词搭配（如 en France métropolitaine、en France occupée）。遇到同名或相近的城市与国家 / 省份时，靠介词区分行政层级：城市用 {p:à}，阳性国或省用 {p:au}（à Luxembourg 卢森堡市 vs au Luxembourg 卢森堡国；à Québec 魁北克市 vs au Québec 魁北克省；à Mexico 墨西哥城 vs au Mexique 墨西哥）。",
           "formula": [
-            "国名 + 临时限定 → {p:dans} + 限定词（dans la France du XIXe siècle、dans tout le Japon）",
-            "名称自带成分（Corée du Sud / Nouvelle-Zélande）→ 仍用 {p:en}",
+            "国名前带限定词的具体结构 → {p:dans} + 限定词（dans la France du XIXe siècle、dans une Italie…、dans tout le Japon）",
+            "名称自带成分（Corée du Sud / Nouvelle-Zélande）与无冠词固定搭配（en France métropolitaine）→ 仍用 {p:en}",
             "同名层级辨析：{p:à} Luxembourg / Québec / Mexico（城）↔ {p:au} Luxembourg / Québec / Mexique（国 / 省）"
           ],
           "ex": [
@@ -5305,7 +5305,7 @@
               "阴性大岛 Corse / Sicile → en；无冠词岛国 Malte → à"
             ],
             [
-              "Son père a travaillé trois ans {p:en} Haïti avant de rentrer {p:d'}Haïti.",
+              "Son père a travaillé trois ans {p:en} Haïti (on rencontre aussi {p:à} Haïti) avant de rentrer {p:d'}Haïti.",
               "他父亲在海地工作了三年，随后从海地回国。",
               "Haïti 可用 en 或 à，en 更常用，来源 d'Haïti"
             ],
@@ -5315,9 +5315,9 @@
               "Martinique 与 Guadeloupe 的 en / à la 均成立，并搭配海外省领地惯用介词"
             ],
             [
-              "Nous louons des vélos {p:sur} l'île de Ré et passons une journée {p:à} l'île d'Oléron.",
-              "我们在雷岛租自行车，并在奥莱龙岛度过一天。",
-              "明写 l'île de 时常用 sur / à / dans l'île de"
+              "Nous louons des vélos {p:sur} l'île de Ré, passons une journée {p:à} l'île d'Oléron et visitons plusieurs villages {p:dans} l'île de Crète.",
+              "我们在雷岛租自行车，在奥莱龙岛度过一天，还游览克里特岛上的几个村庄。",
+              "明写 l'île de 时按视角用 sur / à / dans l'île de"
             ],
             [
               "Ce navire fait escale {p:à la} Barbade, {p:à la} Grenade et {p:à la} Jamaïque.",
@@ -5381,14 +5381,14 @@
               "辅音阳性省用 dans le，复数省用 dans les"
             ],
             [
-              "Cette famille tient un gîte {p:en} Dordogne, non loin des plages {p:en} Vendée.",
-              "这家人经营一家多尔多涅省的民宿，离旺代省的海滩不远。",
+              "Cette famille tient un gîte {p:en} Dordogne, tandis que ses amis louent une maison {p:en} Vendée.",
+              "这家人经营一家多尔多涅省的民宿，而他们的朋友常在旺代省租房子。",
               "Dordogne、Vendée 按习惯用 en"
             ],
             [
-              "Il travaille {p:dans la} Somme, tandis que sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère).",
-              "他在索姆省工作，而她妹妹在伊泽尔省读书。",
-              "Somme 习惯用 dans la，Isère 则 dans l' 与 en 并存，读到能认"
+              "Il travaille {p:dans la} Somme, son frère vit {p:dans l'}Ain et sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère).",
+              "他在索姆省工作，他哥哥住在安省，而她妹妹在伊泽尔省读书。",
+              "Somme 习惯用 dans la，Ain 用 dans l'，Isère 则 dans l' 与 en 并存，读到能认"
             ]
           ]
         },
@@ -5537,7 +5537,7 @@
               "à Cuba / à Madagascar / en Haïti / d'Haïti"
             ],
             [
-              "带临时限定成分的国名",
+              "国名前带限定词的具体结构",
               "{p:dans} + 限定词",
               "{p:de} + 限定词",
               "dans la France du XIXe siècle / dans tout le Japon"
@@ -5650,7 +5650,7 @@
             [
               "河流、海洋与城市街区",
               "{p:sur} / {p:en} / {p:dans le}",
-              "au bord de / de",
+              "{p:des} bords de / {p:de} / {p:du}",
               "sur la Seine、en Méditerranée、dans le Marais"
             ]
           ]
@@ -5857,37 +5857,40 @@
         { "match": "Chaque été, des millions de visiteurs découvrent l'Italie pour son patrimoine.", "g": "pp-country-fem-vowel" },
         { "match": "Mon frère part travailler deux ans au Portugal dès septembre.", "g": "pp-country-masc" },
         { "match": "Cette équipe médicale effectue une mission humanitaire au Honduras.", "g": "pp-country-masc" },
-        { "match": "Cet architecte a conçu un grand musée au Brésil.", "g": "pp-country-masc" },
+        { "match": "Ces grains de café équitable proviennent du Honduras.", "g": "pp-country-masc" },
         { "match": "Les archéologues ont étudié un site maya en Honduras l'été dernier.", "g": "pp-country-masc" },
         { "match": "Beaucoup d'habitants se déplacent quotidiennement à vélo aux Pays-Bas.", "g": "pp-country-plural" },
         { "match": "Nos voisins partent naviguer deux semaines aux Antilles en février.", "g": "pp-country-plural" },
         { "match": "Son oncle a travaillé plusieurs années en Philippines comme ingénieur.", "g": "pp-country-plural" },
         { "match": "Demain matin, toute l'équipe part pour la Grèce afin de tourner un documentaire.", "g": "pp-from-places" },
         { "match": "Cet observatoire astronomique est installé en Arizona, au cœur du désert.", "g": "pp-states-provinces" },
-        { "match": "Depuis son retour, elle pense encore très souvent à la France.", "g": "pp-from-places" },
-        { "match": "Dans ce chapitre, l'historien parle longuement de l'Italie de la Renaissance.", "g": "pp-from-places" },
+        { "match": "Depuis son retour à Tokyo, elle pense encore très souvent à la France.", "g": "pp-from-places" },
+        { "match": "Dans ce chapitre, l'historien traite de l'Italie moderne.", "g": "pp-from-places" },
         { "match": "Ce réalisateur consacre son dernier documentaire à la Grèce antique.", "g": "pp-from-places" },
         { "match": "Ce biologiste marin étudie les récifs coralliens au Belize.", "g": "pp-masc-e-exceptions" },
         { "match": "Ce violoniste donne trois concerts en Israël au mois de mai.", "g": "pp-vowel-masc-countries" },
         { "match": "Ce colis postal vient d'Israël et a mis cinq jours à arriver.", "g": "pp-vowel-masc-countries" },
-        { "match": "Ce manuel présente la géographie et les cantons de la Suisse.", "g": "pp-origin-products" },
+        { "match": "Ce rapport compare le PIB et la politique monétaire de la Suisse à ceux de l'Union européenne.", "g": "pp-origin-products" },
         { "match": "Le rapport analyse l'évolution récente de l'économie de l'Espagne.", "g": "pp-origin-products" },
         { "match": "Ce photographe documente depuis dix ans le littoral de la Bretagne.", "g": "pp-origin-products" },
         { "match": "L'intrigue de ce roman se déroule dans la France du XIXe siècle.", "g": "pp-modified-homonyms" },
         { "match": "Ce film d'animation a connu un succès immense dans tout le Japon.", "g": "pp-modified-homonyms" },
         { "match": "Cette botaniste travaille en Afrique du Sud depuis cinq ans.", "g": "pp-modified-homonyms" },
-        { "match": "Ce train part de Metz et arrive à la gare centrale, en plein centre-ville, à Luxembourg.", "g": "pp-modified-homonyms" },
+        { "match": "Au Luxembourg, les prix de l'immobilier sont nettement plus élevés à Luxembourg que dans le reste du pays.", "g": "pp-modified-homonyms" },
         { "match": "Le taux de TVA est plus bas dans ce petit pays frontalier, au Luxembourg.", "g": "pp-modified-homonyms" },
-        { "match": "Nous visitons le quartier historique de la capitale provinciale à Québec.", "g": "pp-modified-homonyms" },
+        { "match": "Au Québec, l'Assemblée nationale siège à Québec, et non à Montréal.", "g": "pp-modified-homonyms" },
         { "match": "Cette architecte dirige un grand chantier dans la capitale mexicaine, à Mexico.", "g": "pp-modified-homonyms" },
         { "match": "Ce documentaire suit de jeunes musiciens en une Italie en pleine transformation.", "g": "pp-modified-homonyms" },
         { "match": "Chaque automne, nos amis louent un voilier en Corse pour explorer les calanques.", "g": "pp-islands" },
         { "match": "Cette association construit des écoles primaires en Haïti depuis dix ans.", "g": "pp-islands" },
+        { "match": "Durant son enfance, son grand-père a vécu plusieurs années à Haïti.", "g": "pp-islands" },
         { "match": "Ces peintures naïves très colorées proviennent d'Haïti.", "g": "pp-islands" },
         { "match": "Sa cousine enseigne les mathématiques dans un lycée en Martinique.", "g": "pp-islands" },
         { "match": "Pendant les vacances de février, mes grands-parents séjournent à la Martinique.", "g": "pp-islands" },
         { "match": "Ce géologue étudie le volcan du Piton de la Fournaise à La Réunion.", "g": "pp-islands" },
         { "match": "Nous avons fait le tour des marais salants à vélo sur l'île de Ré.", "g": "pp-islands" },
+        { "match": "Chaque été, nos cousins prennent le bac pour passer une semaine à l'île d'Oléron.", "g": "pp-islands" },
+        { "match": "Des archéologues fouillent un ancien palais dans l'île de Crète.", "g": "pp-islands" },
         { "match": "Ce voilier fait escale dans le port de Bridgetown, à la Barbade.", "g": "pp-islands" },
         { "match": "Les touristes embarquent pour une croisière d'une heure sur la Seine.", "g": "pp-regions-mountains" },
         { "match": "Ce biologiste observe les dauphins qui vivent en Méditerranée.", "g": "pp-regions-mountains" },
@@ -5895,6 +5898,8 @@
         { "match": "Mes beaux-parents possèdent une maison de campagne dans le Var.", "g": "pp-departements" },
         { "match": "Le festival de musique a lieu cet été dans les Bouches-du-Rhône.", "g": "pp-departements" },
         { "match": "Nous visitons plusieurs grottes préhistoriques en Dordogne cet été.", "g": "pp-departements" },
+        { "match": "Pendant les vacances, nous visitons la baie et plusieurs villages dans la Somme.", "g": "pp-departements" },
+        { "match": "Mon oncle tient une petite ferme biologique dans l'Ain, près de Lyon.", "g": "pp-departements" },
         { "match": "Mon cousin travaille comme ingénieur dans l'Isère, près de Grenoble.", "g": "pp-departements" },
         { "match": "Tous les quatre ans, le Vendée Globe part des Sables-d'Olonne et revient aux Sables-d'Olonne.", "g": "pp-article-cities" },
         { "match": "Le ferry en provenance du Rochelle accoste dans dix minutes.", "g": "pp-article-cities" },
@@ -5902,16 +5907,18 @@
         { "match": "L'université de Toronto se situe en Ontario.", "g": "pp-states-provinces" },
         { "match": "L'hiver est long et enneigé dans cette province francophone, au Québec.", "g": "pp-states-provinces" },
         { "match": "Cet astronome travaille dans un observatoire situé dans le Texas.", "g": "pp-states-provinces" },
+        { "match": "Ce laboratoire d'énergie solaire mène ses essais au Texas.", "g": "pp-states-provinces" },
         { "match": "Des glaciologues mènent une expédition scientifique dans les Territoires du Nord-Ouest.", "g": "pp-states-provinces" },
+        { "match": "En hiver, les aurores boréales illuminent souvent le ciel aux Territoires du Nord-Ouest.", "g": "pp-states-provinces" },
+        { "match": "Des géologues étudient les canyons arides dans l'Arizona depuis le printemps.", "g": "pp-states-provinces" },
         { "match": "Elle habite une petite ville rurale située dans l'État de New York, loin de Manhattan.", "g": "pp-states-provinces" },
         { "match": "Ce botaniste étudie la flore volcanique à Hawaï.", "g": "pp-states-provinces" },
         { "match": "Charlottetown est la capitale provinciale située en l'Île-du-Prince-Édouard.", "g": "pp-states-provinces" },
-        { "match": "Ma sœur rêve de visiter les parcs nationaux au Californie l'été prochain.", "g": "pp-states-provinces" },
+        { "match": "Ma sœur rêve de partir travailler un an au Californie l'été prochain.", "g": "pp-states-provinces" },
         { "match": "Nos amis passent les vacances de Noël en Floride.", "g": "pp-states-provinces" },
         { "match": "Chaque été, des centaines de troupes jouent en Avignon pendant le festival.", "g": "pp-city-register-detail" },
         { "match": "La nuit, les bus de nuit circulent dans Paris et en proche banlieue.", "g": "pp-city-register-detail" },
-        { "match": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon.", "g": "pp-city-register-detail" },
-        { "match": "Dans un échange informel, cet ingénieur explique qu'il travaille actuellement sur Lyon.", "g": "pp-city-register-detail" }
+        { "match": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon.", "g": "pp-city-register-detail" }
       ]
     },
     "partitif": {

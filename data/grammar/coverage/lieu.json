@@ -68,11 +68,11 @@
       "kind": "condition",
       "strength": "must",
       "rule": "lieu-dans-sur-a",
-      "claim": "sur 用于表面与开阔平面（sur la place、sur une chaise）、竖直面与顶面（sur le mur、sur le toit）、平面图像与屏幕（sur la photo、sur l'écran）及较开阔道路（sur le boulevard / la route / l'autoroute / le chemin）。",
+      "claim": "sur 用于表面与开阔平面（sur la place、sur une chaise）、竖直面与顶面（sur le mur、sur le toit）、平面图像与屏幕（sur la photo、sur l'écran；屏幕亦与 à l'écran 并存）及较开阔道路（sur le boulevard / la route / l'autoroute / le chemin）。",
       "cue": "竖直面与顶面（sur le mur、sur le toit）",
       "examples": [
         "Le tableau est accroché {p:sur} le mur, la neige fond {p:sur} le toit et son bureau est {p:au} troisième étage.",
-        "On te reconnaît {p:sur} la photo, le trajet s'affiche {p:sur} l'écran et des travaux ralentissent la circulation {p:sur} le boulevard."
+        "On te reconnaît {p:sur} la photo, le trajet s'affiche {p:sur} l'écran (ou {p:à} l'écran) et des travaux ralentissent la circulation {p:sur} le boulevard."
       ],
       "drills": [
         { "s": "Il y a un marché sur la place du village." },
@@ -80,7 +80,8 @@
         { "s": "Un vieux portrait de famille est accroché sur le mur du salon." },
         { "s": "Après la tempête, deux tuiles ont glissé sur le toit de la grange." },
         { "s": "Des travaux ralentissent la circulation sur le boulevard Voltaire depuis lundi." },
-        { "s": "La date du rendez-vous s'affiche clairement sur l'écran du guichet." }
+        { "s": "La date du rendez-vous s'affiche clairement sur l'écran du guichet." },
+        { "s": "Tout le monde sourit sur cette vieille photo de classe prise en 1998." }
       ],
       "refs": [
         {
@@ -177,6 +178,7 @@
         "Mes collègues déjeunent {p:en} ville et les élèves restent {p:en} classe jusqu'à seize heures."
       ],
       "drills": [
+        { "s": "À huit heures précises, les élèves arrivent à l'école primaire avec leur cartable." },
         { "s": "Les élèves restent en classe jusqu'à la sonnerie de seize heures." },
         { "s": "En plein été, la climatisation fonctionne très bien dans cette bibliothèque municipale." }
       ],
@@ -210,14 +212,18 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "lieu-place-a-dans-en",
-      "claim": "海、山、沙滩成对搭配：à la mer（海边度假）vs en mer（海上航行）vs dans la mer（海水里）；à la / en montagne；à la plage vs sur la plage（沙滩表面）。",
-      "cue": "{p:à} la mer（去海边度假）vs {p:en} mer（在海上航行）",
+      "claim": "海、山、沙滩成对搭配：à la mer（海边度假）vs en mer（海上航行，书面亦见 sur mer）vs dans la mer（海水里）；à la / en montagne；à la plage vs sur la plage（沙滩表面）。",
+      "cue": "{p:à} la mer（去海边度假）vs {p:en} mer（海上航行",
       "examples": [
-        "En août, nous partons {p:à} la mer : les enfants nagent {p:dans} la mer, un voilier navigue {p:en} mer et nos voisins s'allongent {p:sur} la plage."
+        "En août, nous partons {p:à} la mer : les enfants nagent {p:dans} la mer, un voilier navigue {p:en} mer et nos voisins s'allongent {p:sur} la plage.",
+        "Cet été, mes cousins partent {p:à} la plage dès le matin, tandis que mon frère préfère la randonnée {p:en} montagne."
       ],
       "drills": [
+        { "s": "Cet été, mes parents partent deux semaines à la mer pour se reposer." },
         { "s": "Après trois jours de navigation en mer, l'équipage aperçoit enfin la côte." },
         { "s": "Malgré les vagues, les nageurs plongent courageusement dans la mer." },
+        { "s": "Avant de partir randonner en montagne, vérifiez bien la météo et prenez une carte." },
+        { "s": "Quand il fait chaud, les habitants descendent à la plage dès la fin de l'après-midi." },
         { "s": "Les serviettes sèchent tranquillement sur la plage, tout près des dunes." },
         { "s": "Chaque hiver, cette famille passe deux semaines à la montagne pour skier." }
       ],
@@ -231,8 +237,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "lieu-place-a-dans-en",
-      "claim": "自然与处所高频固定搭配：au soleil（阳光下）、à l'ombre（阴凉处）、sous la pluie（雨中）、à l'étranger（国外）、à la campagne（乡下）。",
-      "cue": "{p:au} soleil（在阳光下）、{p:à} l'ombre（在阴凉处）",
+      "claim": "自然与处所高频搭配：au soleil（阳光下，亦见 sous le soleil）、à l'ombre（阴凉处，实际阴影中也见 dans l'ombre）、sous la pluie（雨中）、à l'étranger（国外）、à la campagne（乡下）。",
+      "cue": "{p:au} soleil（在阳光下",
       "examples": [
         "En été, on préfère lire {p:à} l'ombre plutôt qu'{p:au} soleil, marcher {p:en} montagne ou voyager {p:à} l'étranger ; aujourd'hui, nous rentrons {p:sous} la pluie."
       ],
@@ -252,8 +258,8 @@
       "kind": "error",
       "strength": "must",
       "rule": "lieu-place-a-dans-en",
-      "claim": "按「在阳光里」直译写成 *dans le soleil 而不是 au soleil 是错误的。",
-      "cue": "表示「在阳光下」固定用 au soleil",
+      "claim": "按「在阳光里」直译写成 *dans le soleil 而不是 au soleil（或 sous le soleil）是错误的。",
+      "cue": "表示「在阳光下」日常常用 au soleil",
       "wrong": [
         "Pendant ses vacances, elle lit un livre dans le soleil."
       ],
@@ -338,10 +344,14 @@
       "claim": "骑乘类交通工具传统推荐 à（à vélo、à moto、à cheval），当代亦广泛使用 en vélo / en moto；船类按视角并存 en bateau、dans le bateau 与 sur le bateau。",
       "cue": "骑乘类交通工具传统推荐用 {p:à}",
       "examples": [
-        "Mon voisin va au travail {p:à} vélo (ou {p:en} vélo) ; cet été, nous traversons la baie {p:en} bateau et dînons {p:sur} le bateau."
+        "Mon voisin va au travail {p:à} vélo (ou {p:en} vélo) ; cet été, nous traversons la baie {p:en} bateau et dînons {p:sur} le bateau.",
+        "En ville, certains livreurs se déplacent {p:en} vélo ou {p:en} moto ; pendant l'orage, les passagers s'abritent {p:dans} le bateau."
       ],
       "drills": [
         { "s": "Chaque matin, Romain va au bureau à vélo quand il ne pleut pas." },
+        { "s": "Pour éviter les bouchons, mon cousin se rend au bureau en moto chaque matin." },
+        { "s": "Pour rejoindre cette petite île sans pont, les habitants voyagent en bateau." },
+        { "s": "Quand la pluie redouble, les passagers se réfugient à l'abri dans le bateau." },
         { "s": "Cet été, nous traversons la baie en bateau et nous dînons sur le bateau au coucher du soleil." }
       ],
       "refs": [
@@ -360,6 +370,7 @@
         "Ce journaliste publie un essai {p:sur} le train à grande vitesse, tandis que la neige s'accumule {p:sur} le toit du wagon."
       ],
       "drills": [
+        { "s": "Après la tempête de neige, une épaisse couche blanche s'est accumulée sur le toit du wagon." },
         { "s": "Cette historienne a publié une étude passionnante sur le train à vapeur au XIXe siècle." }
       ],
       "refs": [
@@ -566,11 +577,13 @@
       "claim": "区分地点副词 ailleurs（在 / 去别处）与 d'ailleurs（作连接副词意为「此外、顺便一提」，作处所义表示来源「从别处」）。",
       "cue": "区分地点副词 {a:ailleurs}（在 / 去别处）",
       "examples": [
-        "Ce parc est trop bruyant, allons {a:ailleurs} ; {k:d'ailleurs}, il va bientôt fermer."
+        "Ce parc est trop bruyant, allons {a:ailleurs} ; {k:d'ailleurs}, il va bientôt fermer.",
+        "Ces artisans viennent {a:d'ailleurs} et apportent un savoir-faire original."
       ],
       "drills": [
         { "s": "Ce quartier est devenu trop cher : nous cherchons un logement ailleurs ; d'ailleurs, mon bureau déménage bientôt." },
-        { "s": "Cette bibliothèque est très calme ; d'ailleurs, elle reste ouverte jusqu'à vingt-deux heures." }
+        { "s": "Cette bibliothèque est très calme ; d'ailleurs, elle reste ouverte jusqu'à vingt-deux heures." },
+        { "s": "Ces chercheurs viennent d'ailleurs pour comparer leurs méthodes avec les nôtres." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "ailleurs 与 d'ailleurs 的词义与句法区分", "status": "unchecked" }
@@ -641,8 +654,8 @@
         "L'arbre {p:sous} {c:lequel} nous pique-niquons est vieux, et le banc {p:derrière} {c:lequel} joue le chien est neuf."
       ],
       "drills": [
-        { "s": "La table sous laquelle le chat s'est caché est couverte d'une longue nappe." },
-        { "s": "La vitrine devant laquelle s'arrêtent les passants expose des maquettes anciennes." }
+        { "s": "La péniche glisse sous un vieux pont : le pont sous lequel elle passe date du XVIIIe siècle." },
+        { "s": "Les passants s'arrêtent devant une ancienne vitrine : la vitrine devant laquelle ils s'attardent expose des maquettes." }
       ],
       "cross": {
         "topic": "spatial-prep-lequel",
@@ -773,7 +786,6 @@
       "drills": [
         { "s": "Bruxelles se trouve au nord de Paris, de l'autre côté de la frontière belge." },
         { "s": "Lille est une grande ville universitaire située dans le nord de la France." },
-        { "s": "Marseille se situe au sud de Lyon, sur la côte méditerranéenne." },
         { "s": "L'Espagne est un pays voisin situé dans le sud de la France." }
       ],
       "refs": [
@@ -808,7 +820,7 @@
       "claim": "表示空间起止区间用 de … à …，明确起点用 à partir de（遇 le / les 缩合为 du / des）。",
       "cue": "表示起止区间用 {p:de} … {p:à} …",
       "examples": [
-        "Le sentier part {p:à partir du} lac et continue {p:jusqu'aux} plages du sud.",
+        "Le sentier est balisé {p:à partir du} lac et continue {p:jusqu'aux} plages du sud.",
         "Ce train direct va {p:de} Paris {p:à} Marseille en passant {p:par} Lyon."
       ],
       "drills": [
@@ -828,7 +840,7 @@
       "claim": "表示终点「直到……」用 jusqu'à，遇阳性单数和复数定冠词必须缩合为 jusqu'au / jusqu'aux 且 jusque 省音。",
       "cue": "表示终点「直到……」用 {p:jusqu'à}，遇 le / les 缩合为",
       "examples": [
-        "Le sentier part {p:à partir du} lac et continue {p:jusqu'aux} plages du sud."
+        "Le sentier est balisé {p:à partir du} lac et continue {p:jusqu'aux} plages du sud."
       ],
       "drills": [
         { "s": "Pour aller à la gare, continuez tout droit jusqu'au feu." },
@@ -880,8 +892,7 @@
       ],
       "drills": [
         { "s": "Le sentier passe à travers la forêt." },
-        { "s": "On entend les voix des voisins à travers la cloison très fine." },
-        { "s": "La lumière du matin entre doucement à travers les rideaux." }
+        { "s": "On entend les voix des voisins à travers la cloison très fine." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à travers 后不加 de", "status": "unchecked" }
@@ -1026,7 +1037,8 @@
         "{p:Chez} Balzac, la description des lieux compte beaucoup, et ce goût se retrouve {p:chez} de nombreux lecteurs."
       ],
       "drills": [
-        { "s": "Chez Victor Hugo, les thèmes sociaux occupent une place centrale." }
+        { "s": "Chez Victor Hugo, les thèmes sociaux occupent une place centrale." },
+        { "s": "Selon cette enquête, le temps passé sur écran augmente fortement chez les adolescents." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "chez 的作品与群体引申义", "status": "unchecked" }
@@ -1196,17 +1208,21 @@
       "kind": "condition",
       "strength": "recognize",
       "rule": "lieu-adv-compounds-detail",
-      "claim": "là- 系列（là-dedans / là-dessus / là-dessous / là-haut）与书面 ci- 系列（ci-dessus / ci-dessous / ci-joint）均为复合地点副词，读到能认。",
+      "claim": "复合地点副词 là-dedans / là-dessus 与书面 ci-dessous 单独使用不接名词；公文 ci-joint 位于名词后作形容词须配合（les pièces ci-jointes），置于句首或无冠词名词前作副词不变，均读到能认。",
       "cue": "第一类是以 {a:là-} 与书面 {a:ci-} 构成的复合地点副词",
       "examples": [
-        "Ne laisse pas tes clés {a:là-dedans} ; tu trouveras l'adresse exacte {a:ci-dessous}."
+        "Ne laisse pas tes clés {a:là-dedans} ; tu trouveras l'adresse exacte {a:ci-dessous}.",
+        "Pose ce paquet {a:là-dessus} et glisse les cartons {a:là-dessous} ; on entend du bruit {a:là-haut}, comme indiqué {a:ci-dessus}.",
+        "Veuillez consulter les pièces {a:ci-jointes} ; {a:ci-joint} copie du contrat signé."
       ],
       "drills": [
         { "s": "Tu trouveras la liste complète des pièces à fournir dans le tableau ci-dessous." },
-        { "s": "Ne pose pas ta tasse là-dessus, la peinture du meuble n'est pas encore sèche." }
+        { "s": "Range d'abord tes outils dans cette caisse, ils seront à l'abri là-dedans." },
+        { "s": "Ne pose pas ta tasse là-dessus, la peinture du meuble n'est pas encore sèche." },
+        { "s": "Veuillez trouver les pièces ci-jointes ; ci-joint copie de votre attestation d'inscription." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合副词 là- / ci- 系列", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合副词 là- / ci- 系列与公文 ci-joint 的形容词 / 副词用法", "status": "unchecked" }
       ],
       "from": ["O-L06"]
     },
@@ -1215,18 +1231,20 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "lieu-adv-compounds-detail",
-      "claim": "介词与 dessus / dessous / dedans / dehors 构成的复合介词或书面副词（par-dessus、par-dessous、de dessus / de dessous、au-dedans / au-dehors），读到能认。",
+      "claim": "介词与 dessus / dessous / dedans 组合构成的复合介词（par-dessus、par-dessous、de dessous + 名词）与书面副词 au-dedans，读到能认。",
       "cue": "第二类是介词与 dessus / dessous",
       "examples": [
         "Le chat saute {p:par-dessus} le muret et un courant d'air passe {p:par-dessous} la porte.",
-        "Le technicien retire la poussière {p:de dessous} l'armoire, et le calme règne {a:au-dedans}."
+        "Le technicien retire la poussière {p:de dessus} l'étagère et {p:de dessous} l'armoire ; le calme règne {a:au-dedans} comme {a:au-dehors}."
       ],
       "drills": [
         { "s": "Le ballon est passé par-dessus la haie et a atterri dans le jardin du voisin." },
-        { "s": "En hiver, un filet d'air froid passe par-dessous la porte d'entrée." }
+        { "s": "En hiver, un filet d'air froid passe par-dessous la porte d'entrée." },
+        { "s": "Il a retiré une vieille boîte de dessous l'armoire du couloir." },
+        { "s": "La façade paraît austère, mais l'édifice est richement décoré au-dedans." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "par-dessus / de dessous / au-dedans 等复合形式", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "par-dessus / par-dessous / de dessous / au-dedans 等复合形式", "status": "unchecked" }
       ],
       "from": ["O-L07"]
     }

@@ -160,8 +160,7 @@
       "drills": [
         { "s": "Mon cousin fait ses études au Royaume-Uni." },
         { "s": "Cette journaliste a vécu cinq ans en Royaume-Uni." },
-        { "s": "Mon frère part travailler deux ans au Portugal dès septembre." },
-        { "s": "Cet architecte a conçu un grand musée au Brésil." }
+        { "s": "Mon frère part travailler deux ans au Portugal dès septembre." }
       ],
       "cross": {
         "topic": "country-prepositions",
@@ -187,6 +186,7 @@
       ],
       "drills": [
         { "s": "Cette équipe médicale effectue une mission humanitaire au Honduras." },
+        { "s": "Ces grains de café équitable proviennent du Honduras." },
         { "s": "Les archéologues ont étudié un site maya en Honduras l'été dernier." }
       ],
       "refs": [
@@ -272,8 +272,8 @@
         "Nous parlons souvent {p:de} la Grèce et elle s'intéresse beaucoup {p:à} l'Italie."
       ],
       "drills": [
-        { "s": "Depuis son retour, elle pense encore très souvent à la France." },
-        { "s": "Dans ce chapitre, l'historien parle longuement de l'Italie de la Renaissance." },
+        { "s": "Depuis son retour à Tokyo, elle pense encore très souvent à la France." },
+        { "s": "Dans ce chapitre, l'historien traite de l'Italie moderne." },
         { "s": "Ce réalisateur consacre son dernier documentaire à la Grèce antique." }
       ],
       "refs": [
@@ -435,18 +435,18 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "pp-origin-products",
-      "claim": "确指该国或地区整体的政治、地理、历史或领土属性时，阴性国名与大区须保留定冠词 de la / de l'（la capitale de la France、l'économie de l'Espagne、le littoral de la Bretagne）。",
-      "cue": "注意区分确指用法",
+      "claim": "确指倾向：表示该国或地区整体的经济、政治、地理或领土属性时，阴性国名与大区常保留定冠词 de la / de l'（l'économie de l'Espagne、le PIB de la Suisse、le littoral de la Bretagne），同时须承认 histoire / villes / régions / roi de France 等无冠词固定或并存搭配。",
+      "cue": "注意区分确指倾向",
       "examples": [
-        "On étudie la géographie {p:de} la France et l'histoire {p:de} l'Italie, tout en dégustant des vins {p:de} France."
+        "En cours, on étudie l'économie {p:de} la France et l'histoire {p:de} France, tout en parlant des vins {p:de} France."
       ],
       "drills": [
-        { "s": "Ce manuel présente la géographie et les cantons de la Suisse." },
+        { "s": "Ce rapport compare le PIB et la politique monétaire de la Suisse à ceux de l'Union européenne." },
         { "s": "Le rapport analyse l'évolution récente de l'économie de l'Espagne." },
         { "s": "Ce photographe documente depuis dix ans le littoral de la Bretagne." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 阴性国名类别修饰与 de la + 阴性国名确指对比", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 阴性国名类别 / 固定搭配与 de la + 阴性国名确指倾向对比", "status": "unchecked" }
       ],
       "from": ["F-P08", "A-P03"]
     },
@@ -455,8 +455,8 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "pp-modified-homonyms",
-      "claim": "国名带形容词、后置补语、不定冠词或 tout 等临时限定成分时，阻断 en / au，改用 dans + 限定词（dans la France du XIXe siècle、dans tout le Japon）。",
-      "cue": "国名带上临时限定成分",
+      "claim": "国名前带有限定词构成具体限定结构（dans la France du XIXe siècle、dans une Italie…、dans tout le Japon）时阻断 en / au，改用 dans + 限定词（无冠词的固定形容词搭配如 en France occupée / métropolitaine 不在此列）。",
+      "cue": "当国名前带有限定词",
       "examples": [
         "Ce roman se déroule {p:dans} la France du XIXe siècle, puis {p:dans} une Italie en pleine renaissance."
       ],
@@ -476,7 +476,7 @@
       "strength": "must",
       "rule": "pp-modified-homonyms",
       "claim": "区分临时限定与国名自带固定成分：Afrique du Sud、Corée du Sud、Nouvelle-Zélande、République tchèque 为完整国名，仍按常规用 en。",
-      "cue": "注意把临时限定与国名本身自带的固定成分区分开",
+      "cue": "注意把这类带限定词结构与两类仍用 {p:en} 的情形区分开",
       "examples": [
         "Sa cousine vit {p:en} Afrique du Sud et son frère travaille {p:en} Nouvelle-Zélande."
       ],
@@ -500,9 +500,9 @@
         "Elle étudie {p:à} Québec, capitale provinciale située {p:au} Québec ; son ami vit {p:à} Mexico, {p:au} Mexique."
       ],
       "drills": [
-        { "s": "Ce train part de Metz et arrive à la gare centrale, en plein centre-ville, à Luxembourg." },
+        { "s": "Au Luxembourg, les prix de l'immobilier sont nettement plus élevés à Luxembourg que dans le reste du pays." },
         { "s": "Le taux de TVA est plus bas dans ce petit pays frontalier, au Luxembourg." },
-        { "s": "Nous visitons le quartier historique de la capitale provinciale à Québec." },
+        { "s": "Au Québec, l'Assemblée nationale siège à Québec, et non à Montréal." },
         { "s": "Cette architecte dirige un grand chantier dans la capitale mexicaine, à Mexico." }
       ],
       "refs": [
@@ -595,10 +595,11 @@
       "claim": "无冠词岛国 Haïti 为重要例外：en Haïti 与 à Haïti 均成立，当代推荐更常用的 en Haïti，来源用 d'Haïti。",
       "cue": "当代推荐用更常见的 {p:en} Haïti，来源用 {p:d'}Haïti",
       "examples": [
-        "Son père a travaillé trois ans {p:en} Haïti avant de rentrer {p:d'}Haïti."
+        "Son père a travaillé trois ans {p:en} Haïti (on rencontre aussi {p:à} Haïti) avant de rentrer {p:d'}Haïti."
       ],
       "drills": [
         { "s": "Cette association construit des écoles primaires en Haïti depuis dix ans." },
+        { "s": "Durant son enfance, son grand-père a vécu plusieurs années à Haïti." },
         { "s": "Ces peintures naïves très colorées proviennent d'Haïti." }
       ],
       "refs": [
@@ -643,13 +644,15 @@
       "kind": "condition",
       "strength": "must",
       "rule": "pp-islands",
-      "claim": "明确写出 l'île de … 时，按视角用 à / sur / dans l'île de …（sur l'île de Ré、à l'île d'Oléron）。",
+      "claim": "明确写出 l'île de … 时，按视角用 à / sur / dans l'île de …（sur l'île de Ré、à l'île d'Oléron、dans l'île de Crète）。",
       "cue": "明确写出 l'île de 时按视角用",
       "examples": [
-        "Nous louons des vélos {p:sur} l'île de Ré et passons une journée {p:à} l'île d'Oléron."
+        "Nous louons des vélos {p:sur} l'île de Ré, passons une journée {p:à} l'île d'Oléron et visitons plusieurs villages {p:dans} l'île de Crète."
       ],
       "drills": [
-        { "s": "Nous avons fait le tour des marais salants à vélo sur l'île de Ré." }
+        { "s": "Nous avons fait le tour des marais salants à vélo sur l'île de Ré." },
+        { "s": "Chaque été, nos cousins prennent le bac pour passer une semaine à l'île d'Oléron." },
+        { "s": "Des archéologues fouillent un ancien palais dans l'île de Crète." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à / sur / dans l'île de 搭配", "status": "unchecked" }
@@ -779,11 +782,13 @@
       "claim": "法国阴性与元音开头省名按当地习惯分化：部分习惯用 en（en Dordogne / en Vendée），部分用 dans la / dans l'（dans la Somme / dans l'Ain），Isère 等则两可，读到能认。",
       "cue": "阴性省名和元音开头省名则按当地习惯分化",
       "examples": [
-        "Cette famille tient un gîte {p:en} Dordogne, non loin des plages {p:en} Vendée.",
-        "Il travaille {p:dans la} Somme, tandis que sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère)."
+        "Cette famille tient un gîte {p:en} Dordogne, tandis que ses amis louent une maison {p:en} Vendée.",
+        "Il travaille {p:dans la} Somme, son frère vit {p:dans l'}Ain et sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère)."
       ],
       "drills": [
         { "s": "Nous visitons plusieurs grottes préhistoriques en Dordogne cet été." },
+        { "s": "Pendant les vacances, nous visitons la baie et plusieurs villages dans la Somme." },
+        { "s": "Mon oncle tient une petite ferme biologique dans l'Ain, près de Lyon." },
         { "s": "Mon cousin travaille comme ingénieur dans l'Isère, près de Grenoble." }
       ],
       "refs": [
@@ -848,13 +853,15 @@
       "claim": "北美阴性州省与元音开头的加拿大省用 en（en Californie、en Floride、en Ontario）；元音开头阳性美国州常用 en，亦多认可 dans l'。",
       "cue": "阴性州省与元音开头省用 {p:en}",
       "examples": [
-        "Elle a étudié un an {p:au} Québec et un semestre {p:en} Ontario avant de partir {p:en} Californie."
+        "Elle a étudié un an {p:au} Québec et un semestre {p:en} Ontario avant de partir {p:en} Californie.",
+        "Son oncle travaille {p:au} Texas (ou {p:dans le} Texas) et passe ses vacances {p:en} Arizona (ou {p:dans l'}Arizona)."
       ],
       "drills": [
         { "s": "Cette chercheuse effectue un postdoctorat à Stanford, en Californie." },
         { "s": "L'université de Toronto se situe en Ontario." },
         { "s": "Cet observatoire astronomique est installé en Arizona, au cœur du désert." },
-        { "s": "Ma sœur rêve de visiter les parcs nationaux au Californie l'été prochain." },
+        { "s": "Des géologues étudient les canyons arides dans l'Arizona depuis le printemps." },
+        { "s": "Ma sœur rêve de partir travailler un an au Californie l'été prochain." },
         { "s": "Nos amis passent les vacances de Noël en Floride." }
       ],
       "refs": [
@@ -889,7 +896,9 @@
       "drills": [
         { "s": "L'hiver est long et enneigé dans cette province francophone, au Québec." },
         { "s": "Cet astronome travaille dans un observatoire situé dans le Texas." },
-        { "s": "Des glaciologues mènent une expédition scientifique dans les Territoires du Nord-Ouest." }
+        { "s": "Ce laboratoire d'énergie solaire mène ses essais au Texas." },
+        { "s": "Des glaciologues mènent une expédition scientifique dans les Territoires du Nord-Ouest." },
+        { "s": "En hiver, les aurores boréales illuminent souvent le ciel aux Territoires du Nord-Ouest." }
       ],
       "refs": [
         {
@@ -1005,8 +1014,7 @@
         "En français parlé, on entend souvent « Je monte {p:sur} Paris demain » ou « Je travaille {p:sur} Lyon »."
       ],
       "drills": [
-        { "s": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon." },
-        { "s": "Dans un échange informel, cet ingénieur explique qu'il travaille actuellement sur Lyon." }
+        { "s": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语 sur + 城市名", "status": "unchecked" }

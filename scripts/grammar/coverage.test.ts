@@ -3742,7 +3742,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     drills: Record<string, { k?: string; s?: string; x?: unknown[]; e?: unknown; r?: string[] }[]>;
   };
   const totalNew = (newDrillsFile.drills.lieu?.length ?? 0) + (newDrillsFile.drills["place-prep"]?.length ?? 0);
-  assert.ok(totalNew >= 80 && totalNew <= 130, `8b new drills ${totalNew} outside 80-130`);
+  assert.ok(totalNew >= 80 && totalNew <= 150, `8b new drills ${totalNew} outside 80-150`);
 
   for (const id of BATCH_8B) {
     const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract8b;
@@ -3846,6 +3846,55 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
   }
 
   // 5. Context-aware scan across ALL drills of lieu & place-prep for Section 4 legal variants
+  // Full-sentence + blank-boundary joint matcher: catches both full-phrase (`{à la Martinique}`)
+  // and split-blank (`{à la} Martinique`, `{sur} la rue`, `{dans le} Texas`, `{de la} Provence`) marks
+  // without false-matching when the error blank is elsewhere in the sentence.
+  const errorTargetsPhrase = (s: string, b: [number, number], phraseRe: RegExp): boolean => {
+    const span = s.slice(b[0], b[1]).trim();
+    if (!span) return false;
+    const m = phraseRe.exec(s.slice(b[0]));
+    if (!m) return false;
+    const normSpan = span.toLowerCase();
+    const normHit = m[0].toLowerCase();
+    return normHit.startsWith(normSpan) || normSpan.startsWith(normHit);
+  };
+  const roadSurRe = /^sur\s+(?:la\s+rue|l'avenue|cette\s+rue|cette\s+avenue)\b/iu;
+  const nullePartMidRe =
+    /^(?:(?:n'|ne\s+)\S+\s+)?nulle\s+part\s+(?:vu|allés?|allées?|trouvés?|trouvées?|revus?|constatés?|mentionnés?|croisés?)\b/iu;
+  const islandDualRe = /^(?:à\s+la|en)\s+(?:Martinique|Guadeloupe|Réunion|Jamaïque)\b/iu;
+  const haitiDualRe = /^(?:en|à)\s+Haïti\b/iu;
+  const stateMascDualRe = /^(?:dans\s+le|au)\s+(?:Texas|Colorado|Montana|Vermont)\b/iu;
+  const stateVowelDualRe = /^(?:dans\s+l'|en\s+)(?:Arizona|Alabama|Ontario)\b/iu;
+  const statePluralDualRe = /^(?:dans\s+les|aux)\s+Territoires du Nord-Ouest\b/iu;
+  const femOriginDefRe =
+    /^de\s+(?:la\s+(?:Belgique|Provence|France|Chine|Suède|Suisse|Bretagne)|l'(?:Autriche|Alsace|Espagne|Italie))\b/iu;
+
+  // Split-blank positive & negative regression samples for errorTargetsPhrase
+  const spanOf = (marked: string): [string, [number, number]] => {
+    const start = marked.indexOf("{");
+    const end = marked.indexOf("}");
+    assert.ok(start >= 0 && end > start, `bad fixture: ${marked}`);
+    return [marked.slice(0, start) + marked.slice(start + 1, end) + marked.slice(end + 1), [start, end - 1]];
+  };
+  assert.equal(errorTargetsPhrase(...spanOf("Il habite {sur} la rue Saint-Denis."), roadSurRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il habite {sur la rue} Saint-Denis."), roadSurRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il habite sur la rue {de} Lyon."), roadSurRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Il habite {au} rue Saint-Denis."), roadSurRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Ils séjournent {à la} Martinique."), islandDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Ils séjournent {à la Martinique}."), islandDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Ils séjournent à la Martinique {en} été."), islandDualRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Ils séjournent {au} Martinique."), islandDualRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {dans le} Texas."), stateMascDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {au} Texas."), stateMascDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {en} Texas."), stateMascDualRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {dans l'}Arizona."), stateVowelDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {au} Arizona."), stateVowelDualRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Il travaille {dans les} Territoires du Nord-Ouest."), statePluralDualRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Du miel {de la} Provence."), femOriginDefRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Du vin {de} Chili."), femOriginDefRe), false);
+  assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {nulle part} vu."), nullePartMidRe), true);
+  assert.equal(errorTargetsPhrase(...spanOf("Je ne l'ai {pas} vu nulle part."), nullePartMidRe), false);
+
   const lieuPt = pointById("lieu");
   for (const d of lieuPt.drills) {
     // 5a. Roads (rue / avenue): sur must not be rejected as distractor or error-correction target
@@ -3858,8 +3907,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         }
       }
       if (d.k === "f" && d.r.length > 0) {
-        const span = d.s.slice(d.b[0], d.b[1]);
-        assert.doesNotMatch(span, /^sur\s+(?:la\s+rue|l'avenue|cette\s+rue|cette\s+avenue)/iu, `lieu road fix marks sur wrong: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, roadSurRe), false, `lieu road fix marks sur wrong: ${d.s}`);
       }
     }
     // 5b. sur non-contact: au-dessus de drills must not reject sur by claiming strict contact; pend/vole sur not error target
@@ -3882,12 +3930,11 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         const ans = d.s.slice(d.b[0], d.b[1]);
         for (const opt of d.o) {
           if (opt === ans) continue;
-          assert.doesNotMatch(opt, /nulle\s+part\s+(?:vu|allés?|trouvé|revu|constaté)/iu, `lieu nulle part inserted distractor: ${d.s} / ${opt}`);
+          assert.doesNotMatch(opt, /nulle\s+part\s+(?:vu|allés?|allées?|trouvés?|trouvées?|revus?|constatés?|mentionnés?|croisés?)/iu, `lieu nulle part inserted distractor: ${d.s} / ${opt}`);
         }
       }
       if (d.k === "f" && d.r.length > 0) {
-        const span = d.s.slice(d.b[0], d.b[1]);
-        assert.doesNotMatch(span, /nulle\s+part\s+(?:vu|allés?|trouvé|revu|constaté)/iu, `lieu nulle part inserted error target: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, nullePartMidRe), false, `lieu nulle part inserted error target: ${d.s}`);
       }
     }
     // 5d. Internet: dans not rejected as distractor or error target
@@ -3899,7 +3946,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         }
       }
       if (d.k === "f" && d.r.length > 0) {
-        assert.doesNotMatch(d.s.slice(d.b[0], d.b[1]), /^dans\b/iu, `lieu Internet fix rejects dans: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, /^dans\s+Internet\b/iu), false, `lieu Internet fix rejects dans: ${d.s}`);
       }
     }
     // 5e. sur + vehicle error-correction must not allow "about the train" topic reading
@@ -3919,8 +3966,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         if (/^à\s+la\b/iu.test(ans)) assert.ok(!dist.some((o) => /^en\b/iu.test(o)), `place-prep island rejects en: ${d.s}`);
       }
       if (d.k === "f" && d.r.length > 0) {
-        const span = d.s.slice(d.b[0], d.b[1]);
-        assert.doesNotMatch(span, /^(?:à\s+la|en)\s+(?:Martinique|Guadeloupe|Réunion|Jamaïque)/iu, `place-prep island fix rejects legal form: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, islandDualRe), false, `place-prep island fix rejects legal form: ${d.s}`);
       }
     }
     if (/\bHaïti\b/u.test(d.s)) {
@@ -3931,8 +3977,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         if (ans === "à") assert.ok(!dist.includes("en"), `place-prep Haïti rejects en: ${d.s}`);
       }
       if (d.k === "f" && d.r.length > 0) {
-        const span = d.s.slice(d.b[0], d.b[1]);
-        assert.doesNotMatch(span, /^(?:en|à)(?:\s+Haïti)?$/iu, `place-prep Haïti fix rejects legal form: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, haitiDualRe), false, `place-prep Haïti fix rejects legal form: ${d.s}`);
       }
     }
     // 5g. Dual North American states/provinces: au/dans le, en/dans l', aux/dans les not mutually rejected
@@ -3948,8 +3993,9 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
         if (ans === "dans les") assert.ok(!dist.includes("aux"), `place-prep plural territory rejects aux: ${d.s}`);
       }
       if (d.k === "f" && d.r.length > 0) {
-        const span = d.s.slice(d.b[0], d.b[1]);
-        assert.doesNotMatch(span, /^(?:dans\s+le|au|dans\s+l'|en|dans\s+les|aux)\s+(?:Texas|Colorado|Montana|Vermont|Arizona|Alabama|Territoires du Nord-Ouest)/iu, `place-prep state fix rejects legal dual form: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, stateMascDualRe), false, `place-prep masc state fix rejects dual form: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, stateVowelDualRe), false, `place-prep vowel state fix rejects dual form: ${d.s}`);
+        assert.equal(errorTargetsPhrase(d.s, d.b, statePluralDualRe), false, `place-prep plural territory fix rejects dual form: ${d.s}`);
       }
     }
     // 5h. de la / de l' + feminine country/region not rejected as distractor or error-correction target (cities like Avignon still reject de l')
@@ -3965,25 +4011,151 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       }
     }
     if (d.k === "f" && d.r.length > 0) {
-      const span = d.s.slice(d.b[0], d.b[1]);
-      assert.doesNotMatch(
-        span,
-        /^de\s+(?:la\s+(?:Belgique|Provence|France|Chine|Suède|Suisse|Bretagne)|l'(?:Autriche|Alsace|Espagne|Italie))/iu,
-        `place-prep fix rejects de la / de l' + fem place: ${d.s}`,
-      );
+      assert.equal(errorTargetsPhrase(d.s, d.b, femOriginDefRe), false, `place-prep fix rejects de la / de l' + fem place: ${d.s}`);
     }
   }
   for (const r of ppPt.rules) {
     assert.doesNotMatch(r.text, /旧式/u, `place-prep rule ${r.id} still mentions 旧式`);
   }
 
-  // 6. Real grading function check on lieu:1viobwf (both sur and dans accepted)
-  const internetDrill = lieuPt.drills.find((d) => d.id === "lieu:1viobwf");
-  assert.ok(internetDrill && internetDrill.k === "t", "missing lieu:1viobwf typing drill");
+  // 6. Real grading function check on lieu:1viobwf & R1/R3-R8 representative counterexample locks
+  const drillById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit, `missing drill ${did}`);
+    return hit;
+  };
+  const internetDrill = drillById(lieuPt, "lieu:1viobwf");
+  assert.equal(internetDrill.k, "t");
   assert.equal(gradeWritten(internetDrill, "sur").result, "right");
   assert.equal(gradeWritten(internetDrill, "dans").result, "right");
   assert.equal(gradeWritten(internetDrill, "à").result, "wrong");
   assert.equal(gradeWritten(internetDrill, "en").result, "wrong");
+
+  // R1 locks: origin/product/attribution MC drills never use valid location preps (en/au/aux) or sur la maison as distractors
+  for (const [did, banned] of [
+    ["place-prep:199eoka", ["en"]],
+    ["place-prep:ym80ae", ["en"]],
+    ["place-prep:1al5zxk", ["en Alsace"]],
+    ["place-prep:3tvutc", ["en"]],
+    ["place-prep:8ztzpm", ["au"]],
+    ["place-prep:13r2pbz", ["aux"]],
+    ["place-prep:1vbd4fd", ["de la"]],
+    ["place-prep:1ipwckk", ["en Iran"]],
+  ] as const) {
+    const d = drillById(ppPt, did);
+    assert.equal(d.k, "c");
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const dist = d.o.filter((o) => o !== ans);
+    for (const bad of banned) assert.ok(!dist.includes(bad), `R1 regression: ${did} still has distractor ${bad}`);
+  }
+  const maisonDrill = drillById(lieuPt, "lieu:12fv13k");
+  assert.equal(maisonDrill.k, "c");
+  assert.ok(!maisonDrill.o.some((o) => /^sur\b/iu.test(o)), "R1 regression: maison drill still rejects sur");
+
+  // R3 locks: homonym city drills enforce mutually exclusive city vs country/province anchors
+  const luxCity = drillById(ppPt, "place-prep:136yq0v");
+  assert.match(luxCity.s, /Au Luxembourg.*à Luxembourg.*que dans le reste du pays/u);
+  const qcCity = drillById(ppPt, "place-prep:13vp3pw");
+  assert.match(qcCity.s, /Au Québec.*à Québec.*et non à Montréal/u);
+
+  // R4 lock: par chez drill does not reject valid bare par
+  const parChezDrill = drillById(lieuPt, "lieu:kdnbaj");
+  assert.equal(parChezDrill.k, "c");
+  assert.ok(!parChezDrill.o.includes("par"), "R4 regression: kdnbaj still rejects bare par");
+
+  // R5 locks: valid French collocations never rejected as distractors
+  for (const [did, banned] of [
+    ["lieu:1epvs70", "à"],
+    ["lieu:1vu1qg1", "sur"],
+    ["lieu:g6tpdm", "dans l'"],
+    ["lieu:1ro1m4k", "à"],
+  ] as const) {
+    const d = drillById(lieuPt, did);
+    assert.equal(d.k, "c");
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const dist = d.o.filter((o) => o !== ans);
+    assert.ok(!dist.includes(banned), `R5 regression: ${did} still rejects ${banned}`);
+  }
+
+  // R6 locks: spatial-prep relative drills provide visible spatial retention cues and truly test où vs prep + lequel
+  const relChoice = drillById(lieuPt, "lieu:lq90kt");
+  assert.equal(relChoice.k, "c");
+  assert.ok(relChoice.o.includes("où"), "R6: spatial relative choice drill must test où vs sous lequel");
+  assert.match(relChoice.s, /\bsous\b/u);
+  assert.match(relChoice.h ?? "", /保留前句的具体方位/u);
+  const relType = drillById(lieuPt, "lieu:1tx4lxy");
+  assert.equal(relType.k, "t");
+  assert.match(relType.s, /\bdevant\b/u);
+  assert.doesNotMatch(relType.h ?? "", /\bdevant\b/iu, "R6: typing hint must not leak devant directly");
+  assert.equal(gradeWritten(relType, "devant laquelle").result, "right");
+  assert.equal(gradeWritten(relType, "où").result, "wrong");
+
+  // R7 locks: written / fix / rewrite drills accept all legal French variants via real gradeWritten
+  const califFix = drillById(ppPt, "place-prep:d6ac97");
+  assert.equal(califFix.k, "f");
+  assert.match(califFix.s, /partir travailler un an/u);
+  assert.equal(gradeWritten(califFix, "en").result, "right");
+  assert.equal(gradeWritten(califFix, "de").result, "wrong");
+
+  const ipeFix = drillById(ppPt, "place-prep:1vh2rvz");
+  assert.equal(ipeFix.k, "f");
+  assert.equal(gradeWritten(ipeFix, "à").result, "right");
+  assert.equal(gradeWritten(ipeFix, "sur").result, "right");
+  assert.equal(gradeWritten(ipeFix, "dans").result, "right");
+  assert.equal(gradeWritten(ipeFix, "en").result, "wrong");
+
+  const soleilFix = drillById(lieuPt, "lieu:1c799t");
+  assert.equal(soleilFix.k, "f");
+  assert.equal(gradeWritten(soleilFix, "au").result, "right");
+  assert.equal(gradeWritten(soleilFix, "sous le").result, "right");
+  assert.equal(gradeWritten(soleilFix, "dans le").result, "wrong");
+
+  const dedansType = drillById(lieuPt, "lieu:1p19hfy");
+  assert.equal(dedansType.k, "t");
+  for (const ok of ["dedans", "à l'intérieur", "là-dedans"]) assert.equal(gradeWritten(dedansType, ok).result, "right");
+  assert.equal(gradeWritten(dedansType, "dans").result, "wrong");
+
+  const valiseX = drillById(lieuPt, "lieu:119az1z");
+  assert.equal(valiseX.k, "x");
+  assert.equal(gradeWritten(valiseX, "Ouvre cette valise et mets ton manteau là-dedans.").result, "right");
+
+  const cahierX = drillById(lieuPt, "lieu:1o65r34");
+  assert.equal(cahierX.k, "x");
+  assert.equal(gradeWritten(cahierX, "Prends ce cahier et écris ton nom là-dessus.").result, "right");
+
+  const fenetreFix = drillById(lieuPt, "lieu:3wjs8t");
+  assert.equal(fenetreFix.k, "f");
+  for (const ok of ["à travers", "au travers de", "par"]) assert.equal(gradeWritten(fenetreFix, ok).result, "right");
+  assert.equal(gradeWritten(fenetreFix, "à travers de").result, "wrong");
+
+  const museeFix = drillById(lieuPt, "lieu:ilhrlj");
+  assert.equal(museeFix.k, "f");
+  for (const ok of ["à l'intérieur du", "dans le", "au"]) assert.equal(gradeWritten(museeFix, ok).result, "right");
+
+  const voitureFix = drillById(lieuPt, "lieu:1280z87");
+  assert.equal(voitureFix.k, "f");
+  for (const ok of ["sous", "en dessous de", "au-dessous de", "par-dessous"]) {
+    assert.equal(gradeWritten(voitureFix, ok).result, "right");
+  }
+  assert.equal(gradeWritten(voitureFix, "dessous").result, "wrong");
+
+  // R8 locks: nulle part open drills carry explicit word-order/aspect constraints and accept comma variant
+  const npType = drillById(lieuPt, "lieu:nqjcd8");
+  assert.equal(npType.k, "t");
+  assert.match(npType.h ?? "", /助动词 \+ 过去分词.*放在分词后/u);
+  assert.equal(gradeWritten(npType, "n'est allé nulle part").result, "right");
+  assert.equal(gradeWritten(npType, "n'est pas allé nulle part").result, "wrong");
+
+  const npHierX = drillById(lieuPt, "lieu:1c2r9zw");
+  assert.equal(npHierX.k, "x");
+  assert.match(npHierX.h ?? "", /放在分词后/u);
+  assert.equal(gradeWritten(npHierX, "Hier, il n'est allé nulle part.").result, "right");
+  assert.equal(gradeWritten(npHierX, "Il n'est allé nulle part, hier.").result, "right");
+
+  const npCroiseX = drillById(lieuPt, "lieu:6oli26");
+  assert.equal(npCroiseX.k, "x");
+  assert.match(npCroiseX.h ?? "", /放在分词后.*其余词序不变/u);
+  assert.equal(gradeWritten(npCroiseX, "Je ne l'ai croisé nulle part.").result, "right");
 
   // 7. Rewritten old drill IDs resolve to live successors via drill-changes.json & drillAliases
   const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
