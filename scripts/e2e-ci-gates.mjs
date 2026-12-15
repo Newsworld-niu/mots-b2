@@ -79,18 +79,13 @@ try {
     page.on("response", (res) => resps.push({ url: res.url(), status: res.status() }));
     page.on("pageerror", (e) => errors.push(e.message));
 
-    await page.goto(BASE, { waitUntil: "networkidle" });
-    await page.waitForTimeout(400);
-
-    const grammarHits = reqs.filter((u) => /\/atlas\/grammar\.json(?:\?|$)/.test(u));
-    const familiesHits = reqs.filter((u) => /\/atlas\/families\.json(?:\?|$)/.test(u));
-    const meta200 = resps.filter((r) => /\/atlas\/grammar-meta\.json(?:\?|$)/.test(r.url) && r.status === 200);
-
-    assertCheck("Suite A: home loads zero requests to atlas/grammar.json", grammarHits.length === 0, `hits=${grammarHits.length}`);
-    assertCheck("Suite A: home loads zero requests to atlas/families.json", familiesHits.length === 0, `hits=${familiesHits.length}`);
-    assertCheck("Suite A: home loads atlas/grammar-meta.json HTTP 200", meta200.length >= 1, `hits=${meta200.length}`);
-    const commHits = reqs.filter((u) => /\/assets\/[^/]*(?:communication|Communication|CommForm)[^/]*\.js(?:\?|$)/.test(u));
-    assertCheck("Suite A: home loads zero 交际 content / page chunks", commHits.length === 0, JSON.stringify(commHits));
+    const ready = ".today-primary-grid";
+    const [meta] = await Promise.all([
+      page.waitForResponse(res => /\/atlas\/grammar-meta\.json(?:\?|$)/.test(res.url()) && res.status() === 200),
+      page.goto(BASE, { waitUntil: "networkidle" }),
+    ]);
+    await meta.finished();
+    await page.locator(ready).waitFor();
 
     const swStatus = await page.evaluate(async () => {
       if (!("serviceWorker" in navigator)) return { supported: false, active: false, controlled: false };
@@ -108,7 +103,8 @@ try {
     });
     if (!swStatus.controlled) {
       await page.reload({ waitUntil: "networkidle" });
-      await page.waitForTimeout(400);
+      await page.locator(ready).waitFor();
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
     }
     const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker?.controller));
     assertCheck("Suite A: service worker active and controlling", swStatus.active && controlled, JSON.stringify({ ...swStatus, controlled }));
@@ -125,6 +121,17 @@ try {
       { hash: "#/speak", marker: ".page-head" },
       { hash: "#/reflow", marker: ".reflow-tabs, .page-head" },
     ];
+    // Include every home request through SW activation and any reload.
+    const grammarHits = reqs.filter((u) => /\/atlas\/grammar\.json(?:\?|$)/.test(u));
+    const familiesHits = reqs.filter((u) => /\/atlas\/families\.json(?:\?|$)/.test(u));
+    const meta200 = resps.filter((r) => /\/atlas\/grammar-meta\.json(?:\?|$)/.test(r.url) && r.status === 200);
+
+    assertCheck("Suite A: home loads zero requests to atlas/grammar.json", grammarHits.length === 0, `hits=${grammarHits.length}`);
+    assertCheck("Suite A: home loads zero requests to atlas/families.json", familiesHits.length === 0, `hits=${familiesHits.length}`);
+    assertCheck("Suite A: home loads atlas/grammar-meta.json HTTP 200", meta200.length >= 1, `hits=${meta200.length}`);
+    const commHits = reqs.filter((u) => /\/assets\/[^/]*(?:communication|Communication|CommForm)[^/]*\.js(?:\?|$)/.test(u));
+    assertCheck("Suite A: home loads zero 交际 content / page chunks", commHits.length === 0, JSON.stringify(commHits));
+
     for (const { hash, marker } of offlineRoutes) {
       await page.goto(BASE + hash, { waitUntil: "domcontentloaded" });
       await page.waitForSelector(marker, { timeout: 10000 });

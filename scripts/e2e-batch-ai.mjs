@@ -496,14 +496,46 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(BASE + "#/decks?d=d-e2ekilo", { waitUntil: "networkidle" });
     await page.waitForSelector(".deck-words .deck-word-lex", { timeout: 20000 });
-    const t0 = Date.now();
-    await selectAll(page, 1000);
-    const selectMs = Date.now() - t0;
+    // Count work on deck IDs in this page only, from checkbox interaction
+    // through the "selected" render. A linear search per row costs ~500k.
+    const measure = await page.evaluateHandle((words) => {
+      const ids = new Set(words);
+      const { has, add } = Set.prototype;
+      const { includes, indexOf } = Array.prototype;
+      let visits = 0;
+      for (const [proto, methods] of [[Set.prototype, { has, add }], [Array.prototype, { includes, indexOf }]]) {
+        for (const [name, method] of Object.entries(methods)) {
+          proto[name] = function (value, ...args) {
+            if (has.call(ids, value)) visits += Array.isArray(this) ? this.length : 1;
+            return method.call(this, value, ...args);
+          };
+        }
+      }
+      return () => {
+        Object.assign(Set.prototype, { has, add });
+        Object.assign(Array.prototype, { includes, indexOf });
+        const rows = document.querySelectorAll(".deck-word-select");
+        return { visits, mounted: rows.length, checked: [...rows].filter(row => row.checked).length };
+      };
+    }, deckK.map((w) => w[0]));
+    let work;
+    try {
+      await selectAll(page, 1000);
+    } finally {
+      work = await measure.evaluate((finish) => finish());
+      await measure.dispose();
+    }
+    // Decks.tsx windows fixed-height rows only at >=1200px. At narrow
+    // widths each row renders two membership checks; set construction
+    // and filtering add two more visits per ID. Allow one more render.
+    const rowsFit = viewport.width >= 1200 ? work.mounted > 0 && work.mounted < 100 : work.mounted === deckK.length;
+    const bounded = work.visits >= deckK.length && work.visits <= 8 * deckK.length &&
+      rowsFit && work.checked === work.mounted;
     await page.locator(".deck-bulk-ai").click();
     await page.locator(".batch-config .batch-stats").waitFor({ timeout: 20000 });
     const totalK = await statOf(page, "将处理");
     const fitsCfg = (await noOverflow(page)) && (await sheetFits(page));
-    assertCheck(`Suite F4 (${tag}): 1000-word deck: select all is quick and the dialog counts 1000 words without overflow`, /^1,000/.test(totalK) && selectMs < 3000 && fitsCfg, JSON.stringify({ totalK, selectMs, fitsCfg }));
+    assertCheck(`Suite F4 (${tag}): 1000-word deck: select all is quick and the dialog counts 1000 words without overflow`, /^1,000/.test(totalK) && bounded && fitsCfg, JSON.stringify({ totalK, work, fitsCfg }));
     await page.keyboard.press("Escape");
 
     // progress and summary of a small job

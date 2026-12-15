@@ -1413,6 +1413,28 @@ async function ownWordForm(word: Parameters<typeof createCustomWord>[0]) {
 
 const exampleRows = () => [...document.querySelectorAll<HTMLElement>(".word-form .wf-example:not(.wf-col)")];
 const formExampleZh = () => exampleRows().map((r) => r.querySelector<HTMLInputElement>('input[placeholder="中文翻译（可不填）"]')!.value);
+// The portal can still contain notices from an earlier test. Count additions
+// even when a notice expires or is evicted before the next assertion.
+function observeToasts(pattern: RegExp) {
+  const added: string[] = [];
+  const record = (records: MutationRecord[]) => {
+    for (const r of records) for (const n of r.addedNodes) {
+      if (n instanceof Element && n.matches(".toast") && pattern.test(n.textContent ?? "")) added.push(n.textContent ?? "");
+    }
+  };
+  const observer = new MutationObserver(record);
+  observer.observe(document.querySelector(".toasts")!, { childList: true });
+  return {
+    read() {
+      record(observer.takeRecords());
+      return added;
+    },
+    stop() {
+      observer.disconnect();
+    },
+  };
+}
+
 const toasts = () => [...document.querySelectorAll(".toast")].map((t) => t.textContent ?? "");
 
 test("让 AI 换一句: an example 加到卡片 added while the sentence is written stays in the form and is kept by 保存并继续改 and 保存", async () => {
@@ -1443,14 +1465,15 @@ test("让 AI 换一句 on a row deleted, or changed by the learner, meanwhile: t
   const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站", ex: [{ fr: "Phrase A.", zh: "A" }, { fr: "Phrase B.", zh: "B" }, { fr: "Phrase C.", zh: "C" }] });
 
   // the row asked for is deleted while the AI writes: it does not come back, nothing else is replaced
-  const droppedBefore = toasts().filter((t) => /已经改动或删除/.test(t)).length;
+  const dropped = observeToasts(/已经改动或删除/);
   fireEvent.click(screen.getAllByRole("button", { name: "让 AI 换一句" })[1]);
   let req = await ai.next("example");
   fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[1]);
   await frame();
   assert.deepEqual(formExamples(), ["Phrase A.", "Phrase C."]);
   req.answer({ fr: "Phrase IA 1.", zh: "AI 1" });
-  await waitFor(() => assert.equal(toasts().filter((t) => /已经改动或删除/.test(t)).length, droppedBefore + 1));
+  await waitFor(() => assert.equal(dropped.read().length, 1));
+  dropped.stop();
   assert.deepEqual(formExamples(), ["Phrase A.", "Phrase C."], "the deleted row stays deleted and no other row is replaced");
 
   // the row asked for is changed by the learner while the AI writes: the learner's change stays
@@ -1542,7 +1565,7 @@ test("AI 填写 / 一键 AI 补全 / AI 补充词族 for site, the French change
   };
 
   // 一键 AI 补全 for site: the word changes while the AI writes
-  const toastsBefore = toasts().filter((t) => /一键补全完成|已填写/.test(t)).length;
+  const completion = observeToasts(/一键补全完成|已填写/);
   fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
   const oldFill = await ai.next("fill");
   typeIn(french, "visite");
@@ -1557,7 +1580,8 @@ test("AI 填写 / 一键 AI 补全 / AI 补充词族 for site, the French change
   assert.deepEqual(familyRowsNow(), []);
   assert.deepEqual(formCols(), []);
   assert.equal(ai.asked.filter((x) => x.kind === "extras").length, 0, "no collocations are asked for the word before");
-  assert.equal(toasts().filter((t) => /一键补全完成|已填写/.test(t)).length, toastsBefore, `no toast for the word before: ${JSON.stringify(toasts())}`);
+  assert.deepEqual(completion.read(), [], "no toast for the word before");
+  completion.stop();
 
   // AI 补充词族 for visite: the word changes again while the AI writes
   fireEvent.click(screen.getByRole("button", { name: "AI 补充词族" }));

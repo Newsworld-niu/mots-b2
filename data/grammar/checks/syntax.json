@@ -1,0 +1,177 @@
+{
+  "closed": [
+    {
+      "class": "determiner",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants",
+      "words": ["le", "la", "les", "l'", "un", "une", "des", "du", "de", "d'", "au", "aux", "ce", "cet", "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs", "quel", "quelle", "quels", "quelles", "quelque", "quelques", "plusieurs", "chaque", "aucun", "aucune", "nul", "nulle", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille"]
+    },
+    {
+      "class": "preposition",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#La préposition, y compris les participes employés comme prépositions",
+      "words": ["à", "de", "en", "dans", "par", "pour", "sur", "sous", "vers", "avec", "sans", "chez", "entre", "contre", "depuis", "pendant", "durant", "avant", "après", "devant", "derrière", "dès", "envers", "hors", "jusque", "jusqu'à", "jusqu'au", "jusqu'aux", "malgré", "outre", "parmi", "sauf", "selon", "suivant", "voici", "voilà", "hormis", "moyennant", "concernant", "touchant", "nonobstant", "via", "lors", "attendu", "excepté", "supposé", "vu", "étant", "pourvu"]
+    },
+    {
+      "class": "conjunction",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#La conjonction de subordination et de coordination",
+      "words": ["et", "ou", "ni", "mais", "or", "car", "donc", "que", "quand", "lorsque", "puisque", "quoique", "comme", "si", "parce", "tandis", "afin", "soit", "sinon"]
+    },
+    {
+      "class": "pronoun",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les pronoms",
+      "words": ["je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "me", "te", "se", "lui", "y", "moi", "toi", "soi", "eux", "ceci", "cela", "ça", "celui", "celle", "ceux", "celles", "qui", "quoi", "dont", "où", "lequel", "laquelle", "lesquels", "lesquelles", "auquel", "duquel", "rien", "chacun", "chacune", "quiconque", "autrui", "tout", "tous", "toutes"]
+    },
+    {
+      "class": "adverb",
+      "source": "book:Grevisse & Goosse, Le Bon Usage#L'adverbe, formes simples autres que les dérivés en -ment",
+      "words": ["ne", "non", "oui", "plus", "moins", "très", "trop", "peu", "assez", "beaucoup", "bien", "mal", "mieux", "pis", "tant", "autant", "aussi", "encore", "déjà", "toujours", "jamais", "souvent", "parfois", "quelquefois", "longtemps", "tôt", "tard", "bientôt", "aussitôt", "sitôt", "alors", "puis", "ensuite", "enfin", "ainsi", "pourtant", "cependant", "néanmoins", "toutefois", "ici", "là", "ailleurs", "partout", "dedans", "dehors", "dessus", "dessous", "loin", "près", "autour", "maintenant", "aujourd'hui", "hier", "demain", "désormais", "dorénavant", "jadis", "naguère", "autrefois", "auparavant", "vite", "volontiers", "ensemble", "exprès", "surtout", "plutôt", "presque", "même", "peut-être", "davantage", "environ", "guère", "combien", "comment", "pourquoi"]
+    }
+  ],
+  "complements": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément du nom",
+    "words": ["de", "d'", "du", "des", "à", "au", "aux", "en"]
+  },
+  "negators": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les auxiliaires de la négation",
+    "words": ["pas", "plus", "jamais", "rien", "point", "guère", "nullement", "aucunement"]
+  },
+  "floating": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les quantificateurs flottants",
+    "words": ["tout", "tous", "toutes", "chacun", "chacune"]
+  },
+  "attributive": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les verbes attributifs",
+    "words": ["être", "sembler", "paraître", "devenir", "rester", "demeurer"]
+  },
+  "governing": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La proposition conjonctive complément du nom : la raison que, la preuve que, l'idée que, à (la seule) condition que, à seule fin que, histoire que ; et les noms de manière suivis de que (de telle façon que)",
+    "words": ["raison", "condition", "fait", "but", "idée", "espoir", "crainte", "peur", "certitude", "preuve", "histoire", "impression", "sentiment", "hypothèse", "nouvelle", "conviction", "garantie", "assurance", "signe", "indice", "risque", "chance", "possibilité", "probabilité", "doute", "soupçon", "promesse", "prétexte", "sensation", "conclusion", "constat", "principe", "argument", "illusion", "pensée", "croyance", "opinion", "avis", "rumeur", "annonce", "explication", "excuse", "motif", "supposition", "menace", "danger", "inquiétude", "regret", "désir", "envie", "souhait", "volonté", "besoin", "nécessité", "évidence", "ordre", "demande", "exigence", "suggestion", "recommandation", "avertissement", "affirmation", "déclaration", "remarque", "objection", "soin", "signal", "fin", "témoignage", "démonstration", "illustration", "confirmation", "indication", "information", "attestation", "révélation", "découverte", "constatation", "observation", "reconnaissance", "vérité", "mensonge", "réponse", "message", "alerte", "présage", "augure", "symbole", "symptôme", "trace", "marque", "manifestation", "théorie", "thèse", "postulat", "axiome", "présomption", "supputation", "prévision", "prédiction", "intuition", "pressentiment", "conscience", "connaissance", "savoir", "souvenir", "rappel", "foi", "confiance", "méfiance", "joie", "bonheur", "plaisir", "honte", "fierté", "surprise", "étonnement", "tristesse", "colère", "malheur", "chagrin", "douleur", "satisfaction", "consolation", "soulagement", "déception", "jalousie", "avantage", "inconvénient", "problème", "ennui", "difficulté", "obstacle", "scandale", "miracle", "hasard", "coïncidence", "règle", "loi", "norme", "consigne", "instruction", "directive", "décision", "résolution", "accord", "convention", "clause", "réserve", "exception", "restriction", "interdiction", "permission", "autorisation", "défense", "obligation", "devoir", "droit", "prière", "requête", "vœu", "rêve", "proposition", "conseil", "leçon", "morale", "enseignement", "parole", "bruit", "propos", "discours", "mythe", "réputation", "réalité", "apparence", "hantise", "angoisse", "terreur", "panique", "appréhension", "façon", "manière", "sorte", "moyen", "point", "mesure", "cas", "degré", "accusation", "allusion", "aveu", "calcul", "confidence", "culpabilité", "éventualité", "habitude", "importance", "indignation", "injustice", "intention", "invention", "justification", "justificatif", "pari", "particularité", "perspective", "espérance", "plainte", "préoccupation", "prétention", "réaction", "reproche", "critique", "revendication", "réclamation", "signification", "spéculation", "tendance", "urgence", "estimation", "déduction", "interprétation", "allégation", "insinuation", "sens", "règlement", "jugement", "verdict", "raisonnement"]
+  },
+  "locutions": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives formées sur un nom sans déterminant propre : de façon que, de manière que, de sorte que, au cas que, du moment que, à mesure que, le temps que, une fois que, hors de question que",
+    "words": ["façon", "manière", "sorte", "cas", "moment", "mesure", "temps", "fois", "question"]
+  },
+  "predicative": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément de l'adjectif : adjectifs et participes suivis d'une complétive (sûr que, content que, convaincu que, informé que)",
+    "words": ["sûr", "certain", "convaincu", "persuadé", "conscient", "content", "heureux", "fier", "ravi", "désolé", "surpris", "étonné", "déçu", "triste", "furieux", "inquiet", "fâché", "enchanté", "désireux", "soucieux", "informé", "averti", "prévenu", "assuré", "mécontent", "malheureux", "satisfait", "soulagé", "vexé", "frustré", "jaloux", "honteux", "impatient", "anxieux", "reconnaissant", "confiant", "pressé", "digne"]
+  },
+  "transitive": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#La construction transitive directe : verbes dont le complément d'objet ne s'efface pas (pas d'emploi absolu) et n'est jamais un infinitif introduit par de ; hors du verbe seul en fin de proposition, quelques-uns ont aussi un emploi sans objet",
+    "words": ["avoir", "faire", "connaître", "posséder", "détenir", "trouver", "donner", "fournir", "apporter", "mettre", "mentionner", "citer", "évoquer", "exprimer"]
+  },
+  "adjuncts": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les adverbes de temps et de lieu, qui ne tiennent jamais la place d'un complément d'objet",
+    "words": ["encore", "déjà", "toujours", "jamais", "souvent", "parfois", "quelquefois", "longtemps", "maintenant", "aujourd'hui", "hier", "demain", "désormais", "dorénavant", "autrefois", "auparavant", "bientôt", "alors", "enfin", "ici", "là", "ailleurs", "partout", "ensemble"]
+  },
+  "modals": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les auxiliaires de mode et d'aspect suivis de l'infinitif",
+    "words": ["pouvoir", "devoir", "vouloir", "savoir", "falloir", "aller"]
+  },
+  "marking": [
+    {
+      "number": "singular",
+      "gender": "f",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du féminin singulier",
+      "words": ["la", "une", "cette", "ma", "ta", "sa"]
+    },
+    {
+      "number": "singular",
+      "gender": "m",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du masculin singulier",
+      "words": ["le", "un", "ce", "cet"]
+    },
+    {
+      "number": "singular",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du singulier communes aux deux genres, dont mon, ton, son devant voyelle",
+      "words": ["l'", "mon", "ton", "son", "notre", "votre", "leur", "chaque"]
+    },
+    {
+      "number": "plural",
+      "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les déterminants : formes du pluriel, communes aux deux genres",
+      "words": ["les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "quelques", "plusieurs"]
+    }
+  ],
+  "circumstances": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions conjonctives de temps et de lieu formées avec où",
+    "words": ["moment", "instant", "heure", "jour", "époque", "date", "période", "cas", "fois", "temps", "endroit", "lieu", "point", "stade", "mesure"]
+  },
+  "temporal": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : ce soir, la semaine prochaine, un jour, cette année, lundi, le premier mai (noms de mois dans la date)",
+    "words": ["jour", "soir", "matin", "nuit", "semaine", "mois", "an", "année", "fois", "lendemain", "veille", "week-end", "midi", "après-midi", "été", "hiver", "printemps", "automne", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "minuit", "noël", "trimestre", "semestre", "saison", "siècle", "surlendemain", "avant-veille", "weekend", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+  },
+  "durations": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de durée construit sans préposition : un moment, cinq minutes, une heure plus tard, toute la journée",
+    "words": ["moment", "instant", "seconde", "minute", "heure", "demi-heure", "quart", "demi-journée", "journée", "matinée", "soirée", "quinzaine", "temps", "décennie", "époque"]
+  },
+  "temporalModifiers": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : adjectifs de repérage (prochain, dernier, suivant, passé, même, entier)",
+    "words": ["prochain", "prochaine", "prochains", "prochaines", "dernier", "dernière", "derniers", "dernières", "suivant", "suivante", "suivants", "suivantes", "passé", "passée", "passés", "passées", "même", "mêmes", "entier", "entière", "entiers", "entières"]
+  },
+  "negativeWords": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les pronoms et déterminants indéfinis négatifs qui accompagnent ne : personne, aucun",
+    "words": ["personne", "aucun", "aucune"]
+  },
+  "clausal": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#La complétive objet : verbes de parole, de pensée, de perception et de sentiment suivis de que",
+    "words": ["dire", "affirmer", "croire", "penser", "savoir", "montrer", "prouver", "démontrer", "indiquer", "signaler", "annoncer", "déclarer", "expliquer", "soutenir", "prétendre", "protester", "assurer", "garantir", "confirmer", "témoigner", "attester", "supposer", "estimer", "juger", "considérer", "trouver", "voir", "sentir", "entendre", "comprendre", "constater", "remarquer", "observer", "noter", "reconnaître", "avouer", "admettre", "accepter", "vouloir", "souhaiter", "désirer", "espérer", "attendre", "exiger", "demander", "ordonner", "permettre", "craindre", "regretter", "douter", "nier", "ignorer", "imaginer", "oublier", "rappeler", "raconter", "répéter", "répondre", "jurer", "promettre", "parier", "suggérer", "signifier", "impliquer", "manifester"]
+  },
+  "possession": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les verbes de possession, toujours suivis d'un complément d'objet, même devant un complément circonstanciel",
+    "words": ["avoir", "posséder", "détenir"]
+  },
+  "direct": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les verbes transitifs directs : verbes qui admettent un complément d'objet nominal sans préposition",
+    "words": ["accepter", "acheter", "admirer", "adorer", "aider", "aimer", "ajouter", "apercevoir", "appeler", "apporter", "apprécier", "apprendre", "attendre", "boire", "casser", "changer", "chanter", "chercher", "choisir", "citer", "commander", "comprendre", "conduire", "connaître", "conseiller", "conserver", "construire", "corriger", "couper", "créer", "croiser", "cuisiner", "découvrir", "décrire", "défendre", "demander", "dessiner", "détester", "détruire", "déguster", "donner", "écouter", "écrire", "élever", "embaucher", "emporter", "emprunter", "engager", "enregistrer", "enseigner", "entendre", "envoyer", "essayer", "étudier", "éviter", "exprimer", "fabriquer", "faire", "fermer", "fêter", "filmer", "finir", "fournir", "fréquenter", "gagner", "garder", "goûter", "imaginer", "interroger", "inventer", "inviter", "jeter", "jouer", "laver", "lire", "louer", "manger", "mettre", "montrer", "nettoyer", "offrir", "organiser", "oublier", "ouvrir", "partager", "passer", "payer", "peindre", "perdre", "photographier", "porter", "poser", "posséder", "pouvoir", "pratiquer", "préférer", "prendre", "préparer", "présenter", "produire", "proposer", "publier", "ranger", "recevoir", "recommander", "reconnaître", "regarder", "rencontrer", "rendre", "réparer", "respecter", "réserver", "réussir", "savoir", "sélectionner", "servir", "signer", "suivre", "supporter", "tenir", "tourner", "traduire", "transmettre", "traverser", "trouver", "tuer", "utiliser", "vendre", "visiter", "vivre", "voir", "voler", "vouloir", "avoir"]
+  },
+  "temporalObjects": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Passer, vivre et perdre suivis d'un nom de temps complément d'objet direct : passer un bon moment",
+    "words": ["passer", "vivre", "perdre"]
+  },
+  "directReflexive": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#L'accord du participe passé des verbes pronominaux : pronom réfléchi complément d'objet direct, et verbes essentiellement pronominaux dont le participe s'accorde avec le sujet",
+    "words": ["lever", "coucher", "réveiller", "habiller", "déshabiller", "laver", "raser", "peigner", "coiffer", "maquiller", "baigner", "doucher", "sécher", "asseoir", "installer", "reposer", "promener", "détendre", "endormir", "dépêcher", "arrêter", "perdre", "tromper", "inquiéter", "ennuyer", "amuser", "excuser", "présenter", "inscrire", "marier", "remarier", "fiancer", "séparer", "disputer", "embrasser", "rencontrer", "retrouver", "voir", "revoir", "réunir", "rassembler", "regrouper", "rendre", "blesser", "ouvrir", "fermer", "éloigner", "approcher", "cacher", "évanouir", "enfuir", "envoler", "absenter", "souvenir", "moquer", "méfier", "repentir", "suicider", "réfugier", "aller", "quitter", "marrer", "adapter", "habituer", "spécialiser", "battre", "diriger", "déplacer"]
+  },
+  "ordinals": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les adjectifs ordinaux et seul, unique : avec l'article, attribut du sujet (elle est sortie la première)",
+    "words": ["premier", "dernier", "second", "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième", "huitième", "neuvième", "dixième", "seul", "unique", "énième", "avant-dernier"]
+  },
+  "adverbials": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les locutions adverbiales, qui se placent entre le verbe et pas, plus ou jamais : il ne viendra sans doute pas, de toute façon pas",
+    "words": ["sans doute", "sans aucun doute", "bien sûr", "bien entendu", "de toute façon", "de toute manière", "en effet", "en fait", "en tout cas", "en général", "à coup sûr", "à nouveau", "de nouveau", "au moins", "du moins", "par hasard", "par conséquent", "tout à coup", "tout d'un coup", "tout de suite", "tout à l'heure", "peu à peu", "de temps en temps", "d'habitude"]
+  },
+  "postverbal": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La place de l'adverbe aux temps composés : les adverbes de lieu et de temps précis suivent le participe (il est venu hier, il est arrivé ici)",
+    "words": ["hier", "avant-hier", "demain", "après-demain", "aujourd'hui", "ici", "là", "là-bas", "ailleurs", "partout", "dehors", "dedans", "dessus", "dessous", "loin", "tôt", "tard", "longtemps", "ensemble", "vite"]
+  },
+  "degrees": {
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Les adverbes de degré devant un adjectif, un adverbe ou de + nom : plus tôt, très froid, assez de temps",
+    "words": ["plus", "moins", "très", "trop", "assez", "aussi", "si", "tellement", "beaucoup", "peu", "tant", "autant", "davantage"]
+  },
+  "twoAuxiliaries": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Verbes intransitifs conjugués avec être qui prennent avoir dans leur emploi transitif : entrer des données, tomber la veste",
+    "words": ["entrer", "tomber"]
+  },
+  "places": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Sortir, monter, descendre, passer, rentrer, retourner avec être : complément de lieu ou d'accompagnement (passer pour et passer outre prennent avoir)",
+    "words": ["à", "au", "aux", "en", "dans", "chez", "par", "vers", "devant", "derrière", "avec", "sans", "avant", "après", "dès", "depuis", "pendant", "jusqu'à", "jusqu'au", "jusqu'aux"]
+  },
+  "feminineNames": {
+    "source": "book:Insee, Fichier des prénoms#Prénoms féminins les plus donnés en France",
+    "words": ["marie", "claire", "julie", "sophie", "anne", "isabelle", "catherine", "nathalie", "valérie", "sandrine", "céline", "sylvie", "christine", "françoise", "monique", "nicole", "jeanne", "hélène", "alice", "emma", "léa", "chloé", "manon", "lucie", "louise", "juliette", "charlotte", "pauline", "mathilde", "élise"]
+  },
+  "women": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Le genre des noms animés : noms qui désignent une femme (à distinguer des noms féminins collectifs ou épicènes : la famille, la victime)",
+    "words": ["mère", "maman", "sœur", "fille", "femme", "épouse", "tante", "nièce", "cousine", "grand-mère", "belle-mère", "belle-sœur", "amie", "copine", "voisine", "camarade", "collègue", "dame", "directrice", "étudiante"]
+  },
+  "neutralPrepositions": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La préposition introduisant un complément circonstanciel ; sans étant, vu, supposé ni entre, dont le régime peut décrire le sujet",
+    "words": ["à", "au", "aux", "en", "dans", "chez", "par", "vers", "devant", "derrière", "avec", "sans", "avant", "après", "dès", "depuis", "pendant", "durant", "jusqu'à", "jusqu'au", "jusqu'aux", "sur", "sous", "contre", "malgré"]
+  },
+  "manners": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#En suivi d'un nom sans déterminant : état, manière, moyen de transport ou lieu (en retard, en train, en silence, en ville), et non la qualité du sujet (en ami)",
+    "words": ["retard", "avance", "train", "voiture", "avion", "bus", "métro", "bateau", "taxi", "vélo", "vacances", "voyage", "ville", "silence", "groupe", "famille", "colère", "larmes", "france", "italie", "espagne", "allemagne", "belgique", "suisse", "angleterre", "europe"]
+  },
+  "invariable": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Les participes passés invariables : verbes sans complément d'objet direct conjugués avec avoir (plu, pu, fallu, suffi, ri, nui, dormi, menti)",
+    "words": ["plaire", "déplaire", "complaire", "pleuvoir", "falloir", "faillir", "pouvoir", "suffire", "rire", "sourire", "nuire", "luire", "reluire", "dormir", "mentir", "ressembler", "succéder", "sembler", "exister", "durer", "agir", "réagir", "voyager", "marcher", "nager", "participer", "résister", "bavarder", "briller", "hésiter", "insister", "trembler", "tousser", "éternuer", "triompher", "régner", "lutter", "bondir", "gémir", "frémir", "étinceler", "compatir", "consister", "coïncider", "persister", "subsister", "contribuer", "renoncer"]
+  }
+}
