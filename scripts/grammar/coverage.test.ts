@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { drillId } from "../../src/lib/grammar.ts";
+import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
@@ -62,6 +63,8 @@ const REQUIRED_ALL = [
   "relatifs-composes",
   "pronominaux",
   "passif-autres",
+  "lieu",
+  "place-prep",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1161,6 +1164,15 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price"],
     "se-laisser-inf-dual": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir-agree"],
     "se-voir-inf-invariable": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir"],
+    "article-city-contraction": ["contraction#place-names-contract", "place-prep#pp-article-cities"],
+    "compound-prep-a-contraction": ["contraction#a-contract", "lieu#lieu-route-direction"],
+    "compound-prep-de-contraction": ["contraction#de-contract", "lieu#lieu-locutions-de"],
+    "country-gender-prep": [
+      "place-prep#pp-country-fem-vowel",
+      "art-gender#gender-by-meaning",
+      "articles-nuances#art-titles-names",
+      "contraction#place-names-contract",
+    ],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -3124,6 +3136,7 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
     "relative-noun-subject-postposition": ["relatifs#rel-inversion", "mise-en-relief#mr-cest-clause-adv", "registre-inversion#ri-comme-inversion"],
     "relative-qui-no-elision": ["relatifs#rel-qui-subject", "mise-en-relief#mr-cest-qui"],
+    "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
   };
   const actualCross5b: Record<string, [string, ...string[]]> = {};
   for (const id of BATCH_5B) {
@@ -3651,15 +3664,350 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     pronominaux: ["double-pronoms", "articles-nuances", "causatif", "impersonnel"],
     "passif-autres": ["causatif"],
     causatif: ["pronominaux"],
-    "articles-nuances": ["pronominaux"],
+    "articles-nuances": ["pronominaux", "place-prep"],
     impersonnel: ["pronominaux"],
     "accord-pp": ["passif-autres"],
+  };
+  const appended5dOwned: Record<string, readonly string[]> = {
+    "articles-nuances": ["pronominaux"],
   };
   for (const [pid, extras] of Object.entries(appended5d)) {
     const rel = pointById(pid).related ?? [];
     assert.deepEqual(rel.slice(rel.length - extras.length), extras, `${pid}: 5d related tail-append mismatch`);
-    for (const target of extras) {
+    for (const target of appended5dOwned[pid] ?? extras) {
       assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 5d related append ${target}`);
+    }
+  }
+});
+
+test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools, cross-links, legal-variant guards, and drill ledger", () => {
+  const BATCH_8B = ["lieu", "place-prep"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const assertPaired = (text: string, open: string, close: string, label: string) => {
+    let depth = 0;
+    for (const ch of text) {
+      if (ch === open) depth++;
+      else if (ch === close) depth--;
+      assert.ok(depth >= 0, `${label}: unmatched ${close} in ${text}`);
+    }
+    assert.equal(depth, 0, `${label}: unclosed ${open} in ${text}`);
+  };
+
+  // 1. Both points are required and pass full coverage contract validation.
+  assert.ok(COVERAGE_REQUIRED.includes("lieu"));
+  assert.ok(COVERAGE_REQUIRED.includes("place-prep"));
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 2. Hardcoded three-party candidate nomination pools (not derived from current data).
+  const expectedCandidates8b: Record<(typeof BATCH_8B)[number], readonly string[]> = {
+    lieu: [
+      "A-L01", "A-L02", "A-L03", "A-L04", "A-L05", "A-L06",
+      "F-L01", "F-L02", "F-L03", "F-L04", "F-L05", "F-L06", "F-L07", "F-L08", "F-L09",
+      "F-L10", "F-L11", "F-L12", "F-L13", "F-L14", "F-L15", "F-L16", "F-L17",
+      "O-L01", "O-L02", "O-L03", "O-L04", "O-L05", "O-L06", "O-L07", "O-L08", "O-L09", "O-L10", "O-L11",
+    ],
+    "place-prep": [
+      "A-P01", "A-P02", "A-P03", "A-P04", "A-P05", "A-P06",
+      "F-P01", "F-P02", "F-P03", "F-P04", "F-P05", "F-P06", "F-P07", "F-P08",
+      "F-P09", "F-P10", "F-P11", "F-P12", "F-P13", "F-P14", "F-P15", "F-P16",
+      "O-P01", "O-P02", "O-P03", "O-P04", "O-P05", "O-P06", "O-P07",
+    ],
+  };
+
+  type CrossDef = {
+    topic: string;
+    owner: { point: string; rule: string };
+    peers: { point: string; rule: string }[];
+  };
+  type Contract8b = {
+    candidates: { id: string; by: string; text: string }[];
+    items: { id: string; rule: string; strength: string; drills?: unknown[]; from: string[]; cross?: CrossDef }[];
+    decisions: { id: string }[];
+  };
+
+  const contracts = new Map<string, Contract8b>();
+  const allCrossEndpoints = new Set<string>();
+  const actualCross8b: Record<string, [string, ...string[]]> = {};
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-preposition-8b.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s?: string; x?: unknown[]; e?: unknown; r?: string[] }[]>;
+  };
+  const totalNew = (newDrillsFile.drills.lieu?.length ?? 0) + (newDrillsFile.drills["place-prep"]?.length ?? 0);
+  assert.ok(totalNew >= 80 && totalNew <= 130, `8b new drills ${totalNew} outside 80-130`);
+
+  for (const id of BATCH_8B) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract8b;
+    contracts.set(id, contract);
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...expectedCandidates8b[id]].sort(),
+      `${id}: locked candidate nomination pool`,
+    );
+    const cited = new Set(contract.items.flatMap((it) => it.from));
+    for (const cid of expectedCandidates8b[id]) {
+      assert.ok(cited.has(cid), `${id}: candidate ${cid} not claimed in any item.from`);
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills`);
+      if (item.cross) {
+        const sig: [string, ...string[]] = [
+          `${item.cross.owner.point}#${item.cross.owner.rule}`,
+          ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross8b[item.cross.topic]) {
+          assert.deepEqual(actualCross8b[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+        } else {
+          actualCross8b[item.cross.topic] = sig;
+        }
+        const eps = [item.cross.owner, ...item.cross.peers];
+        for (const a of eps) {
+          for (const b of eps) {
+            if (a.point !== b.point) allCrossEndpoints.add(`${a.point}->${b.point}`);
+          }
+        }
+      }
+    }
+
+    const pt = pointById(id);
+    // Rule groups contiguous, rule.h <= 30, every rule >= 3 retained drills
+    const groups = pt.rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of pt.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: h > 30`);
+      assertPaired(rule.h, "「", "」", `${id}/${rule.id}`);
+      assertPaired(rule.h, "（", "）", `${id}/${rule.id}`);
+      const count = pt.drills.filter((d) => d.g === rule.id).length;
+      assert.ok(count >= 3, `${id}/${rule.id}: expected >= 3 retained drills, got ${count}`);
+      assert.doesNotMatch(rule.text, ABS_RE, `${id}/${rule.id}: ABS_RE in rule.text`);
+    }
+    // Every choice distractor has non-empty explanation and no ABS_RE
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.y ?? "", ABS_RE, `${id} drill y has ABS_RE: ${d.s}`);
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt];
+          assert.ok(typeof why === "string" && why.trim().length > 0, `${id}: empty distractor why for ${d.s} / ${opt}`);
+          assert.doesNotMatch(why, ABS_RE, `${id}: ABS_RE in distractor why for ${d.s} / ${opt}`);
+        }
+      }
+    }
+  }
+
+  // place-prep core tier stays compact (~5 rules) and excludes départements/states/islands
+  const ppPt = pointById("place-prep");
+  const ppCoreIds = ppPt.rules.filter((r) => r.tier === "core").map((r) => r.id);
+  assert.equal(ppCoreIds.length, 5, "place-prep core rule count");
+  for (const advId of ["pp-departements", "pp-states-provinces", "pp-islands"]) {
+    assert.ok(!ppCoreIds.includes(advId), `place-prep: ${advId} must not be in core`);
+  }
+
+  // 3. Exact cross-topic signatures across all 8 topics
+  const expectedCross8b: Record<string, [string, ...string[]]> = {
+    "article-city-contraction": ["contraction#place-names-contract", "place-prep#pp-article-cities"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "compound-prep-a-contraction": ["contraction#a-contract", "lieu#lieu-route-direction"],
+    "compound-prep-de-contraction": ["contraction#de-contract", "lieu#lieu-locutions-de"],
+    "country-gender-prep": [
+      "place-prep#pp-country-fem-vowel",
+      "art-gender#gender-by-meaning",
+      "articles-nuances#art-titles-names",
+      "contraction#place-names-contract",
+    ],
+    "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
+    "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
+  };
+  assert.deepEqual(actualCross8b, expectedCross8b);
+
+  // 4. Related tail-append whitelist & every appended partner used by 8b cross topics
+  const appended8b: Record<string, readonly string[]> = {
+    "art-gender": ["place-prep", "articles-nuances"],
+    "articles-nuances": ["place-prep"],
+    contraction: ["lieu"],
+    lieu: ["relatifs-composes"],
+  };
+  for (const [pid, extras] of Object.entries(appended8b)) {
+    const rel = pointById(pid).related ?? [];
+    assert.deepEqual(rel.slice(rel.length - extras.length), extras, `${pid}: 8b related tail-append mismatch`);
+    for (const target of extras) {
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 8b related append ${target}`);
+    }
+  }
+
+  // 5. Context-aware scan across ALL drills of lieu & place-prep for Section 4 legal variants
+  const lieuPt = pointById("lieu");
+  for (const d of lieuPt.drills) {
+    // 5a. Roads (rue / avenue): sur must not be rejected as distractor or error-correction target
+    if (/\b(?:rue|avenue)\b/iu.test(d.s)) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        if (/^dans\b/iu.test(ans)) {
+          const dist = d.o.filter((o) => o !== ans);
+          assert.ok(!dist.some((o) => /^sur\b/iu.test(o)), `lieu road drill rejects sur: ${d.s}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /^sur\s+(?:la\s+rue|l'avenue|cette\s+rue|cette\s+avenue)/iu, `lieu road fix marks sur wrong: ${d.s}`);
+      }
+    }
+    // 5b. sur non-contact: au-dessus de drills must not reject sur by claiming strict contact; pend/vole sur not error target
+    if (d.k === "c") {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      if (/^au-dessus\b/iu.test(ans)) {
+        for (const [opt, why] of Object.entries(d.e ?? {})) {
+          if (/^sur\b/iu.test(opt)) {
+            assert.doesNotMatch(why, /紧贴表面|必须接触|贴着表面/u, `lieu sur non-contact distractor: ${d.s}`);
+          }
+        }
+      }
+    }
+    if (d.k === "f" && d.r.length > 0) {
+      assert.doesNotMatch(d.s, /\b(?:pend|vole|planent?|tournent?)\s+sur\b/iu, `lieu non-contact sur fix: ${d.s}`);
+    }
+    // 5c. nulle part: inserted nulle part before past participle never distractor or error target
+    if (/nulle\s+part/iu.test(d.s) || (d.k === "c" && d.o.some((o) => /nulle\s+part/iu.test(o)))) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          assert.doesNotMatch(opt, /nulle\s+part\s+(?:vu|allés?|trouvé|revu|constaté)/iu, `lieu nulle part inserted distractor: ${d.s} / ${opt}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /nulle\s+part\s+(?:vu|allés?|trouvé|revu|constaté)/iu, `lieu nulle part inserted error target: ${d.s}`);
+      }
+    }
+    // 5d. Internet: dans not rejected as distractor or error target
+    if (/\bInternet\b/u.test(d.s)) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        if (ans === "sur") {
+          assert.ok(!d.o.includes("dans"), `lieu Internet rejects dans: ${d.s}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        assert.doesNotMatch(d.s.slice(d.b[0], d.b[1]), /^dans\b/iu, `lieu Internet fix rejects dans: ${d.s}`);
+      }
+    }
+    // 5e. sur + vehicle error-correction must not allow "about the train" topic reading
+    if (d.k === "f" && d.r.length > 0 && /\bsur\s+le\s+train\b/iu.test(d.s)) {
+      assert.doesNotMatch(d.s, /\b(?:discuté|parlé|roman|livre|article|documentaire)\b/iu, `lieu sur le train topic ambiguity: ${d.s}`);
+    }
+  }
+
+  for (const d of ppPt.drills) {
+    assert.doesNotMatch(d.y ?? "", /旧式/u, `place-prep obsolete wording in y: ${d.s}`);
+    // 5f. Islands: Martinique / Guadeloupe / Réunion / Haïti / Jamaïque valid alternatives never rejected
+    if (/\b(?:Martinique|Guadeloupe|Réunion|Jamaïque)\b/u.test(d.s)) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const dist = d.o.filter((o) => o !== ans);
+        if (/^en\b/iu.test(ans)) assert.ok(!dist.some((o) => /^à\s+la\b/iu.test(o)), `place-prep island rejects à la: ${d.s}`);
+        if (/^à\s+la\b/iu.test(ans)) assert.ok(!dist.some((o) => /^en\b/iu.test(o)), `place-prep island rejects en: ${d.s}`);
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /^(?:à\s+la|en)\s+(?:Martinique|Guadeloupe|Réunion|Jamaïque)/iu, `place-prep island fix rejects legal form: ${d.s}`);
+      }
+    }
+    if (/\bHaïti\b/u.test(d.s)) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const dist = d.o.filter((o) => o !== ans);
+        if (ans === "en") assert.ok(!dist.includes("à"), `place-prep Haïti rejects à: ${d.s}`);
+        if (ans === "à") assert.ok(!dist.includes("en"), `place-prep Haïti rejects en: ${d.s}`);
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /^(?:en|à)(?:\s+Haïti)?$/iu, `place-prep Haïti fix rejects legal form: ${d.s}`);
+      }
+    }
+    // 5g. Dual North American states/provinces: au/dans le, en/dans l', aux/dans les not mutually rejected
+    if (/\b(?:Texas|Colorado|Montana|Vermont|Arizona|Alabama|Ontario|Territoires du Nord-Ouest)\b/u.test(d.s)) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const dist = d.o.filter((o) => o !== ans);
+        if (ans === "au") assert.ok(!dist.includes("dans le"), `place-prep US state rejects dans le: ${d.s}`);
+        if (ans === "dans le") assert.ok(!dist.includes("au"), `place-prep US state rejects au: ${d.s}`);
+        if (ans === "en") assert.ok(!dist.includes("dans l'"), `place-prep vowel state rejects dans l': ${d.s}`);
+        if (ans === "dans l'") assert.ok(!dist.includes("en"), `place-prep vowel state rejects en: ${d.s}`);
+        if (ans === "aux") assert.ok(!dist.includes("dans les"), `place-prep plural territory rejects dans les: ${d.s}`);
+        if (ans === "dans les") assert.ok(!dist.includes("aux"), `place-prep plural territory rejects aux: ${d.s}`);
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /^(?:dans\s+le|au|dans\s+l'|en|dans\s+les|aux)\s+(?:Texas|Colorado|Montana|Vermont|Arizona|Alabama|Territoires du Nord-Ouest)/iu, `place-prep state fix rejects legal dual form: ${d.s}`);
+      }
+    }
+    // 5h. de la / de l' + feminine country/region not rejected as distractor or error-correction target (cities like Avignon still reject de l')
+    const femGeoRe = /\b(?:Belgique|Provence|France|Chine|Suède|Suisse|Bretagne|Autriche|Alsace|Espagne|Italie|Grèce|Allemagne|Russie|Australie|Corée|Argentine|Savoie|Bourgogne|Normandie)\b/u;
+    if (d.k === "c" && femGeoRe.test(d.s)) {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      const dist = d.o.filter((o) => o !== ans);
+      if (/^(?:de|d'\w+)$/iu.test(ans)) {
+        assert.ok(
+          !dist.some((o) => /^(?:de\s+la|de\s+l')(?:\s|\w|$)/iu.test(o)),
+          `place-prep rejects de la / de l' on fem origin/product: ${d.s}`,
+        );
+      }
+    }
+    if (d.k === "f" && d.r.length > 0) {
+      const span = d.s.slice(d.b[0], d.b[1]);
+      assert.doesNotMatch(
+        span,
+        /^de\s+(?:la\s+(?:Belgique|Provence|France|Chine|Suède|Suisse|Bretagne)|l'(?:Autriche|Alsace|Espagne|Italie))/iu,
+        `place-prep fix rejects de la / de l' + fem place: ${d.s}`,
+      );
+    }
+  }
+  for (const r of ppPt.rules) {
+    assert.doesNotMatch(r.text, /旧式/u, `place-prep rule ${r.id} still mentions 旧式`);
+  }
+
+  // 6. Real grading function check on lieu:1viobwf (both sur and dans accepted)
+  const internetDrill = lieuPt.drills.find((d) => d.id === "lieu:1viobwf");
+  assert.ok(internetDrill && internetDrill.k === "t", "missing lieu:1viobwf typing drill");
+  assert.equal(gradeWritten(internetDrill, "sur").result, "right");
+  assert.equal(gradeWritten(internetDrill, "dans").result, "right");
+  assert.equal(gradeWritten(internetDrill, "à").result, "wrong");
+  assert.equal(gradeWritten(internetDrill, "en").result, "wrong");
+
+  // 7. Rewritten old drill IDs resolve to live successors via drill-changes.json & drillAliases
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const liveIds = new Set(data.points.flatMap((p) => p.drills.map((d) => d.id)));
+  const rewrittenOldIds = [
+    "lieu:ycn6jf",
+    "lieu:13cnbwn",
+    "lieu:1xjskn9",
+    "lieu:1xg665x",
+    "place-prep:ess3dy",
+    "place-prep:1aquz0c",
+  ];
+  for (const oldId of rewrittenOldIds) {
+    const rec = changes.find((c) => c.from === oldId);
+    assert.ok(rec, `missing drill-changes.json entry for ${oldId}`);
+    if ("to" in rec) {
+      assert.ok(liveIds.has(rec.to), `${oldId} -> ${rec.to} is not live in atlas`);
+      const pt = pointById(oldId.split(":")[0]);
+      assert.ok(pt.drillAliases?.[rec.to]?.includes(oldId), `${oldId} missing from drillAliases[${rec.to}]`);
+    } else {
+      assert.ok(rec.retired.trim().length > 0, `${oldId}: empty retirement reason`);
     }
   }
 });

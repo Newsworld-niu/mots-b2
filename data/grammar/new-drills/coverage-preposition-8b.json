@@ -1,0 +1,1340 @@
+{
+  "drills": {
+    "lieu": [
+      {
+        "s": "Un vieux portrait de famille est accroché [sur] le mur du salon.",
+        "z": "客厅的墙上挂着一幅老旧的家庭肖像。",
+        "x": [
+          ["dans", "portrait est accroché 表示挂在 mur 表面上，不能用表示内部的 dans"],
+          ["en", "介词 en 在带定冠词的 le mur 前不成立"],
+          ["chez", "chez 后接人、职业或机构名，不接物体名词 le mur"]
+        ],
+        "y": "画作贴挂在竖直墙面上 → sur le mur",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "s": "Après la tempête, deux tuiles ont glissé [sur] le toit de la grange.",
+        "z": "暴风雨过后，谷仓屋顶上有两片瓦滑了下来。",
+        "x": [
+          ["dans", "tuiles ont glissé 发生在 toit 外部顶面上，不用表示内部的 dans"],
+          ["en", "介词 en 不接带定冠词的 le toit"],
+          ["chez", "chez 后接人、职业或机构名，不接 le toit"]
+        ],
+        "y": "物体位于屋顶表面 → sur le toit",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "s": "Le cabinet d'architecture se trouve [au] troisième étage de cet immeuble.",
+        "z": "建筑事务所位于这栋大楼的三楼。",
+        "x": [
+          ["sur le", "表示在某层楼（troisième étage）固定用 au，不用 sur le"],
+          ["à le", "在阳性单数名词 troisième étage 前，à 与 le 必须缩合为 au"],
+          ["en", "介词 en 不用于具体序数楼层 troisième étage"]
+        ],
+        "y": "表示「在几楼」用 au … étage → au troisième étage",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "s": "Des travaux ralentissent la circulation [sur] le boulevard Voltaire depuis lundi.",
+        "z": "自周一以来，伏尔泰大道上的施工让交通变慢了。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 le boulevard Voltaire"],
+          ["chez", "chez 后接人、职业或机构名，不接道路名 le boulevard Voltaire"],
+          ["au", "boulevard Voltaire 已带定冠词 le，不能再叠用缩合形式 au"]
+        ],
+        "y": "boulevard、route、autoroute、chemin 用 sur → sur le boulevard Voltaire",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "s": "La date du rendez-vous s'affiche clairement [sur] l'écran du guichet.",
+        "z": "预约日期清楚地显示在窗口的屏幕上。",
+        "x": [
+          ["à", "date s'affiche 在平面 l'écran 上用 sur，不用 à"],
+          ["en", "介词 en 不接带定冠词的 l'écran"],
+          ["chez", "chez 后接人、职业或机构名，不接物体名词 l'écran"]
+        ],
+        "y": "屏幕与图像平面上的内容用 sur → sur l'écran",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "k": "t",
+        "s": "Le chat s'est roulé en boule [dans] un coin calme de la cuisine.",
+        "a": [],
+        "h": "表示在房间角落内部用的介词",
+        "z": "猫在厨房一个安静的角落里蜷成一团。",
+        "y": "表示在室内角落空间里用 dans un coin",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "k": "f",
+        "s": "À Montréal, une petite librairie vient d'ouvrir {sur la rue} Saint-Denis.",
+        "r": [],
+        "z": "在蒙特利尔，圣但尼街上新开了一家小书店。",
+        "y": "OQLF 认可 rue 前用 dans 或 sur，魁北克法语中 sur la rue 非常常见，原句正确",
+        "g": "lieu-dans-sur-a"
+      },
+      {
+        "s": "Les élèves restent [en] classe jusqu'à la sonnerie de seize heures.",
+        "z": "学生们在教室里上课直到十六点响铃。",
+        "x": [
+          ["dans", "classe 前没有冠词，dans 后须带限定词，不能直接接裸名词 classe"],
+          ["à", "无冠词的 classe 表达「在课上 / 教室里」固定用 en，不用 à"],
+          ["sur", "sur 不用于表达 élèves restent 在无冠词的 classe 里"]
+        ],
+        "y": "无冠词概括场所用 en → en classe",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "En plein été, la climatisation fonctionne très bien [dans] cette bibliothèque municipale.",
+        "z": "盛夏时节，这家市立图书馆里的空调运转得很好。",
+        "x": [
+          ["en", "cette bibliothèque 带指示限定词 cette，介词 en 不能接带限定词的名词短语"],
+          ["sur", "前文 la climatisation fonctionne 说明在建筑物内部空间，不用表示屋顶表面的 sur"],
+          ["chez", "chez 后接人、职业或机构品牌名，不接普通公共建筑 cette bibliothèque"]
+        ],
+        "y": "强调身处公共建筑空间内部且带限定词用 dans → dans cette bibliothèque municipale",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Fiévreux depuis hier soir, Lucas doit rester [au] lit toute la journée.",
+        "z": "卢卡斯从昨晚开始发烧，今天必须卧床休息一整天。",
+        "x": [
+          ["en", "表示卧床休息（rester ___ lit）固定用 au lit，不用 en"],
+          ["à", "lit 为阳性单数名词，与 à 搭配须缩合为 au lit，不能光写 à"],
+          ["sur", "lit 前无冠词，不能直接接 sur 构成 *sur lit"]
+        ],
+        "y": "表示卧床休息或生病躺床固定用 au lit",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Le dîner est prêt : les enfants passent tout de suite [à] table.",
+        "z": "晚饭做好了：孩子们马上入座吃饭。",
+        "x": [
+          ["sur", "passer ___ table 表示入座用餐，固定用 à table，不用 sur"],
+          ["dans", "table 前没有冠词，且入座用餐不能说 *passer dans table"],
+          ["en", "表示入座用餐固定用 passer à table，不用 en"]
+        ],
+        "y": "入座用餐固定搭配 à table（区别于物体放在桌面上 sur la table）",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Après trois jours de navigation [en] mer, l'équipage aperçoit enfin la côte.",
+        "z": "在海上航行三天后，船员们终于看见了海岸。",
+        "x": [
+          ["dans", "mer 前没有冠词，dans 不能直接接裸名词 mer"],
+          ["sur", "mer 前没有冠词，navigation ___ mer 表示海上航行固定用 en"],
+          ["à", "表示在海上航行且 mer 无冠词时用 en mer，不用 à"]
+        ],
+        "y": "在海上航行固定用无冠词的 en mer",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Malgré les vagues, les nageurs plongent courageusement [dans] la mer.",
+        "z": "尽管有海浪，游泳者们还是勇敢地扎进海水里。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 la mer"],
+          ["à", "nageurs plongent 强调进入海水内部，不用表去向海边的 à la mer"],
+          ["chez", "chez 后接人、职业或机构名，不接自然名词 la mer"]
+        ],
+        "y": "进入海水内部用 dans la mer（区别于去海边 à la mer 和海上航行 en mer）",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "En plein mois de juillet, nous déjeunons [à l']ombre du grand platane pour éviter la chaleur.",
+        "z": "七月盛夏，我们在大悬铃木的树荫下吃午饭以避暑。",
+        "x": [
+          ["dans l'", "表示「在阴凉处、树荫下」固定用 à l'ombre，不用 dans l'ombre（dans l'ombre 另多作比喻「在暗中」）"],
+          ["en", "ombre 后接补语 du grand platane 并带定冠词 l'，不能用 en"],
+          ["au", "ombre 是元音开头的阴性名词，不能用阳性缩合 au"]
+        ],
+        "y": "表示「在阴凉处 / 树荫下」固定搭配 à l'ombre",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Les serviettes sèchent tranquillement [sur] la plage, tout près des dunes.",
+        "z": "毛巾在沙滩上静静地晒干，就在沙丘旁边。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 la plage"],
+          ["dans", "serviettes sèchent 摊在沙滩表面，不用表示内部的 dans"],
+          ["chez", "chez 后接人、职业或机构名，不接 la plage"]
+        ],
+        "y": "物体摊在沙滩表面上用 sur la plage",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "k": "t",
+        "s": "Nous avons marché vingt minutes [sous] la pluie sans parapluie.",
+        "a": [],
+        "h": "表示「在雨中」的固定介词",
+        "z": "我们没打伞在雨中走了二十分钟。",
+        "y": "表示「在雨中」固定用 sous la pluie",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "k": "f",
+        "s": "Pendant ses vacances, elle lit un roman {dans le} soleil sur la terrasse.",
+        "r": ["au"],
+        "z": "假期里，她在露台的阳光下读小说。",
+        "y": "表示「在阳光下」固定用 au soleil，不用 dans le soleil",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "k": "f",
+        "s": "Après ses études, Nadia souhaite travailler deux ans {à l'étranger} avant de rentrer en France.",
+        "r": [],
+        "z": "毕业后，纳迪娅希望在国外工作两年再回法国。",
+        "y": "表示「在国外」固定用 à l'étranger，原句正确",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "s": "Pour réduire son empreinte carbone, Claire se rend à Lyon [en] train.",
+        "z": "为了减少碳足迹，克莱尔坐火车去里昂。",
+        "x": [
+          ["dans", "train 前没有冠词，dans 后须带限定词，不能直接接裸名词 train"],
+          ["au", "表示乘火车这一出行方式用 en train，不用 au"],
+          ["sur", "train 前无冠词，且坐火车出行不能说 *sur train"]
+        ],
+        "y": "无冠词表封闭交通工具出行方式用 en → en train",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "s": "Dépêchez-vous de monter [dans] le bus, les portes vont se fermer !",
+        "z": "快点上公交车，车门马上就要关了！",
+        "x": [
+          ["sur", "上封闭交通工具 le bus 用 monter dans，不用 sur"],
+          ["en", "介词 en 不接带定冠词的 le bus"],
+          ["au", "le bus 已带定冠词 le，不能与 monter 搭配写成 *monter au le bus"]
+        ],
+        "y": "上封闭交通工具固定用 monter dans → monter dans le bus",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "k": "t",
+        "s": "Nous descendons [du] train à la gare de Bordeaux Saint-Jean.",
+        "a": [],
+        "h": "与 descendre 搭配的介词（含缩合冠词）",
+        "z": "我们在波尔多圣让车站下火车。",
+        "y": "下车固定用 descendre de，后接阳性单数 le train 缩合为 du",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "s": "Chaque matin, Romain va au bureau [à] vélo quand il ne pleut pas.",
+        "z": "只要不下雨，罗曼每天早上都骑自行车去办公室。",
+        "x": [
+          ["dans", "vélo 前无冠词，且骑自行车不是进入封闭车厢，不用 dans"],
+          ["sur", "vélo 前没有冠词，不能直接写成 *sur vélo"],
+          ["au", "骑自行车表方式不带冠词，不能写成 *au vélo"]
+        ],
+        "y": "骑乘类交通工具传统用 à（à vélo，当代亦见 en vélo）",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "s": "Cet été, nous traversons la baie en bateau et nous dînons [sur] le bateau au coucher du soleil.",
+        "z": "今年夏天我们乘船横渡海湾，并在日落时分在船上吃晚饭。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 le bateau"],
+          ["chez", "chez 后接人、职业或机构名，不接交通工具 le bateau"],
+          ["au", "le bateau 已带定冠词 le，不能再叠用缩合形式 au"]
+        ],
+        "y": "船类可按视角用 en bateau（方式）、sur le bateau（甲板 / 船上）或 dans le bateau（舱内）",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "s": "Cette historienne a publié une étude passionnante [sur] le train à vapeur au XIXe siècle.",
+        "z": "这位历史学家发表了一项关于十九世纪蒸汽火车的精彩研究。",
+        "x": [
+          ["chez", "chez 后接人或机构，不用于 une étude 的研究主题 le train"],
+          ["entre", "entre 须接多个对象，不接单个名词短语 le train à vapeur"],
+          ["parmi", "parmi 后须接复数或集合名词，不接单数名词 le train à vapeur"]
+        ],
+        "y": "sur + 交通工具可表示话题义「关于……」（une étude sur le train），读到能认",
+        "g": "lieu-transport-dans"
+      },
+      {
+        "s": "Les ingénieurs construisent un nouveau pont piéton [sur] la Garonne.",
+        "z": "工程师们正在加龙河上修建一座新的人行桥。",
+        "x": [
+          ["dans", "un pont 跨越在 la Garonne 上方而非浸在河水内部，不用 dans"],
+          ["en", "介词 en 不接带定冠词的 la Garonne"],
+          ["chez", "chez 后接人、职业或机构名，不接河流名 la Garonne"]
+        ],
+        "y": "桥梁跨越河流不接触水面同样用 sur → un pont sur la Garonne",
+        "g": "lieu-sur-vs-au-dessus"
+      },
+      {
+        "s": "Cette nuit, le thermomètre est descendu [en dessous de] zéro dans les vallées.",
+        "z": "今晚山谷里的温度计降到了零度以下。",
+        "x": [
+          ["dessous", "dessous 是地点副词，后面不能直接接基准词 zéro"],
+          ["sous de", "sous 是简单介词，后面不加 de，且温度基准不用 *sous de zéro"],
+          ["en dessous", "后面紧跟基准词 zéro，不能省去介词 de"]
+        ],
+        "y": "表示低于温度基准用 en dessous de（或 au-dessous de）→ en dessous de zéro",
+        "g": "lieu-sur-vs-au-dessus"
+      },
+      {
+        "s": "Il a appuyé son échelle [contre] le mur du garage pour nettoyer la gouttière.",
+        "z": "他把梯子靠在车库墙上清理排水槽。",
+        "x": [
+          ["contre de", "contre 是简单介词，后接 le mur 时不加 de"],
+          ["en", "介词 en 不接带定冠词的 le mur"],
+          ["chez", "chez 后接人、职业或机构名，不接物体名词 le mur"]
+        ],
+        "y": "倚靠在竖直表面用 contre，后面直接接名词不加 de",
+        "g": "lieu-sur-vs-au-dessus"
+      },
+      {
+        "k": "f",
+        "s": "Les cyclistes ont garé leurs vélos {contre de} la grille du parc.",
+        "r": ["contre"],
+        "z": "骑行者们把自行车靠在公园铁栅栏上停放。",
+        "y": "contre 是简单介词，直接接名词 la grille，不加 de → contre la grille",
+        "g": "lieu-sur-vs-au-dessus"
+      },
+      {
+        "s": "Comme la soirée était douce, nos invités ont dîné [dehors], sous la pergola.",
+        "z": "因为夜色温和，我们的客人们在外面凉棚下吃了晚饭。",
+        "x": [
+          ["en dehors de", "dîné 后逗号前没有紧跟名词宾语，不能留着带 de 的介词短语 en dehors de"],
+          ["hors de", "dîné 后逗号前没有紧跟名词宾语，介词短语 hors de 不能单独使用"],
+          ["à l'extérieur de", "dîné 后逗号前没有紧跟名词宾语，à l'extérieur de 不能单独收尾"]
+        ],
+        "y": "复合时态中不接名词时用地点副词 dehors，常规放在过去分词 dîné 之后",
+        "g": "lieu-adv-vs-prep"
+      },
+      {
+        "s": "Ce quartier est devenu trop cher : nous cherchons un logement [ailleurs] ; d'ailleurs, mon bureau déménage bientôt.",
+        "z": "这个街区变得太贵了：我们在别处找房子；此外，我的办公室很快也要搬了。",
+        "x": [
+          ["d'ailleurs", "cherchons un logement 需要表地点的「在别处」，d'ailleurs 表「此外」或来源「从别处」"],
+          ["à ailleurs", "ailleurs 是地点副词，在 cherchons un logement 后前面不加介词 à"],
+          ["nulle part", "分句 nous cherchons un logement 为肯定句且无 ne，不能接否定副词 nulle part"]
+        ],
+        "y": "表示「在 / 去别处」用地点副词 ailleurs（前不加 à），区别于连接副词 d'ailleurs",
+        "g": "lieu-adv-vs-prep"
+      },
+      {
+        "s": "Cette bibliothèque est très calme ; [d'ailleurs], elle reste ouverte jusqu'à vingt-deux heures.",
+        "z": "这家图书馆非常安静；此外，它一直开放到二十二点。",
+        "x": [
+          ["ailleurs", "分号后引出对 cette bibliothèque 的补充说明（elle reste ouverte），应用连接副词 d'ailleurs，不用表地点的 ailleurs"],
+          ["à ailleurs", "分号后引出补充说明 elle reste ouverte 需用连接副词 d'ailleurs，且 ailleurs 前不能加 à"],
+          ["quelque part", "quelque part 表示「在某处」，不能在分号后衔接补充说明 elle reste ouverte"]
+        ],
+        "y": "分号后引出补充说明「此外、顺便一提」用 d'ailleurs",
+        "g": "lieu-adv-vs-prep"
+      },
+      {
+        "s": "La table [sous laquelle] le chat s'est caché est couverte d'une longue nappe.",
+        "z": "猫躲在底下的那张桌子铺着一块长桌布。",
+        "x": [
+          ["où", "先行词 La table 需明示「在桌子底下」这一具体方位，笼统的 où 无法表达 sous"],
+          ["sous que", "先行词 La table 后接介词 sous，不能再接简单关系代词 que，须用复合关系代词 laquelle"],
+          ["sous qui", "先行词 La table 指物不指人，介词 sous 后不用 qui"]
+        ],
+        "y": "需明示「在下面」这一具体方位关系时，保留方位介词 + 复合关系代词 → sous laquelle",
+        "g": "lieu-locutions-de"
+      },
+      {
+        "s": "Pour échapper au froid, le chat s'est blotti [dans] le lit, tout au fond sous la couette.",
+        "z": "为了躲避寒冷，小猫钻进床铺深处，蜷在被子底下。",
+        "x": [
+          ["en", "le lit 带定冠词 le，介词 en 不接带定冠词的 le lit"],
+          ["chez", "chez 后接人、职业或机构名，不接家具名词 le lit"],
+          ["à", "后文 le lit 已带定冠词，à + le 不能分写为 *à le lit"]
+        ],
+        "y": "强调钻入床铺被窝的物理空间内部用 dans le lit（区别于卧床休息 au lit）",
+        "g": "lieu-place-a-dans-en"
+      },
+      {
+        "k": "t",
+        "s": "La vitrine [devant laquelle] s'arrêtent les passants expose des maquettes anciennes.",
+        "a": [],
+        "h": "介词 devant + 复合关系代词（先行词 la vitrine）",
+        "z": "路人们停步观看的那扇橱窗陈列着古老的模型。",
+        "y": "保留具体方位 devant，先行词 la vitrine 为阴性单数 → devant laquelle",
+        "g": "lieu-locutions-de"
+      },
+      {
+        "s": "Ce réseau ferroviaire assure des liaisons rapides [entre] Paris, Lyon, Marseille et Nice.",
+        "z": "这条铁路网在巴黎、里昂、马赛和尼斯之间提供快速通联。",
+        "x": [
+          ["parmi", "后文列举四个明确并列城市 Paris, Lyon, Marseille et Nice 间的往返连线，用 entre 而不用表示「在群体之中」的 parmi"],
+          ["entre de", "entre 直接接并列地名 Paris, Lyon, Marseille et Nice，不加 de"],
+          ["au milieu", "后文直接接并列地名 Paris, Lyon, Marseille et Nice，au milieu 既缺少 de 又不能表城市间连接"]
+        ],
+        "y": "entre 不限两者，可用于三个以上明确并列区分的对象之间 → entre Paris, Lyon, Marseille et Nice",
+        "g": "lieu-entre-parmi"
+      },
+      {
+        "s": "Deux voisins se disputent depuis des mois : le dialogue [entre] eux est rompu.",
+        "z": "两位邻居已经争吵好几个月了：他们之间的对话中断了。",
+        "x": [
+          ["parmi", "前文 Deux voisins 明确指两个人，对话在两者之间进行，不用 parmi"],
+          ["entre de", "entre 后直接接重读代词 eux，不能多加 de"],
+          ["chez de", "chez 后不加 de，且前文 le dialogue 需要表示双方之间的 entre"]
+        ],
+        "y": "两者之间且接复数重读代词用 entre → entre eux",
+        "g": "lieu-entre-parmi"
+      },
+      {
+        "s": "Vingt candidats se sont présentés au concours et seuls trois [parmi] eux ont réussi l'oral.",
+        "z": "二十位考生参加了选拔赛，其中只有三人通过了口试。",
+        "x": [
+          ["parmi de", "parmi 后直接接复数重读代词 eux，不能加 de"],
+          ["entre de", "entre 后不加 de，且从二十人整体中挑出三人用 parmi eux"],
+          ["dedans", "dedans 是地点副词，不能直接接重读代词 eux"]
+        ],
+        "y": "从多个对象组成的群体中选出若干，接复数重读代词用 parmi → parmi eux",
+        "g": "lieu-entre-parmi"
+      },
+      {
+        "k": "f",
+        "s": "Au dîner, Sophie était assise {parmi} Paul et Marie.",
+        "r": ["entre"],
+        "z": "吃晚饭时，索菲坐在保罗和玛丽中间。",
+        "y": "明确列出的两个人 Paul et Marie 之间用 entre，不用 parmi",
+        "g": "lieu-entre-parmi"
+      },
+      {
+        "s": "Bruxelles se trouve [au nord de] Paris, de l'autre côté de la frontière belge.",
+        "z": "布鲁塞尔位于巴黎以北，在比利时国境的另一侧。",
+        "x": [
+          ["dans le nord de", "后文指明在比利时国境另一侧（Paris 外部），不能用表示境内的 dans le nord de"],
+          ["au nord", "后面紧跟地名 Paris，不能省略介词 de"],
+          ["en nord de", "在 Paris 前表示相对方位固定用 au nord de，不能写成 *en nord de"]
+        ],
+        "y": "在某地之外的北边用 au nord de → au nord de Paris",
+        "g": "lieu-direction-scope"
+      },
+      {
+        "s": "Lille est une grande ville universitaire située [dans le nord de] la France.",
+        "z": "里尔是一座位于法国北部的大型大学城。",
+        "x": [
+          ["sur le nord de", "里尔位于 la France 境内北部，用 dans le nord de，不用表示表面的 sur le nord de"],
+          ["dans le nord", "后面紧跟 la France，不能省略介词 de"],
+          ["en nord de", "在 la France 前表示境内北部用 dans le nord de，不能写成 *en nord de"]
+        ],
+        "y": "在某地境内的北部用 dans le nord de → dans le nord de la France",
+        "g": "lieu-direction-scope"
+      },
+      {
+        "k": "t",
+        "s": "Marseille se situe [au sud de] Lyon, sur la côte méditerranéenne.",
+        "a": [],
+        "h": "表示「在……以南（该城外部）」的方位短语",
+        "z": "马赛位于里昂以南，在地中海沿岸。",
+        "y": "在某城之外的南边用 au sud de → au sud de Lyon",
+        "g": "lieu-direction-scope"
+      },
+      {
+        "k": "f",
+        "s": "L'Espagne est un pays voisin situé {dans le sud de} la France.",
+        "r": ["au sud de"],
+        "z": "西班牙是位于法国以南的邻国。",
+        "y": "西班牙是法国境外的邻国（un pays voisin），在法国以南须用 au sud de la France，不能用表示境内的 dans le sud de",
+        "g": "lieu-direction-scope"
+      },
+      {
+        "s": "Après le carrefour, prenez la route qui monte [en direction du] col.",
+        "z": "过了十字路口，走朝山口上坡的那条路。",
+        "x": [
+          ["en direction de le", "在阳性单数名词 col 前，de 与 le 必须缩合为 du，不能分写"],
+          ["en direction", "后面紧跟名词 col，不能省去缩合后的 du"],
+          ["vers du", "vers 是简单介词，后面直接接 le col，不能加 de 缩合成 *vers du"]
+        ],
+        "y": "朝……方向用 en direction de，遇阳性单数 le col 缩合为 en direction du",
+        "g": "lieu-route-direction"
+      },
+      {
+        "s": "La ligne de bus directe circule [de] la gare à l'université toutes les dix minutes.",
+        "z": "这路直达公交每十分钟一班，从火车站开往大学。",
+        "x": [
+          ["en", "后文有终点 à l'université，起止区间搭配为 de … à …，不用 en"],
+          ["vers", "vers 表示朝向，不与后文 à l'université 构成起止区间"],
+          ["chez", "chez 后接人、职业或机构名，不接地点名词 la gare"]
+        ],
+        "y": "表示空间起止区间「从……到……」用 de … à …",
+        "g": "lieu-route-direction"
+      },
+      {
+        "s": "Pour éviter les péages, nous sommes passés [par] les routes départementales.",
+        "z": "为了避开收费站，我们走了省道。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 les routes départementales"],
+          ["chez", "chez 后接人、职业或机构名，不接 les routes départementales"],
+          ["aux", "les routes départementales 已带冠词 les，不能叠用 aux"]
+        ],
+        "y": "表示途经某路线或某地用 passer par → passés par les routes départementales",
+        "g": "lieu-route-direction"
+      },
+      {
+        "k": "t",
+        "s": "Notre hôtel se trouve [à] cinq cents mètres de la plage.",
+        "a": [],
+        "h": "表示与某地相距多远用的介词",
+        "z": "我们的酒店离海滩五百米。",
+        "y": "表示相距多远用 à + 距离 + de → à cinq cents mètres de la plage",
+        "g": "lieu-route-direction"
+      },
+      {
+        "k": "f",
+        "s": "Le musée d'art moderne se situe {à dix minutes du} centre-ville à pied.",
+        "r": [],
+        "z": "现代艺术博物馆离市中心步行十分钟路程。",
+        "y": "表示距离用 à + 时间 + de，遇 le centre-ville 缩合为 du，原句正确",
+        "g": "lieu-route-direction"
+      },
+      {
+        "s": "On entend les voix des voisins [à travers] la cloison très fine.",
+        "z": "透过很薄的隔墙能听见邻居们的声音。",
+        "x": [
+          ["à travers de", "在 la cloison 前，à travers 后不能多加 de"],
+          ["au travers", "后接 la cloison 时，au travers 不能省略介词 de"],
+          ["parmi", "parmi 后须接复数或集合名词，不能接单数名词 la cloison"]
+        ],
+        "y": "通用「透过、穿过」用 à travers + 名词，不加 de",
+        "g": "lieu-au-travers-de"
+      },
+      {
+        "k": "t",
+        "s": "La lumière du matin entre doucement [à travers] les rideaux.",
+        "a": [],
+        "h": "通用「透过、穿过」两词介词短语",
+        "z": "晨光柔和地透过窗帘照进来。",
+        "y": "两词通用短语为 à travers（后直接接 les rideaux，不加 de）",
+        "g": "lieu-au-travers-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce récit littéraire, un rayon de lune perce {au travers des} branches enneigées.",
+        "r": [],
+        "z": "在这篇文学故事中，一缕月光穿透积雪的树枝。",
+        "y": "偏书面的 au travers de 须带 de 并与 les 缩合为 au travers des，原句正确",
+        "g": "lieu-au-travers-de"
+      },
+      {
+        "s": "Aujourd'hui, je ne vais pas au bureau : je travaille [à] la maison.",
+        "z": "今天我不去办公室：我在家工作。",
+        "x": [
+          ["chez", "chez 后接人、职业或机构名，不接普通名词 la maison"],
+          ["en", "介词 en 不接带定冠词的 la maison"],
+          ["sur", "表示在家办公（travaille ___ la maison）不用表示表面的 sur"]
+        ],
+        "y": "表示日常概念「在家」用 à la maison",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Dehors, il gèle, mais il fait très bon [dans] la maison grâce à la cheminée.",
+        "z": "外面结了冰，但多亏了壁炉，屋子里面很暖和。",
+        "x": [
+          ["chez", "chez 后接人、职业或机构名，不接 la maison"],
+          ["en", "介词 en 不接带定冠词的 la maison"],
+          ["sur", "前文 Dehors 与屋内气候对比，用 dans la maison，不用表示屋顶表面的 sur"]
+        ],
+        "y": "与室外 Dehors 对比、强调房屋内部空间用 dans la maison",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Demain après-midi, le facteur passe [par chez] mes parents pour déposer un colis.",
+        "z": "明天下午，邮递员顺路经过我父母家送一个包裹。",
+        "x": [
+          ["par", "后接人称名词短语 mes parents 表示「经由某人家」须保留 chez，不能只写 par"],
+          ["chez de", "动词 passe 表示顺路经过 mes parents 家，应写作 par chez 而非 *chez de"],
+          ["à chez", "动词 passe 接 mes parents 表「经过某人家」用 par chez，不能写 *à chez"]
+        ],
+        "y": "表示「经由 / 顺路去某人家」用复合介词 par chez → par chez mes parents",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Tu passes souvent [chez] tes grands-parents le dimanche ? — Oui, j'y déjeune chaque semaine.",
+        "z": "你周日常去外公外婆家吗？——是的，我每周都在那儿吃午饭。",
+        "x": [
+          ["à", "后接人称对象 tes grands-parents 表示「去某人家」须用 chez，不用 à"],
+          ["en", "介词 en 不接带主有限定词的人称名词 tes grands-parents"],
+          ["dans", "表示去某人家里不能用 dans 接人称名词 tes grands-parents"]
+        ],
+        "y": "去某人家用 chez + 人（整体作地点时答句用 y 替代）→ chez tes grands-parents",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Mon frère sort tout juste [de chez] le coiffeur avec une nouvelle coupe.",
+        "z": "我哥哥刚剪完新发型从理发师那儿出来。",
+        "x": [
+          ["du chez", "de 与介词 chez 不缩合，不能写成 *du chez le coiffeur"],
+          ["chez de", "动词 sort 表示从 le coiffeur 处出来，起点介词 de 须放在 chez 前，写作 de chez"],
+          ["à chez", "动词 sort 表示从 le coiffeur 处出来，须用 de chez 而非 *à chez"]
+        ],
+        "y": "表示「从某人家 / 某从业者处出来」用复合介词 de chez",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Comme il faisait nuit, mon voisin m'a raccompagné [jusque chez] moi.",
+        "z": "因为天黑了，邻居一直把我送回我家。",
+        "x": [
+          ["jusqu'au chez", "在重读代词 moi 前，jusque 直接接 chez，不加冠词也不缩合为 *jusqu'au chez"],
+          ["jusque à", "接重读代词 moi 表「送到我家」须用 jusque chez，不用 *jusque à"],
+          ["chez de", "raccompagné 表送到终点，不能用 *chez de 接 moi"]
+        ],
+        "y": "表示「一直到某人家」用复合介词 jusque chez → jusque chez moi",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "k": "t",
+        "s": "Ma tante travaille depuis dix ans [chez] Michelin à Clermont-Ferrand.",
+        "a": [],
+        "h": "后接公司或品牌名称表示「在某机构工作」的介词",
+        "z": "我姑妈在克莱蒙费朗的米其林公司工作十年了。",
+        "y": "公司或品牌名前表示「在某机构工作」用 chez → chez Michelin",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "k": "f",
+        "s": "Demain matin, je dois aller {au} dentiste pour un contrôle annuel.",
+        "r": ["chez le"],
+        "z": "明天早上我得去看牙医做年度检查。",
+        "y": "去医生、牙医等职业从业者处须用 chez le dentiste，不用 au dentiste",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "[Chez] Victor Hugo, les thèmes sociaux occupent une place centrale.",
+        "z": "在维克多·雨果的作品中，社会主题占据核心位置。",
+        "x": [
+          ["Sur", "表示「在某作家作品中」引申义用 Chez，不用 Sur 接作家名 Victor Hugo"],
+          ["Entre", "entre 须接多个并列对象，不能接单个作家名 Victor Hugo"],
+          ["Parmi", "parmi 后须接复数或集合名词，不能接单个作家名 Victor Hugo"]
+        ],
+        "y": "chez 可引申表示「在某作家作品中 / 在某群体中」，读到能认",
+        "g": "lieu-maison-chez"
+      },
+      {
+        "s": "Après cette longue semaine de travail, je ne veux sortir [nulle part] ce soir.",
+        "z": "忙完这漫长的一周后，我今晚哪儿都不想出门。",
+        "x": [
+          ["pas nulle part", "前文已有否定词 ne，nulle part 本身表否定，不能再加 pas"],
+          ["à nulle part", "在 sortir 后，nulle part 是地点副词短语，前面不加介词 à"],
+          ["nul part", "part 是阴性名词，在 sortir 后须配合写作阴性 nulle part"]
+        ],
+        "y": "与不定式 sortir 连用时，nulle part 放在不定式后，不加 pas、不加 à",
+        "g": "lieu-nulle-part"
+      },
+      {
+        "s": "— Où partez-vous pour les vacances d'hiver ? — [Nulle part], nous restons tranquillement à la maison.",
+        "z": "——你们寒假去哪儿？——哪儿也不去，我们待在家休息。",
+        "x": [
+          ["Pas nulle part", "省略答语直接用 Nulle part，回应 Où 时不能与 pas 叠用"],
+          ["À nulle part", "nulle part 回应 Où 时前面不能加介词 à"],
+          ["Nul part", "回应 Où 的省略答语中，part 为阴性名词，须配合写作 Nulle part"]
+        ],
+        "y": "否定地点副词可单独作省略答语：Nulle part.",
+        "g": "lieu-nulle-part"
+      },
+      {
+        "k": "f",
+        "s": "Dans cet arrêt ancien, la cour {n'a nulle part constaté} d'infraction aux statuts de l'association.",
+        "r": [],
+        "z": "在这份旧判例中，法院未在任何地方发现违反协会章程的行为。",
+        "y": "带较长后置补语的正式文书中偶尔可见 nulle part 插在助动词与分词之间，读到能认，原句正确",
+        "g": "lieu-nulle-part"
+      },
+      {
+        "s": "Le nouveau musée se trouve [dans] l'avenue des Champs-Élysées.",
+        "z": "这座新博物馆位于香榭丽舍大街上。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 l'avenue des Champs-Élysées"],
+          ["chez", "chez 后接人、职业或机构名，不接道路名 l'avenue"],
+          ["entre", "entre 须接多个对象，不接单个道路名 l'avenue des Champs-Élysées"]
+        ],
+        "y": "avenue 可用 dans（或 sur），这里用 dans l'avenue",
+        "g": "lieu-street-media-nuances"
+      },
+      {
+        "k": "f",
+        "s": "Mon dentiste a déplacé son cabinet : il reçoit désormais {14, avenue Pasteur}.",
+        "r": [],
+        "z": "我的牙医搬了诊所：他现在在巴斯德大街 14 号接诊。",
+        "y": "报出带具体街名的住址时，法语常省略介词与冠词，原句正确",
+        "g": "lieu-street-media-nuances"
+      },
+      {
+        "s": "Nous avons réservé une chambre calme qui donne [sur] le jardin intérieur.",
+        "z": "我们预订了一间朝向内院花园的安静房间。",
+        "x": [
+          ["chez", "chambre qui donne 表窗户朝向，chez 后接人不接 le jardin intérieur"],
+          ["entre", "entre 须接多个对象，不能接单个名词短语 le jardin intérieur"],
+          ["parmi", "parmi 须接复数或集合名词，不用于 donner 接单数 le jardin intérieur"]
+        ],
+        "y": "表示房间、窗户或阳台「朝向……」用 donner sur，读到能认",
+        "g": "lieu-street-media-nuances"
+      },
+      {
+        "s": "Les formulaires d'inscription sont téléchargeables [dans] le site Web de la préfecture.",
+        "z": "报名表可以在省政府网站内下载。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的 le site Web"],
+          ["chez", "chez 后接人或机构，不接带冠词的 le site Web"],
+          ["entre", "entre 须接多个对象，不接单数名词短语 le site Web"]
+        ],
+        "y": "OQLF 认可网络空间用 dans le site Web（与 sur le site Web 并存），读到能认",
+        "g": "lieu-street-media-nuances"
+      },
+      {
+        "s": "Tu trouveras la liste complète des pièces à fournir dans le tableau [ci-dessous].",
+        "z": "你会在下表中找到需要提交材料的完整清单。",
+        "x": [
+          ["en dessous de", "句末没有后续名词宾语，不能留着带 de 的介词短语 en dessous de"],
+          ["sous", "sous 是介词，在 tableau 后句末没有名词宾语，不能单独收尾"],
+          ["dessous de", "不存在 *dessous de，且 tableau 后句末无名词须用副词 ci-dessous"]
+        ],
+        "y": "公文与说明中「如下、下文」用复合地点副词 ci-dessous，读到能认",
+        "g": "lieu-adv-compounds-detail"
+      },
+      {
+        "k": "f",
+        "s": "Ne pose pas ta tasse {là-dessus}, la peinture du meuble n'est pas encore sèche.",
+        "r": [],
+        "z": "别把杯子放在那上面，家具的油漆还没干。",
+        "y": "là-dessus 为复合地点副词，单用不接名词表示「在那上面」，读到能认，原句正确",
+        "g": "lieu-adv-compounds-detail"
+      },
+      {
+        "s": "Le ballon est passé [par-dessus] la haie et a atterri dans le jardin du voisin.",
+        "z": "球越过树篱落进了邻居家花园。",
+        "x": [
+          ["dessus", "dessus 是地点副词，不能直接接名词短语 la haie"],
+          ["par-dessus de", "par-dessus 接 la haie 时不加介词 de"],
+          ["au-dessus", "后接 la haie 时 au-dessus 缺少必须带的介词 de"]
+        ],
+        "y": "par-dessus + 名词表示「翻过、越过上方」，读到能认",
+        "g": "lieu-adv-compounds-detail"
+      },
+      {
+        "s": "En hiver, un filet d'air froid passe [par-dessous] la porte d'entrée.",
+        "z": "冬天，一股冷风从大门底下钻进来。",
+        "x": [
+          ["dessous", "dessous 是地点副词，不能直接接名词短语 la porte d'entrée"],
+          ["par-dessous de", "par-dessous 直接接 la porte d'entrée，不加介词 de"],
+          ["au-dessous", "后接 la porte d'entrée 时 au-dessous 缺少必须带的介词 de"]
+        ],
+        "y": "par-dessous + 名词表示「从……下面穿过」，读到能认",
+        "g": "lieu-adv-compounds-detail"
+      }
+    ],
+    "place-prep": [
+      {
+        "s": "Ce vol direct relie Lyon [à] Londres en moins de deux heures.",
+        "z": "这班直飞航班不到两小时就把里昂和伦敦连接起来。",
+        "x": [
+          ["aux", "Londres 虽以 -s 结尾，仍是单数普通城市，relie 后不用复数 aux"],
+          ["au", "Londres 是不带冠词的城市名，relie 后不用阳性缩合 au"],
+          ["en", "Londres 是城市名而非国家，在 relie Lyon 后用 à 不用 en"]
+        ],
+        "y": "词尾带 -s 的单数城市仍直接用 à → à Londres",
+        "g": "pp-city-in"
+      },
+      {
+        "s": "[La] Suisse compte quatre langues nationales officielles.",
+        "z": "瑞士有四种官方国家语言。",
+        "x": [
+          ["En", "Suisse 在此作动词 compte 的主语，须保留定冠词 La，不能用介词 En"],
+          ["À", "Suisse 是作主语的阴性国名，compte 前不能用介词 À"],
+          ["De", "动词 compte 的主语 Suisse 前须用定冠词 La，不能用介词 De"]
+        ],
+        "y": "国名作主语时保留定冠词 → La Suisse",
+        "g": "pp-country-fem-vowel"
+      },
+      {
+        "s": "Chaque été, des millions de visiteurs découvrent [l']Italie pour son patrimoine.",
+        "z": "每年夏天，数以百万计的游客因意大利的文化遗产前来游览它。",
+        "x": [
+          ["en", "动词 découvrent 后接直接宾语，国名 Italie 须保留定冠词 l'，不用介词 en"],
+          ["d'", "découvrent 直接接宾语，不能在 Italie 前用介词 d'"],
+          ["à", "découvrent 直接接宾语，不能在 Italie 前用介词 à"]
+        ],
+        "y": "国名作直接宾语时保留定冠词 → découvrent l'Italie",
+        "g": "pp-country-fem-vowel"
+      },
+      {
+        "s": "Mon frère part travailler deux ans [au] Portugal dès septembre.",
+        "z": "我哥哥九月起去葡萄牙工作两年。",
+        "x": [
+          ["en", "Portugal 为辅音开头的阳性单数国名，part travailler 后不用 en"],
+          ["à", "Portugal 是带冠词的阳性国名，part travailler 后须缩合为 au，不用 à"],
+          ["aux", "Portugal 为单数国名，part travailler 后不用复数 aux"]
+        ],
+        "y": "le Portugal 为辅音开头阳性单数国家 → au Portugal",
+        "g": "pp-country-masc"
+      },
+      {
+        "s": "Cette équipe médicale effectue une mission humanitaire [au] Honduras.",
+        "z": "这支医疗队正在洪都拉斯执行人道主义任务。",
+        "x": [
+          ["en", "le Honduras 以嘘音 h 开头且为阳性单数国家，mission humanitaire 后用 au 不用 en"],
+          ["à l'", "le Honduras 以嘘音 h 开头，不省音，mission 后不用 à l'"],
+          ["aux", "le Honduras 是单数国家，mission 后不用复数 aux"]
+        ],
+        "y": "le Honduras 为嘘音 h 开头阳性单数国家，按辅音规则用 au → au Honduras",
+        "g": "pp-country-masc"
+      },
+      {
+        "k": "t",
+        "s": "Cet architecte a conçu un grand musée [au] Brésil.",
+        "a": [],
+        "h": "辅音开头阳性单数国名前表「在」的介词",
+        "z": "这位建筑师在巴西设计了一座大型博物馆。",
+        "y": "le Brésil 为辅音开头阳性单数国家 → au Brésil",
+        "g": "pp-country-masc"
+      },
+      {
+        "k": "f",
+        "s": "Les archéologues ont étudié un site maya {en Honduras} l'été dernier.",
+        "r": ["au Honduras"],
+        "z": "考古学家去年夏天在洪都拉斯考察了一处玛雅遗址。",
+        "y": "le Honduras 是嘘音 h 开头的阳性单数国家，表「在 / 去」用 au Honduras，不用 en",
+        "g": "pp-country-masc"
+      },
+      {
+        "s": "Beaucoup d'habitants se déplacent quotidiennement à vélo [aux] Pays-Bas.",
+        "z": "在荷兰，许多居民每天骑自行车出行。",
+        "x": [
+          ["au", "Pays-Bas 为复数国名，se déplacent 后须用复数缩合 aux，不用单数 au"],
+          ["en", "Pays-Bas 为复数国名，se déplacent 后不用 en"],
+          ["à", "Pays-Bas 自带复数冠词 les，se déplacent 后须缩合为 aux，不用 à"]
+        ],
+        "y": "les Pays-Bas 为复数国名 → aux Pays-Bas",
+        "g": "pp-country-plural"
+      },
+      {
+        "s": "Nos voisins partent naviguer deux semaines [aux] Antilles en février.",
+        "z": "我们邻居二月去安的列斯群岛航海两周。",
+        "x": [
+          ["en", "Antilles 为复数群岛名，partent naviguer 后不用 en"],
+          ["au", "Antilles 为复数群岛名，partent naviguer 后不用单数 au"],
+          ["à", "Antilles 自带复数冠词 les，partent naviguer 后须缩合为 aux，不用 à"]
+        ],
+        "y": "les Antilles 为复数群岛 → aux Antilles",
+        "g": "pp-country-plural"
+      },
+      {
+        "k": "f",
+        "s": "Son oncle a travaillé plusieurs années {en Philippines} comme ingénieur.",
+        "r": ["aux Philippines"],
+        "z": "他叔叔曾在菲律宾当了好几年工程师。",
+        "y": "les Philippines 是复数国名，表「在 / 去」用 aux Philippines，不用 en",
+        "g": "pp-country-plural"
+      },
+      {
+        "s": "Demain matin, toute l'équipe part [pour la] Grèce afin de tourner un documentaire.",
+        "z": "明天早上，整个团队动身去希腊拍摄一部纪录片。",
+        "x": [
+          ["pour", "part pour 后接带冠词的阴性国名 Grèce 时不能省去冠词 la"],
+          ["de la", "后文 afin de tourner 表目的地，part 后不能用表起点的 de la"],
+          ["au", "Grèce 为阴性国名，part 后不用阳性缩合 au"]
+        ],
+        "y": "partir pour + 带冠词国名表示动身前往 → part pour la Grèce",
+        "g": "pp-from-places"
+      },
+      {
+        "s": "Cet observatoire astronomique est installé [en] Arizona, au cœur du désert.",
+        "z": "这座天文台建在沙漠腹地的亚利桑那州。",
+        "x": [
+          ["au", "Arizona 为元音开头的阳性美国州名，est installé 后不能用辅音阳性缩合 au"],
+          ["aux", "Arizona 为单数州名，est installé 后不用复数 aux"],
+          ["à", "Arizona 是美国州名而非城市名，est installé 后不用城市介词 à"]
+        ],
+        "y": "元音开头的阳性美国州常用 en（亦认可 dans l'Arizona）→ en Arizona",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "Depuis son retour, elle pense encore très souvent [à la] France.",
+        "z": "回来以后，她仍然经常想起法国。",
+        "x": [
+          ["en", "动词 pense 支配固有介词 à，后接国名 France 保留定冠词 la，不改地点介词 en"],
+          ["au", "France 为阴性国名，pense 后不用阳性缩合 au"],
+          ["de", "动词 pense 表达「想起」支配 à 而非 de，且后接 France 须留冠词"]
+        ],
+        "y": "penser à 支配固有介词 à，国名保留定冠词 → pense à la France",
+        "g": "pp-from-places"
+      },
+      {
+        "s": "Dans ce chapitre, l'historien parle longuement [de l']Italie de la Renaissance.",
+        "z": "在这一章里，历史学家详细讲述了文艺复兴时期的意大利。",
+        "x": [
+          ["en", "动词 parle 支配介词 de，后接国名 Italie 不用地点介词 en"],
+          ["à", "动词 parle 表达「谈论某国」支配 de 而非 à"],
+          ["du", "Italie 为阴性且元音开头，parle 后不能用辅音阳性缩合 du"]
+        ],
+        "y": "parler de 支配固有介词 de，国名保留定冠词 → parle de l'Italie",
+        "g": "pp-from-places"
+      },
+      {
+        "k": "f",
+        "s": "Ce réalisateur consacre son dernier documentaire {à la Grèce} antique.",
+        "r": [],
+        "z": "这位导演把他的最新纪录片献给了古希腊。",
+        "y": "consacrer qc à 支配介词 à，后接国名保留定冠词 la Grèce，原句正确",
+        "g": "pp-from-places"
+      },
+      {
+        "s": "Ce biologiste marin étudie les récifs coralliens [au] Belize.",
+        "z": "这位海洋生物学家在伯利兹研究珊瑚礁。",
+        "x": [
+          ["en", "le Belize 虽以 -e 结尾，却属阳性国名例外，étudie 后用 au 不用 en"],
+          ["à", "le Belize 为带冠词阳性国名，étudie 后须缩合为 au，不用 à"],
+          ["aux", "le Belize 为单数国名，étudie 后不用复数 aux"]
+        ],
+        "y": "le Belize 为 -e 结尾阳性国名例外 → au Belize",
+        "g": "pp-masc-e-exceptions"
+      },
+      {
+        "s": "Ce violoniste donne trois concerts [en] Israël au mois de mai.",
+        "z": "这位小提琴家五月在以色列举办三场音乐会。",
+        "x": [
+          ["au", "Israël 以元音开头且无冠词，donne trois concerts 后用 en 不用 au"],
+          ["à l'", "Israël 为无冠词国名，donne trois concerts 后不加 l'"],
+          ["aux", "Israël 为单数国名，donne trois concerts 后不用复数 aux"]
+        ],
+        "y": "元音开头国名 Israël 表「在 / 去」用 en → en Israël",
+        "g": "pp-vowel-masc-countries"
+      },
+      {
+        "k": "t",
+        "s": "Ce colis postal vient [d'Israël] et a mis cinq jours à arriver.",
+        "a": [],
+        "h": "来源介词 + Israël（注意省音）",
+        "z": "这个邮政包裹来自以色列，走了五天才到。",
+        "y": "Israël 以元音开头，来源用省音 d' → d'Israël",
+        "g": "pp-vowel-masc-countries"
+      },
+      {
+        "s": "Ce manuel présente la géographie et les cantons [de la] Suisse.",
+        "z": "这本教材介绍瑞士的地理和各个州。",
+        "x": [
+          ["de", "前文 la géographie et les cantons 确指瑞士国家整体，阴性国名 Suisse 须保留定冠词 de la"],
+          ["du", "la Suisse 为阴性国名，les cantons 后不用阳性缩合 du"],
+          ["en", "les cantons 后表示所属关系用 de la Suisse，不用地点介词 en"]
+        ],
+        "y": "确指该国整体政治地理属性时，阴性国名保留定冠词 → de la Suisse",
+        "g": "pp-origin-products"
+      },
+      {
+        "s": "Le rapport analyse l'évolution récente de l'économie [de l']Espagne.",
+        "z": "这份报告分析了西班牙经济的近期演变。",
+        "x": [
+          ["d'", "前文 l'économie 确指西班牙国家整体经济，阴性国名 Espagne 须保留定冠词 de l'"],
+          ["du", "l'Espagne 为阴性且元音开头，l'économie 后不能用辅音阳性缩合 du"],
+          ["en", "l'économie 后表示所属关系用 de l'Espagne，不用地点介词 en"]
+        ],
+        "y": "确指该国整体而非商品类别时，阴性国名保留定冠词 → de l'Espagne",
+        "g": "pp-origin-products"
+      },
+      {
+        "k": "f",
+        "s": "Ce photographe documente depuis dix ans le littoral {de la Bretagne}.",
+        "r": [],
+        "z": "这位摄影师十年来一直记录布列塔尼大区的海岸线。",
+        "y": "此处确指布列塔尼大区的海岸领土，而非特产类别，保留定冠词 de la Bretagne，原句正确",
+        "g": "pp-origin-products"
+      },
+      {
+        "s": "L'intrigue de ce roman se déroule [dans la] France du XIXe siècle.",
+        "z": "这部小说的情节发生在十九世纪的法国。",
+        "x": [
+          ["en", "国名 France 后带临时后置补语 du XIXe siècle，阻断 en，须用 dans la"],
+          ["à la", "带限定补语 du XIXe siècle 的国名用 dans la France，不用 à la"],
+          ["au", "la France 为阴性国名，在 du XIXe siècle 前不用阳性 au"]
+        ],
+        "y": "国名带临时限定成分时阻断 en，改用 dans + 限定词 → dans la France du XIXe siècle",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Ce film d'animation a connu un succès immense [dans] tout le Japon.",
+        "z": "这部动画电影在全日本获得了巨大成功。",
+        "x": [
+          ["en", "国名带限定词 tout le Japon，阻断 en，须改用 dans"],
+          ["au", "后文已有 tout le Japon，不能在 tout 前再用缩合介词 au"],
+          ["à", "国名带限定词 tout le Japon 时表范围用 dans，不用 à"]
+        ],
+        "y": "国名带 tout le 等限定成分时改用 dans → dans tout le Japon",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Cette botaniste travaille [en] Afrique du Sud depuis cinq ans.",
+        "z": "这位植物学家在南非工作五年了。",
+        "x": [
+          ["dans l'", "Afrique du Sud 中的 du Sud 是国名自带固有成分而非临时修饰，travaille 后用 en"],
+          ["au", "l'Afrique du Sud 为阴性且元音开头，travaille 后不用 au"],
+          ["à l'", "国名 l'Afrique du Sud 前表「在」不用 à l'"]
+        ],
+        "y": "du Sud 是官方国名自带成分，不触发 dans，按阴性元音国用 en → en Afrique du Sud",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Ce train part de Metz et arrive à la gare centrale, en plein centre-ville, [à] Luxembourg.",
+        "z": "这趟列车从梅斯出发，抵达卢森堡市正市中心的中央车站。",
+        "x": [
+          ["au", "前文 gare centrale, en plein centre-ville 指明是首都城市，城市用 à Luxembourg 而非国家 au"],
+          ["en", "Luxembourg 作城市名（centre-ville）前用 à，不用 en"],
+          ["aux", "Luxembourg 为单数城市名，centre-ville 后不用复数 aux"]
+        ],
+        "y": "由 centre-ville 锚定为卢森堡市，城市前用 à → à Luxembourg",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Le taux de TVA est plus bas dans ce petit pays frontalier, [au] Luxembourg.",
+        "z": "在这个邻近小国卢森堡，增值税率更低。",
+        "x": [
+          ["à", "前文 ce petit pays frontalier 指明是国家，阳性国名用 au Luxembourg 而非城市 à"],
+          ["en", "le Luxembourg 为辅音开头阳性国名，pays frontalier 后不用 en"],
+          ["aux", "le Luxembourg 为单数国家，pays frontalier 后不用复数 aux"]
+        ],
+        "y": "由 pays frontalier 锚定为卢森堡大公国，阳性国名用 au → au Luxembourg",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Nous visitons le quartier historique de la capitale provinciale [à] Québec.",
+        "z": "我们游览省会魁北克市的历史街区。",
+        "x": [
+          ["au", "前文 quartier historique de la capitale provinciale 指明是城市，用 à Québec 而非省份 au"],
+          ["en", "Québec 作城市名（capitale provinciale）前用 à，不用 en"],
+          ["dans le", "前文指明城市 capitale provinciale，不用省名介词 dans le"]
+        ],
+        "y": "由 capitale provinciale 锚定为魁北克市，城市前用 à → à Québec",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "k": "t",
+        "s": "Cette architecte dirige un grand chantier dans la capitale mexicaine, [à] Mexico.",
+        "a": [],
+        "h": "城市名前表「在」的介词（墨西哥城）",
+        "z": "这位建筑师在墨西哥首都墨西哥城主持一项大型工程。",
+        "y": "Mexico 为城市名（墨西哥城），用 à Mexico（国家为 au Mexique）",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "k": "f",
+        "s": "Ce documentaire suit de jeunes musiciens {en une} Italie en pleine transformation.",
+        "r": ["dans une"],
+        "z": "这部纪录片跟拍处于剧烈变革中的意大利年轻音乐家。",
+        "y": "国名带不定冠词与修饰语 une Italie en pleine transformation 时不能用 en，须改用 dans une",
+        "g": "pp-modified-homonyms"
+      },
+      {
+        "s": "Chaque automne, nos amis louent un voilier [en] Corse pour explorer les calanques.",
+        "z": "每年秋天，我们朋友都会在科西嘉租一艘帆船探索峡湾。",
+        "x": [
+          ["à", "la Corse 为带阴性冠词的欧洲大岛，louent un voilier 后用 en Corse，不用 à"],
+          ["au", "la Corse 为阴性大岛，louent un voilier 后不用阳性 au"],
+          ["aux", "la Corse 为单数岛名，louent un voilier 后不用复数 aux"]
+        ],
+        "y": "欧洲阴性大岛（la Corse）用 en → en Corse",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Cette association construit des écoles primaires [en] Haïti depuis dix ans.",
+        "z": "这个协会十年来一直在海地援建小学。",
+        "x": [
+          ["au", "Haïti 不带定冠词且以哑音 h 开头，construit 后不用 au"],
+          ["aux", "Haïti 为单数岛国名，construit 后不用复数 aux"],
+          ["dans", "无冠词岛国名 Haïti 前不能直接用 dans"]
+        ],
+        "y": "Haïti 是无冠词岛国例外，en Haïti（与 à Haïti 均成立，en 远更常用）",
+        "g": "pp-islands"
+      },
+      {
+        "k": "t",
+        "s": "Ces peintures naïves très colorées proviennent [d'Haïti].",
+        "a": [],
+        "h": "来源介词 + Haïti（注意省音）",
+        "z": "这些色彩鲜艳的稚拙派画作来自海地。",
+        "y": "Haïti 为哑音 h 开头无冠词岛国，来源用省音 d' → d'Haïti",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Sa cousine enseigne les mathématiques dans un lycée [en] Martinique.",
+        "z": "她表妹在马提尼克的一所高中教数学。",
+        "x": [
+          ["au", "la Martinique 为阴性岛名，dans un lycée 后不用阳性缩合 au"],
+          ["aux", "la Martinique 为单数海外省，dans un lycée 后不用复数 aux"],
+          ["dans", "无冠词的 Martinique 前不能直接用 dans"]
+        ],
+        "y": "Martinique 可用 en Martinique 或 à la Martinique，这里为 en Martinique",
+        "g": "pp-islands"
+      },
+      {
+        "k": "f",
+        "s": "Pendant les vacances de février, mes grands-parents séjournent {à la Martinique}.",
+        "r": [],
+        "z": "二月假期里，我外公外婆在马提尼克小住。",
+        "y": "OQLF 确认 à la Martinique 与 en Martinique 均规范有效，原句正确",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Ce géologue étudie le volcan du Piton de la Fournaise [à] La Réunion.",
+        "z": "这位地质学家在留尼汪研究富尔奈斯火山。",
+        "x": [
+          ["au", "La Réunion 自带阴性冠词 La，étudie 后不能用阳性缩合 au"],
+          ["aux", "La Réunion 为单数海外省，étudie 后不用复数 aux"],
+          ["en", "La Réunion 保留了定冠词 La，不能说 *en La Réunion"]
+        ],
+        "y": "La Réunion 保留定冠词 La，常用 à La Réunion",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Nous avons fait le tour des marais salants à vélo [sur] l'île de Ré.",
+        "z": "我们在雷岛骑自行车绕盐田游了一圈。",
+        "x": [
+          ["en", "明确写出带定冠词的 l'île de Ré 时不能用 en"],
+          ["au", "l'île de Ré 为阴性且已带 l'，不能用阳性缩合 au"],
+          ["aux", "l'île de Ré 为单数，不能用复数 aux"]
+        ],
+        "y": "明确写出 l'île de 时按视角用 sur / à / dans l'île de → sur l'île de Ré",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Ce voilier fait escale dans le port de Bridgetown, [à la] Barbade.",
+        "z": "这艘帆船停靠在巴巴多斯的布里奇顿港。",
+        "x": [
+          ["au", "la Barbade 为阴性带冠词岛国名，port de Bridgetown 后不用阳性 au"],
+          ["aux", "la Barbade 为单数岛国名，port de Bridgetown 后不用复数 aux"],
+          ["à le", "la Barbade 为阴性名词，不能配阳性冠词 *à le"]
+        ],
+        "y": "少数带阴性冠词的远洋岛国名习惯用 à la（à la Barbade、à la Grenade），读到能认",
+        "g": "pp-islands"
+      },
+      {
+        "s": "Les touristes embarquent pour une croisière d'une heure [sur] la Seine.",
+        "z": "游客们登船开启一小时的塞纳河游船之旅。",
+        "x": [
+          ["en", "介词 en 不接带定冠词的河流名 la Seine"],
+          ["au", "la Seine 为阴性河流名且已带 la，croisière 后不用 au"],
+          ["aux", "la Seine 为单数河流名，croisière 后不用复数 aux"]
+        ],
+        "y": "在河流上航行或游船用 sur → sur la Seine",
+        "g": "pp-regions-mountains"
+      },
+      {
+        "s": "Ce biologiste observe les dauphins qui vivent [en] Méditerranée.",
+        "z": "这位生物学家观察生活在地中海的海豚。",
+        "x": [
+          ["au", "Méditerranée 为阴性海域名，vivent 后不用阳性 au"],
+          ["à", "海域名 Méditerranée 表「在地中海里」用 en，不用 à"],
+          ["aux", "Méditerranée 为单数海域名，vivent 后不用复数 aux"]
+        ],
+        "y": "地中海前习惯用 en → en Méditerranée",
+        "g": "pp-regions-mountains"
+      },
+      {
+        "s": "Cette galerie d'art contemporain se trouve [dans le] Marais, près de la place des Vosges.",
+        "z": "这家当代艺术画廊位于玛黑区，靠近孚日广场。",
+        "x": [
+          ["en", "城市街区 le Marais（place des Vosges 旁）用 dans le，不用 en"],
+          ["à", "le Marais 为带冠词的巴黎街区名，se trouve 后不能省略冠词写 à"],
+          ["aux", "le Marais 为单数街区名，se trouve 后不用复数 aux"]
+        ],
+        "y": "城市街区与行政区用 dans le / la → dans le Marais",
+        "g": "pp-regions-mountains"
+      },
+      {
+        "s": "Mes beaux-parents possèdent une maison de campagne [dans le] Var.",
+        "z": "我岳父母在瓦尔省有一栋乡间别墅。",
+        "x": [
+          ["au", "法国阳性省名 le Var 按习惯用 dans le Var，possèdent 后不用 au"],
+          ["en", "阳性省名 le Var（maison de campagne 所在）按习惯用 dans le，不用 en"],
+          ["à", "Var 是省名而非城市，maison de campagne 后不用 à"]
+        ],
+        "y": "辅音开头的阳性法国省名通常用 dans le → dans le Var",
+        "g": "pp-departements"
+      },
+      {
+        "s": "Le festival de musique a lieu cet été [dans les] Bouches-du-Rhône.",
+        "z": "今年夏天音乐节在罗讷河口省举办。",
+        "x": [
+          ["en", "复数省名 les Bouches-du-Rhône 在 festival a lieu 后不用 en"],
+          ["à", "复数省名 les Bouches-du-Rhône 不能单用 à"],
+          ["au", "les Bouches-du-Rhône 为复数省名，不能用单数 au"]
+        ],
+        "y": "复数法国省名通常用 dans les → dans les Bouches-du-Rhône",
+        "g": "pp-departements"
+      },
+      {
+        "s": "Nous visitons plusieurs grottes préhistoriques [en] Dordogne cet été.",
+        "z": "今年夏天我们游览多尔多涅省的几处史前洞穴。",
+        "x": [
+          ["au", "la Dordogne 为阴性省名，grottes préhistoriques 后不用阳性 au"],
+          ["à", "Dordogne 为省名而非城市，grottes préhistoriques 后不用 à"],
+          ["aux", "la Dordogne 为单数省名，不用复数 aux"]
+        ],
+        "y": "Dordogne、Vendée 等部分阴性省按当地习惯用 en → en Dordogne",
+        "g": "pp-departements"
+      },
+      {
+        "k": "f",
+        "s": "Mon cousin travaille comme ingénieur {dans l'Isère}, près de Grenoble.",
+        "r": [],
+        "z": "我表哥在格勒诺布尔附近的伊泽尔省当工程师。",
+        "y": "Isère 省按习惯 dans l'Isère 与 en Isère 并存，原句正确",
+        "g": "pp-departements"
+      },
+      {
+        "s": "Tous les quatre ans, le Vendée Globe part des Sables-d'Olonne et revient [aux] Sables-d'Olonne.",
+        "z": "每四年一届的旺代环球帆船赛从莱萨布勒多洛讷出发，并回到那里。",
+        "x": [
+          ["à Les", "Les Sables-d'Olonne 自带复数冠词 Les，revient 后遇 à 必须缩合为 aux，不能分写 à Les"],
+          ["à", "Les Sables-d'Olonne 自带复数冠词 Les，revient 后不能省略冠词只写 à"],
+          ["en", "Les Sables-d'Olonne 是海滨城市名，revient 后不用 en"]
+        ],
+        "y": "自带复数定冠词 Les 的城市名遇 à 缩合为 aux → aux Sables-d'Olonne",
+        "g": "pp-article-cities"
+      },
+      {
+        "k": "f",
+        "s": "Le ferry en provenance {du Rochelle} accoste dans dix minutes.",
+        "r": ["de La Rochelle"],
+        "z": "从拉罗谢尔开来的渡轮十分钟后靠岸。",
+        "y": "La Rochelle 自带阴性定冠词 La，不缩合且保留大写 → de La Rochelle",
+        "g": "pp-article-cities"
+      },
+      {
+        "s": "Cette chercheuse effectue un postdoctorat à Stanford, [en] Californie.",
+        "z": "这位女研究员在加利福尼亚州的斯坦福做博士后。",
+        "x": [
+          ["au", "la Californie 为阴性美国州名，Stanford 后不用阳性 au"],
+          ["à", "Californie 为州名而非城市（前文已有 à Stanford），不用 à"],
+          ["aux", "la Californie 为单数州名，不用复数 aux"]
+        ],
+        "y": "北美阴性州名用 en → en Californie",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "L'université de Toronto se situe [en] Ontario.",
+        "z": "多伦多大学位于安大略省。",
+        "x": [
+          ["au", "Ontario 以元音开头，université de Toronto 后用 en 而不用 au"],
+          ["à", "Ontario 为加拿大省名而非城市，se situe 后不用 à"],
+          ["aux", "Ontario 为单数省名，se situe 后不用复数 aux"]
+        ],
+        "y": "元音开头的加拿大省名用 en → en Ontario",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "L'hiver est long et enneigé dans cette province francophone, [au] Québec.",
+        "z": "在这个法语省份魁北克，冬天漫长而多雪。",
+        "x": [
+          ["en", "le Québec 为辅音开头的阳性加拿大省（province francophone），不用 en"],
+          ["à la", "le Québec 为阳性省名，province francophone 后不能用阴性 à la"],
+          ["aux", "le Québec 为单数省名，不能用复数 aux"]
+        ],
+        "y": "辅音开头的阳性加拿大省名用 au → au Québec",
+        "g": "pp-states-provinces"
+      },
+      {
+        "k": "f",
+        "s": "Cet astronome travaille dans un observatoire situé {dans le Texas}.",
+        "r": [],
+        "z": "这位天文学家在位于得克萨斯州的一座天文台工作。",
+        "y": "辅音开头的阳性美国州 au Texas 与 dans le Texas 均获 OQLF 认可，原句正确",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "Des glaciologues mènent une expédition scientifique [dans les] Territoires du Nord-Ouest.",
+        "z": "冰川学家们正在西北地区开展科学考察。",
+        "x": [
+          ["en", "复数地区 Territoires du Nord-Ouest 在 expédition scientifique 后不用 en"],
+          ["au", "Territoires du Nord-Ouest 为复数地区名，不能用单数 au"],
+          ["à", "复数地区 Territoires du Nord-Ouest 前不能单用 à"]
+        ],
+        "y": "复数加拿大地区可用 aux 或 dans les → dans les Territoires du Nord-Ouest",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "Elle habite une petite ville rurale située [dans l'État de] New York, loin de Manhattan.",
+        "z": "她住在纽约州的一座乡村小镇，远离曼哈顿。",
+        "x": [
+          ["au", "前文 ville rurale 与 loin de Manhattan 指明是与城市同名的州，不能写成 *au New York"],
+          ["en", "New York 与城市同名，表示所在州不能写成 *en New York"],
+          ["aux", "New York 为单数州名，不能用复数 aux"]
+        ],
+        "y": "与知名城市同名的美国州用 dans l'État de 消歧 → dans l'État de New York",
+        "g": "pp-states-provinces"
+      },
+      {
+        "s": "Ce botaniste étudie la flore volcanique [à] Hawaï.",
+        "z": "这位植物学家在夏威夷研究火山植物群。",
+        "x": [
+          ["au", "Hawaï 属岛屿州名，flore volcanique 后按惯例用 à Hawaï，不用 au"],
+          ["aux", "Hawaï 作单数岛名处理，不用复数 aux"],
+          ["dans le", "Hawaï 为无冠词岛屿州名，不能写 *dans le Hawaï"]
+        ],
+        "y": "岛屿型北美州省（Hawaï、Terre-Neuve-et-Labrador 等）用 à → à Hawaï",
+        "g": "pp-states-provinces"
+      },
+      {
+        "k": "f",
+        "s": "Charlottetown est la capitale provinciale située {en} l'Île-du-Prince-Édouard.",
+        "r": ["à"],
+        "z": "夏洛特敦是爱德华王子岛省的省会。",
+        "y": "含岛屿意义的加拿大省名须用 à，且 en 不接定冠词 l' → à l'Île-du-Prince-Édouard",
+        "g": "pp-states-provinces"
+      },
+      {
+        "k": "f",
+        "s": "Ma sœur rêve de visiter les parcs nationaux {au} Californie l'été prochain.",
+        "r": ["en"],
+        "z": "我妹妹梦想明年夏天去游览加利福尼亚州的国家公园。",
+        "y": "la Californie 是阴性美国州名，表「在 / 去」用 en Californie，不用阳性 au",
+        "g": "pp-states-provinces"
+      },
+      {
+        "k": "t",
+        "s": "Nos amis passent les vacances de Noël [en] Floride.",
+        "a": [],
+        "h": "阴性美国州名前表「在 / 去」的介词",
+        "z": "我们朋友们在佛罗里达州过圣诞假期。",
+        "y": "la Floride 为阴性美国州名 → en Floride",
+        "g": "pp-states-provinces"
+      },
+      {
+        "k": "f",
+        "s": "Chaque été, des centaines de troupes jouent {en Avignon} pendant le festival.",
+        "r": [],
+        "z": "每年夏天，数百个剧团在戏剧节期间到阿维尼翁演出。",
+        "y": "en Avignon 属法国南部古城传统地方用法，与 à Avignon 并存，读到能认，原句正确",
+        "g": "pp-city-register-detail"
+      },
+      {
+        "s": "La nuit, les bus de nuit circulent [dans] Paris et en proche banlieue.",
+        "z": "夜间，夜班公交在巴黎城区内及近郊运行。",
+        "x": [
+          ["au", "普通城市名 Paris 不带冠词，circulent 后不用 au"],
+          ["aux", "Paris 为单数城市名，circulent 后不用复数 aux"],
+          ["chez", "chez 后接人、职业或机构名，不接城市名 Paris"]
+        ],
+        "y": "城市名前加 dans 强调「在城区内部 / 整个城市范围内」，读到能认",
+        "g": "pp-city-register-detail"
+      },
+      {
+        "s": "Dans une conversation familière, mon collègue dit qu'il monte [sur] Paris jeudi pour un salon.",
+        "z": "在随意聊天时，我同事说他周四去巴黎参加一个展会。",
+        "x": [
+          ["au", "普通城市名 Paris 不带冠词，monte 后不用 au"],
+          ["aux", "Paris 为单数城市名，monte 后不用复数 aux"],
+          ["chez", "chez 后接人、职业或机构名，不接城市名 Paris"]
+        ],
+        "y": "日常非正式对话中常见 sur + 城市名表示「往 / 在某城一带」，读到能认",
+        "g": "pp-city-register-detail"
+      },
+      {
+        "s": "Dans un échange informel, cet ingénieur explique qu'il travaille actuellement [sur] Lyon.",
+        "z": "在非正式交流中，这位工程师解释说他目前在里昂一带工作。",
+        "x": [
+          ["au", "普通城市名 Lyon 不带冠词，travaille 后不用 au"],
+          ["aux", "Lyon 为单数城市名，travaille 后不用复数 aux"],
+          ["chez", "chez 后接人、职业或机构名，不接城市名 Lyon"]
+        ],
+        "y": "非正式对话中常见 sur + 城市名表示「在某城一带」，读到能认",
+        "g": "pp-city-register-detail"
+      }
+    ]
+  }
+}

@@ -217,7 +217,15 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "复合关系代词 lequel 四形性数配合", "status": "unchecked" }
       ],
-      "from": ["F-01"]
+      "from": ["F-01"],
+      "cross": {
+        "topic": "spatial-prep-lequel",
+        "owner": { "point": "relatifs-composes", "rule": "rc-ou-vs-dans-lequel" },
+        "peers": [
+          { "point": "lieu", "rule": "lieu-locutions-de" },
+          { "point": "relatifs-composes", "rule": "rc-prep-lequel" }
+        ]
+      }
     },
     {
       "id": "rc-prep-stranding-error",
@@ -1194,7 +1202,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "精确方位介词 sous / derrière / devant + lequel 不可省为 où", "status": "unchecked" }
       ],
-      "from": ["F-39"]
+      "from": ["F-39"],
+      "cross": {
+        "topic": "spatial-prep-lequel",
+        "owner": { "point": "relatifs-composes", "rule": "rc-ou-vs-dans-lequel" },
+        "peers": [
+          { "point": "lieu", "rule": "lieu-locutions-de" },
+          { "point": "relatifs-composes", "rule": "rc-prep-lequel" }
+        ]
+      }
     },
     {
       "id": "rc-dans-la-mesure-ou-blocker",

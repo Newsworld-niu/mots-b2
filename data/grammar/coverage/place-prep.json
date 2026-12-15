@@ -1,0 +1,1057 @@
+{
+  "point": "place-prep",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-P01", "by": "fable", "text": "普通城市用 à / de（含元音及 -s 结尾单数城）" },
+    { "id": "F-P02", "by": "fable", "text": "阴性国名与各大洲用 en / de（d'）" },
+    { "id": "F-P03", "by": "fable", "text": "辅音开头阳性单数国名用 au / du" },
+    { "id": "F-P04", "by": "fable", "text": "复数国名与群岛用 aux / des" },
+    { "id": "F-P05", "by": "fable", "text": "来源对称体系、动词框架与 partir pour" },
+    { "id": "F-P06", "by": "fable", "text": "-e 结尾阳性国名例外（le Mexique 等）" },
+    { "id": "F-P07", "by": "fable", "text": "元音开头阳性国名与 Israël 用 en / d'" },
+    { "id": "F-P08", "by": "fable", "text": "产地表达：阴省阳留及 de 与 de la 对比" },
+    { "id": "F-P09", "by": "fable", "text": "带限定成分国名用 dans + 限定词与主宾语冠词" },
+    { "id": "F-P10", "by": "fable", "text": "同名或相近国、省、城须靠行政地理锚消歧" },
+    { "id": "F-P11", "by": "fable", "text": "无冠词岛国、阴性大岛与群岛介词分类" },
+    { "id": "F-P12", "by": "fable", "text": "法国海外省与领地及 à / sur / dans l'île de" },
+    { "id": "F-P13", "by": "fable", "text": "法国大区、历史地区、山脉、河流、海洋与城区" },
+    { "id": "F-P14", "by": "fable", "text": "法国省名介词倾向（新增进阶规则，不写铁律）" },
+    { "id": "F-P15", "by": "fable", "text": "自带定冠词城市名的大小写与缩合" },
+    { "id": "F-P16", "by": "fable", "text": "北美州省阴阳性、元音、岛屿省与复数地区" },
+    { "id": "A-P01", "by": "astra", "text": "à la Martinique / en Martinique 并存，删旧式说法" },
+    { "id": "A-P02", "by": "astra", "text": "北美州省 au / dans le 等真实两可须承认" },
+    { "id": "A-P03", "by": "astra", "text": "de la + 阴性国名表确指时合法，复核旧题" },
+    { "id": "A-P04", "by": "astra", "text": "动词支配的 à / de（penser à 等）与地点介词区分" },
+    { "id": "A-P05", "by": "astra", "text": "嘘音 h 国名（le Honduras → au）与哑音 h 区分" },
+    { "id": "A-P06", "by": "astra", "text": "à la Barbade / Grenade 与 Jamaïque 补充" },
+    { "id": "O-P01", "by": "opus", "text": "Haïti 用 en / à 皆可（en 更常用），来源 d'Haïti" },
+    { "id": "O-P02", "by": "opus", "text": "en Avignon / en Arles 与 dans + 城市放辨认" },
+    { "id": "O-P03", "by": "opus", "text": "口语 sur + 城市（上 / 往某城一带）放辨认" },
+    { "id": "O-P04", "by": "opus", "text": "与城市同名的美国州用 dans l'État de New York" },
+    { "id": "O-P05", "by": "opus", "text": "名称自带成分（Corée du Sud）与临时限定区分" },
+    { "id": "O-P06", "by": "opus", "text": "article-cities 与 states-provinces 载 must" },
+    { "id": "O-P07", "by": "opus", "text": "国名阴阳性与带冠词城市、contraction 双向互链" }
+  ],
+  "items": [
+    {
+      "id": "pp-city-basic-a",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-city-in",
+      "claim": "不带冠词的普通城市名（含元音开头 à Amsterdam）表「在 / 去」直接用 à，不加定冠词。",
+      "cue": "不带冠词的普通城市名，表示「在某城」或「去某城」都用介词 {p:à}",
+      "examples": [
+        "J'habite {p:à} Lyon.",
+        "Nous allons {p:à} Amsterdam ce week-end."
+      ],
+      "drills": [
+        { "s": "Nous allons à Amsterdam en train ce week-end." },
+        { "s": "Nous passons nos vacances à Marseille." },
+        { "s": "Nous passons nos vacances à Amsterdam." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "普通城市名前用 à", "status": "unchecked" }
+      ],
+      "from": ["F-P01"]
+    },
+    {
+      "id": "pp-city-final-s",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-city-in",
+      "claim": "词尾带 -s 的单数城市名（Athènes、Londres、Cannes、Nantes）仍属单数普通城市，直接用 à，不变 aux。",
+      "cue": "词尾带 -s 的单数城市名",
+      "examples": [
+        "Il travaille {p:à} Athènes depuis deux ans."
+      ],
+      "drills": [
+        { "s": "Nous avons passé une semaine à Athènes au printemps." },
+        { "s": "Il travaille à Athènes depuis deux ans." },
+        { "s": "Ce vol direct relie Lyon à Londres en moins de deux heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-s 结尾单数城市名前用 à", "status": "unchecked" }
+      ],
+      "from": ["F-P01"]
+    },
+    {
+      "id": "pp-country-fem-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-country-fem-vowel",
+      "claim": "带冠词的阴性单数国家（大多以 -e 结尾：la France、la Chine、la Suisse、la Corée du Sud、la Nouvelle-Zélande）表「在 / 去」一般用 en 且省冠词。",
+      "cue": "带冠词的阴性单数国家",
+      "examples": [
+        "Elle va {p:en} Chine cet automne.",
+        "Nous passons nos vacances {p:en} Italie."
+      ],
+      "drills": [
+        { "s": "Cette entreprise ouvre un bureau en Corée du Sud l'an prochain." },
+        { "s": "Léa s'est installée en Nouvelle-Zélande après ses études." },
+        { "s": "Mes amis reviennent de République tchèque." }
+      ],
+      "cross": {
+        "topic": "country-gender-prep",
+        "owner": { "point": "place-prep", "rule": "pp-country-fem-vowel" },
+        "peers": [
+          { "point": "art-gender", "rule": "gender-by-meaning" },
+          { "point": "articles-nuances", "rule": "art-titles-names" },
+          { "point": "contraction", "rule": "place-names-contract" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴性国名用 en", "status": "unchecked" }
+      ],
+      "from": ["F-P02", "O-P07"]
+    },
+    {
+      "id": "pp-continent-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-country-fem-vowel",
+      "claim": "各大洲名称均以元音开头（Europe、Asie、Afrique、Amérique、Océanie、Antarctique），表「在 / 去」用 en 且连诵。",
+      "cue": "各大洲名称均以元音开头",
+      "examples": [
+        "Ils rêvent de voyager trois mois {p:en} Amérique du Sud."
+      ],
+      "drills": [
+        { "s": "Ils rêvent de voyager trois mois en Amérique du Sud." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "大洲名称前用 en", "status": "unchecked" }
+      ],
+      "from": ["F-P02"]
+    },
+    {
+      "id": "pp-country-subject-obj-def",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-country-fem-vowel",
+      "claim": "边界：国名作主语或直接宾语时须保留定冠词（La Suisse m'attire、découvrir l'Italie），进入地点介词结构才省冠词。",
+      "cue": "国名作主语或直接宾语时须保留定冠词",
+      "examples": [
+        "{a:La} Suisse m'attire beaucoup : je rêve de vivre {p:en} Suisse."
+      ],
+      "drills": [
+        { "s": "La Suisse compte quatre langues nationales officielles." },
+        { "s": "Chaque été, des millions de visiteurs découvrent l'Italie pour son patrimoine." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名作主语与直接宾语保留定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-P09"]
+    },
+    {
+      "id": "pp-country-masc-au",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-country-masc",
+      "claim": "辅音开头的阳性单数国家（le Canada、le Japon、le Brésil、le Portugal、le Royaume-Uni）表「在 / 去」用缩合形式 au。",
+      "cue": "表示「在 / 去」时用缩合形式 {p:au}",
+      "examples": [
+        "Il travaille {p:au} Canada.",
+        "Mon cousin fait ses études {p:au} Royaume-Uni."
+      ],
+      "drills": [
+        { "s": "Mon cousin fait ses études au Royaume-Uni." },
+        { "s": "Cette journaliste a vécu cinq ans en Royaume-Uni." },
+        { "s": "Mon frère part travailler deux ans au Portugal dès septembre." },
+        { "s": "Cet architecte a conçu un grand musée au Brésil." }
+      ],
+      "cross": {
+        "topic": "country-prepositions",
+        "owner": { "point": "place-prep", "rule": "pp-country-masc" },
+        "peers": [
+          { "point": "contraction", "rule": "place-names-contract" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "辅音开头阳性国名用 au", "status": "unchecked" }
+      ],
+      "from": ["F-P03", "O-P07"]
+    },
+    {
+      "id": "pp-country-h-aspire-au",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pp-country-masc",
+      "claim": "以嘘音 h（h aspiré）开头的阳性单数国名（如 le Honduras）按辅音处理，用 au Honduras / du Honduras，区别于哑音 h 或元音开头国名。",
+      "cue": "只要以辅音或嘘音 h（h aspiré，如 le Honduras）开头",
+      "examples": [
+        "Cette équipe humanitaire travaille {p:au} Honduras et rentre {p:du} Honduras en juin."
+      ],
+      "drills": [
+        { "s": "Cette équipe médicale effectue une mission humanitaire au Honduras." },
+        { "s": "Les archéologues ont étudié un site maya en Honduras l'été dernier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 国名 le Honduras 用 au / du", "status": "unchecked" }
+      ],
+      "from": ["A-P05"]
+    },
+    {
+      "id": "pp-country-plural-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-country-plural",
+      "claim": "复数国家与群岛（les États-Unis、les Pays-Bas、les Philippines、les Émirats arabes unis、les Antilles）无论首音如何，表「在 / 去」均用 aux。",
+      "cue": "国名本身是复数形式的国家与群岛",
+      "examples": [
+        "Nous partons {p:aux} États-Unis la semaine prochaine.",
+        "Ils vivent {p:aux} Antilles.",
+        "Sa sœur travaille {p:aux} Pays-Bas et voyage souvent {p:aux} Philippines."
+      ],
+      "drills": [
+        { "s": "Son frère travaille aux Émirats arabes unis depuis 2022." },
+        { "s": "Beaucoup d'habitants se déplacent quotidiennement à vélo aux Pays-Bas." },
+        { "s": "Nos voisins partent naviguer deux semaines aux Antilles en février." },
+        { "s": "Son oncle a travaillé plusieurs années en Philippines comme ingénieur." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "复数国家与群岛用 aux / des", "status": "unchecked" }
+      ],
+      "from": ["F-P04"]
+    },
+    {
+      "id": "pp-from-symmetry",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-from-places",
+      "claim": "在 venir / revenir / rentrer / arriver / partir de 等来源动词框架中，à / en 对称 de / d'（省冠词），au 对称 du，aux 对称 des。",
+      "cue": "在 venir de、revenir de、rentrer de",
+      "examples": [
+        "Je viens {p:de} Paris et il rentre {p:d'}Italie.",
+        "Elle arrive {p:du} Japon et ils reviennent {p:des} Pays-Bas.",
+        "Le TGV part {p:d'}Avignon à huit heures vingt."
+      ],
+      "drills": [
+        { "s": "Ce musicien est originaire d'Autriche, mais il vit à Lyon." },
+        { "s": "Nos nouveaux voisins viennent de Suède." },
+        { "s": "Ce colis est arrivé du Royaume-Uni en trois jours." },
+        { "s": "Le TGV part d'Avignon à huit heures vingt." },
+        { "s": "J'ai reçu une carte postale des Philippines ce matin." },
+        { "s": "Ce vol direct part de Portugal pour Lyon à neuf heures." },
+        { "s": "Nous allons aux Pays-Bas." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名来源介词 de / d' / du / des 对称体系", "status": "unchecked" }
+      ],
+      "from": ["F-P05"]
+    },
+    {
+      "id": "pp-partir-pour",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-from-places",
+      "claim": "partir 表示「动身前往某地」时可用 partir pour + 带冠词国名或城市（partir pour la Grèce / le Maroc），区别于表起点的 partir de。",
+      "cue": "常用 {p:partir pour} + 带冠词国名或城市",
+      "examples": [
+        "Le train part {p:de} Lyon ce matin, et ma cousine part {p:pour} la Grèce demain."
+      ],
+      "drills": [
+        { "s": "Demain matin, toute l'équipe part pour la Grèce afin de tourner un documentaire." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "partir de 与 partir pour + 国名", "status": "unchecked" }
+      ],
+      "from": ["F-P05"]
+    },
+    {
+      "id": "pp-verb-gov-vs-place",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-from-places",
+      "claim": "动词本身支配的 à / de（penser à、s'intéresser à、consacrer à、parler de）不是地点介词，后接国名须保留定冠词（penser à la France、parler de l'Italie）。",
+      "cue": "动词本身支配的 à / de 不是地点介词",
+      "examples": [
+        "Nous parlons souvent {p:de} la Grèce et elle s'intéresse beaucoup {p:à} l'Italie."
+      ],
+      "drills": [
+        { "s": "Depuis son retour, elle pense encore très souvent à la France." },
+        { "s": "Dans ce chapitre, l'historien parle longuement de l'Italie de la Renaissance." },
+        { "s": "Ce réalisateur consacre son dernier documentaire à la Grèce antique." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant le nom Haïti",
+          "topic": "动词支配介词 à 与地点介词的区分",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23285/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-le-nom-haiti"
+        }
+      ],
+      "from": ["A-P04"]
+    },
+    {
+      "id": "pp-masc-e-list",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pp-masc-e-exceptions",
+      "claim": "le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize、le Suriname 虽以 -e 结尾却是阳性，在 / 去用 au，来源用 du。",
+      "cue": "有几个高频国名虽以 -e 结尾却是阳性",
+      "examples": [
+        "Ils passent l'hiver {p:au} Mexique.",
+        "Nous allons {p:au} Cambodge cet été.",
+        "Elle rentre {p:du} Mexique demain."
+      ],
+      "drills": [
+        { "s": "Ils ont visité les temples d'Angkor au Cambodge." },
+        { "s": "Cette infirmière travaille au Mozambique dans une clinique locale." },
+        { "s": "Thomas revient tout juste du Mexique." },
+        { "s": "Ce photographe a passé un mois au Zimbabwe." },
+        { "s": "Ce biologiste marin étudie les récifs coralliens au Belize." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-e 结尾阳性国名例外清单", "status": "unchecked" }
+      ],
+      "from": ["F-P06"]
+    },
+    {
+      "id": "pp-masc-e-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-masc-e-exceptions",
+      "claim": "把 -e 结尾阳性例外国家误按阴性处理写成 *en Mexique 或 *de Mexique 是错误的。",
+      "cue": "le Mexique 是阳性例外，辅音开头的阳性国家用 au",
+      "wrong": [
+        "Il habite en Mexique.",
+        "Ils reviennent de Mexique."
+      ],
+      "examples": [
+        "Ils passent l'hiver {p:au} Mexique.",
+        "Elle rentre {p:du} Mexique demain."
+      ],
+      "drills": [
+        { "s": "Elle veut aller travailler en Mexique l'année prochaine." },
+        { "s": "Elle a grandi au Mexique." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "au Mexique / du Mexique 常见错误", "status": "unchecked" }
+      ],
+      "from": ["F-P06"]
+    },
+    {
+      "id": "pp-vowel-masc-en-d",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pp-vowel-masc-countries",
+      "claim": "元音开头的阳性单数国家（l'Iran、l'Irak、l'Angola、l'Uruguay、l'Équateur、l'Afghanistan、l'Ouzbékistan）与无冠词元音国名 Israël，在 / 去用 en，来源用 d'。",
+      "cue": "以元音开头的阳性单数国家",
+      "examples": [
+        "Mon frère travaille {p:en} Iran.",
+        "Elle vit {p:en} Uruguay depuis deux ans.",
+        "Son collègue part en mission {p:en} Israël et rentre {p:d'}Israël vendredi."
+      ],
+      "drills": [
+        { "s": "Cet archéologue a dirigé des fouilles en Iran." },
+        { "s": "Les ruines de Babylone se trouvent en Irak." },
+        { "s": "Elle enseigne le français en Équateur cette année." },
+        { "s": "Ce violoniste donne trois concerts en Israël au mois de mai." },
+        { "s": "Ce colis postal vient d'Israël et a mis cinq jours à arriver." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "元音开头阳性国名与 Israël 用 en / d'", "status": "unchecked" }
+      ],
+      "from": ["F-P07", "A-P05"]
+    },
+    {
+      "id": "pp-vowel-masc-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-vowel-masc-countries",
+      "claim": "在元音开头的阳性国名前套用辅音阳性形式写成 *au Iran / *du Iran 是错误的。",
+      "cue": "元音开头的单数国家无论阴阳都用 en",
+      "wrong": [
+        "Elle travaille au Iran.",
+        "Ce tapis vient du Iran.",
+        "du Iran"
+      ],
+      "examples": [
+        "Ce tapis vient {p:d'}Iran."
+      ],
+      "drills": [
+        { "s": "Notre voisine a longtemps vécu au Iran." },
+        { "s": "Cet ingénieur doit se rendre à l'Irak le mois prochain." },
+        { "s": "Ce tapis vient d'Iran." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "元音国名禁用 *au / *du", "status": "unchecked" }
+      ],
+      "from": ["F-P07"]
+    },
+    {
+      "id": "pp-origin-category",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-origin-products",
+      "claim": "说明商品与特产的产地类别时，阴性国名与阴性大区省冠词用 de / d'，辅音阳性国名与复数国名保留冠词缩合用 du / des。",
+      "cue": "说明农产品、饮品或特产的产地类别时",
+      "examples": [
+        "J'aime le café {p:du} Brésil et les vins {p:de} France.",
+        "Nous avons ouvert une bouteille de vin blanc {p:d'}Alsace.",
+        "Au printemps, ce fleuriste vend des tulipes {p:des} Pays-Bas."
+      ],
+      "drills": [
+        { "s": "Elle boit tous les matins du thé vert de Chine." },
+        { "s": "Au petit déjeuner, les enfants adorent le sirop d'érable du Canada." },
+        { "s": "Nous avons ouvert une bouteille de vin blanc d'Alsace." },
+        { "s": "Elle a rapporté du fromage de Pays-Bas pour sa famille." },
+        { "s": "Ce fromage est fabriqué en Savoie." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特产类别修饰 de / d' vs du / des", "status": "unchecked" }
+      ],
+      "from": ["F-P08"]
+    },
+    {
+      "id": "pp-origin-masc-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-origin-products",
+      "claim": "辅音开头的阳性国家表产地时省略冠词写成 *le café de Brésil 或 *un vin rouge de Chili 是错误的。",
+      "cue": "辅音开头的阳性国家说产地要保留冠词并缩合",
+      "wrong": [
+        "J'aime le café de Brésil."
+      ],
+      "examples": [
+        "J'aime le café {p:du} Brésil et les vins {p:de} France."
+      ],
+      "drills": [
+        { "s": "Nous avons goûté un excellent vin rouge de Chili." },
+        { "s": "Ma sœur assaisonne toujours ses légumes avec du poivre du Cambodge." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "阳性国名产地保留缩合冠词 du", "status": "unchecked" }
+      ],
+      "from": ["F-P08"]
+    },
+    {
+      "id": "pp-origin-definite-country",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-origin-products",
+      "claim": "确指该国或地区整体的政治、地理、历史或领土属性时，阴性国名与大区须保留定冠词 de la / de l'（la capitale de la France、l'économie de l'Espagne、le littoral de la Bretagne）。",
+      "cue": "注意区分确指用法",
+      "examples": [
+        "On étudie la géographie {p:de} la France et l'histoire {p:de} l'Italie, tout en dégustant des vins {p:de} France."
+      ],
+      "drills": [
+        { "s": "Ce manuel présente la géographie et les cantons de la Suisse." },
+        { "s": "Le rapport analyse l'évolution récente de l'économie de l'Espagne." },
+        { "s": "Ce photographe documente depuis dix ans le littoral de la Bretagne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 阴性国名类别修饰与 de la + 阴性国名确指对比", "status": "unchecked" }
+      ],
+      "from": ["F-P08", "A-P03"]
+    },
+    {
+      "id": "pp-modified-country-dans",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-modified-homonyms",
+      "claim": "国名带形容词、后置补语、不定冠词或 tout 等临时限定成分时，阻断 en / au，改用 dans + 限定词（dans la France du XIXe siècle、dans tout le Japon）。",
+      "cue": "国名带上临时限定成分",
+      "examples": [
+        "Ce roman se déroule {p:dans} la France du XIXe siècle, puis {p:dans} une Italie en pleine renaissance."
+      ],
+      "drills": [
+        { "s": "L'intrigue de ce roman se déroule dans la France du XIXe siècle." },
+        { "s": "Ce film d'animation a connu un succès immense dans tout le Japon." },
+        { "s": "Ce documentaire suit de jeunes musiciens en une Italie en pleine transformation." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带限定修饰语国名改用 dans + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-P09", "O-P05"]
+    },
+    {
+      "id": "pp-official-compound-keep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-modified-homonyms",
+      "claim": "区分临时限定与国名自带固定成分：Afrique du Sud、Corée du Sud、Nouvelle-Zélande、République tchèque 为完整国名，仍按常规用 en。",
+      "cue": "注意把临时限定与国名本身自带的固定成分区分开",
+      "examples": [
+        "Sa cousine vit {p:en} Afrique du Sud et son frère travaille {p:en} Nouvelle-Zélande."
+      ],
+      "drills": [
+        { "s": "Cette botaniste travaille en Afrique du Sud depuis cinq ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合官方国名保留常规介词 en", "status": "unchecked" }
+      ],
+      "from": ["O-P05"]
+    },
+    {
+      "id": "pp-homonym-places",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-modified-homonyms",
+      "claim": "同名或相近的城、省、国（Luxembourg、Québec、Mexico / Mexique）靠行政或地理锚判断层级，城市用 à、阳性国或省用 au。",
+      "cue": "遇到同名或相近的城市与国家 / 省份时，靠介词区分行政层级",
+      "examples": [
+        "Le train s'arrête {p:à} Luxembourg, capitale située {p:au} Luxembourg.",
+        "Elle étudie {p:à} Québec, capitale provinciale située {p:au} Québec ; son ami vit {p:à} Mexico, {p:au} Mexique."
+      ],
+      "drills": [
+        { "s": "Ce train part de Metz et arrive à la gare centrale, en plein centre-ville, à Luxembourg." },
+        { "s": "Le taux de TVA est plus bas dans ce petit pays frontalier, au Luxembourg." },
+        { "s": "Nous visitons le quartier historique de la capitale provinciale à Québec." },
+        { "s": "Cette architecte dirige un grand chantier dans la capitale mexicaine, à Mexico." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "同名城市与国省的介词区分", "status": "unchecked" }
+      ],
+      "from": ["F-P10"]
+    },
+    {
+      "id": "pp-islands-bare-a",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-islands",
+      "claim": "不带冠词的单数岛国、城邦或小岛（Cuba、Madagascar、Chypre、Malte、Singapour、Tahiti）一般按城市处理，用 à / de。",
+      "cue": "不带冠词的单数岛国、城邦或小岛一般当城市处理，用 {p:à} / {p:de}",
+      "examples": [
+        "Elle a fait ses études {p:à} Madagascar et a visité La Havane {p:à} Cuba."
+      ],
+      "drills": [
+        { "s": "Cette biologiste observe des lémuriens à Madagascar." },
+        { "s": "Elle dirige un hôtel à Singapour." },
+        { "s": "Mes grands-parents passent l'hiver à Chypre." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'île",
+          "topic": "无冠词单数岛国与小岛用 à",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile"
+        }
+      ],
+      "from": ["F-P11"]
+    },
+    {
+      "id": "pp-islands-bare-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-islands",
+      "claim": "把 Madagascar、Cuba 等不带冠词的单数岛国误套 en（*en Madagascar / *en Cuba）是错误的。",
+      "cue": "不带冠词的单数岛国当城市处理，用 à / de",
+      "wrong": [
+        "Elle a fait ses études en Madagascar."
+      ],
+      "examples": [
+        "Elle a fait ses études {p:à} Madagascar et a visité La Havane {p:à} Cuba."
+      ],
+      "drills": [
+        { "s": "Mon amie rêve de voyager en Cuba l'hiver prochain." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'île",
+          "topic": "à Cuba / à Madagascar 不用 en",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile"
+        }
+      ],
+      "from": ["F-P11"]
+    },
+    {
+      "id": "pp-islands-large-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-islands",
+      "claim": "带阴性冠词的欧洲大岛按阴性国处理用 en / de（en Corse、en Sicile、en Sardaigne、en Crète、en Islande）；Jamaïque 除 en 外也见 à la。",
+      "cue": "带阴性冠词的欧洲大岛用 {p:en} / {p:de}",
+      "examples": [
+        "Nous partons {p:en} Corse, puis {p:à} Malte, et nos amis voyagent {p:en} Sicile."
+      ],
+      "drills": [
+        { "s": "Chaque automne, nos amis louent un voilier en Corse pour explorer les calanques." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'île",
+          "topic": "阴性大岛用 en",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile"
+        }
+      ],
+      "from": ["F-P11", "A-P06"]
+    },
+    {
+      "id": "pp-islands-haiti-exc",
+      "kind": "exception",
+      "strength": "preferred",
+      "rule": "pp-islands",
+      "claim": "无冠词岛国 Haïti 为重要例外：en Haïti 与 à Haïti 均成立，当代推荐更常用的 en Haïti，来源用 d'Haïti。",
+      "cue": "当代推荐用更常见的 {p:en} Haïti，来源用 {p:d'}Haïti",
+      "examples": [
+        "Son père a travaillé trois ans {p:en} Haïti avant de rentrer {p:d'}Haïti."
+      ],
+      "drills": [
+        { "s": "Cette association construit des écoles primaires en Haïti depuis dix ans." },
+        { "s": "Ces peintures naïves très colorées proviennent d'Haïti." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant le nom Haïti",
+          "topic": "Haïti 用 en / à 皆可且 en 远更常用",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23285/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-le-nom-haiti"
+        }
+      ],
+      "from": ["O-P01"]
+    },
+    {
+      "id": "pp-islands-dom-tom",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "pp-islands",
+      "claim": "法国海外省与领地：Martinique、Guadeloupe 用 en 或 à la 均规范有效（无旧式之分），La Réunion 常用 à La Réunion，另如 en Guyane、en Nouvelle-Calédonie。",
+      "cue": "Martinique 与 Guadeloupe 用 {p:en}",
+      "examples": [
+        "Ils passent l'hiver {p:en} Martinique (ou {p:à la} Martinique), puis partent {p:à} La Réunion et {p:en} Nouvelle-Calédonie."
+      ],
+      "drills": [
+        { "s": "Sa cousine enseigne les mathématiques dans un lycée en Martinique." },
+        { "s": "Pendant les vacances de février, mes grands-parents séjournent à la Martinique." },
+        { "s": "Ce géologue étudie le volcan du Piton de la Fournaise à La Réunion." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'île",
+          "topic": "Martinique / Guadeloupe / Réunion 两可与海外省用法",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile"
+        }
+      ],
+      "from": ["F-P12", "A-P01"]
+    },
+    {
+      "id": "pp-islands-ile-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-islands",
+      "claim": "明确写出 l'île de … 时，按视角用 à / sur / dans l'île de …（sur l'île de Ré、à l'île d'Oléron）。",
+      "cue": "明确写出 l'île de 时按视角用",
+      "examples": [
+        "Nous louons des vélos {p:sur} l'île de Ré et passons une journée {p:à} l'île d'Oléron."
+      ],
+      "drills": [
+        { "s": "Nous avons fait le tour des marais salants à vélo sur l'île de Ré." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à / sur / dans l'île de 搭配", "status": "unchecked" }
+      ],
+      "from": ["F-P12"]
+    },
+    {
+      "id": "pp-islands-barbade-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-islands",
+      "claim": "少数带阴性冠词的远洋岛国名习惯保留冠词用 à la（à la Barbade、à la Grenade、à la Jamaïque），读到能认。",
+      "cue": "少数带冠词阴性岛国名习惯保留冠词用 {p:à la}",
+      "examples": [
+        "Ce navire fait escale {p:à la} Barbade, {p:à la} Grenade et {p:à la} Jamaïque."
+      ],
+      "drills": [
+        { "s": "Ce voilier fait escale dans le port de Bridgetown, à la Barbade." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à la Barbade / à la Grenade / à la Jamaïque", "status": "unchecked" }
+      ],
+      "from": ["A-P06"]
+    },
+    {
+      "id": "pp-regions-fem-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-regions-mountains",
+      "claim": "法国阴性大区与元音开头地区用 en / de（d'）：en Bretagne、en Provence、en Bourgogne、en Alsace、d'Alsace。",
+      "cue": "法国阴性大区（la Bretagne、la Provence",
+      "examples": [
+        "Nous passons l'été {p:en} Bretagne."
+      ],
+      "drills": [
+        { "s": "Beaucoup de touristes passent quelques jours en Alsace pour les marchés de Noël." },
+        { "s": "Mes parents passent souvent leurs vacances dans la Bourgogne." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "法国阴性与元音大区用 en", "status": "unchecked" }
+      ],
+      "from": ["F-P13"]
+    },
+    {
+      "id": "pp-regions-masc-hist",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pp-regions-mountains",
+      "claim": "辅音开头的阳性历史地区推荐用 dans le / du（dans le Périgord、dans le Jura），传统习惯中也可见 en Périgord、en Limousin。",
+      "cue": "辅音开头的阳性历史地区推荐用 {p:dans le} / {p:du}",
+      "examples": [
+        "Nous louons une maison {p:dans le} Jura cet été."
+      ],
+      "drills": [
+        { "s": "Nous louons une petite maison dans le Périgord cet été." },
+        { "s": "Cet hiver, nous allons faire du ski de fond dans le Jura." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "法国阳性历史地区 dans le 与 en 并存", "status": "unchecked" }
+      ],
+      "from": ["F-P13"]
+    },
+    {
+      "id": "pp-mountains-plural",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-regions-mountains",
+      "claim": "复数山脉与复数地区用 dans les / des（dans les Alpes、dans les Pyrénées、dans les Vosges），不用 aux。",
+      "cue": "复数山脉与复数地区用 {p:dans les} / {p:des}",
+      "examples": [
+        "Cet hiver, ils vont faire du ski {p:dans les} Alpes."
+      ],
+      "drills": [
+        { "s": "Nous faisons souvent de la randonnée dans les Pyrénées en juillet." },
+        { "s": "Tous les hivers, ils partent faire du ski aux Alpes." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "复数山脉用 dans les 不用 aux", "status": "unchecked" }
+      ],
+      "from": ["F-P13"]
+    },
+    {
+      "id": "pp-rivers-seas-quarters",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-regions-mountains",
+      "claim": "河流常用 sur 或 au bord de（sur la Seine），海洋常用 en 或 dans（en Méditerranée），城市街区与行政区用 dans le / la（dans le Marais）。",
+      "cue": "河流航行或坐落常用 {p:sur} 或 au bord de",
+      "examples": [
+        "Une péniche navigue {p:sur} la Seine, tandis que nos amis plongent {p:en} Méditerranée.",
+        "Elle loue un studio {p:dans le} Marais et travaille {p:dans le} 5e arrondissement."
+      ],
+      "drills": [
+        { "s": "Les touristes embarquent pour une croisière d'une heure sur la Seine." },
+        { "s": "Ce biologiste observe les dauphins qui vivent en Méditerranée." },
+        { "s": "Cette galerie d'art contemporain se trouve dans le Marais, près de la place des Vosges." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "河流、海洋与城市街区介词搭配", "status": "unchecked" }
+      ],
+      "from": ["F-P13"]
+    },
+    {
+      "id": "pp-dept-masc-plural-dans",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pp-departements",
+      "claim": "法国省名没有绝对铁律：辅音开头阳性单数省与复数省通常更自然地用 dans le / dans les（dans le Var、dans les Bouches-du-Rhône）。",
+      "cue": "辅音开头的阳性省名和复数省名通常更自然地用",
+      "examples": [
+        "Nos cousins habitent {p:dans le} Var et passent l'été {p:dans les} Bouches-du-Rhône."
+      ],
+      "drills": [
+        { "s": "Mes beaux-parents possèdent une maison de campagne dans le Var." },
+        { "s": "Le festival de musique a lieu cet été dans les Bouches-du-Rhône." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "法国阳性与复数省名常用 dans le / dans les", "status": "unchecked" }
+      ],
+      "from": ["F-P14"]
+    },
+    {
+      "id": "pp-dept-fem-vowel-mix",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pp-departements",
+      "claim": "法国阴性与元音开头省名按当地习惯分化：部分习惯用 en（en Dordogne / en Vendée），部分用 dans la / dans l'（dans la Somme / dans l'Ain），Isère 等则两可，读到能认。",
+      "cue": "阴性省名和元音开头省名则按当地习惯分化",
+      "examples": [
+        "Cette famille tient un gîte {p:en} Dordogne, non loin des plages {p:en} Vendée.",
+        "Il travaille {p:dans la} Somme, tandis que sa sœur étudie {p:dans l'}Isère (ou {p:en} Isère)."
+      ],
+      "drills": [
+        { "s": "Nous visitons plusieurs grottes préhistoriques en Dordogne cet été." },
+        { "s": "Mon cousin travaille comme ingénieur dans l'Isère, près de Grenoble." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "法国阴性与元音省名 en 与 dans la / dans l' 的地域习惯", "status": "unchecked" }
+      ],
+      "from": ["F-P14"]
+    },
+    {
+      "id": "pp-article-cities-contract",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-article-cities",
+      "claim": "自带阳性 Le 或复数 Les 定冠词的城市名遇 à / de 必须缩合，缩合后仅城名保留大写（au / du Havre、au / du Caire、du Mans、aux / des Sables-d'Olonne）。",
+      "cue": "遇到阳性 Le 或复数 Les 时，与 à、de 照常缩合，缩合后仅城名保留大写",
+      "examples": [
+        "Ils habitent {p:au} Havre et reviennent {p:du} Mans.",
+        "La course au large part {p:des} Sables-d'Olonne et arrive {p:aux} Sables-d'Olonne."
+      ],
+      "drills": [
+        { "s": "Mon oncle a travaillé quatre ans au Caire." },
+        { "s": "Lucas travaille au Havre depuis trois ans." },
+        { "s": "Le train qui vient du Mans a dix minutes de retard." },
+        { "s": "Le bateau revient du Havre." },
+        { "s": "Tous les quatre ans, le Vendée Globe part des Sables-d'Olonne et revient aux Sables-d'Olonne." }
+      ],
+      "cross": {
+        "topic": "article-city-contraction",
+        "owner": { "point": "contraction", "rule": "place-names-contract" },
+        "peers": [
+          { "point": "place-prep", "rule": "pp-article-cities" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "自带定冠词 Le / Les 城市名缩合与大写", "status": "unchecked" }
+      ],
+      "from": ["F-P15", "O-P06", "O-P07"]
+    },
+    {
+      "id": "pp-article-cities-la",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-article-cities",
+      "claim": "自带阴性 La 的城市名不缩合且保留首字母大写（à / de La Rochelle、à La Havane），不得省略冠词。",
+      "cue": "遇到阴性 La 时不缩合，且冠词 La 须保留首字母大写",
+      "examples": [
+        "Elle est née {p:à} La Rochelle et a grandi {p:au} Caire."
+      ],
+      "drills": [
+        { "s": "Ils vont passer le week-end de Pâques à La Rochelle." },
+        { "s": "Le ferry en provenance du Rochelle accoste dans dix minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "La Rochelle / La Havane 冠词大写与不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-P15", "O-P06"]
+    },
+    {
+      "id": "pp-na-fem-vowel-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-states-provinces",
+      "claim": "北美阴性州省与元音开头的加拿大省用 en（en Californie、en Floride、en Ontario）；元音开头阳性美国州常用 en，亦多认可 dans l'。",
+      "cue": "阴性州省与元音开头省用 {p:en}",
+      "examples": [
+        "Elle a étudié un an {p:au} Québec et un semestre {p:en} Ontario avant de partir {p:en} Californie."
+      ],
+      "drills": [
+        { "s": "Cette chercheuse effectue un postdoctorat à Stanford, en Californie." },
+        { "s": "L'université de Toronto se situe en Ontario." },
+        { "s": "Cet observatoire astronomique est installé en Arizona, au cœur du désert." },
+        { "s": "Ma sœur rêve de visiter les parcs nationaux au Californie l'été prochain." },
+        { "s": "Nos amis passent les vacances de Noël en Floride." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'État américain",
+          "topic": "美国阴性与元音州名用 en（阳性元音亦见 dans l'）",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24891/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-detat-americain"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom de province ou de territoire",
+          "topic": "加拿大阴性与元音省名用 en",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24890/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-de-province-ou-de-territoire"
+        }
+      ],
+      "from": ["F-P16", "O-P06"]
+    },
+    {
+      "id": "pp-na-masc-dual",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "pp-states-provinces",
+      "claim": "辅音开头阳性加拿大省推荐用 au（au Québec）；辅音开头阳性美国州 au 与 dans le 真实两可（au / dans le Texas），复数地区 aux 与 dans les 亦两可。",
+      "cue": "辅音开头的阳性加拿大省推荐用 {p:au}",
+      "examples": [
+        "Son oncle travaille {p:au} Texas (ou {p:dans le} Texas) et passe ses vacances {p:en} Arizona (ou {p:dans l'}Arizona).",
+        "Ces chercheurs séjournent {p:aux} Territoires du Nord-Ouest (ou {p:dans les} Territoires du Nord-Ouest)."
+      ],
+      "drills": [
+        { "s": "L'hiver est long et enneigé dans cette province francophone, au Québec." },
+        { "s": "Cet astronome travaille dans un observatoire situé dans le Texas." },
+        { "s": "Des glaciologues mènent une expédition scientifique dans les Territoires du Nord-Ouest." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'État américain",
+          "topic": "阳性美国州 au 与 dans le 两可",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24891/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-detat-americain"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom de province ou de territoire",
+          "topic": "加拿大阳性省 au 与复数地区 aux / dans les",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24890/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-de-province-ou-de-territoire"
+        }
+      ],
+      "from": ["F-P16", "A-P02"]
+    },
+    {
+      "id": "pp-na-city-homonym-state",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-states-provinces",
+      "claim": "与知名城市同名的美国州（New York、Washington）须用 dans l'État de New York / Washington 以区分城市。",
+      "cue": "与城市同名的州须写 {p:dans l'État de}",
+      "examples": [
+        "Elle habite un village {p:dans l'État de} New York, à trois heures de train de son travail {p:à} New York."
+      ],
+      "drills": [
+        { "s": "Elle habite une petite ville rurale située dans l'État de New York, loin de Manhattan." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom d'État américain",
+          "topic": "dans l'État de New York / Washington 同名州消歧",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24891/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-detat-americain"
+        }
+      ],
+      "from": ["O-P04"]
+    },
+    {
+      "id": "pp-na-island-provinces",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pp-states-provinces",
+      "claim": "含岛屿意义的北美州省即便阴性也用 à（à l'Île-du-Prince-Édouard、à Hawaï；另如 à Terre-Neuve-et-Labrador）。",
+      "cue": "含岛屿意义的州省用 {p:à}",
+      "examples": [
+        "Nous visitons les falaises {p:à l'}Île-du-Prince-Édouard, puis nous partons {p:à} Terre-Neuve-et-Labrador et {p:à} Hawaï."
+      ],
+      "drills": [
+        { "s": "Ce botaniste étudie la flore volcanique à Hawaï." },
+        { "s": "Charlottetown est la capitale provinciale située en l'Île-du-Prince-Édouard." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Les prépositions devant un nom de province ou de territoire",
+          "topic": "岛屿型省州用 à",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24890/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-de-province-ou-de-territoire"
+        }
+      ],
+      "from": ["F-P16"]
+    },
+    {
+      "id": "pp-city-en-avignon",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-city-register-detail",
+      "claim": "少数法国南部古城在传统或地方表达中可见 en（en Avignon、en Arles，与标准 à 并存），读到能认。",
+      "cue": "少数法国南部古城在传统或地方习惯中可用 {p:en}",
+      "examples": [
+        "Chaque juillet, le festival de théâtre attire un public nombreux {p:en} Avignon (comme {p:à} Avignon)."
+      ],
+      "drills": [
+        { "s": "Chaque été, des centaines de troupes jouent en Avignon pendant le festival." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en Avignon / en Arles 传统地方用法", "status": "unchecked" }
+      ],
+      "from": ["O-P02"]
+    },
+    {
+      "id": "pp-city-dans-interior",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pp-city-register-detail",
+      "claim": "城市名前加 dans（dans Paris、dans tout Lyon）强调「在城区内部 / 整个城市范围内」，读到能认。",
+      "cue": "城市名前用 {p:dans}（dans Paris、dans tout Lyon",
+      "examples": [
+        "On circule difficilement {p:dans} Paris aux heures de pointe, surtout {p:dans} tout le centre."
+      ],
+      "drills": [
+        { "s": "La nuit, les bus de nuit circulent dans Paris et en proche banlieue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dans + 城市名强调城区范围", "status": "unchecked" }
+      ],
+      "from": ["O-P02"]
+    },
+    {
+      "id": "pp-city-sur-colloquial",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-city-register-detail",
+      "claim": "当代口语中常见 sur + 城市名表示「往某城去 / 在某城一带」（monter sur Paris、travailler sur Lyon），读到能认。",
+      "cue": "当代口语中常见 {p:sur} + 城市名表示「往某城去 / 在某城一带」",
+      "examples": [
+        "En français parlé, on entend souvent « Je monte {p:sur} Paris demain » ou « Je travaille {p:sur} Lyon »."
+      ],
+      "drills": [
+        { "s": "Dans une conversation familière, mon collègue dit qu'il monte sur Paris jeudi pour un salon." },
+        { "s": "Dans un échange informel, cet ingénieur explique qu'il travaille actuellement sur Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语 sur + 城市名", "status": "unchecked" }
+      ],
+      "from": ["O-P03"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-P01",
+      "topic": "岛名（Martinique / Guadeloupe / Réunion / Haïti / Barbade / Jamaïque）介词口径",
+      "positions": {
+        "fable": "初稿沿用旧讲义称 à la Martinique 为旧式、未单列 Haïti 例外与 Barbade / Grenade。",
+        "astra": "核验 OQLF 岛名页指出 à la Martinique / Guadeloupe 并非旧式，且需补充 à la Barbade / Grenade / Jamaïque。",
+        "opus": "核验 OQLF Haïti 页确认 à / en 皆可且 en 远更常用，来源 d'Haïti。"
+      },
+      "ruling": "删去「旧式」说法，确认 Martinique / Guadeloupe 的 en 与 à la 并存；将 Haïti 单列为无冠词岛国例外（en 推荐，à 亦成立，来源 d'Haïti）；补齐 à la Barbade / Grenade（辨认）与 Jamaïque 两可说明。",
+      "reason": "与 OQLF 权威规范及 art-gender / contraction / articles-nuances 的既有跨点口径保持完全一致。",
+      "items": ["pp-islands-haiti-exc", "pp-islands-dom-tom", "pp-islands-barbade-rec"],
+      "candidates": ["F-P11", "F-P12", "A-P01", "A-P06", "O-P01"]
+    },
+    {
+      "id": "D-P02",
+      "topic": "阴性国名与地区来源 / 产地中的 de 与 de la 区分",
+      "positions": {
+        "fable": "初稿保留旧题将 de la + 阴性国名 / 大区一律判错。",
+        "astra": "指出确指该国整体属性或特定领土时 de la 合法，须复核 6 道旧题并补充对比考点。"
+      },
+      "ruling": "讲义明确区分商品产地类别修饰（de / d'）与确指国家 / 地区整体（de la / de l'）；替换 57t23i、199eoka、ym80ae、1al5zxk 的 de la / de l' 干扰项，重写 ess3dy、1aquz0c，并新增确指 de la / de l' 辨析题。",
+      "reason": "消除把合理确指表达误判为错项的风险，同时保留产地类别与国家整体的明确对比。",
+      "items": ["pp-origin-category", "pp-origin-definite-country", "pp-from-symmetry"],
+      "candidates": ["F-P05", "F-P08", "A-P03"]
+    },
+    {
+      "id": "D-P03",
+      "topic": "北美州省两可、法国省名与 detail 规则分层",
+      "positions": {
+        "fable": "初稿将 pp-article-cities 与 pp-states-provinces 留在 detail 层，尚未单列法国省名与城市语体细节。",
+        "astra": "指出北美阳性美国州 au / dans le 等真实两可须承认，不能判罚其中之一。",
+        "opus": "指出承载 must 考点的 pp-article-cities、pp-states-provinces 须升至 advanced，新增法国省名与带限定国名规则，并将 en Avignon / dans Paris / 口语 sur Paris 放 detail 层作辨认。"
+      },
+      "ruling": "pp-article-cities 与 pp-states-provinces 升至 advanced（不进 core），承认 au / dans le 等真实两可；新增 pp-modified-homonyms、pp-departements（写倾向不写铁律）及纯辨认 detail 规则 pp-city-register-detail。",
+      "reason": "既守住 core 精简在 5 条以内，又满足 must 不得挂 detail 层的契约并补全全部高频与辨认考点。",
+      "items": ["pp-modified-country-dans", "pp-dept-masc-plural-dans", "pp-article-cities-contract", "pp-na-masc-dual", "pp-city-sur-colloquial"],
+      "candidates": ["F-P09", "F-P14", "F-P15", "F-P16", "A-P02", "O-P02", "O-P03", "O-P06"]
+    }
+  ]
+}
