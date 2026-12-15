@@ -170,3 +170,7 @@
 | run_a9909b-R24 | open | quick | data/grammar/checks/samples.json（8b 新增样本） | 部分样本来源只有书名加主题，宜注明未逐条核对原文。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 L。首次提出于第 2 次分诊。 |
 | run_a9909b-R26 | open | t123 | lieu:1c2r9zw；scripts/grammar/variants.ts 的 instructions 结构 | 题目靠提示「按常规放在分词后」排除插入式，答案句首不固定，现有 starts / tense / structure 表达不了语序限制，未登记 instructions.json。待检查器增加语序类结构后补登记。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 N。首次提出于第 3 次分诊。 |
 | run_a9909b-R27 | open | quick | data/grammar/checks/samples.json 的 place-prep:1vh2rvz | 出处为 OQLF 岛名通则页，未直接举该省。建议另引 OQLF 省名页支持 à，并补 sur / dans 地理读法的出处，判分不受影响。 | run_a9909b、PR #70 | 2026-12-15 | 主类型 L。首次提出于第 3 次分诊。 |
+| run_e3b922-R6 | open | quick | .paseo/plugins/playbooks/roles/arbiter/instructions.md 裁决脚本 | 裁决输入漏填 scopes 或 keep 时，脚本直接落盘不可改的交人记录，补填后重跑报冲突。现行为符合方案，可选改进为先报错不落盘，允许补填一次。 | run_e3b922、PR 待回填 | 2026-12-16 | 主类型 N。首次提出于第 1 次分诊。 |
+| run_e3b922-R7 | open | quick | .paseo/plugins/playbooks/t123.yaml、quick.yaml 的 protocol 开工脚本 | 返工开工脚本首次因参数转义等输入失误校验失败即写入 skip 标记，同轮无法更正。现行为符合方案，可选改进。 | run_e3b922、PR 待回填 | 2026-12-16 | 主类型 N。首次提出于第 1 次分诊。 |
+| run_e3b922-R8 | open | quick | .paseo/plugins/playbooks/t123.yaml 分诊提示；.paseo/plugins/playbooks/roles/arbiter/instructions.md 阻塞快照校验 | t123 满额时若只剩非阻塞待修项仍可派单，裁决脚本因阻塞集合为空而交人。正常流程基本走不到，仅回执缺失时可能出现。 | run_e3b922、PR 待回填 | 2026-12-16 | 主类型 N。首次提出于第 1 次分诊。 |
+| run_e3b922-R9 | open | quick | .paseo/plugins/playbooks/roles/arbiter（验收证据 ~/.tmp/pb-arbiter-sim/replay.py） | 三份历史的裁决判断只由实现模型给出，Neon 与 Opus 担任裁决者未实测。合并后首次真实裁决时由 bot 复核一次，重点看 Neon。 | run_e3b922、PR 待回填 | 2026-12-16 | 主类型 M。首次提出于第 1 次分诊。 |
