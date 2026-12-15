@@ -460,5 +460,250 @@
       {"sentence": "Sur le trottoir glacé, je [suis failli] tomber.", "illegal": ["suis faillie"]},
       {"sentence": "Il me semble, ma très chère, que vous [êtes couchée].", "illegal": ["êtes couché"]}
     ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "第 7 轮返工清单 R1",
+    "reason": "de 后的表外名词不是不定式",
+    "cases": [
+      {"sentence": "C'est la seule preuve qu'il [a] de la levure.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de la teinture.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de la cendre.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de la moisissure.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de la pourriture.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de la fougère.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [a] de l'ambre.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] d'ambre.", "illegal": ["n'ait"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "第 7 轮返工清单 R1",
+    "reason": "où、dont 从句里已有自己的动词",
+    "cases": [
+      {"sentence": "Le seul bureau où ma sœur travaille [est] grand.", "illegal": ["soit"]},
+      {"sentence": "La seule salle où Paul chante [est] grande.", "illegal": ["soit"]},
+      {"sentence": "Le seul stade où l'équipe joue [est] plein.", "illegal": ["soit"]},
+      {"sentence": "Le seul chemin où le train passe [est] bloqué.", "illegal": ["soit"]},
+      {"sentence": "Le seul pays où la loi change [est] proche.", "illegal": ["soit"]},
+      {"sentence": "Le seul parc où mon père court [est] fermé.", "illegal": ["soit"]},
+      {"sentence": "Le seul parc où mon père marche [est] fermé.", "illegal": ["soit"]},
+      {"sentence": "La seule chose dont Paul rêve [est] simple.", "illegal": ["soit"]},
+      {"sentence": "La seule chose dont mon frère doute [est] claire.", "illegal": ["soit"]},
+      {"sentence": "La seule pièce dont la porte ferme [est] vide.", "illegal": ["soit"]},
+      {"sentence": "La seule personne dont l'aide compte [est] ici.", "illegal": ["soit"]},
+      {"sentence": "La seule chanson dont Paul chante le refrain [est] belle.", "illegal": ["soit"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "第 7 轮返工清单 R1",
+    "reason": "bien、mal、mieux fait 不缺宾语",
+    "cases": [
+      {"sentence": "C'est le seul signe qu'il [a] bien fait.", "illegal": ["ait"]},
+      {"sentence": "C'est le meilleur signe qu'il [a] mal fait.", "illegal": ["ait"]},
+      {"sentence": "C'est le seul indice qu'il [a] mieux fait.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "第 7 轮返工清单 R1",
+    "reason": "最高级短语是主句动词的宾语，que 引出该动词的补语从句",
+    "cases": [
+      {"sentence": "Elle a informé le Premier ministre qu'elle [a] accepté.", "illegal": ["ait"]},
+      {"sentence": "Il a persuadé le plus jeune qu'il [a] gagné.", "illegal": ["ait"]},
+      {"sentence": "J'ai prévenu les derniers clients que nous [fermons].", "illegal": ["fermions"]},
+      {"sentence": "Elle a compris la première que nous [perdions].", "illegal": ["perdons"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "序数表语显示主语性别",
+    "cases": [
+      {"sentence": "Je [suis arrivé] le premier.", "illegal": ["suis arrivée"]},
+      {"sentence": "Je [suis partie] la première.", "illegal": ["suis parti"]},
+      {"sentence": "Tu [es arrivé] le dernier.", "illegal": ["es arrivée"]},
+      {"sentence": "Nous [sommes arrivés] les premiers.", "illegal": ["sommes arrivées"]},
+      {"sentence": "Nous [sommes sorties] les dernières.", "illegal": ["sommes sortis"]},
+      {"sentence": "Je [suis sorti] dernier.", "illegal": ["suis sortie"]},
+      {"sentence": "Tu [es venu] le seul.", "illegal": ["es venue"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "表语形容词显示主语性别",
+    "cases": [
+      {"sentence": "Je [suis parti] un peu déçu.", "illegal": ["suis partie"]},
+      {"sentence": "Je [suis rentré] un peu fatigué.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [suis rentrée] un peu fatiguée.", "illegal": ["suis rentré"]},
+      {"sentence": "Tu [es revenu] un peu inquiet.", "illegal": ["es revenue"]},
+      {"sentence": "Je [suis arrivé] tout à fait prêt.", "illegal": ["suis arrivée"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "介词短语之内或之后的词显示主语性别",
+    "cases": [
+      {"sentence": "Je [suis revenu] de Paris déçu.", "illegal": ["suis revenue"]},
+      {"sentence": "Je [suis revenu] de vacances bronzé.", "illegal": ["suis revenue"]},
+      {"sentence": "Je [suis venu] en ami.", "illegal": ["suis venue"]},
+      {"sentence": "Je [suis venue] en amie.", "illegal": ["suis venu"]},
+      {"sentence": "Je [suis parti] en homme libre.", "illegal": ["suis partie"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "左侧的分词短语或 en 加指人名词显示主语性别",
+    "cases": [
+      {"sentence": "Étant fatigué, je [suis rentré] tôt.", "illegal": ["suis rentrée"]},
+      {"sentence": "Étant fatiguée, je [suis rentrée] tôt.", "illegal": ["suis rentré"]},
+      {"sentence": "Étant fatigué, je [me suis couché] tôt.", "illegal": ["me suis couchée"]},
+      {"sentence": "En bon père, je [suis venu] tôt.", "illegal": ["suis venue"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "并列成员里有男性",
+    "cases": [
+      {"sentence": "Mon frère, Marie et moi, nous [sommes partis].", "illegal": ["sommes parties"]},
+      {"sentence": "Mon père, ma mère et moi, nous [sommes venus].", "illegal": ["sommes venues"]},
+      {"sentence": "Mon frère, Claire et moi, on [est allés] au cinéma.", "illegal": ["est allées"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "第 7 轮返工清单 R4",
+    "reason": "le premier 加月份是日期，不是直接宾语",
+    "cases": [
+      {"sentence": "Quand elle [rentrera] le premier mai.", "illegal": ["aura rentré"]},
+      {"sentence": "Quand elle [sortira] le premier juin.", "illegal": ["aura sorti"]},
+      {"sentence": "Quand il [descendra] le premier janvier.", "illegal": ["aura descendu"]},
+      {"sentence": "Quand elle [passera] le premier septembre.", "illegal": ["aura passé"]},
+      {"sentence": "Quand il [rentrera] le premier avril.", "illegal": ["aura rentré"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "de 后的名词、以及 rien、tout、bien 等占去宾语的分词",
+    "cases": [
+      {"sentence": "C'est la seule preuve qu'il [a] de la poussière.", "illegal": ["ait"]},
+      {"sentence": "C'est la seule preuve qu'il [n'a] de beurre.", "illegal": ["n'ait"]},
+      {"sentence": "C'est le seul signe qu'il [a] tout fait.", "illegal": ["ait"]},
+      {"sentence": "C'est le seul signe qu'il [n'a] rien fait.", "illegal": ["n'ait"]},
+      {"sentence": "C'est le seul signe qu'il [a bien fait].", "illegal": ["ait bien fait"]},
+      {"sentence": "C'est le seul signe qu'il [a] beaucoup donné.", "illegal": ["ait"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "où、dont 从句里已有自己的动词",
+    "cases": [
+      {"sentence": "Le seul endroit où la petite jacasse [est] ici.", "illegal": ["soit"]},
+      {"sentence": "Le seul bureau où travaille Marie [est] grand.", "illegal": ["soit"]},
+      {"sentence": "Le seul bureau où Paul bricole [est] grand.", "illegal": ["soit"]},
+      {"sentence": "Le seul jour où la jeune vote [est] dimanche.", "illegal": ["soit"]},
+      {"sentence": "Le seul endroit où ma sœur en rêve [est] ici.", "illegal": ["soit"]},
+      {"sentence": "La seule maison où les enfants jouent [est] grande.", "illegal": ["soit"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R1",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "最高级短语不是 être 的表语，关系词属于主句动词",
+    "cases": [
+      {"sentence": "Elle a appris la première que nous [perdions].", "illegal": ["perdons"]},
+      {"sentence": "Elle a averti, hier, le Premier ministre qu'elle [a] accepté.", "illegal": ["ait"]},
+      {"sentence": "Il faut prévenir les derniers clients que nous [fermons].", "illegal": ["fermions"]},
+      {"sentence": "En prévenant les derniers clients que nous [fermons], il a bien agi.", "illegal": ["fermions"]},
+      {"sentence": "Mon père note la première que nous [perdions].", "illegal": ["perdons"]},
+      {"sentence": "Elle a demandé la première où nous [allons].", "illegal": ["allions"]},
+      {"sentence": "Elle a deviné la première qui [vient].", "illegal": ["vienne"]},
+      {"sentence": "Elle oublie la première que nous [perdions].", "illegal": ["perdons"]},
+      {"sentence": "Elle est lasse et oublie la première que nous [perdions].", "illegal": ["perdons"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "右侧的词显示主语性别",
+    "cases": [
+      {"sentence": "Je [suis arrivé] bon premier.", "illegal": ["suis arrivée"]},
+      {"sentence": "Je [suis né] de père inconnu.", "illegal": ["suis née"]},
+      {"sentence": "Je [suis rentré] de la plage bronzé.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [suis rentré] au calme malade.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [suis arrivé] ce matin dernier.", "illegal": ["suis arrivée"]},
+      {"sentence": "Je [suis entré] au poste de directeur.", "illegal": ["suis entrée"]},
+      {"sentence": "Je [suis passé] pour un idiot.", "illegal": ["suis passée"]},
+      {"sentence": "Je [suis venu] en train bondé.", "illegal": ["suis venue"]},
+      {"sentence": "Nous [sommes venus] tous les deux.", "illegal": ["sommes venues"]},
+      {"sentence": "Nous [sommes arrivées] une par une.", "illegal": ["sommes arrivés"]},
+      {"sentence": "Je [suis rentré] tôt, la mine défaite, épuisé.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [suis rentré] quand il m'a vu.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [suis allé] dormir épuisé.", "illegal": ["suis allée"]},
+      {"sentence": "Je [suis rentré] tôt, mon père me croyait perdu.", "illegal": ["suis rentrée"]},
+      {"sentence": "Je [me suis couché] malade.", "illegal": ["me suis couchée"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "左侧的词显示主语性别",
+    "cases": [
+      {"sentence": "Ayant été malade, je [suis rentré] tôt.", "illegal": ["suis rentrée"]},
+      {"sentence": "Après être sortie, je [suis rentrée].", "illegal": ["suis rentré"]},
+      {"sentence": "Comme un idiot, je [suis rentré] tôt.", "illegal": ["suis rentrée"]},
+      {"sentence": "En bon élève, je [suis venu] tôt.", "illegal": ["suis venue"]},
+      {"sentence": "C'est en père que je [suis venu].", "illegal": ["suis venue"]},
+      {"sentence": "Quand on m'a vu, je [suis parti].", "illegal": ["suis partie"]},
+      {"sentence": "Déçu par le film, je [suis sorti] tôt.", "illegal": ["suis sortie"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "并列成员不能都证明是女性",
+    "cases": [
+      {"sentence": "Ma famille et moi, nous [sommes partis].", "illegal": ["sommes parties"]},
+      {"sentence": "Paul, Marie et moi, nous [sommes partis].", "illegal": ["sommes parties"]},
+      {"sentence": "Lui, Marie et moi, nous [sommes venus].", "illegal": ["sommes venues"]},
+      {"sentence": "Avec mon frère, Marie et moi, nous [sommes venus].", "illegal": ["sommes venues"]},
+      {"sentence": "Quand mon frère, Marie et moi, nous [sommes partis].", "illegal": ["sommes parties"]},
+      {"sentence": "Camille et moi, nous [sommes partis].", "illegal": ["sommes parties"]}
+    ]
+  },
+  {
+    "round": 7,
+    "item": "R4",
+    "source": "本轮自查（由清单句型推出的相邻句型）",
+    "reason": "先将来时的分词遇到阴性线索",
+    "cases": [
+      {"sentence": "Quand je [rentrerai] de vacances bronzée, je dormirai.", "illegal": ["serai rentré"]},
+      {"sentence": "Quand je [viendrai] en amie, je dormirai.", "illegal": ["serai venu"]},
+      {"sentence": "Quand je [reviendrai] de Paris déçue, je dormirai.", "illegal": ["serai revenu"]},
+      {"sentence": "Étant fatiguée, quand je [rentrerai], je dormirai.", "illegal": ["serai rentré"]}
+    ]
   }
 ]

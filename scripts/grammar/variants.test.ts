@@ -3,7 +3,7 @@ import test from "node:test";
 import { readJson } from "./check-base.ts";
 import { atlasQuestion, questions } from "./questions.ts";
 import { adverbial, word } from "./lexicon.ts";
-import { agrees, asksWhen, describesPerson, objectAfter, presentsSpeaker, readAfter, singleClause, subjectOf } from "./clauses.ts";
+import { agrees, asksWhen, companions, describesPerson, neutral, objectAfter, presentsSpeaker, readAfter, relativeSubject, singleClause, subjectOf } from "./clauses.ts";
 import { indicativeDistractors, objectClitics, reflexive } from "./compounds.ts";
 import { analyze, governed, joins, participleVerbs, presentParticiple, withPrefix } from "./morphology.ts";
 import { inspect, type Instruction } from "./variants.ts";
@@ -1237,4 +1237,53 @@ test("the guards keep the forms the sentence does prove", () => {
     ["Dans l'accord écrit : « Nous [sommes convenus] de ces modalités. »", ["agreement missing sommes convenues"]],
   ] as [string, string[]][])
     assert.deepEqual(found(sentence), expected, sentence);
+});
+
+test("the gender stays open in a sentence proven neutral to its end", () => {
+  for (const [sentence, expected] of [
+    ["Je [suis arrivé] hier.", "suis arrivée"],
+    ["Nous [sommes partis] à huit heures.", "sommes parties"],
+    ["Je [suis rentré] chez moi.", "suis rentrée"],
+    ["Je [suis rentré] en train.", "suis rentrée"],
+    ["Je [suis arrivé] en retard.", "suis arrivée"],
+    ["Je [suis revenu] de Paris.", "suis revenue"],
+    ["Hier soir, je [suis rentré] tard.", "suis rentrée"],
+    ["Lorsque je [suis entré] dans la bibliothèque, tout le monde travaillait en silence.", "suis entrée"],
+    ["Marie et moi, nous [sommes partis].", "sommes parties"],
+    ["Ma sœur, Marie et moi, nous [sommes partis].", "sommes parties"],
+  ]) assert.deepEqual(found(sentence), ["agreement missing " + expected], sentence);
+  assert.deepEqual(found("Vous [êtes venus] avec Paul.").sort(), ["êtes venu", "êtes venue", "êtes venues"].map((form) => "agreement missing " + form).sort());
+});
+
+test("every word of a neutral text is accounted for, and an unknown one is not neutral", () => {
+  for (const text of ["", "hier soir", "de paris", "dans la vieille ville", "n'oubliez pas de visiter la ville", "voir si le colis était prêt", "il fallait que", "le mois dernier"])
+    assert.ok(neutral(text, "je"), text);
+  for (const text of ["étant fatigué", "en ami", "de paris déçu", "le premier", "un peu déçu", "zzzé", "comme un ami", "toutes", "il m'a vu", "c'est fatigué"])
+    assert.ok(!neutral(text, "je"), text);
+});
+
+test("detached subjects are read to the first of them", () => {
+  assert.deepEqual(companions("samedi dernier, claire et moi, on "), { women: true, rest: "samedi dernier, on " });
+  assert.equal(companions("ma mère, marie et moi, nous ")?.women, true);
+  for (const before of ["mon frère, marie et moi, nous ", "marie, paul et moi, nous ", "la famille et moi, nous ", "toi et moi, nous "])
+    assert.equal(companions(before)?.women, false, before);
+  assert.equal(companions("hier, nous "), undefined);
+});
+
+test("only a subject stands between où or dont and the verb of the relative clause", () => {
+  for (const [tail, person] of [["la porte ", 2], ["marie ", 2], ["paul ", 2], ["la loi française ", 2], ["l'ignorance diplomatique ", 2], ["les républicains ", 5], ["nous ", 3]] as [string, number][])
+    assert.ok(relativeSubject(tail, "", person), tail);
+  for (const tail of ["la porte ferme ", "paul chante ", "l'équipe joue ", "travaille marie ", "paul bricole ", "la petite jacasse ", "ma sœur travaille "])
+    assert.ok(!relativeSubject(tail, "", 2), tail);
+});
+
+test("a superlative after the verb of its own clause keeps its relative only as an attribute", () => {
+  for (const [sentence, expected] of [
+    ["C'est la seule chance que nous [avons] de réussir.", "ayons"],
+    ["C'est la seule chance que nous [avons] de le revoir.", "ayons"],
+    ["À mon avis, c'est le seul livre que j'[ai] lu.", "aie"],
+    ["Voici le seul livre que j'[ai] lu.", "aie"],
+    ["C'est la seule ville où Marie [est] heureuse.", "soit"],
+    ["C'est la seule pièce dont la porte [est] ouverte.", "soit"],
+  ]) assert.deepEqual(found(sentence), ["superlative missing " + expected], sentence);
 });

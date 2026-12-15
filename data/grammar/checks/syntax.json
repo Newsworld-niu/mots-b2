@@ -95,8 +95,8 @@
     "words": ["moment", "instant", "heure", "jour", "époque", "date", "période", "cas", "fois", "temps", "endroit", "lieu", "point", "stade", "mesure"]
   },
   "temporal": {
-    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : ce soir, la semaine prochaine, un jour, cette année, lundi",
-    "words": ["jour", "soir", "matin", "nuit", "semaine", "mois", "an", "année", "fois", "lendemain", "veille", "week-end", "midi", "après-midi", "été", "hiver", "printemps", "automne", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "minuit", "noël", "trimestre", "semestre", "saison", "siècle", "surlendemain", "avant-veille"]
+    "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de temps construit sans préposition : ce soir, la semaine prochaine, un jour, cette année, lundi, le premier mai (noms de mois dans la date)",
+    "words": ["jour", "soir", "matin", "nuit", "semaine", "mois", "an", "année", "fois", "lendemain", "veille", "week-end", "midi", "après-midi", "été", "hiver", "printemps", "automne", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "minuit", "noël", "trimestre", "semestre", "saison", "siècle", "surlendemain", "avant-veille", "weekend", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
   },
   "durations": {
     "source": "book:Riegel, Pellat & Rioul, Grammaire méthodique du français#Le complément circonstanciel de durée construit sans préposition : un moment, cinq minutes, une heure plus tard, toute la journée",
@@ -156,7 +156,19 @@
   },
   "feminineNames": {
     "source": "book:Insee, Fichier des prénoms#Prénoms féminins les plus donnés en France",
-    "words": ["marie", "claire", "julie", "sophie", "anne", "isabelle", "catherine", "nathalie", "valérie", "sandrine", "céline", "sylvie", "christine", "françoise", "monique", "nicole", "jeanne", "hélène", "alice", "emma", "léa", "chloé", "manon", "camille", "lucie", "louise", "juliette", "charlotte", "pauline", "mathilde", "élise"]
+    "words": ["marie", "claire", "julie", "sophie", "anne", "isabelle", "catherine", "nathalie", "valérie", "sandrine", "céline", "sylvie", "christine", "françoise", "monique", "nicole", "jeanne", "hélène", "alice", "emma", "léa", "chloé", "manon", "lucie", "louise", "juliette", "charlotte", "pauline", "mathilde", "élise"]
+  },
+  "women": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#Le genre des noms animés : noms qui désignent une femme (à distinguer des noms féminins collectifs ou épicènes : la famille, la victime)",
+    "words": ["mère", "maman", "sœur", "fille", "femme", "épouse", "tante", "nièce", "cousine", "grand-mère", "belle-mère", "belle-sœur", "amie", "copine", "voisine", "camarade", "collègue", "dame", "directrice", "étudiante"]
+  },
+  "neutralPrepositions": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#La préposition introduisant un complément circonstanciel ; sans étant, vu, supposé ni entre, dont le régime peut décrire le sujet",
+    "words": ["à", "au", "aux", "en", "dans", "chez", "par", "vers", "devant", "derrière", "avec", "sans", "avant", "après", "dès", "depuis", "pendant", "durant", "jusqu'à", "jusqu'au", "jusqu'aux", "sur", "sous", "contre", "malgré"]
+  },
+  "manners": {
+    "source": "book:Grevisse & Goosse, Le Bon Usage#En suivi d'un nom sans déterminant : état, manière, moyen de transport ou lieu (en retard, en train, en silence, en ville), et non la qualité du sujet (en ami)",
+    "words": ["retard", "avance", "train", "voiture", "avion", "bus", "métro", "bateau", "taxi", "vélo", "vacances", "voyage", "ville", "silence", "groupe", "famille", "colère", "larmes", "france", "italie", "espagne", "allemagne", "belgique", "suisse", "angleterre", "europe"]
   },
   "invariable": {
     "source": "book:Grevisse & Goosse, Le Bon Usage#Les participes passés invariables : verbes sans complément d'objet direct conjugués avec avoir (plu, pu, fallu, suffi, ri, nui, dormi, menti)",

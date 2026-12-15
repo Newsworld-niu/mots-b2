@@ -35,6 +35,9 @@ interface Syntax {
   degrees: WordList;
   negativeWords: WordList;
   feminineNames: WordList;
+  women: WordList;
+  neutralPrepositions: WordList;
+  manners: WordList;
   invariable: WordList;
 }
 export const syntax = readJson<Syntax>("data/grammar/checks/syntax.json");
@@ -68,6 +71,9 @@ export const wordLists = [
   syntax.degrees,
   syntax.negativeWords,
   syntax.feminineNames,
+  syntax.women,
+  syntax.neutralPrepositions,
+  syntax.manners,
   syntax.invariable,
 ];
 for (const list of wordLists) {
@@ -113,6 +119,12 @@ export const places = set(syntax.places);
 export const postverbal = set(syntax.postverbal);
 export const degrees = set(syntax.degrees);
 export const feminineNames = set(syntax.feminineNames);
+/** Nouns that name a woman: sœur, amie. La famille and la victime do not. */
+export const women = set(syntax.women);
+/** Prepositions whose complement never describes the subject. en does with a noun outside manners. */
+export const neutralPrepositions = set(syntax.neutralPrepositions);
+/** What follows en without naming a person: en retard, en train, en silence. */
+export const manners = set(syntax.manners);
 /** Verbs whose participle has no plural and no feminine. */
 export const invariable = set(syntax.invariable);
 /** Adverbial locutions, word by word: sans doute, de toute façon, bien sûr… */
@@ -204,6 +216,8 @@ export interface Word {
   /** A closed-class word: it cannot be the noun or an adjective of a noun phrase. */
   closed: boolean;
   noun: boolean;
+  /** Only an undone feminine ending gives the noun reading: amie, but also travaille (travail). */
+  derived: boolean;
   adjective: boolean;
   /** The lexicon has neither a noun nor an adjective reading, but it has another one. */
   other: boolean;
@@ -227,6 +241,7 @@ export function word(form: string): Word {
   return {
     closed: functionWords.has(form) || (/ment$/.test(form) && !noun && !adjective),
     noun,
+    derived: noun && !found.some((r) => r.direct && [...r.tags].some(nominal)),
     adjective,
     other: !noun && !adjective && found.length > 0,
     verb: entries.get(form)?.has("v.") ?? false,

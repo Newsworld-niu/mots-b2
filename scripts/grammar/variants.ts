@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { normAnswer } from "../../src/lib/grammar.ts";
 import { readJson } from "./check-base.ts";
 import {
+  adjunct,
   adverbial,
   attributive,
   circumstance,
@@ -10,13 +11,13 @@ import {
   conjunctions,
   determiners,
   direct,
+  feminineNames,
   governsClause,
   invariable,
   locution,
   modals,
   possession,
   prepositions,
-  pronounWords,
   split,
   takesClause,
   temporalNoun,
@@ -44,7 +45,7 @@ import {
   type Analysis,
   type Tense,
 } from "./morphology.ts";
-import { agrees, asksWhen, governsFear, only, readAfter, singleClause, subjectOf, subjectPerson } from "./clauses.ts";
+import { agrees, asksWhen, governsFear, only, readAfter, singleClause, relativeSubject, subjectOf, subjectPerson, verbless } from "./clauses.ts";
 import { agreementAlternatives, compoundTense, futureAlternatives, objectClitics, reflexive } from "./compounds.ts";
 import { keyOf, type Question } from "./questions.ts";
 import { checkSource, samples } from "./samples.ts";
@@ -233,8 +234,12 @@ function complementInfinitive(rest: string) {
   const [next, ...more] = split(rest.split(",")[0]);
   if (!/^d(?:e|')$/.test(next ?? "")) return false;
   const [first, second] = more.filter((t) => !/^(?:y|en|lui|leur|me|te|se|nous|vous|[mts]')$/.test(t));
-  const form = /^(?:le|la|les|l')$/.test(first ?? "") ? second : first;
-  return form !== undefined && infinitiveForm(form) && !word(form).noun;
+  const pronoun = /^(?:le|la|les|l')$/.test(first ?? "");
+  const form = (pronoun ? second : first) ?? "";
+  // Only a verb of the index or of the lexicon: levure, cendre and ambre end like infinitives.
+  if (!infinitiveVerbs(form).length && !word(form).verb) return false;
+  // de le and de les contract before a noun: de le revoir holds an infinitive.
+  return !word(form).noun || /^les?$/.test(first ?? "");
 }
 /** What the clause after que shows of the object que would stand for.
  * possible: the verb may take a direct object and the clause, read to its end,
@@ -273,6 +278,11 @@ function gapAfter(trigger: RegExpMatchArray, before: string, after: string, ms: 
       if (passive || attributive.has(verb.i) || (verb.a === "e" && !reflexive(clitics, m.person))) continue;
       const reading = readAfter(rest);
       if (reading.parts.some((p) => p.kind === "object")) continue;
+      // What stands between avoir and its participle: il a tout fait, il n'a rien
+      // fait have their object there, il a bien fait and il a beaucoup donné need none.
+      const between = !participle ? [] : m.participle ? split(m.middle) : split(after.slice(0, after.length - rest.length - participle.length));
+      if (between.some((t) => /^(?:rien|tout|tous|toutes)$/.test(t))) continue;
+      const bare = between.every((t) => adjunct(t) || /^(?:pas|jamais|point|guère)$/.test(t));
       if (participle && m.finite.i === "avoir" && !invariable.has(verb.i)) {
         // After avoir, the participle agrees with que: la raison qu'il a donnée.
         const agreed = [
@@ -284,7 +294,7 @@ function gapAfter(trigger: RegExpMatchArray, before: string, after: string, ms: 
         if (participle !== verb.pp) gap.required = true;
       }
       const dative = clitics.every((c) => /^(?:lui|leur|y)$/.test(c));
-      if (dative && transitive.has(last.i) && only(reading, "negation")) gap.required = true;
+      if (dative && bare && transitive.has(last.i) && only(reading, "negation")) gap.required = true;
       // Even before other complements, avoir needs its object: la seule preuve que nous ayons contre eux.
       if (dative && possession.has(last.i)) {
         const simple = reading.parts.every((p) => p.kind !== "prepositional" || p.words.length <= 3);
@@ -296,9 +306,41 @@ function gapAfter(trigger: RegExpMatchArray, before: string, after: string, ms: 
   }
   return gap;
 }
+/** The phrase is the attribute of être or a presentative (c'est, voici), or no
+ * verb stands before it. After any other verb it may be an object or describe
+ * the subject, and que may open the clause that the verb takes: elle a informé
+ * le Premier ministre que…, elle a compris la première que…, elle a demandé la première où…. */
+function presented(left: string) {
+  // The clause of the phrase opens after the last conjunction or interrogative word.
+  const main = left.split(/(?:^|[ ,'])(?:que|qui|dont|où|si|quand|lorsque|puisque|quoique|pourquoi|comment|combien) |qu'/).at(-1)!;
+  const predicate = (text: string) => {
+    const tokens = split(text);
+    const verbs = tokens.flatMap((token, i) => {
+      const [form] = token.replace(/^(?:[cnjmts]|qu)'/, "").split("-");
+      const readings = [...finiteReadings(form).map((f) => f.verb), ...infinitiveVerbs(form), ...participleVerbs(form)];
+      const known = word(form);
+      // la note, la porte, ma chère amie; était, été and sommes are nouns too.
+      const named = feminineNames.has(form) || ((known.noun || known.adjective) && determiners.has(tokens[i - 1] ?? ""));
+      // en prévenant
+      const gerund = tokens[i - 1] === "en" && /ant$/.test(form);
+      if (/^(?:voici|voilà)$/.test(form)) return [true];
+      return (readings.length || gerund || presentParticiple(form)) && !named ? [readings.some((v) => attributive.has(v.i))] : [];
+    });
+    return verbs.length ? verbs.every(Boolean) : undefined;
+  };
+  // From the phrase backwards, the first segment with a verb decides. A segment
+  // without one must be proven to have none: il est las et oublie la première que….
+  for (const segment of main.split(/,|(?:^| )(?:et|ou|mais|car|or|donc) /).reverse()) {
+    const found = predicate(segment);
+    if (found !== undefined) return found;
+    if (!verbless(segment)) return false;
+  }
+  // Without a verb, the phrase is the subject.
+  return true;
+}
 function superlativeRelative(before: string, trigger: RegExpMatchArray, value: string, after: string, ms: Analysis[]) {
   const phrases = superlativePhrases(before.slice(0, trigger.index), trigger);
-  if (!phrases.length) return false;
+  if (!phrases.length || !presented(before.slice(0, trigger.index))) return false;
   const { relative, words } = trigger.groups!;
   // The subject relative is followed by the verb and its pronouns only.
   if (relative === "qui ")
@@ -309,14 +351,8 @@ function superlativeRelative(before: string, trigger: RegExpMatchArray, value: s
     // Nothing but the subject stands between the relative and the verb: in la
     // chose dont ils ont besoin pour remonter la pente [est], the relative clause is over.
     const tail = before.slice(trigger.index! + trigger[0].length);
-    const own = (m: Analysis) => {
-      const s = subjectOf(tail, m.prefix);
-      // A noun phrase the lexicon does not cover is still third person: l'ignorance diplomatique.
-      const noun = split(tail).length > 1 && !split(tail).some((t) => pronounWords.has(t));
-      return agrees(s, m.person) || (s.site === "unknown" && noun && [2, 5].includes(m.person));
-    };
     const locutions = phrases.every((p) => p.adjacent && (governsClause(p.adjacent) || locution(p.adjacent) || circumstance(p.adjacent)));
-    return singleClause(tail) && ms.some(own) && !locutions;
+    return singleClause(tail) && ms.some((m) => relativeSubject(tail, m.prefix, m.person)) && !locutions;
   }
   const gap = gapAfter(trigger, before, after, ms);
   if (gap.required) return true;

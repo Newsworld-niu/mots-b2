@@ -11,7 +11,9 @@ import {
   feminineNames,
   floatingQuantifier,
   locatingNoun,
+  manners,
   marking,
+  neutralPrepositions,
   negationEnd,
   negator,
   ordinal,
@@ -20,6 +22,7 @@ import {
   pronounWords,
   temporalModifier,
   temporalNoun,
+  women,
   word,
 } from "./lexicon.ts";
 import {
@@ -49,6 +52,9 @@ export const words = (text: string): string[] =>
 const sign = (token: string) => /^[^\p{L}\d]/u.test(token);
 const number = (token: string) => /^\d/.test(token);
 
+/** A verb form whose noun reading rests on a feminine ending alone: travaille
+ * (travail), chante (chant). It is a verb. Marie (mari) is a name. */
+const verbOnly = (form: string) => word(form).derived && !word(form).adjective && !feminineNames.has(form) && finiteReadings(form).length > 0;
 /** A word that may be a noun or an adjective of a noun phrase: neither a function
  * word nor a verb form the lexicon knows in no other use. Names are such words. */
 function nominal(form: string) {
@@ -60,6 +66,7 @@ function nominal(form: string) {
   // est and as are nouns in the lexicon, but verbs in a clause.
   const finite = finiteReadings(form);
   if (finite.some((f) => f.verb.i === "être" || f.verb.i === "avoir")) return false;
+  if (verbOnly(form)) return false;
   return known.noun || known.adjective || !(finite.length || infinitiveForm(form) || presentParticiple(form));
 }
 const adjectival = (form: string) =>
@@ -150,6 +157,8 @@ export interface Reading {
    * another clause. comma: a comma that may open an incise or a detached phrase.
    * unread: a word, a number or a sign that it does not cover. */
   end: "text" | "clause" | "comma" | "unread";
+  /** The words from the point where the reader stopped. */
+  rest: string[];
 }
 /** A comma closes the clause only before a main clause that runs to the end of
  * the sentence. With another comma it may enclose an incise: il a, je crois, raison. */
@@ -172,8 +181,9 @@ export function readAfter(text: string): Reading {
   const tokens = words(text);
   while (/^[»"”)\]]$/.test(tokens.at(-1) ?? "")) tokens.pop();
   const parts: Part[] = [];
-  const done = (end: Reading["end"]): Reading => ({ parts, end });
-  for (let i = 0; i < tokens.length; ) {
+  let i = 0;
+  const done = (end: Reading["end"]): Reading => ({ parts, end, rest: tokens.slice(i) });
+  while (i < tokens.length) {
     const token = tokens[i];
     const add = (kind: Part["kind"], end: number, plain?: boolean) => {
       parts.push({ kind, words: tokens.slice(i, end), ...(plain === undefined ? {} : { plain }) });
@@ -338,6 +348,14 @@ function subjectPhrase(tokens: string[]): Agreement | undefined {
   // The coordinated subjects do not decide the gender alone.
   return { person, plural: true };
 }
+/** The words are adjuncts, then one noun phrase at most: à mon avis, le livre…. A
+ * verb outside the index is neither: elle oublie. */
+export function verbless(text: string) {
+  const tokens = words(text);
+  let i = 0;
+  for (let next = tokens.length ? adjunctAt(tokens, 0) : undefined; next; next = i < tokens.length ? adjunctAt(tokens, i) : undefined) i = next.end;
+  return i === tokens.length || determined(tokens, i)?.end === tokens.length;
+}
 /** Where the subject of the blank's verb stands, what it shows, and the
  * pronouns between it and the verb. Every rule that places ne, chooses an
  * auxiliary or agrees a participle reads the subject here, and checks it
@@ -409,9 +427,26 @@ export function singleClause(text: string) {
   const verbal = (form: string) => {
     const known = word(form);
     const finite = finiteReadings(form);
-    return finite.some((f) => f.verb.i === "être" || f.verb.i === "avoir") || (finite.length > 0 && !known.noun && !known.adjective && !known.closed);
+    return finite.some((f) => f.verb.i === "être" || f.verb.i === "avoir") || verbOnly(form) || (finite.length > 0 && !known.noun && !known.adjective && !known.closed);
   };
   return !tokens.some(verbal) && tokens.filter((t) => /^(?:je|j'|tu|ils?|on)$/.test(t)).length <= 1;
+}
+/** The words between où or dont and the blank are the subject of the blank's
+ * verb and nothing else. A word that may be a finite verb ends the relative
+ * clause, so the blank belongs to another one: la porte ferme [est], Paul chante
+ * [est]. Only a noun right after its determiner is safe from that reading, and
+ * a word outside the lexicon is safe nowhere else. */
+export function relativeSubject(tail: string, prefix: string, person: number) {
+  if (!agrees(subjectOf(tail, prefix), person)) return false;
+  const tokens = words(tail);
+  return tokens.every((token, i) => {
+    if (!nominal(token) || determiners.has(tokens[i - 1] ?? "")) return true;
+    const known = word(token);
+    if (feminineNames.has(token) || temporalNoun(token) || temporalModifier(token)) return true;
+    if (finiteReadings(token).length || word(token + "r").verb) return false;
+    // A single name: où Paul [est].
+    return known.noun || known.adjective || tokens.filter(nominal).length === 1;
+  });
 }
 /** peur or crainte takes its clause in de peur que… and avoir peur que…. With a
  * determiner, que may be a relative: la peur que tu inspires. main is the text before the noun. */
@@ -434,7 +469,7 @@ const preverbal = /^(?:n[e']|j[e']|tu|ils?|on|s[e']|m[e']|t[e']|y|qui)$/;
 /** Nouns, names, adjectives and participles outside any noun phrase. They
  * describe or address somebody in the sentence, so they may show the gender
  * that a pronoun leaves open: fatiguée, je…; Paul, tu…; … contente. */
-export function unattached(text: string) {
+function unattached(text: string) {
   const all = words(text);
   const found: string[] = [];
   let attached = false,
@@ -461,19 +496,170 @@ export function unattached(text: string) {
 const feminineForm = (form: string) =>
   feminineAdjective(form) ||
   participleVerbs(form).some((v) => [false, true].some((plural) => form === agree(v, true, plural) && form !== agree(v, false, plural)));
-/** The persons that a detached phrase adds to nous, vous or on: Marie et moi, nous…
- * women: each of them is shown to be a woman, so the pronoun may be feminine. */
-export function companions(before: string): { women: boolean } | undefined {
-  const phrase = /([^,]*?) ?(?<!\p{L})(?:et|ou|ni) (?:moi|toi|nous|vous|elle) ?,[^,]*$/u.exec(before);
+/** The persons that a detached phrase adds to nous, vous or on: Marie et moi, nous…;
+ * mon frère, Marie et moi, nous…. Every member is read, also those between commas.
+ * women: each of them is shown to be a woman, so the pronoun may be feminine.
+ * rest: the text of the sentence without that phrase. */
+export function companions(before: string): { women: boolean; rest: string } | undefined {
+  const segments = before.split(",");
+  const last = segments.length - 2;
+  const phrase = /^(.*?) ?(?<!\p{L})(?:et|ou|ni) (?:moi|toi|nous|vous|elle) *$/u.exec(segments[last] ?? "");
   if (!phrase) return;
   const people = words(phrase[1]);
   for (let next = people.length ? adjunctAt(people, 0) : undefined; next && next.end < people.length; next = adjunctAt(people, 0)) people.splice(0, next.end);
-  const parts: string[][] = [[]];
-  for (const token of people) if (/^(?:et|ou|ni)$/.test(token)) parts.push([]);
-  else parts.at(-1)!.push(token);
-  const woman = (part: string[]) =>
-    (part.length === 1 && (feminineNames.has(part[0]) || /^elles?$/.test(part[0]))) || (determiners.has(part[0] ?? "") && nounPhrase(part)?.gender === "f");
-  return { women: parts.every(woman) };
+  const members: string[][] = [[]];
+  for (const token of people) if (/^(?:et|ou|ni)$/.test(token)) members.push([]);
+  else members.at(-1)!.push(token);
+  // Samedi dernier, Claire et moi: an adjunct or a word without any noun ends the
+  // list. Any other segment is a member of it.
+  let first = last;
+  while (first > 0 && !apart(words(segments[first - 1]))) members.push(words(segments[--first]));
+  const woman = (part: string[]) => {
+    if (part.length === 1) return feminineNames.has(part[0]) || /^elles?$/.test(part[0]);
+    return determiners.has(part[0] ?? "") && nounPhrase(part)?.gender === "f" && part.slice(1, determined(part, 0)!.end).some((w) => women.has(w));
+  };
+  return { women: members.every(woman), rest: [...segments.slice(0, first), ...segments.slice(last + 1)].join(",") };
+}
+/** The words are adverbs and dates only, or a verb without any noun: samedi
+ * dernier, excusez-moi. Lui and avec mon frère may be members of the list. */
+function apart(tokens: string[]) {
+  let i = 0;
+  for (let next = tokens.length ? adjunctAt(tokens, 0) : undefined; next; next = i < tokens.length ? adjunctAt(tokens, i) : undefined) i = next.end;
+  if (i === tokens.length) return !tokens.some(preposition);
+  return !tokens.some(nominal) && finiteReadings(tokens[0].split("-")[0]).length > 0;
+}
+
+// The gender of je, tu, nous, vous and on is open only in a text where every
+// word is known not to show it. The reader below accepts the constructions it
+// can prove neutral. Any other word, known or not, leaves the gender shown.
+
+/** Whether a noun phrase, without its determiner, holds nothing that may
+ * describe somebody else than its own noun: la vieille ville, le mois dernier,
+ * but not (de) Paris déçu, (de) vacances bronzé, (la) plage fatiguée. */
+function closedPhrase(group: string[], determiner = "") {
+  if (!group.length || group.some((w) => /^autres?$/.test(w))) return false;
+  const open = (w: string) => {
+    const known = word(w);
+    return known.adjective || ordinal(w) || participleVerbs(w).length > 0 || !known.noun;
+  };
+  if (group.length === 1) return determiner !== "" || !(word(group[0]).adjective || ordinal(group[0]) || participleVerbs(group[0]).length > 0);
+  const date = group.findIndex((w) => !temporalModifier(w) && temporalNoun(w));
+  const noun = date >= 0 && group.slice(date + 1).every(temporalModifier) ? date : group.length - 1;
+  // ce matin dernier: after a demonstrative, dernier describes the subject.
+  const modifiers = group.slice(noun + 1);
+  if (modifiers.length && !/^(?:|le|la|l'|les)$/.test(determiner) && !modifiers.every((w) => /^mêmes?$/.test(w))) return false;
+  return group.slice(0, noun).every((w) => ordinal(w) || (word(w).adjective && !(word(w).noun && open(group[noun]))));
+}
+/** A part of a clause that shows no gender of the subject. */
+function neutralPart({ kind, words: tokens }: Pick<Part, "kind" | "words">, first: boolean) {
+  if (kind === "adverb" || kind === "locution" || kind === "negation") return true;
+  let i = 0;
+  let determiner = "";
+  if (kind === "prepositional" || kind === "of") {
+    const head = tokens[i++];
+    if (kind === "prepositional" && !neutralPrepositions.has(head)) return false;
+    if (contracted.test(head) || /^jusqu'aux?$/.test(head)) determiner = head;
+    const complement = tokens.slice(i);
+    if (complement.length === 1 && word(complement[0]).closed) return !floatingQuantifier(complement[0]);
+    // en ami, en bon père: en may introduce what the subject is.
+    if (head === "en") return complement.length === 1 && (manners.has(complement[0]) || temporalNoun(complement[0]));
+  }
+  if (/^tou(?:t|te|s|tes)$/.test(tokens[i])) i++;
+  if (determiners.has(tokens[i]) || number(tokens[i])) determiner = tokens[i++];
+  // au poste de directrice, sous le nom de Marie: a noun without a determiner
+  // after another noun may name the subject.
+  if (kind === "of" && !determiner && !first) return false;
+  return closedPhrase(tokens.slice(i), determiner);
+}
+/** Every word of the text is proven to show no gender of the pronoun. */
+export function neutral(text: string, pronoun = ""): boolean {
+  const tokens = words(text);
+  let afterNoun = false,
+    auxiliary = false,
+    attribute = false;
+  for (let i = 0; i < tokens.length; ) {
+    const token = tokens[i];
+    const next = tokens[i + 1] ?? "";
+    const before = tokens[i - 1] ?? "";
+    const infinitive = (form: string) => infinitiveVerbs(form).length > 0 && !word(form).noun;
+    const follows = afterNoun;
+    afterNoun = false;
+    if (sign(token)) {
+      auxiliary = attribute = false;
+      i++;
+      continue;
+    }
+    const locution = locutionEnd(tokens, i);
+    if (locution > 0) {
+      i = locution;
+      continue;
+    }
+    if (token === "comme") return false;
+    if (preposition(token) || partitive.test(token)) {
+      const end = /^(?:d[e']|qu[e'])$/.test(next) ? -1 : complementEnd(tokens, i);
+      if (end > 0) {
+        if (!neutralPart({ kind: partitive.test(token) ? "of" : "prepositional", words: tokens.slice(i, end) }, !follows)) return false;
+        i = end;
+        afterNoun = true;
+        continue;
+      }
+      // avant que, avant de partir, pour le voir
+      const verb = tokens.slice(i + 1).find((t) => !objectPronoun.test(t) && !/^d[e']$/.test(t));
+      if (!/^qu[e']$/.test(next) && (verb === undefined || !infinitive(verb))) return false;
+      if (!neutralPrepositions.has(token) && !partitive.test(token)) return false;
+      i++;
+      continue;
+    }
+    const phrase = determined(tokens, i);
+    if (phrase) {
+      if (!neutralPart({ kind: "object", words: tokens.slice(i, phrase.end) }, true)) return false;
+      i = phrase.end;
+      afterNoun = true;
+      auxiliary = attribute = false;
+      continue;
+    }
+    i++;
+    const [verb, ...enclitic] = token.split("-");
+    const readings = finiteReadings(token).length ? finiteReadings(token) : enclitic.length ? finiteReadings(verb) : [];
+    if (readings.length && (!(word(token).noun || word(token).adjective) || preverbal.test(before) || readings.some((f) => /^(?:être|avoir)$/.test(f.verb.i)))) {
+      // il m'a vu, on nous a nommées: the participle agrees with the person.
+      auxiliary = readings.some((f) => f.verb.i === "avoir") && !/^(?:m[e']|t[e']|nous|vous)$/.test(before);
+      // Only the attribute of another subject is neutral: le colis était prêt, but c'est fatigué que je….
+      const other = before === "on" ? pronoun !== "on" : !/^(?:c[e']|on|nous|vous)$/.test(before);
+      attribute = other && readings.some((f) => attributive.has(f.verb.i) && (f.person === 2 || f.person === 5)) && readings.every((f) => f.person === 2 || f.person === 5);
+      continue;
+    }
+    // Only a verb follows ne, even one outside the index: n'oubliez pas.
+    if (/^n[e']$/.test(before) && !objectPronoun.test(token) && !adverbial(token)) continue;
+    // The object pronouns le, la, les, l', leur.
+    if (determiners.has(token)) {
+      if (/^(?:le|la|les|l'|leur)$/.test(token) && (next === "on" || objectPronoun.test(next) || finiteReadings(next).length || infinitive(next))) continue;
+      return false;
+    }
+    if (floatingQuantifier(token) && token !== "tout") return false;
+    if (word(token).closed || adverbial(token) || degrees.has(token) || /^(?:[cjmnst]|.*qu)'$/.test(token)) continue;
+    if (infinitive(token) && !infinitiveVerbs(token).some((v) => attributive.has(v.i))) continue;
+    // Hier soir, samedi dernier.
+    if (temporalNoun(token) || (temporalModifier(token) && temporalNoun(before))) continue;
+    const participle = participleVerbs(token);
+    if (auxiliary && participle.some((v) => v.pp === token)) {
+      auxiliary = false;
+      continue;
+    }
+    if (attribute && (word(token).adjective || participle.length)) {
+      attribute = false;
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
+/** A comma, then a clause with a subject of its own: …, tout le monde travaillait. */
+export function opensClause([comma, ...rest]: string[]) {
+  const phrase = comma === "," && rest.length ? determined(rest, 0) : undefined;
+  if (!phrase) return false;
+  const verb = rest.slice(phrase.end).find((t) => !objectPronoun.test(t)) ?? "";
+  return finiteReadings(verb).some((f) => f.person === 2 || f.person === 5) && !word(verb).noun && !word(verb).adjective;
 }
 /** The words before an open quotation name its speaker: Claire m'a écrit : « Je…
  * Any third-person verb but that of on may have that speaker as its subject. */

@@ -3,7 +3,6 @@ import {
   attributive,
   degrees,
   directReflexive,
-  feminineNames,
   floatingQuantifier,
   invariable,
   negationEnd,
@@ -17,12 +16,13 @@ import {
   agrees,
   companions,
   describesPerson,
+  neutral,
   only,
+  opensClause,
   presentsSpeaker,
   readAfter,
   subjectOf,
   subjectPerson,
-  unattached,
   words,
   type Reading,
   type Subject,
@@ -32,6 +32,7 @@ import {
   analyze,
   clause,
   forms,
+  infinitiveVerbs,
   plainVerb,
   samePredicate,
   withPrefix,
@@ -173,9 +174,23 @@ export function futureAlternatives(m: Analysis, before: string, after: string, a
   const aux = auxiliaryOf(m.verb, clitics, m.person, s, reading);
   // ce before aura is written ç': no form of the blank shows it.
   if (!aux || (aux === "avoir" && /^c[e']$/.test(s.pronoun ?? ""))) return [];
-  const pp = participleOf(m, aux, s, clitics, reading, (pronoun) => describesPerson(pronoun, around.before, around.after));
+  const pp = participleOf(m, aux, s, clitics, reading, (pronoun) =>
+    describesPerson(pronoun, around.before, around.after) || !neutral(before, pronoun) || !neutral(after, pronoun));
   if (!pp) return [];
   return forms(plainVerb(aux)!, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp));
+}
+
+/** The clause of an intransitive participle holds nothing but adverbs, nouns of
+ * time and prepositional phrases up to its end. Two constructions follow it
+ * without describing the subject: the infinitive after a verb of movement (nous
+ * étions passés voir…), and a new clause with its own subject after a comma. */
+function completed(verb: Verb, reading: Reading) {
+  const kinds = ["adverb", "time", "prepositional", "of"] as const;
+  if (only(reading, ...kinds)) return true;
+  if (!reading.parts.every((p) => (kinds as readonly string[]).includes(p.kind))) return false;
+  if (reading.end === "comma") return opensClause(reading.rest);
+  const [next = ""] = reading.rest;
+  return !attributive.has(verb.i) && reading.parts.every((p) => p.kind === "adverb") && infinitiveVerbs(next).length > 0 && !word(next).noun;
 }
 
 /** The other genders, and after on and vous the other numbers, of a participle
@@ -193,20 +208,16 @@ export function agreementAlternatives(m: Analysis, before: string, value: string
   const clitics = pronouns(s);
   const reading = readAfter(after);
   const pronominal = reflexive(clitics, m.person);
-  // With être alone the participle always agrees with the subject, whatever
-  // follows. A noun or an adjective there may show the gender: je suis parti content.
-  // An object there shows that it is no passive either: *je suis prévenu mes parents.
-  const open = attributive.has(m.verb.i)
-    ? only(reading, "adverb", "time", "prepositional", "of")
-    : !unattached(after).length && !reading.parts.some((p) => p.kind === "object");
-  const proven = pronominal ? reflexiveObject(m.verb, clitics, reading) : !clitics.some((c) => !/^(?:y|en)$/.test(c)) && open;
-  // entre femmes, en tant que…: such a complement may show the gender.
-  if (!proven || reading.parts.some((p) => p.words[0] === "entre")) return [];
+  // With être alone the clause after the participle must be read to its end. An
+  // attribute there shows the gender: arrivé le premier, parti un peu déçu.
+  const proven = pronominal ? reflexiveObject(m.verb, clitics, reading) : !clitics.some((c) => !/^(?:y|en)$/.test(c)) && completed(m.verb, reading);
+  if (!proven) return [];
   // Marie et moi, nous…: a woman among them, so both genders remain possible.
   const others = companions(before);
   if (others && !others.women) return [];
-  const known = unattached(before).filter((w) => !(others && feminineNames.has(w)));
-  if (known.length || presentsSpeaker(around.before) || describesPerson(s.pronoun!, others ? "" : around.before, around.after)) return [];
+  // No other word of the sentence shows who the pronoun stands for.
+  if (!neutral(others ? others.rest : before, s.pronoun) || !neutral(after, s.pronoun)) return [];
+  if (presentsSpeaker(around.before) || describesPerson(s.pronoun!, others ? "" : around.before, around.after)) return [];
   const numbers = s.pronoun === "vous" || (s.pronoun === "on" && !others) ? [false, true] : [m.person >= 3 || s.pronoun === "on"];
   const agreed = numbers.flatMap((plural) => [true, false].map((feminine) => agree(m.verb, feminine, plural)));
   // on may keep the masculine singular even for several people: Claire et moi, on s'est vu.
