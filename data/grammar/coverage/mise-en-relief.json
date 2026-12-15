@@ -705,7 +705,10 @@
       "cross": {
         "topic": "duree-que-past-frame",
         "owner": { "point": "mise-en-relief", "rule": "mr-voila-duree" },
-        "peers": [{ "point": "pc-imparfait", "rule": "depuis-imparfait" }]
+        "peers": [
+          { "point": "pc-imparfait", "rule": "depuis-imparfait" },
+          { "point": "temps-expr", "rule": "te-depuis-imparfait" }
+        ]
       }
     },
     {

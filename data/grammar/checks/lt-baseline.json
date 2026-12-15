@@ -49,12 +49,6 @@
       "match": "plys"
     },
     {
-      "point": "nombres-temps",
-      "text": "Mon grand-père a quatre-vingts ans et habite au numéro deux cent.",
-      "rule": "CENT",
-      "match": "cent"
-    },
-    {
       "point": "passif",
       "text": "Ces données ne peuvent pas être partagées sans accord écrit.",
       "rule": "ACCORD_SUJET_VERBE",

@@ -1563,6 +1563,10 @@
           {
             "point": "pc-imparfait",
             "rule": "depuis-imparfait"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-depuis-imparfait"
           }
         ]
       }

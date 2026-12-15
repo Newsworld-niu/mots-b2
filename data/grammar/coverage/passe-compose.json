@@ -515,7 +515,24 @@
       ],
       "from": [
         "F-12"
-      ]
+      ],
+      "cross": {
+        "topic": "il-y-a-time-ago",
+        "owner": {
+          "point": "temps-expr",
+          "rule": "te-ilya-dans"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          },
+          {
+            "point": "impersonnel",
+            "rule": "imp-il-y-a-forms"
+          }
+        ]
+      }
     },
     {
       "id": "pc-uses-literary-mainline",

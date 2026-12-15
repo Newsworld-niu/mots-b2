@@ -573,7 +573,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis 与 depuis que 的体貌和时态选择", "status": "unchecked" }
       ],
-      "from": ["F-38", "F-39", "A-15", "O-23"]
+      "from": ["F-38", "F-39", "A-15", "O-23"],
+      "cross": {
+        "topic": "depuis-noun-vs-clause",
+        "owner": { "point": "temps-expr", "rule": "te-depuis-que" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-jusqua-depuis" }]
+      }
     },
     {
       "id": "ant-apres-pronominal-person",

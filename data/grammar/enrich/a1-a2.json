@@ -1733,6 +1733,7 @@
         "adj-place",
         "cest-ilest",
         "accord-pp",
+        "nombres-temps",
         "adverbes"
       ],
       "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu、作副词不变、debout / ensemble / bon marché 以及表语与宾语表语配合；细节层补充边缘配合情形、书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
@@ -11203,6 +11204,7 @@
         "modaux",
         "y-en",
         "anteriorite",
+        "temps-expr",
         "adverbes"
       ]
     },
@@ -18173,6 +18175,7 @@
         "comparatif",
         "temps-expr",
         "verbes-prep",
+        "nombres-temps",
         "partitif"
       ],
       "intro": "这几组高频词在中文里常常对应同一个说法，法语却按后面接什么成分、修饰对象以及说话人的立足点严格区分。核心层先掌握 avoir 状态短语、savoir 与 connaître、移动方向词、visiter 与看望亲友、bon / bien 以及 très / beaucoup；进阶层理清 avoir 加强、savoir 与 pouvoir、C'est bon / bien、aimer 程度、长短时间名词、neuf / nouveau、带人带物、感官动词及离开 / 相遇 / 学习 / 提问 / 花费五组辨义；细节层补充地域、书面与次生义辨认。",
@@ -19557,15 +19560,25 @@
     "nombres-temps": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "法语数字的拼写与时间前的小词规律清晰，但在听写和写作里最容易丢分：quatre-vingt{a:s}、deux cent{a:s} 在末尾加 s，mille 作数词不变形，million / milliard 作名词加 s 并接 {p:de}；日期、星期、月份、季节、钟点与频率各有固定搭配。核心层先掌握数字尾乘、et un、日期星期、月年季与基本报时；进阶层补齐 million / milliard、demi 配合、24 小时制、频率表达与时段不加介词；细节层涵盖世纪罗马数字、序数词拼写、1990 正字法及比瑞法语数字。",
+      "related": [
+        "temps-expr",
+        "indefinis",
+        "prepositions",
+        "proportion",
+        "adj-agree",
+        "mots-confondus",
+        "impersonnel",
+        "articles-nuances"
+      ],
+      "intro": "法语数字拼写与时间小词体系规整，但在听写与写作中最容易丢分：quatre-vingt{a:s}、deux cent{a:s} 尾乘加 s，mille 作数词不变形，million / milliard 作名词加 s 并接 {p:de}；日期、星期、月年季、钟点、频率与时段各有固定搭配。核心层先掌握数字尾乘、et un / une、日期星期、月年季与基本报时；进阶层攻克 million / milliard、序数拼写、编号序数不加 s、世纪、demi 配合、24 小时制、准点约略、频率与时段长短形；细节层辨认 1990 连字符、比瑞法语数字与 huit jours 等传统周期表达。",
       "motto": "尾乘 vingt/cent 加 s，mille 不变；日 le 月年 en 春世纪 au；前 demi- 后配合",
       "decide": [
-        "在拼写数字吗？ → 先看 vingt / cent 是否被乘且在数字末尾（是才加 s：quatre-vingts、deux cents；后接数字不加）；mille 作数词不变形；million / milliard 为名词，复数加 s 且直连名词时加 de",
-        "数字以 un 或 onze 结尾吗（21–91）？ → 21–71 用 et（vingt et un、soixante et onze）；81、91 不用 et（quatre-vingt-un、quatre-vingt-onze）",
-        "在说日期、星期、时段，还是月份、年份、季节、世纪？ → 日期用 le（每月 1 号用 le 1er / le premier）；星期单次无冠词、习惯加 le；le matin / le soir 不加介词；月份与年份用 en（或 au mois de / début / fin），季节用 au printemps 与 en été / automne / hiver，世纪用 au",
-        "在报钟点或说准点与否吗？ → 报时用 il est；12 小时制用 et quart / et demie / moins le quart，正午午夜直接说 midi / minuit（不加 heures）；准时 à l'heure，早到 en avance，迟到 en retard",
-        "用到 demi（半）了吗？ → 放名词前不变且加连字符（une demi-heure）；放名词后随前面名词配合阴阳性、不加复数 s（une heure et demie、trois kilos et demi）",
-        "在表达频率吗？ → 「每 N 个……」用 tous les / toutes les + 数字 + 复数（不用 chaque）；「每……几次」用次数 + par + 无冠词单数时间名词（deux fois par semaine）"
+        "在拼写数字或序数吗？ → 先看 vingt / cent 是否被乘且在数字末尾（含 million / milliard 前：deux cents millions），页码 / 门牌 / 年份作序数时不加 s；mille 作数词不变形，million / milliard 作名词 ≥ 2 加 s 且直连名词加 de（后有零头不加）",
+        "数字以 1 结尾（21–91）或写序数词吗？ → 21–71 用 et，81 / 91 不用 et；阴性名词前末位变 une；序数留意 cinquième、neuvième 与缩写 1er / 1re / 2e",
+        "在说日期、星期、时段，还是月份、年份、年代、季节、世纪？ → 日期用 le（1 号 le 1er / le premier，huit / onze 前不省音）；星期单次无冠词、习惯或带具体日期加 le；月份与年份用 en，年代用 dans les années，季节用 au printemps / en（节点亦见 à l'automne 等），世纪用 au",
+        "在报钟点、定时、时长，还是说准点与约略时刻？ → 规范报时用 il est（口语偶闻 c'est），定时用 à，时长直连动词不加 à；12 小时制用 et quart / et demie / moins le quart（亦见 moins un quart），24 小时制直接读分钟；准时 à l'heure，早到 en avance，迟到 en retard，约略用 vers",
+        "用到 demi（半）了吗？ → 放名词前不变且加连字符（une demi-heure）；放名词后随前名词配合阴阳性、不加复数 s（deux heures et demie、midi et demi，阴性 midi et demie 亦可见）",
+        "在表达频率或习惯时段吗？ → 规范书面「每 + 数字 + 复数」用 tous les / toutes les（chaque 规范接单数），交替用 un jour sur deux；「每……几次」用 fois par + 无冠词单数；习惯时段 le matin / le soir 不加介词，强调过程用 en matinée / toute la soirée"
       ],
       "walk": {
         "s": "Le club ouvre le 1er avril : au printemps, les cours ont lieu le matin, deux fois par semaine, et durent une heure et demie.",
@@ -19577,7 +19590,7 @@
           ],
           [
             "「在春天」为什么用 au printemps，不用 en printemps？",
-            "été、automne、hiver 以元音或哑音 h 开头用 en，辅音开头的 printemps 用 au printemps"
+            "printemps 以辅音开头用 au printemps；été、automne、hiver 通用多用 en"
           ],
           [
             "「在上午」为什么直接写 le matin，前面不加介词？",
@@ -19597,12 +19610,12 @@
         {
           "id": "nt-vingt-cent-mille",
           "tier": "core",
-          "group": "数字拼写基础",
-          "h": "vingt / cent 尾乘加 -s，mille 作数词不变形",
-          "text": "vingt 和 cent 同时满足「被前面的数字相乘」且「后面不再接其他数字」两个条件时加复数 {a:s}：quatre-vingt{a:s}（80）、deux cent{a:s}（200）；后面还有数字时去掉 s（quatre-vingt-trois、deux cent dix），单独的 cent 前面没有乘数也不加 s（cent euros）。mille 作数词时不加 s、也不加 de（deux mille euros、trois mille habitants；作海里名词 un mille marin 除外）。",
+          "group": "数字与时间核心",
+          "h": "vingt / cent 尾乘与 mille 不变",
+          "text": "vingt 和 cent 同时满足「被前面数字相乘」且「后不再接其他数词」时加复数 {a:s}：quatre-vingt{a:s}、deux cent{a:s}；由于 million / milliard 是名词，其前仍加 s（deux cent{a:s} millions）。单独 cent 或后接数词（含 mille）时不加 s（cent euros、deux cent dix、trois cent mille）。mille 作数词不变形且直连名词不加 de；作距离单位名词（un mille marin 海里）复数加 s（trois milles marins）。历史年份里的古旧拼法 {a:mil}（en mil neuf cent、l'an mil）读到能认。",
           "formula": [
-            "被乘且在末尾 → quatre-vingt{a:s}、deux cent{a:s}；后接数字 → quatre-vingt-trois、deux cent dix",
-            "mille 作数词不变形，直连名词不加 de（deux mille mètres）"
+            "被乘且居末（含 million / milliard 前）→ quatre-vingt{a:s}、deux cent{a:s}、deux cent{a:s} millions",
+            "单独 cent / 后接数词 → 不加 s；mille 作数词不变形，直连名词不加 de"
           ],
           "ex": [
             [
@@ -19614,18 +19627,28 @@
               "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
               "她八十二岁，他住在海拔两千米处。",
               "vingt 后有数字不加 s；mille 作数词不变形"
+            ],
+            [
+              "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros.",
+              "这个项目耗资两亿欧元，每张票一百欧元。",
+              "million 前 cent 照常加 s；单独 cent 不加 s"
+            ],
+            [
+              "Le voilier navigue à trois mille{a:s} marins, et ce traité date de l'an {a:mil}.",
+              "这艘帆船航行在三海里处，这份条约可追溯至公元一千年。",
+              "海里名词 mille marin 加 s；古旧年份 mil 读到能认"
             ]
           ]
         },
         {
           "id": "nt-et-un-hyphens",
           "tier": "core",
-          "group": "数字拼写基础",
-          "h": "21–71 用 et，81 / 91 不用 et",
-          "text": "复合数字中，21、31、41、51、61 和 71 用连词 {k:et} 连接：vingt et un、trente et un、soixante et onze；但 81 和 91 不用 et，直接连字符写作 quatre-vingt-un、quatre-vingt-onze。其余十位与个位之间用连字符（vingt-deux、soixante-dix）。",
+          "group": "数字与时间核心",
+          "h": "21–71 用 et、81/91 不用与末位 une",
+          "text": "复合数字中，21、31、41、51、61 和 71 用连词 {k:et} 连接（vingt et un、soixante et onze），81 与 91 不用 et，写作 quatre-vingt-un、quatre-vingt-onze；其余十位与个位间用连字符。修饰阴性名词时，末位 un 变为 {a:une}（vingt et une pages、trente et une lettres）；但在 mille 前面，传统多写 vingt et un mille pages，现代亦可见 vingt et une mille pages（读到能认）。",
           "formula": [
-            "21 / 31 / 41 / 51 / 61 / 71 → vingt {k:et} un … soixante {k:et} onze",
-            "81 / 91 → quatre-vingt-un / quatre-vingt-onze（无 et，vingt 不加 s）"
+            "21 / 31 / 41 / 51 / 61 / 71 → vingt {k:et} un … soixante {k:et} onze；81 / 91 无 et",
+            "阴性名词前末位 un → {a:une}（vingt et {a:une} pages）"
           ],
           "ex": [
             [
@@ -19637,18 +19660,28 @@
               "Il y avait soixante {k:et} onze invités, puis quatre-vingt-onze.",
               "先是七十一位客人，后来九十一位。",
               "71 用 et；91 不用 et"
+            ],
+            [
+              "Ce dossier compte vingt {k:et} {a:une} pages numérotées.",
+              "这份档案共有二十一页编号页。",
+              "阴性名词 pages 前末位用 une"
+            ],
+            [
+              "Cette encyclopédie compte vingt et un mille pages.",
+              "这部百科全书共有两万一千页。",
+              "mille 前传统保持 un，现代亦见 une（读到能认）"
             ]
           ]
         },
         {
           "id": "nt-date-weekday",
           "tier": "core",
-          "group": "日期、月份、季节与报时",
-          "h": "日期（le + 基数词 / 1 号 le premier）与星期（单次 vs 习惯）",
-          "text": "表达具体日期用定冠词 {a:le} + 数字 + 月份，不加介词：每月 1 号用序数词 le {a:premier}（缩写 le 1er mai），2 号到 31 号用基数词（le deux mai、le 14 juillet，不说 *le deuxième mai）。问日期说 Nous sommes le combien ? / On est le 3 février。星期名称小写：不加冠词指具体的那一天（lundi、mardi prochain、jeudi dernier）；加定冠词 {a:le} 表示习惯性「每个星期……」（le lundi = tous les lundis）。",
+          "group": "数字与时间核心",
+          "h": "日期（le 1er / huit / onze）与星期",
+          "text": "具体日期用定冠词 {a:le} + 数字 + 月份，不加介词：每月 1 号用序数词 le {a:premier}（缩写 le 1er mai），2–31 号用基数词（不说 *le deuxième mai）。数字 huit、onze 前视同嘘音 h，不省音也不联诵（le huit mai、le onze novembre）。星期小写：单次某天不加冠词（lundi、vendredi prochain），表习惯「每逢星期……」加 {a:le}（le lundi）；但星期后紧跟具体日期指单次某天时也加 {a:le}（le vendredi 14 mars）。",
           "formula": [
-            "日期：{a:le} + 1er (premier) / 基数词（2–31）+ 月份（小写）",
-            "星期：lundi（这一个周一）↔ {a:le} lundi（每个周一）"
+            "日期：{a:le} + 1er (premier) / 基数词（2–31）+ 月份（le huit / le onze 不省音）",
+            "星期：lundi（单次）/ {a:le} lundi（习惯）/ {a:le} vendredi 14 mars（带具体日期单次）"
           ],
           "ex": [
             [
@@ -19657,21 +19690,31 @@
               "1 号用 premier，2 号起用基数词"
             ],
             [
+              "Les cérémonies ont lieu {a:le} huit mai et {a:le} onze novembre.",
+              "纪念仪式分别在五月八日和十一月十一日举行。",
+              "huit 与 onze 前不省音"
+            ],
+            [
               "{a:Le} lundi, je travaille ; lundi prochain, je suis en congé.",
               "我每周一上班；下周一我休假。",
-              "习惯加 le；单次具体某天不加冠词"
+              "习惯加 le；不带具体日期的单次不加冠词"
+            ],
+            [
+              "La réunion aura lieu {a:le} vendredi 14 mars à dix heures.",
+              "会议将于三月十四日星期五十点举行。",
+              "星期后接具体日期表该单次日子时须加 le"
             ]
           ]
         },
         {
           "id": "nt-month-year-season",
           "tier": "core",
-          "group": "日期、月份、季节与报时",
-          "h": "月份、年份与季节前的介词",
-          "text": "月份（小写）前用 {p:en} 或 {p:au} mois de（en mars、au mois de juillet），月初月底直接用 début / fin / mi- + 月份（début mars、fin octobre，不加介词和冠词）。年份用 {p:en}（en 1998、en 2026）。四个季节名词均为阳性：辅音开头的 printemps 用 {p:au}（au printemps），元音或哑音 h 开头的三个季节用 {p:en}（en été、en automne、en hiver）；带形容词或具体年份时改用定冠词（l'été dernier、pendant l'hiver 2022）。",
+          "group": "数字与时间核心",
+          "h": "月份、年份、年代与季节介词",
+          "text": "月份（小写）前用 {p:en} 或 {p:au} mois de，月初月中月底用 début / mi- / fin + 月份（不加介词和冠词）。年份用 {p:en}（en 1998）；年代用 {p:dans} les années 1980 / quatre-vingt。四季均为阳性：printemps 用 {p:au} printemps；通用语境表示夏秋冬推荐用 {p:en}（en été / en automne / en hiver），强调具体季节节点时 {p:à} l'automne / {p:à} l'été / {p:à} l'hiver 同样规范成立；带修饰语或年份用定冠词（l'été dernier）。",
           "formula": [
-            "月份：{p:en} mai / {p:au} mois de mai / début mai / fin mai；年份：{p:en} 2026",
-            "季节：{p:au} printemps；{p:en} été / automne / hiver（四季均为阳性）"
+            "月份：{p:en} mai / {p:au} mois de mai / début mai；年份：{p:en} 2026；年代：{p:dans} les années 1980",
+            "季节：{p:au} printemps；{p:en} été / automne / hiver（节点亦见 {p:à} l'automne / l'été / l'hiver）"
           ],
           "ex": [
             [
@@ -19682,24 +19725,29 @@
             [
               "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts.",
               "春天常下雨；冬天白天很短。",
-              "printemps 用 au；hiver 用 en"
+              "printemps 用 au；通用冬季推荐用 en"
             ],
             [
-              "Ce pont a été inauguré {p:en} 1998.",
-              "这座桥于 1998 年落成通车。",
-              "年份用 en"
+              "La nouvelle saison culturelle démarre {p:à} l'automne prochain.",
+              "新的文化季将于今年秋天拉开帷幕。",
+              "强调季节时间节点时 à l'automne 规范成立"
+            ],
+            [
+              "Ce pont a été inauguré {p:en} 1998, et ce groupe est né {p:dans} les années 1980.",
+              "这座桥于 1998 年落成，这支乐队诞生于八十年代。",
+              "年份用 en，年代用 dans les années"
             ]
           ]
         },
         {
           "id": "nt-clock-basic",
           "tier": "core",
-          "group": "日期、月份、季节与报时",
-          "h": "基本报时（Il est… / à + 钟点 / 准点与早晚）",
-          "text": "报钟点用无人称结构 {v:Il est} + 数字 + heure(s)（不用 c'est）；表示「在几点」用介词 {p:à}（à huit heures，约几点用 vers huit heures）。12 小时制常用 {k:et quart}（过一刻，不加 le）、{k:et demie}（过半）、{k:moins le quart}（差一刻，带 le）、moins dix（差十分）。正午与午夜直接说 midi / minuit，不加 heures。固定短语：准时 {p:à} l'heure、早到 {p:en} avance、迟到 {p:en} retard。",
+          "group": "数字与时间核心",
+          "h": "基本报时、过刻差刻与定时 / 时长",
+          "text": "规范法语报钟点用无人称单数 {v:Il est} + 数字 + heure(s)（不用复数或 il fait；日常口语偶闻 c'est midi / c'est neuf heures，读到能认）。表示「在几点」用 {p:à} + 钟点，而动词 durer 等表持续时长直接接时长、不加 à（Le film dure deux heures）。12 小时制用 {k:et quart}（不加 le）、{k:et demie}、{k:moins le quart}（日常亦可见 moins un quart，读到能认，互不判错）；正午与午夜直说 midi / minuit，不加 heures。",
           "formula": [
-            "报时：{v:Il est} + 钟点；在几点：{p:à} + 钟点（midi / minuit 不加 heures）",
-            "et quart / et dem{a:ie} / moins le quart；准时 {p:à} l'heure / 早到 {p:en} avance / 迟到 {p:en} retard"
+            "报时：{v:Il est} + 钟点（口语偶闻 c'est）；定时：{p:à} + 钟点；时长：durer + 时长（无 à）",
+            "et quart / et dem{a:ie} / moins le quart（亦见 moins un quart）；midi / minuit 不加 heures"
           ],
           "ex": [
             [
@@ -19708,21 +19756,31 @@
               "报时用 il est，在几点用 à，过一刻用 et quart"
             ],
             [
-              "Rendez-vous {p:à} dix heures {k:moins le quart} : essaie d'arriver {p:à} l'heure !",
-              "差一刻十点见：尽量准时到！",
-              "差一刻用 moins le quart；准时用 à l'heure"
+              "Rendez-vous {p:à} dix heures {k:moins le quart}, et nous déjeunons {p:à} midi.",
+              "差一刻十点见，我们中午十二点吃午饭。",
+              "差一刻用 moins le quart，midi 不加 heures"
+            ],
+            [
+              "La pièce commence {p:à} vingt heures et {v:dure} deux heures.",
+              "话剧二十点开演，时长两小时。",
+              "定时用 à + 钟点，durer 接时长不加 à"
+            ],
+            [
+              "À l'oral, on entend parfois « C'est midi » ou « huit heures moins un quart ».",
+              "口语里有时会听到「C'est midi」或「huit heures moins un quart」。",
+              "口语 c'est 报时与 moins un quart 均读到能认"
             ]
           ]
         },
         {
           "id": "nt-million-milliard",
           "tier": "advanced",
-          "group": "数量、钟点与频率进阶",
-          "h": "million / milliard / millier 作名词加 -s 与 de",
-          "text": "与不变数词 mille 不同，million、milliard、millier 是阳性名词（与 B2「比例与数字表达」一致）：一百万要带 un（un million），数量达到或超过 2 时加复数 {a:s}（deux millions、trois milliards；不到 2 不加 s，如 1,5 million）。直接接名词时必须加 {p:de} / {p:d'}（deux millions d'habitants）；但如果后面还紧跟零头数字再接名词，则不加 de（deux millions deux cent mille habitants）。",
+          "group": "数词与序数进阶",
+          "h": "million / milliard 加 s 与 de",
+          "text": "与不变数词 mille 不同，million、milliard、millier 是阳性名词：一百万带 un（un million），数量达到或超过 2 加复数 {a:s}（deux millions、trois milliards；不到 2 不加 s，如 1,5 million）。直接接名词时须加 {p:de} / {p:d'}（deux millions d'habitants）；但若后面还紧跟零头数词再接名词，则不加 de（deux millions cinq cent mille euros）。",
           "formula": [
-            "≥ 2 加 {a:s} + 直连名词加 {p:de} / {p:d'}（deux million{a:s} {p:d'}euros）",
-            "后有零头数字时不加 de（deux million{a:s} deux cent mille habitants）"
+            "≥ 2 加 {a:s}（< 2 不加：1,5 million）+ 直连名词加 {p:de} / {p:d'}",
+            "后有零头数词时不加 de（deux million{a:s} cinq cent mille euros）"
           ],
           "ex": [
             [
@@ -19731,110 +19789,81 @@
               "million 是名词：复数加 s，直连名词加 d'"
             ],
             [
+              "Cette ligne transporte 1,5 million {p:de} voyageurs par jour.",
+              "这条线路每天运送一百五十万名旅客。",
+              "1,5 小于 2，million 保持单数"
+            ],
+            [
               "Ce projet dispose de deux million{a:s} cinq cent mille euros.",
               "这个项目拥有两百五十万欧元资金。",
-              "后面还有零头数字 cinq cent mille → 不加 de"
+              "后面还有零头数词 cinq cent mille → 不加 de"
             ]
           ]
         },
         {
-          "id": "nt-demi-agree",
+          "id": "nt-ordinal-and-num-order",
           "tier": "advanced",
-          "group": "数量、钟点与频率进阶",
-          "h": "demi 的前置不变与后置配合",
-          "text": "demi（半）放的位置决定是否配合：放在名词前面时不变形，用连字符连接（une {a:demi}-heure、une demi-journée、une demi-bouteille）；放在名词后面时，随前面名词的阴阳性配合，且不加复数 s（une heure et dem{a:ie}、deux heures et dem{a:ie}、trois kilos et dem{a:i}）。midi 与 minuit 通常按阳性处理，写作 midi et demi、minuit et demi（偶亦见 midi et demie）。",
+          "group": "数词与序数进阶",
+          "h": "序数词拼写、缩写与 second / deuxième",
+          "text": "序数词多由基数词去词尾 -e 加 -ième（quatrième、onzième），留意三处特殊拼写：premier / première、cinquième（加 u）和 neuvième（f 变 v）。规范缩写为 1er（阳性）/ 1re（阴性）、2e、3e。表「第二」时，两者之中更自然偏用 {a:second}(e)，三者及以上常偏用 {a:deuxième}（日常多可互换）；但复合序数词（vingt-deuxième）须用 deuxième。",
           "formula": [
-            "名词前（不变 + 连字符）：une {a:demi}-heure / une demi-journée",
-            "名词后（配阴阳性，不加 s）：deux heures et dem{a:ie} / trois kilos et dem{a:i} / midi et dem{a:i}"
+            "cinq → cinquième（加 u）；neuf → neuvième（f → v）；缩写 1er / 1re / 2e / 3e",
+            "两者偏用 {a:second}(e)，三者及以上或复合数（vingt-deuxième）用 {a:deuxième}"
           ],
           "ex": [
             [
-              "Le gâteau cuit pendant une {a:demi}-heure, puis le film dure deux heures et dem{a:ie}.",
-              "蛋糕烤半小时，然后电影长两个半小时。",
-              "前置 demi- 不变；阴性 heures 后配成 demie 且不加 s"
+              "Mon bureau se trouve au cinquième étage, dans le neuvième arrondissement.",
+              "我的办公室在五楼，位于第九区。",
+              "cinq 补 u 为 cinquième，neuf 变 v 为 neuvième"
             ],
             [
-              "Le premier train part à midi et dem{a:i}, et j'ai acheté trois kilos et dem{a:i} de pommes.",
-              "头班车十二点半发车，我买了三公斤半苹果。",
-              "midi 和 kilo 为阳性 → et demi，不加 s"
+              "C'est la 1re fois qu'elle monte sur la 2e marche du podium.",
+              "这是她第一次站上领奖台第二名位置。",
+              "阴性「第一」缩写为 1re，「第二」规范缩写为 2e"
+            ],
+            [
+              "Il a remporté la {a:seconde} manche, puis fini vingt-{a:deuxième} au classement général.",
+              "他赢下两盘中的第二盘，总排名第二十二。",
+              "两者中更自然用 seconde；复合序数须用 deuxième"
             ]
           ]
         },
         {
-          "id": "nt-24h-clock",
+          "id": "nt-num-as-ordinal-invar",
           "tier": "advanced",
-          "group": "数量、钟点与频率进阶",
-          "h": "24 小时制（官方 / 交通）与日常口语报时",
-          "text": "车站广播、时刻表、新闻与正式日程通行 24 小时制，一般直接读出小时与分钟数字（14 h 15 → quatorze heures quinze，18 h 30 → dix-huit heures trente，18 h 45 → dix-huit heures quarante-cinq，0 h 30 → zéro heure trente）。日常口语常用 12 小时制（six heures et demie du soir），在口语里也听得到 dix-huit heures et demie，但正式通知与写作推荐直接读分钟数。",
+          "group": "数词与序数进阶",
+          "h": "页码、门牌与年份作序数时不加 -s",
+          "text": "当 vingt 或 cent 表示页码、门牌号、路线编号或年份（起序数而非计数作用）时，即使被前数相乘且位于末尾也不加复数 s：page quatre-vingt、numéro deux cent、ligne quatre-vingt、l'an mille neuf cent。注意与表数量计数的 quatre-vingts ans、deux cents pages 区分开。",
           "formula": [
-            "正式 / 交通 24 小时制：小时 + heure(s) + 分钟数字（18 h 30 → dix-huit heures trente）"
+            "作序数（页码 / 门牌 / 编号 / 年份）→ page quatre-vingt / numéro deux cent / l'an mille neuf cent（不加 s）"
           ],
           "ex": [
             [
-              "Le train pour Lyon part {p:à} dix-huit heures trente.",
-              "开往里昂的火车十八点三十分发车。",
-              "官方时刻表 24 小时制直接读分钟数"
+              "Ouvrez le livre à la page quatre-vingt, cinquième ligne.",
+              "把书翻到第八十页第五行。",
+              "页码作序数 → quatre-vingt 不加 s"
             ],
             [
-              "La conférence commence {p:à} quatorze heures quinze.",
-              "会议十四点十五分开始。",
-              "14 h 15 读作 quatorze heures quinze"
-            ]
-          ]
-        },
-        {
-          "id": "nt-frequency-tous-par",
-          "tier": "advanced",
-          "group": "数量、钟点与频率进阶",
-          "h": "频率表达：tous les / toutes les 与 fois par",
-          "text": "表达「每……」配复数名词时用 {a:tous les}（阳性）或 {a:toutes les}（阴性），中间可插入数字表示间隔（tous les jours、toutes les semaines、tous les deux jours「每隔一天」、toutes les dix minutes）；chaque 只能接单数名词（chaque jour），不能说 *chaque deux jours（与 B1「泛指词」一致）。表达「每……几次」用 次数 + fois {p:par} + 无冠词单数时间名词（deux fois par semaine、une fois par an，不说 *trois fois dans une semaine）。",
-          "formula": [
-            "{a:tous les} / {a:toutes les} + (数字) + 复数名词（tous les deux jours，不说 *chaque deux jours）",
-            "数字 + fois {p:par} + 无冠词单数时间名词（deux fois {p:par} semaine）"
-          ],
-          "ex": [
-            [
-              "Je vais à la piscine deux fois {p:par} semaine.",
-              "我每周去两次游泳池。",
-              "频率次数用 fois par + 无冠词单数名词"
+              "Mon grand-père a quatre-vingt{a:s} ans et habite au numéro deux cent.",
+              "我爷爷八十岁，住在二百号。",
+              "计数 80 加 s；门牌 200 作序数不加 s"
             ],
             [
-              "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
-              "她每隔一天浇花，公交车每十分钟一班。",
-              "带数字的间隔用 tous les / toutes les，不用 chaque"
-            ]
-          ]
-        },
-        {
-          "id": "nt-time-of-day",
-          "tier": "advanced",
-          "group": "数量、钟点与频率进阶",
-          "h": "习惯时段不加介词：le matin / le soir / le samedi matin",
-          "text": "表示习惯性的「在上午 / 下午 / 晚上」或「每周某天的某时段」时，直接用定冠词 {a:le} + 时段（le matin、l'après-midi、le soir、le samedi matin），前面不加 dans、en 或 à。说「今天早上 / 今晚」则用指示形容词 ce matin、ce soir。",
-          "formula": [
-            "习惯时段：{a:le} matin / {a:le} soir / {a:le} samedi matin（前不加介词）"
-          ],
-          "ex": [
-            [
-              "Je préfère courir {a:le} matin avant le travail.",
-              "我更喜欢早上上班前跑步。",
-              "习惯在早上直接用 le matin，不加 dans"
-            ],
-            [
-              "Sophie fait ses courses {a:le} samedi matin, et nous lisons {a:le} soir.",
-              "索菲周六上午采购，我们晚上看书。",
-              "每周某时段同样不加介词"
+              "Ce monument a été inauguré en l'an mille neuf cent.",
+              "这座纪念碑落成于一九零零年。",
+              "年份作序数 → cent 不加 s"
             ]
           ]
         },
         {
           "id": "nt-century-roman",
-          "tier": "detail",
-          "group": "拼写、正字法与地区变体",
-          "h": "世纪与罗马数字（au XXIe siècle）",
-          "text": "表达「在某世纪」用缩合介词 {p:au} + 序数词 + siècle，书面通常以大写罗马数字加小写上标 e（1 世纪为 Ier）书写：au XVe siècle（15 世纪）、au XIXe siècle（19 世纪）、au XXIe siècle（21 世纪）。区别于年份用 en（en 1998）。",
+          "tier": "advanced",
+          "group": "数词与序数进阶",
+          "h": "世纪（au XXIe siècle）、公元前与君主",
+          "text": "表达「在某世纪」用缩合介词 {p:au} + 大写罗马数字序数 + siècle（1 世纪为 Ier，其余加小写 e：au XVe siècle、au XXIe siècle，区别于年份用 en）。公元前写作 {k:av. J.-C.}（或 avant notre ère）；君主与教皇编号中，仅第一位用序数（François Ier 读作 premier），第二位起读基数（Louis XIV 读作 Louis quatorze），均读到能认。",
           "formula": [
-            "世纪：{p:au} + 罗马数字序数 + siècle（{p:au} XVe siècle、{p:au} XXIe siècle）"
+            "世纪：{p:au} + 罗马数字序数 + siècle（{p:au} Ier / XVe / XXIe siècle）",
+            "公元前：{k:av. J.-C.}；君主：François Ier (premier) / Louis XIV (quatorze)"
           ],
           "ex": [
             [
@@ -19846,60 +19875,197 @@
               "L'imprimerie moderne s'est développée en Europe {p:au} XVe siècle.",
               "现代印刷术于 15 世纪在欧洲发展起来。",
               "XVe = quinzième，前接 au"
+            ],
+            [
+              "Marseille a été fondée {p:au} VIe siècle {k:av. J.-C.}",
+              "马赛建于公元前六世纪。",
+              "公元前用缩写 av. J.-C.（读到能认）"
+            ],
+            [
+              "François Ier et Louis XIV sont deux rois célèbres de l'histoire de France.",
+              "弗朗索瓦一世和路易十四是法国历史上两位著名国王。",
+              "君主编号仅 Ier 读序数 premier，其余读基数（读到能认）"
             ]
           ]
         },
         {
-          "id": "nt-ordinal-and-num-order",
-          "tier": "detail",
-          "group": "拼写、正字法与地区变体",
-          "h": "序数词特殊拼写与作序数时 vingt / cent 不加 -s",
-          "text": "序数词多由基数词去词尾 -e 加 -ième 构成（quatrième、onzième），需留意四处特殊拼写：premier / première、cinquième（加 u）、neuvième（f 变 v），以及两者之间偏用 second(e)、三者及以上用 deuxième。另外，当 vingt 或 cent 表示页码、门牌、年份或编号（起序数作用）时，即使在末尾也不加 s：page quatre-vingt、numéro deux cent、l'an mille neuf cent。",
+          "id": "nt-demi-agree",
+          "tier": "advanced",
+          "group": "钟点、频率与时段进阶",
+          "h": "demi 前置不变、后置配合与 midi et demi",
+          "text": "demi（半）的位置决定是否配合：放在名词前面时不变形，用连字符连接（une {a:demi}-heure、une demi-journée）；放在名词后面时，随前面名词配合阴阳性，但不加复数 s（une heure et dem{a:ie}、deux heures et dem{a:ie}、trois kilos et dem{a:i}）。midi 与 minuit 按阳性处理，推荐写 midi et demi / minuit et demi，阴性写法 midi et demie 亦可见，互不判错。",
           "formula": [
-            "cinq → cinquième（加 u）；neuf → neuvième（f → v）；premier(ère) / deuxième / second(e)",
-            "作序数（页码 / 门牌 / 年份）→ page quatre-vingt、l'an mille neuf cent（不加 s）"
+            "名词前（不变 + 连字符）：une {a:demi}-heure / une demi-journée",
+            "名词后（配阴阳性，不加 s）：deux heures et dem{a:ie} / midi et dem{a:i}（阴性 demie 亦可见）"
           ],
           "ex": [
             [
-              "Ouvrez le livre à la page quatre-vingt, cinquième ligne.",
-              "把书翻到第八十页第五行。",
-              "页码作序数 → quatre-vingt 不加 s；cinq 变 cinquième"
+              "Le gâteau cuit pendant une {a:demi}-heure, puis le film dure deux heures et dem{a:ie}.",
+              "蛋糕烤半小时，然后电影长两个半小时。",
+              "前置 demi- 不变；阴性 heures 后配成 demie 且不加 s"
             ],
             [
-              "Mon grand-père a quatre-vingt{a:s} ans et habite au numéro deux cent.",
-              "我爷爷八十岁，住在二百号。",
-              "计数 80 加 s；门牌 200 作序数不加 s"
+              "Le premier train part à midi et dem{a:i}, et j'ai acheté trois kilos et dem{a:i} de pommes.",
+              "头班车十二点半发车，我买了三公斤半苹果。",
+              "midi 推荐阳性 demi，kilo 为阳性 → 均不加 s"
+            ],
+            [
+              "Le dernier bus passe à minuit et dem{a:i}.",
+              "末班公交车在午夜十二点半经过。",
+              "minuit 推荐阳性 demi（minuit et demie 亦可见）"
+            ]
+          ]
+        },
+        {
+          "id": "nt-24h-clock",
+          "tier": "advanced",
+          "group": "钟点、频率与时段进阶",
+          "h": "24 小时制与 12 小时制时段补充",
+          "text": "车站广播、时刻表与正式日程通行 24 小时制，推荐直接读出小时与分钟数字（14 h 15 → quatorze heures quinze，18 h 30 → dix-huit heures trente，0 h 30 → zéro heure trente，zéro 后 heure 单数）；口语中亦偶闻 dix-huit heures et demie，不判错。日常 12 小时制需消歧时在钟点后加 {p:du} matin、{p:de} l'après-midi 或 {p:du} soir（不加于 24 小时制后）。",
+          "formula": [
+            "官方 24 小时制：小时 + heure(s) + 分钟数字（18 h 30 → dix-huit heures trente；0 h 30 → zéro heure trente）",
+            "12 小时制消歧：钟点 + {p:du} matin / {p:de} l'après-midi / {p:du} soir"
+          ],
+          "ex": [
+            [
+              "Le train pour Lyon part {p:à} dix-huit heures trente.",
+              "开往里昂的火车十八点三十分发车。",
+              "官方时刻表 24 小时制推荐直接读分钟数"
+            ],
+            [
+              "La conférence commence {p:à} quatorze heures quinze, et l'avion atterrit {p:à} zéro heure trente.",
+              "会议十四点十五分开始，飞机零点三十分降落。",
+              "14 h 15 读作 quatorze heures quinze；zéro heure 用单数"
+            ],
+            [
+              "Il se lève {p:à} six heures {p:du} matin et rentre {p:à} huit heures {p:du} soir.",
+              "他早上六点起床，晚上八点回家。",
+              "12 小时制加 du matin / du soir 区分早晚"
+            ]
+          ]
+        },
+        {
+          "id": "nt-punctual-approx-time",
+          "tier": "advanced",
+          "group": "钟点、频率与时段进阶",
+          "h": "准点早晚（à l'heure）与约略时刻",
+          "text": "表示按时或偏离约定时间有三组固定短语：准时 {p:à} l'heure、早到 {p:en} avance、迟到 {p:en} retard。强调「整点、准点」在钟点后加 {a:précises}（与阴性复数 heures 配合）或口语 pile。表示「大约在几点」的约略时刻用介词 {p:vers} + 钟点（或 aux alentours de + 钟点）。",
+          "formula": [
+            "准时 {p:à} l'heure / 早到 {p:en} avance / 迟到 {p:en} retard；整点：heures {a:précises} / pile",
+            "约略时刻：{p:vers} + 钟点 / aux alentours de + 钟点"
+          ],
+          "ex": [
+            [
+              "Il arrive {p:à} l'heure, parfois {p:en} avance, et rarement {p:en} retard.",
+              "他准时到达，有时提前，很少迟到。",
+              "三组固定短语：à l'heure / en avance / en retard"
+            ],
+            [
+              "La cérémonie débute {p:à} dix heures {a:précises}.",
+              "仪式十点整开始。",
+              "précises 与阴性复数 heures 配合"
+            ],
+            [
+              "Nos amis arriveront {p:vers} dix-neuf heures.",
+              "我们的朋友大约十九点到达。",
+              "约略钟点用 vers + 钟点"
+            ]
+          ]
+        },
+        {
+          "id": "nt-frequency-tous-par",
+          "tier": "advanced",
+          "group": "钟点、频率与时段进阶",
+          "h": "频率表达：tous les 与 fois par",
+          "text": "规范书面语中，「每 + 数字 + 复数」间隔用 {a:tous les} / {a:toutes les}（tous les deux jours、toutes les dix minutes），chaque 规范接单数名词（chaque jour；口语偶闻 chaque + 数字 + 复数，读到能认，正式写作不采用）。交替频率亦可用 {k:un jour sur deux}。「每……几次」用 次数 + fois {p:par} + 无冠词单数时间名词（deux fois par semaine；传统书面亦见 deux fois la semaine / une fois l'an，读到能认），注意区分单个时间窗内的计数（trois fois en une semaine）。",
+          "formula": [
+            "规范间隔：{a:tous les} / {a:toutes les} + (数字) + 复数；交替：{k:un jour sur deux}",
+            "常态频率：次数 + fois {p:par} + 无冠词单数（deux fois {p:par} semaine）"
+          ],
+          "ex": [
+            [
+              "Je vais à la piscine deux fois {p:par} semaine.",
+              "我每周去两次游泳池。",
+              "常态频率用 fois par + 无冠词单数名词"
+            ],
+            [
+              "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
+              "她每隔一天浇花，公交车每十分钟一班。",
+              "规范写法带数字间隔用 tous les / toutes les"
+            ],
+            [
+              "Cette infirmière travaille {k:un jour sur deux}.",
+              "这位护士每隔一天上班一次。",
+              "un jour sur deux 与 tous les deux jours 等价"
+            ],
+            [
+              "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine.",
+              "这一周我坐了三次火车，而从前火车每周只经过一趟。",
+              "单个时间窗内计数可用 en une semaine；传统 une fois la semaine 读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "nt-time-of-day",
+          "tier": "advanced",
+          "group": "钟点、频率与时段进阶",
+          "h": "习惯时段（le matin）与 -ée 持续形",
+          "text": "表示习惯性的「在上午 / 下午 / 晚上」或「每周某天某时段」时，直接用定冠词 {a:le} + 时段（le matin、l'après-midi、le soir、le samedi matin），前面不加 dans、en 或 à；单指当日用 ce matin、ce soir。若强调时段内的持续过程、活动氛围或某段区间内，改用阴性长形（{p:en} matinée、{p:en} soirée、dans la journée、toute la soirée）。",
+          "formula": [
+            "习惯时段：{a:le} matin / {a:le} soir / {a:le} samedi matin（前不加介词）；当日：ce matin / ce soir",
+            "持续过程 / 时段内：{p:en} matinée / {p:en} soirée / toute la {a:soirée}"
+          ],
+          "ex": [
+            [
+              "Je préfère courir {a:le} matin avant le travail.",
+              "我更喜欢早上上班前跑步。",
+              "习惯在早上直接用 le matin，不加 dans"
+            ],
+            [
+              "Sophie fait ses courses {a:le} samedi matin, mais ce soir nous restons chez nous.",
+              "索菲每周六上午采购，但今晚我们待在家里。",
+              "每周习惯用 le；当日今晚用 ce soir"
+            ],
+            [
+              "Le technicien passe {p:en} matinée, et nous passons toute la {a:soirée} ensemble.",
+              "技术人员上午时段上门，我们整个晚上一起度过。",
+              "时段内与持续活动用 -ée 阴性长形"
             ]
           ]
         },
         {
           "id": "nt-1990-hyphens",
           "tier": "detail",
-          "group": "拼写、正字法与地区变体",
-          "h": "1990 年正字法全连字符规则",
-          "text": "传统写法仅在小于 100 且不含 et 的数字间加连字符（vingt-deux、deux cent trois）；1990 年法语正字法建议把复合数词的各个部分都用连字符连起来（包括 et 与 cent、mille 两侧，如 vingt-et-un、deux-cent-trois、quatre-mille；million / milliard 作名词仍不连字符）。考试对传统写法与 1990 写法均予认可。",
+          "group": "正字法、地区与习语变体",
+          "h": "1990 年正字法全连字符与 million",
+          "text": "传统写法仅在小于 100 且不含 et 的数词间加连字符（vingt-deux、deux cent trois）；1990 年正字法允许将复合数词各部分均以连字符相连（vingt-et-un、deux-cent-trois、quatre-mille），vingt / cent / mille 的配合规则不变。至于 million / milliard，传统分写，1990 写法各家处理不同，魁北克法语办公室（OQLF）《Rectifications liées aux nombres composés》将其一并连写（deux-millions-sept-cent-mille）。两套写法均认可，阅读时读到能认。",
           "formula": [
-            "传统：vingt et un / deux cent trois ↔ 1990 正字法：vingt-et-un / deux-cent-trois"
+            "传统：vingt et un / deux cent trois ↔ 1990：vingt-et-un / deux-cent-trois（million 各家处理不同）"
           ],
           "ex": [
             [
-              "Ce manuel coûte vingt-et-un euros (ou vingt et un euros).",
+              "Ce manuel coûte vingt-et-un euros.",
               "这本教材售价二十一欧元。",
-              "1990 正字法允许 et 两侧加连字符"
+              "1990 正字法允许 et 两侧加连字符（读到能认）"
             ],
             [
-              "Le billet coûte trois-cent-cinquante euros (ou trois cent cinquante euros).",
+              "Le billet coûte trois-cent-cinquante euros.",
               "这张票售价三百五十欧元。",
-              "两种连字符写法考试均接受"
+              "1990 全连字符写法，cent 后有数字仍不加 s（读到能认）"
+            ],
+            [
+              "Dans les exemples de l'OQLF, on trouve deux-millions-sept-cent-mille euros.",
+              "在魁北克法语办公室示例里可见 deux-millions-sept-cent-mille euros。",
+              "OQLF 将 million 一并连写，与传统分写均读到能认"
             ]
           ]
         },
         {
           "id": "nt-francophone-numbers",
           "tier": "detail",
-          "group": "拼写、正字法与地区变体",
-          "h": "比利时与瑞士法语数字变体",
-          "text": "除法国本土的 soixante-dix（70）、quatre-vingts（80）、quatre-vingt-dix（90）外，比利时和瑞士法语区日常使用 septante（70）和 nonante（90），瑞士部分地区还使用 huitante（80）。阅读法语区报刊或听新闻时会遇到，属于标准地区变体。",
+          "group": "正字法、地区与习语变体",
+          "h": "比利时与瑞士法语数字（septante 等）",
+          "text": "除法国本土的 soixante-dix（70）、quatre-vingts（80）、quatre-vingt-dix（90）外，比利时和瑞士法语区日常使用 septante（70）和 nonante（90），瑞士部分法语区使用 huitante（80）。均为标准地区变体，阅读报刊或收听广播时读到能认。",
           "formula": [
             "比利时 / 瑞士：septante (70)、nonante (90)；瑞士部分地区：huitante (80)"
           ],
@@ -19907,12 +20073,44 @@
             [
               "À Bruxelles, on dit souvent septante-cinq au lieu de soixante-quinze.",
               "在布鲁塞尔，人们常说 septante-cinq 来表示七十五。",
-              "比利时常用 septante"
+              "比利时常用 septante（读到能认）"
             ],
             [
               "À Lausanne, ce trajet coûte nonante francs.",
               "在洛桑，这段行程要九十法郎。",
-              "瑞士法语区常用 nonante"
+              "瑞士法语区常用 nonante（读到能认）"
+            ],
+            [
+              "Dans le canton de Vaud, on dit couramment huitante pour quatre-vingts.",
+              "在沃州，人们日常用 huitante 表示八十。",
+              "瑞士部分地区常用 huitante（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "nt-calendar-idioms",
+          "tier": "detail",
+          "group": "正字法、地区与习语变体",
+          "h": "传统周期：huit jours / quinzaine",
+          "text": "法语传统按首尾计天，常用 {k:huit jours} 指「一周」（dans huit jours 一周后），用 {k:quinze jours} 或 {k:une quinzaine} (de jours) 指「两周 / 约半个月」。从某天起算一周后惯用 {k:lundi en huit}、{k:d'aujourd'hui en huit}（两周后用 en quinze）。日常与书面常见，读到能认。",
+          "formula": [
+            "{k:huit jours} = 一周；{k:quinze jours} / {k:une quinzaine} = 两周；{k:lundi en huit} = 下周一"
+          ],
+          "ex": [
+            [
+              "Le médecin m'a dit de revenir dans {k:huit jours}.",
+              "医生让我一周后再来复诊。",
+              "huit jours 惯指一周（读到能认）"
+            ],
+            [
+              "Nous partons en vacances pour {k:une quinzaine} de jours.",
+              "我们出去度大约两周的假。",
+              "une quinzaine de jours 惯指两周（读到能认）"
+            ],
+            [
+              "On se retrouve {k:lundi en huit}, soit {k:d'aujourd'hui en huit}.",
+              "我们下周一见，也就是下周今天见。",
+              "星期 + en huit / d'aujourd'hui en huit 表一周后（读到能认）"
             ]
           ]
         }
@@ -19930,33 +20128,33 @@
           "rows": [
             [
               "钟点",
-              "{v:Il est} + 钟点 / {p:à} + 钟点",
-              "Il est huit heures / à midi"
+              "{v:Il est} + 钟点 / {p:à} + 钟点 / durer + 时长",
+              "Il est huit heures / à midi / dure deux heures"
             ],
             [
               "星期",
-              "单次无冠词 / 每周加 {a:le}",
-              "lundi prochain / le lundi"
+              "单次无冠词 / 习惯或带日期加 {a:le}",
+              "lundi prochain / le lundi / le vendredi 14 mars"
             ],
             [
               "日期",
-              "{a:le} + 1er (premier) 或基数词 + 月份",
-              "le 1er mai / le 14 juillet"
+              "{a:le} + 1er (premier) 或基数词 + 月份（huit / onze 不省音）",
+              "le 1er mai / le 14 juillet / le onze novembre"
             ],
             [
-              "月份与年份",
-              "{p:en} / {p:au} mois de / début / fin",
-              "en mai / fin octobre / en 2026"
+              "月份、年份、年代",
+              "{p:en} / {p:au} mois de / début / fin / {p:dans} les années",
+              "en mai / en 2026 / dans les années 1980"
             ],
             [
               "季节",
-              "{p:au} printemps；{p:en} été / automne / hiver",
-              "au printemps / en hiver"
+              "{p:au} printemps；{p:en} été / automne / hiver（节点亦见 à l'…）",
+              "au printemps / en hiver / à l'automne"
             ],
             [
               "世纪",
               "{p:au} + 罗马数字序数 + siècle",
-              "au XVe siècle / au XXIe siècle"
+              "au Ier siècle / au XVe siècle / au XXIe siècle"
             ],
             [
               "时段与频率",
@@ -19965,8 +20163,8 @@
             ],
             [
               "数字拼写",
-              "尾乘 vingt / cent 加 s；mille 不变；million + s + de",
-              "quatre-vingts / deux mille / deux millions d'euros"
+              "尾乘 vingt / cent 加 s（编号作序数不加）；mille 不变；million + s + de",
+              "quatre-vingts / page quatre-vingt / deux millions d'euros"
             ]
           ]
         },
@@ -19982,21 +20180,21 @@
           "rows": [
             [
               "vingt",
-              "quatre-vingt{a:s}（80）",
+              "quatre-vingt{a:s}（80）、quatre-vingt{a:s} millions",
               "quatre-vingt-trois、page quatre-vingt",
-              "被乘且在末尾才加 s"
+              "被乘且在末尾（含 million 前）才加 s"
             ],
             [
               "cent",
-              "deux cent{a:s}、trois cent{a:s} euros",
-              "cent euros、deux cent dix、l'an deux cent",
-              "单独 cent 或后接数字、作序数不加 s"
+              "deux cent{a:s}、deux cent{a:s} millions",
+              "cent euros、deux cent dix、numéro deux cent",
+              "单独 cent、后接数词或作序数不加 s"
             ],
             [
               "mille",
-              "—（作数词不变形）",
+              "un mille marin → trois mille{a:s} marins（距离名词）",
               "deux mille、trois mille cinq cents",
-              "不加 s，直连名词不加 de"
+              "作数词不变形，直连名词不加 de"
             ],
             [
               "million / milliard",
@@ -20017,7 +20215,7 @@
           "rows": [
             [
               "8 h 15",
-              "huit heures {k:et quart}",
+              "huit heures {k:et quart} du matin",
               "huit heures quinze"
             ],
             [
@@ -20027,12 +20225,12 @@
             ],
             [
               "13 h 30",
-              "une heure et dem{a:ie}",
+              "une heure et dem{a:ie} de l'après-midi",
               "treize heures trente"
             ],
             [
               "18 h 45",
-              "sept heures {k:moins le quart}",
+              "sept heures {k:moins le quart} du soir",
               "dix-huit heures quarante-cinq"
             ],
             [
@@ -20063,6 +20261,12 @@
           "tag": "nt-date-weekday"
         },
         {
+          "wrong": "La cérémonie a lieu l'onze novembre.",
+          "right": "La cérémonie a lieu {a:le} onze novembre.",
+          "why": "见 onze 以元音开头就按常规省音成了 l'onze。法语中 huit 和 onze 视同嘘音 h，前接定冠词不省音，应写 le onze novembre。",
+          "tag": "nt-date-weekday"
+        },
+        {
           "wrong": "La France a soixante-huit millions habitants.",
           "right": "La France a soixante-huit millions {p:d'}habitants.",
           "why": "把 million 当成 mille 那样的数词直接接名词。million 和 milliard 是名词，直接接名词前须加 de / d'。",
@@ -20077,7 +20281,7 @@
         {
           "wrong": "Je fais du sport chaque deux jours.",
           "right": "Je fais du sport {a:tous les} deux jours.",
-          "why": "按中文「每两天」直译成 chaque + 数字。chaque 只能接单数名词，「每两天 / 每隔一天」用 tous les deux jours。",
+          "why": "按中文「每两天」直译成 chaque + 数字。按规范书面写法，chaque 接单数名词，带数字的复数间隔须用 tous les deux jours（口语虽偶闻 chaque deux jours，读到能认，正式写作不采用）。",
           "tag": "nt-frequency-tous-par"
         },
         {
@@ -20097,7 +20301,7 @@
         {
           "a": "Lundi, je travaille à la maison.",
           "b": "Le lundi, je travaille à la maison.",
-          "d": "无冠词的 lundi 指「这一个星期一」（单次）；加定冠词 le lundi 指「每个星期一」（习惯）",
+          "d": "无冠词的 lundi 指「这一个星期一」（单次）；加定冠词 le lundi 指「每个星期一」（习惯；带具体日期单次才写 le lundi 3 juin）",
           "tag": "nt-date-weekday"
         },
         {
@@ -20109,13 +20313,13 @@
         {
           "a": "Le train part à dix-huit heures trente.",
           "b": "Le train part à six heures et demie du soir.",
-          "d": "车站广播与正式时刻表用 24 小时制直接读分钟（dix-huit heures trente）；日常口语多用 12 小时制（six heures et demie du soir，口语中也听得到 dix-huit heures et demie）",
+          "d": "车站广播与正式时刻表用 24 小时制直接读分钟（dix-huit heures trente）；日常口语多用 12 小时制加时段补充（six heures et demie du soir，口语中也听得到 dix-huit heures et demie）",
           "tag": "nt-24h-clock"
         },
         {
           "a": "Elle arrose les plantes chaque jour.",
           "b": "Elle arrose les plantes tous les deux jours.",
-          "d": "chaque 接单数名词（chaque jour）；表示带数字的间隔「每两天」用 tous les deux jours，不说 *chaque deux jours",
+          "d": "规范书面语中 chaque 接单数名词（chaque jour）；带数字的复数间隔用 tous les deux jours",
           "tag": "nt-frequency-tous-par"
         }
       ],
@@ -20161,10 +20365,10 @@
         { "match": "Rendez-vous à huit heures moins le quart.", "g": "nt-clock-basic" },
         { "match": "Quelle heure est-il ? — Il est neuf heures et quart.", "g": "nt-clock-basic" },
         { "match": "La boulangerie du coin ouvre à sept heures et quart.", "g": "nt-clock-basic" },
-        { "match": "Grâce au tramway, je suis arrivé à l'heure au bureau.", "g": "nt-clock-basic" },
-        { "match": "Le train de Marseille a un problème technique ; il va arriver en retard.", "g": "nt-clock-basic", "z": "马赛来的火车有技术故障，将会晚点到达。" },
+        { "match": "Grâce au tramway, je suis arrivé à l'heure au bureau.", "g": "nt-punctual-approx-time" },
+        { "match": "Le train de Marseille a un problème technique ; il va arriver en retard.", "g": "nt-punctual-approx-time", "z": "马赛来的火车有技术故障，将会晚点到达。" },
         { "match": "Nous déjeunons toujours à midi heures à la cantine.", "g": "nt-clock-basic" },
-        { "match": "Claire aime arriver en avance à l'aéroport pour passer les contrôles sans stress.", "g": "nt-clock-basic" },
+        { "match": "Claire aime arriver en avance à l'aéroport pour passer les contrôles sans stress.", "g": "nt-punctual-approx-time" },
         { "match": "Le dernier bus passe à 23 h 45.", "g": "nt-clock-basic" },
         { "match": "Ma fille suit des cours de piano deux fois par semaine.", "g": "nt-frequency-tous-par" },
         { "match": "Nous rendons visite à nos cousins toutes les semaines.", "g": "nt-frequency-tous-par" },
@@ -20201,7 +20405,71 @@
         { "match": "Le marché du quartier est très animé le matin, surtout le dimanche.", "g": "nt-time-of-day" },
         { "match": "La ville compte deux millions d'habitants.", "g": "nt-million-milliard" },
         { "match": "Mon anniversaire, c'est le deux mai.", "g": "nt-date-weekday" },
-        { "match": "Le premier train part à midi et demi, le second à trois heures et demie.", "g": "nt-demi-agree" }
+        { "match": "Le premier train part à midi et demi, le second à trois heures et demie.", "g": "nt-demi-agree" },
+        { "match": "Ce chantier d'autoroute coûte deux cents millions d'euros.", "g": "nt-vingt-cent-mille" },
+        { "match": "Le budget annuel atteint quatre-vingts milliards d'euros.", "g": "nt-vingt-cent-mille" },
+        { "match": "Pour cette sortie scolaire, chaque famille verse cent euros.", "g": "nt-vingt-cent-mille" },
+        { "match": "Le voilier navigue à trois milles marins de la côte bretonne.", "g": "nt-vingt-cent-mille" },
+        { "match": "Dans un ouvrage d'histoire : « L'armistice fut signé en mil neuf cent dix-huit. »", "g": "nt-vingt-cent-mille" },
+        { "match": "Ce dossier administratif comporte vingt et une pages numérotées.", "g": "nt-et-un-hyphens" },
+        { "match": "Le recueil rassemble trente et une lettres échangées entre deux sœurs.", "g": "nt-et-un-hyphens" },
+        { "match": "Cette encyclopédie rassemble vingt et un mille pages illustrées.", "g": "nt-et-un-hyphens" },
+        { "match": "La cérémonie commémorative a lieu le onze novembre devant le monument.", "g": "nt-date-weekday" },
+        { "match": "La victoire de 1945 est célébrée l'huit mai chaque année.", "g": "nt-date-weekday" },
+        { "match": "Notre assemblée générale extraordinaire se tiendra le vendredi 14 mars à 18 heures.", "g": "nt-date-weekday" },
+        { "match": "Le salon du livre ouvrira ses portes le lundi 3 juin à dix heures.", "g": "nt-date-weekday" },
+        { "match": "Ce groupe de rock est devenu célèbre dans les années 1980.", "g": "nt-month-year-season" },
+        { "match": "La musique électronique s'est popularisée en les années quatre-vingt.", "g": "nt-month-year-season" },
+        { "match": "La nouvelle exposition du musée ouvrira ses portes à l'automne prochain.", "g": "nt-month-year-season" },
+        { "match": "La représentation théâtrale dure deux heures, avec un entracte de quinze minutes.", "g": "nt-clock-basic" },
+        { "match": "Ce film documentaire dure à deux heures sans interruption.", "g": "nt-clock-basic" },
+        { "match": "À l'oral, pour indiquer 7 h 45, on entend parfois : « Il est huit heures moins un quart. »", "g": "nt-clock-basic" },
+        { "match": "À l'oral familier, un collègue regarde sa montre et lance : « Dépêche-toi, c'est midi ! »", "g": "nt-clock-basic" },
+        { "match": "Cette ligne de métro transporte 1,5 million de passagers chaque jour.", "g": "nt-million-milliard" },
+        { "match": "Le budget annuel de la commune atteint deux millions cinq cent mille euros.", "g": "nt-million-milliard" },
+        { "match": "Cette métropole recense trois millions deux cent mille d'habitants.", "g": "nt-million-milliard" },
+        { "match": "Mon bureau se trouve au cinquième étage, juste en face de l'ascenseur.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Nous habitons dans le neuvième arrondissement de Paris.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Elle a remporté la quatrième étape du tour cycliste.", "g": "nt-ordinal-and-num-order" },
+        { "match": "C'est la 1er fois que je visite le château de Chambord.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Ce cycliste a franchi la ligne en vingt-deuxième position.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Le tournoi se joue en deux manches : il a remporté la première manche et perdu la seconde.", "g": "nt-ordinal-and-num-order" },
+        { "match": "Pour retrouver cette citation, ouvrez votre manuel à la page quatre-vingt.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Veuillez consulter le tableau figurant à la page deux cents du rapport.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Le secrétariat est installé au numéro deux cent de l'avenue Pasteur.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Ouvrez le livre à la page 80.", "g": "nt-num-as-ordinal-invar" },
+        { "match": "Ces vestiges romains datent du Ier siècle de notre ère.", "g": "nt-century-roman" },
+        { "match": "La Révolution française a profondément transformé l'Europe en XVIIIe siècle.", "g": "nt-century-roman" },
+        { "match": "Fondée au VIe siècle av. J.-C., la ville de Marseille est la plus ancienne cité de France.", "g": "nt-century-roman" },
+        { "match": "Dans un cours d'histoire, on lit « Louis XIV » comme « Louis quatorze », mais « François Ier » se lit « François premier ».", "g": "nt-century-roman" },
+        { "match": "Le dernier métro passe à 0 h 30.", "g": "nt-demi-agree" },
+        { "match": "Le musée ferme ses portes à midi et demi le samedi.", "g": "nt-demi-agree" },
+        { "match": "Annonce en gare : « Le TGV à destination de Bordeaux partira à quatorze heures quinze. »", "g": "nt-24h-clock" },
+        { "match": "Le vol pour Toulouse décolle à dix-huit heures trente.", "g": "nt-24h-clock" },
+        { "match": "Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente.", "g": "nt-24h-clock" },
+        { "match": "En 12 heures, pour préciser 20 h 00 sans ambiguïté, on dit « huit heures du soir ».", "g": "nt-24h-clock" },
+        { "match": "Le concert commence à 20 h 30.", "g": "nt-24h-clock" },
+        { "match": "Je ne connais pas l'heure exacte, mais nos invités arriveront vers dix-neuf heures.", "g": "nt-punctual-approx-time" },
+        { "match": "Le débat se terminera vers vingt et une heures, selon la durée des questions.", "g": "nt-punctual-approx-time" },
+        { "match": "La cérémonie officielle débute à dix heures précises : arrivez un peu avant.", "g": "nt-punctual-approx-time" },
+        { "match": "Cette semaine a été chargée : j'ai pris le train trois fois en une semaine, alors que d'habitude je ne voyage pas.", "g": "nt-frequency-tous-par" },
+        { "match": "Cette infirmière travaille un jour sur deux, en alternance avec sa collègue.", "g": "nt-frequency-tous-par" },
+        { "match": "Dans un récit traditionnel : « Autrefois, le facteur ne passait dans ce hameau qu'une fois la semaine. »", "g": "nt-frequency-tous-par" },
+        { "match": "D'habitude je pars tôt, mais ce matin je travaille depuis la maison.", "g": "nt-time-of-day" },
+        { "match": "Comme il pleut dehors, nous avons passé toute la soirée à jouer aux cartes au salon.", "g": "nt-time-of-day" },
+        { "match": "Le technicien passera en matinée, entre neuf heures et midi.", "g": "nt-time-of-day" },
+        { "match": "Selon les rectifications orthographiques de 1990, le nombre 350 peut aussi s'écrire trois-cent-cinquante.", "g": "nt-1990-hyphens" },
+        { "match": "Selon les rectifications de 1990, le nombre 4 200 peut s'écrire quatre-mille-deux-cents.", "g": "nt-1990-hyphens" },
+        { "match": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille vingt-et-un-mille visiteurs par mois. »", "g": "nt-1990-hyphens" },
+        { "match": "Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille.", "g": "nt-1990-hyphens" },
+        { "match": "En Belgique et en Suisse romande, le nombre 70 se dit couramment septante.", "g": "nt-francophone-numbers" },
+        { "match": "Dans plusieurs cantons de Suisse romande, le nombre 80 se dit huitante.", "g": "nt-francophone-numbers" },
+        { "match": "À Genève comme à Bruxelles, le nombre 90 correspond à nonante.", "g": "nt-francophone-numbers" },
+        { "match": "À Bruxelles, la boulangère rend la monnaie et annonce : « Cela fait septante-cinq centimes. »", "g": "nt-francophone-numbers" },
+        { "match": "Un médecin dit à son patient : « Revenez me voir dans huit jours », ce qui signifie dans une semaine.", "g": "nt-calendar-idioms" },
+        { "match": "Lorsque l'agence annonce un délai d'« une quinzaine de jours », il s'agit d'environ deux semaines.", "g": "nt-calendar-idioms" },
+        { "match": "Si nous sommes lundi et qu'on vous donne rendez-vous « lundi en huit », la rencontre aura lieu lundi prochain.", "g": "nt-calendar-idioms" },
+        { "match": "Nous nous reverrons d'aujourd'hui en huit, à la même heure dans cette salle.", "g": "nt-calendar-idioms" }
       ]
     }
   }

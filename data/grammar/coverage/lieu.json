@@ -830,7 +830,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "起点 à partir de 与区间 de … à …", "status": "unchecked" }
       ],
-      "from": ["F-L13", "O-L05"]
+      "from": ["F-L13", "O-L05"],
+      "cross": {
+        "topic": "start-end-space-time",
+        "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      }
     },
     {
       "id": "lieu-jusqua-contract",
@@ -855,6 +860,29 @@
       },
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "jusqu'à 的省音与缩合", "status": "unchecked" }
+      ],
+      "from": ["F-L13", "O-L05"]
+    },
+    {
+      "id": "lieu-jusqua-space-time",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "lieu-route-direction",
+      "claim": "表示空间终点「直到……」的 jusqu'à 与时间终点的 jusqu'à 共用同一介词及缩合规则（时间表达主讲见 temps-expr）。",
+      "cue": "表示终点「直到……」用 {p:jusqu'à}",
+      "examples": [
+        "Le sentier est balisé {p:à partir du} lac et continue {p:jusqu'aux} plages du sud."
+      ],
+      "drills": [
+        { "s": "Pour aller à la gare, continuez tout droit jusqu'au feu." }
+      ],
+      "cross": {
+        "topic": "start-end-space-time",
+        "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "jusqu'à 空间与时间终点分工", "status": "unchecked" }
       ],
       "from": ["F-L13", "O-L05"]
     },

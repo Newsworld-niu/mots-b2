@@ -1,0 +1,1103 @@
+{
+  "point": "nombres-temps",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-N01", "by": "fable", "text": "vingt 与 cent 被乘居末加复数 -s" },
+    { "id": "F-N02", "by": "fable", "text": "mille 作数词不变形且直连名词不加 de" },
+    { "id": "F-N03", "by": "fable", "text": "million / milliard 前 vingt 与 cent 加 s" },
+    { "id": "F-N04", "by": "fable", "text": "21–71 用 et，81 与 91 不用 et" },
+    { "id": "F-N05", "by": "fable", "text": "修饰阴性名词时末位 un 变为 une" },
+    { "id": "F-N06", "by": "fable", "text": "million / milliard 复数加 -s 及 < 2 不加" },
+    { "id": "F-N07", "by": "fable", "text": "million / milliard 接名词加 de 与零头不加" },
+    { "id": "F-N08", "by": "fable", "text": "日期 le premier（1 号）与 2–31 基数词" },
+    { "id": "F-N09", "by": "fable", "text": "le huit / le onze 视同嘘音 h 不省音" },
+    { "id": "F-N10", "by": "fable", "text": "星期单次无冠词与习惯 le + 星期" },
+    { "id": "F-N11", "by": "fable", "text": "月份 en / au mois de / début / fin 与年份" },
+    { "id": "F-N12", "by": "fable", "text": "四季介词 au printemps 与 en 夏秋冬" },
+    { "id": "F-N13", "by": "fable", "text": "年代 dans les années 1980 / quatre-vingt" },
+    { "id": "F-N14", "by": "fable", "text": "报时 Il est、定时 à 与 durer 直接接时长" },
+    { "id": "F-N15", "by": "fable", "text": "准时 à l'heure、早到 en avance、迟到 en retard" },
+    { "id": "F-N16", "by": "fable", "text": "24 小时制与 12 小时制 du matin / du soir" },
+    { "id": "F-N17", "by": "fable", "text": "demi 前置不变加连字符（une demi-heure）" },
+    { "id": "F-N18", "by": "fable", "text": "demi 后置配合阴阳性不加 s 及 midi et demi" },
+    { "id": "F-N19", "by": "fable", "text": "频率 tous les + 复数、chaque 与 fois par" },
+    { "id": "F-N20", "by": "fable", "text": "交替频率 un jour sur deux" },
+    { "id": "F-N21", "by": "fable", "text": "习惯时段 le matin 与 -ée 持续形" },
+    { "id": "F-N22", "by": "fable", "text": "世纪 au XXIe siècle、公元前与君主读法" },
+    { "id": "F-N23", "by": "fable", "text": "序数词特殊拼写与缩写 1er / 1re / 2e" },
+    { "id": "F-N24", "by": "fable", "text": "页码、门牌与年份作序数时不加 -s" },
+    { "id": "F-N25", "by": "fable", "text": "1990 年正字法复合数词全连字符" },
+    { "id": "F-N26", "by": "fable", "text": "比利时与瑞士数字 septante / huitante / nonante" },
+    { "id": "F-N27", "by": "fable", "text": "传统周期 huit jours / quinzaine / en huit" },
+    { "id": "F-N28", "by": "fable", "text": "整点 précises / pile 与约略时刻 vers" },
+    { "id": "A-N01", "by": "astra", "text": "vingt / cent 尾乘规则与单独 cent 不加 s" },
+    { "id": "A-N02", "by": "astra", "text": "million / milliard 前 vingt / cent 保留 -s" },
+    { "id": "A-N03", "by": "astra", "text": "mille 数词不变与距离名词 milles marins" },
+    { "id": "A-N04", "by": "astra", "text": "million / milliard 加 s、de 及后接零头不加" },
+    { "id": "A-N05", "by": "astra", "text": "et 分布及阴性名词前末位 une 配合" },
+    { "id": "A-N06", "by": "astra", "text": "1990 连字符与 million 各家处理差异" },
+    { "id": "A-N07", "by": "astra", "text": "法语区地区数词 septante / huitante / nonante" },
+    { "id": "A-N08", "by": "astra", "text": "序数词 cinquième / neuvième 拼写与缩写" },
+    { "id": "A-N09", "by": "astra", "text": "second 与 deuxième 仅作语用倾向区分" },
+    { "id": "A-N10", "by": "astra", "text": "编号、页码、年份作序数不加 -s 独立成规" },
+    { "id": "A-N11", "by": "astra", "text": "日期 le premier 与 2–31 基数词核对" },
+    { "id": "A-N12", "by": "astra", "text": "le huit / le onze 不省音不联诵" },
+    { "id": "A-N13", "by": "astra", "text": "星期单次、习惯与带具体日期的定冠词" },
+    { "id": "A-N14", "by": "astra", "text": "月份、年份与年代 dans les années 表达" },
+    { "id": "A-N15", "by": "astra", "text": "四季介词及 à l'automne / à l'été 规范成立" },
+    { "id": "A-N16", "by": "astra", "text": "世纪 au + 罗马数字、av. J.-C. 与君主读法" },
+    { "id": "A-N17", "by": "astra", "text": "报时 Il est、口语 c'est 与定时 / 时长句法" },
+    { "id": "A-N18", "by": "astra", "text": "24 小时制数字报时与 12 小时制时段消歧" },
+    { "id": "A-N19", "by": "astra", "text": "过刻 et quart、差刻 moins le/un quart、midi" },
+    { "id": "A-N20", "by": "astra", "text": "demi 前后置与 midi / minuit et demi(e)" },
+    { "id": "A-N21", "by": "astra", "text": "à l'heure / en avance / en retard 与 vers" },
+    { "id": "A-N22", "by": "astra", "text": "tous les + 数字与 chaque 规范范围" },
+    { "id": "A-N23", "by": "astra", "text": "fois par、un jour sur deux 与单窗计数 en" },
+    { "id": "A-N24", "by": "astra", "text": "习惯时段 le matin 与 -ée 持续形" },
+    { "id": "O-N01", "by": "opus", "text": "星期带具体日期表某单次仍加 le" },
+    { "id": "O-N02", "by": "opus", "text": "0 h 30 读作 zéro heure trente（单数）" },
+    { "id": "O-N03", "by": "opus", "text": "口语差刻变体 moins un quart（辨认）" },
+    { "id": "O-N04", "by": "opus", "text": "历史年份古旧拼法 mil（en mil neuf cent）" },
+    { "id": "O-N05", "by": "opus", "text": "传统一周 huit jours 与两周 quinzaine" },
+    { "id": "O-N06", "by": "opus", "text": "mille 前阴性名词 vingt et un(e) mille 变体" },
+    { "id": "O-N07", "by": "opus", "text": "周期推进习语 lundi en huit / d'aujourd'hui" }
+  ],
+  "items": [
+    {
+      "id": "nt-vingt-cent-multiplied-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-vingt-cent-mille",
+      "claim": "vingt 和 cent 同时满足被前面数字相乘且后不再接其他数词时加复数 -s（quatre-vingts、deux cents）；单独 cent 或后接数词（含 mille）时不加 -s。",
+      "cue": "同时满足「被前面数字相乘」且「后不再接其他数词」时加复数",
+      "examples": [
+        "Il y a trois cent{a:s} élèves dans cette école.",
+        "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
+        "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros."
+      ],
+      "drills": [
+        { "s": "Il y a deux cents personnes dans la salle." },
+        { "s": "Elle a quatre-vingt-trois ans." },
+        { "s": "Mon grand-père fête ses quatre-vingts ans dimanche." },
+        { "s": "Le billet d'avion coûte trois cents cinquante euros." },
+        { "s": "Ce roman policier compte 300 pages.", "answer": "Ce roman policier compte trois cents pages." },
+        { "s": "Pour cette sortie scolaire, chaque famille verse cent euros." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord de vingt et cent", "status": "unchecked" }
+      ],
+      "from": ["F-N01", "A-N01"],
+      "cross": {
+        "topic": "vingt-cent-plural-s",
+        "owner": { "point": "nombres-temps", "rule": "nt-vingt-cent-mille" },
+        "peers": [{ "point": "proportion", "rule": "prop-vingt-cent-s" }]
+      }
+    },
+    {
+      "id": "nt-vingt-cent-before-million",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "nt-vingt-cent-mille",
+      "claim": "million 和 milliard 是名词而非数词，因此其前的 vingt 与 cent 被相乘时仍保留复数 -s（deux cents millions、quatre-vingts milliards）。",
+      "cue": "由于 million / milliard 是名词，其前仍加 s",
+      "examples": [
+        "Ce projet coûte deux cent{a:s} millions d'euros, et chaque billet coûte cent euros."
+      ],
+      "drills": [
+        { "s": "Ce chantier d'autoroute coûte deux cents millions d'euros." },
+        { "s": "Le budget annuel atteint quatre-vingts milliards d'euros." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt et cent suivis de million / milliard", "status": "unchecked" }
+      ],
+      "from": ["F-N03", "A-N02"]
+    },
+    {
+      "id": "nt-mille-invar-vs-unit",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-vingt-cent-mille",
+      "claim": "mille 作数词不变形且直连名词不加 de；作距离单位名词（un mille marin 海里）复数加 -s（trois milles marins）。",
+      "cue": "mille 作数词不变形且直连名词不加 de；作距离单位名词",
+      "examples": [
+        "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
+        "Le voilier navigue à trois mille{a:s} marins, et ce traité date de l'an {a:mil}."
+      ],
+      "drills": [
+        { "s": "Ce refuge de montagne se trouve à deux mille mètres d'altitude." },
+        { "s": "Le voilier navigue à trois milles marins de la côte bretonne." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "invariabilité de mille numéral vs mille marin", "status": "unchecked" }
+      ],
+      "from": ["F-N02", "A-N03"]
+    },
+    {
+      "id": "nt-mille-plural-s-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-vingt-cent-mille",
+      "claim": "类推 deux cents 给数词 mille 加复数 -s（如 *deux milles euros）是错误的，数词 mille 始终不加 -s。",
+      "cue": "mille 作数词时不加复数 s",
+      "wrong": ["Ce vélo coûte deux milles euros."],
+      "examples": [
+        "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude."
+      ],
+      "drills": [
+        { "s": "L'association a récolté quatre milles euros pour l'école." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "erreur fréquente *milles", "status": "unchecked" }
+      ],
+      "from": ["F-N02", "A-N03"]
+    },
+    {
+      "id": "nt-mil-historical-year",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-vingt-cent-mille",
+      "claim": "历史年份中偶见的古旧拼法 mil（如 en mil neuf cent dix-huit、l'an mil）读到能认。",
+      "cue": "历史年份里的古旧拼法 {a:mil}",
+      "examples": [
+        "Le voilier navigue à trois mille{a:s} marins, et ce traité date de l'an {a:mil}."
+      ],
+      "drills": [
+        { "s": "Dans un ouvrage d'histoire : « L'armistice fut signé en mil neuf cent dix-huit. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "variante mil dans les dates historiques", "status": "unchecked" }
+      ],
+      "from": ["O-N04"]
+    },
+    {
+      "id": "nt-et-distribution",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-et-un-hyphens",
+      "claim": "21、31、41、51、61 和 71 用连词 et 连接（vingt et un、soixante et onze），81 与 91 不用 et（quatre-vingt-un、quatre-vingt-onze），其余十位与个位用连字符。",
+      "cue": "21、31、41、51、61 和 71 用连词 {k:et} 连接",
+      "examples": [
+        "Cette classe compte vingt {k:et} un étudiants.",
+        "Il y avait soixante {k:et} onze invités, puis quatre-vingt-onze."
+      ],
+      "drills": [
+        { "s": "L'appartement de mes parents mesure soixante et onze mètres carrés." },
+        { "s": "La grand-mère de Paul vient d'avoir quatre-vingt-un ans." },
+        { "s": "Ce bus de banlieue porte le numéro quatre-vingt-onze." },
+        { "s": "Cette classe de français compte vingt et un étudiants." },
+        { "s": "Il reste exactement cinquante et un billets pour le spectacle de samedi." },
+        { "s": "Notre village se situe à 41 kilomètres de Lyon.", "answer": "Notre village se situe à quarante et un kilomètres de Lyon." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "conjonction et dans les numéraux composés", "status": "unchecked" }
+      ],
+      "from": ["F-N04", "A-N05"]
+    },
+    {
+      "id": "nt-et-missing-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-et-un-hyphens",
+      "claim": "类推 vingt-deux 在 21–71 中漏掉 et（如 *Il a vingt-un ans、*trente-un jours）是错误的，须补 et。",
+      "cue": "21、31、41、51、61、71 要加 et（81、91 才不加）",
+      "wrong": ["Il a vingt-un ans."],
+      "examples": [
+        "Cette classe compte vingt {k:et} un étudiants."
+      ],
+      "drills": [
+        { "s": "Le mois de juillet compte trente-un jours." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "omission fautive de et dans vingt et un / trente et un", "status": "unchecked" }
+      ],
+      "from": ["F-N04", "A-N05"]
+    },
+    {
+      "id": "nt-final-une-feminine",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-et-un-hyphens",
+      "claim": "修饰阴性名词时，复合数词末位的 un 随名词变为阴性 une（vingt et une pages、trente et une lettres）。",
+      "cue": "修饰阴性名词时，末位 un 变为 {a:une}",
+      "examples": [
+        "Ce dossier compte vingt {k:et} {a:une} pages numérotées."
+      ],
+      "drills": [
+        { "s": "Ce dossier administratif comporte vingt et une pages numérotées." },
+        { "s": "Le recueil rassemble trente et une lettres échangées entre deux sœurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord en genre de un / une dans les numéraux composés", "status": "unchecked" }
+      ],
+      "from": ["F-N05", "A-N05"]
+    },
+    {
+      "id": "nt-un-une-before-mille",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "nt-et-un-hyphens",
+      "claim": "在 mille 前面修饰阴性名词时，传统多写 vingt et un mille pages，现代亦可见 vingt et une mille pages，读到能认。",
+      "cue": "在 mille 前面，传统多写 vingt et un mille pages",
+      "examples": [
+        "Cette encyclopédie compte vingt et un mille pages."
+      ],
+      "drills": [
+        { "s": "Cette encyclopédie rassemble vingt et un mille pages illustrées." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt et un / une devant mille", "status": "unchecked" }
+      ],
+      "from": ["O-N06"]
+    },
+    {
+      "id": "nt-date-le-premier-cardinal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-date-weekday",
+      "claim": "具体日期用定冠词 le + 数字 + 月份（不加介词）：每月 1 号用序数词 le premier（le 1er），2–31 号用基数词。",
+      "cue": "每月 1 号用序数词 le {a:premier}",
+      "examples": [
+        "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai."
+      ],
+      "drills": [
+        { "s": "Nous partons le 3 février." },
+        { "s": "La fête du Travail a lieu le 1er mai." },
+        { "s": "Mon stage à Bordeaux commence le un avril." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "expression de la date (le 1er vs cardinaux)", "status": "unchecked" }
+      ],
+      "from": ["F-N08", "A-N11"]
+    },
+    {
+      "id": "nt-date-ordinal-day-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-date-weekday",
+      "claim": "将 2–31 号日期误用序数词（如 *le deuxième mai）是错误的，2–31 号须用基数词（le deux mai）。",
+      "cue": "法语日期仅每月 1 号用 le premier，2–31 号用基数词",
+      "wrong": [
+        "le deuxième mai",
+        "Mon anniversaire, c'est le deuxième mai."
+      ],
+      "examples": [
+        "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai."
+      ],
+      "drills": [
+        { "s": "Mon anniversaire, c'est le deux mai." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "numéral cardinal pour les jours 2 à 31", "status": "unchecked" }
+      ],
+      "from": ["F-N08", "A-N11"]
+    },
+    {
+      "id": "nt-huit-onze-no-elision",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-date-weekday",
+      "claim": "数字 huit 和 onze 前视同嘘音 h，不省音也不联诵，不能写成 *l'huit / *l'onze，须写 le huit mai、le onze novembre。",
+      "cue": "法语中 huit 和 onze 视同嘘音 h，前接定冠词不省音",
+      "wrong": ["La cérémonie a lieu l'onze novembre."],
+      "examples": [
+        "Les cérémonies ont lieu {a:le} huit mai et {a:le} onze novembre."
+      ],
+      "drills": [
+        { "s": "La cérémonie commémorative a lieu le onze novembre devant le monument." },
+        { "s": "La victoire de 1945 est célébrée l'huit mai chaque année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "absence d'élision et de liaison devant huit et onze", "status": "unchecked" }
+      ],
+      "from": ["F-N09", "A-N12"]
+    },
+    {
+      "id": "nt-weekday-single-habit-dated",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-date-weekday",
+      "claim": "星期小写：单次某天不加冠词（lundi、vendredi prochain），习惯「每逢星期……」加 le（le lundi）；星期后紧跟具体日期指单次某天时也加 le（le vendredi 14 mars）。",
+      "cue": "星期后紧跟具体日期指单次某天时也加 {a:le}",
+      "examples": [
+        "{a:Le} lundi, je travaille ; lundi prochain, je suis en congé.",
+        "La réunion aura lieu {a:le} vendredi 14 mars à dix heures."
+      ],
+      "drills": [
+        { "s": "Le lundi, je fais toujours du sport." },
+        { "s": "Mon avion décolle vendredi prochain à 14 heures." },
+        { "s": "Notre assemblée générale extraordinaire se tiendra le vendredi 14 mars à 18 heures." },
+        { "s": "Le salon du livre ouvrira ses portes le lundi 3 juin à dix heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "article défini devant les noms de jours (habitude et date précise)", "status": "unchecked" }
+      ],
+      "from": ["F-N10", "A-N13", "O-N01"]
+    },
+    {
+      "id": "nt-month-year-decade",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-month-year-season",
+      "claim": "月份用 en 或 au mois de，月初月中月底用 début / mi- / fin + 月份（零介词零冠词）；年份用 en；年代用 dans les années 1980 / quatre-vingt。",
+      "cue": "年份用 {p:en}（en 1998）；年代用",
+      "examples": [
+        "On part {p:en} juillet et on revient fin août.",
+        "Ce pont a été inauguré {p:en} 1998, et ce groupe est né {p:dans} les années 1980."
+      ],
+      "drills": [
+        { "s": "Les cours commencent en septembre." },
+        { "s": "Ce pont suspendu a été inauguré en 1998." },
+        { "s": "Le chantier du musée se termine fin octobre." },
+        { "s": "La nouvelle exposition ouvrira ses portes début mars." },
+        { "s": "Ce festival de musique a lieu en juillet.", "answer": "Ce festival de musique a lieu au mois de juillet." },
+        { "s": "Ce groupe de rock est devenu célèbre dans les années 1980." },
+        { "s": "La musique électronique s'est popularisée en les années quatre-vingt." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "prépositions devant les mois, années et décennies", "status": "unchecked" }
+      ],
+      "from": ["F-N11", "F-N13", "A-N14"]
+    },
+    {
+      "id": "nt-seasons-au-printemps-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-month-year-season",
+      "claim": "四季均为阳性：printemps 用 au printemps（不用 *en printemps），夏秋冬通用用 en été / en automne / en hiver。",
+      "cue": "printemps 用 {p:au} printemps",
+      "examples": [
+        "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts."
+      ],
+      "drills": [
+        { "s": "Au printemps, les jours rallongent." },
+        { "s": "Les feuilles changent de couleur en automne." },
+        { "s": "Dans les Alpes, les routes de montagne ferment souvent en hiver." },
+        { "s": "Nous louons souvent une maison près de la plage en été." },
+        { "s": "Les hirondelles reviennent toujours en printemps." },
+        { "s": "Les vendanges commencent généralement en automne dans cette région." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "au printemps vs en été / automne / hiver", "status": "unchecked" }
+      ],
+      "from": ["F-N12", "A-N15"]
+    },
+    {
+      "id": "nt-seasons-a-lautomne-preferred",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "nt-month-year-season",
+      "claim": "通用语境表示夏秋冬推荐用 en，但强调具体季节节点时 à l'automne / à l'été / à l'hiver 同样规范成立，不得判错。",
+      "cue": "强调具体季节节点时 {p:à} l'automne",
+      "examples": [
+        "La nouvelle saison culturelle démarre {p:à} l'automne prochain."
+      ],
+      "drills": [
+        { "s": "La nouvelle exposition du musée ouvrira ses portes à l'automne prochain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à l'automne / à l'été / à l'hiver", "status": "unchecked" }
+      ],
+      "from": ["A-N15"]
+    },
+    {
+      "id": "nt-clock-il-est-and-syntax",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-clock-basic",
+      "claim": "规范法语报钟点用无人称单数 Il est + 钟点（不用复数或 il fait）；定时「在几点」用 à + 钟点，durer 等表时长直接接时长不加 à。",
+      "cue": "规范法语报钟点用无人称单数 {v:Il est}",
+      "examples": [
+        "{v:Il est} huit heures {k:et quart}, et le cours commence {p:à} neuf heures.",
+        "La pièce commence {p:à} vingt heures et {v:dure} deux heures."
+      ],
+      "drills": [
+        { "s": "Quelle heure est-il ? — Il est neuf heures et quart." },
+        { "s": "La représentation théâtrale dure deux heures, avec un entracte de quinze minutes." },
+        { "s": "Ce film documentaire dure à deux heures sans interruption." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tournure impersonnelle il est + heure et syntaxe de durer", "status": "unchecked" }
+      ],
+      "from": ["F-N14", "A-N17"],
+      "cross": {
+        "topic": "clock-il-est",
+        "owner": { "point": "nombres-temps", "rule": "nt-clock-basic" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-weather-time-ilya" }]
+      }
+    },
+    {
+      "id": "nt-clock-quart-midi-minuit",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-clock-basic",
+      "claim": "12 小时制用 et quart（不加 le）、et demie、moins le quart；正午与午夜直说 midi / minuit，不加 heures。",
+      "cue": "12 小时制用 {k:et quart}（不加 le）",
+      "examples": [
+        "{v:Il est} huit heures {k:et quart}, et le cours commence {p:à} neuf heures.",
+        "Rendez-vous {p:à} dix heures {k:moins le quart}, et nous déjeunons {p:à} midi."
+      ],
+      "drills": [
+        { "s": "Rendez-vous à huit heures moins le quart." },
+        { "s": "La boulangerie du coin ouvre à sept heures et quart." },
+        { "s": "Nous déjeunons toujours à midi heures à la cantine." },
+        { "s": "Le dernier bus passe à 23 h 45.", "answer": "Le dernier bus passe à minuit moins le quart." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "et quart / moins le quart / midi / minuit", "status": "unchecked" }
+      ],
+      "from": ["F-N14", "A-N19"]
+    },
+    {
+      "id": "nt-clock-spoken-cest-moins-un-quart",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-clock-basic",
+      "claim": "日常口语偶闻 c'est midi / c'est neuf heures 以及 moins un quart，均读到能认，不得作为错误项判错。",
+      "cue": "日常口语偶闻 c'est midi",
+      "examples": [
+        "À l'oral, on entend parfois « C'est midi » ou « huit heures moins un quart »."
+      ],
+      "drills": [
+        { "s": "À l'oral, pour indiquer 7 h 45, on entend parfois : « Il est huit heures moins un quart. »" },
+        { "s": "À l'oral familier, un collègue regarde sa montre et lance : « Dépêche-toi, c'est midi ! »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "variantes orales c'est midi et moins un quart", "status": "unchecked" }
+      ],
+      "from": ["A-N17", "A-N19", "O-N03"]
+    },
+    {
+      "id": "nt-million-milliard-s-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-million-milliard",
+      "claim": "million、milliard 是阳性名词：≥ 2 加复数 -s（< 2 不加，如 1,5 million），直接接名词须加 de / d'。",
+      "cue": "数量达到或超过 2 加复数 {a:s}",
+      "examples": [
+        "La ville compte deux million{a:s} {p:d'}habitants.",
+        "Cette ligne transporte 1,5 million {p:de} voyageurs par jour."
+      ],
+      "drills": [
+        { "s": "Cette région accueille près de trois millions de visiteurs chaque année." },
+        { "s": "Ce programme spatial dispose d'un budget de deux milliards d'euros." },
+        { "s": "Cette ligne de métro transporte 1,5 million de passagers chaque jour." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million / milliard : pluriel et préposition de", "status": "unchecked" }
+      ],
+      "from": ["F-N06", "F-N07", "A-N04"],
+      "cross": {
+        "topic": "million-milliard-de",
+        "owner": { "point": "nombres-temps", "rule": "nt-million-milliard" },
+        "peers": [{ "point": "proportion", "rule": "prop-million-vs-mille" }]
+      }
+    },
+    {
+      "id": "nt-million-missing-de-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-million-milliard",
+      "claim": "将 million / milliard 误当数词直接接名词而漏掉 de / d'（如 *soixante-huit millions habitants）是错误的。",
+      "cue": "million 和 milliard 是名词，直接接名词前须加 de / d'",
+      "wrong": ["La France a soixante-huit millions habitants."],
+      "examples": [
+        "La ville compte deux million{a:s} {p:d'}habitants."
+      ],
+      "drills": [
+        { "s": "La ville compte deux millions d'habitants." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "de obligatoire après million / milliard devant un nom", "status": "unchecked" }
+      ],
+      "from": ["F-N07", "A-N04"]
+    },
+    {
+      "id": "nt-million-followed-by-num-no-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "nt-million-milliard",
+      "claim": "million / milliard 后面紧跟零头数词再接名词时不加 de（deux millions cinq cent mille euros）。",
+      "cue": "若后面还紧跟零头数词再接名词，则不加 de",
+      "examples": [
+        "Ce projet dispose de deux million{a:s} cinq cent mille euros."
+      ],
+      "drills": [
+        { "s": "Le budget annuel de la commune atteint deux millions cinq cent mille euros." },
+        { "s": "Cette métropole recense trois millions deux cent mille d'habitants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "omission de de quand million est suivi d'un autre numéral", "status": "unchecked" }
+      ],
+      "from": ["F-N07", "A-N04"]
+    },
+    {
+      "id": "nt-ordinal-spelling-abbrev",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-ordinal-and-num-order",
+      "claim": "序数词去 -e 加 -ième（quatrième），特别注意 premier / première、cinquième（加 u）、neuvième（f → v）以及规范缩写 1er / 1re / 2e / 3e；复合序数词须用 deuxième（vingt-deuxième）。",
+      "cue": "留意三处特殊拼写：premier / première",
+      "examples": [
+        "Mon bureau se trouve au cinquième étage, dans le neuvième arrondissement.",
+        "C'est la 1re fois qu'elle monte sur la 2e marche du podium."
+      ],
+      "drills": [
+        { "s": "Mon bureau se trouve au cinquième étage, juste en face de l'ascenseur." },
+        { "s": "Nous habitons dans le neuvième arrondissement de Paris." },
+        { "s": "Elle a remporté la quatrième étape du tour cycliste." },
+        { "s": "C'est la 1er fois que je visite le château de Chambord." },
+        { "s": "Ce cycliste a franchi la ligne en vingt-deuxième position." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "formation et abréviations des adjectifs ordinaux", "status": "unchecked" }
+      ],
+      "from": ["F-N23", "A-N08", "A-N09"]
+    },
+    {
+      "id": "nt-second-vs-deuxieme-tendency",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "nt-ordinal-and-num-order",
+      "claim": "两者之中更自然偏用 second(e)，三者及以上常偏用 deuxième，但两者日常多可互换，仅属倾向而非硬性正误界限。",
+      "cue": "两者之中更自然偏用 {a:second}(e)",
+      "examples": [
+        "Il a remporté la {a:seconde} manche, puis fini vingt-{a:deuxième} au classement général."
+      ],
+      "drills": [
+        { "s": "Le tournoi se joue en deux manches : il a remporté la première manche et perdu la seconde." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nuance d'usage entre second et deuxième", "status": "unchecked" }
+      ],
+      "from": ["A-N09"]
+    },
+    {
+      "id": "nt-num-ordinal-invar-no-s",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "nt-num-as-ordinal-invar",
+      "claim": "vingt 和 cent 用作页码、门牌号、路线编号或年份（起序数作用）时，即使被前数相乘且居末也不加复数 -s（page quatre-vingt、numéro deux cent、l'an mille neuf cent）。",
+      "cue": "即使被前数相乘且位于末尾也不加复数 s",
+      "examples": [
+        "Ouvrez le livre à la page quatre-vingt, cinquième ligne.",
+        "Mon grand-père a quatre-vingt{a:s} ans et habite au numéro deux cent.",
+        "Ce monument a été inauguré en l'an mille neuf cent."
+      ],
+      "drills": [
+        { "s": "Pour retrouver cette citation, ouvrez votre manuel à la page quatre-vingt." },
+        { "s": "Veuillez consulter le tableau figurant à la page deux cents du rapport." },
+        { "s": "Le secrétariat est installé au numéro deux cent de l'avenue Pasteur." },
+        { "s": "Ouvrez le livre à la page 80.", "answer": "Ouvrez le livre à la page quatre-vingt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "invariabilité de vingt et cent à valeur ordinale", "status": "unchecked" }
+      ],
+      "from": ["F-N24", "A-N10"],
+      "cross": {
+        "topic": "ordinal-vingt-cent-no-s",
+        "owner": { "point": "nombres-temps", "rule": "nt-num-as-ordinal-invar" },
+        "peers": [{ "point": "proportion", "rule": "prop-vingt-cent-s" }]
+      }
+    },
+    {
+      "id": "nt-century-roman-au",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-century-roman",
+      "claim": "表达「在某世纪」用缩合介词 au + 大写罗马数字序数（Ier、XVe、XXIe）+ siècle，不用 en。",
+      "cue": "表达「在某世纪」用缩合介词 {p:au} + 大写罗马数字序数",
+      "examples": [
+        "Nous vivons {p:au} XXIe siècle.",
+        "L'imprimerie moderne s'est développée en Europe {p:au} XVe siècle."
+      ],
+      "drills": [
+        { "s": "Nous sommes au XXIe siècle." },
+        { "s": "L'imprimerie moderne s'est développée en Europe au XVe siècle." },
+        { "s": "Ces vestiges romains datent du Ier siècle de notre ère." },
+        { "s": "La Révolution française a profondément transformé l'Europe en XVIIIe siècle." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "siècles en chiffres romains avec au", "status": "unchecked" }
+      ],
+      "from": ["F-N22", "A-N16"]
+    },
+    {
+      "id": "nt-bc-and-monarchs-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-century-roman",
+      "claim": "公元前写作 av. J.-C.；君主与教皇编号仅第一位读序数（François Ier 读 premier），第二位起读基数（Louis XIV 读 quatorze），读到能认。",
+      "cue": "公元前写作 {k:av. J.-C.}",
+      "examples": [
+        "Marseille a été fondée {p:au} VIe siècle {k:av. J.-C.}",
+        "François Ier et Louis XIV sont deux rois célèbres de l'histoire de France."
+      ],
+      "drills": [
+        { "s": "Fondée au VIe siècle av. J.-C., la ville de Marseille est la plus ancienne cité de France." },
+        { "s": "Dans un cours d'histoire, on lit « Louis XIV » comme « Louis quatorze », mais « François Ier » se lit « François premier »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "av. J.-C. et lecture des noms de souverains", "status": "unchecked" }
+      ],
+      "from": ["F-N22", "A-N16"]
+    },
+    {
+      "id": "nt-demi-before-after-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-demi-agree",
+      "claim": "demi 置于名词前不变形并加连字符（une demi-heure），置于名词后随名词配合阴阳性且不加复数 -s（deux heures et demie、trois kilos et demi）。",
+      "cue": "放在名词前面时不变形，用连字符连接",
+      "examples": [
+        "Le gâteau cuit pendant une {a:demi}-heure, puis le film dure deux heures et dem{a:ie}.",
+        "Le premier train part à midi et dem{a:i}, et j'ai acheté trois kilos et dem{a:i} de pommes."
+      ],
+      "drills": [
+        { "s": "Le film dure une heure et demie." },
+        { "s": "Le gâteau doit cuire pendant une demi-heure à 180 degrés." },
+        { "s": "Nous avons marché deux heures et demie dans la forêt." },
+        { "s": "Lucas a pris une demi-journée de congé pour aller chez le dentiste." },
+        { "s": "Le trajet en train dure trois heures et demies." },
+        { "s": "J'ai acheté trois kilos et demi de pommes au marché." },
+        { "s": "Le premier train part à midi et demi, le second à trois heures et demie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "accord de demi antéposé et postposé", "status": "unchecked" }
+      ],
+      "from": ["F-N17", "F-N18", "A-N20"],
+      "cross": {
+        "topic": "demi-agreement",
+        "owner": { "point": "nombres-temps", "rule": "nt-demi-agree" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-demi-nu" }]
+      }
+    },
+    {
+      "id": "nt-demi-before-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-demi-agree",
+      "claim": "给前置在阴性名词前的 demi 误加 -e（如 *une demie-heure、*une demie-bouteille）是错误的，前置 demi 不变且带连字符。",
+      "cue": "demi 放在名词前不变且加连字符",
+      "wrong": ["Je t'attends depuis une demie-heure."],
+      "examples": [
+        "Le gâteau cuit pendant une {a:demi}-heure, puis le film dure deux heures et dem{a:ie}."
+      ],
+      "drills": [
+        { "s": "Nous avons commandé une demie-bouteille de vin rouge." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "invariabilité de demi devant un nom", "status": "unchecked" }
+      ],
+      "from": ["F-N17", "A-N20"]
+    },
+    {
+      "id": "nt-midi-minuit-et-demi",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "nt-demi-agree",
+      "claim": "midi 与 minuit 按阳性处理，推荐写 midi et demi / minuit et demi，阴性写法 midi et demie 亦可见，互不判错。",
+      "cue": "推荐写 midi et demi / minuit et demi",
+      "examples": [
+        "Le premier train part à midi et dem{a:i}, et j'ai acheté trois kilos et dem{a:i} de pommes.",
+        "Le dernier bus passe à minuit et dem{a:i}."
+      ],
+      "drills": [
+        { "s": "Le restaurant commence le service à midi et demi." },
+        { "s": "Le dernier métro passe à 0 h 30.", "answer": "Le dernier métro passe à minuit et demi." },
+        { "s": "Le musée ferme ses portes à midi et demi le samedi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "midi / minuit et demi(e)", "status": "unchecked" }
+      ],
+      "from": ["F-N18", "A-N20"]
+    },
+    {
+      "id": "nt-24h-official-and-zero-heure",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "nt-24h-clock",
+      "claim": "正式 24 小时制推荐直接读出小时和分钟数字（quatorze heures quinze、dix-huit heures trente；0 h 30 读作 zéro heure trente，heure 单数），口语偶闻 dix-huit heures et demie 不判错。",
+      "cue": "推荐直接读出小时与分钟数字",
+      "examples": [
+        "Le train pour Lyon part {p:à} dix-huit heures trente.",
+        "La conférence commence {p:à} quatorze heures quinze, et l'avion atterrit {p:à} zéro heure trente."
+      ],
+      "drills": [
+        { "s": "Annonce en gare : « Le TGV à destination de Bordeaux partira à quatorze heures quinze. »" },
+        { "s": "Le vol pour Toulouse décolle à dix-huit heures trente." },
+        { "s": "Sur le tableau des arrivées, 0 h 30 se lit zéro heure trente." },
+        { "s": "Le concert commence à 20 h 30.", "answer": "Le concert commence à vingt heures trente." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "lecture de l'heure sur 24 heures et zéro heure", "status": "unchecked" }
+      ],
+      "from": ["F-N16", "A-N18", "O-N02"]
+    },
+    {
+      "id": "nt-12h-du-matin-du-soir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-24h-clock",
+      "claim": "12 小时制需消歧时在钟点后加 du matin、de l'après-midi 或 du soir，且不与 24 小时制叠加。",
+      "cue": "日常 12 小时制需消歧时在钟点后加 {p:du} matin",
+      "examples": [
+        "Il se lève {p:à} six heures {p:du} matin et rentre {p:à} huit heures {p:du} soir."
+      ],
+      "drills": [
+        { "s": "En 12 heures, pour préciser 20 h 00 sans ambiguïté, on dit « huit heures du soir »." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "précision du matin / de l'après-midi / du soir", "status": "unchecked" }
+      ],
+      "from": ["F-N16", "A-N18"]
+    },
+    {
+      "id": "nt-punctual-early-late",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-punctual-approx-time",
+      "claim": "准时用 à l'heure、早到用 en avance、迟到用 en retard；整点准点在钟点后加配合阴性复数的 précises 或口语 pile。",
+      "cue": "准时 {p:à} l'heure、早到 {p:en} avance",
+      "examples": [
+        "Il arrive {p:à} l'heure, parfois {p:en} avance, et rarement {p:en} retard.",
+        "La cérémonie débute {p:à} dix heures {a:précises}."
+      ],
+      "drills": [
+        { "s": "Grâce au tramway, je suis arrivé à l'heure au bureau." },
+        { "s": "Le train de Marseille a un problème technique ; il va arriver en retard." },
+        { "s": "Claire aime arriver en avance à l'aéroport pour passer les contrôles sans stress." },
+        { "s": "La cérémonie officielle débute à dix heures précises : arrivez un peu avant." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "à l'heure / en avance / en retard / heures précises", "status": "unchecked" }
+      ],
+      "from": ["F-N15", "F-N28", "A-N21"]
+    },
+    {
+      "id": "nt-approx-vers-clock",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-punctual-approx-time",
+      "claim": "表示「大约在几点」的约略时刻用介词 vers + 钟点（或 aux alentours de + 钟点）。",
+      "cue": "表示「大约在几点」的约略时刻用介词 {p:vers} + 钟点",
+      "examples": [
+        "Nos amis arriveront {p:vers} dix-neuf heures."
+      ],
+      "drills": [
+        { "s": "Je ne connais pas l'heure exacte, mais nos invités arriveront vers dix-neuf heures." },
+        { "s": "Le débat se terminera vers vingt et une heures, selon la durée des questions." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "préposition vers pour une heure approximative", "status": "unchecked" }
+      ],
+      "from": ["F-N28", "A-N21"]
+    },
+    {
+      "id": "nt-freq-tous-les-interval",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-frequency-tous-par",
+      "claim": "规范书面语中，「每 + (数字) + 复数」间隔用 tous les / toutes les（tous les deux jours、toutes les dix minutes）；交替频率也可用 un jour sur deux。",
+      "cue": "规范书面语中，「每 + 数字 + 复数」间隔用",
+      "examples": [
+        "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
+        "Cette infirmière travaille {k:un jour sur deux}."
+      ],
+      "drills": [
+        { "s": "Nous rendons visite à nos cousins toutes les semaines." },
+        { "s": "Mon oncle promène son chien tous les jours avant le petit déjeuner." },
+        { "s": "Je vais chez le coiffeur tous les deux mois." },
+        { "s": "Ce bus express part de la gare toutes les deux heures." },
+        { "s": "Les Jeux olympiques ont lieu tous les quatre ans." },
+        { "s": "Cette revue culturelle paraît tous les trois mois." },
+        { "s": "Je nage à la piscine un jour sur deux.", "answer": "Je nage à la piscine tous les deux jours." },
+        { "s": "Cette infirmière travaille un jour sur deux, en alternance avec sa collègue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tous les + numéral + pluriel et un jour sur deux", "status": "unchecked" }
+      ],
+      "from": ["F-N19", "F-N20", "A-N22", "A-N23"]
+    },
+    {
+      "id": "nt-freq-chaque-plural-norm-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-frequency-tous-par",
+      "claim": "按规范书面写法，chaque 接单数名词，带数字的复数间隔须写 tous les deux jours 而不写 *chaque deux jours（口语虽偶闻，读到能认，正式写作不采用）。",
+      "cue": "带数字的复数间隔须用 tous les deux jours",
+      "wrong": ["Je fais du sport chaque deux jours."],
+      "examples": [
+        "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes."
+      ],
+      "drills": [
+        { "s": "En été, il faut arroser les tomates chaque deux jours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "chaque devant un numéral pluriel : usage normatif vs oral", "status": "unchecked" }
+      ],
+      "from": ["F-N19", "A-N22"]
+    },
+    {
+      "id": "nt-freq-fois-par",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-frequency-tous-par",
+      "claim": "常态频率「每……几次」用 次数 + fois par + 无冠词单数时间名词（deux fois par semaine），区分单个时间窗内的计数（trois fois en une semaine）。",
+      "cue": "「每……几次」用 次数 + fois {p:par} + 无冠词单数时间名词",
+      "examples": [
+        "Je vais à la piscine deux fois {p:par} semaine.",
+        "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine."
+      ],
+      "drills": [
+        { "s": "Ma fille suit des cours de piano deux fois par semaine." },
+        { "s": "Le propriétaire encaisse le loyer une fois par le mois." },
+        { "s": "Le pharmacien m'a conseillé de prendre ces comprimés trois fois par jour." },
+        { "s": "Cette semaine a été chargée : j'ai pris le train trois fois en une semaine, alors que d'habitude je ne voyage pas." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "par + nom de temps sans article pour la fréquence", "status": "unchecked" }
+      ],
+      "from": ["F-N19", "A-N23"],
+      "cross": {
+        "topic": "freq-par-zero-article",
+        "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+      }
+    },
+    {
+      "id": "nt-freq-an-jour-short",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "nt-frequency-tous-par",
+      "claim": "频率搭配（par an、tous les jours、un jour sur deux）通常使用短形 an / jour，与 mots-confondus 的 an/année、jour/journée 分工呼应。",
+      "cue": "无冠词单数时间名词",
+      "examples": [
+        "Cette infirmière travaille {k:un jour sur deux}."
+      ],
+      "drills": [
+        { "s": "Toute la famille se retrouve en Bretagne une fois par an." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "emploi des formes courtes an / jour dans la fréquence", "status": "unchecked" }
+      ],
+      "from": ["F-N19", "A-N23"],
+      "cross": {
+        "topic": "an-jour-frequency",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "nombres-temps", "rule": "nt-frequency-tous-par" }]
+      }
+    },
+    {
+      "id": "nt-freq-literary-la-semaine",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-frequency-tous-par",
+      "claim": "传统书面语中亦见 deux fois la semaine / une fois l'an 表示频率，读到能认，不判错。",
+      "cue": "传统书面亦见 deux fois la semaine",
+      "examples": [
+        "Cette semaine, j'ai pris le train trois fois {p:en} une semaine, alors qu'autrefois il ne passait qu'une fois la semaine."
+      ],
+      "drills": [
+        { "s": "Dans un récit traditionnel : « Autrefois, le facteur ne passait dans ce hameau qu'une fois la semaine. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "deux fois la semaine / une fois l'an", "status": "unchecked" }
+      ],
+      "from": ["A-N23"]
+    },
+    {
+      "id": "nt-time-of-day-habit-vs-ee",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nt-time-of-day",
+      "claim": "习惯时段用定冠词 le + 时段（le matin、le soir、le samedi matin，不加介词），当日用 ce matin / ce soir；强调持续过程或时段内改用阴性长形（en matinée、en soirée、toute la soirée）。",
+      "cue": "直接用定冠词 {a:le} + 时段（le matin、l'après-midi",
+      "examples": [
+        "Je préfère courir {a:le} matin avant le travail.",
+        "Sophie fait ses courses {a:le} samedi matin, mais ce soir nous restons chez nous.",
+        "Le technicien passe {p:en} matinée, et nous passons toute la {a:soirée} ensemble."
+      ],
+      "drills": [
+        { "s": "Je préfère courir le matin avant d'aller au travail." },
+        { "s": "En semaine, nous regardons rarement la télévision le soir." },
+        { "s": "Sophie fait toujours ses courses le samedi matin." },
+        { "s": "Les rues du centre-ville sont beaucoup plus calmes le matin." },
+        { "s": "Le marché du quartier est très animé le matin, surtout le dimanche." },
+        { "s": "D'habitude je pars tôt, mais ce matin je travaille depuis la maison." },
+        { "s": "Comme il pleut dehors, nous avons passé toute la soirée à jouer aux cartes au salon." },
+        { "s": "Le technicien passera en matinée, entre neuf heures et midi." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "moments de la journée (le matin vs en matinée / soirée)", "status": "unchecked" }
+      ],
+      "from": ["F-N21", "A-N24"]
+    },
+    {
+      "id": "nt-dans-le-matin-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nt-time-of-day",
+      "claim": "受英语 in the morning / in the evening 影响写成 *dans le matin / *dans le soir 是错误的，习惯时段不加介词（le matin / le soir），表示晚间时段内可用 en soirée。",
+      "cue": "法语习惯时段 le matin、le soir 前不加介词",
+      "wrong": ["Je travaille dans le matin."],
+      "examples": [
+        "Je préfère courir {a:le} matin avant le travail."
+      ],
+      "drills": [
+        { "s": "Mon frère révise mieux ses leçons dans le soir quand tout est silencieux." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "erreur *dans le matin / *dans le soir", "status": "unchecked" }
+      ],
+      "from": ["F-N21", "A-N24"]
+    },
+    {
+      "id": "nt-1990-hyphens-and-million",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-1990-hyphens",
+      "claim": "1990 年正字法允许将复合数词各部分以连字符相连（vingt-et-un、trois-cent-cinquante、quatre-mille），million / milliard 传统分写、1990 各家处理不同（OQLF 将其一并连写），两套写法均认可，读到能认。",
+      "cue": "1990 年正字法允许将复合数词各部分均以连字符相连",
+      "examples": [
+        "Ce manuel coûte vingt-et-un euros.",
+        "Le billet coûte trois-cent-cinquante euros.",
+        "Dans les exemples de l'OQLF, on trouve deux-millions-sept-cent-mille euros."
+      ],
+      "drills": [
+        { "s": "Selon les rectifications orthographiques de 1990, le nombre 350 peut aussi s'écrire trois-cent-cinquante." },
+        { "s": "Selon les rectifications de 1990, le nombre 4 200 peut s'écrire quatre-mille-deux-cents." },
+        { "s": "Dans une publication appliquant la graphie rectifiée de 1990 : « Le musée accueille vingt-et-un-mille visiteurs par mois. »" },
+        { "s": "Dans les exemples de l'OQLF appliquant les rectifications de 1990, 2 700 000 peut s'écrire deux-millions-sept-cent-mille." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique — Trait d'union dans les numéraux composés : rectifications",
+          "topic": "1990 年正字法复合数词连字符及 million 连写",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23725"
+        }
+      ],
+      "from": ["F-N25", "A-N06"]
+    },
+    {
+      "id": "nt-francophone-septante-huitante-nonante",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-francophone-numbers",
+      "claim": "比利时与瑞士法语区常用 septante（70）、nonante（90），瑞士部分地区用 huitante（80），均为标准地区变体，读到能认。",
+      "cue": "比利时和瑞士法语区日常使用 septante（70）和 nonante（90）",
+      "examples": [
+        "À Bruxelles, on dit souvent septante-cinq au lieu de soixante-quinze.",
+        "À Lausanne, ce trajet coûte nonante francs.",
+        "Dans le canton de Vaud, on dit couramment huitante pour quatre-vingts."
+      ],
+      "drills": [
+        { "s": "En Belgique et en Suisse romande, le nombre 70 se dit couramment septante." },
+        { "s": "Dans plusieurs cantons de Suisse romande, le nombre 80 se dit huitante." },
+        { "s": "À Genève comme à Bruxelles, le nombre 90 correspond à nonante." },
+        { "s": "À Bruxelles, la boulangère rend la monnaie et annonce : « Cela fait septante-cinq centimes. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "numéraux régionaux septante / huitante / nonante", "status": "unchecked" }
+      ],
+      "from": ["F-N26", "A-N07"]
+    },
+    {
+      "id": "nt-calendar-huit-jours-quinzaine",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "nt-calendar-idioms",
+      "claim": "法语传统按首尾计天，用 huit jours 指一周、quinze jours / une quinzaine 指两周，并用 lundi en huit / d'aujourd'hui en huit 指一周后的同一星期几，读到能认。",
+      "cue": "常用 {k:huit jours} 指「一周」",
+      "examples": [
+        "Le médecin m'a dit de revenir dans {k:huit jours}.",
+        "Nous partons en vacances pour {k:une quinzaine} de jours.",
+        "On se retrouve {k:lundi en huit}, soit {k:d'aujourd'hui en huit}."
+      ],
+      "drills": [
+        { "s": "Un médecin dit à son patient : « Revenez me voir dans huit jours », ce qui signifie dans une semaine." },
+        { "s": "Lorsque l'agence annonce un délai d'« une quinzaine de jours », il s'agit d'environ deux semaines." },
+        { "s": "Si nous sommes lundi et qu'on vous donne rendez-vous « lundi en huit », la rencontre aura lieu lundi prochain." },
+        { "s": "Nous nous reverrons d'aujourd'hui en huit, à la même heure dans cette salle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "huit jours / quinzaine / lundi en huit", "status": "unchecked" }
+      ],
+      "from": ["F-N27", "O-N05", "O-N07"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-N01",
+      "topic": "chaque + 数字 + 复数的规范口径与出题范围",
+      "positions": {
+        "astra": "chaque deux jours 在日常口语偶有出现，不宜一刀切说成绝对不能说，但规范书面语明确要求用 tous les deux jours。",
+        "fable": "同意讲义说明「规范书面用 tous les，口语偶闻 chaque + 复数、读到能认」；凡作错项或改错的题（1nb7onj、1k5hrt4、12v9bbx）均须在题面提示中明示「规范书面写法」。"
+      },
+      "ruling": "讲义与正误卡注明规范书面范围及口语辨认；1nb7onj、1k5hrt4、12v9bbx 均补入「请按规范书面写法」提示，12v9bbx 同时补收 un jour sur deux。",
+      "reason": "既保留对学习者规范写作的明确指导，又确保题目判定依据在题面清晰可见、不失实。",
+      "items": ["nt-freq-tous-les-interval", "nt-freq-chaque-plural-norm-error"],
+      "candidates": ["F-N19", "F-N20", "A-N22"]
+    },
+    {
+      "id": "D-N02",
+      "topic": "midi / minuit et demi(e) 配合口径与旧题 lr0n7r",
+      "positions": {
+        "fable": "规范推荐阳性 midi et demi / minuit et demi，但阴性 midi et demie 历史上与现代均可见，旧题 lr0n7r 把 demie 当错项与讲义自相矛盾。",
+        "opus": "赞同定为 preferred，换掉 lr0n7r 的合法错项 demie，键入题与转换题两套都接受。"
+      },
+      "ruling": "midi / minuit et demi 定为 preferred（推荐阳性，阴性可见，互不判错）；lr0n7r 干扰项 demie 改为 moitié；新增键入/转换题均接受 demi 与 demie。",
+      "reason": "消除讲义与练习自相矛盾，遵守「合法变体不判错」的底线。",
+      "items": ["nt-midi-minuit-et-demi"],
+      "candidates": ["F-N18", "A-N20"]
+    },
+    {
+      "id": "D-N03",
+      "topic": "à l'automne / à l'été 等季节介词分级",
+      "positions": {
+        "astra": "通用语境用 en 居多，但 à l'automne / à l'été / à l'hiver 在强调时间节点时规范成立，不得当错项。",
+        "fable": "归入 preferred（通用推荐 en，节点用 à l'automne 等亦成立），配原句正确的改错题验证。"
+      },
+      "ruling": "nt-seasons-a-lautomne-preferred 定为 preferred，保留 1x4uv3a（r: []）展示合法用法。",
+      "reason": "符合真实法语用法分布，避免过度简化为「夏秋冬只能用 en」。",
+      "items": ["nt-seasons-a-lautomne-preferred"],
+      "candidates": ["F-N12", "A-N15"]
+    },
+    {
+      "id": "D-N04",
+      "topic": "1990 年正字法连字符对 million / milliard 的处理",
+      "positions": {
+        "opus": "OQLF《Trait d'union dans les numéraux composés : rectifications》明确把 million 一并连写（deux-millions-sept-cent-mille）。",
+        "astra": "法兰西学院示例未直接单列百万连写，各家词典与教学指南处理并不一致，原讲义断言「million 仍不连字符」缺乏依据。"
+      },
+      "ruling": "删去「million 仍不连字符」的断言，改为说明传统分写、1990 各家处理不同并援引 OQLF 条目；拼写键入题两套写法均接受。",
+      "reason": "有权威出处证实分歧，按事实如实说明并兼收两套规范写法。",
+      "items": ["nt-1990-hyphens-and-million"],
+      "candidates": ["F-N25", "A-N06"]
+    },
+    {
+      "id": "D-N05",
+      "topic": "序数词、世纪规则升层与编号不加 -s、准点约略、传统周期拆分",
+      "positions": {
+        "fable": "nt-ordinal-and-num-order 与 nt-century-roman 含 must 考点，应升至 advanced；页码门牌编号不加 -s 与序数词拼写应拆开。",
+        "opus": "赞同拆分 nt-num-as-ordinal-invar、nt-punctual-approx-time 至 advanced，并将传统周期 huit jours / quinzaine / lundi en huit 放入 detail 规则 nt-calendar-idioms。"
+      },
+      "ruling": "nt-ordinal-and-num-order、nt-century-roman 升至 advanced；新增 advanced 规则 nt-num-as-ordinal-invar、nt-punctual-approx-time 及 detail 规则 nt-calendar-idioms。",
+      "reason": "满足 must 不放 detail、纯辨认放 detail 的契约，同时让每条规则体量与例句数量适中。",
+      "items": [
+        "nt-ordinal-spelling-abbrev",
+        "nt-num-ordinal-invar-no-s",
+        "nt-century-roman-au",
+        "nt-punctual-early-late",
+        "nt-calendar-huit-jours-quinzaine"
+      ],
+      "candidates": ["F-N15", "F-N22", "F-N23", "F-N24", "F-N27", "F-N28", "A-N10", "O-N05", "O-N07"]
+    }
+  ]
+}

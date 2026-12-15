@@ -4,5 +4,7 @@
   { "from": "lieu:1xjskn9", "to": "lieu:1o8qofp" },
   { "from": "lieu:1xg665x", "to": "lieu:lzfnvc" },
   { "from": "place-prep:ess3dy", "to": "place-prep:1kakuck" },
-  { "from": "place-prep:1aquz0c", "to": "place-prep:1m05gbq" }
+  { "from": "place-prep:1aquz0c", "to": "place-prep:1m05gbq" },
+  { "from": "temps-expr:l67wt0", "to": "temps-expr:5owv78" },
+  { "from": "temps-expr:1wce40i", "to": "temps-expr:zqa97c" }
 ]

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { drillId } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
+import { skipped } from "../../src/store/grammar-skip.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
@@ -65,6 +66,8 @@ const REQUIRED_ALL = [
   "passif-autres",
   "lieu",
   "place-prep",
+  "temps-expr",
+  "nombres-temps",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1173,6 +1176,9 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       "articles-nuances#art-titles-names",
       "contraction#place-names-contract",
     ],
+    "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -3828,6 +3834,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
+    "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
   };
   assert.deepEqual(actualCross8b, expectedCross8b);
 
@@ -4193,4 +4200,381 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       assert.ok(rec.retired.trim().length > 0, `${oldId}: empty retirement reason`);
     }
   }
+});
+
+test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, locked pools, cross-links, 1990 dual spelling, legal-variant guards, and drill ledger", () => {
+  const BATCH_8C = ["temps-expr", "nombres-temps"] as const;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const drillById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit, `missing drill ${did}`);
+    return hit;
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const sources = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, sources), []);
+
+  // 1. Locked nomination pools (55 temps-expr + 59 nombres-temps) & per-item drill non-empty
+  const range = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => `${prefix}${String(i + 1).padStart(2, "0")}`);
+  const lockedPools: Record<(typeof BATCH_8C)[number], string[]> = {
+    "temps-expr": [...range("F-T", 24), ...range("A-T", 24), ...range("O-T", 7)],
+    "nombres-temps": [...range("F-N", 28), ...range("A-N", 24), ...range("O-N", 7)],
+  };
+
+  type CrossDef = {
+    topic: string;
+    owner: { point: string; rule: string };
+    peers: { point: string; rule: string }[];
+  };
+  type CovFile = {
+    point: string;
+    candidates: { id: string; by: string; text: string }[];
+    items: { id: string; rule: string; strength: string; drills?: unknown[]; from: string[]; cross?: CrossDef }[];
+    decisions: { id: string; topic: string }[];
+  };
+
+  const ABS_RE = /(?:一律|永远|只有|绝不|总是|所有|唯一|全部)/u;
+  const CIRCLE_RE = /[①②③④⑤⑥⑦⑧⑨⑩]/u;
+  const allCrossEndpoints = new Set<string>();
+  const actualCross8c: Record<string, [string, ...string[]]> = {};
+
+  for (const id of BATCH_8C) {
+    const cov = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as CovFile;
+    assert.deepEqual(
+      cov.candidates.map((c) => c.id),
+      lockedPools[id],
+      `${id}: locked nomination pool mismatch`,
+    );
+    const claimed = new Set(cov.items.flatMap((it) => it.from));
+    for (const cid of lockedPools[id]) {
+      assert.ok(claimed.has(cid), `${id}: unclaimed candidate ${cid}`);
+    }
+    assert.ok(cov.decisions.length >= 4, `${id}: expected >= 4 decisions`);
+
+    const pt = pointById(id);
+    assert.equal(pt.format, "tiered");
+    assert.ok(pt.motto && [...pt.motto].length <= 60, `${id}: motto missing or > 60 chars`);
+    assert.ok(pt.decide && pt.decide.length >= 2 && pt.decide.length <= 6, `${id}: decide missing or out of 2..6`);
+    const qrefs = (pt.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(qrefs.length, 1, `${id}: expected exactly 1 quickref table`);
+    assert.ok(qrefs[0].rows.length <= 10, `${id}: quickref > 10 rows`);
+    assert.ok(qrefs[0].headers.length <= 4, `${id}: quickref > 4 cols`);
+
+    // Contiguous rule groups, title <= 30, 2..8 examples, >= 3 retained drills per rule, no ABS_RE or circled nums
+    const seenGroups = new Set<string>();
+    let prevGroup: string | undefined;
+    for (const r of pt.rules) {
+      if (r.group !== prevGroup) {
+        assert.ok(!seenGroups.has(r.group ?? ""), `${id}: non-contiguous rule group ${r.group}`);
+        seenGroups.add(r.group ?? "");
+        prevGroup = r.group;
+      }
+      assert.ok([...r.h].length <= 30, `${id}/${r.id}: title > 30 chars`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex count out of 2..8`);
+      for (const [fr] of r.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${r.id}: Han in ex fr`);
+        assert.ok(!fr.includes("↔"), `${id}/${r.id}: ↔ in ex fr`);
+        assert.doesNotMatch(fr, /[（）]/u, `${id}/${r.id}: fullwidth parens in ex fr`);
+      }
+      assert.doesNotMatch(r.text, ABS_RE, `${id}/${r.id}: ABS_RE in rule text`);
+      assert.doesNotMatch(r.text, CIRCLE_RE, `${id}/${r.id}: circled number in rule text`);
+      const count = pt.drills.filter((d) => d.g === r.id).length;
+      assert.ok(count >= 3, `${id}/${r.id}: expected >= 3 retained drills, got ${count}`);
+    }
+    for (const pf of pt.pitfalls ?? []) {
+      assert.doesNotMatch(pf.why, ABS_RE, `${id}: ABS_RE in pitfall why: ${pf.why}`);
+    }
+    for (const t of pt.tables ?? []) {
+      for (const cell of [t.title, t.caption ?? "", t.note ?? "", ...t.headers, ...t.rows.flat()]) {
+        assert.doesNotMatch(cell, ABS_RE, `${id}: ABS_RE in table ${t.title}: ${cell}`);
+      }
+    }
+    for (const step of pt.decide ?? []) assert.doesNotMatch(step, ABS_RE, `${id}: ABS_RE in decide: ${step}`);
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.z, ABS_RE, `${id}/${d.id}: ABS_RE in z: ${d.z}`);
+      assert.doesNotMatch(d.y, ABS_RE, `${id}/${d.id}: ABS_RE in y: ${d.y}`);
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt] ?? "";
+          assert.ok(why.trim().length > 0, `${id}/${d.id}: missing distractor reason for ${opt}`);
+          assert.doesNotMatch(why, ABS_RE, `${id}/${d.id}: ABS_RE in distractor reason for ${opt}: ${why}`);
+          assert.equal(personLeak(ans, opt), null, `${id}/${d.id}: personLeak on ${ans} vs ${opt}`);
+        }
+      }
+    }
+
+    for (const it of cov.items) {
+      assert.ok(Array.isArray(it.drills) && it.drills.length >= 1, `${id}/${it.id}: expected >= 1 drill`);
+      if (it.cross) {
+        const sig: [string, ...string[]] = [
+          `${it.cross.owner.point}#${it.cross.owner.rule}`,
+          ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross8c[it.cross.topic]) {
+          assert.deepEqual(actualCross8c[it.cross.topic], sig, `inconsistent 8c cross ${it.cross.topic}`);
+        } else {
+          actualCross8c[it.cross.topic] = sig;
+        }
+        const eps = [it.cross.owner, ...it.cross.peers];
+        for (const a of eps) {
+          for (const b of eps) {
+            if (a.point !== b.point) allCrossEndpoints.add(`${a.point}->${b.point}`);
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Rule counts, core counts, and tier promotions
+  const te = pointById("temps-expr");
+  const nt = pointById("nombres-temps");
+  assert.equal(te.rules.length, 16, "temps-expr rule count");
+  assert.equal(nt.rules.length, 17, "nombres-temps rule count");
+  assert.equal(te.rules.filter((r) => r.tier === "core").length, 5, "temps-expr core count");
+  assert.equal(nt.rules.filter((r) => r.tier === "core").length, 5, "nombres-temps core count");
+  for (const rid of ["te-depuis-imparfait", "te-a-partir-durant", "te-deadline-dici-sous"]) {
+    assert.equal(te.rules.find((r) => r.id === rid)?.tier, "advanced", `temps-expr/${rid} must be advanced`);
+  }
+  for (const rid of ["nt-ordinal-and-num-order", "nt-num-as-ordinal-invar", "nt-century-roman", "nt-punctual-approx-time"]) {
+    assert.equal(nt.rules.find((r) => r.id === rid)?.tier, "advanced", `nombres-temps/${rid} must be advanced`);
+  }
+
+  // 3. New drill volume & kind mix in data/grammar/new-drills/coverage-preposition-8c.json
+  type RawNewDrill = { k?: string; s?: string; q?: string; r?: string[]; x?: [string, string][] };
+  const raw8c = JSON.parse(readFileSync("data/grammar/new-drills/coverage-preposition-8c.json", "utf8")) as {
+    drills: Record<(typeof BATCH_8C)[number], RawNewDrill[]>;
+  };
+  const teNew = raw8c.drills["temps-expr"];
+  const ntNew = raw8c.drills["nombres-temps"];
+  const totalNew = teNew.length + ntNew.length;
+  assert.ok(totalNew >= 80 && totalNew <= 130, `8c total new drills ${totalNew} outside 80..130`);
+  for (const [pid, arr] of [
+    ["temps-expr", teNew],
+    ["nombres-temps", ntNew],
+  ] as const) {
+    assert.ok(arr.length >= 40 && arr.length <= 70, `${pid}: new drills ${arr.length} outside 40..70`);
+    const tCount = arr.filter((d) => d.k === "t").length;
+    const fArr = arr.filter((d) => d.k === "f");
+    const fCorrect = fArr.filter((d) => Array.isArray(d.r) && d.r.length === 0).length;
+    assert.ok(tCount >= 5, `${pid}: typing drills ${tCount} < 5`);
+    assert.ok(fArr.length >= 5, `${pid}: fix drills ${fArr.length} < 5`);
+    const ratio = fCorrect / fArr.length;
+    assert.ok(ratio >= 1 / 3 && ratio <= 2 / 3, `${pid}: fix correct ratio ${ratio} outside [1/3, 2/3]`);
+  }
+
+  // 4. Complete 16 cross-topic signatures & newly added related edges actually used
+  const expectedCross8c: Record<string, [string, ...string[]]> = {
+    "an-annee-duration": ["mots-confondus#mc-an-jour-duree", "temps-expr#te-pendant-duree"],
+    "an-jour-frequency": ["mots-confondus#mc-an-jour-duree", "nombres-temps#nt-frequency-tous-par"],
+    "clock-il-est": ["nombres-temps#nt-clock-basic", "impersonnel#imp-weather-time-ilya"],
+    "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
+    "depuis-imparfait": ["pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
+    "depuis-negative-pc": ["temps-expr#te-depuis-neg-pc", "present#depuis"],
+    "depuis-noun-vs-clause": ["temps-expr#te-depuis-que", "anteriorite#ant-jusqua-depuis"],
+    "depuis-present": ["temps-expr#te-depuis-present", "present#depuis"],
+    "duree-que": ["temps-expr#te-ca-fait-voila-que", "impersonnel#imp-il-y-a-forms", "mise-en-relief#mr-voila-duree"],
+    "duree-que-past-frame": ["mise-en-relief#mr-voila-duree", "pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "il-y-a-time-ago": ["temps-expr#te-ilya-dans", "impersonnel#imp-il-y-a-forms", "passe-compose#pc-uses"],
+    "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
+    "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
+    "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
+    "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
+  };
+  assert.deepEqual(actualCross8c, expectedCross8c);
+
+  const addedRelated8c: Record<string, readonly string[]> = {
+    "temps-expr": ["mise-en-relief", "impersonnel", "mots-confondus", "lieu"],
+    "nombres-temps": ["adj-agree", "mots-confondus", "impersonnel", "articles-nuances"],
+    "passe-compose": ["temps-expr"],
+    lieu: ["temps-expr"],
+    "adj-agree": ["nombres-temps"],
+    "mots-confondus": ["nombres-temps"],
+    impersonnel: ["nombres-temps"],
+    "articles-nuances": ["nombres-temps"],
+  };
+  for (const [pid, targets] of Object.entries(addedRelated8c)) {
+    const rel = pointById(pid).related ?? [];
+    for (const target of targets) {
+      assert.ok(rel.includes(target), `${pid}: missing added related edge ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: added related edge ${target} unused by 8c cross`);
+    }
+  }
+
+  // 5. Six defective old drills, preserved locks, drill-changes & skip compatibility
+  const d1hxf7h4 = drillById(te, "temps-expr:1hxf7h4");
+  assert.equal(d1hxf7h4.k, "c");
+  assert.ok(!d1hxf7h4.o.includes("depuis") && !d1hxf7h4.o.includes("pendant"), "1hxf7h4 must not fault depuis/pendant");
+
+  assert.equal(te.drills.some((d) => d.s === "Je reviens après une heure, attends-moi ici."), false, "1wce40i rewritten");
+  const dZqa97c = drillById(te, "temps-expr:zqa97c");
+  assert.equal(dZqa97c.k, "f");
+  assert.equal(gradeWritten(dZqa97c, "dans").result, "right");
+
+  const d5owv78 = drillById(te, "temps-expr:5owv78");
+  assert.equal(d5owv78.k, "c");
+  assert.doesNotMatch(d5owv78.h ?? "", /复合过去时|未完成过去时|现在时/u, "5owv78 hint must not leak tense");
+  assert.match(d5owv78.s, /j'espère enfin le retrouver cette semaine/u);
+
+  const dCrclad = drillById(te, "temps-expr:crclad");
+  assert.equal(dCrclad.k, "c");
+  assert.doesNotMatch(dCrclad.e?.Depuis ?? "", /不能单用|不能单独使用/u, "crclad must allow standalone depuis");
+
+  const d9l617o = drillById(te, "temps-expr:9l617o");
+  assert.equal(d9l617o.k, "f");
+  for (const ans of ["trois semaines plus tard", "trois semaines après", "après trois semaines", "au bout de trois semaines"]) {
+    assert.equal(gradeWritten(d9l617o, ans).result, "right", `9l617o must accept ${ans}`);
+  }
+  const refRule = te.rules.find((r) => r.id === "te-ref-plus-tard")!;
+  assert.match(refRule.text, /通常不用 dans/u);
+  const matTemps = (data.matrices ?? []).find((m) => m.id === "mat-temps-prep");
+  assert.ok(matTemps, "missing mat-temps-prep");
+  assert.doesNotMatch(JSON.stringify(matTemps), /只能从现在/u, "mat-temps-prep must not conflict with te-ref-plus-tard");
+
+  const dLr0n7r = drillById(nt, "nombres-temps:lr0n7r");
+  assert.equal(dLr0n7r.k, "c");
+  assert.ok(!dLr0n7r.o.includes("demie"), "lr0n7r must not penalize legal midi et demie");
+
+  const dIapaa7 = drillById(nt, "nombres-temps:iapaa7");
+  assert.equal(dIapaa7.k, "c");
+  assert.ok(!dIapaa7.o.includes("un"), "iapaa7 must not penalize legal moins un quart");
+
+  const d186p80p = drillById(nt, "nombres-temps:186p80p");
+  assert.equal(d186p80p.k, "c");
+  assert.ok(!d186p80p.o.includes("C'est"), "186p80p must not penalize spoken C'est + clock");
+
+  const d12v9bbx = drillById(nt, "nombres-temps:12v9bbx");
+  assert.equal(d12v9bbx.k, "f");
+  assert.match(d12v9bbx.h ?? "", /规范书面写法/u);
+  assert.equal(gradeWritten(d12v9bbx, "un jour sur deux").result, "right");
+  assert.equal(gradeWritten(d12v9bbx, "chaque deux jours").result, "wrong");
+
+  const dA4zsto = drillById(nt, "nombres-temps:a4zsto");
+  assert.equal(dA4zsto.k, "f");
+  assert.equal(gradeWritten(dA4zsto, "par mois").result, "right");
+  assert.equal(gradeWritten(dA4zsto, "le mois").result, "right");
+
+  const dWp4c0 = drillById(nt, "nombres-temps:wp4c0");
+  assert.equal(dWp4c0.k, "f");
+  assert.equal(gradeWritten(dWp4c0, "le soir").result, "right");
+  assert.equal(gradeWritten(dWp4c0, "en soirée").result, "right");
+
+  // Rewritten drills in drill-changes.json + old skip records match successors
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  for (const [oldId, newId] of [
+    ["temps-expr:l67wt0", "temps-expr:5owv78"],
+    ["temps-expr:1wce40i", "temps-expr:zqa97c"],
+  ] as const) {
+    const rec = changes.find((c) => c.from === oldId);
+    assert.ok(rec && "to" in rec && rec.to === newId, `expected drill-changes ${oldId} -> ${newId}`);
+    const successor = drillById(te, newId);
+    assert.ok(te.drillAliases?.[newId]?.includes(oldId), `${oldId} missing from drillAliases[${newId}]`);
+    assert.equal(skipped(te, successor, new Set([oldId])), true, `old skip ${oldId} must skip ${newId}`);
+  }
+
+  // 6. 1990 dual spelling acceptance & cross-point clock telling consistency
+  const r1990 = nt.rules.find((r) => r.id === "nt-1990-hyphens")!;
+  assert.doesNotMatch(r1990.text, /million.*仍不连字符/u, "nt-1990-hyphens must not falsely claim million never hyphenates");
+  assert.match(r1990.text, /OQLF/u);
+  for (const [did, trad, rect] of [
+    ["nombres-temps:73cg9c", "vingt et un", "vingt-et-un"],
+    ["nombres-temps:sv1u4z", "trente et un", "trente-et-un"],
+    ["nombres-temps:1mji4yu", "trente et une", "trente-et-une"],
+    ["nombres-temps:49fe5z", "trois cent cinquante", "trois-cent-cinquante"],
+    ["nombres-temps:1wiy05v", "quatre mille", "quatre-mille"],
+    ["nombres-temps:ktusse", "deux cent", "deux-cent"],
+    ["nombres-temps:1kg54od", "deux cent", "deux-cent"],
+  ] as const) {
+    const dr = drillById(nt, did);
+    assert.equal(dr.k === "t" || dr.k === "f", true);
+    if (dr.k === "t" || dr.k === "f") {
+      assert.equal(gradeWritten(dr, trad).result, "right", `${did} must accept traditional ${trad}`);
+      assert.equal(gradeWritten(dr, rect).result, "right", `${did} must accept 1990 ${rect}`);
+    }
+  }
+  const clockRule = nt.rules.find((r) => r.id === "nt-clock-basic")!;
+  const impClockRule = pointById("impersonnel").rules.find((r) => r.id === "imp-weather-time-ilya")!;
+  assert.match(clockRule.text, /c'est.*读到能认/u, "nt-clock-basic must match impersonnel spoken c'est stance");
+  assert.match(impClockRule.text, /c'est.*读到能认/u, "impersonnel must keep spoken c'est stance");
+
+  // 7. Context-aware legal-variant guard across ALL drills of temps-expr & nombres-temps (with positive & negative fixtures)
+  type MinimalDrill =
+    | { k: "c"; id?: string; s: string; b: [number, number]; o: string[]; h?: string }
+    | { k: "f"; id?: string; s: string; b: [number, number]; r: string[]; h?: string }
+    | { k: "t" | "x" | "o"; id?: string; s: string; h?: string };
+
+  const scanLegalVariants8c = (drills: readonly MinimalDrill[]): string[] => {
+    const violations: string[] = [];
+    const substitute = (s: string, b: [number, number], fill: string) => s.slice(0, b[0]) + fill + s.slice(b[1]);
+    for (const d of drills) {
+      const label = d.id ?? d.s;
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const sent = substitute(d.s, d.b, opt);
+          if (/(?:^|[\s«(])à l'(?:automne|été|hiver)\b/iu.test(sent)) violations.push(`${label}: penalized à l'automne/été/hiver (${opt})`);
+          if (/\b(?:midi|minuit)\s+et\s+demie\b/iu.test(sent)) violations.push(`${label}: penalized midi/minuit et demie (${opt})`);
+          if (/\bmoins\s+un\s+quart\b/iu.test(sent)) violations.push(`${label}: penalized moins un quart (${opt})`);
+          if (/\bc'est\s+(?:midi|minuit|(?:une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+heures?)\b/iu.test(sent))
+            violations.push(`${label}: penalized spoken c'est + clock (${opt})`);
+          if (/\bfois\s+(?:la\s+semaine|le\s+mois|l'an)\b/iu.test(sent))
+            violations.push(`${label}: penalized literary fois la semaine/l'an (${opt})`);
+          if (/\bdepuis\s+(?:une|deux|trois|quatre|cinq|six|dix|le\s+temps)\b[^.?!]*\bqu(?:e|')/iu.test(sent))
+            violations.push(`${label}: penalized Depuis + durée + que (${opt})`);
+          if (/\bdix-huit\s+heures\s+et\s+demie\b/iu.test(sent))
+            violations.push(`${label}: penalized dix-huit heures et demie (${opt})`);
+          if (/\bchaque\s+(?:deux|trois|quatre|cinq|six|dix|\d+)\s+\p{L}+s\b/iu.test(sent) && !/规范书面写法/u.test(d.h ?? ""))
+            violations.push(`${label}: penalized chaque + plural without 规范书面写法 prompt (${opt})`);
+        }
+      } else if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        if (/(?:^|[\s«(])à l'(?:automne|été|hiver)\b/iu.test(d.s) && /automne|été|hiver|à/iu.test(span))
+          violations.push(`${label}: fix faults à l'automne/été/hiver`);
+        if (/\b(?:midi|minuit)\s+et\s+demie\b/iu.test(d.s) && /demie/iu.test(span))
+          violations.push(`${label}: fix faults midi/minuit et demie`);
+        if (/\bmoins\s+un\s+quart\b/iu.test(d.s) && /un|quart/iu.test(span))
+          violations.push(`${label}: fix faults moins un quart`);
+        if (/\bdix-huit\s+heures\s+et\s+demie\b/iu.test(d.s) && /demie/iu.test(span))
+          violations.push(`${label}: fix faults dix-huit heures et demie`);
+        if (/\bchaque\s+(?:deux|trois|quatre|cinq|six|dix|\d+)\s+\p{L}+s\b/iu.test(d.s) && /chaque/iu.test(span) && !/规范书面写法/u.test(d.h ?? ""))
+          violations.push(`${label}: fix faults chaque + plural without 规范书面写法 prompt`);
+      }
+    }
+    return violations;
+  };
+
+  // Positive fixtures: bad drills MUST be caught by scanLegalVariants8c
+  assert.ok(
+    scanLegalVariants8c([
+      { k: "c", id: "bad-midi", s: "Le service commence à midi et demi.", b: [30, 34], o: ["demi", "demie"] },
+      { k: "c", id: "bad-quart", s: "Rendez-vous à huit heures moins le quart.", b: [32, 34], o: ["le", "un"] },
+      { k: "c", id: "bad-cest", s: "Il est neuf heures.", b: [0, 6], o: ["Il est", "C'est"] },
+      { k: "c", id: "bad-chaque", s: "Le bus passe toutes les deux heures.", b: [13, 23], o: ["toutes les", "chaque"] },
+      { k: "f", id: "bad-automne", s: "La saison démarre à l'automne prochain.", b: [18, 29], r: ["en automne"] },
+    ]).length === 5,
+    "positive fixtures must all be caught",
+  );
+  // Negative fixtures: legitimate drills (e.g., original-correct fix or explicit 规范书面写法 prompt) MUST pass
+  assert.deepEqual(
+    scanLegalVariants8c([
+      { k: "c", id: "ok-chaque", s: "Le bus passe toutes les deux heures.", b: [13, 23], o: ["toutes les", "chaque"], h: "请按规范书面写法选择" },
+      { k: "f", id: "ok-automne", s: "La saison démarre à l'automne prochain.", b: [18, 29], r: [] },
+    ]),
+    [],
+    "negative fixtures must pass cleanly",
+  );
+  // Real atlas scan across ALL 144 + 135 = 279 retained drills of 8c
+  assert.deepEqual(scanLegalVariants8c([...te.drills, ...nt.drills]), []);
 });

@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "source": "atlas",
+    "id": "temps-expr:1rcxk4f",
+    "kind": "c",
+    "rule": "duration",
+    "version": 1,
+    "direction": "distractor",
+    "form": "pendant",
+    "fingerprint": "2442d5c165ce3df1be0afef5d43e8b0ede8271eab391449b06b33a24fd995381",
+    "conclusion": "invalid-candidate",
+    "reason": "本句 durant 后置于时间名词 des années 之后（des années durant）强调绵延不断；与 durant 不同，介词 pendant 不可后置于时间名词，*des années pendant 不合语法。",
+    "reference": "book:Dictionnaire de l'Académie française (9e éd.)#durant"
+  }
+]

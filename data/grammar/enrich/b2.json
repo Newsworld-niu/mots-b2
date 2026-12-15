@@ -14667,6 +14667,7 @@
         "mise-en-relief",
         "temps-expr",
         "passe-compose",
+        "nombres-temps",
         "pronominaux"
       ],
       "intro": "无人称结构里的形式主语 {c:il} 不指代任何人或物，动词和过去分词恒保持第三人称阳性单数。除了天气与时间，B2 书面语和议论文还高频使用它来表达必要性、客观评价、存在数量以及正式无人称被动。",
@@ -17959,6 +17960,7 @@
         "verbes-prep",
         "prepositions",
         "negation-nuances",
+        "nombres-temps",
         "pronominaux",
         "place-prep"
       ],
