@@ -1733,9 +1733,10 @@
       "strength": "must",
       "rule": "ton-soi-generic",
       "claim": "泛指不定式结构误用具体第三人称 lui-même（Il faut avoir confiance en lui-même.）是错误的，须用 soi 或 soi-même。",
-      "cue": "没有具体指某人时，回指自身的重读代词用 soi",
+      "cue": "需要强调「自身」时 soi 与 soi-même 均可",
       "examples": [
-        "Il faut avoir confiance en {c:soi}."
+        "Il faut avoir confiance en {c:soi}.",
+        "Pour bien travailler, il faut savoir compter sur {c:soi-même}."
       ],
       "wrong": [
         "Il faut avoir confiance en lui-même."

@@ -6638,7 +6638,7 @@
           "tier": "core",
           "group": "指示词",
           "h": "指示代词 celui / celle / ceux / celles 的常见构式",
-          "text": "指示代词 celui（阳单）、celle（阴单）、ceux（阳复）、celles（阴复）代替前面说过的具体名词，性数随被代替名词变化。常见构式里不作裸代词单用，后面通常带补足成分：de + 名词（遇定冠词照常缩合：celui {p:du} voisin、celle {p:des} voisins）、关系从句（按从句内空位选 {c:qui} / {c:que} / {c:dont}，见「简单关系代词」）或 -ci / -là（书面也可见直接接分词或非 de 介词，见细节层）。ceux qui / celles qui 还可直接泛指「……的人」。另须分清替代具体人或物的 {c:celui qui} / {c:ceux qui} 与指代抽象整件事的中性 {c:ce qui} / {c:ce que}。",
+          "text": "指示代词 celui（阳单）、celle（阴单）、ceux（阳复）、celles（阴复）代替前面说过的具体名词，性随被代替名词、数随实际所指变化（比较多个对象的各自情况时也可用复数）。常见构式里不作裸代词单用，后面通常带补足成分：de + 名词（遇定冠词照常缩合：celui {p:du} voisin、celle {p:des} voisins）、关系从句（按从句内空位选 {c:qui} / {c:que} / {c:dont}，见「简单关系代词」）或 -ci / -là（书面也可见直接接分词或非 de 介词，见细节层）。ceux qui / celles qui 还可直接泛指「……的人」。另须分清替代具体人或物的 {c:celui qui} / {c:ceux qui} 与指代抽象整件事的中性 {c:ce qui} / {c:ce que}。",
           "formula": [
             "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + de / du / des + 名词",
             "… + {c:qui} / {c:que} / {c:dont} + 从句；或 + -ci / -là（对比中性 {c:ce qui} / {c:ce que}）"
@@ -8305,9 +8305,9 @@
           "tier": "advanced",
           "group": "泛指与特殊形式",
           "h": "泛指主语配 soi 与 chacun / on = nous 边界",
-          "text": "主语是泛指的 on、tout le monde、personne，或句子是泛指任何人的不定式结构时，回指主语本身的介词宾语用 {c:soi}（avoir confiance en {c:soi}、On reste chez {c:soi}）。当 chacun 回指前文已确定的具体群体时，偏泛指或避免歧义推荐用 {c:soi}，偏指群体中具体个体且语境明晰时也可用 lui / elle（按所指与歧义选择，并非固定只能用 soi）。指具体某个人时用 lui / elle（Paul a confiance en lui）；口语里 on 指具体的「我们」（= nous）时，回指自身用 {c:nous} 而不用 soi（On dîne chez nous）。",
+          "text": "主语是泛指的 on、tout le monde、personne，或句子是泛指任何人的不定式结构时，回指主语本身的介词宾语用 {c:soi}（需要强调「自身」时 {c:soi} 与 {c:soi-même} 均可，如 avoir confiance en {c:soi} / compter sur {c:soi-même}，不能误用特指的 lui-même；On reste chez {c:soi}）。当 chacun 回指前文已确定的具体群体时，偏泛指或避免歧义推荐用 {c:soi}，偏指群体中具体个体且语境明晰时也可用 lui / elle（按所指与歧义选择，并非固定只能用 soi）。指具体某个人时用 lui / elle（Paul a confiance en lui）；口语里 on 指具体的「我们」（= nous）时，回指自身用 {c:nous} 而不用 soi（On dîne chez nous）。",
           "formula": [
-            "泛指 on / tout le monde / personne / 不定式 → 介词 + {c:soi}",
+            "泛指 on / tout le monde / personne / 不定式 → 介词 + {c:soi}（强调自身：{c:soi} / {c:soi-même} 均可）",
             "已确定群体 chacun → 消歧 / 泛指推荐 {c:soi}，具体个体明晰时可用 {c:lui} / {c:elle}",
             "具体某人 → {c:lui} / {c:elle}；口语 on = nous → {c:nous}"
           ],
@@ -8321,6 +8321,11 @@
               "Il faut avoir confiance en {c:soi}.",
               "人要有自信。",
               "泛指不定式结构 → en soi"
+            ],
+            [
+              "Pour bien travailler, il faut savoir compter sur {c:soi-même}.",
+              "要做好工作，人要懂得依靠自己。",
+              "泛指不定式结构强调「自身」时 soi 与 soi-même 均可（不能误用 lui-même）"
             ],
             [
               "Paul a confiance en {c:lui}, et ce soir on dîne chez {c:nous}.",
@@ -8670,7 +8675,7 @@
         {
           "wrong": "Il faut avoir confiance en lui-même.",
           "right": "Il faut avoir confiance en {c:soi}.",
-          "why": "泛指「人要自信」时按「他自己」写成了 lui-même。没有具体指某人时，回指自身的重读代词用 soi。",
+          "why": "泛指「人要自信」时按「他自己」写成了 lui-même。没有具体指某人时，回指自身的重读代词用 soi 或 soi-même。",
           "tag": "ton-soi-generic"
         }
       ],

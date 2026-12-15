@@ -2137,16 +2137,16 @@
           ],
           [
             "celui des",
-            "被替代名词 notre organisation 为阴性单数，指示代词须用阴性 celle 而非阳性 celui"
+            "被替代名词 organisation 为阴性名词（une organisation），指示代词须用阴性 celle 而非阳性 celui"
           ],
           [
-            "celles des",
-            "被替代名词 notre organisation 为单数，指示代词须用单数 celle 而非复数 celles"
+            "ceux des",
+            "被替代名词 organisation 为阴性名词（une organisation），指示代词须用阴性而非阳性复数 ceux des"
           ]
         ],
         "h": "指示代词 + de + les 缩合（代替 l'organisation）",
         "z": "我们的工作方法不同：我们的组织方式比其他团队的更灵活。",
-        "y": "代替阴性单数 notre organisation 用 celle，后接 de + les 缩合为 des → celle des",
+        "y": "代替阴性名词 organisation 用阴性 celle（比较多个复数对象的各自情况时，复数 celles des 同样成立），后接 de + les 缩合为 des → celle des",
         "g": "dem-pron-celui"
       },
       {
@@ -2299,6 +2299,27 @@
         "g": "indef-tout-adj"
       },
       {
+        "s": "Dans ce récit soutenu, les deux frères ont [tous deux] choisi de rester au village.",
+        "x": [
+          [
+            "toutes deux",
+            "主语 les deux frères 为阳性复数，不能配合阴性形式 toutes deux"
+          ],
+          [
+            "tout deux",
+            "主语 les deux frères 为复数且后接 deux，须用阳性复数 tous deux，不能写单数 tout"
+          ],
+          [
+            "toute deux",
+            "主语 les deux frères 为阳性复数，不能用阴性单数 toute"
+          ]
+        ],
+        "h": "书面表达「两人一起」（指 les deux frères）",
+        "z": "在这篇书面叙述里，两兄弟都选择留在村里。",
+        "y": "书面语「两人一起」推荐用 tous deux / toutes deux（口语常见 tous les deux，均合法）；主语 les deux frères 为阳性复数 → tous deux",
+        "g": "indef-tout-adj"
+      },
+      {
         "s": "Ce dossier est complexe, mais avant de signer je veux [tout comprendre].",
         "x": [
           [
@@ -2400,7 +2421,7 @@
         ],
         "h": "少数代词（指代 ces vingt propositions 中的几项）",
         "z": "我重读了这二十项提案：只有其中少数几项值得立刻表决，其余好几项仍需审查。",
-        "y": "对比少量「几项」与较多数 plusieurs，代替阴性复数 propositions 作代词用 quelques-unes",
+        "y": "对比强调少量的 quelques-unes 与表不确定复数的 plusieurs，代替阴性复数 propositions 作代词用 quelques-unes",
         "g": "indef-quelques-plusieurs"
       },
       {
@@ -3334,24 +3355,24 @@
         "g": "indef-tout-pron"
       },
       {
-        "s": "Dans « Ce projet a pris plusieurs mois, et non seulement quelques jours », « plusieurs » exprime [un nombre assez élevé, supérieur à deux ou trois].",
+        "s": "Dans la distinction entre « quelques », « plusieurs » et « certains » devant un nom pluriel, « plusieurs » présente [un nombre indéterminé au pluriel, sans souligner qu'il est faible].",
         "x": [
           [
-            "un très petit nombre, deux ou trois",
-            "引文以 et non seulement quelques jours 与 quelques 形成对照，表示极少数的是 quelques 而非 plusieurs"
+            "un petit nombre que le locuteur présente comme faible",
+            "题干对比 quelques、plusieurs 与 certains：刻意强调数量偏少的是 quelques，而 plusieurs 不强调数量少"
           ],
           [
-            "une partie précise opposée à d'autres",
-            "表示在群体中分出「某些（对比另一些）」的是 certains，而引文中 plusieurs 与 quelques 对比数量多少"
+            "une partie distincte d'un groupe, opposée aux autres membres",
+            "题干对比 quelques、plusieurs 与 certains：从群体中分出某一部分并与其余对照的是 certains，而非 plusieurs"
           ],
           [
-            "une quantité nulle",
-            "引文 a pris plusieurs mois 为肯定句且无否定词，并非数量为零"
+            "l'absence totale d'éléments",
+            "plusieurs 修饰复数名词（nom pluriel）表示不确定的复数，并非完全没有元素"
           ]
         ],
-        "h": "辨析数量不定形容词的语义差异",
-        "z": "在「这个项目花了几个月，而不只是几天」中，plusieurs 表示「相当多个、多于 quelques」。",
-        "y": "语义上 quelques 偏少（两三个）、plusieurs 表好几个（多于 quelques）、certains 强调群体中的一部分",
+        "h": "辨析三个数量不定形容词的语义侧重",
+        "z": "在区分复数名词前的 quelques、plusieurs 与 certains 时，plusieurs 表示「不确定的复数，不强调少」。",
+        "y": "语义侧重上，quelques 强调少量，plusieurs 表示不确定的复数且不强调少，certains 强调群体中的一部分（常与其余对照）",
         "g": "indef-quelques-plusieurs"
       },
       {

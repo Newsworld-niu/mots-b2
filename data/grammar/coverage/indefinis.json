@@ -445,11 +445,15 @@
       "claim": "书面语表达「两人一起」推荐用 tous deux / toutes deux（口语常见 tous les deux，均合法）。",
       "cue": "书面语表示「两人一起」推荐用",
       "examples": [
-        "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble."
+        "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble.",
+        "Dans cette biographie, les deux frères sont {c:tous} deux devenus architectes."
       ],
       "drills": [
         {
           "s": "Dans ce récit soutenu, les deux sœurs sont parties toutes deux dès l'aube."
+        },
+        {
+          "s": "Dans ce récit soutenu, les deux frères ont tous deux choisi de rester au village."
         }
       ],
       "refs": [
@@ -708,8 +712,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "indef-quelques-plusieurs",
-      "claim": "quelques 修饰复数名词对应代词 quelques-un(e)s，语义上区分少量 quelques、较多数 plusieurs 与部分 certain(e)s。",
-      "cue": "语义上：quelques 偏少（两三个）",
+      "claim": "quelques 修饰复数名词对应代词 quelques-un(e)s，语义侧重区分强调少量的 quelques、表不确定复数且不强调少的 plusieurs 与表群体中一部分的 certain(e)s。",
+      "cue": "语义侧重上：quelques 强调少量",
       "examples": [
         "J'ai relu ses lettres et j'{c:en} ai gardé {c:quelques-unes} dans un tiroir.",
         "Parmi mes collègues, {a:quelques} débutants hésitent, {a:plusieurs} experts approuvent et {c:certains} proposent un compromis."
@@ -725,7 +729,7 @@
           "s": "J'ai relu ces vingt propositions : seules quelques-unes méritent un vote immédiat, tandis que plusieurs demandent encore un examen."
         },
         {
-          "s": "Dans « Ce projet a pris plusieurs mois, et non seulement quelques jours », « plusieurs » exprime un nombre assez élevé, supérieur à deux ou trois."
+          "s": "Dans la distinction entre « quelques », « plusieurs » et « certains » devant un nom pluriel, « plusieurs » présente un nombre indéterminé au pluriel, sans souligner qu'il est faible."
         }
       ],
       "refs": [

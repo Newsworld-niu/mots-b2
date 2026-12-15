@@ -11197,7 +11197,7 @@
       "decide": [
         "修饰名词还是单独指代？ → chaque / quelques 只作形容词；chacun(e) / quelques-un(e)s / quelqu'un / personne / rien / on 只作代词；tout / plusieurs / certain(e)s / aucun(e) / d'autres 两者皆可；数量不定代词作直宾时动词前配 en",
         "表示「每一」：接无冠词单数名词 → chaque（书面告示可用 tout / toute + 无冠词单数）；接复数名词或周期频率 → tous les / toutes les（tous les deux jours）；chacun(e) 作主语配单数动词与 son / sa / ses，作复数主语同位语时动词随复数主语",
-        "表示「几个 / 某些 / 别的」：quelques 表少量、plusieurs 阴阳同形直接接无限定复数名词（接限定群体用 plusieurs de / d'entre）、certain(e)s 不与 des 连用（单数 un certain 与后置 certain 辨义）；泛指复数用 d'autres，特指缩合用 des autres",
+        "表示「几个 / 某些 / 别的」：quelques 强调少量、plusieurs 表不确定的复数（不强调少，阴阳同形，直接接无限定复数名词，接限定群体用 plusieurs de / d'entre）、certain(e)s 强调群体中的一部分且不与 des 连用（单数 un certain 与后置 certain 辨义）；泛指复数用 d'autres，特指缩合用 des autres",
         "表示否定与位置：ne … aucun(e) 不加 pas（仅复数名词用 aucuns / aucunes）；复合时态与不定式中 rien 单独作宾语在分词 / 不定式前（ne rien faire；带 de 补语可整组后置），personne 在后（ne voir personne）；sans 后接 aucun / rien 不加 ne；区分否定代词 personne 与固定阴性名词 une personne",
         "quelqu'un / quelque chose / personne / rien / quoi + de / d' + 阳性单数形容词（quelque chose 作主语也配阳性单数，作介词关系先行词首选 quoi，亦可见 auquel）；tous 常规形容词读 [tu]，代词读 [tus]；on 三种读法动词均用三单（注意 on n'a 联诵不漏 n'）",
         "程度副词 tout 修饰形容词 → 阳性与元音 / 哑音 h 开头阴性前不变（区分 tout contents 与 tous contents），辅音或嘘音 h 开头阴性前配合为 toute / toutes；1976 容许写法与 tout autre / l'on 等归细节层识读"
@@ -11260,6 +11260,11 @@
               "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble.",
               "公交车每两天一班，这两位女性朋友结伴同行。",
               "tous les deux jours 表周期；书面 toutes deux 表「两人一起」"
+            ],
+            [
+              "Dans cette biographie, les deux frères sont {c:tous} deux devenus architectes.",
+              "在这部传记里，两兄弟都成了建筑师。",
+              "阳性复数 les deux frères 配书面并提 tous deux 表「两人一起」"
             ]
           ]
         },
@@ -11334,9 +11339,9 @@
           "tier": "core",
           "group": "数量与部分",
           "h": "quelques / plusieurs / certains 区分与 en 呼应",
-          "text": "少量「几个」用形容词 {a:quelques} + 复数名词，对应代词为 {c:quelques-uns}（阳复）/ {c:quelques-unes}（阴复）。较多数「好几个」用 {a:plusieurs}，阴阳同形（没有 *plusieures），直接接无限定复数名词时不加 de 或 des（plusieurs amis、plusieurs villes，不说 *plusieurs de guides）；若接有定冠词、主有词或重读代词的限定群体，则用 de / d'entre（plusieurs de mes amis、plusieurs d'entre eux）。语义上：quelques 偏少（两三个），plusieurs 表好几个，certain(e)s 强调「群体中的一部分」。quelques-un(e)s、plusieurs、certain(e)s 等数量代词作直接宾语时，动词前配合代词 {c:en}（J'en ai gardé quelques-unes，见「代词 y 与 en」）。前置无冠词的 {a:différents} / {a:divers} + 复数名词表示「若干不同的 / 各种」，作此义时直接前置而不加 des 更自然。",
+          "text": "强调少量「几个」用形容词 {a:quelques} + 复数名词，对应代词为 {c:quelques-uns}（阳复）/ {c:quelques-unes}（阴复）。表示不确定的复数（不强调少）用 {a:plusieurs}，阴阳同形（没有 *plusieures），直接接无限定复数名词时不加 de 或 des（plusieurs amis、plusieurs villes，不说 *plusieurs de guides）；若接有定冠词、主有词或重读代词的限定群体，则用 de / d'entre（plusieurs de mes amis、plusieurs d'entre eux）。语义侧重上：quelques 强调少量，plusieurs 表示不确定的复数、不强调少，certain(e)s 强调「群体中的一部分」（常暗含与其余部分的对照）。quelques-un(e)s、plusieurs、certain(e)s 等数量代词作直接宾语时，动词前配合代词 {c:en}（J'en ai gardé quelques-unes，见「代词 y 与 en」）。前置无冠词的 {a:différents} / {a:divers} + 复数名词表示「若干不同的 / 各种」，作此义时直接前置而不加 des 更自然。",
           "formula": [
-            "{a:quelques}（几个）↔ {c:quelques-un(e)s}；{a:plusieurs}（好几个，不加 de；限定群体用 de / d'entre）",
+            "{a:quelques}（强调少量）↔ {c:quelques-un(e)s}；{a:plusieurs}（不确定复数，直接接无限定名词不加 de；限定群体用 de / d'entre）",
             "数量代词作直宾 → {c:en} + 动词 + quelques-un(e)s / plusieurs；前置 {a:différents} / {a:divers} + 复数名词"
           ],
           "ex": [
@@ -11353,7 +11358,7 @@
             [
               "Parmi mes collègues, {a:quelques} débutants hésitent, {a:plusieurs} experts approuvent et {c:certains} proposent un compromis.",
               "同事中几位新人拿不准，好几位专家赞同，还有一部分人提出了折中方案。",
-              "区分 quelques（少数）、plusieurs（好几个）与 certains（一部分）"
+              "区分 quelques（强调少量）、plusieurs（不确定复数、不强调少）与 certains（群体中的一部分）"
             ],
             [
               "Le musée expose {a:divers} objets anciens venus de {a:différents} pays.",
@@ -12311,6 +12316,10 @@
           "g": "indef-tout-adj"
         },
         {
+          "match": "Dans ce récit soutenu, les deux frères ont tous deux choisi de rester au village.",
+          "g": "indef-tout-adj"
+        },
+        {
           "match": "Ce dossier est complexe, mais avant de signer je veux tout comprendre.",
           "g": "indef-tout-pron"
         },
@@ -12531,7 +12540,7 @@
           "g": "indef-tout-pron"
         },
         {
-          "match": "Dans « Ce projet a pris plusieurs mois, et non seulement quelques jours », « plusieurs » exprime un nombre assez élevé, supérieur à deux ou trois.",
+          "match": "Dans la distinction entre « quelques », « plusieurs » et « certains » devant un nom pluriel, « plusieurs » présente un nombre indéterminé au pluriel, sans souligner qu'il est faible.",
           "g": "indef-quelques-plusieurs"
         },
         {

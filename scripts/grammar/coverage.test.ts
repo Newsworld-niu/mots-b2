@@ -3696,12 +3696,12 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
   const expectedNewCounts: Record<(typeof BATCH_5C)[number], number> = {
     toniques: 64,
     "poss-dem": 54,
-    indefinis: 78,
+    indefinis: 79,
   };
   const expectedRetained: Record<(typeof BATCH_5C)[number], number> = {
     toniques: 133,
     "poss-dem": 124,
-    indefinis: 147,
+    indefinis: 148,
   };
   const expectedRuleCounts: Record<(typeof BATCH_5C)[number], number> = {
     toniques: 15,
@@ -3920,6 +3920,17 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
   assert.ok(d1wh && d1wh.k === "t" && d1wh.a.includes("chacun") && d1wh.a.includes("chacun d'eux") && d1wh.a.includes("chacun d'entre eux"), "1whw3nv accepts chacun and chacun d'(entre) eux");
   const d1xb = pd.drills.find((d) => d.id === "poss-dem:1xbrj16");
   assert.ok(d1xb && d1xb.k === "t" && d1xb.a.includes("cette année-là") && d1xb.a.includes("cette année"), "1xbrj16 accepts cette année-là and cette année");
+  const d1ar = pd.drills.find((d) => d.id === "poss-dem:1arnout");
+  assert.ok(d1ar && d1ar.k === "c" && !d1ar.o.includes("celles des"), "1arnout must not offer celles des as distractor");
+  assert.equal(
+    ind.drills.some((d) => d.s.includes("supérieur à deux ou trois")),
+    false,
+    "indefinis must not contain old numeric-threshold plusieurs answer",
+  );
+  assert.ok(
+    ind.drills.some((d) => d.k === "c" && d.s.slice(...d.b) === "tous deux" && !d.o.includes("tous les deux")),
+    "indefinis must drill tous deux without tous les deux as distractor",
+  );
 
   // 7. Frozen & LT-baseline cleared for batch 5c
   const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
