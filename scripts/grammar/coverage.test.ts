@@ -3694,14 +3694,14 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     indefinis: [44, 17, 14],
   };
   const expectedNewCounts: Record<(typeof BATCH_5C)[number], number> = {
-    toniques: 51,
-    "poss-dem": 44,
-    indefinis: 55,
+    toniques: 64,
+    "poss-dem": 54,
+    indefinis: 78,
   };
   const expectedRetained: Record<(typeof BATCH_5C)[number], number> = {
-    toniques: 120,
-    "poss-dem": 114,
-    indefinis: 124,
+    toniques: 133,
+    "poss-dem": 124,
+    indefinis: 147,
   };
   const expectedRuleCounts: Record<(typeof BATCH_5C)[number], number> = {
     toniques: 15,
@@ -3912,8 +3912,14 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
   assert.ok(d1cb && d1cb.k === "c" && !d1cb.o.includes("ce jour"), "1cb2rar must not offer ce jour as distractor");
   const d16j = pd.drills.find((d) => d.id === "poss-dem:16j8emj");
   assert.ok(d16j && d16j.k === "c" && !d16j.o.includes("cette semaine"), "16j8emj must not offer cette semaine as distractor");
-  const d8co = pd.drills.find((d) => d.id === "poss-dem:8co17o");
-  assert.ok(d8co && d8co.k === "f" && d8co.r.includes("Ça") && d8co.r.includes("Cela"), "8co17o accepts Ça and Cela");
+  const d1dv = pd.drills.find((d) => d.id === "poss-dem:1dv0q0k");
+  assert.ok(d1dv && d1dv.k === "f" && d1dv.r.includes("Ça") && d1dv.r.includes("Cela"), "1dv0q0k accepts Ça and Cela");
+  const d174 = ton.drills.find((d) => d.id === "toniques:174k2mn");
+  assert.ok(d174 && d174.k === "f" && d174.r.includes("soi") && d174.r.includes("soi-même"), "174k2mn accepts soi and soi-même");
+  const d1wh = ind.drills.find((d) => d.id === "indefinis:1whw3nv");
+  assert.ok(d1wh && d1wh.k === "t" && d1wh.a.includes("chacun") && d1wh.a.includes("chacun d'eux") && d1wh.a.includes("chacun d'entre eux"), "1whw3nv accepts chacun and chacun d'(entre) eux");
+  const d1xb = pd.drills.find((d) => d.id === "poss-dem:1xbrj16");
+  assert.ok(d1xb && d1xb.k === "t" && d1xb.a.includes("cette année-là") && d1xb.a.includes("cette année"), "1xbrj16 accepts cette année-là and cette année");
 
   // 7. Frozen & LT-baseline cleared for batch 5c
   const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];

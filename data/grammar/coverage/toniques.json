@@ -332,8 +332,7 @@
       "cue": "介词（avec、chez、pour、sans",
       "examples": [
         "Tu viens au cinéma avec {c:nous} ?",
-        "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
-        "Je dîne chez {c:eux} ce soir."
+        "Ce cadeau est pour {c:lui} et {c:moi}, pas pour {c:elle}."
       ],
       "drills": [
         {
@@ -353,6 +352,9 @@
         },
         {
           "s": "Ils sont partis sans moi."
+        },
+        {
+          "s": "Paul organise le pique-nique avec toi et moi samedi midi."
         }
       ],
       "refs": [
@@ -382,8 +384,7 @@
       "claim": "介词后误用主语代词（avec je、pour il、avec ils、Ce cadeau est pour il.）是错误的。",
       "cue": "不能放在介词后",
       "examples": [
-        "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
-        "Je dîne chez {c:eux} ce soir."
+        "Ce cadeau est pour {c:lui} et {c:moi}, pas pour {c:elle}."
       ],
       "wrong": [
         "avec je",
@@ -422,7 +423,7 @@
       "claim": "parler de 等带 de 的动词接具体个体的人时，在动词后用 de + 重读代词。",
       "cue": "parler de 等带 de 的动词",
       "examples": [
-        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+        "Paul parle souvent {p:de} {c:lui} ; il {c:lui} reste fidèle, mais elle reste fidèle {p:à} {c:elle-même}."
       ],
       "drills": [
         {
@@ -462,7 +463,7 @@
       "claim": "指具体确定的人时，规范表达推荐用 de + 重读代词（口语中亦常见 en 回指，不作硬错）。",
       "cue": "规范表达推荐用 de + 重读代词",
       "examples": [
-        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+        "Paul parle souvent {p:de} {c:lui} ; il {c:lui} reste fidèle, mais elle reste fidèle {p:à} {c:elle-même}."
       ],
       "drills": [
         {
@@ -489,7 +490,7 @@
       "claim": "双宾语代词禁用组合不能并排前置，须保留直接宾语代词并将间接宾语改写为动词后的 à + 重读代词。",
       "cue": "双宾语代词禁用组合改写",
       "examples": [
-        "Il m'a présenté {p:à} {c:elle}, puis nous nous sommes adressés {p:à} {c:eux}."
+        "Il m'a présenté {p:à} {c:elle} ; nous nous adressons {p:à} {c:eux}, mais nous nous méfions {p:de} {c:lui}."
       ],
       "drills": [
         {
@@ -530,11 +531,14 @@
       "claim": "代词式动词接 à / de + 人时（如 se méfier de、s'adresser à），不与 lui / leur 并排，须在动词后写介词 + 重读代词。",
       "cue": "代词式动词接 à / de + 人",
       "examples": [
-        "Il m'a présenté {p:à} {c:elle}, puis nous nous sommes adressés {p:à} {c:eux}."
+        "Il m'a présenté {p:à} {c:elle} ; nous nous adressons {p:à} {c:eux}, mais nous nous méfions {p:de} {c:lui}."
       ],
       "drills": [
         {
           "s": "Cet interlocuteur a déjà trahi ses promesses : nos partenaires se méfient beaucoup de lui."
+        },
+        {
+          "s": "Ces conseillers connaissent le dossier : pour toute question, les candidats s'adressent à eux."
         }
       ],
       "refs": [
@@ -572,17 +576,21 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ton-after-prep",
-      "claim": "形容词带介词 de / à 接人时（fier de、fidèle à），在介词后用重读代词。",
-      "cue": "形容词带 à / de + 人",
+      "claim": "形容词带 de 接人时（fier de）用 de + 重读代词；带 à 接人时（fidèle à）常规前置间宾代词 lui / leur，仅在强调、对比、并列或搭配 -même 时用 à + 重读代词。",
+      "cue": "形容词带 de 接人",
       "examples": [
-        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+        "Paul parle souvent {p:de} {c:lui} ; il {c:lui} reste fidèle, mais elle reste fidèle {p:à} {c:elle-même}.",
+        "Marc a félicité Paul : il est fier {p:de} {c:lui}, mais Paul est surtout fier {p:de} {c:lui-même}."
       ],
       "drills": [
         {
           "s": "Sophie a remporté le premier prix : ses parents sont très fiers d'elle."
         },
         {
-          "s": "Malgré les critiques, cette journaliste reste fidèle à eux, ses anciens collègues."
+          "s": "Malgré les pressions, cette musicienne reste fidèle à elle-même et à ses convictions."
+        },
+        {
+          "s": "L'artisan travaille avec sérieux : ses anciens clients lui restent fidèles depuis vingt ans."
         }
       ],
       "refs": [
@@ -605,11 +613,11 @@
       "claim": "fier de lui 在语境可能指向主语或第三者时，更自然地补充上下文或改用 lui-même 消歧。",
       "cue": "fier de lui 出现指向主语或第三者的歧义",
       "examples": [
-        "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}."
+        "Marc a félicité Paul : il est fier {p:de} {c:lui}, mais Paul est surtout fier {p:de} {c:lui-même}."
       ],
       "drills": [
         {
-          "s": "Pour éviter toute ambiguïté après avoir félicité son frère, Marc précise que son frère est fier de lui-même."
+          "s": "Marc a félicité son frère Paul, mais il précise que Paul est surtout fier de lui-même."
         }
       ],
       "refs": [
@@ -632,7 +640,7 @@
       "claim": "entre 与 d'entre 后接复数人称代词时，用重读代词（entre eux、d'entre eux）。",
       "cue": "entre、d'entre、selon、malgré、quant à 等）后面",
       "examples": [
-        "Trois d'entre {c:eux} en ont discuté entre {c:eux} avant le vote."
+        "Parmi les jurés, trois d'entre {c:eux} ont discuté de la décision entre {c:eux} avant le vote."
       ],
       "drills": [
         {
@@ -716,7 +724,7 @@
       "claim": "观点与让步介词 selon、malgré 后接重读代词（selon lui、malgré elle），在论述中更自然。",
       "cue": "selon moi、malgré elle 等也更自然",
       "examples": [
-        "Selon {c:moi}, elle a réussi malgré {c:eux}."
+        "Face aux opposants, selon {c:moi}, Clara a réussi malgré {c:eux}."
       ],
       "drills": [
         {
@@ -1005,11 +1013,14 @@
       "claim": "重读代词后接数词或 tous（nous deux、eux tous）限定人数与全体，表达更自然具体。",
       "cue": "加限定成分 moi seul / lui seul、nous deux",
       "examples": [
-        "Nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel."
+        "Mes amis logent au centre-ville : nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel."
       ],
       "drills": [
         {
           "s": "Nos amis ont choisi le train, mais nous deux, nous partons à vélo dès demain."
+        },
+        {
+          "s": "Mes cousins ont un programme chargé : eux tous partent visiter la citadelle dès huit heures."
         }
       ],
       "refs": [
@@ -1093,11 +1104,17 @@
       "claim": "c'est 变化时态或否定时（c'était、ce sera、ce n'est pas）后同样接重读代词。",
       "cue": "其他时态、否定形式",
       "examples": [
-        "Ce n'était pas Paul au téléphone, c'était {c:moi}, et demain ce sera {c:toi}."
+        "Non, ce n'est pas {c:lui} qui a appelé hier : c'était {c:moi}, et demain ce sera {c:toi}."
       ],
       "drills": [
         {
           "s": "Ne cherche pas ailleurs : ce n'était pas Paul au téléphone, c'était moi."
+        },
+        {
+          "s": "Non, tu confonds avec Paul : ce n'est pas lui sur cette photo."
+        },
+        {
+          "s": "Aujourd'hui j'ai ouvert le débat ; demain matin, ce sera toi qui accueilleras les invités."
         }
       ],
       "refs": [
@@ -1212,7 +1229,8 @@
       "cue": "comme、sauf、ni … ni 以及 ne … que",
       "examples": [
         "Tout le monde est venu sauf {c:lui}, et personne ne chante comme {c:elle}.",
-        "Dans la foule, je {k:n'}ai reconnu {k:que} {c:toi}, ni {c:lui} ni {c:elle} n'étaient là."
+        "Dans la foule, je {k:n'}ai reconnu {k:que} {c:toi}, ni {c:lui} ni {c:elle} n'étaient là.",
+        "Le directeur a convoqué Paul et {c:moi} après la réunion."
       ],
       "drills": [
         {
@@ -1220,6 +1238,12 @@
         },
         {
           "s": "Dans cette grande salle pleine d'invités, je n'ai reconnu que toi."
+        },
+        {
+          "s": "Claire a beaucoup de talent : personne dans l'atelier ne peint comme elle."
+        },
+        {
+          "s": "Dans la salle vide, je n'ai vu ni lui ni elle après le spectacle."
         }
       ],
       "refs": [
@@ -1465,14 +1489,18 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "ton-penser-a",
-      "claim": "téléphoner à、parler à、répondre à 等常规间宾动词接人仍前置 lui / leur，与 penser à 类区分。",
+      "claim": "parler à、téléphoner à 等常规间宾动词接人仍前置 lui / leur，与 penser à 类区分。",
       "cue": "常规间接宾语动词接人时仍前置 lui / leur",
       "examples": [
-        "Nadia attend ma réponse : je {c:lui} téléphone dès midi."
+        "Nadia attend ma réponse : je {c:lui} téléphone dès midi.",
+        "Mes collègues attendent mon avis : je {c:leur} parle ce matin et je {c:leur} réponds par écrit."
       ],
       "drills": [
         {
           "s": "Nadia attend notre confirmation : je vais lui téléphoner dès midi."
+        },
+        {
+          "s": "Tes parents attendent un appel : tu peux leur parler ce soir et leur répondre demain."
         }
       ],
       "refs": [
@@ -1632,7 +1660,7 @@
       ],
       "drills": [
         {
-          "s": "Pour préparer cette exposition, Claire et moi, nous avons trié toutes les archives."
+          "s": "Pour respecter la règle de politesse en français lors de cette présentation, on dit : « Claire et moi, nous avons trié toutes les archives. »"
         }
       ],
       "refs": [
@@ -1704,7 +1732,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "ton-soi-generic",
-      "claim": "泛指不定式结构误用具体第三人称 lui-même（Il faut avoir confiance en lui-même.）是错误的，须用 soi。",
+      "claim": "泛指不定式结构误用具体第三人称 lui-même（Il faut avoir confiance en lui-même.）是错误的，须用 soi 或 soi-même。",
       "cue": "没有具体指某人时，回指自身的重读代词用 soi",
       "examples": [
         "Il faut avoir confiance en {c:soi}."
@@ -1738,7 +1766,8 @@
       "claim": "chacun 回指已确定群体时，偏泛指或避免歧义推荐用 soi，偏指具体个体且语境明晰时也可用 lui / elle。",
       "cue": "当 chacun 回指前文已确定的具体群体时",
       "examples": [
-        "Après la réunion, chacun des candidats est rentré chez {c:soi} ou chez {c:lui}."
+        "Après le concert, chacun des musiciens est rentré chez {c:soi}.",
+        "Dans cette équipe, chacun des joueurs a emporté le trophée chez {c:lui}."
       ],
       "drills": [
         {
@@ -1850,7 +1879,10 @@
       ],
       "drills": [
         {
-          "s": "Ce film était si émouvant que même moi, qui ne pleure jamais au cinéma, j'avais les larmes aux yeux."
+          "s": "Dans cette salle bruyante, personne n'entendait l'orateur, pas même moi, pourtant assis au premier rang."
+        },
+        {
+          "s": "Personne ne m'a aidé : j'ai réparé cette vieille horloge moi-même."
         }
       ],
       "refs": [
@@ -1942,6 +1974,9 @@
       "drills": [
         {
           "s": "Ces cerises sont délicieuses : donne-m'en une poignée, s'il te plaît !"
+        },
+        {
+          "s": "Il se fait tard et la porte va fermer : va-t'en tout de suite !"
         }
       ],
       "refs": [
@@ -1969,6 +2004,9 @@
       "drills": [
         {
           "s": "À l'oral familier, dans « — Tu prends un dessert ? — Moi pas. », la réplique « Moi pas » équivaut à Pas moi."
+        },
+        {
+          "s": "À l'oral familier, dans « — Tu veux encore du café ? — Moi non, merci. », la réplique « Moi non » équivaut à Pas moi."
         }
       ],
       "refs": [
@@ -2015,14 +2053,17 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "ton-literary-spoken-uses",
-      "claim": "第一、二人称重读代词带 seul / même 限定时在正式语体中可直接作动词主语（Moi seul sais），读到能认。",
+      "claim": "第一、二人称重读代词带 seul / même 限定时在正式语体中可直接作动词主语（Moi seul sais、Toi-même sais），读到能认。",
       "cue": "第一、二人称重读代词带 seul / même 限定时",
       "examples": [
-        "{c:Moi} seul sais où se trouve la clé, et {c:nous} autres, nous gardons le secret."
+        "{c:Moi} seul sais où se trouve la clé, et {c:toi}-même reconnais la prudence de ce choix."
       ],
       "drills": [
         {
           "s": "Dans un registre soutenu : « Moi seul connais l'emplacement exact de ce manuscrit. »"
+        },
+        {
+          "s": "Dans un registre soutenu, dans « Toi-même sais combien ce travail demande de soin », le groupe « Toi-même » remplit la fonction de sujet direct du verbe."
         }
       ],
       "refs": [
@@ -2042,14 +2083,17 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ton-literary-spoken-uses",
-      "claim": "nous autres / vous autres 表示特定群体「我们这些人」，读到能认。",
+      "claim": "nous autres / vous autres 表示特定群体「我们这些人 / 你们这些人」，读到能认。",
       "cue": "表示特定圈子「我们这些人」",
       "examples": [
-        "{c:Moi} seul sais où se trouve la clé, et {c:nous} autres, nous gardons le secret."
+        "{c:Nous} autres, les habitants du quartier, tenons à ce parc ; et {c:vous} autres, qu'en pensez-vous ?"
       ],
       "drills": [
         {
           "s": "Dans « Nous autres, les habitants du quartier, nous tenons à ce parc », « Nous autres » sert à délimiter un groupe."
+        },
+        {
+          "s": "Dans « Vous autres, les musiciens, vous entendez chaque nuance », « Vous autres » sert à délimiter un groupe."
         }
       ],
       "refs": [
@@ -2127,7 +2171,7 @@
       "cue": "固定书面短语与名词化表达里",
       "examples": [
         "Cette proposition n'est pas mauvaise en {c:soi}, et cela va de {c:soi} qu'il faut la discuter.",
-        "Après des années d'hôtel, elle apprécie son chez-{c:soi}, où les idées viennent de {c:soi}-même."
+        "Après des années d'hôtel, elle apprécie son chez-{c:soi}, et en général il est utile d'agir de {c:soi}-même."
       ],
       "drills": [
         {
@@ -2137,7 +2181,7 @@
           "s": "Dans « Vous êtes invité à la cérémonie, cela va de soi », l'expression « cela va de soi » signifie c'est évident."
         },
         {
-          "s": "Après deux ans de colocation, Nadia rêve enfin d'avoir un vrai chez-soi où tout fonctionne de soi-même."
+          "s": "Après des années d'hôtel, il est précieux d'avoir un vrai chez-soi et d'apprendre à agir de soi-même."
         }
       ],
       "refs": [

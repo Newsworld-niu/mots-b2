@@ -499,11 +499,11 @@
       "claim": "son / sa / ses 出现男女拥有者歧义时，更自然地借助上下文或 à lui / à elle 消歧。",
       "cue": "当 son / sa / ses 出现男女拥有者歧义时",
       "examples": [
-        "Claire parle à Paul de {a:sa} voiture à lui."
+        "Devant la maison de Claire et Paul, on admire {a:sa} voiture à lui."
       ],
       "drills": [
         {
-          "s": "Paul montre une photo à Claire : pour préciser de qui il s'agit, il dit « c'est sa voiture à lui »."
+          "s": "En voyant Paul et Claire devant le garage, le voisin précise : « C'est sa voiture à lui. »"
         }
       ],
       "refs": [
@@ -822,6 +822,9 @@
       "drills": [
         {
           "s": "Regarde ces tableaux accrochés au mur : leurs couleurs sont éclatantes."
+        },
+        {
+          "s": "Avant la réunion, Paul relit attentivement ses propres notes de travail."
         }
       ],
       "refs": [
@@ -871,7 +874,7 @@
       "claim": "指示代词 celui / celle / ceux / celles 替代具体名词并配合性数，常见构式后接 de + 名词、关系从句或 -ci / -là。",
       "cue": "常见构式里不作裸代词单用",
       "examples": [
-        "Ma voiture est en panne, je prends {c:celle} de mon frère et {c:celui} {p:du} voisin reste au garage.",
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
         "Ces chaussures sont jolies, mais {c:celles} que j'ai vues hier étaient moins chères."
       ],
       "drills": [
@@ -904,9 +907,9 @@
       "strength": "must",
       "rule": "dem-pron-celui",
       "claim": "指示代词不带任何补足成分直接作裸主语或裸宾语（Ta voiture est rouge, celle est bleue.）是错误的。",
-      "cue": "指示代词后面要接 -ci / -là、de + 名词或关系从句",
+      "cue": "指示代词通常需带补足成分",
       "examples": [
-        "Ma voiture est en panne, je prends {c:celle} de mon frère et {c:celui} {p:du} voisin reste au garage."
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne."
       ],
       "wrong": [
         "Ta voiture est rouge, celle est bleue."
@@ -936,11 +939,15 @@
       "claim": "celui / celle / ceux / celles 后接 de + 定冠词时照常缩合（celui du、celle des）。",
       "cue": "遇定冠词照常缩合",
       "examples": [
-        "Ma voiture est en panne, je prends {c:celle} de mon frère et {c:celui} {p:du} voisin reste au garage."
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
+        "Nos jardins sont petits, mais {c:ceux} {p:des} voisins sont fleuris ; notre terrasse ressemble à {c:celle} {p:des} propriétaires."
       ],
       "drills": [
         {
           "s": "Mon chien est très calme, mais celui du voisin aboie toute la nuit."
+        },
+        {
+          "s": "Nos équipes travaillent différemment : notre organisation est plus souple que celle des autres équipes."
         }
       ],
       "refs": [
@@ -1164,11 +1171,14 @@
       "claim": "区分带冠词、复数加 -s 的主有代词 le leur / les leurs 与动词前双宾语代词 le leur（leur 不加 s）。",
       "cue": "须与动词前的双宾语代词 le leur",
       "examples": [
-        "Ce dossier n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier."
+        "Mes collègues cherchent ce dossier : il n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier."
       ],
       "drills": [
         {
           "s": "Notre jardin est petit, mais nos voisins adorent le leur."
+        },
+        {
+          "s": "Nos voisins attendaient ce dossier : je le leur ai remis dès huit heures."
         },
         {
           "s": "Notre voiture est plus petite que leur voiture."
@@ -1355,10 +1365,11 @@
       "kind": "condition",
       "strength": "must",
       "rule": "poss-body-def",
-      "claim": "借助间接宾语代词标明身体归属时（Il lui tient la main），身体部位同样用定冠词。",
-      "cue": "或间接宾语代词说清时用定冠词",
+      "claim": "借助间接宾语代词标明身体归属时（Il lui tient la main），身体部位同样用定冠词；身体部位作主语但句中有 me / lui 等间接代词标明归属时（La tête me tourne），也可用定冠词。",
+      "cue": "句中有 me / lui 等间接代词标明归属，也可用定冠词",
       "examples": [
-        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus."
+        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
+        "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà."
       ],
       "drills": [
         {
@@ -1382,17 +1393,21 @@
       "kind": "exception",
       "strength": "must",
       "rule": "poss-body-def",
-      "claim": "avoir 描述外貌或状态（avoir les yeux bleus）及带左右等分类性修饰（la main droite）时仍用定冠词；单处未特指受伤亦可用不定冠词。",
-      "cue": "带左右等分类性修饰",
+      "claim": "avoir 描述外貌或状态时常规用定冠词（avoir les yeux bleus，不定冠词 des yeux verts 也可见）；带左右等分类性修饰（la main droite）时仍用定冠词；单处未特指受伤亦可用不定冠词（avoir un doigt cassé）。",
+      "cue": "用 avoir 描述外貌与状态时常规用定冠词",
       "examples": [
-        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus."
+        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
+        "En tombant à vélo, Paul a {a:un} doigt cassé."
       ],
       "drills": [
         {
-          "s": "Ma nièce ressemble beaucoup à sa grand-mère : elle a les yeux verts et les cheveux bouclés."
+          "s": "Sur le passeport, on note qu'elle a les yeux verts et les cheveux bouclés."
         },
         {
           "s": "Pour prêter serment devant le juge, le témoin lève sa main droite."
+        },
+        {
+          "s": "En tombant sur le verglas, le cycliste s'est blessé et il a un doigt cassé."
         }
       ],
       "refs": [
@@ -1414,15 +1429,18 @@
       "kind": "boundary",
       "strength": "preferred",
       "rule": "poss-body-def",
-      "claim": "身体部位作句子主语、脱离归属标记特指强调，或非 avoir 外貌构式且带描绘性修饰时，用主有形容词更自然。",
-      "cue": "身体部位作句子主语",
+      "claim": "身体部位作句子主语且句中无间接代词标明归属时（Ses mains tremblent）、脱离归属标记特指强调，或非 avoir 外貌构式且带描绘性修饰时（Il montre sa main blessée），用主有形容词更自然；句中有 me / lui 等间接代词标明归属时也可用定冠词。",
+      "cue": "身体部位作句子主语且句中无间接代词标明归属时",
       "examples": [
         "Il montre {a:sa} main blessée au médecin.",
-        "{a:Ma} tête me fait encore mal ce matin."
+        "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà."
       ],
       "drills": [
         {
-          "s": "Après cette longue journée de travail, ma tête me fait vraiment mal."
+          "s": "Avant de monter sur scène, la violoniste respire lentement : ses mains tremblent encore un peu."
+        },
+        {
+          "s": "En entrant aux urgences, le menuisier montre sa main blessée au médecin."
         }
       ],
       "refs": [
@@ -1595,6 +1613,9 @@
       "drills": [
         {
           "s": "Je vis à Bordeaux maintenant, donc en ce moment je cherche un appartement près du tramway."
+        },
+        {
+          "s": "En 2018, j'habitais encore à Lyon : à ce moment-là, je préparais mon mémoire de master."
         }
       ],
       "refs": [
@@ -1706,7 +1727,7 @@
       ],
       "drills": [
         {
-          "s": "Tu veux essayer cette nouvelle recette ? Ce marche presque à chaque fois !"
+          "s": "Tu as essayé de redémarrer ? Ce marche presque à chaque fois !"
         }
       ],
       "refs": [
@@ -1789,6 +1810,9 @@
       "drills": [
         {
           "s": "Dans l'échange « Ça y est, j'ai trouvé mes clés ! », l'expression « Ça y est » signifie c'est fait."
+        },
+        {
+          "s": "Dans l'échange « Tu veux changer la place du canapé ? — Non, laisse-le comme ça », l'expression « comme ça » signifie de cette manière, tel quel."
         }
       ],
       "refs": [
@@ -1918,7 +1942,7 @@
       "claim": "书面语前后项指代中 celui-ci 与 ce dernier 指后者、celui-là 指前者，读到能认。",
       "cue": "指后提到的「后者」",
       "examples": [
-        "Paul et Marc sont venus ; {c:celui-ci} était fatigué, mais {c:ce dernier} a tout expliqué.",
+        "Paul et Marc sont venus ; {c:celui-là} est parti tôt, tandis que {c:celui-ci} est resté. En fin de séance, {c:ce dernier} a tout expliqué.",
         "J'ai lu le roman et vu le film : {c:celui-ci} m'a déçu, {c:celui-là} m'a ému."
       ],
       "drills": [
@@ -1951,11 +1975,14 @@
       "claim": "书面与报刊中 celui / celle 后直接接分词、形容词或非 de 介词短语，读到能认，不作错项。",
       "cue": "后可直接接分词、形容词或非 de 介词短语",
       "examples": [
-        "Parmi ces lettres, {c:celle} écrite en 1920 et {c:ceux} présents dans la salle ont été cités."
+        "Parmi ces lettres, {c:celle} écrite en 1920 et {c:celle} sans signature intriguent les chercheurs ; parmi les invités, {c:ceux} présents dans la salle applaudissent."
       ],
       "drills": [
         {
           "s": "Dans un article de presse : « Parmi ces archives, celle publiée en 1936 a été numérisée en priorité. »"
+        },
+        {
+          "s": "Dans un communiqué officiel : « Parmi les candidats, ceux présents en salle et celui sans dossier ont signé », ces tournures sans « qui » sont admises dans la presse et les textes soutenus."
         }
       ],
       "refs": [
@@ -1979,11 +2006,14 @@
       "claim": "固定书面与公文指示短语 sur ce、ce faisant、ledit / ladite，读到能认。",
       "cue": "固定书面或公文短语",
       "examples": [
-        "Sur {c:ce}, le maire a signé ledit contrat ; {c:ce} faisant, il a clos le débat."
+        "Sur {c:ce}, le maire a signé ledit contrat ainsi que ladite convention ; {c:ce} faisant, il a clos le débat."
       ],
       "drills": [
         {
           "s": "Dans « Sur ce, la présidente a levé la séance ; ce faisant, elle a clos le débat », « ce faisant » signifie en faisant cela."
+        },
+        {
+          "s": "Dans un acte notarié : « Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause », les termes « ledit / ladite » signifient mentionné(e) précédemment."
         }
       ],
       "refs": [
@@ -2006,7 +2036,8 @@
       "claim": "chacun 作复数主语同位语时（Ils ont chacun son / leur avis），后接 son 或 leur 均合法，读到能认。",
       "cue": "chacun 作复数主语同位语时",
       "examples": [
-        "Les candidats ont chacun présenté {a:son} projet ou {a:leur} dossier."
+        "Les candidats ont chacun présenté {a:son} projet devant le jury.",
+        "Les membres du jury ont chacun rédigé {a:leur} rapport séparé."
       ],
       "drills": [
         {
@@ -2066,6 +2097,9 @@
       "drills": [
         {
           "s": "Dans « Pour que l'association avance, chacun doit y mettre du sien », « y mettre du sien » signifie faire un effort personnel."
+        },
+        {
+          "s": "Dans « Après trois ans à l'étranger, je suis heureux de retrouver les miens pour les fêtes », l'expression « les miens » désigne ma famille et mes proches."
         }
       ],
       "refs": [

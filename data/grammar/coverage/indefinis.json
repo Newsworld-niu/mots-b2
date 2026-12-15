@@ -401,12 +401,16 @@
       "claim": "tout 置于限定词前随名词取四形（tout le / toute la / tous les / toutes les），tous les + 基数词 + 复数时间名词表固定周期。",
       "cue": "随名词性数取四形",
       "examples": [
+        "{a:Tout} le monde apprécie ce calme, et il a lu {a:tout} ce roman en un week-end.",
         "{a:Toute} la famille s'est réunie pour Noël.",
         "Pendant la canicule, nous fermons {a:toutes} les fenêtres dès le matin.",
         "Le pain est cuit au feu de bois {a:tous} les matins.",
         "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble."
       ],
       "drills": [
+        {
+          "s": "Pendant les vacances, Nadia a lu tout le roman en deux jours."
+        },
         {
           "s": "Toute la famille s'est réunie pour Noël."
         },
@@ -439,7 +443,7 @@
       "strength": "preferred",
       "rule": "indef-tout-adj",
       "claim": "书面语表达「两人一起」推荐用 tous deux / toutes deux（口语常见 tous les deux，均合法）。",
-      "cue": "书面语表示「两人 / 三人一起」推荐用",
+      "cue": "书面语表示「两人一起」推荐用",
       "examples": [
         "Le bus passe {a:tous} les deux jours et les deux amies voyagent {c:toutes} deux ensemble."
       ],
@@ -565,14 +569,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "indef-tout-pron",
-      "claim": "tout ce qui（主语）/ tout ce que（宾语）表示「一切……的事物」，动词随单数 ce 变位。",
-      "cue": "表示「一切……的事物」，动词随单数 ce 变位",
+      "claim": "tout ce qui（主语）/ tout ce que（宾语）表示「一切……的事物」，整组作主句主语时主句动词用第三人称单数，tout ce que 的从句动词随从句主语变位。",
+      "cue": "整组作主句主语时主句动词用第三人称单数",
       "examples": [
-        "{c:Tout ce qui} brille n'est pas or, et je note {c:tout ce que} tu dis."
+        "{c:Tout ce qui} brille n'est pas or, et {c:tout ce que} vous dites est noté."
       ],
       "drills": [
         {
           "s": "Ne t'inquiète pas : tout ce qui figure sur cette liste est déjà prêt."
+        },
+        {
+          "s": "Rassure-toi : tout ce que vous avez proposé pendant la réunion est déjà noté."
         }
       ],
       "refs": [
@@ -716,6 +723,9 @@
         },
         {
           "s": "J'ai relu ces vingt propositions : seules quelques-unes méritent un vote immédiat, tandis que plusieurs demandent encore un examen."
+        },
+        {
+          "s": "Dans « Ce projet a pris plusieurs mois, et non seulement quelques jours », « plusieurs » exprime un nombre assez élevé, supérieur à deux ou trois."
         }
       ],
       "refs": [
@@ -740,7 +750,7 @@
       "cue": "数量代词作直接宾语时，动词前配合代词",
       "examples": [
         "J'ai relu ses lettres et j'{c:en} ai gardé {c:quelques-unes} dans un tiroir.",
-        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+        "Nous avons visité {a:plusieurs} villes médiévales ; parmi les guides locaux, nous connaissions déjà {c:plusieurs} d'entre eux."
       ],
       "drills": [
         {
@@ -784,7 +794,7 @@
       "claim": "plusieurs 阴阳同形、直接接无限定复数名词时阻断 de / des（接限定群体才用 de / d'entre）。",
       "cue": "直接接无限定复数名词时不加 de 或 des",
       "examples": [
-        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+        "Nous avons visité {a:plusieurs} villes médiévales ; parmi les guides locaux, nous connaissions déjà {c:plusieurs} d'entre eux."
       ],
       "drills": [
         {
@@ -814,7 +824,7 @@
       "claim": "plusieurs 误加阴性词尾或直接加 de 接无限定名词（*plusieures、*plusieurs de guides、J'ai plusieurs d'amis à Paris.）是错误的。",
       "cue": "plusieurs 是不定形容词，直接接复数名词，不加 de",
       "examples": [
-        "Nous avons visité {a:plusieurs} villes médiévales et rencontré {c:plusieurs} d'entre eux."
+        "Nous avons visité {a:plusieurs} villes médiévales ; parmi les guides locaux, nous connaissions déjà {c:plusieurs} d'entre eux."
       ],
       "wrong": [
         "plusieures",
@@ -1112,11 +1122,18 @@
       "claim": "quelqu'un / quelque chose / personne / rien 作关系从句先行词时，主语位接 qui、直宾位接 que。",
       "cue": "作关系从句先行词时，主语位接",
       "examples": [
-        "Je connais quelqu'un {c:qui} peut t'aider et j'ai quelque chose {p:à} {c:quoi} je pense souvent."
+        "Je connais quelqu'un {c:qui} peut t'aider et j'ai quelque chose {p:à} {c:quoi} je pense souvent.",
+        "Il n'y a {k:rien} {c:que} je regrette, et je ne vois {k:personne} {c:qui} puisse remplacer Claire."
       ],
       "drills": [
         {
           "s": "Je cherche quelqu'un qui sache réparer cette machine à écrire ancienne."
+        },
+        {
+          "s": "Après cette longue enquête, il n'y a rien que la commission ait laissé de côté."
+        },
+        {
+          "s": "Dans tout le service, je ne vois personne qui puisse remplacer Claire demain."
         }
       ],
       "refs": [
@@ -1149,8 +1166,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "indef-quelquun-de-adj",
-      "claim": "quelque chose / rien 作介词后关系从句先行词时，关系代词用中性 quoi（quelque chose à quoi）。",
-      "cue": "作介词后关系先行词时，关系代词用中性",
+      "claim": "quelque chose / rien 作介词后关系从句先行词时，首选并常用中性 quoi（quelque chose à quoi；quelque chose 后也可见阳性 auquel，不作错项）。",
+      "cue": "首选并常用中性关系代词",
       "examples": [
         "Je connais quelqu'un {c:qui} peut t'aider et j'ai quelque chose {p:à} {c:quoi} je pense souvent."
       ],
@@ -1231,7 +1248,10 @@
       ],
       "drills": [
         {
-          "s": "L'enquête a demandé un certain temps, mais son résultat est désormais certain."
+          "s": "Dans cette commune, un certain nombre d'habitants demandent davantage de pistes cyclables."
+        },
+        {
+          "s": "Les résultats officiels sont publiés et vérifiés : cette victoire est désormais un fait certain."
         }
       ],
       "refs": [
@@ -1405,11 +1425,14 @@
       "claim": "对照两项时 l'un et l'autre（两者都，常配复数动词）与 l'un ou l'autre（两者之一）表达更自然。",
       "cue": "表达更自然",
       "examples": [
-        "{c:L'un et l'autre} sont venus pour respecter {c:autrui} et parler d'autre chose."
+        "Paul et Marc sont disponibles : {c:l'un et l'autre} viendront samedi, ou {c:l'un ou l'autre} passera dès vendredi."
       ],
       "drills": [
         {
-          "s": "Paul et Marc avaient tous deux été invités : l'un et l'autre sont venus à la cérémonie."
+          "s": "Paul et Marc sont arrivés ensemble à la cérémonie : l'un et l'autre ont pris la parole."
+        },
+        {
+          "s": "Pour ouvrir ce fichier, tu n'as besoin que d'un seul outil : l'un ou l'autre de ces deux logiciels suffit."
         }
       ],
       "refs": [
@@ -1429,14 +1452,17 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "indef-autre-dautres",
-      "claim": "书面泛指「他人」推荐用无冠词的 autrui（宾语或介词后），日常「别的事情」更自然用 autre chose。",
+      "claim": "书面泛指「他人」推荐用无冠词的 autrui（多用于宾语或介词后，较少作主语但并非不能），日常「别的事情」更自然用 autre chose。",
       "cue": "书面泛指「他人」推荐用",
       "examples": [
-        "{c:L'un et l'autre} sont venus pour respecter {c:autrui} et parler d'autre chose."
+        "Dans la vie publique, on doit respecter {c:autrui} ; maintenant, parlons d'autre chose."
       ],
       "drills": [
         {
           "s": "Dans cet essai philosophique, le respect d'autrui passe avant l'intérêt personnel."
+        },
+        {
+          "s": "Nous avons déjà réglé ce dossier : passons maintenant à autre chose."
         }
       ],
       "refs": [
@@ -1591,6 +1617,9 @@
       "drills": [
         {
           "s": "Ne modifiez rien au texte original : nous publions cette lettre telle quelle."
+        },
+        {
+          "s": "Des écrivains tels que Victor Hugo et Émile Zola ont marqué le XIXe siècle."
         }
       ],
       "refs": [
@@ -1657,11 +1686,15 @@
       "claim": "比较相同对象用 le / la / les même(s) … que（区分重读代词后置 -même(s) 强调本人）。",
       "cue": "比较相同对象用",
       "examples": [
-        "Camille et son frère ont exactement les {a:mêmes} goûts musicaux {k:que} leurs parents."
+        "Camille et son frère ont exactement les {a:mêmes} goûts musicaux {k:que} leurs parents.",
+        "Paul porte le {a:même} manteau {k:que} son frère, et il l'a choisi lui-{a:même}."
       ],
       "drills": [
         {
           "s": "Ma collègue prend tous les matins le même bus que moi pour aller à la gare."
+        },
+        {
+          "s": "Paul a rédigé ce discours lui-même, mais il défend la même thèse que sa collègue."
         }
       ],
       "refs": [
@@ -1729,7 +1762,8 @@
       "cue": "现行常规用法中在阳性单复数形容词前",
       "examples": [
         "Elle est restée {a:toute} seule, mais elle semble {a:tout} heureuse.",
-        "La petite fille était {a:toute} honteuse devant les invités."
+        "La petite fille était {a:toute} honteuse devant les invités.",
+        "Elles sont {a:toutes} surprises de ce résultat, mais restent {a:toutes} honteuses de leur retard."
       ],
       "drills": [
         {
@@ -1740,6 +1774,9 @@
         },
         {
           "s": "Ces jeunes voyageurs se sentent tout seuls dans cette grande gare la nuit."
+        },
+        {
+          "s": "Devant le jury, les deux candidates étaient toutes honteuses d'avoir oublié leurs notes."
         }
       ],
       "refs": [
@@ -1784,7 +1821,10 @@
       ],
       "drills": [
         {
-          "s": "Dans « Ils sont tout contents de leur voyage », le mot « tout » est un adverbe qui signifie tout à fait."
+          "s": "Dans « Ils sont tout contents de leur voyage », le mot « tout » signifie tout à fait."
+        },
+        {
+          "s": "Dans « Ils sont tous contents de leur voyage », le mot « tous » signifie chacun d'entre eux, sans exception."
         }
       ],
       "refs": [
@@ -1812,6 +1852,9 @@
         "Mes amis et moi, {c:on} {v:est} très contents : demain, {c:on} {v:part} ensemble."
       ],
       "drills": [
+        {
+          "s": "Dans la maxime « En hiver, on s'habille chaudement dans cette région », le pronom « on » désigne les gens en général."
+        },
         {
           "s": "Dans « On a sonné à l'interphone pendant que je cuisinais », le pronom « On » correspond à quelqu'un."
         },
@@ -1852,6 +1895,7 @@
       "claim": "on 作主语时动词始终用第三人称单数，泛指时配重读代词 soi；指具体人群时表语形容词可按语义配合（仅作识别，不并入 on-agreement）。",
       "cue": "作主语时变位动词均用第三人称单数",
       "examples": [
+        "Quand {c:on} travaille à distance, {c:on} reste chez {c:soi} et {c:on} organise sa journée.",
         "Mes amis et moi, {c:on} {v:est} très contents : demain, {c:on} {v:part} ensemble."
       ],
       "drills": [
@@ -1860,6 +1904,9 @@
         },
         {
           "s": "Paul et moi, on est très contents d'avoir terminé ce travail avant l'orage."
+        },
+        {
+          "s": "En voyage, quand on traverse une grande gare, on garde son billet près de soi."
         }
       ],
       "refs": [
@@ -1923,15 +1970,15 @@
       "kind": "condition",
       "strength": "must",
       "rule": "indef-neg-position-combos",
-      "claim": "复合时态与不定式中 rien 作宾语在过去分词 / 不定式前（n'ai rien vu、ne rien dire），personne 在后（n'ai vu personne、ne déranger personne）。",
-      "cue": "位置相反",
+      "claim": "复合时态与不定式中 rien 单独作宾语时在过去分词 / 不定式前（n'ai rien vu、ne rien dire；带 de 补语可整组后置），personne 在后（n'ai vu personne、ne déranger personne）。",
+      "cue": "单独作宾语时与 {k:personne} 位置相反",
       "examples": [
         "Je {k:n'}ai {k:rien} entendu et je {k:n'}ai vu {k:personne} dans le couloir.",
         "Il préfère {k:ne} {k:rien} dire et {k:ne} déranger {k:personne}."
       ],
       "drills": [
         {
-          "s": "Hier soir au musée, nous n'avons rien vu d'anormal dans la galerie."
+          "s": "Hier soir au musée, nous n'avons rien vu dans la galerie fermée."
         },
         {
           "s": "Malgré son appel répété, Julie n'a personne trouvé dans l'atelier fermé."
@@ -1962,14 +2009,21 @@
       "cue": "后直接接 aucun / rien / personne 不加 ne",
       "examples": [
         "Elle est partie {p:sans} {k:rien} dire et {p:sans} {k:aucun} regret ; {k:personne} {k:n'}a {k:rien} remarqué.",
-        "{k:Aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire."
+        "Parmi les témoins, {k:aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire.",
+        "— Qu'as-tu trouvé dans le tiroir ? — {k:Rien}."
       ],
       "drills": [
         {
           "s": "Elle a accepté la mission sans aucun doute, et personne n'a rien objecté."
         },
         {
+          "s": "Après la dispute, il est sorti de la salle sans rien dire."
+        },
+        {
           "s": "— Qui est resté après la réunion ? — Personne, et aucun d'entre eux n'a rien à ajouter."
+        },
+        {
+          "s": "— Qu'est-ce que tu as oublié dans le train ? — Rien, j'ai toutes mes affaires."
         }
       ],
       "refs": [
@@ -1995,11 +2049,18 @@
       "claim": "rien / quelque chose / personne + à + 不定式（rien à faire、rien à ajouter）结构紧凑，更自然地替代冗长从句。",
       "cue": "更自然地替代冗长从句",
       "examples": [
-        "{k:Aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire."
+        "Parmi les témoins, {k:aucun} d'entre eux n'a répondu. — Qui est là ? — {k:Personne} ; il n'y a {k:rien} {p:à} faire.",
+        "Tu veux quelque chose {p:à} boire ? Dans ce bureau, je n'ai personne {p:à} convaincre."
       ],
       "drills": [
         {
           "s": "Pendant ce dimanche pluvieux, je n'ai rien à faire avant le dîner."
+        },
+        {
+          "s": "Après cette longue marche au soleil, veux-tu quelque chose à boire ?"
+        },
+        {
+          "s": "Tout le monde est déjà au courant de l'horaire : je n'ai personne à prévenir ce soir."
         }
       ],
       "refs": [
@@ -2095,7 +2156,10 @@
       ],
       "drills": [
         {
-          "s": "Dans « C'est une tout autre histoire », le mot « tout » est un adverbe invariable qui signifie complètement."
+          "s": "Dans « C'est une tout autre histoire », le mot « tout » signifie complètement."
+        },
+        {
+          "s": "Dans « Toute autre solution reste envisageable si ce plan échoue », l'expression « Toute autre » signifie n'importe quelle autre."
         }
       ],
       "refs": [
@@ -2244,6 +2308,9 @@
         },
         {
           "s": "Dans « Les quelques témoins gardaient encore quelque espoir », « quelque espoir » signifie un peu d'espoir."
+        },
+        {
+          "s": "Dans « Les quelques témoins encore présents ont signé le registre », l'expression « Les quelques témoins » désigne le petit nombre de témoins présents."
         }
       ],
       "refs": [
@@ -2278,17 +2345,27 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "indef-literary-variants",
-      "claim": "书面否定词 nul / pas un / d'aucuns 与泛指关系代词 quiconque / qui que ce soit，读到能认。",
-      "cue": "书面否定词",
+      "claim": "书面否定代词 nul / pas un、书面肯定代词 d'aucuns（有些人）与泛指代词 quiconque / qui que ce soit，读到能认。",
+      "cue": "书面否定代词",
       "examples": [
-        "{k:Nul} n'est censé ignorer la loi, et {c:quiconque} entre ici ou {c:qui que ce soit} doit la respecter ; {k:pas un} ne proteste, même si {c:d'aucuns} s'en étonnent."
+        "{k:Nul} n'est censé ignorer la loi, et {k:pas un} ne proteste, même si {c:d'aucuns} s'en étonnent.",
+        "{c:Quiconque} entre ici doit respecter le règlement, sans exception pour {c:qui que ce soit}."
       ],
       "drills": [
         {
           "s": "Dans la maxime juridique « Nul n'est censé ignorer la loi », le pronom littéraire « Nul » équivaut à Personne."
         },
         {
+          "s": "Dans « Pas un n'a osé interrompre l'orateur pendant son discours », l'expression littéraire « Pas un » équivaut à Personne."
+        },
+        {
+          "s": "Dans « D'aucuns estiment que cette réforme arrive trop tard », le pronom littéraire affirmatif « D'aucuns » signifie certaines personnes."
+        },
+        {
           "s": "Dans « Quiconque franchit cette ligne doit présenter son badge », le pronom « Quiconque » signifie toute personne qui."
+        },
+        {
+          "s": "Dans « Ce règlement s'applique sans exception à qui que ce soit », la locution « qui que ce soit » signifie n'importe quelle personne."
         }
       ],
       "refs": [

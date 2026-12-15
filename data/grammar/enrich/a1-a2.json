@@ -6462,7 +6462,7 @@
       "motto": "主有性数跟物走；元音前阴单 mon 阳单 cet；celui 常接 de/qui/-ci",
       "decide": [
         "修饰后面的名词，还是代替整个名词短语？ → 修饰名词用形容词（mon / ce，不与冠词或指示词并用）；代替名词用代词（le mien / celui）",
-        "身体部位归属由主语、代动词或间宾代词明示，或是 avoir 描述外貌 / 状态（avoir les yeux bleus）、左右分类修饰（la main droite）与姿态状语（les mains dans les poches）？ → 用定冠词；身体部位作主语、特指强调或其他带描绘性修饰时用主有形容词更自然",
+        "身体部位归属由主语、代动词或间宾代词明示（含作主语但句中有 me / lui 等间接代词标明归属时：La tête me fait mal），或是 avoir 描述外貌 / 状态（avoir les yeux bleus，不定冠词 des yeux verts 也可见）、左右分类修饰（la main droite）与姿态状语（les mains dans les poches）？ → 常用定冠词；身体部位作主语且句中无间接代词、特指强调或其他带描绘性修饰时用主有形容词更自然",
         "主有形容词：按拥有者定人称（泛指 on / 主语 chacun → son / sa / ses，on = 我们 → notre / nos），按被拥有物定性数；阴单紧邻元音或哑音 h 开头词 → mon / ton / son，嘘音 h 或 onze / huit 阻断换形；leur 接单数不加 s（分配义单复均可见）",
         "主有代词：按所指名词性数选 le / la / les + mien / tien / sien / nôtre / vôtre / leur（nôtre / vôtre 带长音符），注意区分双宾语代词 le leur；遇 à / de 时 le / les 缩合（au mien、des leurs），la 不缩合",
         "指示形容词：复数 ces（区分 ses / c'est），阴单 cette，阳单看紧邻词选 ce / cet；表过去或将来某时段常加 -là（ce jour-là），回指清晰时省略 -là 也可成立；en ce moment 表眼下，à ce moment-là 表那时",
@@ -6523,9 +6523,9 @@
               "un de mes amis 表「我的一个……」；并列名词重复 mon / ma"
             ],
             [
-              "Claire parle à Paul de {a:sa} voiture à lui.",
-              "克莱尔在和保罗谈他那辆车。",
-              "出现 son / sa 歧义时，用上下文或 à lui 消歧更自然"
+              "Devant la maison de Claire et Paul, on admire {a:sa} voiture à lui.",
+              "在克莱尔和保罗家门前，人们赞叹着他（保罗）的那辆车。",
+              "第三方视角中出现 son / sa 男女歧义时，用 à lui 消歧更自然"
             ]
           ]
         },
@@ -6645,9 +6645,14 @@
           ],
           "ex": [
             [
-              "Ma voiture est en panne, je prends {c:celle} de mon frère et {c:celui} {p:du} voisin reste au garage.",
-              "我的车坏了，我开我哥哥的，邻居那辆车停在车库里。",
-              "celle de + 名词；de + le 缩合为 celui du"
+              "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
+              "我的车坏了，我开我哥哥的车；我的自行车坏了，但邻居的那辆还能骑。",
+              "celle de 回指阴性 voiture；celui du 回指阳性 vélo 且 de + le 缩合为 du"
+            ],
+            [
+              "Nos jardins sont petits, mais {c:ceux} {p:des} voisins sont fleuris ; notre terrasse ressemble à {c:celle} {p:des} propriétaires.",
+              "我们的花园很小，但邻居们的花园花木繁茂；我们的露台像房东家的那座。",
+              "ceux des 回指阳性复数 jardins；celle des 回指阴性单数 terrasse，de + les 缩合为 des"
             ],
             [
               "{c:Ceux} qui ont fini peuvent sortir.",
@@ -6698,8 +6703,8 @@
               "形容词 notre 无长音符；代词 la vôtre 有"
             ],
             [
-              "Ce dossier n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier.",
-              "这份文件不是他们的，不过我昨天借给他们了。",
+              "Mes collègues cherchent ce dossier : il n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier.",
+              "我的同事们在找这份文件：它不是他们的，不过我昨天借给他们了。",
               "前一个 le leur 是主有代词，后一个 le leur 是动词前双宾语代词"
             ]
           ]
@@ -6737,10 +6742,10 @@
           "tier": "advanced",
           "group": "主有形容词的用法边界",
           "h": "身体部位定冠词与主有形容词的三分边界",
-          "text": "身体部位选定冠词还是主有形容词按三类情形判断：归属已由主语、代词式动词或间接宾语代词说清时用定冠词（J'ai mal à la tête、Il lève la main、Il lui tient la main），带左右等分类性修饰（la main droite、le bras gauche）或用 avoir 描述外貌与状态（avoir les yeux bleus、avoir les cheveux longs）时同样用定冠词（单处未特指受伤亦可用不定冠词 avoir un doigt cassé）；独立姿态状语短语中，用定冠词比主有形容词更自然（les mains dans les poches、la tête haute）；身体部位作句子主语（Ma tête me fait mal）、脱离归属标记特指强调，或带描绘性修饰且非 avoir 外貌构式时（Elle baisse ses grands yeux、Il montre sa main blessée），用主有形容词更自然（口径与「冠词的细节」「代词式动词」一致）。",
+          "text": "身体部位选定冠词还是主有形容词按三类情形判断：归属已由主语、代词式动词或间接宾语代词说清时用定冠词（J'ai mal à la tête、Il lève la main、Il lui tient la main），即使身体部位作主语，只要句中有 me / lui 等间接代词标明归属，也可用定冠词（La tête me tourne、La tête me fait mal）；带左右等分类性修饰（la main droite、le bras gauche）时用定冠词，用 avoir 描述外貌与状态时常规用定冠词（avoir les yeux bleus、avoir les cheveux longs），不定冠词 des yeux verts 也可见（单处未特指受伤亦可用不定冠词 avoir un doigt cassé）；独立姿态状语短语中，用定冠词比主有形容词更自然（les mains dans les poches、la tête haute）；身体部位作句子主语且句中无间接代词标明归属时（Ses mains tremblent）、脱离归属标记特指强调，或带描绘性修饰且非 avoir 外貌构式时（Elle baisse ses grands yeux、Il montre sa main blessée），用主有形容词更自然（口径与「冠词的细节」「代词式动词」一致）。",
           "formula": [
-            "归属清楚（主语 / 代动词 / 间宾）、左右分类、avoir 外貌状态、姿态状语 → 定冠词（{p:à la} tête、{a:les} yeux bleus、{a:la} main droite）",
-            "作主语、特指强调或其他描绘性修饰 → 主有形容词更自然（{a:Ma} tête me fait mal、{a:sa} main blessée）"
+            "归属清楚（主语 / 代动词 / 间宾，含作主语但有 me / lui 标明归属）、左右分类、avoir 外貌常规、姿态状语 → 定冠词（{p:à la} tête、{a:La} tête me tourne、{a:les} yeux bleus、{a:la} main droite）",
+            "作主语且句无间接代词、特指强调或其他描绘性修饰 → 主有形容词更自然（{a:Ses} mains tremblent、{a:sa} main blessée）"
           ],
           "ex": [
             [
@@ -6756,7 +6761,12 @@
             [
               "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
               "他牵着她的右手，而且她有一双蓝眼睛。",
-              "间宾代词 lui、分类修饰 droite 与 avoir 描述外貌均用定冠词"
+              "间宾代词 lui、分类修饰 droite 与 avoir 描述外貌常规用定冠词"
+            ],
+            [
+              "En tombant à vélo, Paul a {a:un} doigt cassé.",
+              "保罗骑自行车摔倒，折断了一根手指。",
+              "单处未特指受伤可用不定冠词 avoir un doigt cassé"
             ],
             [
               "Il marche {a:les} mains dans les poches, {a:la} tête haute.",
@@ -6769,9 +6779,9 @@
               "非 avoir 外貌构式且带描绘性修饰 → 主有形容词更自然"
             ],
             [
-              "{a:Ma} tête me fait encore mal ce matin.",
-              "我今天早上头还疼。",
-              "身体部位本身作句子主语 → 主有形容词"
+              "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà.",
+              "发言前克莱尔缓缓呼吸：她的手有些发抖；至于我，我已经头晕了。",
+              "作主语且句无间宾代词用主有词 ses mains；句中有 me 标明归属时可用定冠词 la tête me tourne"
             ]
           ]
         },
@@ -6974,9 +6984,9 @@
           ],
           "ex": [
             [
-              "Paul et Marc sont venus ; {c:celui-ci} était fatigué, mais {c:ce dernier} a tout expliqué.",
-              "保罗和马克来了；后者很累，但正是这位后提到的把一切解释清楚了。",
-              "celui-ci 与 ce dernier 均指后者，读到能认"
+              "Paul et Marc sont venus ; {c:celui-là} est parti tôt, tandis que {c:celui-ci} est resté. En fin de séance, {c:ce dernier} a tout expliqué.",
+              "保罗和马克来了；前者早早离开，而后者留了下来。散会时，这位后者把一切解释清楚了。",
+              "celui-là = 前者（保罗）；celui-ci 与 ce dernier = 后者（马克），读到能认"
             ],
             [
               "J'ai lu le roman et vu le film : {c:celui-ci} m'a déçu, {c:celui-là} m'a ému.",
@@ -6984,14 +6994,14 @@
               "celui-ci = 后者；celui-là = 前者，读到能认"
             ],
             [
-              "Parmi ces lettres, {c:celle} écrite en 1920 et {c:ceux} présents dans la salle ont été cités.",
-              "在这些信中，1920 年写的那封和在场的那些人都被提到了。",
-              "celui / celle 直接接过去分词或形容词，读到能认"
+              "Parmi ces lettres, {c:celle} écrite en 1920 et {c:celle} sans signature intriguent les chercheurs ; parmi les invités, {c:ceux} présents dans la salle applaudissent.",
+              "在这些信中，1920 年写的那封和未署名的那封令研究者好奇；在来宾中，在场的人报以掌声。",
+              "celui / celle / ceux 直接接分词、非 de 介词短语或形容词，读到能认"
             ],
             [
-              "Sur {c:ce}, le maire a signé ledit contrat ; {c:ce} faisant, il a clos le débat.",
-              "说完，市长签署了上述合同；这样做时，他结束了争论。",
-              "sur ce、ledit、ce faisant 属书面公文固定表达，读到能认"
+              "Sur {c:ce}, le maire a signé ledit contrat ainsi que ladite convention ; {c:ce} faisant, il a clos le débat.",
+              "说完，市长签署了上述合同及上述协议；这样做时，他结束了争论。",
+              "sur ce、ledit / ladite、ce faisant 属书面公文固定表达，读到能认"
             ]
           ]
         },
@@ -7007,9 +7017,14 @@
           ],
           "ex": [
             [
-              "Les candidats ont chacun présenté {a:son} projet ou {a:leur} dossier.",
-              "候选人们各自展示了自己的方案或材料。",
-              "同位语 chacun 后 son 与 leur 均合法，读到能认"
+              "Les candidats ont chacun présenté {a:son} projet devant le jury.",
+              "候选人们各自向评委展示了自己的方案。",
+              "同位语 chacun 后接单数主有词 son 合法，读到能认"
+            ],
+            [
+              "Les membres du jury ont chacun rédigé {a:leur} rapport séparé.",
+              "评审团成员各自撰写了自己的独立报告。",
+              "同位语 chacun 后接复数主有词 leur 同样合法，读到能认"
             ],
             [
               "Cette région est superbe : j'{c:en} apprécie les paysages et la cuisine.",
@@ -7363,7 +7378,7 @@
         {
           "wrong": "Ta voiture est rouge, celle est bleue.",
           "right": "Ta voiture est rouge, {c:celle-ci} est bleue.",
-          "why": "想说「这辆是蓝的」，把 celle 当成 elle 单独用了。指示代词后面要接 -ci / -là、de + 名词或关系从句。",
+          "why": "想说「这辆是蓝的」，把 celle 当成 elle 裸用了。指示代词通常需带补足成分（常见为 -ci / -là、de + 名词或关系从句，书面亦可见直接接分词、形容词或非 de 介词短语）。",
           "tag": "dem-pron-celui"
         },
         {
@@ -7707,7 +7722,7 @@
           "g": "poss-adj-basic"
         },
         {
-          "match": "Paul montre une photo à Claire : pour préciser de qui il s'agit, il dit « c'est sa voiture à lui ».",
+          "match": "En voyant Paul et Claire devant le garage, le voisin précise : « C'est sa voiture à lui. »",
           "g": "poss-adj-basic"
         },
         {
@@ -7755,7 +7770,7 @@
           "g": "poss-body-def"
         },
         {
-          "match": "Ma nièce ressemble beaucoup à sa grand-mère : elle a les yeux verts et les cheveux bouclés.",
+          "match": "Sur le passeport, on note qu'elle a les yeux verts et les cheveux bouclés.",
           "g": "poss-body-def"
         },
         {
@@ -7763,7 +7778,7 @@
           "g": "poss-body-def"
         },
         {
-          "match": "Après cette longue journée de travail, ma tête me fait vraiment mal.",
+          "match": "Avant de monter sur scène, la violoniste respire lentement : ses mains tremblent encore un peu.",
           "g": "poss-body-def"
         },
         {
@@ -7803,7 +7818,7 @@
           "g": "dem-neutral-ceci-cela-ca"
         },
         {
-          "match": "Tu veux essayer cette nouvelle recette ? Ce marche presque à chaque fois !",
+          "match": "Tu as essayé de redémarrer ? Ce marche presque à chaque fois !",
           "g": "dem-neutral-ceci-cela-ca"
         },
         {
@@ -7869,6 +7884,46 @@
         {
           "match": "Dans « Bien reçu, mon général ! », le mot « mon » devant le grade exprime une formule de respect militaire.",
           "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Avant la réunion, Paul relit attentivement ses propres notes de travail.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Nos voisins attendaient ce dossier : je le leur ai remis dès huit heures.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "En tombant sur le verglas, le cycliste s'est blessé et il a un doigt cassé.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "En entrant aux urgences, le menuisier montre sa main blessée au médecin.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Nos équipes travaillent différemment : notre organisation est plus souple que celle des autres équipes.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "En 2018, j'habitais encore à Lyon : à ce moment-là, je préparais mon mémoire de master.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Dans un communiqué officiel : « Parmi les candidats, ceux présents en salle et celui sans dossier ont signé », ces tournures sans « qui » sont admises dans la presse et les textes soutenus.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans un acte notarié : « Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause », les termes « ledit / ladite » signifient mentionné(e) précédemment.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans « Après trois ans à l'étranger, je suis heureux de retrouver les miens pour les fêtes », l'expression « les miens » désigne ma famille et mes proches.",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Dans l'échange « Tu veux changer la place du canapé ? — Non, laisse-le comme ça », l'expression « comme ça » signifie de cette manière, tel quel.",
+          "g": "dem-neutral-ceci-cela-ca"
         }
       ],
       "related": [
@@ -7890,7 +7945,7 @@
         "代词在介词（avec / chez / pour / sans / selon / malgré / quant à…）、比较 que、comme / sauf / ni / ne … que 后，或在独立回答 / c'est / c'était 后？ → 用重读代词 moi / toi / lui / elle / nous / vous / eux / elles（肯定命令式动词后用 -moi / -toi，遇 en 省音为 -m'en / -t'en）",
         "指代复数第三人称：全阴性 → elles；全阳性或男女混合 → eux；句首脱位强调保留主语代词（Moi, je…；Lui, il…），第三人称对比主语 lui / eux 可直接接动词，moi / toi 不带 seul 等限定时不单独作主语",
         "做附和或反驳：肯定同意 → moi aussi，肯定反驳 → pas moi；否定同意 → moi non plus，否定反驳 → moi si",
-        "动词带 à / de + 人：être à 表归属、c'est à + 重读 + de 表轮到、penser / tenir / s'intéresser à 类、双代词禁配改写、代动词 + à / de + 人及形容词 + à / de + 人 → 动词 / 形容词后写介词 + 重读代词；parler / téléphoner à 等常规间宾动词仍前置 lui / leur",
+        "动词带 à / de + 人：être à 表归属、c'est à + 重读 + de 表轮到、penser / tenir / s'intéresser à 类、双代词禁配改写、代动词 + à / de + 人及形容词 + de + 人 → 介词 + 重读代词；parler / téléphoner à 等常规间宾动词及 fidèle à 等形容词常规前置 lui / leur（强调、对比、并列或 -même 才用 à + 重读）",
         "c'est … qui 强调主语 → 从句动词按重读代词人称变位；并列主语含 moi 用 nous 总结，含 toi 无 moi 用 vous 总结；-même(s) 尊称单人用 vous-même、多人用 vous-mêmes",
         "泛指主语（on / tout le monde / personne）或泛指不定式 → 介词后用 soi；chacun 回指已确定群体时按泛指或消歧选 soi / lui / elle；on = nous 指具体「我们」用 nous"
       ],
@@ -7922,10 +7977,10 @@
           "tier": "core",
           "group": "基本用法",
           "h": "介词后面用重读人称代词",
-          "text": "介词（avec、chez、pour、sans、à côté de、derrière、devant、entre、d'entre、selon、malgré、quant à 等）后面接人称代词或并列人称时，用重读人称代词 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}；主语代词 je、tu、il、ils 只能紧贴变位动词，不能放在介词后（不说 *avec je、*pour il、*avec ils）。接具体人时，parler de 等带 de 的动词、双宾语代词禁用组合改写（à + 重读）、代词式动词接 à / de + 人（se méfier de lui、s'adresser à eux）以及形容词带 à / de + 人（fier de lui、fidèle à elle）同样在介词后用重读代词；其中指具体确定的人时规范表达推荐用 de + 重读代词（口语中也可见 en 回指，不作硬错）。fier de lui 出现指向主语或第三者的歧义时，更自然地补充上下文或用 lui-même 消歧；介词后指代无生命事物时更自然地改用副词（avec、dedans）或 y / en 而少用重读代词；议论或正式讨论中推荐用 quant à moi 引出立场，selon moi、malgré elle 等也更自然。",
+          "text": "介词（avec、chez、pour、sans、à côté de、derrière、devant、entre、d'entre、selon、malgré、quant à 等）后面接人称代词或并列人称时，用重读人称代词 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}；主语代词 je、tu、il、ils 只能紧贴变位动词，不能放在介词后（不说 *avec je、*pour il、*avec ils）。接具体人时，parler de 等带 de 的动词、双宾语代词禁用组合改写（à + 重读）、代词式动词接 à / de + 人（se méfier de lui、s'adresser à eux）以及形容词带 de 接人（fier de lui、content d'elle）同样在介词后用重读代词；其中指具体确定的人时规范表达推荐用 de + 重读代词（口语中也可见 en 回指，不作硬错）。形容词带 à 接人时（fidèle à、utile à），常规用法是在动词前用间接宾语代词 lui / leur（Il lui reste fidèle），仅在强调、对比、并列或搭配 -même 时才在形容词后用 à + 重读代词（fidèle à elle-même、fidèle à elle et à ses proches）。fier de lui 出现指向主语或第三者的歧义时，更自然地补充上下文或用 lui-même 消歧；介词后指代无生命事物时更自然地改用副词（avec、dedans）或 y / en 而少用重读代词；议论或正式讨论中推荐用 quant à moi 引出立场，selon moi、malgré elle 等也更自然。",
           "formula": [
             "介词（avec / chez / pour / sans / entre / d'entre / selon / malgré / quant à…）+ {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous} / {c:eux} / {c:elles}",
-            "de + 具体人 / 双代词禁配改写 / 代动词 + à / de + 人 / 形容词 + à / de + 人 → 介词 + 重读代词"
+            "de + 具体人 / 双代词禁配改写 / 代动词 + à / de + 人 / 形容词 + de + 人 → 介词 + 重读代词（形容词 + à + 人常规前置 lui / leur，强调 / 对比 / 并列 / -même 用 à + 重读）"
           ],
           "ex": [
             [
@@ -7934,28 +7989,28 @@
               "介词 avec 后用重读代词 nous"
             ],
             [
-              "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
-              "这份礼物是给他的，不是给她的。",
-              "介词 pour 后用 lui / elle，不用 il"
+              "Ce cadeau est pour {c:lui} et {c:moi}, pas pour {c:elle}.",
+              "这份礼物是给他和我的，不是给她的。",
+              "介词 pour 后接重读代词或并列人称 lui et moi，不用 il / je"
             ],
             [
-              "Je dîne chez {c:eux} ce soir.",
-              "我今晚在他们家吃晚饭。",
-              "介词 chez 后用 eux，不用 ils"
+              "Paul parle souvent {p:de} {c:lui} ; il {c:lui} reste fidèle, mais elle reste fidèle {p:à} {c:elle-même}.",
+              "保罗常提起他；他一直忠于他，而她则忠于自己。",
+              "parler de + 具体人用 de lui；fidèle à 常规前置 lui，搭配 -même 用 à elle-même"
             ],
             [
-              "Il parle souvent {p:de} {c:lui} et reste fidèle {p:à} {c:elle} ; elle est fière {p:de} {c:lui}.",
-              "他常提起他，也一直忠于她；她为他感到骄傲。",
-              "parler de + 具体人、形容词 fidèle à / fier de 后用重读代词"
+              "Marc a félicité Paul : il est fier {p:de} {c:lui}, mais Paul est surtout fier {p:de} {c:lui-même}.",
+              "马克祝贺了保罗：他为保罗（或自己）感到骄傲，但保罗最引以为傲的是他自己。",
+              "两位男性同句时 fier de lui 有指代歧义，用 de lui-même 消歧更自然"
             ],
             [
-              "Il m'a présenté {p:à} {c:elle}, puis nous nous sommes adressés {p:à} {c:eux}.",
-              "他把我介绍给了她，接着我们去联系了他们。",
-              "双代词禁配改写为 à elle；代动词 s'adresser à + 人用 à eux"
+              "Il m'a présenté {p:à} {c:elle} ; nous nous adressons {p:à} {c:eux}, mais nous nous méfions {p:de} {c:lui}.",
+              "他把我介绍给了她；我们向他们求助，但对那个人心存防备。",
+              "双代词禁配改写为 à elle；代动词 s'adresser à 与 se méfier de 后接重读代词"
             ],
             [
-              "Trois d'entre {c:eux} en ont discuté entre {c:eux} avant le vote.",
-              "他们当中有三个人在投票前私下商量过。",
+              "Parmi les jurés, trois d'entre {c:eux} ont discuté de la décision entre {c:eux} avant le vote.",
+              "在陪审员中，有三人投票前私下商量过这项决定。",
               "d'entre 与 entre 后接复数重读代词 eux"
             ],
             [
@@ -7964,8 +8019,8 @@
               "指物用副词 avec 收尾；quant à moi 引出个人立场"
             ],
             [
-              "Selon {c:moi}, elle a réussi malgré {c:eux}.",
-              "在我看来，尽管他们阻挠，她还是成功了。",
+              "Face aux opposants, selon {c:moi}, Clara a réussi malgré {c:eux}.",
+              "面对反对者，在我看来，克拉拉还是克服他们的阻挠成功了。",
               "观点介词 selon 与让步介词 malgré 后用重读代词"
             ]
           ]
@@ -8036,8 +8091,8 @@
               "lui seul 突出排他性「唯独他」"
             ],
             [
-              "Nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel.",
-              "我们俩出发了，而他们全都留在了酒店。",
+              "Mes amis logent au centre-ville : nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel.",
+              "我的朋友们住在市中心：我们俩出发了，而他们全都留在了酒店。",
               "nous deux / eux tous 限定人数与全体"
             ],
             [
@@ -8074,9 +8129,9 @@
               "书面语复数 elles 前推荐用 ce sont"
             ],
             [
-              "Ce n'était pas Paul au téléphone, c'était {c:moi}, et demain ce sera {c:toi}.",
-              "电话里不是保罗，是我，明天就该是你了。",
-              "否定与过去、将来时态后同样接重读代词"
+              "Non, ce n'est pas {c:lui} qui a appelé hier : c'était {c:moi}, et demain ce sera {c:toi}.",
+              "不，昨天打电话的不是他：是我，明天就该是你了。",
+              "否定 ce n'est pas 与过去 c'était、将来 ce sera 后同样接重读代词"
             ]
           ]
         },
@@ -8110,6 +8165,11 @@
               "Dans la foule, je {k:n'}ai reconnu {k:que} {c:toi}, ni {c:lui} ni {c:elle} n'étaient là.",
               "人群里我只认出了你，他和她都不在场。",
               "ne … que 限制宾语与 ni … ni 并列用重读代词"
+            ],
+            [
+              "Le directeur a convoqué Paul et {c:moi} après la réunion.",
+              "会后主任叫了保罗和我。",
+              "并列宾语离开动词前槽位，使用重读代词 moi"
             ]
           ]
         },
@@ -8204,6 +8264,11 @@
               "Nadia attend ma réponse : je {c:lui} téléphone dès midi.",
               "纳迪娅在等我回复：我一到中午就给她打电话。",
               "常规间宾动词 téléphoner à + 人仍前置 lui"
+            ],
+            [
+              "Mes collègues attendent mon avis : je {c:leur} parle ce matin et je {c:leur} réponds par écrit.",
+              "同事们在等我的意见：我今早跟他们谈，并书面回复他们。",
+              "常规间宾动词 parler à / répondre à 接复数人前置 leur"
             ]
           ]
         },
@@ -8263,9 +8328,14 @@
               "具体人 Paul → lui；口语 on = nous → chez nous"
             ],
             [
-              "Après la réunion, chacun des candidats est rentré chez {c:soi} ou chez {c:lui}.",
-              "会后每位候选人各自回了自己的住处。",
-              "chacun 回指已确定群体时，soi 与 lui 按泛指 / 具体消歧选用"
+              "Après le concert, chacun des musiciens est rentré chez {c:soi}.",
+              "音乐会结束后，每位乐手各自回了家。",
+              "chacun 回指已确定群体时偏泛指或消歧推荐用 soi"
+            ],
+            [
+              "Dans cette équipe, chacun des joueurs a emporté le trophée chez {c:lui}.",
+              "在这支球队里，每位球员都把奖杯带回了各自家里。",
+              "chacun 回指已确定阳性群体且偏指具体个体时亦可用 lui"
             ]
           ]
         },
@@ -8366,9 +8436,14 @@
               "口语并列主语用 on 总结，读到能认"
             ],
             [
-              "{c:Moi} seul sais où se trouve la clé, et {c:nous} autres, nous gardons le secret.",
-              "仅我一人知道钥匙在哪儿，而我们这些人会守口如瓶。",
-              "带 seul 直接作主语与 nous autres 圈子限定，读到能认"
+              "{c:Moi} seul sais où se trouve la clé, et {c:toi}-même reconnais la prudence de ce choix.",
+              "仅我一人知道钥匙在哪儿，连你自己也承认这个选择很稳妥。",
+              "带 seul 或 -même 限定时可直接作主语，读到能认"
+            ],
+            [
+              "{c:Nous} autres, les habitants du quartier, tenons à ce parc ; et {c:vous} autres, qu'en pensez-vous ?",
+              "我们这些街区居民很珍视这座公园；至于你们这些人，怎么看呢？",
+              "nous autres / vous autres 圈定特定群体，读到能认"
             ],
             [
               "{c:Moi} qui croyais qu'il viendrait ! {c:Lui}, mentir ? Impossible !",
@@ -8382,7 +8457,7 @@
           "tier": "detail",
           "group": "细节",
           "h": "含 soi 的固定书面短语：en soi、cela va de soi",
-          "text": "在部分固定书面短语与名词化表达里，{c:soi} 不依赖泛指主语而固定出现，读到能认：en {c:soi}（本身、就其自身而言）、cela va de {c:soi}（不言而喻、理所当然）、de {c:soi}-même（自动地、自然而然地）以及名词 un chez-{c:soi}（自己的家）。",
+          "text": "在部分固定书面短语与名词化表达里，{c:soi} 不依赖泛指主语而固定出现，读到能认：en {c:soi}（本身、就其自身而言）、cela va de {c:soi}（不言而喻、理所当然）、de {c:soi}-même（自动地、自主地）以及名词 un chez-{c:soi}（自己的家）。",
           "formula": [
             "en {c:soi}（本身）· cela va de {c:soi}（不言而喻）· de {c:soi}-même · un chez-{c:soi}"
           ],
@@ -8393,9 +8468,9 @@
               "en soi 与 cela va de soi 属固定书面短语，读到能认"
             ],
             [
-              "Après des années d'hôtel, elle apprécie son chez-{c:soi}, où les idées viennent de {c:soi}-même.",
-              "住了多年旅馆后，她很珍惜自己的家，在那里灵感自然而然就来了。",
-              "un chez-soi 与 de soi-même，读到能认"
+              "Après des années d'hôtel, elle apprécie son chez-{c:soi}, et en général il est utile d'agir de {c:soi}-même.",
+              "住了多年旅馆后，她很珍惜自己的家；一般来说，能够自主行动也很有益。",
+              "un chez-soi 与 agir de soi-même，读到能认"
             ]
           ]
         }
@@ -8926,11 +9001,11 @@
           "g": "ton-after-prep"
         },
         {
-          "match": "Malgré les critiques, cette journaliste reste fidèle à eux, ses anciens collègues.",
+          "match": "Malgré les pressions, cette musicienne reste fidèle à elle-même et à ses convictions.",
           "g": "ton-after-prep"
         },
         {
-          "match": "Pour éviter toute ambiguïté après avoir félicité son frère, Marc précise que son frère est fier de lui-même.",
+          "match": "Marc a félicité son frère Paul, mais il précise que Paul est surtout fier de lui-même.",
           "g": "ton-after-prep"
         },
         {
@@ -9022,7 +9097,7 @@
           "g": "ton-cest-qui-coord"
         },
         {
-          "match": "Pour préparer cette exposition, Claire et moi, nous avons trié toutes les archives.",
+          "match": "Pour respecter la règle de politesse en français lors de cette présentation, on dit : « Claire et moi, nous avons trié toutes les archives. »",
           "g": "ton-cest-qui-coord"
         },
         {
@@ -9042,7 +9117,7 @@
           "g": "ton-meme-emphatic"
         },
         {
-          "match": "Ce film était si émouvant que même moi, qui ne pleure jamais au cinéma, j'avais les larmes aux yeux.",
+          "match": "Dans cette salle bruyante, personne n'entendait l'orateur, pas même moi, pourtant assis au premier rang.",
           "g": "ton-meme-emphatic"
         },
         {
@@ -9106,8 +9181,60 @@
           "g": "ton-soi-idioms"
         },
         {
-          "match": "Après deux ans de colocation, Nadia rêve enfin d'avoir un vrai chez-soi où tout fonctionne de soi-même.",
+          "match": "Après des années d'hôtel, il est précieux d'avoir un vrai chez-soi et d'apprendre à agir de soi-même.",
           "g": "ton-soi-idioms"
+        },
+        {
+          "match": "L'artisan travaille avec sérieux : ses anciens clients lui restent fidèles depuis vingt ans.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Paul organise le pique-nique avec toi et moi samedi midi.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Ces conseillers connaissent le dossier : pour toute question, les candidats s'adressent à eux.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Claire a beaucoup de talent : personne dans l'atelier ne peint comme elle.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Dans la salle vide, je n'ai vu ni lui ni elle après le spectacle.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Non, tu confonds avec Paul : ce n'est pas lui sur cette photo.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Aujourd'hui j'ai ouvert le débat ; demain matin, ce sera toi qui accueilleras les invités.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Il se fait tard et la porte va fermer : va-t'en tout de suite !",
+          "g": "ton-imperative-moi"
+        },
+        {
+          "match": "Tes parents attendent un appel : tu peux leur parler ce soir et leur répondre demain.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Mes cousins ont un programme chargé : eux tous partent visiter la citadelle dès huit heures.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "À l'oral familier, dans « — Tu veux encore du café ? — Moi non, merci. », la réplique « Moi non » équivaut à Pas moi.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans un registre soutenu, dans « Toi-même sais combien ce travail demande de soin », le groupe « Toi-même » remplit la fonction de sujet direct du verbe.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans « Vous autres, les musiciens, vous entendez chaque nuance », « Vous autres » sert à délimiter un groupe.",
+          "g": "ton-literary-spoken-uses"
         }
       ],
       "related": [
