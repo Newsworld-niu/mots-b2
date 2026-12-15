@@ -120,16 +120,22 @@ interface LexiqueWord {
   adv: boolean;
   advFreq: number;
   inf: boolean;
+  infFreq: number;
 }
 
 interface SlotLexicon {
   words: Map<string, LexiqueWord>;
   knownWords: Set<string>;
   closedNonNominal: Set<string>;
+  nonPrepDeterminers: Set<string>;
   syntaxAdverbs: Set<string>;
   degreeAdvs: Set<string>;
   negators: Set<string>;
   floating: Set<string>;
+  modals: Set<string>;
+  attributive: Set<string>;
+  clausal: Set<string>;
+  ordinals: Set<string>;
 }
 
 let cachedSlotLexicon: SlotLexicon | undefined;
@@ -150,11 +156,16 @@ function getSlotLexicon(): SlotLexicon {
     degrees: { words: string[] };
     negators: { words: string[] };
     floating: { words: string[] };
+    modals: { words: string[] };
+    attributive: { words: string[] };
+    clausal: { words: string[] };
+    ordinals: { words: string[] };
   };
   const closedByClass = (name: string) => syntax.closed.find((c) => c.class === name)?.words ?? [];
+  const determinerWords = closedByClass("determiner");
   const closedNonNominal = new Set<string>([
     ...DETERMINERS,
-    ...closedByClass("determiner"),
+    ...determinerWords,
     ...closedByClass("preposition"),
     ...closedByClass("conjunction"),
     ...closedByClass("pronoun"),
@@ -167,9 +178,15 @@ function getSlotLexicon(): SlotLexicon {
     "d'",
     "qu'",
   ]);
+  const prepDeterminers = new Set(["de", "d'", "du", "des", "au", "aux"]);
+  const nonPrepDeterminers = new Set<string>(determinerWords.filter((w) => !prepDeterminers.has(w)));
   const degreeAdvs = new Set<string>(syntax.degrees.words);
   const negators = new Set<string>(syntax.negators.words);
   const floating = new Set<string>(syntax.floating.words);
+  const modals = new Set<string>(syntax.modals.words);
+  const attributive = new Set<string>(syntax.attributive.words);
+  const clausal = new Set<string>(syntax.clausal.words);
+  const ordinals = new Set<string>(syntax.ordinals.words);
   const syntaxAdverbs = new Set<string>([...closedByClass("adverb"), ...degreeAdvs, ...negators]);
 
   const wordsMap = new Map<string, LexiqueWord>();
@@ -177,7 +194,16 @@ function getSlotLexicon(): SlotLexicon {
   const ensure = (w: string): LexiqueWord => {
     let rec = wordsMap.get(w);
     if (!rec) {
-      rec = { nounMs: false, nomMsFreq: 0, adjMs: false, adjMsFreq: 0, adv: false, advFreq: 0, inf: false };
+      rec = {
+        nounMs: false,
+        nomMsFreq: 0,
+        adjMs: false,
+        adjMsFreq: 0,
+        adv: false,
+        advFreq: 0,
+        inf: false,
+        infFreq: 0,
+      };
       wordsMap.set(w, rec);
     }
     return rec;
@@ -217,6 +243,7 @@ function getSlotLexicon(): SlotLexicon {
     } else if ((cgram === "VER" || cgram === "AUX") && /(?:^|;|")inf(?:;|"|$)/.test(infover)) {
       const rec = ensure(ortho);
       rec.inf = true;
+      if (freq > rec.infFreq) rec.infFreq = freq;
     }
   }
 
@@ -245,7 +272,20 @@ function getSlotLexicon(): SlotLexicon {
     }
   }
 
-  cachedSlotLexicon = { words: wordsMap, knownWords, closedNonNominal, syntaxAdverbs, degreeAdvs, negators, floating };
+  cachedSlotLexicon = {
+    words: wordsMap,
+    knownWords,
+    closedNonNominal,
+    nonPrepDeterminers,
+    syntaxAdverbs,
+    degreeAdvs,
+    negators,
+    floating,
+    modals,
+    attributive,
+    clausal,
+    ordinals,
+  };
   return cachedSlotLexicon;
 }
 
@@ -312,9 +352,17 @@ function tokenizeRightClause(after: string, maxTokens = 8): RightToken[] {
   return tokens;
 }
 
+const ELIDED_PRE_INF_CLITICS = new Set(["l'", "m'", "t'", "s'", "n'"]);
+const DIRECT_OBJ_PRONOUNS = new Set(["rien", "cela", "ça", "ceci", "personne", "quelqu'un", "chacun", "chacune"]);
+const CLAUSAL_COMPLEMENTIZERS = new Set(["que", "qu'", "si", "comment", "pourquoi", "quand", "où", "qui", "quoi"]);
+const startsWithElidingVowel = (w: string) =>
+  /^[aeioœæuàâéèêëîïôùûü]/iu.test(w) && !/^(?:onze|onzième|un|une|uhlan|ouate|ouistiti)$/iu.test(w);
+
 const VERB_HINT =
   /动词|变位|过去分词|现在分词|复合过去时|愈过去时|先将来时|过去条件式|过去虚拟式|虚拟式|条件式|未完成过去时|简单将来时|直陈式/;
 const FUNC_HINT = /冠词|介词|限定词|缩合|\b(?:de|à)\s*\+\s*(?:le|les)\b/i;
+const NOMINAL_HINT =
+  /(?:后接|前接|修饰|接|配)?(?:阳性|阴性|单数|复数|不可数|抽象|物质|集体|专有){1,3}名词|(?:后接|前接|用于)[^，。；,.]*名词|不确定的量|部分量/;
 
 function isFunctionWordTypingSlot(
   d: TypeDrill,
@@ -328,6 +376,7 @@ function isFunctionWordTypingSlot(
   if (sourceVerbs && [...sourceVerbs].some((v) => hintWords.has(v))) return false;
   const hasFuncHint = FUNC_HINT.test(hint);
   if (VERB_HINT.test(hint) && !hasFuncHint) return false;
+  const hasNominalHint = NOMINAL_HINT.test(hint);
 
   const otherDetAnswer = d.a.some(
     (a) =>
@@ -336,7 +385,7 @@ function isFunctionWordTypingSlot(
         .split(/\s+/)
         .every((w) => DETERMINERS.has(w)),
   );
-  const hasFuncEvidence = hasFuncHint || otherDetAnswer;
+  const hasSlotEvidence = hasFuncHint || hasNominalHint || otherDetAnswer;
 
   const lex = getSlotLexicon();
   const isAdvWord = (w: string) => lex.syntaxAdverbs.has(w) || Boolean(lex.words.get(w)?.adv);
@@ -387,7 +436,30 @@ function isFunctionWordTypingSlot(
     (isAdv(t) && !isClosed(t) && (!infoOf(t)?.adjMs || (infoOf(t)?.advFreq ?? 0) >= (infoOf(t)?.adjMsFreq ?? 0)));
   const isProperNoun = (t: RightToken) =>
     /^\p{Lu}/u.test(t.raw) && !isClosed(t) && !(isInf(t) && !isNounMs(t));
-  const isPreInfClitic = (t: RightToken) => t.isElided || PRE_INF_CLITICS.has(t.lower);
+  const isPreInfClitic = (t: RightToken) =>
+    ELIDED_PRE_INF_CLITICS.has(t.lower) || PRE_INF_CLITICS.has(t.lower);
+  const isPostNominalAdj = (t: RightToken) => {
+    const info = infoOf(t);
+    if (!info?.adjMs || isClosed(t) || lex.ordinals.has(t.lower) || lex.syntaxAdverbs.has(t.lower)) return false;
+    return !info.adv || (info.advFreq < 15 && info.adjMsFreq > info.advFreq * 10);
+  };
+  const hasPostNominalAdj = (start: number): boolean => {
+    if (start >= toks.length) return false;
+    if (isPostNominalAdj(toks[start])) return true;
+    return (
+      start + 1 < toks.length &&
+      lex.degreeAdvs.has(toks[start].lower) &&
+      isPostNominalAdj(toks[start + 1])
+    );
+  };
+  const hasDirectVerbComplement = (target: RightToken, start: number): boolean => {
+    if (start >= toks.length) return false;
+    const next = toks[start];
+    if (next.isNumber || lex.nonPrepDeterminers.has(next.lower) || DIRECT_OBJ_PRONOUNS.has(next.lower)) return true;
+    if (next.lower === "tout" && !(start + 1 < toks.length && isPostNominalAdj(toks[start + 1]))) return true;
+    if (lex.attributive.has(target.lower) && (isAdjMs(next) || isAdv(next))) return true;
+    return false;
+  };
 
   const startsWithInfinitiveChain = (start: number): boolean => {
     let k = start;
@@ -403,10 +475,33 @@ function isFunctionWordTypingSlot(
       const target = toks[k];
       // Pure infinitive ("venir", "partir") or modifier + infinitive ("rapidement partir", "bien manger", "le faire").
       if (!isNounMs(target) || k > 0) return false;
-      // Homonymous infinitive/noun right after avoir (e.g. "pouvoir", "manger"):
-      // a following infinitive ("pouvoir partir") is verbal; otherwise require independent function-word evidence.
-      if (startsWithInfinitiveChain(k + 1)) return false;
-      return hasFuncEvidence;
+      // "du" cannot precede an eliding vowel-initial word ("de l'être", "de l'aller", "de l'avenir").
+      if (form === "du" && startsWithElidingVowel(target.lower)) return false;
+      // Homonymous infinitive/noun right after avoir: reject verbal continuations
+      // (following infinitive, bare direct-object determiner/pronoun, or attributive verb + predicate).
+      if (startsWithInfinitiveChain(k + 1) || hasDirectVerbComplement(target, k + 1)) return false;
+      // Clausal verb + complementizer ("savoir que/si/où...") is verbal unless explicitly hinted as a nominal slot.
+      if (
+        k + 1 < toks.length &&
+        lex.clausal.has(target.lower) &&
+        CLAUSAL_COMPLEMENTIZERS.has(toks[k + 1].lower) &&
+        !hasSlotEvidence
+      ) {
+        return false;
+      }
+      const info = infoOf(target);
+      const isModalNoun = lex.modals.has(target.lower) && (info?.nomMsFreq ?? 0) >= 20;
+      const isSubstantialNominalHomonym =
+        isModalNoun ||
+        (info !== undefined && info.nomMsFreq >= 5 && (info.infFreq === 0 || info.nomMsFreq >= info.infFreq * 0.1));
+      // Clear post-nominal adjective modifier ("pouvoir politique", "pouvoir très réel", "dîner copieux").
+      if (!lex.attributive.has(target.lower) && isSubstantialNominalHomonym && hasPostNominalAdj(k + 1)) {
+        return true;
+      }
+      // Modal auxiliaries ("pouvoir", "savoir", "devoir") cannot stand after "avoir dû" without an infinitive,
+      // direct object, or complement clause; bare or PP-modified slots ("du pouvoir", "du pouvoir sur ...") are nominal.
+      if (isModalNoun) return true;
+      return hasSlotEvidence;
     }
   }
 
@@ -437,20 +532,20 @@ function isFunctionWordTypingSlot(
       pos = advStart;
       break;
     }
-    if (sawAdj && pos === toks.length && lastAdjWasNoun && (!afterAuxAvoir || hasFuncEvidence)) return true;
+    if (sawAdj && pos === toks.length && lastAdjWasNoun && (!afterAuxAvoir || hasSlotEvidence)) return true;
   }
 
   if (isClosed(toks[0])) return false;
 
   // 3. Direct masculine-singular noun or proper noun head.
-  if (isProperNoun(toks[0])) return !afterAuxAvoir || hasFuncEvidence;
+  if (isProperNoun(toks[0])) return !afterAuxAvoir || hasSlotEvidence;
   if (isNounMs(toks[0])) {
     if (afterAuxAvoir && isInf(toks[0])) return false;
     return true;
   }
   // Predominantly-adverb homonyms that are also substantial nouns (e.g. "Ça fait du bien.", "Il a du bien." with hint).
   const firstInfo = infoOf(toks[0]);
-  if (firstInfo?.nounMs && firstInfo.nomMsFreq >= 5 && !isClosed(toks[0]) && !lex.negators.has(toks[0].lower) && (!afterAuxAvoir || hasFuncEvidence)) {
+  if (firstInfo?.nounMs && firstInfo.nomMsFreq >= 5 && !isClosed(toks[0]) && !lex.negators.has(toks[0].lower) && (!afterAuxAvoir || hasSlotEvidence)) {
     return true;
   }
 
@@ -458,9 +553,9 @@ function isFunctionWordTypingSlot(
   const firstKnown = lex.knownWords.has(toks[0].lower) || isInf(toks[0]) || isAdv(toks[0]);
   if (firstKnown) return false;
 
-  // 5. Unknown lowercase word: never assume it is a noun without explicit function-word evidence,
+  // 5. Unknown lowercase word: never assume it is a noun without explicit slot evidence,
   // and still reject if followed by a pure infinitive after avoir (e.g. misspelled adverb + infinitive).
-  if (!hasFuncEvidence) return false;
+  if (!hasSlotEvidence) return false;
   if (afterAuxAvoir && toks.slice(1).some((t) => isInf(t) && !isNounMs(t))) return false;
   return true;
 }

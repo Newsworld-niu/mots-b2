@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { createConnection, createServer, type AddressInfo, type Socket } from "node:net";
+import { fstatSync, mkdtempSync, readFileSync, rmSync, type Stats } from "node:fs";
+import net, { type AddressInfo, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { StringDecoder } from "node:string_decoder";
@@ -101,39 +101,117 @@ export function formatFailureExcerpts(
   return output;
 }
 
-async function createMergedStreamPair(): Promise<{ childStream: Socket; parentRead: Socket }> {
+function formatError(error: unknown): string {
+  return error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+}
+
+function areStdStreamsMerged(): boolean {
+  let outStat: Stats;
+  let errStat: Stats;
+  try {
+    outStat = fstatSync(1);
+    errStat = fstatSync(2);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "EBADF" || code === "EINVAL" || code === "ENOTSOCK") return false;
+    throw error;
+  }
+  if (outStat.ino === 0 && outStat.rdev === 0) return false;
+  return outStat.dev === errStat.dev && outStat.ino === errStat.ino && outStat.rdev === errStat.rdev;
+}
+
+interface MergedStreamPair {
+  childStream: Socket;
+  parentRead: Socket;
+  takeEarlyError: () => unknown;
+  detachEarlyError: () => void;
+}
+
+async function createMergedStreamPair(): Promise<MergedStreamPair> {
   const canUseUnixSocket = process.platform !== "win32" && join(tmpdir(), "rg-123456", "s").length <= 95;
-  const server = createServer();
+  const server = net.createServer();
   let tempDir: string | undefined;
+  let childStream: Socket | undefined;
+  let parentRead: Socket | undefined;
+  let earlyReadError: unknown;
+  const onEarlyError = (error: unknown) => {
+    if (earlyReadError === undefined) earlyReadError = error;
+  };
   try {
     let connect: () => Socket;
     if (canUseUnixSocket) {
       tempDir = mkdtempSync(join(tmpdir(), "rg-"));
       const sockPath = join(tempDir, "s");
       await new Promise<void>((resolveListen, rejectListen) => {
-        server.once("error", rejectListen);
-        server.listen(sockPath, resolveListen);
+        const onListening = () => {
+          server.removeListener("error", onError);
+          resolveListen();
+        };
+        const onError = (error: Error) => {
+          server.removeListener("listening", onListening);
+          rejectListen(error);
+        };
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(sockPath);
       });
-      connect = () => createConnection(sockPath);
+      connect = () => net.createConnection(sockPath);
     } else {
       await new Promise<void>((resolveListen, rejectListen) => {
-        server.once("error", rejectListen);
-        server.listen(0, "127.0.0.1", resolveListen);
+        const onListening = () => {
+          server.removeListener("error", onError);
+          resolveListen();
+        };
+        const onError = (error: Error) => {
+          server.removeListener("listening", onListening);
+          rejectListen(error);
+        };
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(0, "127.0.0.1");
       });
       const { port } = server.address() as AddressInfo;
-      connect = () => createConnection({ host: "127.0.0.1", port });
+      connect = () => net.createConnection({ host: "127.0.0.1", port });
     }
     const accepted = new Promise<Socket>((resolveAccept, rejectAccept) => {
-      server.once("connection", resolveAccept);
-      server.once("error", rejectAccept);
+      const onConnection = (socket: Socket) => {
+        server.removeListener("error", onError);
+        parentRead = socket;
+        socket.on("error", onEarlyError);
+        resolveAccept(socket);
+      };
+      const onError = (error: Error) => {
+        server.removeListener("connection", onConnection);
+        rejectAccept(error);
+      };
+      server.once("connection", onConnection);
+      server.once("error", onError);
     });
-    const childStream = connect();
+    const client = connect();
+    childStream = client;
     const connected = new Promise<void>((resolveConnect, rejectConnect) => {
-      childStream.once("error", rejectConnect);
-      childStream.once("connect", resolveConnect);
+      const onConnect = () => {
+        client.removeListener("error", onError);
+        resolveConnect();
+      };
+      const onError = (error: Error) => {
+        client.removeListener("connect", onConnect);
+        rejectConnect(error);
+      };
+      client.once("error", onError);
+      client.once("connect", onConnect);
     });
-    const [parentRead] = await Promise.all([accepted, connected]);
-    return { childStream, parentRead };
+    const [acceptedRead] = await Promise.all([accepted, connected]);
+    return {
+      childStream: client,
+      parentRead: acceptedRead,
+      takeEarlyError: () => earlyReadError,
+      detachEarlyError: () => acceptedRead.removeListener("error", onEarlyError),
+    };
+  } catch (error) {
+    childStream?.destroy();
+    parentRead?.destroy();
+    throw earlyReadError ?? error;
   } finally {
     server.close();
     if (tempDir) rmSync(tempDir, { recursive: true, force: true });
@@ -152,29 +230,69 @@ export async function runCapturedStep(
     mergeStreams?: boolean;
   } = {},
 ): Promise<{ code: number; excerpt: string }> {
+  const resolvedStdout = options.stdout ?? process.stdout;
+  const resolvedStderr = options.stderr ?? process.stderr;
   const mergeStreams =
     options.mergeStreams ??
-    ((options.stdout === undefined && options.stderr === undefined) ||
-      (options.stdout !== undefined && options.stdout === options.stderr));
+    (resolvedStdout === resolvedStderr ||
+      (resolvedStdout === process.stdout && resolvedStderr === process.stderr && areStdStreamsMerged()));
   const collector = createExcerptCollector(options.excerptLimit ?? DEFAULT_STEP_EXCERPT_LIMIT);
 
   if (mergeStreams) {
     const target = options.stdout ?? options.stderr ?? process.stdout;
     const decoder = new StringDecoder("utf8");
-    const { childStream, parentRead } = await createMergedStreamPair();
+    let pair: MergedStreamPair;
+    try {
+      pair = await createMergedStreamPair();
+    } catch (error) {
+      const msg = `合并日志建立失败：${formatError(error)}\n`;
+      target.write(msg);
+      collector.push(msg);
+      return { code: 3, excerpt: collector.finish() };
+    }
+    const { childStream, parentRead, takeEarlyError, detachEarlyError } = pair;
+    const earlyError = takeEarlyError();
+    if (earlyError !== undefined || parentRead.destroyed) {
+      detachEarlyError();
+      childStream.destroy();
+      parentRead.destroy();
+      const msg = `合并日志读取失败：${formatError(earlyError ?? new Error("合并日志流在启动前已关闭"))}\n`;
+      target.write(msg);
+      collector.push(msg);
+      return { code: 3, excerpt: collector.finish() };
+    }
 
     return new Promise((resolveStep) => {
       let settled = false;
+      let decoderEnded = false;
       let childClosed = false;
       let readEnded = false;
+      let sawEnd = false;
+      let readError: unknown;
       let closeStatus: number | null = null;
       let closeSignal: NodeJS.Signals | null = null;
+
+      const flushDecoder = () => {
+        if (decoderEnded) return;
+        decoderEnded = true;
+        const tail = decoder.end();
+        if (tail) collector.push(tail);
+      };
 
       const finish = (code: number) => {
         if (settled) return;
         settled = true;
-        collector.push(decoder.end());
+        flushDecoder();
         resolveStep({ code, excerpt: collector.finish() });
+      };
+
+      const recordReadError = (error: unknown) => {
+        if (readError !== undefined) return;
+        readError = error;
+        flushDecoder();
+        const msg = `合并日志读取失败：${formatError(error)}\n`;
+        target.write(msg);
+        collector.push(msg);
       };
 
       const maybeFinish = () => {
@@ -186,6 +304,10 @@ export async function runCapturedStep(
           finish(3);
           return;
         }
+        if (readError !== undefined) {
+          finish(3);
+          return;
+        }
         finish(closeStatus ?? 3);
       };
 
@@ -194,13 +316,23 @@ export async function runCapturedStep(
         collector.push(decoder.write(chunk));
       });
       parentRead.on("end", () => {
+        sawEnd = true;
         readEnded = true;
         maybeFinish();
       });
-      parentRead.on("error", () => {
+      parentRead.on("error", (error) => {
+        recordReadError(error);
         readEnded = true;
         maybeFinish();
       });
+      parentRead.on("close", () => {
+        if (!sawEnd && readError === undefined && !settled) {
+          recordReadError(new Error("合并日志流在结束前关闭"));
+        }
+        readEnded = true;
+        maybeFinish();
+      });
+      detachEarlyError();
 
       // Share one kernel stream for child fd 1 and fd 2 so interleaved stdout/stderr writes
       // keep the exact chronological order written by the child process.
@@ -212,11 +344,11 @@ export async function runCapturedStep(
       childStream.destroy();
 
       child.on("error", (error) => {
-        parentRead.destroy();
         const msg = String(error) + "\n";
         target.write(msg);
         collector.push(msg);
         finish(3);
+        parentRead.destroy();
       });
       child.on("close", (status, signal) => {
         childClosed = true;
@@ -227,19 +359,37 @@ export async function runCapturedStep(
     });
   }
 
-  const stdout = options.stdout ?? process.stdout;
-  const stderr = options.stderr ?? process.stderr;
   const outDecoder = new StringDecoder("utf8");
   const errDecoder = new StringDecoder("utf8");
 
   return new Promise((resolveStep) => {
     let settled = false;
+    let decodersEnded = false;
+    let readError: unknown;
+
+    const flushDecoders = () => {
+      if (decodersEnded) return;
+      decodersEnded = true;
+      const outTail = outDecoder.end();
+      const errTail = errDecoder.end();
+      if (outTail) collector.push(outTail);
+      if (errTail) collector.push(errTail);
+    };
+
     const finish = (code: number) => {
       if (settled) return;
       settled = true;
-      collector.push(outDecoder.end());
-      collector.push(errDecoder.end());
+      flushDecoders();
       resolveStep({ code, excerpt: collector.finish() });
+    };
+
+    const recordReadError = (streamName: "stdout" | "stderr", error: unknown) => {
+      if (readError !== undefined) return;
+      readError = error;
+      flushDecoders();
+      const msg = `${streamName} 读取失败：${formatError(error)}\n`;
+      resolvedStderr.write(msg);
+      collector.push(msg);
     };
 
     const child = spawn(command, args, {
@@ -248,24 +398,34 @@ export async function runCapturedStep(
       stdio: ["inherit", "pipe", "pipe"],
     });
     child.stdout.on("data", (chunk: Buffer) => {
-      stdout.write(chunk);
+      resolvedStdout.write(chunk);
       collector.push(outDecoder.write(chunk));
     });
+    child.stdout.on("error", (error) => {
+      recordReadError("stdout", error);
+    });
     child.stderr.on("data", (chunk: Buffer) => {
-      stderr.write(chunk);
+      resolvedStderr.write(chunk);
       collector.push(errDecoder.write(chunk));
+    });
+    child.stderr.on("error", (error) => {
+      recordReadError("stderr", error);
     });
     child.on("error", (error) => {
       const msg = String(error) + "\n";
-      stderr.write(msg);
+      resolvedStderr.write(msg);
       collector.push(msg);
       finish(3);
     });
     child.on("close", (status, signal) => {
       if (signal) {
         const msg = `命令被信号终止 ${signal}\n`;
-        stderr.write(msg);
+        resolvedStderr.write(msg);
         collector.push(msg);
+        finish(3);
+        return;
+      }
+      if (readError !== undefined) {
         finish(3);
         return;
       }

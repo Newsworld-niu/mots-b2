@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import net from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -276,23 +277,77 @@ test("mid-step failure excerpts stay bounded at the tail with step name and caus
   assert.equal(mergedLive.join(""), expectedSequence);
   assert.equal(mergedRes.excerpt, expectedSequence.trim());
 
-  // Verify default merged path (as used by main() with no explicit stdout/stderr) preserves exact order too.
-  const defaultMergedProc = spawnSync(
+  // Verify default separate-stream path (real outer process with distinct stdout/stderr pipes)
+  // preserves stdout -> stdout and stderr -> stderr instead of merging stderr into stdout.
+  const defaultSeparateErrOnly = spawnSync(
     process.execPath,
     [
       "--import",
       "tsx",
       "-e",
       `import { runCapturedStep } from "./scripts/grammar/review-gate.ts";
-       const res = await runCapturedStep(process.execPath, ["-e", ${JSON.stringify(interleaveCode)}]);
-       process.stdout.write("\\nEXCERPT:" + JSON.stringify(res));`,
+       const res = await runCapturedStep(process.execPath, ["-e", "console.error(12345)"]);
+       if (res.code !== 0 || !res.excerpt.includes("12345")) process.exit(2);`,
     ],
     { cwd: root, encoding: "utf8" },
   );
-  assert.equal(defaultMergedProc.status, 0, defaultMergedProc.stderr);
-  const [livePart, excerptJson] = defaultMergedProc.stdout.split("\nEXCERPT:");
-  assert.equal(livePart, expectedSequence);
-  assert.deepEqual(JSON.parse(excerptJson), { code: 1, excerpt: expectedSequence.trim() });
+  assert.equal(defaultSeparateErrOnly.status, 0, defaultSeparateErrOnly.stderr);
+  assert.equal(defaultSeparateErrOnly.stdout, "");
+  assert.equal(defaultSeparateErrOnly.stderr, "12345\n");
+
+  const separateChildCode = "process.stdout.write('OUT-LINE\\n'); console.error('ERR-LINE'); process.exit(1);";
+  const defaultSeparateBoth = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      "-e",
+      `import { runCapturedStep } from "./scripts/grammar/review-gate.ts";
+       const res = await runCapturedStep(process.execPath, ["-e", ${JSON.stringify(separateChildCode)}]);
+       process.stdout.write("EXCERPT:" + JSON.stringify(res));`,
+    ],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(defaultSeparateBoth.status, 0, defaultSeparateBoth.stderr);
+  const [separateOutPart, separateExcerptJson] = defaultSeparateBoth.stdout.split("EXCERPT:");
+  assert.equal(separateOutPart, "OUT-LINE\n");
+  assert.equal(defaultSeparateBoth.stderr, "ERR-LINE\n");
+  const separateRes = JSON.parse(separateExcerptJson) as { code: number; excerpt: string };
+  assert.equal(separateRes.code, 1);
+  assert.ok(separateRes.excerpt.includes("OUT-LINE") && separateRes.excerpt.includes("ERR-LINE"));
+
+  // Verify default merged-log path (as invoked by review_gate.py with stdout=log, stderr=STDOUT)
+  // detects shared fd 1/2 and preserves exact chronological interleaving and full real-time output.
+  const mergedDir = mkdtempSync(join(tmpdir(), "review-gate-merged-"));
+  try {
+    const mergedLogPath = join(mergedDir, "gate.log");
+    const logFd = openSync(mergedLogPath, "w+");
+    let defaultMergedStatus: number | null = null;
+    try {
+      const defaultMergedProc = spawnSync(
+        process.execPath,
+        [
+          "--import",
+          "tsx",
+          "-e",
+          `import { runCapturedStep } from "./scripts/grammar/review-gate.ts";
+           const res = await runCapturedStep(process.execPath, ["-e", ${JSON.stringify(interleaveCode)}]);
+           process.stdout.write("\\nEXCERPT:" + JSON.stringify(res));`,
+        ],
+        { cwd: root, stdio: ["ignore", logFd, logFd] },
+      );
+      defaultMergedStatus = defaultMergedProc.status;
+    } finally {
+      closeSync(logFd);
+    }
+    const mergedLogText = readFileSync(mergedLogPath, "utf8");
+    assert.equal(defaultMergedStatus, 0, mergedLogText);
+    const [livePart, excerptJson] = mergedLogText.split("\nEXCERPT:");
+    assert.equal(livePart, expectedSequence);
+    assert.deepEqual(JSON.parse(excerptJson), { code: 1, excerpt: expectedSequence.trim() });
+  } finally {
+    rmSync(mergedDir, { recursive: true, force: true });
+  }
 
   // Bounded excerpt in merged mode keeps full live stream while truncating only the returned excerpt.
   const longMergedLive: string[] = [];
@@ -336,4 +391,85 @@ test("mid-step failure excerpts stay bounded at the tail with step name and caus
   assert.ok(block.length <= 1000);
   assert.ok(block.includes("--- variants"));
   assert.ok(block.includes("MID-FAILURE: unregistered hit in rule after"));
+});
+
+test("merged log read error propagates as infra exit code 3 with diagnostics in live log and excerpt", async () => {
+  const captureStream = (target: string[]) => ({
+    write(chunk: Uint8Array | string) {
+      target.push(typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8"));
+      return true;
+    },
+  });
+
+  // Case 1: socket fails via setImmediate after connection while child exits 0 cleanly
+  const origCreateServer = net.createServer;
+  const live1: string[] = [];
+  net.createServer = new Proxy(origCreateServer, {
+    apply(target, thisArg, argArray) {
+      const server = Reflect.apply(target, thisArg, argArray) as net.Server;
+      server.on("connection", (socket) => {
+        setImmediate(() => socket.destroy(new Error("simulated read failure")));
+      });
+      return server;
+    },
+  });
+  try {
+    const failedStep = await runCapturedStep(process.execPath, ["-e", "process.exit(0)"], {
+      cwd: root,
+      stdout: captureStream(live1),
+      mergeStreams: true,
+    });
+    assert.equal(failedStep.code, 3);
+    assert.match(live1.join(""), /simulated read failure/);
+    assert.match(failedStep.excerpt, /simulated read failure/);
+
+    // Verify aggregateAsync treats the read error as an infra failure (exit 3) and preserves excerpt
+    const gateRes = await aggregateAsync(local, async (name) => {
+      if (name === "build") {
+        return runCapturedStep(process.execPath, ["-e", "process.exit(0)"], {
+          cwd: root,
+          stdout: captureStream([]),
+          mergeStreams: true,
+        });
+      }
+      return { code: 0, excerpt: "" };
+    });
+    assert.equal(gateRes.exit, 3);
+    assert.equal(gateRes.rows.find((r) => r.name === "build")?.status, "infra");
+    assert.match(formatFailureExcerpts(gateRes.failures), /simulated read failure/);
+  } finally {
+    net.createServer = origCreateServer;
+  }
+
+  // Case 2: socket fails mid-stream after receiving output while child exits 0
+  const live2: string[] = [];
+  net.createServer = new Proxy(origCreateServer, {
+    apply(target, thisArg, argArray) {
+      const server = Reflect.apply(target, thisArg, argArray) as net.Server;
+      server.on("connection", (socket) => {
+        socket.once("data", () => {
+          socket.destroy(new Error("mid-stream read failure"));
+        });
+      });
+      return server;
+    },
+  });
+  try {
+    const midStream = await runCapturedStep(
+      process.execPath,
+      ["-e", "process.stdout.write('PARTIAL-BEFORE-ERR\\n'); process.exit(0);"],
+      {
+        cwd: root,
+        stdout: captureStream(live2),
+        mergeStreams: true,
+      },
+    );
+    assert.equal(midStream.code, 3);
+    assert.ok(live2.join("").includes("PARTIAL-BEFORE-ERR"));
+    assert.match(live2.join(""), /mid-stream read failure/);
+    assert.ok(midStream.excerpt.includes("PARTIAL-BEFORE-ERR"));
+    assert.match(midStream.excerpt, /mid-stream read failure/);
+  } finally {
+    net.createServer = origCreateServer;
+  }
 });
