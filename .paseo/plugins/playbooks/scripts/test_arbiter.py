@@ -225,16 +225,157 @@ class Rework(unittest.TestCase):
         self.assertEqual(self.decide("ask-t3_triage_complex-1")["decision"], "escalate")
         self.assertIn("MODE repair", self.activate(human="服务已恢复"))
         self.loop += 1
-        self.submit(["R3"])
+        self.assertIn("OUTCOME changes_requested", self.submit(["R3"]))
+        self.assertEqual(self.read("dispatch.json")["route"], "direct")
+        self.assertIn("MODE repair", self.start())
+        self.loop += 1
+        self.assertIn("OUTCOME changes_requested", self.submit(["R4"]))
         self.assertEqual(self.decide("ask-t3_triage_complex-3")["decision"], "escalate")
-        result = self.decide("ask-t3_triage_complex-2")
+        result = self.decide("loop-t3_triage_complex-t2_fix_complex-3")
+        self.assertIn("累计加轮1", result["comment"])
+        self.assertIn("MODE repair", self.activate(result))
+        self.loop += 1
+        self.submit(["R5"])
+        result = self.decide("loop-t3_triage_complex-t2_fix_complex-4")
         self.assertIn("累计加轮2", result["comment"])
         self.assertIn("MODE repair", self.activate(result))
         self.loop += 1
-        self.assertIn("OUTCOME changes_requested", self.submit(["R4"]))
-        result = self.decide("loop-t3_triage_complex-t2_fix_complex-3", scopes={"R4": "file"})
+        self.assertIn("OUTCOME changes_requested", self.submit(["R6"]))
+        result = self.decide("loop-t3_triage_complex-t2_fix_complex-5", scopes={"R6": "file"})
         self.assertIn("MODE withdraw", self.activate(result))
         self.assertIn("MODE withdraw", self.start())
+
+    def test_consecutive_environment_asks(self):
+        self.lane = "backend_hard"
+        for number in (1, 2):
+            self.assertIn("OUTCOME limit_review", self.submit(["R1"], original="error", gate_item="R1"))
+            decision = self.decide(f"ask-t3_triage_backend-{number}")
+            self.assertEqual(decision["decision"], "escalate")
+            self.assertIn("环境未恢复", decision["comment"])
+            self.assertIn("累计加轮0", decision["comment"])
+            self.assertIn("MODE repair", self.activate(human="服务已恢复"))
+            self.loop += 1
+        for item in ("R2", "R3"):
+            self.assertIn("OUTCOME changes_requested", self.submit([item]))
+            self.assertEqual(self.read("dispatch.json")["route"], "direct")
+            self.loop += 1
+        self.submit(["R4"])
+        self.assertIn("累计加轮1", self.decide("loop-t3_triage_backend-t2_fix_backend-4")["comment"])
+
+    def test_environment_human_withdrawal(self):
+        self.lane = "backend_hard"
+        self.submit(["R1"], original="error", gate_item="R1")
+        self.assertIn("MODE withdraw", self.start("收窄 R1", human='{"R1":"src/r1"}'))
+        self.receipt({"R1": "withdrawn"})
+        self.loop += 1
+        self.assertIn("OUTCOME limit_review", self.submit(["R2"]))
+        self.assertIn("已收窄仍阻塞", self.decide("ask-t3_triage_backend-2")["comment"])
+
+    def test_environment_missing_or_conflicting_marker(self):
+        self.lane = "backend_hard"
+        self.submit(["R1"], original="error", gate_item="R1")
+        self.activate(human="服务已恢复")
+        name = "active-backend_hard-0.json"
+        marker = self.read(name)
+        (self.dir / name).unlink()
+        self.loop += 1
+        for index, value in enumerate((None, dict(marker, route="loop"), dict(marker, digest="bad")), 2):
+            if value is not None:
+                self.write(name, value)
+            self.assertIn("OUTCOME limit_review", self.submit(["R2"]))
+            gate = "ask-t3_triage_backend-2"
+            self.assertEqual(self.decide(gate)["decision"], "escalate")
+            (self.dir / f"decision-{gate}.json").rename(self.dir / f"case-{index}.json")
+            self.assertIn("RESTORED=1", self.run_code("RESTORED=1"))
+
+    def test_environment_at_cross_lane_limit(self):
+        self.lane = "routine"
+        self.rounds(2)
+        self.submit(outcome="replan")
+        self.loop += 1
+        self.lane = "backend_hard"
+        self.rounds(2, ["R2"])
+        self.assertIn("OUTCOME limit_review", self.submit(["R3"], original="error", gate_item="R3"))
+        self.assertIn("MODE repair", self.activate(human="已恢复"))
+        self.loop += 1
+        self.assertIn("OUTCOME limit_review", self.submit(["R4"]))
+        self.assertIn("累计加轮2", self.decide("ask-t3_triage_backend-2")["comment"])
+
+    def corrupt(self):
+        (self.dir / "history.json").write_text("{")
+        self.assertIn("STATE=corrupt", self.run_code("RESTORED=1"))
+
+    def test_rebuilt_at_limit_human_withdrawal(self):
+        self.lane = "backend_hard"
+        self.rounds(2)
+        self.rounds(2, ["R2"])
+        self.corrupt()
+        self.assertIn("OUTCOME limit_review", self.submit(["R1"]))
+        self.assertEqual(self.decide("ask-t3_triage_backend-1")["decision"], "escalate")
+        self.assertIn("MODE withdraw", self.start("请收窄撤回 R1", human='{"R1":"src/r1"}'))
+        self.assertIn("请收窄撤回 R1", self.start())
+        self.receipt({"R1": "withdrawn"})
+        self.loop += 1
+        self.lane = "complex"
+        self.assertIn("OUTCOME limit_review", self.submit(["R2"]))
+        self.assertEqual(self.decide("ask-t3_triage_complex-1")["decision"], "escalate")
+
+    def test_quick_rebuilt_at_limit_without_comment(self):
+        self.rounds(2)
+        self.corrupt()
+        self.submit(["R1"])
+        self.assertEqual(self.read("dispatch.json")["route"], "loop")
+        self.assertEqual(self.decide("loop-q3_review-q2_fix-2")["decision"], "escalate")
+        self.assertIn("MODE repair", self.start(f"REWORK_DIR={self.dir} lane=quick triage_loop=2 seq=1\n【预算】"))
+        self.assertEqual(self.read("active-quick-2.json")["comment"], "人工批准（无评语）")
+
+    def test_rebuilt_crosses_limit_with_fable(self):
+        self.lane = "backend_hard"
+        self.rounds(2)
+        self.corrupt()
+        self.rounds(2)
+        self.assertIn("OUTCOME limit_review", self.submit(["R2"], fable=["R1"]))
+        self.assertEqual(self.decide("ask-t3_triage_backend-1")["decision"], "escalate")
+        scopes = {"R1": "src/r1", "R2": "src/r2"}
+        self.assertIn("MODE withdraw HANDOFF fable", self.start("两项都撤回", human=json.dumps(scopes)))
+        self.receipt({"R2": "withdrawn"})
+        result = self.start(part="fable", expected="withdraw")
+        self.assertIn("MODE withdraw", result)
+        self.assertIn("两项都撤回", result)
+        self.assertIn("src/r1", result)
+        self.receipt({"R1": "withdrawn"}, "fable")
+        self.loop += 1
+        self.assertIn("OUTCOME approved", self.submit(outcome="approved", deferred=["R1", "R2"]))
+
+    def test_rebuilt_before_limit_then_reaches_limit(self):
+        self.lane = "backend_hard"
+        self.rounds(2)
+        self.rounds(1, ["R2"])
+        self.corrupt()
+        self.rounds(1)
+        self.assertEqual(self.read("dispatch.json")["route"], "direct")
+        self.assertIn("OUTCOME limit_review", self.submit(["R2"]))
+        self.assertEqual(self.decide("ask-t3_triage_backend-1")["decision"], "escalate")
+        self.assertIn("MODE repair", self.activate(human="已核实"))
+        self.loop += 1
+        self.submit(outcome="replan")
+        self.loop += 1
+        self.lane = "complex"
+        self.assertIn("OUTCOME limit_review", self.submit(["R3"]))
+        self.assertEqual(self.decide("ask-t3_triage_complex-1")["decision"], "escalate")
+
+    def test_empty_and_missing_previous_snapshot(self):
+        self.submit(["R1", "R2"], nonblocking=["R2"])
+        self.loop += 1
+        self.submit(["R2"], nonblocking=["R2"])
+        self.loop += 1
+        self.submit(["R3"])
+        gate = "loop-q3_review-q2_fix-2"
+        self.assertIn("规则1", self.decide(gate)["comment"])
+        h = self.read("history.json")
+        self.assertEqual(h["rounds"][-2].pop("blocking_ids"), [])
+        self.write("history.json", h)
+        self.assertIn("缺少可比上轮", self.decide(gate + "~2")["comment"])
 
     def mixed(self, native):
         self.lane = "routine"

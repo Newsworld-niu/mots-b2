@@ -475,7 +475,7 @@ steps:
                 raise ValueError("不安全的标记")
             if marker.exists():
                 m = read(marker.name)
-                if m["digest"] != digest(d) or m["route"] != route:
+                if m["digest"] != digest(d) or m["route"] != route or m["environment_only"] != d["environment_only"]:
                     raise ValueError("标记冲突")
                 if m["source"] == "role":
                     if not re.fullmatch(r"[a-z0-9_~-]+", m["gate"]):
@@ -509,13 +509,13 @@ steps:
                         or saved["mode"] not in ("repair", "withdraw")
                         or any(saved[k] != d[k] for k in ("run_id", "playbook", "lane", "seq", "triage_loop"))):
                     raise ValueError("未确认的裁决")
-                return dict(saved, source="role", route=route)
+                return dict(saved, source="role", route=route, environment_only=d["environment_only"])
             if message.startswith(("the role ", "the manager ", "ARB ")) or (route == "loop" and message and not message.startswith("the human said: ")):
                 raise ValueError("来源不明")
             scopes = json.loads(human_scopes) if human_scopes else {}
             actions = {k: dict(action="defer") if v == "defer" else dict(action="withdraw", scope=v) for k,v in scopes.items()}
             return dict(source="human", route=route, comment=message or "人工批准（无评语）", digest=digest(d),
-                        mode="withdraw" if actions else "repair", actions=actions)
+                        mode="withdraw" if actions else "repair", actions=actions, environment_only=d["environment_only"])
 
         d = read("dispatch.json")
         if d["kind"] != "rework" or d["lane"] != lane or d["run_id"] != directory.name:
@@ -525,7 +525,8 @@ steps:
         route = d["route"]
         try:
             row = read("history.json")["rounds"][-1]
-            if row["digest"] != digest(d) or route not in ("direct", "ask", "loop"):
+            if (row["digest"] != digest(d) or route not in ("direct", "ask", "loop")
+                    or row["environment_only"] != d["environment_only"]):
                 raise ValueError("派单不符")
             m = confirm() if route != "direct" else dict(mode="repair", actions={}, comment="")
             if m["mode"] == "withdraw":
@@ -686,7 +687,7 @@ steps:
         PY
 
         硬性要求：
-        - 仓库根 .paseo/checks.json 声明 gate 时，提交前运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，修到退出码为 0。审查前流水线还会再跑一次，失败按阻塞 (b) 打回。
+        - 提交前按仓库声明运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。最后一步必须全量通过，不得硬修或放宽检查，未通过如实上报。
         - 本步骤时限 4 小时，到 3.5 小时时开始收尾：提交已完成部分，并在汇报里写明未完成项。
 
         【界面核对】
@@ -1263,29 +1264,35 @@ steps:
             require(previous_items.keys() <= h["items"].keys(), "missing items")
             blocking = []
             markers = set(directory.glob("active-*.json"))
-            gated = bool(markers)
+            gated = False
             no_exit = False
             withdrawn = set()
             for r in rounds[:-1]:
                 withdrawn.difference_update(r["native_ids"] + r["fable_ids"])
                 if r.get("route") not in ("loop", "ask"):
                     continue
-                gated = True
                 marker = directory / f"active-{r['lane']}-{r['triage_loop']}.json"
                 try:
                     m = json.loads(marker.read_text())
-                    require(m["digest"] == r["digest"] and m["mode"] in ("repair", "withdraw"), "unconfirmed")
+                    require(m["digest"] == r["digest"] and m["route"] == r["route"]
+                            and m["environment_only"] is r["environment_only"]
+                            and m["mode"] in ("repair", "withdraw"), "unconfirmed")
+                    if r["environment_only"]:
+                        require(r["route"] == "ask" and r["gate_status"] == "error" and len(r["blocking_ids"]) == 1
+                                and m["source"] == "human" and m["comment"].strip()
+                                and (m["mode"] == "withdraw" or m["actions"] == {}), "environment approval")
                     if m["source"] == "role":
                         require(re.fullmatch(r"[a-z0-9_~-]+", m["gate"]), "gate id")
                         decision = json.loads((directory / f"decision-{m['gate']}.json").read_text())
                         require(all(m[k] == decision[k] for k in ("gate", "digest", "mode", "actions", "comment")), "decision")
                     else:
                         require(m["source"] == "human", "source")
-                except (ValueError, TypeError, KeyError, OSError) as error:
+                except (ValueError, TypeError, KeyError, OSError, AttributeError) as error:
                     print("生效凭据异常，交裁决", marker.name, str(error))
                     no_exit = True
                     continue
                 markers.discard(marker)
+                gated |= not r["environment_only"] or m["mode"] == "withdraw"
                 if m["mode"] == "withdraw":
                     no_exit = True
                     for role in ("native", "fable"):
@@ -1316,18 +1323,23 @@ steps:
             k = sum(r["lane"] == lane for r in prior)
             b = sum(bool(r["fable_ids"]) and receipt(r, "fable") is not None for r in prior)
             limit = {"quick": 2, "complex": 3}.get(lane, 4)
+            rebuilt = any(directory.glob("history.corrupt-*.json"))
+            # After a rebuild the step loop is an upper bound on the lost edge count.
+            gated |= bool(markers) or no_exit or (rebuilt and int(loop) >= limit)
             route = "direct"
+            environment_only = False
             if rework:
                 if k >= limit or (playbook == "quick" and gated):
                     route = "loop"
-                elif playbook == "t123" and (
-                    gated
-                    or (limit == 4 and (len(prior) >= 4 or (fable and b >= 2)))
-                    or (gate == "error" and blocking == [gate_item])
-                ):
-                    route = "ask"
-            d.update(route=route, blocking_ids=blocking, gate_status=gate)
-            row.update(route=route, blocking_ids=blocking, gate_status=gate, gate_evidence=evidence)
+                elif playbook == "t123":
+                    if gated or (limit == 4 and (len(prior) >= 4 or (fable and b >= 2))):
+                        route = "ask"
+                    elif gate == "error" and blocking == [gate_item]:
+                        route = "ask"
+                        environment_only = not rebuilt
+            routing = dict(route=route, environment_only=environment_only, blocking_ids=blocking, gate_status=gate)
+            d.update(routing)
+            row.update(routing, gate_evidence=evidence)
             if rework:
                 row["digest"] = digest(d)
             (directory / "history.next.json").write_text(json.dumps(h, ensure_ascii=False, indent=2))
