@@ -2,34 +2,22 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { GrammarData } from "../../src/lib/grammar.ts";
-import { atlasPath, baseFile, parseBase, readJson, root } from "./check-base.ts";
+import { atlasPath, readJson, root } from "./check-base.ts";
+import { checkChoices, leaks, validateBudgets, validateHints } from "./declarations.ts";
 import {
-  checkChoices,
-  leaks,
-  relaxations,
-  validateBudgets,
-  validateHints,
-  type Budget,
-  type HintPolicy,
-  hints,
-} from "./declarations.ts";
+  compareHistory,
+  hitIdentity as identity,
+  reviewHistory,
+  type Decision,
+  type Frozen,
+  type ReviewHistoryOptions,
+} from "./quality-history.ts";
 import { questions } from "./questions.ts";
 import { checkSamples, checkSource } from "./samples.ts";
 import { inspect, instructions, rules, type Hit } from "./variants.ts";
 
-export interface Frozen extends Hit {
-  group: string;
-  deferred?: string;
-}
-interface Decision extends Hit {
-  conclusion: "invalid-candidate" | "inapplicable";
-  reason: string;
-  reference: string;
-}
+export { compareHistory, reviewHistory, type Frozen, type ReviewHistoryOptions };
 const dir = "data/grammar/checks/";
-function identity(h: Hit) {
-  return JSON.stringify([h.source, h.id, h.kind, h.rule, h.version, h.direction, h.form, h.fingerprint]);
-}
 
 // Declared in rules.json, the only place that decides which rules just remind.
 const advisoryRules = new Set(rules.filter((r) => r.advisory !== undefined).map((r) => r.id));
@@ -97,13 +85,6 @@ export function reconcile(actual: Hit[], pending: Frozen[], reviewed: Decision[]
   return advisory;
 }
 
-export function compareHistory(previous: Frozen[] | undefined, pending: Frozen[]) {
-  if (previous === undefined) return;
-  const available = new Set(previous.map(identity));
-  for (const entry of pending)
-    assert.ok(available.delete(identity(entry)), "new or revived frozen item: " + identity(entry));
-}
-
 export function snapshot() {
   const data = readJson<GrammarData>(atlasPath);
   const bank = questions(data);
@@ -158,28 +139,6 @@ export function variantReport(result: ReturnType<typeof snapshot>) {
   const { pending, reviewed } = registers();
   const advisory = new Set(advisories(result.hits, pending, reviewed));
   return { ...result, hits: result.hits.map((h) => ({ ...h, advisory: advisory.has(h) })) };
-}
-
-export function reviewHistory(base: string) {
-  function previous<T>(name: string) {
-    const path = dir + name + ".json";
-    const text = baseFile(base, path);
-    return text === undefined ? undefined : parseBase<T[]>(text, path);
-  }
-  const frozen = previous<Frozen>("frozen");
-  if (frozen === undefined) console.log("首次引入存量台账，核对当前快照");
-  compareHistory(frozen, readJson<Frozen[]>(dir + "frozen.json"));
-  const prior = new Set((previous<Decision>("decisions") ?? []).map((d) => JSON.stringify(d)));
-  const added = readJson<Decision[]>(dir + "decisions.json").filter((d) => !prior.has(JSON.stringify(d)));
-  console.log("新增或变更裁决，须 T3 核对", added.length);
-  for (const d of added) console.log(JSON.stringify(d));
-  for (const note of relaxations(previous<Budget>("budgets") ?? [])) console.log("题量或比例放宽", note);
-  for (const old of previous<HintPolicy>("hints") ?? []) {
-    const current = hints.find((h) => h.point === old.point);
-    for (const field of ["tense", "choices"] as const)
-      for (const tag of current?.[field] ?? [])
-        if (!old[field].includes(tag)) console.log("提示授权增加", old.point, tag, field);
-  }
 }
 
 export function reportVariants() {

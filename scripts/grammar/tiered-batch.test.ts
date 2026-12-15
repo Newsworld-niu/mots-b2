@@ -3745,7 +3745,9 @@ test("pronoun tables vs Lexique383 & conj.json: indefinis quickref cell by cell"
   assert.equal(stripMarks(qr.rows[4][3]), `Certains ${conjByInf("refuser").f.pres[5]}.`);
   assert.equal(stripMarks(qr.rows[5][3]), `J'en ${conjByInf("vouloir").f.pres[0]} d'autres.`);
   assert.equal(stripMarks(qr.rows[6][3]), `Aucun n'${etre.f.pres[2]} ${conjByInf("venir").pp}.`);
-  assert.equal(stripMarks(qr.rows[7][3]), `${imperatifForm(conjByInf("choisir"), 1)[0].toUpperCase()}${imperatifForm(conjByInf("choisir"), 1).slice(1)} n'importe lequel.`);
+  const choisirImp = imperatifForm(conjByInf("choisir"), 1);
+  assert.ok(choisirImp);
+  assert.equal(stripMarks(qr.rows[7][3]), `${choisirImp[0].toUpperCase()}${choisirImp.slice(1)} n'importe lequel.`);
   const r7Pron = /n'importe ([a-zà-ÿ]+)\.$/.exec(stripMarks(qr.rows[7][3]));
   assert.ok(r7Pron, `indefinis qr R7C3 failed to parse pronoun: ${qr.rows[7][3]}`);
   assertLexCgram(r7Pron[1], ["PRO:rel"], "m", "s", `indefinis qr R7C3 (${r7Pron[1]})`);
@@ -4862,7 +4864,9 @@ test("syntax-2 tables vs conj.json & Lexique383: mise-en-relief, nominalisation,
   assert.ok(causAgent);
   assert.equal(causAgent.rows.length, 5);
   assert.equal(stripMarks(causAgent.rows[1][2]), `Je le lui ${faire.f.pres[0]} lire.`);
-  assert.equal(stripMarks(causAgent.rows[4][2]), `${imperatifForm(faire, 1).replace(/^./, (c) => c.toUpperCase())}-le-lui lire.`);
+  const faireImp = imperatifForm(faire, 1);
+  assert.ok(faireImp);
+  assert.equal(stripMarks(causAgent.rows[4][2]), `${faireImp.replace(/^./, (c) => c.toUpperCase())}-le-lui lire.`);
   assertCliticOrder("le-lui", "imp-aff", "causatif agent R4");
 
   const causPp = caus.tables!.find((t) => t.title === "使役与感官结构过去分词配合总表")!;
