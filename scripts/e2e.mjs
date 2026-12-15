@@ -3,6 +3,7 @@
 import { chromium } from "playwright";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
+import { captureWaitError, evaluateWaitCheck } from "./e2e-lib.mjs";
 
 const BASE = (process.env.FR_URL ?? "http://127.0.0.1:5190/").replace(/\/?$/, "/");
 const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -453,35 +454,27 @@ check(
 check("篇章 shows the grid score (5 × 3 = 15/25)", (await p3.locator(".essay-total").first().innerText()).replace(/\s+/g, "") === "15/25");
 check("篇章 shows the corrected version", (await p3.getByText("改好的版本").count()) === 1);
 await p3.locator("summary", { hasText: "逐处修改" }).first().click();
-let essayPointErr = "";
-await p3.locator(".essay-point").first().waitFor({ state: "visible", timeout: 10000 }).catch((e) => {
-  essayPointErr = String(e?.message ?? e).split("\n")[0];
-});
+const essayPointWait = await captureWaitError(
+  p3.locator(".essay-point").first().waitFor({ state: "visible", timeout: 10000 }),
+);
 const keepNoteBtn = p3.getByRole("button", { name: /存进错句本/ }).first();
 await keepNoteBtn.waitFor({ state: "visible", timeout: 10000 });
 await keepNoteBtn.click();
-let keepNoteErr = "";
-await p3
-  .getByRole("button", { name: /已存进错句本/ })
-  .first()
-  .waitFor({ state: "visible", timeout: 10000 })
-  .catch((e) => {
-    keepNoteErr = String(e?.message ?? e).split("\n")[0];
-  });
-await p3
-  .waitForFunction(
+const keepNoteBtnWait = await captureWaitError(
+  p3.getByRole("button", { name: /已存进错句本/ }).first().waitFor({ state: "visible", timeout: 10000 }),
+);
+const keepNoteStoreWait = await captureWaitError(
+  p3.waitForFunction(
     () => (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").essayNotes?.length ?? 0) === 1,
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    keepNoteErr = keepNoteErr || String(e?.message ?? e).split("\n")[0];
-  });
-check(
-  "篇章 keeps a correction in the 错句本",
-  (await progressOf(p3))?.essayNotes?.length === 1 && (await p3.getByRole("button", { name: /已存进错句本/ }).count()) === 1,
-  [essayPointErr, keepNoteErr].filter(Boolean).join(" | "),
+  ),
 );
+const keepNoteCheck = evaluateWaitCheck(
+  (await progressOf(p3))?.essayNotes?.length === 1 && (await p3.getByRole("button", { name: /已存进错句本/ }).count()) === 1,
+  [essayPointWait, keepNoteBtnWait, keepNoteStoreWait],
+);
+check("篇章 keeps a correction in the 错句本", keepNoteCheck.ok, keepNoteCheck.detail);
 await p3.getByRole("button", { name: /照批改改一稿/ }).click();
 const second = (await p3.locator(".essay-input").inputValue()).replace("il fait beau", "il faisait beau");
 await p3.locator(".essay-input").fill(second);
@@ -493,28 +486,32 @@ await p3.getByRole("button", { name: /看范文/ }).click();
 await p3.waitForSelector(".essay-model", { timeout: 10000 }).catch(() => {});
 check("篇章 shows a model text with patterns to reuse", /Merci mille fois pour/.test(await p3.locator(".essay-model").innerText().catch(() => "")) && sent("essay_model")?.learnerText === second);
 await p3.getByRole("button", { name: /返回题目/ }).click();
-let historyErr = "";
-await p3.locator(".essay-history").waitFor({ state: "visible", timeout: 10000 }).catch((e) => {
-  historyErr = String(e?.message ?? e).split("\n")[0];
-});
-check("篇章 history lists both drafts' scores", /15\/25 → 二稿 17\/25/.test(await p3.locator(".essay-history").innerText()) && /错句本（1）/.test(await p3.locator("main").innerText()), historyErr);
+const historyWait = await captureWaitError(
+  p3.locator(".essay-history").waitFor({ state: "visible", timeout: 10000 }),
+);
+const historyText = historyWait.ok ? await p3.locator(".essay-history").innerText() : "";
+const historyCheck = evaluateWaitCheck(
+  /15\/25 → 二稿 17\/25/.test(historyText) && /错句本（1）/.test(await p3.locator("main").innerText()),
+  [historyWait],
+);
+check("篇章 history lists both drafts' scores", historyCheck.ok, historyCheck.detail);
 await p3.getByRole("button", { name: /出题并开始写/ }).click();
-let newTaskErr = "";
-await p3.waitForSelector(".essay-title", { timeout: 10000 }).catch((e) => {
-  newTaskErr = String(e?.message ?? e).split("\n")[0];
-});
-await p3
-  .waitForFunction(
+const newTaskTitleWait = await captureWaitError(p3.waitForSelector(".essay-title", { timeout: 10000 }));
+const newTaskStoreWait = await captureWaitError(
+  p3.waitForFunction(
     () => (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").essayTasks?.length ?? 0) === 1,
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    newTaskErr = newTaskErr || String(e?.message ?? e).split("\n")[0];
-  });
+  ),
+);
 const newTitle = await p3.locator(".essay-title").innerText().catch(() => "");
 const keptTasks = (await progressOf(p3))?.essayTasks?.length;
-check("篇章 opens a new AI task and keeps it", newTitle === "邀请同学参加读书会" && keptTasks === 1, `title=${newTitle} kept=${keptTasks} calls=${aiCalls.map((c) => c.name).join(",")}${newTaskErr ? ` err=${newTaskErr}` : ""}`);
+const newTaskCheck = evaluateWaitCheck(
+  newTitle === "邀请同学参加读书会" && keptTasks === 1,
+  [newTaskTitleWait, newTaskStoreWait],
+  `title=${newTitle} kept=${keptTasks} calls=${aiCalls.map((c) => c.name).join(",")}`,
+);
+check("篇章 opens a new AI task and keeps it", newTaskCheck.ok, newTaskCheck.detail);
 check("篇章 asks for the new task away from the written titles", Array.isArray(sent("essay_task")?.avoid) && !!aiTitle);
 
 // 10) 听力理解: three short recordings, read aloud at the exam's rhythm, answered and scored
@@ -584,20 +581,21 @@ check(
 check("口语 calibrates and shows the four AI criteria (0+1+1+1 = 3/20)", (await p3.locator(".essay-total").innerText().catch(() => "")).replace(/\s+/g, "") === "3/20");
 await p3.locator(".essay-box .segmented button", { hasText: /^3 ·/ }).click();
 check("口语 adds the self-rated pronunciation (6/25)", (await p3.locator(".essay-total").innerText()).replace(/\s+/g, "") === "6/25");
-let speakLogErr = "";
-await p3
-  .waitForFunction(
+const speakLogWait = await captureWaitError(
+  p3.waitForFunction(
     () =>
       (JSON.parse(localStorage.getItem("word-atlas:v2:francais-b2-lexicon") || "{}").examLog ?? []).some(
         (r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true,
       ),
     null,
     { timeout: 10000 },
-  )
-  .catch((e) => {
-    speakLogErr = String(e?.message ?? e).split("\n")[0];
-  });
-check("口语 updates examLog score out of 25 with typed marker", (await progressOf(p3))?.examLog?.some((r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true), speakLogErr);
+  ),
+);
+const speakLogCheck = evaluateWaitCheck(
+  Boolean((await progressOf(p3))?.examLog?.some((r) => r.part === "speak" && r.score === 6 && r.total === 25 && r.typed === true)),
+  [speakLogWait],
+);
+check("口语 updates examLog score out of 25 with typed marker", speakLogCheck.ok, speakLogCheck.detail);
 await p3.screenshot({ path: "output/e2e/speaking-result.png", fullPage: true });
 
 // 12) Google Gemini native protocol: configured via 我的 → AI 接口 1-step wizard, then used in 篇章写作 (x-goog-api-key, never in URL)

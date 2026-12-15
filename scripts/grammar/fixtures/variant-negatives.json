@@ -33,7 +33,7 @@
   },
   {
     "round": 2,
-    "item": "R3",
+    "item": "R4",
     "source": "第 2 轮返工用例（提交 1af02f6f）",
     "reason": "encore 后 falloir 的固定倒装",
     "cases": [

@@ -38,6 +38,18 @@ jobs:
         run: |
           npm run lexicon:grammar
           git diff --exit-code -- public/atlas/grammar.json public/atlas/grammar-meta.json
+      - name: Run grammar review gate
+        env:
+          REVIEW_GATE_BASE: ${{ github.event.before }}
+        run: |
+          if [[ "$REVIEW_GATE_BASE" =~ ^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$ && ! "$REVIEW_GATE_BASE" =~ ^0+$ ]]; then
+            if ! git cat-file -e "${REVIEW_GATE_BASE}^{commit}" 2>/dev/null; then
+              if ! git fetch --no-tags --depth=1 origin "$REVIEW_GATE_BASE"; then
+                echo "::warning::无法获取推送前提交 $REVIEW_GATE_BASE，门禁将跳过依赖基准的差异检查"
+              fi
+            fi
+          fi
+          npm run gate:review
       - run: npm test
       - run: npm run test:ui
       - run: npm --prefix server test
