@@ -204,3 +204,22 @@
 | run_5c8f82-R30 | open | quick | comparaison-nuances:sv0b6u | 错项 toujours mieux 是否足够自然存疑；错项 toujours plus bonnes 的错因宜说明与 de plus en plus bon 为何不同。 | run_5c8f82、PR #77 | 2026-12-16 | 主类型 B。首次提出于第 2 次分诊。 |
 | run_5c8f82-R32 | open | quick | comparatif:1osl8o4；提示同类的 comparatif:uyovx6 | 1osl8o4 不收将来时「Il vaudra mieux vérifier l'horaire du train avant de partir.」，同规则 j30xla 却接受 vaudra。原句是现在时，是否符合改写要求有争议，建议补收或在提示中限定时态。 | run_5c8f82、PR #77 | 2026-12-16 | 主类型 A。首次提出于第 4 次分诊。 |
 | run_5c8f82-R33 | open | quick | comparaison-nuances:1tpl84d | 不收「un nombre de plus en plus grand de」「un nombre toujours plus grand de」。这两种写法另加名词 nombre，是否符合提示有争议，建议补收或在提示中写明不另加名词。 | run_5c8f82、PR #77 | 2026-12-16 | 主类型 A。首次提出于第 4 次分诊。 |
+| run_e8e420-R15 | open | quick | negation:16opzv7、1522ahz；negation-nuances:gt0ln0 | 三道题的错项排除线索偏弱，反例都需额外设定才通顺，可加可见线索。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 B。首次提出于第 1 次分诊。 |
+| run_e8e420-R16 | open | quick | negation-nuances:1di7dnb、kqk4yu；negation:2wzfrz | 少数题可再放宽收答（分句写法、答 Mais si 等），或用 h 限定。kqk4yu 已在第 3 轮提示保留 sais。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 A。首次提出于第 1 次分诊。 |
+| run_e8e420-R17 | open | quick | negation:1vexa6z 及讲义「不用 moi oui」；restriction:74zzko | 两处说法过强。moi oui 宜加语体限定，与 toniques 口径一致；ne fait qu'arriver 宜改用近过去线索。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 J。首次提出于第 1 次分诊。 |
+| run_e8e420-R18 | open | quick | restriction:t1677u | ne boit pas ni ne mange 判错缺来源，宜核证或换错项。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 B。首次提出于第 1 次分诊。 |
+| run_e8e420-R19 | open | quick | restriction:r6zi5l、5oqgqt、1hf2t8u；rest-inv-subject-que 部分题 | 限制关系句语式题偏弱，主要考 qui / que 或词序，没有真正考语式。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 K。首次提出于第 1 次分诊。 |
+| run_e8e420-R20 | open | quick | negation:y078t3、15ixvkl、o72b0f；restriction:bjkhcr 等 | 旧题解析仍有较多「必须 / 只能」，多为规范性规则，可后续清理措辞。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 J。首次提出于第 1 次分诊。 |
+| run_e8e420-R21 | open | quick | negation-nuances:gt0ln0、1p3yqsg；negation:12l26il | 零星文字问题：缺对话破折号、pas toujours 答 souvent 略不自然、salle 译成「教室」不完全对应。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 I。首次提出于第 1 次分诊。 |
+| run_e8e420-R22 | open | quick | 三点讲义展开、练习反馈、冲刺解析 × 桌面 / 窄屏；scripts/grammar/coverage.test.ts 6a 块 | 界面抽查不全，只有三张讲义首屏的两种宽度截图，展开、练习反馈和冲刺解析状态待补。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 M。首次提出于第 1 次分诊。 原文另提的 gramSkip 迁移用例已在 coverage.test.ts 补上两道，PR 草稿旧措辞已随收尾更正。 |
+| run_e8e420-R23 | open | quick | public/lexdb/e/chan.json | lexdb 旧副本 chance 例句叹号前缺空格，不随 lexicon:build 重建。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 E。首次提出于第 1 次分诊。 |
+| run_e8e420-R24 | open | quick | src/lib/grammar-discourse.ts:731（ng4，indefinis） | 否定主语处 pas un 或可成立，现判错。属外点，6a 不改。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 B。首次提出于第 1 次分诊。 |
+| run_e8e420-R25 | open | quick | restriction:1urcyvs | 「几乎售罄」线索不够精确，可给出确切余量，使 pas que、plus seulement 直接矛盾。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 B。首次提出于第 2 次分诊。 |
+| run_e8e420-R26 | open | quick | restriction:193fzxj；negation-nuances:1adzedv、gew641 | ni … ni 改错题调换两项后判错，可加收或用 h 限定。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 A。首次提出于第 2 次分诊。 |
+| run_e8e420-R27 | open | quick | negation-nuances:dxpyh | 读音题例句前后语境不连贯（报名人数与「读得越多进步越快」用冒号相连），宜换语境。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 I。首次提出于第 2 次分诊。 |
+| run_e8e420-R28 | open | quick | scripts/grammar/coverage.test.ts:6445（首次登记时的行号） | 6a 测试的 personLeak 豁免按整句正则匹配，范围偏宽，宜精确到目标配合空。当前成品未见借此漏过错误。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 N。首次提出于第 2 次分诊。 |
+| run_e8e420-R29 | open | quick | data/grammar/coverage/negation.json neg-subject-frame | 阳性 Aucun 作主语没有题，讲义有例句，后续改题时可补。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 K。首次提出于第 2 次分诊。 |
+| run_e8e420-R30 | open | quick | negation-nuances:23h4mo | 选项代回后句法不通（… est /ply/ est fautif），宜改成名词性选项，判题结果不受影响。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 I。首次提出于第 3 次分诊。 |
+| run_e8e420-R31 | open | quick | negation:1o8aqu9 | 未说明为何不收 encore jamais（表示「从没读过」，与「还没读」不同），可在 h 里说清。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 A。首次提出于第 4 次分诊。 |
+| run_e8e420-R32 | open | quick | negation-nuances:1367d6m | 没有提示，换指示限定词 ce 判错，可用 h 限定泛指。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 A。首次提出于第 4 次分诊。 |
+| run_e8e420-R33 | open | quick | data/grammar/checks/samples.json（negation-nuances:1umoct6） | 错形样本 pas de prime ni indemnité 的来源不够具体，建议核证并补直接出处。 | run_e8e420、PR 待回填 | 2026-12-17 | 主类型 L。首次提出于第 4 次分诊。 |
