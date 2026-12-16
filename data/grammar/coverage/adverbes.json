@@ -1173,9 +1173,15 @@
         "Ce train est {k:aussi} rapide que l'avion, et il est {k:aussi} plus silencieux."
       ],
       "drills": [
-        { "s": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve." },
-        { "s": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans." },
-        { "s": "Ce nouveau train est aussi silencieux que le métro moderne." }
+        {
+          "s": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve."
+        },
+        {
+          "s": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans."
+        },
+        {
+          "s": "Ce nouveau train est aussi silencieux que le métro moderne."
+        }
       ],
       "refs": [
         {
@@ -1185,15 +1191,37 @@
           "status": "checked",
           "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
         },
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aussi 的位置与词义", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "aussi 的位置与词义",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-37", "A-32", "O-47"],
+      "from": [
+        "F-37",
+        "A-32",
+        "O-47"
+      ],
       "cross": {
         "topic": "aussi-therefore",
-        "owner": { "point": "registre-inversion", "rule": "ri-aussi-therefore" },
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-aussi-therefore"
+        },
         "peers": [
-          { "point": "cause-consequence", "rule": "cc-dou-aussi-inv" },
-          { "point": "adverbes", "rule": "adv-front-inversion" }
+          {
+            "point": "adverbes",
+            "rule": "adv-front-inversion"
+          },
+          {
+            "point": "cause-consequence",
+            "rule": "cc-dou-aussi-inv"
+          },
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          }
         ]
       }
     },
@@ -1413,9 +1441,15 @@
         "{k:En vain} {v:a-t-il} cherché la clé dans toute la maison."
       ],
       "drills": [
-        { "s": "Ainsi s'achève ce colloque consacré aux énergies renouvelables." },
-        { "s": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat." },
-        { "s": "En vain a-t-il tenté de joindre le service client avant la fermeture." }
+        {
+          "s": "Ainsi s'achève ce colloque consacré aux énergies renouvelables."
+        },
+        {
+          "s": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat."
+        },
+        {
+          "s": "En vain a-t-il tenté de joindre le service client avant la fermeture."
+        }
       ],
       "refs": [
         {
@@ -1425,9 +1459,33 @@
           "status": "checked",
           "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
         },
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ainsi / du moins 句首倒装", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "ainsi / du moins 句首倒装",
+          "status": "unchecked"
+        }
       ],
-      "from": ["O-49"]
+      "from": [
+        "O-49"
+      ],
+      "cross": {
+        "topic": "ainsi-fronted-inversion",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-optional-inv-adverbs"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-sense-shifts"
+          },
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          }
+        ]
+      }
     }
   ],
   "decisions": [

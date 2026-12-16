@@ -203,15 +203,46 @@
         "Prends un manteau, {k:au cas où} il {v:ferait} froid ce soir."
       ],
       "drills": [
-        { "s": "Même si la salle est presque pleine ce soir, les organisateurs gardent quelques sièges libres." },
-        { "s": "Si tu viendras avec nous samedi matin, préviens-moi avant vendredi soir." },
-        { "s": "Je me demande si nos collègues pourront nous rejoindre demain soir." },
-        { "s": "Je laisse mes clés chez la gardienne, au cas où tu aurais besoin de passer demain matin." }
+        {
+          "s": "Même si la salle est presque pleine ce soir, les organisateurs gardent quelques sièges libres."
+        },
+        {
+          "s": "Si tu viendras avec nous samedi matin, préviens-moi avant vendredi soir."
+        },
+        {
+          "s": "Je me demande si nos collègues pourront nous rejoindre demain soir."
+        },
+        {
+          "s": "Je laisse mes clés chez la gardienne, au cas où tu aurais besoin de passer demain matin."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : Même si, si et au cas où", "topic": "même si、条件/疑问 si 与 au cas où", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : Même si, si et au cas où",
+          "topic": "même si、条件/疑问 si 与 au cas où",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-08", "F-09", "F-10", "O-09"]
+      "from": [
+        "F-08",
+        "F-09",
+        "F-10",
+        "O-09"
+      ],
+      "cross": {
+        "topic": "meme-si-indicatif-vs-bien-que",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-ind-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "si-subj-will-need-emotion-doubt",
@@ -295,25 +326,70 @@
         "Elle est partie {k:sans que} nous {v:puissions} la saluer."
       ],
       "drills": [
-        { "s": "Bien qu'il soit malade, il est venu travailler." },
-        { "s": "Je parle lentement pour que tout le monde comprenne." },
-        { "s": "Il sortira à condition qu'il fasse beau." },
-        { "s": "Elle est partie sans que nous puissions lui dire au revoir." },
-        { "s": "Bien que le musée est gratuit, peu de gens le visitent." },
-        { "s": "Les syndicats continueront la grève jusqu'à ce que la direction fasse une proposition sérieuse." },
-        { "s": "Nous organiserons le concert dans la cour, pourvu qu'il fasse beau samedi soir." },
-        { "s": "Je vous envoie le plan afin que vous pouvez trouver l'entrée facilement." },
-        { "s": "Quoique ce quartier soit très calme le soir, les commerces y restent ouverts jusqu'à vingt heures." },
-        { "s": "Installez-vous dans le salon en attendant que le directeur puisse vous recevoir." }
+        {
+          "s": "Bien qu'il soit malade, il est venu travailler."
+        },
+        {
+          "s": "Je parle lentement pour que tout le monde comprenne."
+        },
+        {
+          "s": "Il sortira à condition qu'il fasse beau."
+        },
+        {
+          "s": "Elle est partie sans que nous puissions lui dire au revoir."
+        },
+        {
+          "s": "Bien que le musée est gratuit, peu de gens le visitent."
+        },
+        {
+          "s": "Les syndicats continueront la grève jusqu'à ce que la direction fasse une proposition sérieuse."
+        },
+        {
+          "s": "Nous organiserons le concert dans la cour, pourvu qu'il fasse beau samedi soir."
+        },
+        {
+          "s": "Je vous envoie le plan afin que vous pouvez trouver l'entrée facilement."
+        },
+        {
+          "s": "Quoique ce quartier soit très calme le soir, les commerces y restent ouverts jusqu'à vingt heures."
+        },
+        {
+          "s": "Installez-vous dans le salon en attendant que le directeur puisse vous recevoir."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定接虚拟式的核心连词", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "固定接虚拟式的核心连词",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-16", "F-17", "F-18", "F-19", "F-20", "O-02", "O-09"],
+      "from": [
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "O-02",
+        "O-09"
+      ],
       "cross": {
         "topic": "subjonctif-conjunctions",
-        "owner": { "point": "subjonctif", "rule": "subj-conjs" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+        "owner": {
+          "point": "subjonctif",
+          "rule": "subj-conjs"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-subj-conjs"
+          }
+        ]
       }
     },
     {
@@ -390,14 +466,49 @@
         "Je resterai ici {k:jusqu'à ce que} je {v:finisse} ce travail."
       ],
       "drills": [
-        { "s": "Bien qu'il ait très peu dormi la nuit dernière, il a assuré toute la présentation." },
-        { "s": "Je resterai au bureau jusqu'à ce que je finisse de relire tout ce rapport." },
-        { "s": "Quoiqu'elle soit déjà très occupée cette semaine, elle accepte d'animer l'atelier." }
+        {
+          "s": "Bien qu'il ait très peu dormi la nuit dernière, il a assuré toute la présentation."
+        },
+        {
+          "s": "Je resterai au bureau jusqu'à ce que je finisse de relire tout ce rapport."
+        },
+        {
+          "s": "Quoiqu'elle soit déjà très occupée cette semaine, elle accepte d'animer l'atelier."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : Bien que et jusqu'à ce que", "topic": "无不定式对应的让步与终点连词", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : Bien que et jusqu'à ce que",
+          "topic": "无不定式对应的让步与终点连词",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-29", "F-30"]
+      "from": [
+        "F-29",
+        "F-30"
+      ],
+      "cross": {
+        "topic": "bien-que-same-subject-no-inf",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-same-subject"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-passe",
+            "rule": "sp-same-subject-inf"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-same-subject"
+          }
+        ]
+      }
     },
     {
       "id": "si-same-subj-bien-ellipsis",
@@ -1071,20 +1182,51 @@
         "Parlez plus fort {k:de manière qu'}on vous {v:entende}, et notez l'adresse {k:de façon qu'}il {v:puisse} venir."
       ],
       "drills": [
-        { "s": "Hier soir, le conférencier a parlé très clairement, de sorte que toute la salle a suivi son raisonnement sans peine." },
-        { "s": "Parlez plus fort au micro de manière que les personnes au fond de la salle puissent vous entendre." },
-        { "s": "Range ces câbles le long du mur de sorte que personne ne fasse de faux pas." },
-        { "s": "Explique-lui bien le chemin de façon qu'il puisse trouver l'entrée du bâtiment sans se tromper." },
-        { "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond n'a rien entendu pendant tout le discours." }
+        {
+          "s": "Hier soir, le conférencier a parlé très clairement, de sorte que toute la salle a suivi son raisonnement sans peine."
+        },
+        {
+          "s": "Parlez plus fort au micro de manière que les personnes au fond de la salle puissent vous entendre."
+        },
+        {
+          "s": "Range ces câbles le long du mur de sorte que personne ne fasse de faux pas."
+        },
+        {
+          "s": "Explique-lui bien le chemin de façon qu'il puisse trouver l'entrée du bâtiment sans se tromper."
+        },
+        {
+          "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond n'a rien entendu pendant tout le discours."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : De sorte que, de façon que, de manière que", "topic": "结果直陈与目的虚拟的区分", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : De sorte que, de façon que, de manière que",
+          "topic": "结果直陈与目的虚拟的区分",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-66", "F-67", "A-16"],
+      "from": [
+        "F-66",
+        "F-67",
+        "A-16"
+      ],
       "cross": {
         "topic": "de-sorte-que-mood",
-        "owner": { "point": "but", "rule": "but-de-sorte-mood" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-de-sorte-que" }]
+        "owner": {
+          "point": "but",
+          "rule": "but-de-sorte-mood"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          },
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-de-sorte-que"
+          }
+        ]
       }
     },
     {
@@ -1198,17 +1340,58 @@
         "Quoique tu fasses pour les convaincre, ils ont déjà pris leur décision."
       ],
       "drills": [
-        { "s": "Qu'il vienne me voir dans mon bureau dès son retour !" },
-        { "s": "Pourvu que le train soit à l'heure : nous n'avons que cinq minutes de correspondance !" },
-        { "s": "Qui que vous soyez, vous devez présenter un justificatif d'identité à l'entrée du site." },
-        { "s": "Où qu'il aille travailler l'an prochain, il gardera son logement à Nantes." },
-        { "s": "Quoi que tu dises pendant l'entretien, reste calme et précis." },
-        { "s": "Quoique tu fasses pour les convaincre, ils ont déjà pris leur décision." }
+        {
+          "s": "Qu'il vienne me voir dans mon bureau dès son retour !"
+        },
+        {
+          "s": "Pourvu que le train soit à l'heure : nous n'avons que cinq minutes de correspondance !"
+        },
+        {
+          "s": "Qui que vous soyez, vous devez présenter un justificatif d'identité à l'entrée du site."
+        },
+        {
+          "s": "Où qu'il aille travailler l'an prochain, il gardera son logement à Nantes."
+        },
+        {
+          "s": "Quoi que tu dises pendant l'entretien, reste calme et précis."
+        },
+        {
+          "s": "Quoique tu fasses pour les convaincre, ils ont déjà pris leur décision."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : Quoique et quoi que", "topic": "独立虚拟句与 quoi que / quoique 辨析", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : Quoique et quoi que",
+          "topic": "独立虚拟句与 quoi que / quoique 辨析",
+          "status": "unchecked"
+        }
       ],
-      "from": ["O-05", "O-06"]
+      "from": [
+        "O-05",
+        "O-06"
+      ],
+      "cross": {
+        "topic": "quoique-and-indef-concessive",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-quoi-qui-ou-que"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-clause-syntax"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-b2-conjs"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "si-ne-expletif-conjs-fear",
@@ -1275,16 +1458,48 @@
         "La séance s'est achevée {k:sans que} rien {k:ne} {v:soit} décidé et {k:sans qu'}aucun témoin {k:ne} {v:prenne} la parole."
       ],
       "drills": [
-        { "s": "Je ne crains pas qu'il prenne une mauvaise décision." },
-        { "s": "Dans un texte soutenu : « Elle est partie sans que personne ne s'en rende compte. »" },
-        { "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »" },
-        { "s": "Dans un roman classique : « La réunion s'est terminée sans que rien ne soit tranché. »" },
-        { "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'aucun détail ne soit modifié. »" }
+        {
+          "s": "Je ne crains pas qu'il prenne une mauvaise décision."
+        },
+        {
+          "s": "Dans un texte soutenu : « Elle est partie sans que personne ne s'en rende compte. »"
+        },
+        {
+          "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »"
+        },
+        {
+          "s": "Dans un roman classique : « La réunion s'est terminée sans que rien ne soit tranché. »"
+        },
+        {
+          "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'aucun détail ne soit modifié. »"
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定恐惧主句与 sans que 后的赘词 ne", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "否定恐惧主句与 sans que 后的赘词 ne",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-74", "A-11", "A-12"]
+      "from": [
+        "F-74",
+        "A-11",
+        "A-12"
+      ],
+      "cross": {
+        "topic": "sans-que-expletive-ne",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-ne-expletif"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-sans-que"
+          }
+        ]
+      }
     },
     {
       "id": "si-lit-imp-subj-rec",
@@ -1387,13 +1602,41 @@
         "{k:Malgré que} j'en {v:aie}, je dois reconnaître la justesse de son analyse."
       ],
       "drills": [
-        { "s": "Dans un dialogue familier : « Il est venu malgré qu'il ait encore de la fièvre. »" },
-        { "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « bien que cela me déplaise »." }
+        {
+          "s": "Dans un dialogue familier : « Il est venu malgré qu'il ait encore de la fièvre. »"
+        },
+        {
+          "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « bien que cela me déplaise »."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : Malgré que", "topic": "malgré que 语体边界与固定式", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : Malgré que",
+          "topic": "malgré que 语体边界与固定式",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-75"]
+      "from": [
+        "F-75"
+      ],
+      "cross": {
+        "topic": "malgre-que-register",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-malgre-adverbs"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-fixed-register"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     }
   ],
   "decisions": [

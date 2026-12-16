@@ -1923,10 +1923,10 @@ test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overla
     comparatif: 1,
     anteriorite: 14,
     "cause-consequence": 5,
-    "opposition-concession": 7,
+    "opposition-concession": 11,
     but: 4,
     "discours-indirect": 5,
-    connecteurs: 3,
+    connecteurs: 8,
     "comparaison-nuances": 5,
     "hypothese-systeme": 6,
   };

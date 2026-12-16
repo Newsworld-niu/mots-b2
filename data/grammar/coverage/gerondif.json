@@ -558,13 +558,38 @@
         "Tout en reconnaissant ses erreurs, le directeur refuse de changer de cap."
       ],
       "drills": [
-        { "s": "Tout en reconnaissant ses qualités, je ne partage pas son avis." },
-        { "s": "Tout en vivant loin de sa famille, il reste très proche d'elle." }
+        {
+          "s": "Tout en reconnaissant ses qualités, je ne partage pas son avis."
+        },
+        {
+          "s": "Tout en vivant loin de sa famille, il reste très proche d'elle."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout en 表让步", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "tout en 表让步",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-26", "A-05"]
+      "from": [
+        "F-26",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "tout-en-concession",
+        "owner": {
+          "point": "gerondif",
+          "rule": "ger-tout-en"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-tout-en-gerondif"
+          }
+        ]
+      }
     },
     {
       "id": "ger-tout-en-err-toute",

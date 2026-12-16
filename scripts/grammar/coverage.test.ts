@@ -14,6 +14,9 @@ import {
   readCoverageDir,
 } from "./coverage.ts";
 import { personLeak } from "./written.ts";
+import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
+import { checkChoices } from "./declarations.ts";
+import { atlasQuestion } from "./questions.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import type { GrammarPoint } from "../../src/lib/grammar.ts";
 
@@ -68,6 +71,8 @@ const REQUIRED_ALL = [
   "toniques",
   "poss-dem",
   "indefinis",
+  "opposition-concession",
+  "connecteurs",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -4529,4 +4534,486 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
       assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 5c related edge ${target}`);
     }
   }
+});
+
+test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, drills, distractors, tiers, malgre que, grading, cross, choice-guards, frozen & LT baseline", () => {
+  const BATCH_9B = ["opposition-concession", "connecteurs"] as const;
+  const pools: Record<(typeof BATCH_9B)[number], readonly [number, number, number]> = {
+    "opposition-concession": [40, 20, 18],
+    connecteurs: [41, 20, 22],
+  };
+  const newRanges: Record<(typeof BATCH_9B)[number], readonly [number, number]> = {
+    "opposition-concession": [45, 58],
+    connecteurs: [55, 72],
+  };
+  const oldSparseRules = [
+    ["opposition-concession", "oc-encore-que"],
+    ["opposition-concession", "oc-que-ou-que"],
+    ["opposition-concession", "oc-si-aussi-tout-que"],
+    ["opposition-concession", "oc-il-nempeche-or"],
+    ["connecteurs", "conn-discourse-markers"],
+    ["connecteurs", "conn-concess-idioms"],
+    ["connecteurs", "conn-donc-position"],
+    ["connecteurs", "conn-en-effet-en-fait"],
+  ] as const;
+
+  for (const id of BATCH_9B) {
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+  }
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const drillById = (pt: GrammarPoint, id: string) => {
+    const d = pt.drills.find((x) => x.id === id);
+    assert.ok(d, `missing drill ${id}`);
+    return d;
+  };
+  const ids = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-clause-9b.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[]; g: string }[]>;
+  };
+
+  const ABS_9B = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const CIRCLED_RE = /[①-⑩]/u;
+
+  const actualCross9b: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+  for (const f of files) {
+    const raw = f.data as {
+      point?: string;
+      items?: {
+        cross?: {
+          owner: { point: string; rule: string };
+          peers: { point: string; rule: string }[];
+        };
+      }[];
+    };
+    if (!raw.point || !Array.isArray(raw.items)) continue;
+    for (const it of raw.items) {
+      if (!it.cross) continue;
+      const pts = [it.cross.owner.point, ...it.cross.peers.map((p) => p.point)];
+      for (const a of pts) for (const b of pts) if (a !== b) allCrossEndpoints.add(`${a}->${b}`);
+    }
+  }
+
+  let totalNew = 0;
+  for (const id of BATCH_9B) {
+    const pt = pointById(id);
+    const cov = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      point: string;
+      candidates: { id: string; by: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: "must" | "preferred" | "recognize";
+        rule: string;
+        drills?: { s: string }[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+      decisions: { id: string }[];
+    };
+
+    // 1. Candidate pool & concise texts
+    const [fCnt, aCnt, oCnt] = pools[id];
+    assert.deepEqual(
+      cov.candidates.map((c) => c.id).sort(),
+      [...ids("A-", aCnt), ...ids("F-", fCnt), ...ids("O-", oCnt)],
+      `${id}: candidate pool mismatch`,
+    );
+    for (const c of cov.candidates) {
+      assert.ok([...c.text].length <= 40, `${id} candidate ${c.id} text > 40 chars`);
+    }
+
+    // 2. All 6 kinds, strength bounds, every item (including recognize) has >= 1 drill
+    const kinds = new Set(cov.items.map((it) => it.kind));
+    assert.equal(kinds.size, 6, `${id}: expected all 6 kinds`);
+    const counts = { must: 0, preferred: 0, recognize: 0 };
+    for (const it of cov.items) {
+      counts[it.strength]++;
+      assert.ok((it.drills?.length ?? 0) >= 1, `${id}: item ${it.id} (${it.strength}) needs >= 1 drill`);
+      if (it.cross) {
+        const sig: [string, ...string[]] = [
+          `${it.cross.owner.point}#${it.cross.owner.rule}`,
+          ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross9b[it.cross.topic]) {
+          assert.deepEqual(actualCross9b[it.cross.topic], sig, `inconsistent 9b cross ${it.cross.topic}`);
+        } else {
+          actualCross9b[it.cross.topic] = sig;
+        }
+      }
+    }
+    assert.ok(counts.preferred >= 3, `${id}: preferred >= 3`);
+    assert.ok(counts.recognize >= 4, `${id}: recognize >= 4`);
+    assert.ok(cov.decisions.length >= 6, `${id}: decisions >= 6`);
+
+    // 3. Per-rule drill count >= 3, examples 2..8, no circled digits, no absolutes, no literal subjonctif
+    const tiersPresent = new Set(pt.rules.map((r) => r.tier));
+    assert.deepEqual([...tiersPresent].sort(), ["advanced", "core", "detail"], `${id}: all 3 tiers non-empty`);
+    const seenEx = new Set<string>();
+    for (const r of pt.rules) {
+      const rDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(rDrills.length >= 3, `${id}.${r.id}: expected >= 3 drills, got ${rDrills.length}`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}.${r.id}: ex count ${r.ex.length} out of [2, 8]`);
+      assert.equal(CIRCLED_RE.test(r.text), false, `${id}.${r.id}: circled digit`);
+      assert.equal(ABS_9B.test(r.text), false, `${id}.${r.id}: absolute wording in text`);
+      assert.equal(r.text.toLowerCase().includes("subjonctif"), false, `${id}.${r.id}: literal subjonctif`);
+      for (const ex of r.ex) {
+        const key = normCoverageText(ex[0]);
+        assert.ok(!seenEx.has(key), `${id}: duplicate example ${ex[0]}`);
+        seenEx.add(key);
+      }
+    }
+    for (const d of pt.drills) {
+      if (d.k === "c") {
+        const ans = d.s.slice(...d.b);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt];
+          assert.ok(typeof why === "string" && why.trim().length > 0, `${id} drill ${d.id}: empty distractor why for ${opt}`);
+        }
+      }
+    }
+
+    // 4. New drills file counts, all 4 kinds, fix ratio in [1/3, 2/3], tuple distractors, real-signature personLeak
+    const added = newDrillsFile.drills[id] ?? [];
+    totalNew += added.length;
+    const [minNew, maxNew] = newRanges[id];
+    assert.ok(added.length >= minNew && added.length <= maxNew, `${id}: new drill count ${added.length} not in [${minNew}, ${maxNew}]`);
+    const addedKinds = new Set(added.map((d) => d.k ?? "c"));
+    for (const k of ["c", "t", "f", "x"]) {
+      assert.ok(addedKinds.has(k), `${id}: missing drill kind ${k} in new drills`);
+    }
+    const addedFix = added.filter((d) => d.k === "f");
+    const okRatio = addedFix.filter((d) => (d.r?.length ?? 0) === 0).length / addedFix.length;
+    assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
+    for (const nd of added) {
+      if (!nd.k || nd.k === "c") {
+        assert.ok(Array.isArray(nd.x) && nd.x.length >= 2 && nd.x.length <= 3, `${id}: bad x on ${nd.s}`);
+        for (const pair of nd.x) {
+          assert.ok(
+            Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].trim().length > 0,
+            `${id}: distractor tuple required on ${nd.s}`,
+          );
+        }
+        const m = nd.s?.match(/\[([^\]]+)\]/);
+        if (m) {
+          const ans = m[1];
+          for (const [opt] of nd.x as [string, string][]) {
+            assert.equal(personLeak(ans, opt), null, `${id}: personLeak on ${nd.s} (${ans} vs ${opt})`);
+          }
+        }
+      }
+    }
+    assert.ok((pt.related ?? []).length <= 12, `${id}: related length <= 12`);
+  }
+  assert.ok(totalNew >= 100 && totalNew <= 130, `9b total new drills ${totalNew} outside [100, 130]`);
+
+  // 5. Old sparse rules (0-3 drills) each reach >= 5; CONN cause/conseq/but new <= 12; discourse new >= 10
+  for (const [pid, rid] of oldSparseRules) {
+    const cnt = pointById(pid).drills.filter((d) => d.g === rid).length;
+    assert.ok(cnt >= 5, `${pid}#${rid}: expected >= 5 drills, got ${cnt}`);
+  }
+  const connAdded = newDrillsFile.drills.connecteurs ?? [];
+  const causeConseqButNew = connAdded.filter((d) =>
+    ["conn-cause-clause", "conn-cause-noun", "conn-consequence", "conn-but-subject"].includes(d.g),
+  ).length;
+  assert.ok(causeConseqButNew <= 12, `CONN cause/consequence/but new drills ${causeConseqButNew} > 12`);
+  const discourseNew = connAdded.filter((d) =>
+    ["conn-discourse-markers", "conn-discourse-addition", "conn-discourse-reformulate"].includes(d.g),
+  ).length;
+  assert.ok(discourseNew >= 10, `CONN discourse new drills ${discourseNew} < 10`);
+
+  // 6. Promoted rules are NOT in detail tier
+  const oc = pointById("opposition-concession");
+  const conn = pointById("connecteurs");
+  for (const rid of ["oc-si-aussi-tout-que", "oc-que-ou-que"]) {
+    const r = oc.rules.find((x) => x.id === rid);
+    assert.ok(r && r.tier !== "detail", `OC ${rid} must not be in detail tier`);
+  }
+  for (const rid of ["conn-en-effet-en-fait", "conn-donc-position", "conn-or-reasoning"]) {
+    const r = conn.rules.find((x) => x.id === rid);
+    assert.ok(r && r.tier !== "detail", `CONN ${rid} must not be in detail tier`);
+  }
+
+  // 7. All 10 malgré que drills follow Ruling 5
+  for (const [pt, id, keepOrig] of [
+    [oc, "opposition-concession:gp4ppe", "Malgré qu'"],
+    [oc, "opposition-concession:1s3wra5", "Malgré qu'il soit"],
+    [conn, "connecteurs:1y4yxvb", "Malgré qu'"],
+    [conn, "connecteurs:1n671wl", "Malgré qu'il"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "f");
+    assert.deepEqual(d.r, [], `${id}: malgré que fix drill must set r=[]`);
+    assert.equal(d.tier, "detail", `${id}: must keep detail tier`);
+    assert.ok(d.h.includes("日常口语") && d.h.includes("可能"), `${id}: must carry symmetric non-leaking hint`);
+    assert.equal(gradeWritten(d, keepOrig).result, "right", `${id}: keeping original must grade right`);
+  }
+  for (const [pt, id] of [
+    [oc, "opposition-concession:1s8l5im"],
+    [conn, "connecteurs:181bkpu"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    assert.equal(d.tier, "detail", `${id}: must keep detail tier`);
+    assert.ok(!d.o.some((opt) => /malgré\s+qu/iu.test(opt)), `${id}: must replace malgré que distractor`);
+  }
+  for (const [pt, id] of [
+    [oc, "opposition-concession:1g9hvam"],
+    [oc, "opposition-concession:158c8t7"],
+    [oc, "opposition-concession:dihvqj"],
+    [oc, "opposition-concession:1nm0pgv"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    const mqWhy = Object.entries(d.e ?? {}).find(([k]) => /malgré\s+qu/iu.test(k))?.[1] ?? "";
+    assert.ok(mqWhy.length > 0, `${id}: expected malgré que option explanation`);
+    assert.doesNotMatch(mqWhy, /不规范|不接\s*que/u, `${id}: malgré que why must cite indicative/syntax clue`);
+  }
+
+  // 8. Other Ruling 3 & 6 & 5 regressions and written grading positive/negative checks
+  const dE6 = drillById(oc, "opposition-concession:e6xjtm");
+  assert.equal(dE6.k, "c");
+  assert.ok(!dE6.o.includes("seraient"), "e6xjtm must drop seraient");
+  const d16l = drillById(oc, "opposition-concession:16l1tto");
+  assert.equal(d16l.k, "c");
+  assert.ok(!d16l.o.includes("quand même"), "16l1tto must drop quand même");
+  const d1k6 = drillById(oc, "opposition-concession:1k6q8bk");
+  assert.equal(d1k6.k, "f");
+  assert.deepEqual(d1k6.r, [], "1k6q8bk par contre must not be marked grammatically wrong");
+  assert.equal(gradeWritten(d1k6, "par contre").result, "right");
+  const d1pl = drillById(oc, "opposition-concession:1plllhe");
+  assert.equal(d1pl.k, "c");
+  assert.ok(!d1pl.o.includes("pourtant il"), "1plllhe must drop pourtant il");
+  const dX1q = drillById(conn, "connecteurs:x1qgfr");
+  assert.equal(dX1q.k, "c");
+  assert.ok(!dX1q.o.includes("À cause de"), "x1qgfr must drop À cause de");
+  const dYmg = drillById(conn, "connecteurs:ymg3c4");
+  assert.equal(dYmg.k, "c");
+  assert.ok(!dYmg.o.includes("grâce à"), "ymg3c4 must drop grâce à");
+
+  // Positive/negative written grading checks (literal inputs only, no self-proof)
+  const dIsex = drillById(conn, "connecteurs:isexos");
+  assert.equal(dIsex.k, "t");
+  assert.equal(gradeWritten(dIsex, "Puisque").result, "right");
+  assert.equal(gradeWritten(dIsex, "Comme").result, "right");
+  assert.equal(gradeWritten(dIsex, "Vu que").result, "right");
+  assert.equal(gradeWritten(dIsex, "Car").result, "wrong");
+  const dCsh = drillById(oc, "opposition-concession:cshrgq");
+  assert.equal(dCsh.k, "t");
+  assert.equal(gradeWritten(dCsh, "Cependant").result, "right");
+  assert.equal(gradeWritten(dCsh, "Toutefois").result, "right");
+  assert.equal(gradeWritten(dCsh, "Néanmoins").result, "right");
+  assert.equal(gradeWritten(dCsh, "Pourtant").result, "right");
+  assert.equal(gradeWritten(dCsh, "Bien que").result, "wrong");
+  const d1ur = drillById(oc, "opposition-concession:1urtd8d");
+  assert.equal(d1ur.k, "t");
+  assert.equal(gradeWritten(d1ur, "quand même").result, "right");
+  assert.equal(gradeWritten(d1ur, "tout de même").result, "right");
+  assert.equal(gradeWritten(d1ur, "malgré").result, "wrong");
+  const dBww = drillById(conn, "connecteurs:bwwmns");
+  assert.equal(dBww.k, "t");
+  assert.equal(gradeWritten(dBww, "Bien que").result, "right");
+  assert.equal(gradeWritten(dBww, "Quoique").result, "right");
+  assert.equal(gradeWritten(dBww, "Même si").result, "wrong");
+
+  // 9. Frozen & LT-baseline cleared to 0 for both 9b points
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  assert.equal(
+    frozen.filter((x) => /^(opposition-concession|connecteurs):/.test(x.id)).length,
+    0,
+    "9b frozen entries must be cleared",
+  );
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  assert.equal(
+    ltBase.entries.filter((x) => (BATCH_9B as readonly string[]).includes(x.point)).length,
+    0,
+    "9b lt-baseline entries must be cleared",
+  );
+
+  // 10. Cross-link signatures (all 22 topics involving OC or CONN)
+  const expectedCross9b: Record<string, [string, ...string[]]> = {
+    "ainsi-fronted-inversion": [
+      "registre-inversion#ri-optional-inv-adverbs",
+      "adverbes#adv-sense-shifts",
+      "connecteurs#conn-consequence",
+    ],
+    "aussi-therefore": [
+      "registre-inversion#ri-aussi-therefore",
+      "adverbes#adv-front-inversion",
+      "cause-consequence#cc-dou-aussi-inv",
+      "connecteurs#conn-consequence",
+    ],
+    "bien-que-same-subject-no-inf": [
+      "subj-indicatif#mood-same-subject",
+      "opposition-concession#oc-bien-que-meme-si",
+      "subj-passe#sp-same-subject-inf",
+      "subjonctif#subj-same-subject",
+    ],
+    "cause-prep-noun": [
+      "cause-consequence#cc-cause-prep",
+      "connecteurs#conn-cause-noun",
+      "nominalisation#nom-negation-connectors",
+    ],
+    "cest-pourquoi-connector": [
+      "cause-consequence#cc-conseq-basic",
+      "connecteurs#conn-consequence",
+      "mise-en-relief#mr-cest-parce-que",
+    ],
+    "concession-advanced-idioms": [
+      "opposition-concession#oc-il-nempeche-or",
+      "connecteurs#conn-concess-idioms",
+    ],
+    "concession-clause-mood-syntax": [
+      "opposition-concession#oc-bien-que-meme-si",
+      "connecteurs#conn-concess-clause",
+    ],
+    "concession-clause-to-prep": [
+      "nominalisation#nom-negation-connectors",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concession-prep-and-adverbs": [
+      "opposition-concession#oc-malgre-adverbs",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concession-register-en-revanche": [
+      "opposition-concession#oc-register-contrast",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concessive-subjonctif-passe": [
+      "subj-passe#sp-triggers",
+      "opposition-concession#oc-bien-que-meme-si",
+    ],
+    "connector-or-reasoning": [
+      "connecteurs#conn-or-reasoning",
+      "opposition-concession#oc-il-nempeche-or",
+    ],
+    "de-sorte-que-mood": [
+      "but#but-de-sorte-mood",
+      "connecteurs#conn-consequence",
+      "subj-indicatif#mood-de-sorte-que",
+    ],
+    "formal-connector-register": [
+      "registre-inversion#ri-register-upgrade",
+      "connecteurs#conn-consequence",
+    ],
+    "malgre-que-register": [
+      "opposition-concession#oc-malgre-adverbs",
+      "subj-indicatif#mood-fixed-register",
+      "subjonctif#subj-conjs",
+    ],
+    "meme-si-future-present": [
+      "opposition-concession#oc-meme-si",
+      "futur#si-no-futur",
+    ],
+    "meme-si-hypothetical-concession": [
+      "opposition-concession#oc-meme-si",
+      "cond-passe#cp-si-past",
+      "conditionnel#si-hypothese",
+      "plus-que-parfait#si-pqp",
+    ],
+    "meme-si-indicatif-vs-bien-que": [
+      "opposition-concession#oc-meme-si",
+      "subj-indicatif#mood-ind-conjs",
+    ],
+    "quand-bien-meme-concession": [
+      "cond-passe#cp-concessive-comme-si",
+      "opposition-concession#oc-meme-si",
+    ],
+    "quoique-and-indef-concessive": [
+      "opposition-concession#oc-quoi-qui-ou-que",
+      "subj-indicatif#mood-clause-syntax",
+      "subjonctif#subj-b2-conjs",
+      "subjonctif#subj-conjs",
+    ],
+    "sans-que-expletive-ne": [
+      "subj-indicatif#mood-ne-expletif",
+      "opposition-concession#oc-sans-que",
+    ],
+    "sans-que-subjonctif": [
+      "opposition-concession#oc-sans-que",
+      "subjonctif#subj-conjs",
+    ],
+    "subjonctif-conjunctions": [
+      "subjonctif#subj-conjs",
+      "opposition-concession#oc-bien-que-meme-si",
+      "subj-indicatif#mood-subj-conjs",
+    ],
+    "tandis-que-contrast-vs-time": [
+      "opposition-concession#oc-opposition",
+      "anteriorite#ant-simultaneite",
+    ],
+    "tout-en-concession": [
+      "gerondif#ger-tout-en",
+      "opposition-concession#oc-tout-en-gerondif",
+    ],
+  };
+  assert.deepEqual(actualCross9b, expectedCross9b);
+
+  // 11. drill-changes.json legacy gramSkip skips successor drill (mz2gp7 -> qc5tww)
+  const successor = drillById(oc, "opposition-concession:qc5tww");
+  assert.ok(
+    oc.drillAliases?.["opposition-concession:qc5tww"]?.includes("opposition-concession:mz2gp7"),
+    "drillAliases must map mz2gp7 -> qc5tww",
+  );
+  const skipProg = { cards: {}, gramSkip: ["opposition-concession:mz2gp7"] };
+  assert.equal(countMatchingDrills(oc, skipProg, [], { includeDetail: true }), oc.drills.length - 1);
+  assert.ok(!pickDrills(oc, skipProg, oc.drills.length, 1, [], { includeDetail: true }).includes(successor));
+
+  // 12. choice-guards positive (must reject same-slot interchangeables) and negative (must allow valid register/boundary cases)
+  const mkChoice = (point: string, s: string, ans: string, distractors: string[]) => {
+    const start = s.indexOf(ans);
+    assert.ok(start >= 0, `missing ${ans} in ${s}`);
+    return atlasQuestion(point, {
+      id: `${point}:guard-test`,
+      k: "c",
+      s,
+      b: [start, start + ans.length],
+      o: [ans, ...distractors],
+      e: Object.fromEntries(distractors.map((o) => [o, "test"])),
+      h: "",
+      z: "",
+      y: "",
+      g: point === "connecteurs" ? "conn-concess-clause" : "oc-malgre-adverbs",
+    });
+  };
+  assert.throws(() =>
+    checkChoices([mkChoice("opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["cependant"])]),
+  );
+  assert.throws(() =>
+    checkChoices([mkChoice("connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Quoiqu'"])]),
+  );
+  assert.throws(() =>
+    checkChoices([mkChoice("opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["malgré qu'"])]),
+  );
+  assert.throws(() =>
+    checkChoices([mkChoice("connecteurs", "Il pleut ; donc, nous restons.", "donc", ["alors"])]),
+  );
+  assert.throws(() =>
+    checkChoices([mkChoice("connecteurs", "Nous restons, car il pleut.", "car", ["parce que"])]),
+  );
+  assert.doesNotThrow(() =>
+    checkChoices([
+      mkChoice(
+        "connecteurs",
+        "Dans un rapport officiel, de façon soutenue : « La nappe baisse ; par conséquent, on limite les prélèvements. »",
+        "par conséquent",
+        ["du coup"],
+      ),
+      mkChoice("connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["pourtant"]),
+      mkChoice("connecteurs", "C'est parce que la demande monte qu'on recrute.", "parce que", ["car"]),
+    ]),
+  );
 });

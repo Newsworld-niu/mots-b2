@@ -1,0 +1,2625 @@
+{
+  "point": "opposition-concession",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "对立与让步的语义区分"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "alors que 与 tandis que 接直陈式"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "contrairement à 与 à l'inverse de"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "au lieu de 接不定式或名词"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "au contraire 否定更正与 en revanche"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "contrairement à ce que 接直陈式从句"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "bien que 与 quoique 接虚拟式"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "让步从句先完成动作用虚拟式过去时"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "bien que 同主语省略与无不定式替换"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "même si 接直陈式表事实与将来让步"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "même si 配未完成与愈过去时表假设"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "même si 委婉转述偶见条件式边界"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "quand bien même 配条件式与副词辨析"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "malgré 不加 de 与 en dépit de 接名"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "malgré que 语体与 malgré qu'il en ait"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "malgré tout 与 malgré le fait que"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "pourtant 等句间转折副词的位置与互换"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "certes … mais / pourtant 递进让步"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "同主语 sans 不定式与异主语 sans que"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "sans que 否定范围及搭配 rien / personne"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "avoir beau 变位与 beau 固定不变"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "avoir beau 后半句直接逗号不加 mais"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "quel(le)(s) que soi(en)t 分写与配合"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "分写 quoi que 与连写 quoique 辨析"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "qui que 与 où que 泛指让步接虚拟式"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "固定表达 quoi que ce soit / qu'il en soit"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "quelque(s) + 名词 + que 限定词配合"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "n'importe quel 放主句名词前不引从句"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "si / aussi / pour + 形副 + que 虚拟"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "副词 quelque 修饰形容词不变形"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "tout … que 两式依据与阴性辅音配合"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "que … ou que / ou non 双虚拟式让步"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "soit que … soit que 列举可能原因"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "encore que 放主句后作书面补充修正"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "par contre 与 en revanche 语体选择"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "quand même 与 tout de même 语体选择"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "il n'empêche / n'en demeure pas moins"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "同主语让步副动词 tout en + 现在分词"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "cela dit 缓和转折承接前句"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "对立与让步高频语法典型错误清单"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "明确界定对立对比与让步反预期之别"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "alors que / tandis que 不接虚拟式"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "au contraire 与 en revanche 适用边界"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "contrairement 配 à 勿混配介词 de"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "bien que 同主语不可换作不定式结构"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "分写 quoi que 与连写 quoique 句法位"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "même si 条件式特殊用例不可判硬错"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "quand bien même 与 quand même 词类界限"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "en dépit de 接名词缩合及与 malgré 对比"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "sans que 后书面赘词 ne 辨认与省用"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "avoir beau 前后分句主语可不同"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "quel que soit 与 *quelque soit 拼写错误"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "où que / qui que 从句用虚拟式"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "si / aussi … que 名词主语书面倒装"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "que … ou que 第二从句须维持虚拟式"
+    },
+    {
+      "id": "A-16",
+      "by": "astra",
+      "text": "encore que 书面偶见直陈或条件式"
+    },
+    {
+      "id": "A-17",
+      "by": "astra",
+      "text": "il n'en demeure / reste pas moins 归 OC"
+    },
+    {
+      "id": "A-18",
+      "by": "astra",
+      "text": "quand même 放动词后表让步「还是」"
+    },
+    {
+      "id": "A-19",
+      "by": "astra",
+      "text": "tout en 中 tout 为不变形副词"
+    },
+    {
+      "id": "A-20",
+      "by": "astra",
+      "text": "certes 须与后句转折词配对呼应"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "语式辨析选用直陈虚拟不同形动词"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "plutôt que (de) + 不定式表宁愿选 B"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "非否定语境 au contraire 亦可作对比"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "loin de + 不定式表非但没反而"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "malgré + 重读代词表身不由己"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "sans + 复合不定式表先完成未做动作"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "avoir beau + 复合不定式表已完成徒劳"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "quel que puisse être 书面情态变体"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "quoique 事后保留意见可见直陈式"
+    },
+    {
+      "id": "O-10",
+      "by": "opus",
+      "text": "quelques + 复数名词 + que 区别于副词"
+    },
+    {
+      "id": "O-11",
+      "by": "opus",
+      "text": "tandis que 兼表同时与对比的跨点边界"
+    },
+    {
+      "id": "O-12",
+      "by": "opus",
+      "text": "soit que 不可当作 que … ou que 同义"
+    },
+    {
+      "id": "O-13",
+      "by": "opus",
+      "text": "口语省 il 说 n'empêche que 辨认"
+    },
+    {
+      "id": "O-14",
+      "by": "opus",
+      "text": "sauf que 与 si ce n'est que 局部限定"
+    },
+    {
+      "id": "O-15",
+      "by": "opus",
+      "text": "certes 句首逗号与转折副词配合"
+    },
+    {
+      "id": "O-16",
+      "by": "opus",
+      "text": "口语或随笔偶见 bien que + 直陈式"
+    },
+    {
+      "id": "O-17",
+      "by": "opus",
+      "text": "quand même 独立感叹与条件过去责备"
+    },
+    {
+      "id": "O-18",
+      "by": "opus",
+      "text": "Pour … n'en … pas moins 书面框架让步"
+    }
+  ],
+  "items": [
+    {
+      "id": "oc-opp-vs-concess",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "对立并列对比两件不同事实，区别于「虽有 A 却未出现预期结果」的让步；alors que / tandis que 接直陈式表对比。",
+      "cue": "对立把两件不同事实并列对比",
+      "examples": [
+        "Mon frère adore le sport, alors que moi, je fais de la lecture."
+      ],
+      "drills": [
+        {
+          "s": "Mon frère adore le sport, alors que moi, je préfère lire."
+        },
+        {
+          "s": "Camille lit surtout des essais, alors que son frère fait beaucoup de sport."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Subordonnées d'opposition et de concession",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Alors que et tandis que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01",
+        "A-01",
+        "F-02",
+        "A-02"
+      ]
+    },
+    {
+      "id": "oc-opp-tandis-time",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "tandis que 与 alors que 接直陈式既可表客观对比，也可表两个动作同时进行。",
+      "cue": "时间语境下也可表「当……的同时」",
+      "examples": [
+        "L'orateur résumait le bilan, tandis que le public prenait des notes."
+      ],
+      "drills": [
+        {
+          "s": "Il fait beau à Nice, tandis qu'il pleut à Paris."
+        },
+        {
+          "s": "L'orateur présentait le bilan, tandis que le public prenait des notes en silence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Tandis que : simultanéité et opposition",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Tandis que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-02",
+        "O-11"
+      ],
+      "cross": {
+        "topic": "tandis-que-contrast-vs-time",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-opposition"
+        },
+        "peers": [
+          {
+            "point": "anteriorite",
+            "rule": "ant-simultaneite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-opp-contrairement-inverse",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "后接名词或代词表「与……相反」用 contrairement à（配 à）或 à l'inverse de（配 de）；接完整从句须写 contrairement à ce que + 直陈式。",
+      "cue": "contrairement à（固定配 à",
+      "examples": [
+        "Contrairement à son frère, elle déteste le football. / À l'inverse de lui, elle choisit le théâtre.",
+        "Contrairement à ce que les sondages disaient, la participation monte."
+      ],
+      "drills": [
+        {
+          "s": "Contrairement à son frère, elle déteste le football."
+        },
+        {
+          "s": "À l'inverse de son frère aîné, Clara choisit une carrière scientifique."
+        },
+        {
+          "s": "Contrairement à ce que les sondages prédisaient, la participation a bondi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Contrairement à et contrairement à ce que",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Locutions prépositives d'opposition",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03",
+        "F-06",
+        "A-04"
+      ]
+    },
+    {
+      "id": "oc-opp-au-lieu-plutot-loin",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "au lieu de + 名词 / 不定式表「不做 A 而做 B」，plutôt que (de) + 不定式表「宁愿 B 也不 A」，loin de + 不定式表「非但没……反而……」。",
+      "cue": "au lieu de + 名词 / 不定式",
+      "examples": [
+        "Au lieu de regarder la télé, tu devrais sortir un peu.",
+        "Plutôt que d'attendre sous la pluie, nous rentrons à pied.",
+        "Loin de calmer le débat, cette phrase a ravivé les tensions."
+      ],
+      "drills": [
+        {
+          "s": "Au lieu de regarder la télé, tu devrais sortir un peu."
+        },
+        {
+          "s": "Plutôt que d'attendre le prochain bus sous la pluie, nous rentrons à pied."
+        },
+        {
+          "s": "Loin de calmer le débat, cette déclaration a ravivé les tensions."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Plutôt que et au lieu de",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Loin de + infinitif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-04",
+        "O-02",
+        "O-04"
+      ]
+    },
+    {
+      "id": "oc-opp-au-contraire-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "au contraire 可作一般对比，但前句否定、后句直接更正该否定时须用 au contraire，不能换用 en revanche。",
+      "cue": "前句否定、后句直接更正该否定时须用 au contraire",
+      "examples": [
+        "Ce quartier n'est pas bruyant ; au contraire, il reste calme le soir."
+      ],
+      "drills": [
+        {
+          "s": "Ce quartier n'est pas bruyant ; au contraire, il est très calme le soir."
+        },
+        {
+          "s": "Ce médicament n'endort pas le patient ; au contraire, il l'aide à rester vigilant."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Au contraire et en revanche",
+          "status": "unchecked"
+        },
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Au contraire / en revanche",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05",
+        "A-03",
+        "O-03"
+      ]
+    },
+    {
+      "id": "oc-opp-err-contrairement-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-opposition",
+      "claim": "contrairement 固定搭配介词 à，不能受 à l'inverse de 影响误写 contrairement de。",
+      "cue": "contrairement 固定搭配介词 à",
+      "examples": [
+        "Contrairement à son frère, elle déteste le football. / À l'inverse de lui, elle choisit le théâtre."
+      ],
+      "wrong": [
+        "Contrairement de son prédécesseur, elle favorise le télétravail."
+      ],
+      "drills": [
+        {
+          "s": "Contrairement de son prédécesseur, la nouvelle directrice favorise le télétravail."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Contrairement à",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-04",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-bien-que-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "一般让步从句中 bien que 与连写 quoique 后接虚拟式，核对语式宜选用直陈与虚拟不同形的动词。",
+      "cue": "一般让步从句用 bien que 和连写的 quoique",
+      "examples": [
+        "Bien qu'il pleuve, ils sont allés se promener.",
+        "Quoique ce plan soit coûteux, l'équipe poursuit les essais."
+      ],
+      "drills": [
+        {
+          "s": "Bien qu'il pleuve, ils sont allés se promener."
+        },
+        {
+          "s": "Quoique ce projet soit ambitieux, l'équipe compte le terminer avant l'été."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Bien que, quoique + subjonctif",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Propositions concessives au subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-07",
+        "O-01"
+      ],
+      "cross": {
+        "topic": "subjonctif-conjunctions",
+        "owner": {
+          "point": "subjonctif",
+          "rule": "subj-conjs"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-subj-conjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-bien-que-conn-cross",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "让步从句的语气、语式与省略结构由本点主讲，连接词选词总览点负责跨类接续选择。",
+      "cue": "连接词接续选择细讲见",
+      "examples": [
+        "Bien qu'il pleuve, ils sont allés se promener."
+      ],
+      "drills": [
+        {
+          "s": "Bien qu'il soit malade, il est venu travailler."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Conjonctions de concession",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-07"
+      ],
+      "cross": {
+        "topic": "concession-clause-mood-syntax",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-bien-que-meme-si"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-clause"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-bien-que-subj-passe",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "bien que / quoique 引导的让步动作先于主句已完成时，从句用虚拟式过去时。",
+      "cue": "从句动作先于主句已完成时，用虚拟式过去时",
+      "examples": [
+        "Bien qu'ils aient prévenu la salle hier, peu de monde est venu."
+      ],
+      "drills": [
+        {
+          "s": "Bien qu'ils aient prévenu la salle la veille, peu d'invités ont vu le message."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Subjonctif passé dans les concessives",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-08"
+      ],
+      "cross": {
+        "topic": "concessive-subjonctif-passe",
+        "owner": {
+          "point": "subj-passe",
+          "rule": "sp-triggers"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-bien-que-same-subject",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "bien que / quoique 没有同主语不定式替换形式，保留完整从句仍用虚拟式；谓语为 être 时可省略主语与 être 直接接形容词或分词。",
+      "cue": "可省略主语与 être 直接接形容词或分词",
+      "examples": [
+        "Bien que fatiguée, elle a terminé son rapport.",
+        "Bien qu'elle soit très occupée, Nadia répond chaque soir."
+      ],
+      "drills": [
+        {
+          "s": "Bien que blessé au genou, le coureur franchit la ligne d'arrivée."
+        },
+        {
+          "s": "Bien qu'elle soit très fatiguée ce soir, Nadia termine son exposé avant minuit."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Bien que suivi d'un adjectif ou d'un participe",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Ellipse après bien que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "bien-que-same-subject-no-inf",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-same-subject"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-passe",
+            "rule": "sp-same-subject-inf"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-same-subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-bien-que-quoique-ind-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "口语或随笔中偶见 bien que 接直陈式，quoique 单独表事后保留意见（「不过说回来」）亦可见直陈式，读到能认。",
+      "cue": "事后保留意见（「不过说回来」）并接直陈式",
+      "examples": [
+        "Ce scénario semble solide ; quoique, au fond, la fin reste brusque."
+      ],
+      "drills": [
+        {
+          "s": "Ce scénario semble solide ; quoique, à bien y réfléchir, le dénouement reste brusque."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Quoique rectificatif et bien que + indicatif",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quoique et bien que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-09",
+        "O-16"
+      ]
+    },
+    {
+      "id": "oc-bien-que-err-ind",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-bien-que-meme-si",
+      "claim": "一般让步从句中不可把 bien que 后的动词错写成直陈式（如 *Bien qu'il est riche）。",
+      "cue": "一般让步从句中 bien que 后须接虚拟式",
+      "examples": [
+        "Bien qu'il pleuve, ils sont allés se promener."
+      ],
+      "wrong": [
+        "Bien qu'il est riche, il vit simplement."
+      ],
+      "drills": [
+        {
+          "s": "Bien que le train est en retard, nous arriverons avant le début de la réunion."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Bien que + subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-07",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-meme-si-indicatif",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-meme-si",
+      "claim": "même si 引导事实让步从句通常接直陈式，与接虚拟式的 bien que / quoique 分工明确。",
+      "cue": "引导事实让步和假设让步从句时通常接直陈式",
+      "examples": [
+        "Même si tu prends le premier train, tu arrives après midi."
+      ],
+      "drills": [
+        {
+          "s": "Même si les billets sont chers, le concert affiche déjà complet."
+        },
+        {
+          "s": "Même si tu as raison, je ne changerai pas d'avis."
+        },
+        {
+          "s": "Même si tu sois pressé en ce moment, prends le temps de relire ton texte."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Même si + indicatif",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Même si",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10"
+      ],
+      "cross": {
+        "topic": "meme-si-indicatif-vs-bien-que",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-ind-conjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-meme-si-future-present",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-meme-si",
+      "claim": "même si 表达将来的现实让步时遵循条件 si 规则，从句用直陈式现在时，主句用简单将来时。",
+      "cue": "表将来的现实让步遵循条件 si 规则",
+      "examples": [
+        "Même si les prix montent demain, l'offre restera rentable."
+      ],
+      "drills": [
+        {
+          "s": "Même s'il pleut, nous irons à la plage."
+        },
+        {
+          "s": "Même si les prix augmentent l'an prochain, cet abonnement restera avantageux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Système hypothétique après même si",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10"
+      ],
+      "cross": {
+        "topic": "meme-si-future-present",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "si-no-futur"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-meme-si-hypothetical",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-meme-si",
+      "claim": "même si 引导现在或过去反事实假设让步时，从句用未完成过去时或愈过去时，主句配条件式现在时或过去时。",
+      "cue": "从句用未完成过去时或愈过去时，主句配条件式",
+      "examples": [
+        "Même s'il avait le temps, il ne viendrait pas.",
+        "Même si vous m'aviez averti hier, je n'aurais pas pu venir."
+      ],
+      "drills": [
+        {
+          "s": "Même s'il avait le temps, il ne viendrait pas."
+        },
+        {
+          "s": "Même si vous m'aviez prévenu la veille, je n'aurais pas pu modifier l'horaire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Concession hypothétique avec même si",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-11"
+      ],
+      "cross": {
+        "topic": "meme-si-hypothetical-concession",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "cond-passe",
+            "rule": "cp-si-past"
+          },
+          {
+            "point": "conditionnel",
+            "rule": "si-hypothese"
+          },
+          {
+            "point": "plus-que-parfait",
+            "rule": "si-pqp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-meme-si-cond-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "oc-meme-si",
+      "claim": "在委婉缓和或转述语气中，même si 后偶见条件式或将来时，读到能认，不按绝对错误判罚。",
+      "cue": "委婉缓和或转述语境中，même si 后偶见条件式",
+      "examples": [
+        "Même s'il faudrait revoir deux annexes, le bilan tient déjà debout."
+      ],
+      "drills": [
+        {
+          "s": "Dans un commentaire nuancé, on lit : « Même s'il faudrait encore vérifier deux annexes, l'essentiel du bilan est déjà prêt. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Même si suivi du conditionnel d'atténuation",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-12",
+        "A-07"
+      ]
+    },
+    {
+      "id": "oc-quand-bien-meme",
+      "kind": "register",
+      "strength": "must",
+      "rule": "oc-meme-si",
+      "claim": "偏书面的假设让步连词 quand bien même 从句与主句均配条件式，须与不能引导从句的副词 quand même 区分。",
+      "cue": "可用连词 quand bien même + 条件式",
+      "examples": [
+        "Quand bien même vous insisteriez, le jury maintiendrait son vote."
+      ],
+      "drills": [
+        {
+          "s": "Quand bien même vous insisteriez encore demain, le jury maintiendrait sa décision."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quand bien même et quand même",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Quand bien même + conditionnel",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13",
+        "A-08"
+      ],
+      "cross": {
+        "topic": "quand-bien-meme-concession",
+        "owner": {
+          "point": "cond-passe",
+          "rule": "cp-concessive-comme-si"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-meme-si"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-malgre-en-depit",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-malgre-adverbs",
+      "claim": "让步后接名词短语或代词用 malgré（不加 de）或较书面的 en dépit de（注意缩合），配重读代词 malgré moi 表身不由己，malgré tout / malgré le fait que 作常用扩展。",
+      "cue": "让步后接名词或代词用介词 malgré",
+      "examples": [
+        "Malgré la fatigue, elle a continué à travailler.",
+        "En dépit du coût élevé, la mairie restaure ce théâtre.",
+        "Malgré le fait que le débat soit vif, chacun écoute avec calme.",
+        "Le début était dur, mais l'équipe a livré malgré tout.",
+        "J'ai souri malgré moi devant cette surprise."
+      ],
+      "drills": [
+        {
+          "s": "Malgré la fatigue, elle a continué à travailler."
+        },
+        {
+          "s": "En dépit du coût élevé des travaux, la mairie a décidé de restaurer le théâtre."
+        },
+        {
+          "s": "Le démarrage a été difficile, mais l'équipe a malgré tout livré le projet à temps."
+        },
+        {
+          "s": "J'ai souri malgré moi en entendant cette remarque inattendue."
+        },
+        {
+          "s": "Malgré le fait que le débat soit vif, les participants s'écoutent avec respect."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Malgré et en dépit de",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Prépositions concessives",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14",
+        "A-09",
+        "F-16",
+        "O-05"
+      ],
+      "cross": {
+        "topic": "concession-prep-and-adverbs",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-malgre-adverbs"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-malgre-que-register",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-malgre-adverbs",
+      "claim": "口语和部分文学作品可见 malgré que + 虚拟式，书面保留固定式 malgré qu'il en ait，读到能认；正式书面与考试接从句推荐改用 bien que / quoique + 虚拟式。",
+      "cue": "口语和部分文学作品中可见 malgré que",
+      "examples": [
+        "Il devra accepter ce verdict, malgré qu'il en ait."
+      ],
+      "drills": [
+        {
+          "s": "Malgré qu'elle ait beaucoup travaillé, elle n'a pas obtenu le poste."
+        },
+        {
+          "s": "Malgré qu'il soit fatigué, il continue à travailler."
+        },
+        {
+          "s": "Il devra accepter ce verdict, malgré qu'il en ait."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Malgré que",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Malgré que et malgré qu'il en ait",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15"
+      ],
+      "cross": {
+        "topic": "malgre-que-register",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-malgre-adverbs"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-fixed-register"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-adverbs-certes",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-malgre-adverbs",
+      "claim": "句间转折副词 pourtant、cependant、néanmoins、toutefois 连接两个独立句子（同槽位常可互换）；certes 先承认前句再配 mais / pourtant 转折。",
+      "cue": "连接两个独立句子表让步转折用 pourtant",
+      "examples": [
+        "Il était malade ; pourtant, il est venu travailler.",
+        "Certes, ce quartier est loin, mais il offre un vrai calme."
+      ],
+      "drills": [
+        {
+          "s": "Il était malade ; pourtant, il est venu travailler."
+        },
+        {
+          "s": "Cependant, ce rapport présente quelques lacunes."
+        },
+        {
+          "s": "Certes, ce quartier est éloigné du centre, mais il offre un calme précieux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Adverbes de liaison concessifs",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Certes",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17",
+        "F-18",
+        "A-20",
+        "O-15"
+      ]
+    },
+    {
+      "id": "oc-malgre-err-syntax",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-malgre-adverbs",
+      "claim": "malgré 既不能直接接完整句子（*Malgré il pleut），也不能后加介词 de（*malgré de la pluie）。",
+      "cue": "malgré 直接接名词短语，中间不加 de",
+      "examples": [
+        "Malgré la fatigue, elle a continué à travailler."
+      ],
+      "wrong": [
+        "Malgré il pleut, on sort.",
+        "Le match a continué malgré de la pluie."
+      ],
+      "drills": [
+        {
+          "s": "Le match a continué malgré de la pluie battante."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Malgré",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-sans-same-diff-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-sans-que",
+      "claim": "常规同主语用 sans + 不定式（先完成用复合不定式，不加 de），异主语用 sans que + 虚拟式。",
+      "cue": "前后主语相同时用 sans + 不定式",
+      "examples": [
+        "Il est parti sans dire au revoir.",
+        "Il a signé le contrat sans avoir lu les annexes.",
+        "Elle a réglé le souci sans que son collègue s'en rende compte."
+      ],
+      "drills": [
+        {
+          "s": "J'ai quitté la salle sans dire un seul mot."
+        },
+        {
+          "s": "Il a signé le contrat sans avoir lu les annexes jusqu'au bout."
+        },
+        {
+          "s": "Il est sorti sans que personne le voie."
+        },
+        {
+          "s": "Je suis rentré tard sans que je réveille les enfants."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Sans + infinitif et sans que + subjonctif",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Sans que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19",
+        "O-06"
+      ],
+      "cross": {
+        "topic": "sans-que-subjonctif",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-sans-que"
+        },
+        "peers": [
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-sans-que-neg-scope",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-sans-que",
+      "claim": "sans que 本身已含否定意义，从句直接搭配 rien / personne / aucun，不可再加 ne … pas。",
+      "cue": "sans que 本身已含否定意义",
+      "examples": [
+        "Elle a réglé le souci sans que son collègue s'en rende compte.",
+        "Le déménagement s'achève sans que rien soit cassé."
+      ],
+      "wrong": [
+        "Il part sans que sa sœur ne le sache pas."
+      ],
+      "drills": [
+        {
+          "s": "Elle a réglé le problème sans que son collègue s'en rende compte."
+        },
+        {
+          "s": "La mise à jour s'installe en arrière-plan sans que l'utilisateur ne perde pas ses fichiers."
+        },
+        {
+          "s": "Le déménagement s'est déroulé sans que rien soit cassé."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Sans que et la négation",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-20",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-sans-que-ne-expletif",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-sans-que",
+      "claim": "正式书面语中 sans que 搭配 personne / rien 或否定主句时偶见不表否定的赘词 ne（不配 pas），读到能认，日常写作省略更稳妥。",
+      "cue": "偶见不表否定的赘词 ne",
+      "examples": [
+        "Le départ s'est fait sans que personne ne s'en aperçoive."
+      ],
+      "drills": [
+        {
+          "s": "Dans un récit soutenu, on lit : « L'opération s'est achevée sans que personne ne s'en aperçoive. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Ne explétif après sans que",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Ne explétif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-10"
+      ],
+      "cross": {
+        "topic": "sans-que-expletive-ne",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-ne-expletif"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-sans-que"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-avoir-beau-form",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-avoir-beau",
+      "claim": "avoir beau 中 avoir 按人称和时态变位，beau 固定不变，直接接不定式或复合不定式（不加介词），前后主语可不同。",
+      "cue": "avoir 按主语和语境时态变位",
+      "examples": [
+        "Elle a beau relire ce chapitre, elle oublie ces dates.",
+        "Elle avait beau répéter la consigne hier, personne n'écoutait.",
+        "Ils ont beau avoir réservé tôt, l'hôtel a annulé leur chambre."
+      ],
+      "drills": [
+        {
+          "s": "Elle a beau relire ce chapitre, elle n'arrive pas à retenir les dates."
+        },
+        {
+          "s": "Elle avait beau répéter la même consigne hier soir, personne ne l'écoutait."
+        },
+        {
+          "s": "Ils ont beau avoir réservé deux mois à l'avance, l'hôtel a annulé leur chambre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Avoir beau",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Locution verbale avoir beau",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-21",
+        "A-11",
+        "O-07"
+      ]
+    },
+    {
+      "id": "oc-avoir-beau-no-mais",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-avoir-beau",
+      "claim": "avoir beau 本身已含转折让步义，后半句直接用逗号相连，不可再加 mais。",
+      "cue": "后面直接用逗号连接结果分句，不再加 mais",
+      "examples": [
+        "J'ai beau chercher, je ne trouve pas mes clés."
+      ],
+      "wrong": [
+        "J'ai beau lui expliquer, mais il ne comprend pas."
+      ],
+      "drills": [
+        {
+          "s": "Nous avons beau lui répéter les consignes, il oublie toujours un détail."
+        },
+        {
+          "s": "J'ai beau chercher mes lunettes partout, mais je ne les retrouve pas."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Avoir beau sans mais",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-quel-que-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-quel-que-soit",
+      "claim": "quel(le)(s) que soi(en)t（书面亦配 puisse être）须分写，quel 与动词随后置名词主语变性数。",
+      "cue": "quel 与 être 均随后面的名词主语变性数",
+      "examples": [
+        "Quelle que soit la météo, nous partirons demain.",
+        "Quels que soient vos arguments, je ne céderai pas.",
+        "Quel que puisse être le verdict, la démarche reste utile."
+      ],
+      "drills": [
+        {
+          "s": "Quelles que soient les raisons de son départ, nous devons respecter sa décision."
+        },
+        {
+          "s": "Quel que puisse être le résultat du scrutin, la participation aura été forte."
+        },
+        {
+          "s": "Peu importe la difficulté de cette épreuve, nous irons jusqu'au bout."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quel que et quelque",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Quel que + subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23",
+        "A-12",
+        "O-08"
+      ]
+    },
+    {
+      "id": "oc-quelque-noun-nimporte",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-quel-que-soit",
+      "claim": "quelque(s) + 名词 + que + 虚拟式中 quelque 作限定词随名词变数；n'importe quel 放主句名词前不引导虚拟式从句。",
+      "cue": "quelque 随名词变单复数",
+      "examples": [
+        "Quelques efforts que tu fasses, ce travail prend du temps.",
+        "Tu peux choisir n'importe quel horaire : le guichet ouvre tôt."
+      ],
+      "drills": [
+        {
+          "s": "Quelques efforts que tu fasses cette année, ce projet demande une équipe entière."
+        },
+        {
+          "s": "Tu peux choisir n'importe quel horaire, notre guichet reste ouvert toute la journée."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quelque déterminant devant nom",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "N'importe quel",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-27",
+        "O-10",
+        "F-28"
+      ]
+    },
+    {
+      "id": "oc-quel-que-err-joined",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-quel-que-soit",
+      "claim": "表示「无论……是什么」须分写 quel que，不可连写成 *quelque soit。",
+      "cue": "不可连写成",
+      "examples": [
+        "Quelle que soit la météo, nous partirons demain."
+      ],
+      "wrong": [
+        "Quelque soit ton choix, je te soutiendrai.",
+        "quelque soit"
+      ],
+      "drills": [
+        {
+          "s": "Quelque soit le résultat du vote, le débat aura été utile."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Quel que / quelque",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-12",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-quoi-que-vs-quoique",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-quoi-qui-ou-que",
+      "claim": "分写 quoi que（「无论什么」，在从句中作宾语或无人称主语）与连写 quoique（「尽管」）均接虚拟式，须按句法成分区分。",
+      "cue": "分写的 quoi que 意为「无论什么」",
+      "examples": [
+        "Quoi que tu fasses, je te soutiendrai.",
+        "Quoiqu'il soit déjà minuit, la place reste animée."
+      ],
+      "drills": [
+        {
+          "s": "Quoi qu'il fasse pour s'excuser, elle ne veut plus lui parler."
+        },
+        {
+          "s": "Quoiqu'il soit déjà minuit, les rues du centre-ville restent animées."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quoique et quoi que",
+          "status": "unchecked"
+        },
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Quoique / quoi que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24",
+        "A-06"
+      ],
+      "cross": {
+        "topic": "quoique-and-indef-concessive",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-quoi-qui-ou-que"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-clause-syntax"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-b2-conjs"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-qui-ou-que-idioms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-quoi-qui-ou-que",
+      "claim": "qui que（无论谁）、où que（无论在哪里）后接虚拟式；固定短语 quoi que ce soit 与 quoi qu'il en soit 均分写。",
+      "cue": "指人「无论谁」用 qui que",
+      "examples": [
+        "Qui que vous soyez, présentez un badge à l'entrée.",
+        "Où que vous alliez cet été, gardez une copie de vos papiers.",
+        "Il refuse d'accepter quoi que ce soit en échange.",
+        "Quoi qu'il en soit, la décision sera rendue vendredi."
+      ],
+      "drills": [
+        {
+          "s": "Qui que vous soyez, vous devez présenter un badge à l'entrée."
+        },
+        {
+          "s": "Où que vous allez cet été, emportez une copie de vos papiers."
+        },
+        {
+          "s": "Il refuse d'accepter quoi que ce soit en échange de son aide."
+        },
+        {
+          "s": "Les avis divergent sur la méthode ; quoi qu'il en soit, la décision sera prise vendredi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quoi que ce soit et quoi qu'il en soit",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Qui que, où que + subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-25",
+        "A-13",
+        "F-26"
+      ]
+    },
+    {
+      "id": "oc-quoi-que-err-joined",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-quoi-qui-ou-que",
+      "claim": "作无人称主语表「无论发生什么」须分写 Quoi qu'il arrive，不可连写为 *Quoiqu'il arrive。",
+      "cue": "分写为 Quoi qu'",
+      "examples": [
+        "Quoi que tu fasses, je te soutiendrai."
+      ],
+      "wrong": [
+        "Quoiqu'il arrive, nous resterons solidaires."
+      ],
+      "drills": [
+        {
+          "s": "Quoi qu'il arrive, je serai à tes côtés."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quoi qu'il arrive",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24",
+        "A-06",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-register-en-revanche",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "oc-register-contrast",
+      "claim": "par contre 完全合语法，正式报告与书面议论文推荐优先改用 en revanche（仅题干明示正式语体时区分）。",
+      "cue": "推荐优先换成更正式的 en revanche",
+      "examples": [
+        "Les ventes en magasin baissent ; en revanche, le commerce en ligne progresse.",
+        "L'hôtel est loin du centre ; par contre, l'accueil est chaleureux."
+      ],
+      "drills": [
+        {
+          "s": "Dans un rapport officiel, pour opposer deux données de façon soutenue, on écrit : « Les ventes en magasin ont baissé ; en revanche, le commerce en ligne a progressé de 15 %. »"
+        },
+        {
+          "s": "Dans un rapport économique officiel, l'auteur écrit : « Les exportations ont reculé ; par contre, la demande intérieure reste dynamique. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Par contre / en revanche",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Par contre et en revanche",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-35"
+      ],
+      "cross": {
+        "topic": "concession-register-en-revanche",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-register-contrast"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-register-tout-de-meme",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "oc-register-contrast",
+      "claim": "quand même 口语高频且合语法，正式书信与行政文本推荐选用 tout de même。",
+      "cue": "正式报告、公函与 B2 议论文中",
+      "examples": [
+        "Ce délai est court ; je m'engage tout de même à livrer vendredi."
+      ],
+      "drills": [
+        {
+          "s": "Dans un courrier formel, on préfère écrire : « Ce délai est court ; je m'engage tout de même à vous transmettre le dossier d'ici vendredi. »"
+        },
+        {
+          "s": "Dans une lettre administrative soutenue, on préfère écrire : « Les délais sont courts ; notre service s'efforcera tout de même de vous répondre cette semaine. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quand même et tout de même",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "oc-quand-meme-uses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-quand-meme-reproach",
+      "claim": "quand même 放动词或助动词后表让步「还是、照样」，配条件式过去时或感叹句表责备与不满。",
+      "cue": "既可表示让步（「还是、照样」）",
+      "examples": [
+        "Il a quand même réussi son examen.",
+        "Tu aurais pu quand même me prévenir avant d'annuler !",
+        "Tu as encore oublié mon anniversaire : quand même !"
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai pas faim, mais je vais manger quand même."
+        },
+        {
+          "s": "Tu aurais pu quand même me prévenir avant d'annuler le rendez-vous !"
+        },
+        {
+          "s": "Tu as oublié mon anniversaire pour la troisième fois : quand même !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Quand même : concession et valeur affective",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-18",
+        "O-17"
+      ]
+    },
+    {
+      "id": "oc-il-nempeche-family",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-il-nempeche-or",
+      "claim": "il n'empêche que、il n'en demeure pas moins que、il n'en reste pas moins que 接直陈式或条件式表承认后转折，cela dit 作缓和转折。",
+      "cue": "il n'empêche que 以及偏书面的",
+      "examples": [
+        "Il est très occupé ; il n'empêche qu'il aurait pu téléphoner.",
+        "Ce bilan a des limites ; il n'en demeure pas moins que ses chiffres sont fiables.",
+        "La réforme coûte cher ; il n'en reste pas moins qu'elle aide les patients.",
+        "Ce quartier est excentré ; cela dit, les bus y sont fréquents."
+      ],
+      "drills": [
+        {
+          "s": "Il est très riche ; il n'empêche qu'il vit simplement."
+        },
+        {
+          "s": "Ce rapport comporte des limites ; il n'en demeure pas moins que ses chiffres sont fiables."
+        },
+        {
+          "s": "La réforme coûte cher ; il n'en reste pas moins qu'elle améliore l'accès aux soins."
+        },
+        {
+          "s": "Ce quartier est un peu excentré ; cela dit, les transports y sont fréquents."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Il n'en demeure pas moins que et il n'empêche que",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Cela dit",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-37",
+        "A-17",
+        "F-39"
+      ],
+      "cross": {
+        "topic": "concession-advanced-idioms",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-il-nempeche-or"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-idioms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-nempeche-oral-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-il-nempeche-or",
+      "claim": "口语中常省去形式主语 il 说 n'empêche que + 直陈式，读到能认；正式书面推荐写全 il n'empêche que。",
+      "cue": "日常口语中常省略形式主语 il",
+      "examples": [
+        "Il a eu tort de partir vite ; n'empêche qu'il a présenté ses excuses."
+      ],
+      "drills": [
+        {
+          "s": "Dans une conversation courante, on entend : « Il a eu tort de partir si vite ; n'empêche qu'il a présenté ses excuses ce matin. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "N'empêche que familier",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-13"
+      ]
+    },
+    {
+      "id": "oc-or-pointer",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-il-nempeche-or",
+      "claim": "推理推进词 or 用于引入与前文对照的新事实或小前提，细讲归「逻辑连接词：原因、结果、让步、目的」。",
+      "cue": "引入论证小前提的推理词 or",
+      "examples": [
+        "Tout le monde attendait une hausse ; or, les chiffres montrent le contraire."
+      ],
+      "drills": [
+        {
+          "s": "L'accusé affirme qu'il était chez lui ce soir-là ; or deux témoins l'ont vu près de la gare."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Conjonction or dans le raisonnement",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-37"
+      ],
+      "cross": {
+        "topic": "connector-or-reasoning",
+        "owner": {
+          "point": "connecteurs",
+          "rule": "conn-or-reasoning"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-il-nempeche-or"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-si-aussi-pour-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-si-aussi-tout-que",
+      "claim": "si / aussi / pour / quelque + 形容词或副词 + que 接虚拟式表「不管多么……」，名词主语书面常后置倒装。",
+      "cue": "正式书面语表达「不管多么……」用",
+      "examples": [
+        "Si riche qu'il soit, il n'est pas heureux.",
+        "Aussi surprenant que cela puisse paraître, ce village reste calme.",
+        "Pour habile qu'il soit, ce médiateur ne convainc pas seul.",
+        "Si complexe que paraisse cette loi, son principe reste lisible."
+      ],
+      "drills": [
+        {
+          "s": "Aussi surprenant que cela puisse paraître, ce petit village attire des visiteurs du monde entier."
+        },
+        {
+          "s": "Si compétent qu'il soit, ce consultant ne peut pas résoudre ce problème seul."
+        },
+        {
+          "s": "Pour habile qu'il soit, ce négociateur ne peut pas convaincre tout le monde en une heure."
+        },
+        {
+          "s": "Si complexe que paraisse cette réforme, ses grands principes restent lisibles."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Si, aussi, pour, quelque … que + subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-29",
+        "A-14"
+      ]
+    },
+    {
+      "id": "oc-quelque-adv-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-si-aussi-tout-que",
+      "claim": "quelque 修饰形容词表「不管多么……」时作副词固定不变，不可加 s 写成 *quelques difficiles que。",
+      "cue": "作副词修饰形容词，固定不变",
+      "examples": [
+        "Quelque complexes que soient ces règles, elles restent claires."
+      ],
+      "wrong": [
+        "Quelques difficiles que soient ces débats, nous avançons."
+      ],
+      "drills": [
+        {
+          "s": "Quelques difficiles que soient ces négociations, les deux équipes gardent le dialogue ouvert."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quelque adverbe devant adjectif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-tout-que-mood-agree",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "oc-si-aussi-tout-que",
+      "claim": "tout + 形容词 + que 传统直陈式与现代虚拟式均有依据、不互判错；副词 tout 在阴性辅音或嘘音 h 前须配合写 toute / toutes。",
+      "cue": "传统上接直陈式，现代法语中也常见虚拟式",
+      "examples": [
+        "Tout brillant qu'il est, il reste très modeste.",
+        "Toute courageuse qu'elle soit, cette guide renonce face à l'orage."
+      ],
+      "drills": [
+        {
+          "s": "Toute courageuse qu'elle soit, cette alpiniste préfère renoncer face à la tempête."
+        },
+        {
+          "s": "Tout expérimenté qu'il est, cet artisan vérifie chaque pièce à la main."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Tout … que : mode et accord",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Tout … que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "oc-que-ou-que-must",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-que-ou-que",
+      "claim": "que … ou que … 与 que … ou non 引导无条件让步，两个并列分句均须用虚拟式。",
+      "cue": "两个并列分句动词均须用虚拟式",
+      "examples": [
+        "Qu'il pleuve ou qu'il fasse beau, elle court chaque matin.",
+        "Que vous veniez ou non, la séance commence à neuf heures."
+      ],
+      "drills": [
+        {
+          "s": "Qu'il fasse beau ou qu'il pleuve, le marché de plein air a lieu tous les dimanches."
+        },
+        {
+          "s": "Que vous veniez ou non, nous commencerons la séance à neuf heures précises."
+        },
+        {
+          "s": "S'il accepte ou s'il refuse, le calendrier ne changera pas."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Alternative concessive que … ou que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-32",
+        "A-15"
+      ]
+    },
+    {
+      "id": "oc-que-ou-que-err-second",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-que-ou-que",
+      "claim": "que … ou que … 的第二并列从句同样须保持虚拟式，不可退回直陈式。",
+      "cue": "第二分句不能退回直陈式",
+      "examples": [
+        "Que vous choisissiez le train ou que vous fassiez la route, appelez-nous."
+      ],
+      "wrong": [
+        "Que vous veniez ou que vous restez, prévenez-nous."
+      ],
+      "drills": [
+        {
+          "s": "Que vous choisissiez le train ou que vous faites le trajet en voiture, prévenez-nous avant midi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Coordination de subordonnées au subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-15",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-soit-que-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "oc-que-ou-que",
+      "claim": "soit que … soit que … + 虚拟式常用于列举两种可能原因或假设，不同于 que … ou que 的无条件让步。",
+      "cue": "常用于列举两种可能原因或假设情况",
+      "examples": [
+        "Il n'a pas répondu, soit qu'il soit absent, soit qu'il ait oublié."
+      ],
+      "drills": [
+        {
+          "s": "Il n'a pas encore répondu, soit qu'il n'ait pas reçu le message, soit qu'il manque de temps."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Soit que … soit que",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Soit que cause alternative",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33",
+        "O-12"
+      ]
+    },
+    {
+      "id": "oc-tout-en-concession",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-tout-en-gerondif",
+      "claim": "前后主语相同时，可用 tout en + 现在分词表达让步，tout 固定不变。",
+      "cue": "可用 tout en + 现在分词",
+      "examples": [
+        "Tout en reconnaissant le risque, la direction maintient le site."
+      ],
+      "drills": [
+        {
+          "s": "Tout en reconnaissant l'ampleur du problème, la direction refuse de fermer le site."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Gérondif concessif avec tout en",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-38",
+        "A-19"
+      ],
+      "cross": {
+        "topic": "tout-en-concession",
+        "owner": {
+          "point": "gerondif",
+          "rule": "ger-tout-en"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-tout-en-gerondif"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oc-tout-en-err-toute",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oc-tout-en-gerondif",
+      "claim": "tout en + 现在分词中的 tout 是副词固定不变，不可随阴性主语误写 toute en。",
+      "cue": "tout 为副词固定不变",
+      "examples": [
+        "Tout en reconnaissant le risque, la direction maintient le site."
+      ],
+      "wrong": [
+        "Toute en admirant ce projet, la maire hésite."
+      ],
+      "drills": [
+        {
+          "s": "Toute en admirant ce projet, la présidente demande des garanties financières."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Tout en + participe présent",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-19",
+        "F-40"
+      ]
+    },
+    {
+      "id": "oc-sauf-que-restriction",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oc-tout-en-gerondif",
+      "claim": "sauf que 与偏书面的 si ce n'est que 后接直陈式，用于补充局部保留或例外限定。",
+      "cue": "常用 sauf que + 直陈式",
+      "examples": [
+        "L'offre semble bonne, sauf qu'elle exclut les frais de port.",
+        "Les deux textes coïncident, si ce n'est que le second ajoute une note."
+      ],
+      "drills": [
+        {
+          "s": "L'offre semble avantageuse, sauf qu'elle exclut les frais de livraison."
+        },
+        {
+          "s": "Les deux versions sont presque identiques, si ce n'est que la seconde ajoute un chapitre entier."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Sauf que et si ce n'est que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-14"
+      ]
+    },
+    {
+      "id": "oc-encore-que-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-encore-que",
+      "claim": "偏书面的 encore que 置于主句后作补充修正让步，通常接虚拟式，读到能认。",
+      "cue": "通常置于主句之后，对前句判断作补充限定",
+      "examples": [
+        "Cette proposition paraît intéressante, encore qu'elle soit difficile à financer.",
+        "Le bilan reste positif, encore que plusieurs points vaillent un examen attentif."
+      ],
+      "drills": [
+        {
+          "s": "Cette proposition paraît intéressante, encore qu'elle soit difficile à financer."
+        },
+        {
+          "s": "Le projet paraît viable, encore que plusieurs détails fassent encore débat."
+        },
+        {
+          "s": "Cette réforme répond à une vraie attente, encore qu'elle ne puisse pas tout régler dès cette année."
+        },
+        {
+          "s": "L'article est bien documenté, encore que la conclusion vaille la peine d'être nuancée."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Encore que",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Encore que + subjonctif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "oc-encore-que-cond-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "oc-encore-que",
+      "claim": "表达假设限定或委婉修正时，encore que 后书面偶见条件式或直陈式，读到能认。",
+      "cue": "书面亦偶见直陈式或条件式",
+      "examples": [
+        "Cet itinéraire est agréable, encore qu'il faudrait prévoir plus de temps en hiver."
+      ],
+      "drills": [
+        {
+          "s": "Dans un essai nuancé, on rencontre : « Cet itinéraire est agréable, encore qu'il faudrait prévoir deux heures de plus en hiver. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Encore que + conditionnel ou indicatif",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-16"
+      ]
+    },
+    {
+      "id": "oc-pour-nen-pas-moins-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "oc-pour-nen-pas-moins",
+      "claim": "正式书面框架 Pour + 不定式或 Pour + 形容词 + que + 虚拟式，主句配 n'en … pas moins 呼应，读到能认。",
+      "cue": "主句配 n'en + 动词 + pas moins 呼应",
+      "examples": [
+        "Pour être discrète, son action n'en est pas moins décisive.",
+        "Pour modeste que soit cette aide, elle n'en reste pas moins précieuse."
+      ],
+      "drills": [
+        {
+          "s": "Pour être discrète, son action n'en est pas moins décisive."
+        },
+        {
+          "s": "Pour modeste que soit cette contribution, elle n'en est pas moins indispensable au succès du collectif."
+        },
+        {
+          "s": "Pour sévère que soit cette critique, elle n'en reste pas moins constructive."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Pour … n'en … pas moins",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Concession corrélative soutenue",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-18"
+      ]
+    },
+    {
+      "id": "oc-nempeche-formal-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "oc-il-nempeche-or",
+      "claim": "正式书面语推荐写全 il n'empêche que（或 il n'en demeure pas moins que），日常口语省去 il 说 n'empêche que 同样自然。",
+      "cue": "正式书面写作推荐写全 il n'empêche que",
+      "examples": [
+        "Il est très occupé ; il n'empêche qu'il aurait pu téléphoner."
+      ],
+      "drills": [
+        {
+          "s": "Le projet est risqué ; il n'empêche que c'est une belle occasion."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Il n'empêche que / n'empêche que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-13",
+        "F-37"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-OC-01",
+      "topic": "对立让步与逻辑连接词的主讲分工",
+      "positions": {
+        "fable": "OC 主讲让步与对立的语气、语式及结构（含 il n'en demeure pas moins que），CONN 主讲按意义与接续选词及篇章功能。",
+        "astra": "赞同主讲拆分，并建议将推理词 or 独立划归 CONN 主讲，OC 保留 oc-il-nempeche-or id、简述指路并保留旧题 nvrqz7。",
+        "opus": "同意主讲划分，强调每处让渡主讲必须在正文写明准确的对方点标题。"
+      },
+      "ruling": "采用三方一致方案：让步语气、语式与结构（含 il n'en demeure / reste pas moins que）归 OC 主讲；or 归 CONN 新规则主讲，OC 保留旧 id 并指路。",
+      "reason": "消除两点重复主讲，既守住旧规则 id 与学习记录连续性，又让 cross 归属清晰。",
+      "items": [
+        "oc-bien-que-conn-cross",
+        "oc-il-nempeche-family",
+        "oc-or-pointer"
+      ],
+      "candidates": [
+        "F-07",
+        "F-37",
+        "A-17"
+      ]
+    },
+    {
+      "id": "D-OC-02",
+      "topic": "malgré que 10 道旧题及讲义口径处理",
+      "positions": {
+        "fable": "讲义照实标 recognize（口语和部分作品可见，正式书面推荐 bien que），不进正误卡。",
+        "astra": "4 道改错题 r 置空并改问「日常口语里能否成立」，2 道选择题换掉 malgré que 错项，4 道保留选项但错因改指直陈式等可见线索。",
+        "opus": "改错题提示必须保留「可能无误，也可能需要修改」并与同类有错题对称，防止泄底。"
+      },
+      "ruling": "全盘采纳三方方案：malgré que 归 recognize，4 道改错题 r 置空配对称提示，2 道选择题替换错项，4 道改写错因指可见线索。",
+      "reason": "recognize 考点不得用带纠正答案的改错题或绝对禁令判罚口语合法变体。",
+      "items": [
+        "oc-malgre-que-register"
+      ],
+      "candidates": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "D-OC-03",
+      "topic": "même si 后接条件式与将来时的边界",
+      "positions": {
+        "fable": "常规事实与假设让步接直陈式，委婉缓和或转述语境下偶见条件式归 recognize。",
+        "astra": "e6xjtm 删掉 seraient 并移除「绝不能」；3qj1s1 的 auriez prévenu 在过去反事实语境仍为有效错项，仅修订错因口径。",
+        "opus": "赞同区分常规反事实与委婉转述，避免把可合理转述解读的选项当错项。"
+      },
+      "ruling": "拆分独立规则 oc-meme-si，常规直陈与假设标 must，委婉条件式用例标 recognize，同步修订 e6xjtm 与 3qj1s1。",
+      "reason": "避免把常规语法倾向写成绝对禁令，同时保留对过去反事实搭配的严格训练。",
+      "items": [
+        "oc-meme-si-indicatif",
+        "oc-meme-si-hypothetical",
+        "oc-meme-si-cond-rec"
+      ],
+      "candidates": [
+        "F-10",
+        "F-11",
+        "F-12",
+        "A-07"
+      ]
+    },
+    {
+      "id": "D-OC-04",
+      "topic": "tout … que、encore que 与 quoique 事后保留的语式浮动",
+      "positions": {
+        "fable": "tout … que 两式皆有依据；encore que 通常虚拟式，直陈/条件式标 recognize；quoique 事后保留意见标 recognize。",
+        "astra": "核实既有 eqe37s 不可把直陈式当错项，建议改用非限定动词干扰项并保留 encore que 在 detail 层。",
+        "opus": "确认 soit que … soit que 多列举可能原因，不与 que … ou que 混写为同义。"
+      },
+      "ruling": "按事实分级：tout … que 不互判两式；encore que 与 quoique 事后保留标 recognize；soit que 单列辨义条目。",
+      "reason": "贴合 OQLF 与 Grevisse 实际用法描写，防止过度简化导致误判。",
+      "items": [
+        "oc-tout-que-mood-agree",
+        "oc-encore-que-subj-rec",
+        "oc-encore-que-cond-rec",
+        "oc-bien-que-quoique-ind-rec",
+        "oc-soit-que-boundary"
+      ],
+      "candidates": [
+        "F-31",
+        "F-33",
+        "F-34",
+        "A-16",
+        "O-09",
+        "O-12"
+      ]
+    },
+    {
+      "id": "D-OC-05",
+      "topic": "par contre 与 quand même 语体偏好题重做",
+      "positions": {
+        "fable": "par contre 与 quand même 属语体选择而非语法错，归 preferred 且不进正误卡。",
+        "astra": "1k6q8bk 不能仅凭报告文体判语法错，改问语法本身是否成立并 r 置空；16l1tto 撤换 quand même 干扰项。",
+        "opus": "1f7a68j 题干已明示正式语体（de façon soutenue），可保留并按语体要求写错因。"
+      },
+      "ruling": "按三方意见同步修订 1k6q8bk、16l1tto、1f7a68j，并确保 preferred 考点不出现违例错因词。",
+      "reason": "严格区分语体偏好与语法错误，遵守 GEN-SPEC 偏好题契约。",
+      "items": [
+        "oc-register-en-revanche",
+        "oc-register-tout-de-meme"
+      ],
+      "candidates": [
+        "F-35",
+        "F-36"
+      ]
+    },
+    {
+      "id": "D-OC-06",
+      "topic": "规则拆分与层级调整（含 oc-si-aussi-tout-que、oc-que-ou-que 升级）",
+      "positions": {
+        "fable": "拆分 oc-meme-si、oc-quoi-qui-ou-que、oc-tout-en-gerondif 与 oc-pour-nen-pas-moins，确保每条规则聚焦单一结构。",
+        "astra": "含 must 考点的 oc-si-aussi-tout-que 与 oc-que-ou-que 须从 detail 升至 advanced，保留 tagAliases 目标层级不变。",
+        "opus": "仅含 recognize 考点的 oc-encore-que 与 oc-pour-nen-pas-moins 留 detail 层，保证三层非空。"
+      },
+      "ruling": "OC 扩至 16 条规则：核心 5、进阶 9、细节 2，所有 tagAliases 目标与层级保持原锁不变。",
+      "reason": "解决默认练习抽不到高频进阶结构的问题，同时满足 coverage.ts 层级契约。",
+      "items": [
+        "oc-si-aussi-pour-que",
+        "oc-que-ou-que-must",
+        "oc-tout-en-concession",
+        "oc-pour-nen-pas-moins-rec"
+      ],
+      "candidates": [
+        "F-29",
+        "F-32",
+        "F-38",
+        "O-18"
+      ]
+    }
+  ]
+}

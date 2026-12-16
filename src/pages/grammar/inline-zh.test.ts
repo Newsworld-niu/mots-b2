@@ -217,7 +217,7 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r5 oc-quel-que-soit, but r4 but-maniere-facon-sorte
+  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r6 oc-quel-que-soit (shifted +1 in 9b after splitting oc-meme-si), but r4 but-maniere-facon-sorte
   "adverbes r0 *aiséement",
   "adverbes r1 *prudentement",
   "adverbes r1 *lentemment",
@@ -227,7 +227,7 @@ const LOCKED_WRONG = [
   "adverbes r7 *ne bien pas comprendre",
   "adverbes r10 *très plus grand",
   "cause-consequence r5 *tellement de faim",
-  "opposition-concession r5 *quelque soit",
+  "opposition-concession r6 *quelque soit",
   "but r4 *de manière de",
   // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r6 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",

@@ -568,13 +568,45 @@
         "Même si tu m'avais appelé plus tôt, je n'aurais pas pu venir."
       ],
       "drills": [
-        { "s": "Même si tu m'avais appelé hier soir, je n'aurais pas pu répondre." },
-        { "s": "Même si elle était arrivée à l'heure, la salle aurait déjà été pleine." }
+        {
+          "s": "Même si tu m'avais appelé hier soir, je n'aurais pas pu répondre."
+        },
+        {
+          "s": "Même si elle était arrivée à l'heure, la salle aurait déjà été pleine."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "même si 引导过去假设让步", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "même si 引导过去假设让步",
+          "status": "unchecked"
+        }
       ],
-      "from": ["O-02"]
+      "from": [
+        "O-02"
+      ],
+      "cross": {
+        "topic": "meme-si-hypothetical-concession",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "cond-passe",
+            "rule": "cp-si-past"
+          },
+          {
+            "point": "conditionnel",
+            "rule": "si-hypothese"
+          },
+          {
+            "point": "plus-que-parfait",
+            "rule": "si-pqp"
+          }
+        ]
+      }
     },
     {
       "id": "pqp-indirect-que-shift",
