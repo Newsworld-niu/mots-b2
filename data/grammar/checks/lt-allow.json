@@ -208,5 +208,7 @@
   {"text":"Mieux vaut, avant de partir, vérifier l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaut","offset":0,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条收录的规范精炼变体，时间状语 avant de partir 插在句中亦成立。"},
   {"text":"Mieux vaudrait, avant de partir, vérifier l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaudrait","offset":0,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条收录的规范条件式变体，时间状语 avant de partir 插在句中亦成立。"},
   {"text":"Avant un long trajet en montagne, mieux vaut contrôler l'état des pneus.","rule":"IL_FAUT","match":"mieux vaut","offset":34,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条与 Le Bon Usage 收录的规范倒置结构，该题专门考查此写法。"},
-  {"text":"Dans ce contexte incertain, mieux vaudrait consulter un juriste avant de signer.","rule":"IL_FAUT","match":"mieux vaudrait","offset":28,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条并列收录的规范条件式倒置结构，该题专门考查此写法。"}
+  {"text":"Dans ce contexte incertain, mieux vaudrait consulter un juriste avant de signer.","rule":"IL_FAUT","match":"mieux vaudrait","offset":28,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条并列收录的规范条件式倒置结构，该题专门考查此写法。"},
+  {"text":"Mieux vaut vérifier, avant de partir, l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaut","offset":0,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条收录的规范精炼变体，时间状语 avant de partir 以双逗号插在动词与宾语之间亦成立。"},
+  {"text":"Mieux vaudrait vérifier, avant de partir, l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaudrait","offset":0,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条收录的规范条件式变体，时间状语 avant de partir 以双逗号插在动词与宾语之间亦成立。"}
 ]

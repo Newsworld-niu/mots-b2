@@ -4554,6 +4554,12 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   assert.equal(gradeWritten(uyov, "il faut mieux").result, "wrong");
 
   const osl = writtenDrillById(compPt, "comparatif:1osl8o4");
+  assert.match(
+    osl.h ?? "",
+    /valoir.*直接接不定式.*avant de partir.*句末.*不加逗号/u,
+    "1osl8o4 hint must require direct infinitive and trailing avant de partir without comma",
+  );
+  assert.doesNotMatch(osl.h ?? "", /il vaut mieux/iu, "1osl8o4 hint must not spell out il vaut mieux");
   for (const ok of [
     "Il vaut mieux vérifier l'horaire du train avant de partir.",
     "Il vaudrait mieux vérifier l'horaire du train avant de partir.",
@@ -4571,10 +4577,22 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
     "Il vaudrait mieux, avant de partir, vérifier l'horaire du train.",
     "Mieux vaut, avant de partir, vérifier l'horaire du train.",
     "Mieux vaudrait, avant de partir, vérifier l'horaire du train.",
+    "Il vaut mieux vérifier, avant de partir, l'horaire du train.",
+    "Il vaudrait mieux vérifier, avant de partir, l'horaire du train.",
+    "Mieux vaut vérifier, avant de partir, l'horaire du train.",
+    "Mieux vaudrait vérifier, avant de partir, l'horaire du train.",
   ]) {
     assert.equal(gradeWritten(osl, ok).result, "right", `1osl8o4 must accept ${ok}`);
   }
-  assert.equal(gradeWritten(osl, "Il faut mieux vérifier l'horaire du train avant de partir.").result, "wrong");
+  for (const bad of [
+    "Il faut mieux vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux de vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux qu'on vérifie l'horaire du train avant de partir.",
+    "Avant de partir il vaut mieux vérifier l'horaire du train.",
+    "Il vaut mieux vérifier avant de partir l'horaire du train.",
+  ]) {
+    assert.equal(gradeWritten(osl, bad).result, "wrong", `1osl8o4 must reject ${bad}`);
+  }
 
   const bci = writtenDrillById(compPt, "comparatif:6bci70");
   assert.match(bci.h ?? "", /只写\s*Marc.*不补从句动词/u, "6bci70 hint must exclude full comparison clauses");
@@ -4623,32 +4641,79 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   assert.equal(gradeWritten(mult2, "2 fois plus").result, "right");
   assert.equal(gradeWritten(mult2, "deux fois plus de").result, "wrong");
 
-  // R26: toujours + comparative accepted in gradual progression drills
+  // R26: gradual progression drills constrain structure in visible hints while preserving toujours + comparative
+  const gradualHintRe = /de … en ….*比较副词重复式.*toujours \+ 比较级/u;
   const tpl = writtenDrillById(cnPt, "comparaison-nuances:1tpl84d");
+  assert.match(tpl.h ?? "", gradualHintRe, "1tpl84d hint must constrain gradual progression structure");
   assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute de plus en plus de jeunes ingénieurs.").result, "right");
   assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours plus de jeunes ingénieurs.").result, "right");
   assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours davantage de jeunes ingénieurs.").result, "right");
-  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute de plus en plus des jeunes ingénieurs.").result, "wrong");
+  for (const bad of [
+    "Ce secteur innovant recrute de plus en plus des jeunes ingénieurs.",
+    "Ce secteur innovant recrute un nombre croissant de jeunes ingénieurs.",
+    "Ce secteur innovant recrute chaque jour plus de jeunes ingénieurs.",
+    "Ce secteur innovant recrute sans cesse plus de jeunes ingénieurs.",
+    "Ce secteur innovant recrute plus de jeunes ingénieurs de jour en jour.",
+  ]) {
+    assert.equal(gradeWritten(tpl, bad).result, "wrong", `1tpl84d must reject ${bad}`);
+  }
 
   const dil = writtenDrillById(cnPt, "comparaison-nuances:14dilmd");
+  assert.match(dil.h ?? "", gradualHintRe, "14dilmd hint must constrain gradual progression structure");
   assert.equal(gradeWritten(dil, "de mieux en mieux").result, "right");
   assert.equal(gradeWritten(dil, "toujours mieux").result, "right");
-  assert.equal(gradeWritten(dil, "de plus en plus bien").result, "wrong");
+  for (const bad of [
+    "de plus en plus bien",
+    "mieux de jour en jour",
+    "mieux chaque jour",
+    "mieux sans cesse",
+  ]) {
+    assert.equal(gradeWritten(dil, bad).result, "wrong", `14dilmd must reject ${bad}`);
+  }
 
   const rsy = writtenDrillById(cnPt, "comparaison-nuances:1rsy1bj");
+  assert.match(rsy.h ?? "", gradualHintRe, "1rsy1bj hint must constrain gradual progression structure");
   assert.equal(gradeWritten(rsy, "de plus en plus mal").result, "right");
   assert.equal(gradeWritten(rsy, "toujours plus mal").result, "right");
-  assert.equal(gradeWritten(rsy, "de plus en plus mauvais").result, "wrong");
+  for (const bad of [
+    "de plus en plus mauvais",
+    "plus mal de jour en jour",
+    "plus mal chaque jour",
+    "plus mal sans cesse",
+  ]) {
+    assert.equal(gradeWritten(rsy, bad).result, "wrong", `1rsy1bj must reject ${bad}`);
+  }
 
   const g53 = writtenDrillById(cnPt, "comparaison-nuances:53gh7m");
+  assert.match(g53.h ?? "", /有错则改/u, "53gh7m hint must stay neutral for a fix drill");
+  assert.match(g53.h ?? "", gradualHintRe, "53gh7m hint must constrain gradual progression structure");
+  assert.doesNotMatch(g53.h ?? "", /\b(?:mieux|bien)\b/iu, "53gh7m hint must not leak bien/mieux");
   assert.equal(gradeWritten(g53, "de mieux en mieux").result, "right");
   assert.equal(gradeWritten(g53, "toujours mieux").result, "right");
-  assert.equal(gradeWritten(g53, "de plus en plus bien").result, "wrong");
+  for (const bad of [
+    "de plus en plus bien",
+    "mieux de jour en jour",
+    "mieux chaque jour",
+    "mieux sans cesse",
+  ]) {
+    assert.equal(gradeWritten(g53, bad).result, "wrong", `53gh7m must reject ${bad}`);
+  }
 
   const nm8 = writtenDrillById(cnPt, "comparaison-nuances:nm8du9");
+  assert.match(nm8.h ?? "", /有错则改/u, "nm8du9 hint must stay neutral for a fix drill");
+  assert.match(nm8.h ?? "", gradualHintRe, "nm8du9 hint must constrain gradual progression structure");
+  assert.doesNotMatch(nm8.h ?? "", /\b(?:moins|des)\b/iu, "nm8du9 hint must not leak moins/des");
   assert.equal(gradeWritten(nm8, "de moins en moins de").result, "right");
   assert.equal(gradeWritten(nm8, "toujours moins de").result, "right");
-  assert.equal(gradeWritten(nm8, "de moins en moins des").result, "wrong");
+  for (const bad of [
+    "de moins en moins des",
+    "un nombre décroissant de",
+    "chaque jour moins de",
+    "sans cesse moins de",
+    "de jour en jour moins de",
+  ]) {
+    assert.equal(gradeWritten(nm8, bad).result, "wrong", `nm8du9 must reject ${bad}`);
+  }
 
   // R27: every sub-form in comp-superlatif-possible-des-plus, comp-vaut-mieux-inf-cond, and comp-diff-amount-de has examples & drills
   const supExtRule = compPt.rules.find((r) => r.id === "comp-superlatif-ext")!;

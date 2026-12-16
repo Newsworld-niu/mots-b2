@@ -889,17 +889,18 @@
         "k": "t",
         "s": "À cause du bruit incessant, les riverains dorment [de plus en plus mal].",
         "a": ["toujours plus mal"],
-        "h": "越来越差（修饰动词 dormir，用 mal）",
+        "h": "越来越差（修饰动词 dormir，搭配 mal，用「de … en …」比较副词重复式或「toujours + 比较级」）",
         "z": "由于噪音不断，附近居民睡得越来越差。",
-        "y": "修饰动词表示「越来越差」常用 de plus en plus mal，也可用 toujours plus mal",
+        "y": "修饰动词 dorment 表示「越来越差」时，按提示搭配 mal 用「de … en …」比较副词重复式写作 de plus en plus mal，或用「toujours + 比较级」写作 toujours plus mal",
         "g": "cn-de-plus-en-plus"
       },
       {
         "k": "f",
         "s": "Après six mois de pratique quotidienne, il parle français {de plus en plus bien}.",
         "r": ["de mieux en mieux", "toujours mieux"],
+        "h": "表示渐变「越来越……」，有错则改用「de … en …」比较副词重复式或「toujours + 比较级」",
         "z": "经过六个月的每日练习，他的法语说得越来越好。",
-        "y": "副词 bien 的渐变不说 de plus en plus bien，改用 de mieux en mieux（也可用 toujours mieux）",
+        "y": "副词 bien 的渐变不说 de plus en plus bien；按提示用「de … en …」比较副词重复式改作 de mieux en mieux，或用「toujours + 比较级」改作 toujours mieux",
         "g": "cn-de-plus-en-plus"
       },
       {
