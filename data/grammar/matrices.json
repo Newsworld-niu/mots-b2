@@ -1108,7 +1108,7 @@
       "id": "mat-cest-ilest",
       "title": "C'est / Ce sont 还是 Il est / Elle est",
       "fr": "C'est ou il est ?",
-      "intro": "判断的关键在后面接的成分：带限定词的名词、专有名词、重读代词跟 c'est；单独的形容词、不带冠词的职业 / 国籍跟 il / elle est；评价整件事时 c'est + 阳性形容词；无人称结构 il est + 形容词 + de + 不定式属于书面语。",
+      "intro": "判断的关键在后面接的成分与功能：带限定词的名词、专有名词、重读代词跟 c'est（定指特定职务如 elle est la directrice 亦可用 il / elle est）；单独的形容词、不带冠词的职业 / 国籍跟 il / elle est；评价整件事时 c'est + 阳性单数形容词；形容词 + de + 不定式书面推荐 il est、口语常见 c'est。",
       "points": [
         "cest-ilest",
         "impersonnel",
@@ -1117,10 +1117,10 @@
         "art-gender"
       ],
       "decide": [
-        "后面是带限定词（un、le、mon、ce…）的名词、人名、重读代词吗？ → c'est / ce sont",
-        "后面是不带冠词的职业、国籍、宗教、身份，或描写某个具体的人 / 物的形容词？ → il / elle est",
-        "是在评价一件事、一个情况、一个泛指的东西吗？ → c'est + 阳性单数形容词",
-        "形容词后面接 de + 不定式（真正的主语在后面）？ → 书面用 il est，口语用 c'est；指前面说过的事用 c'est + 形容词 + à + 不定式"
+        "后面是带限定词（un、le、mon、ce…）的名词、人名、重读代词吗？ → c'est / ce sont（定指特定职务如 Elle est la directrice du lycée 亦可用 il / elle est）",
+        "后面是不带冠词的职业、国籍、宗教、身份（含 professeur de maths 类别补充），或描写某个具体的人 / 物的形容词？ → il / elle est",
+        "是在评价一件事、一个情况、一个泛指概念吗？ → c'est + 阳性单数形容词（口语回指具体物亦常见 c'est + 阳单）",
+        "形容词后面接不定式？ → 预示后文（带自己宾语）用 de：书面推荐 il est、口语常见 c'est；主语（c'est / 具体名词 / 人称代词）即动作承受者时用 à + 不定式（不重复直宾）"
       ],
       "tables": [
         {
@@ -1138,8 +1138,8 @@
             ],
             [
               "人名、重读代词",
-              "{c:c'est}",
-              "{c:C'est} Marie. / {c:C'est} moi."
+              "{c:c'est}（eux / elles 书面推荐 {c:ce sont}）",
+              "{c:C'est} Marie. / {c:C'est} moi. / {c:Ce sont} eux."
             ],
             [
               "职业、国籍（不带冠词）",
@@ -1147,9 +1147,9 @@
               "{c:Elle} est avocate. / {c:Il} est canadien."
             ],
             [
-              "职业 + 形容词",
-              "{c:c'est} + 冠词",
-              "{c:C'est} un excellent avocat."
+              "职业 + 评价形容词 / 归属补语",
+              "{c:c'est} + 冠词（类别补充仍用 {c:il est}）",
+              "{c:C'est} un excellent avocat. / {c:Il} est professeur de maths."
             ],
             [
               "形容词：描写具体的人 / 物",
@@ -1173,13 +1173,13 @@
             ],
             [
               "形容词 + de + 不定式（主语在后）",
-              "{c:il} est（书面）/ {c:c'est}（口语）",
+              "{c:il} est（书面推荐）/ {c:c'est}（口语常见）",
               "{c:Il} est important {p:de} dormir."
             ],
             [
-              "形容词 + à + 不定式（指已提到的事）",
-              "{c:c'est}",
-              "Ce problème ? {c:C'est} difficile {p:à} résoudre."
+              "形容词 + à + 不定式（主语作承受者）",
+              "{c:c'est} / 具体名词或人称主语 + est",
+              "Ce problème est facile {p:à} résoudre. / {c:C'est} difficile {p:à} traduire."
             ],
             [
               "强调",
@@ -1193,12 +1193,12 @@
         {
           "wrong": "Il est un bon médecin.",
           "right": "{c:C'est} un bon médecin.",
-          "why": "带冠词的名词前用 c'est；去掉冠词和形容词才说 Il est médecin。"
+          "why": "带不定冠词的名词短语前不能用 il est，须用 c'est；不带冠词谈职业本身才说 Il est médecin（定指特定职务如 Il est le directeur 除外）。"
         },
         {
           "wrong": "Cette ville, c'est belle.",
           "right": "Cette ville, {c:c'est} beau. / Cette ville, {c:elle} est belle.",
-          "why": "c'est 后形容词永远是阳性单数；要配合就换成 elle est。"
+          "why": "c'est 泛评整体印象时后面的形容词保持阳性单数；要随阴性名词配合就换成 elle est。"
         }
       ]
     },
@@ -1215,11 +1215,11 @@
         "accord-pp"
       ],
       "decide": [
-        "施动者明确、需要说出来，而且主语是原句的直接宾语？ → être + 过去分词 + par / de",
+        "施动者明确、需要说出来（多为名词，人称代词作施事日常推荐主动句或强调句），且主语是原句的直接宾语？ → être + 过去分词 + par / de",
         "施动者不明或不重要？ → 口语首选 on + 主动式",
         "主语是物，说的是常规、用法、可能性？ → 代动式（Ça se mange froid），不能带 par",
         "主语是人，遭遇了某事或让人为自己做某事？ → se faire + 不定式；正式语体 se voir + 不定式 / 过去分词",
-        "原句里人是间接宾语（dire à qqn、offrir à qqn）？ → 不能变被动，用 on 或 se voir"
+        "原句里人是间接宾语（dire à qqn、offrir à qqn）？ → 一般不能拿人作被动主语（极少数历史例外 obéir / désobéir / pardonner 见「被动语态」），改用 on、以直宾作主语或书面 se voir"
       ],
       "tables": [
         {
@@ -1234,13 +1234,13 @@
             [
               "être + 过去分词 + {p:par}",
               "原直接宾语",
-              "动作的执行者",
+              "具体动作执行者或原因（可省）",
               "Le voleur a été arrêté {p:par} la police."
             ],
             [
               "être + 过去分词 + {p:de}",
               "原直接宾语",
-              "状态 / 情感动词",
+              "情感 / 认知 / 静态状态（部分动词两可）",
               "Il est aimé {p:de} tous. / couvert {p:de} neige"
             ],
             [

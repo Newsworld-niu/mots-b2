@@ -1248,9 +1248,9 @@ test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 over
   // Expected detail drill counts across all 7 syntax-1 points
   const expectedDetail: Record<string, number> = {
     negation: 5,
-    "cest-ilest": 2,
-    passif: 3,
-    interrogation: 5,
+    "cest-ilest": 4,
+    passif: 6,
+    interrogation: 7,
     restriction: 1,
     "passif-autres": 24,
     "negation-nuances": 2,
@@ -1427,7 +1427,7 @@ test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 over
     nominalisation: 12,
     impersonnel: 12,
     causatif: 9,
-    "registre-inversion": 16,
+    "registre-inversion": 18,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;

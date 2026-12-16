@@ -172,5 +172,20 @@
     "cue": "用 tout 构成",
     "starts": "tout",
     "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
+  },
+  "cest-ilest:kazgse": {
+    "cue": "以 Qui 开头",
+    "starts": "Qui",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-questions-singular-both"
+  },
+  "passif:8535hj": {
+    "cue": "以 Votre proposition 开头",
+    "starts": "Votre proposition",
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:1qb4yr3": {
+    "cue": "以 Nous 开头",
+    "starts": "Nous",
+    "source": "data/grammar/coverage/passif.json#passif-agent-pronoun-register"
   }
 }

@@ -913,7 +913,10 @@
       "cross": {
         "topic": "impersonal-passive-structure",
         "owner": { "point": "impersonnel", "rule": "imp-passive" },
-        "peers": [{ "point": "passif-autres", "rule": "pa-impersonal-passive" }]
+        "peers": [
+          { "point": "passif", "rule": "passif-literary-impersonal" },
+          { "point": "passif-autres", "rule": "pa-impersonal-passive" }
+        ]
       }
     },
     {

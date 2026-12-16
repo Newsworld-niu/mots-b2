@@ -7,24 +7,6 @@
       "match": "cent"
     },
     {
-      "point": "passif",
-      "text": "Ces données ne peuvent pas être partagées sans accord écrit.",
-      "rule": "ACCORD_SUJET_VERBE",
-      "match": "écrit"
-    },
-    {
-      "point": "passif",
-      "text": "Ces données confidentielles ne peuvent pas être partagées sans accord écrit.",
-      "rule": "ACCORD_SUJET_VERBE",
-      "match": "écrit"
-    },
-    {
-      "point": "passif",
-      "text": "la semaine prochaine les résultats seront publiés.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "publiés"
-    },
-    {
       "point": "restriction",
       "text": "Seule la bibliothécaire a la clé de la réserve.",
       "rule": "A_ACCENT",

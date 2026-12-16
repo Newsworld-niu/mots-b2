@@ -235,7 +235,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "il fait、il y a 与 être 的分工", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称构式与表语", "status": "unchecked" }
       ],
-      "from": ["F-03", "A-02", "O-03"]
+      "from": ["F-03", "A-02", "O-03"],
+      "cross": {
+        "topic": "weather-feeling-object-contrast",
+        "owner": { "point": "cest-ilest", "rule": "ci-weather-il-fait" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-avoir-etats" }]
+      }
     },
     {
       "id": "mc-avoir-besoin-envie-de",
@@ -837,7 +842,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 与 c'est bien 的语义分工", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性表语 bon 与 bien", "status": "unchecked" }
       ],
-      "from": ["F-33", "A-25", "A-26", "O-35"]
+      "from": ["F-33", "A-25", "A-26", "O-35"],
+      "cross": {
+        "topic": "cest-bon-vs-bien",
+        "owner": { "point": "mots-confondus", "rule": "mc-cest-bon-bien" },
+        "peers": [{ "point": "cest-ilest", "rule": "ci-cest-comment" }]
+      }
     },
     {
       "id": "mc-cest-bon-done-signal",

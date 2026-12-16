@@ -2593,6 +2593,37 @@
           "s": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées."
         }
       ]
+    },
+    {
+      "id": "ne-fut-ce-que-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-concessive-hypothetical-inv",
+      "claim": "书面让步限定套语 ne fût-ce que（虚拟式未完成过去时变体，相当于 ne serait-ce que，表「哪怕只是」），读到能认。",
+      "cue": "虚拟式未完成过去时变体 ne fût-ce que",
+      "examples": [
+        "Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates."
+      ],
+      "drills": [
+        {
+          "s": "Dans un essai soutenu : « Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates. » Cette locution signifie « même si ce n'est que »."
+        },
+        {
+          "s": "Dans la phrase littéraire « J'aimerais le revoir, ne fût-ce que cinq minutes », la locution « ne fût-ce que » équivaut en français courant soutenu à « ne serait-ce que »."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "书面让步限定套语 ne fût-ce que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-85",
+        "F-R30"
+      ]
     }
   ],
   "candidates": [
@@ -3204,6 +3235,23 @@
       ],
       "candidates": [
         "F-R50"
+      ]
+    },
+    {
+      "id": "D26",
+      "topic": "batch-6b-ne-fut-ce-que",
+      "positions": {
+        "astra": "原试点让步假设套语仅覆盖 ne serait-ce que，6b 需补列更书面的虚拟式未完成过去时变体 ne fût-ce que 并关联既有上位候选 A-85 与 F-R30，不改动原候选池与旧项。",
+        "opus": "单列补齐 ne fût-ce que，将其定为 detail 层 recognize 识读并配齐例句与识读题，与 ne serait-ce que 对照呈现让步限定义。"
+      },
+      "ruling": "本轮 6b 首次在 ri-concessive-hypothetical-inv 尾加 ne-fut-ce-que-recognize（recognize），挂靠原上位候选 A-85、F-R30。",
+      "reason": "全库核查确认此前未单独收录 ne fût-ce que；Neon 同轮复核同意维持原候选池不变，仅补具体细化子条件、完整例句和两道识读题。",
+      "items": [
+        "ne-fut-ce-que-recognize"
+      ],
+      "candidates": [
+        "A-85",
+        "F-R30"
       ]
     }
   ]

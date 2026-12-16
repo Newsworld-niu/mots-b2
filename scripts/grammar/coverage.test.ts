@@ -75,6 +75,8 @@ const REQUIRED_ALL = [
   "passe-simple",
   "comparatif",
   "comparaison-nuances",
+  "cest-ilest",
+  "passif",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1197,6 +1199,8 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     ],
     "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
     "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
+    "zero-article-profession-identity": ["cest-ilest#ci-ilest-adj-job", "partitif#zero-article-fixed"],
+    "job-modified-cest-article": ["cest-ilest#ci-job-modified", "articles-nuances#art-titles-names"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -3666,17 +3670,25 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
   const expectedCross5d: Record<string, [string, ...string[]]> = {
     "a-infinitive-passive": ["infinitif#inf-a-passive", "passif-autres#pa-literary-passive-variants"],
     "causative-pronominal-drop-se": ["causatif#caus-pronominal-drop-se", "pronominaux#pron-se-faire-invar"],
+    "dynamic-pronominal-vs-static-etre": ["passif-autres#pa-pronominal-modal", "passif#passif-alternatives"],
     "generic-on-soi": ["toniques#ton-soi-generic", "indefinis#indef-on-readings", "passif-autres#pa-on-active"],
+    "historical-coi-passive-exceptions": ["passif#passif-exceptions", "passif-autres#pa-literary-passive-variants"],
     "imperatif-reflexive": ["imperatif#reflexive-imp", "pronominaux#pron-imperatif"],
-    "impersonal-passive-structure": ["impersonnel#imp-passive", "passif-autres#pa-impersonal-passive"],
+    "impersonal-passive-structure": [
+      "impersonnel#imp-passive",
+      "passif#passif-literary-impersonal",
+      "passif-autres#pa-impersonal-passive",
+    ],
     "impersonal-sagir-subject-il": ["impersonnel#imp-sagir-de", "pronominaux#pron-prepositions-impersonal"],
     "indefinite-on-readings": ["indefinis#indef-on-readings", "passif-autres#pa-on-active"],
     "literary-lon-euphonic": ["passif-autres#pa-literary-passive-variants", "indefinis#indef-literary-variants"],
     "on-agreement": ["passe-compose#agree-on-vous", "present#on-singular", "pronominaux#pron-pc-etre-neg"],
+    "passive-agent-par-concrete-action-shift": ["passif#passif-agent-par", "passif-autres#pa-agent-de"],
     "pc-pronominal-etre": ["pronominaux#pron-pc-etre-neg", "passe-compose#etre-verbs"],
     "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
     "pronominal-body-part-double-pron": ["pronominaux#pron-body-def", "double-pronoms#dp-reflexive-y-en"],
     "pronominal-infinitive": ["pronominaux#pron-infinitive-match", "infinitif#inf-pronominal"],
+    "pronominal-passive-no-par-agent": ["passif-autres#pa-pronominal-passive", "passif#passif-alternatives"],
     "pronominal-passive-sense": ["passif-autres#pa-pronominal-passive", "pronominaux#pron-passive-sense"],
     "pronominal-pp-agreement": [
       "pronominaux#pron-pp-cod-agree",
@@ -4493,9 +4505,11 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
   // 8. Exact cross-link signatures across all 31 topics (29 from 5c plus 2 shared with 8b lieu)
   const expectedCross5c: Record<string, [string, ...string[]]> = {
     "celui-relative-antecedent": ["relatifs#rel-celui-antecedent", "poss-dem#dem-pron-celui"],
+    "ce-sont-eux-elles-register": ["cest-ilest#ci-cest-det-noun", "toniques#ton-cest"],
     "certain-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-certains"],
     "cest-a-tonic-de-inf": ["toniques#ton-etre-a", "mise-en-relief#mr-prep-fronted"],
     "cest-qui-coordinated-subject": ["mise-en-relief#mr-cest-qui", "toniques#ton-cest-qui-coord"],
+    "cest-tonic-pronoun": ["toniques#ton-cest", "cest-ilest#ci-cest-det-noun"],
     "chacun-possessive-agreement": ["poss-dem#poss-on-chacun", "indefinis#indef-chaque-chacun"],
     "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
@@ -4515,6 +4529,7 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
     "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
     "ne-que-coord-tonic-blocker": ["pronoms-objet#obj-special-constructions", "toniques#ton-comparative"],
+    "neutral-ce-vs-ca-subject": ["poss-dem#dem-neutral-ceci-cela-ca", "cest-ilest#ci-tense-neg-neutral"],
     "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
     "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
     "pronominal-prep-person-tonic": ["toniques#ton-after-prep", "pronominaux#pron-imperatif", "pronominaux#pron-prepositions-impersonal"],
@@ -5897,4 +5912,546 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   }
   assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
   assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
+});
+
+test("C7 provenance: accepts only legacy and T1-new closed rosters with strict candidate & decision coupling", () => {
+  const withDecision = (
+    f: Fixture,
+    positions: Record<string, string>,
+    cands: string[] = f.contract.candidates.map((c) => c.id),
+  ) => {
+    (f.contract.decisions as unknown[]).push({
+      id: "D1",
+      topic: "示例裁决",
+      positions,
+      ruling: "采纳条件仲裁结论，保留现行规则",
+      reason: "Fable 条件裁决只记入裁决与理由，不新增字段或名册条目。",
+      items: ["ask-where"],
+      candidates: cands,
+    });
+  };
+
+  const newFixture = () => {
+    const f = fixture();
+    const candidates = [
+      { by: "astra", id: "A-01", text: "询问地点" },
+      { by: "neon", id: "N-01", text: "询问地点" },
+      { by: "opus", id: "O-01", text: "询问地点" },
+    ];
+    f.contract.listers = [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ];
+    f.contract.candidates = candidates;
+    f.item.from = candidates.map((c) => c.id);
+    return f;
+  };
+
+  // Positive: legacy roster (fable/astra/opus) with decision
+  {
+    const f = fixture();
+    withDecision(f, { fable: "主讲规则", astra: "同意主讲" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  // Positive: new roster (astra/neon/opus) with Fable arbitration recorded only in ruling/reason
+  {
+    const f = newFixture();
+    withDecision(f, { astra: "归入常规层", neon: "改为辨认层", opus: "同意常规层" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  const expectError = (label: string, build: () => Fixture, pattern: RegExp) => {
+    const f = build();
+    const errs = f.check();
+    assert.ok(
+      errs.some((e) => pattern.test(e)),
+      `${label}: expected ${pattern}, got:\n${errs.join("\n")}`,
+    );
+  };
+
+  expectError(
+    "legacy wrong order",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "saw-draft" },
+        { model: "fable", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong order",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "neon", mode: "saw-draft" },
+        { model: "astra", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "legacy wrong mode",
+    () => {
+      const f = fixture();
+      f.contract.listers[0].mode = "saw-draft";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong mode",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].mode = "draft-author";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "listers missing third member",
+    () => {
+      const f = newFixture();
+      f.contract.listers = f.contract.listers.slice(0, 2);
+      return f;
+    },
+    /listers: expected three listers/,
+  );
+  expectError(
+    "mixed fable + neon + opus",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "fable", mode: "draft-author" },
+        { model: "neon", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "mixed astra + fable + opus",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "draft-author" },
+        { model: "fable", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "free string unknown model",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].model = "gemini";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "legacy missing opus candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "opus");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "opus"\)/,
+  );
+  expectError(
+    "new missing neon candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "neon");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "neon"\)/,
+  );
+  expectError(
+    "legacy wrong prefix",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new wrong prefix",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "neon", id: "A-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects fable candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "fable", id: "F-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects F- prefix on astra",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "旧前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects neon candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "neon", id: "N-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects N- prefix on astra",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "N-02", text: "新前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects fable in decision.positions",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "立场二", fable: "裁决方不能进 positions" });
+      return f;
+    },
+    /decision\.positions\.fable: unknown key/,
+  );
+  expectError(
+    "legacy roster rejects neon in decision.positions",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "立场一", astra: "立场二", neon: "新名册成员不能进旧清单" });
+      return f;
+    },
+    /decision\.positions\.neon: unknown key/,
+  );
+  expectError(
+    "new roster rejects unknown decision.positions key",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", claude: "自由字符串" });
+      return f;
+    },
+    /decision\.positions\.claude: unknown key/,
+  );
+  expectError(
+    "legacy roster rejects single decision position",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects single decision position",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects empty decision position value",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "   " });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+});
+
+test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-new provenance, drills, tiers, cross, and ledgers", () => {
+  const BATCH_6B = ["cest-ilest", "passif"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是|\*\*|[①-⑩]|subjonctif)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  assert.deepEqual([...COVERAGE_REQUIRED], REQUIRED_ALL);
+  for (const id of BATCH_6B) {
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+  }
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 1. Corrupt fixture detection (missing file, missing reciprocal cross, missing example/drill, detail error)
+  {
+    const withoutPassif = files.filter((f) => !f.file.endsWith("passif.json"));
+    const missErrs = checkCoverage(data, withoutPassif);
+    assert.ok(missErrs.some((e) => e.includes("data/grammar/coverage/passif.json is missing")), "missing file must fail");
+
+    const f = fixture();
+    f.item.examples = ["Où vas-tu jamais ?"];
+    assert.ok(f.check().some((e) => e.includes("expected complete rule example")), "bad example must fail");
+
+    const f2 = fixture();
+    f2.item.drills = [{ s: "Nonexistent drill sentence." }];
+    assert.ok(f2.check().some((e) => e.includes("expected one retained drill on rule")), "missing drill must fail");
+
+    const f3 = fixture();
+    f3.point.rules[0].tier = "detail";
+    f3.item.kind = "error";
+    f3.item.strength = "must";
+    f3.item.wrong = ["Où tu vas ?"];
+    f3.point.pitfalls = [{ tag: f3.point.rules[0].id, wrong: "Où tu vas ?", right: "Où vas-tu ?", why: "语序" }];
+    assert.ok(f3.check().some((e) => e.includes("must requires non-detail rule and drill")), "detail holding error must fail");
+
+    const cloned = structuredClone(files);
+    const partitifFile = cloned.find((x) => x.file.endsWith("partitif.json"))!;
+    const pData = partitifFile.data as { items: { id: string; cross?: unknown }[] };
+    delete pData.items.find((it) => it.id === "zero-article-profession")!.cross;
+    assert.ok(checkCoverage(data, cloned).some((e) => e.includes("missing reciprocal item")), "missing reciprocal cross must fail");
+  }
+
+  // 2. Main batch contracts, T1-new provenance, strength & kind coverage, drill budgets, ABS_RE
+  const newDrillsRaw = JSON.parse(readFileSync("data/grammar/new-drills/coverage-syntax-6b.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; g?: string }[]>;
+  };
+  const totalNew6b = Object.values(newDrillsRaw.drills).reduce((n, arr) => n + arr.length, 0);
+  assert.ok(totalNew6b >= 80 && totalNew6b <= 150, `6b total new drills ${totalNew6b} out of [80, 150]`);
+  const pilotNew6b = (newDrillsRaw.drills.interrogation?.length ?? 0) + (newDrillsRaw.drills["registre-inversion"]?.length ?? 0);
+  assert.ok(pilotNew6b <= 15, `pilot added drills ${pilotNew6b} > 15`);
+
+  for (const id of BATCH_6B) {
+    const src = files.find((f) => f.file.endsWith(`${id}.json`));
+    assert.ok(src, `missing coverage file for ${id}`);
+    const contract = src.data as {
+      listers: { model: string; mode: string }[];
+      items: { id: string; rule: string; strength: string; kind: string; drills?: { s: string }[]; cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+      decisions: { id: string; positions: Record<string, string> }[];
+    };
+    assert.deepEqual(contract.listers, [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ]);
+    assert.ok(contract.decisions.length >= 3, `${id} should record multi-party decisions`);
+    for (const kind of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(contract.items.some((it) => it.kind === kind), `${id} missing kind ${kind}`);
+    }
+    for (const strength of ["must", "preferred", "recognize"]) {
+      assert.ok(contract.items.some((it) => it.strength === strength), `${id} missing strength ${strength}`);
+    }
+    for (const it of contract.items) {
+      assert.ok((it.drills?.length ?? 0) >= 1, `${id}#${it.id} (including recognize) must cite >= 1 drill`);
+    }
+
+    const pt = pointById(id);
+    assert.ok((pt.related?.length ?? 0) <= 12, `${id} related exceeds 12`);
+    assert.ok(pt.drills.length >= 30 && pt.drills.length >= pt.rules.length * 3, `${id} total drills too low`);
+    assert.ok(pt.drills.filter((d) => d.k === "c").length >= 10, `${id} needs >= 10 choice drills`);
+    assert.ok(pt.drills.filter((d) => d.k === "t").length >= 4, `${id} needs >= 4 typed drills`);
+    const fixes = pt.drills.filter((d) => d.k === "f");
+    assert.ok(fixes.length >= 5, `${id} needs >= 5 fix drills`);
+    assert.ok(fixes.filter((d) => d.r.length === 0).length >= 2, `${id} needs >= 2 original-correct fix drills`);
+    assert.ok(fixes.filter((d) => d.r.length > 0).length >= 2, `${id} needs >= 2 error fix drills`);
+
+    for (const r of pt.rules) {
+      const count = pt.drills.filter((d) => d.g === r.id).length;
+      assert.ok(count >= 3, `${id}#${r.id} has only ${count} drills (< 3)`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}#${r.id} ex count ${r.ex.length} out of [2, 8]`);
+      assert.doesNotMatch(r.text, ABS_RE, `${id}#${r.id} text has forbidden word`);
+    }
+    for (const pf of pt.pitfalls ?? []) {
+      assert.doesNotMatch(pf.why, ABS_RE, `${id} pitfall why has forbidden word`);
+    }
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.y, ABS_RE, `${id}:${d.id} y has forbidden word`);
+      if (d.k === "c") {
+        for (const why of Object.values(d.e ?? {})) {
+          assert.doesNotMatch(why, ABS_RE, `${id}:${d.id} distractor why has forbidden word`);
+        }
+      }
+    }
+  }
+
+  // Check new choice drills for visible clues & zero personLeak
+  for (const [ptId, list] of Object.entries(newDrillsRaw.drills)) {
+    const pt = pointById(ptId);
+    for (const raw of list) {
+      if ((raw.k ?? "c") !== "c") continue;
+      const stem = (raw.s ?? "").replace(/\[([^\]]+)\]/, "$1");
+      const built = pt.drills.find((d) => d.k === "c" && d.s === stem);
+      assert.ok(built && built.k === "c", `${ptId} missing built choice drill: ${stem}`);
+      const ans = built.s.slice(built.b[0], built.b[1]);
+      for (const opt of built.o) {
+        if (opt === ans) continue;
+        const why = built.e?.[opt] ?? "";
+        assert.ok(hasVisibleClue(built, opt, why, clueKeywords), `${ptId} C1 fail on ${stem} [${opt}]: ${why}`);
+        if (!PERSON_IS_THE_POINT.has(ptId)) {
+          assert.equal(personLeak(ans, opt), null, `${ptId} personLeak on ${stem}: ${ans} vs ${opt}`);
+        }
+      }
+    }
+  }
+
+  // 3. Default-tier promotion & related tail checks
+  const ci = pointById("cest-ilest");
+  const ps = pointById("passif");
+  for (const rid of ["ci-adj-de-vs-a", "ci-cest-adv-prep", "ci-nationality-cap"]) {
+    assert.notEqual(ci.rules.find((r) => r.id === rid)?.tier, "detail", `cest-ilest#${rid} must leave detail`);
+  }
+  for (const rid of ["passif-pqp-recent", "passif-exceptions"]) {
+    assert.notEqual(ps.rules.find((r) => r.id === rid)?.tier, "detail", `passif#${rid} must leave detail`);
+  }
+  assert.equal(ci.rules.find((r) => r.id === "ci-literary-register-variants")?.tier, "detail");
+  assert.equal(ps.rules.find((r) => r.id === "passif-literary-impersonal")?.tier, "detail");
+  assert.ok((pointById("articles-nuances").related ?? []).includes("cest-ilest"));
+  assert.ok((pointById("articles-nuances").related?.length ?? 0) <= 12);
+  assert.ok((pointById("poss-dem").related ?? []).includes("cest-ilest"));
+  assert.ok((pointById("poss-dem").related?.length ?? 0) <= 12);
+
+  // 4. Exact 17 cross-link signatures for batch 6b
+  const expectedCross6b: Record<string, [string, ...string[]]> = {
+    "cest-masc-sg-adjective": ["cest-ilest#ci-cest-comment", "adj-agree#adj-attribut-agree"],
+    "cest-ce-sont-plural": ["cest-ilest#ci-cest-det-noun", "mise-en-relief#mr-ce-sont-register"],
+    "identity-questions": ["interrogation#int-identity-questions", "cest-ilest#ci-questions-singular"],
+    "zero-article-profession-identity": ["cest-ilest#ci-ilest-adj-job", "partitif#zero-article-fixed"],
+    "job-modified-cest-article": ["cest-ilest#ci-job-modified", "articles-nuances#art-titles-names"],
+    "cest-bon-vs-bien": ["mots-confondus#mc-cest-bon-bien", "cest-ilest#ci-cest-comment"],
+    "weather-feeling-object-contrast": ["cest-ilest#ci-weather-il-fait", "mots-confondus#mc-avoir-etats"],
+    "cest-tonic-pronoun": ["toniques#ton-cest", "cest-ilest#ci-cest-det-noun"],
+    "ce-sont-eux-elles-register": ["cest-ilest#ci-cest-det-noun", "toniques#ton-cest"],
+    "neutral-ce-vs-ca-subject": ["poss-dem#dem-neutral-ceci-cela-ca", "cest-ilest#ci-tense-neg-neutral"],
+    "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
+    "nominal-agent-par": ["nominalisation#nom-sentence-restructure", "passif#passif-agent-par"],
+    "impersonal-passive-structure": ["impersonnel#imp-passive", "passif#passif-literary-impersonal", "passif-autres#pa-impersonal-passive"],
+    "pronominal-passive-no-par-agent": ["passif-autres#pa-pronominal-passive", "passif#passif-alternatives"],
+    "dynamic-pronominal-vs-static-etre": ["passif-autres#pa-pronominal-modal", "passif#passif-alternatives"],
+    "historical-coi-passive-exceptions": ["passif#passif-exceptions", "passif-autres#pa-literary-passive-variants"],
+    "passive-agent-par-concrete-action-shift": ["passif#passif-agent-par", "passif-autres#pa-agent-de"],
+  };
+  const actualCross6b: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_6B) {
+    const c = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      items: { cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+    };
+    for (const it of c.items) {
+      if (!it.cross) continue;
+      actualCross6b[it.cross.topic] = [
+        `${it.cross.owner.point}#${it.cross.owner.rule}`,
+        ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+      ];
+    }
+  }
+  assert.deepEqual(actualCross6b, expectedCross6b);
+
+  // 5. Pilot gap items & D26 authenticity (only astra/opus positions; se passer already deduplicated)
+  const iqCov = JSON.parse(readFileSync("data/grammar/coverage/interrogation.json", "utf8")) as {
+    items: { id: string; cross?: { topic: string } }[];
+    decisions: { id: string; positions: Record<string, string> }[];
+  };
+  assert.ok(iqCov.items.some((it) => it.cross?.topic === "se-passer-impersonal-question"), "se passer already covered");
+  for (const itemId of [
+    "quest-ce-que-cest-que-noun",
+    "je-ne-sais-que-infinitive",
+    "long-distance-cross-clause-q",
+    "coordinated-indirect-si-repeat",
+    "pourquoi-noun-elliptical",
+  ]) {
+    assert.ok(iqCov.items.some((it) => it.id === itemId), `interrogation missing 6b item ${itemId}`);
+  }
+  const iqD26 = iqCov.decisions.find((d) => d.id === "D26");
+  assert.ok(iqD26, "interrogation missing D26");
+  assert.deepEqual(Object.keys(iqD26.positions).sort(), ["astra", "opus"]);
+
+  const riCov = JSON.parse(readFileSync("data/grammar/coverage/registre-inversion.json", "utf8")) as {
+    items: { id: string }[];
+    decisions: { id: string; positions: Record<string, string> }[];
+  };
+  assert.ok(riCov.items.some((it) => it.id === "ne-fut-ce-que-recognize"), "registre-inversion missing ne-fut-ce-que-recognize");
+  const riD26 = riCov.decisions.find((d) => d.id === "D26");
+  assert.ok(riD26, "registre-inversion missing D26");
+  assert.deepEqual(Object.keys(riD26.positions).sort(), ["astra", "opus"]);
+
+  // 6. Independent gradeWritten verification on written/fix/transform drills
+  const expectGrade = (pt: GrammarPoint, id: string, accept: string[], reject: string[]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    assert.ok(d && (d.k === "t" || d.k === "f" || d.k === "x"), `missing written drill ${id}`);
+    for (const inp of accept) assert.equal(gradeWritten(d, inp).result, "right", `${id} should accept "${inp}"`);
+    for (const inp of reject) assert.equal(gradeWritten(d, inp).result, "wrong", `${id} should reject "${inp}"`);
+  };
+  expectGrade(ci, "cest-ilest:1k6aj2p", ["c'est", "on est", "nous sommes"], ["il est", "il fait"]);
+  expectGrade(ci, "cest-ilest:6dcael", ["ce sont", "c'est"], ["ils sont", "il est"]);
+  expectGrade(ci, "cest-ilest:1v24b6c", ["c'est", "ce sera"], ["elle est", "il est"]);
+  expectGrade(ci, "cest-ilest:zj1ero", ["La poste, c'est", "C'est", "Elle est", "La poste est"], ["La poste, il est", "Il est"]);
+  expectGrade(ci, "cest-ilest:mdkpb5", ["ça dépend", "cela dépend"], ["ce dépend", "c'est dépend"]);
+  expectGrade(
+    ps,
+    "passif:8535hj",
+    [
+      "Votre proposition sera examinée par le comité mardi prochain.",
+      "Votre proposition sera examinée mardi prochain par le comité.",
+    ],
+    ["Votre proposition sera examiné par le comité mardi prochain."],
+  );
+  expectGrade(ps, "passif:v7ngys", ["est fabriqué par les bergers", "se fabrique"], ["se fabrique par les bergers", "est fabriquée par les bergers"]);
+  expectGrade(ps, "passif:1hb8bx6", ["soient signés", "aient été signés"], ["sont signés", "soient signé"]);
+  expectGrade(
+    ps,
+    "passif:1m5hze8",
+    ["comporte", "se compose de", "est composé de", "compte", "comprend", "a", "possède", "dispose de"],
+    ["est comporté de", "a été comporté de"],
+  );
+  expectGrade(ps, "passif:1qb4yr3", ["Nous avons dessiné cette maquette."], ["Nous sommes dessiné cette maquette."]);
+
+  // 7. gramSkip migration for passif:1b3myjx -> passif:aikhp2
+  assert.ok(ps.drillAliases?.["passif:aikhp2"]?.includes("passif:1b3myjx"), "passif:1b3myjx alias missing on passif:aikhp2");
+  const totalPassif = countMatchingDrills(ps, {}, [], { includeDetail: true });
+  const afterSkip = countMatchingDrills(ps, { gramSkip: ["passif:1b3myjx"] }, [], { includeDetail: true });
+  assert.equal(afterSkip, totalPassif - 1, "skipping legacy passif:1b3myjx must exclude passif:aikhp2");
+  const picked = pickDrills(ps, { gramSkip: ["passif:1b3myjx"], cards: {} }, totalPassif, 1, [], { includeDetail: true });
+  assert.ok(!picked.some((d) => drillId("passif", d) === "passif:aikhp2"), "pickDrills must skip migrated passif:aikhp2");
+
+  // 8. Frozen & LT baseline cleared for batch 6b points
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  assert.equal(
+    frozen.filter((x) => x.id.startsWith("cest-ilest:") || x.id.startsWith("passif:")).length,
+    0,
+    "cest-ilest & passif frozen hits should be cleared",
+  );
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  assert.equal(
+    ltBase.entries.filter((x) => x.point === "cest-ilest" || x.point === "passif").length,
+    0,
+    "cest-ilest & passif lt-baseline entries must be 0",
+  );
 });

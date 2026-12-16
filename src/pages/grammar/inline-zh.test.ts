@@ -178,14 +178,13 @@ const LOCKED_WRONG = [
   "double-pronoms r5 *toi-en",
   "double-pronoms r6 *il en y a",
   "double-pronoms r7 *présente-moi-lui",
-  // syntax-1 batch (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi, r10 passif-exceptions
+  // syntax-1 / syntax-6b (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi (duplicate *Vous êtes demandé de… on r10 passif-exceptions deduplicated in 6b D3)
   "passif r1 *étée",
   "passif r1 *étés",
   "passif r4 *entouré des arbres",
   "passif r7 *Je suis dit",
   "passif r7 *J'ai été offert",
   "passif r7 *Vous êtes demandé de…",
-  "passif r10 *Vous êtes demandé de…",
   // pc-imparfait: r11 et-si-suggest
   "pc-imparfait r11 *Et si tu prendrais",
   // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4

@@ -162,7 +162,7 @@
    {"s": "Les candidats [ont été convoqués] par le jury à 9 heures.", "x": [["sont convoqué", "分词要与复数主语配合"], ["ont convoqués", "缺少 été，变成主动"], ["se sont convoqués", "代词式意为“互相召集”，语义不符"]], "h": "被动 + 配合", "z": "考生们被评委会召集在九点到场。", "y": "ont été convoqués：été 不变，分词与主语配合", "g": "t0"},
    {"k": "t", "s": "Le suspect [a été arrêté] ce matin par la gendarmerie.", "a": [], "h": "arrêter（被动，复合过去时）", "z": "嫌疑人今早被宪兵逮捕。", "y": "a été + 过去分词", "g": "r0"},
    {"k": "t", "s": "Ce projet [doit être validé] avant vendredi.", "a": [], "h": "devoir + valider（被动不定式，现在时）", "z": "这个项目必须在周五前获批。", "y": "doit être validé：情态动词 + 被动不定式", "g": "t4"},
-   {"k": "t", "s": "La décision [a été prise] à l'unanimité.", "a": [], "h": "prendre（被动，复合过去时，配合）", "z": "该决定获得一致通过。", "y": "a été prise：分词与阴性主语配合", "g": "t0"},
+   {"k": "t", "s": "Hier soir, la décision [a été prise] à l'unanimité.", "a": [], "h": "prendre（被动，注意配合）", "z": "昨晚该决定获得一致通过。", "y": "Hier soir 提示过去完成事件，被动复合过去时为 a été prise，分词与阴性主语 la décision 配合", "g": "t0"},
    {"k": "f", "s": "{J'ai été dit} que la réunion était annulée.", "r": ["On m'a dit"], "z": "有人告诉我会议取消了。", "y": "dire à qqn 的间宾不能作被动主语：On m'a dit", "g": "t1"},
    {"k": "f", "s": "{Ce gâteau a été fait par moi}.", "r": ["C'est moi qui ai fait ce gâteau", "J'ai fait ce gâteau"], "z": "这个蛋糕是我做的。", "y": "施动者为人称代词时不用被动，改用强调句 C'est moi qui ai fait… 或主动句 J'ai fait…", "g": "t3"},
    {"k": "f", "s": "Les maisons {ont été construites} en 1950.", "r": [], "z": "这些房子建于1950年。", "y": "被动复合过去时，分词与阴性复数主语配合，原句正确", "g": "t0"},
