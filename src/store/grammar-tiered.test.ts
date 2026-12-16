@@ -1248,8 +1248,8 @@ test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 over
   // Expected detail drill counts across all 7 syntax-1 points
   const expectedDetail: Record<string, number> = {
     negation: 5,
-    "cest-ilest": 4,
-    passif: 6,
+    "cest-ilest": 6,
+    passif: 8,
     interrogation: 7,
     restriction: 1,
     "passif-autres": 24,

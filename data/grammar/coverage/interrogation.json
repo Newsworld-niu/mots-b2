@@ -4209,9 +4209,12 @@
       "claim": "追问具体定义或带惊讶、质疑语气时用扩展问式 Qu'est-ce que c'est que + 名词 ?。",
       "cue": "扩展问式",
       "examples": [
-        "Qu'est-ce que c'est que ce vacarme ? / Qu'est-ce que c'est que cette histoire ?"
+        "Qu'est-ce que c'est que la photosynthèse ? / Qu'est-ce que c'est que ce vacarme ?"
       ],
       "drills": [
+        {
+          "s": "En cours de sciences, un élève demande la définition d'un terme nouveau : « Qu'est-ce que c'est que la photosynthèse ? »"
+        },
         {
           "s": "Un bruit étrange vient du grenier ; surpris, Paul demande : « Qu'est-ce que c'est que ce vacarme ? »"
         },
@@ -4302,17 +4305,21 @@
       "kind": "condition",
       "strength": "must",
       "rule": "int-indirect-noun-inv",
-      "claim": "并列两个间接是非问从句时须重复 si（不按条件句改为 et que），仅并列同一动词后词项时不必重复 si。",
-      "cue": "并列两个间接是非问从句时须重复 si",
+      "claim": "并列两个独立间接是非问从句时须重复 si（不按条件句改为 et que / ou que）；同一从句内同主语并列谓语或并列短语时可共用一个 si。",
+      "cue": "并列两个独立间接是非问从句",
       "examples": [
-        "Je me demande s'il viendra ou s'il restera chez lui. / Dis-moi s'il préfère le train ou le bus."
+        "Je me demande s'il viendra ou si sa sœur restera chez elle.",
+        "Dis-moi s'il viendra avec nous et apportera les dossiers. / Dis-moi s'il préfère le train ou le bus."
       ],
       "drills": [
         {
           "s": "Je me demande s'il viendra ce soir ou s'il préfère rester chez lui."
         },
         {
-          "s": "Dis-moi s'il viendra avec nous et qu'il apportera les dossiers."
+          "s": "Dis-moi si Paul viendra avec nous et que Marie apportera les dossiers."
+        },
+        {
+          "s": "Dis-moi s'il viendra avec nous et apportera les dossiers demain matin."
         }
       ],
       "refs": [

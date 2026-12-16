@@ -178,6 +178,31 @@
     "starts": "Qui",
     "source": "data/grammar/coverage/cest-ilest.json#ci-questions-singular-both"
   },
+  "cest-ilest:zj1ero": {
+    "cue": "保留话题 La poste,",
+    "starts": "La poste,",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-adv-prep-location-time"
+  },
+  "cest-ilest:1bfnn0y": {
+    "cue": "保留介词 à",
+    "starts": "à",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-adj-a-patient-and-no-clitic-err"
+  },
+  "cest-ilest:11yvh38": {
+    "cue": "avoir（无人称存在表达",
+    "starts": "il y",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-il-y-a-existence-and-voici-voila"
+  },
+  "cest-ilest:1qn0909": {
+    "cue": "用中性指认句式",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:1c9bzj1": {
+    "cue": "改用中性指认句式",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
   "passif:8535hj": {
     "cue": "以 Votre proposition 开头",
     "starts": "Votre proposition",

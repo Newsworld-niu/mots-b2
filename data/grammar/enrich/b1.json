@@ -6403,7 +6403,7 @@
           "tier": "core",
           "group": "基本构成与配合",
           "h": "基本构成：être（承担时态）+ 过去分词（与主语配合）",
-          "text": "法语标准被动语态由「{v:être} + 直接及物动词过去分词」构成：主动句的直接宾语提升为被动句主语，原主语可降为施动者或省略，时态与人称由助动词 être 承担（现在时 est / sont、未完成过去时 était、简单将来时 sera 等），主动与被动互转须保持时态与核心信息一致。过去分词随被动主语性数配合（对齐「过去分词配合」）：礼貌单数 vous 按实际指代人配合（Madame, vous êtes invitée），混合性别并列主语用阳性复数，集合名词 + de + 复数（la majorité des dossiers）常按复数补语配合（侧重整体时单数亦可见）。否定成分（ne … pas）、短副词（encore、déjà）与弱代词（y、en、lui）按标准语序围绕变位助动词排列（elle n'a pas encore été examinée、plusieurs ateliers y ont été aménagés）。注意现在时被动表示当下状态或常规动作，汉语译文不要误加表完成的「了」。",
+          "text": "法语标准被动语态由「{v:être} + 直接及物动词过去分词」构成：主动句的直接宾语提升为被动句主语，原主语可降为施动者或省略，时态与人称由助动词 être 承担（现在时 est / sont、未完成过去时 était、简单将来时 sera 等），主动与被动互转须保持时态与核心信息一致。过去分词随被动主语性数配合（对齐「过去分词配合」）：礼貌单数 vous 按实际指代人配合（Madame, vous êtes invitée），混合性别并列主语用阳性复数，集合名词 + de + 复数（la majorité des dossiers）常按复数补语配合（侧重整体时单数亦可见）。否定成分（ne … pas）与弱代词（y、en、lui）按标准语序围绕变位助动词排列，短副词（encore、déjà）更常见于助动词或 pas 与 été 之间（偶见置于 été 后）。注意现在时被动表示当下状态或常规动作，汉语译文不要误加表完成的「了」。",
           "formula": [
             "主语（原直宾）+ {v:être}（随时态人称变位）+ 过去分词（与主语性数配合）",
             "否定、副词与弱代词：主语 + (ne) + 弱代词 + 助动词 + (pas) + (短副词) + été + 过去分词"
@@ -6435,9 +6435,14 @@
               "集合名词短语常按复数补语配合（侧重整体时单数亦可见）"
             ],
             [
-              "Elle {k:n'}{v:a} {k:pas} encore {v:été} examin{a:ée}, mais plusieurs ateliers {c:y} {v:ont été} aménag{a:és}.",
-              "她的申请尚未审核，但好几个工坊已在那里改建完成。",
-              "否定 ne … pas 与短副词 encore 围绕助动词；弱代词 y 置于助动词前"
+              "Ta candidature {k:n'}{v:a} {k:pas} encore {v:été} examin{a:ée} ; quant à l'ancienne usine, plusieurs ateliers {c:y} {v:ont été} aménag{a:és}.",
+              "你的申请尚未审核；至于那座老工厂，里面已经改建了好几个工坊。",
+              "否定 ne … pas 夹住助动词，短副词 encore 更常见于 pas 与 été 之间；地点代词 y 回指 l'ancienne usine 并置助动词前"
+            ],
+            [
+              "Pour le dossier de Paul, trois copies {c:en} {v:ont été} imprim{a:ées}, et un reçu {c:lui} {v:a été} remi{a:s} à l'accueil.",
+              "关于保罗的档案，已经印出三份副本，并在前台交给了他一张收据。",
+              "弱代词 en 与间接宾语代词 lui 在被动复合时态中同样置于变位助动词之前"
             ]
           ]
         },
@@ -6446,7 +6451,7 @@
           "tier": "core",
           "group": "基本构成与配合",
           "h": "复合过去时被动：a été / ont été + 过去分词（été 不变）",
-          "text": "被动语态的复合过去时是 {v:a été} / {v:ont été} + 过去分词（将 être 变为复合过去时）。其中 {v:été} 保持阳性单数不变，不能写成 *étée 或 *étés；真正与主语性数配合的是后面的实义动词过去分词（对齐「过去分词配合」）。短副词（déjà、encore）置于助动词与 été 之间（a déjà été validée）；后置否定成分（personne、nulle part 等）不与 pas 叠用，置于实义过去分词之后（n'a été vu par personne）。",
+          "text": "被动语态的复合过去时是 {v:a été} / {v:ont été} + 过去分词（将 être 变为复合过去时），日常叙述过去被动事件最常用此形式（书面叙事亦可用简单过去时 fut / furent + 过去分词，历史现在时另论）。其中 {v:été} 保持阳性单数不变，不能写成 *étée 或 *étés；真正与主语性数配合的是后面的实义动词过去分词（对齐「过去分词配合」）。短副词（déjà、encore）更常见于助动词与 été 之间（a déjà été validée；置于 été 后如 a été déjà 亦偶见书证）；后置否定成分（personne、nulle part 等）不与 pas 叠用，置于实义过去分词之后（n'a été vu par personne）。",
           "formula": [
             "单数主语 + {v:a été} + 过去分词（配合）；复数主语 + {v:ont été} + 过去分词（配合）",
             "否定与短副词：a déjà été + 过去分词 · n'a été + 过去分词 + par personne"
@@ -6479,10 +6484,10 @@
           "tier": "core",
           "group": "施动者与替代",
           "h": "具体动作与原因的施动者用 par 引出（可省略）",
-          "text": "被动句中需要交代具体动作的执行者或引发事件的自然/客观原因时，用介词 {p:par} 引出施动者（arrêter、construire、concevoir、restaurer、détruire、couper 等具体行为均用 par；对应名词化结构见「名词化」）。即便是平时常配 de 的动词（如 entourer、suivre、accompagner），一旦在语境中表达具体的动态行动（警方包围房屋、陌生人尾随跟踪），就会阻断静态 de 而改用 par（对齐「被动的其他说法」）。如果施动者不明确、显而易见或不重要，可直接省略 par 短语。双宾语动词变被动时，间接宾语与 par 施动者的先后顺序两种皆可（accordé aux employés par la direction / par la direction aux employés）。注意 par 后通常接带限定词的名词短语（仅少数固定抽象表达如 par erreur / par hasard 例外）。",
+          "text": "被动句中需要交代具体动作的执行者或引发事件的自然/客观原因时，用介词 {p:par} 引出施动者（arrêter、construire、concevoir、restaurer、détruire、couper 等具体行为均用 par；对应名词化结构见「名词化」）。即便是平时常配 de 的两可动词（如 entourer、suivre、accompagner），在语境强调具体的动态行动（警方包围房屋、陌生人尾随跟踪、工程师全程陪同参观）时，更推荐改用 par 引出施动者（区别于静态环绕、先后紧接或随行状态常用的 de；对齐「被动的其他说法」）。如果施动者不明确、显而易见或不重要，可直接省略 par 短语。双宾语动词变被动时，间接宾语与 par 施动者的先后顺序两种皆可（accordé aux employés par la direction / par la direction aux employés）。注意 par 后通常接带限定词的名词短语（仅少数固定抽象表达如 par erreur / par hasard 例外）。",
           "formula": [
             "具体动作 / 原因被动动词 + {p:par} + 带限定词施动者（不重要时可省略）",
-            "静态 de ↔ 具体动态行动改用 {p:par}：encerclée {p:par} la police · suivi {p:par} un inconnu"
+            "静态 de ↔ 具体动态行动倾向用 {p:par}：entourée {p:par} la police · suivi {p:par} un inconnu · accompagnés {p:par} un ingénieur"
           ],
           "ex": [
             [
@@ -6501,9 +6506,14 @@
               "具体自然灾害与引发事件的原因 → par"
             ],
             [
-              "Hier soir, la maison a été encerclée {p:par} la police et le témoin était suivi {p:par} un inconnu.",
+              "Hier soir, la maison a été entourée {p:par} la police et le témoin était suivi {p:par} un inconnu.",
               "昨晚房子被警方包围，目击者也正被一名陌生人跟踪。",
-              "具体动态行动阻断静态 de，须用 par"
+              "具体动态行动倾向改用 par 引出施动者"
+            ],
+            [
+              "Pendant toute la visite du chantier, les journalistes {v:ont été} accompagn{a:és} {p:par} un ingénieur de sécurité.",
+              "在整个工地参观过程中，记者们由一名安全工程师全程陪同。",
+              "accompagner 表达具体的全程陪同动作时倾向用 par（静态随行常用 de）"
             ],
             [
               "Cette bourse a été attribuée {p:par} le jury aux lauréates. / Cette bourse a été attribuée aux lauréates {p:par} le jury.",
@@ -6547,6 +6557,11 @@
               "En sortant du métro, Paul {c:s'}est {v:fait} voler son portefeuille.",
               "出地铁时，保罗的钱包被偷了。",
               "人作主语遭受某事时改用 se faire + 不定式"
+            ],
+            [
+              "En style administratif, la chercheuse {c:s'}est {v:vu} attribuer une bourse européenne.",
+              "在正式公文中，这位研究者获颁了一项欧洲奖学金。",
+              "正式语体中常用 se voir + 不定式替代间宾动词的被动（详见「被动的其他说法」）"
             ]
           ]
         },
@@ -6555,21 +6570,21 @@
           "tier": "advanced",
           "group": "施动者与易混结构",
           "h": "情感、认知、材质与静态状态常用 de（含泛指与特指边界）",
-          "text": "表示情感（aimer、détester、respecter、admirer）、认知（connaître、ignorer）、材质构成（fait de、composé de、rempli de）以及静态环绕、覆盖或先后伴随状态（entourer、border、couvrir、suivre、précéder、accompagner）的被动句，常用 {p:de} 引出对象。冠词须分清泛指与特指：de 后接泛指复数名词或不可数物质名词时省略冠词（entouré d'arbres、couvert de neige、fait de pierre，泛指树木不说 *entouré des arbres）；但当名词带有后置限定成为特指复数，或带物主限定词时，保留定冠词并按规则缩合（entouré des grands chênes plantés au XVIIIe siècle、aimé de ses élèves、suivi du directeur）。注意 entouré、suivi、accompagné、aimé 等词在不同语境下 par 与 de 两可（如时间紧接 suivie d'un concert 与具体跟踪 suivi par un inconnu），不能脱离语境把合法介词直接判错。表示情感、认知与静态环绕时，用 {p:de} 往往更自然。",
+          "text": "表示情感（aimer、détester、respecter、admirer）、认知（connaître、ignorer）、材质构成（fait de、composé de、rempli de）以及静态环绕、覆盖或先后伴随状态（entourer、border、couvrir、suivre、précéder、accompagner）的被动句，常用 {p:de} 引出对象。冠词须分清泛指与已确指：de 后接泛指复数名词或不可数物质名词时省略冠词（entouré d'arbres、couvert de neige、fait de pierre，泛指树木不说 *entouré des arbres），泛指即使带有后置修饰也可用 de（如 entouré de grands chênes plantés au XVIIIe siècle）；仅当名词已确指为特定对象时，才保留定冠词并与 de 缩合（entouré des mêmes arbres centenaires、suivi du directeur）。带物主限定词时直接用 de + 物主限定词（aimé de ses élèves、accompagné de ses conseillers），本身不含冠词也不存在缩合。注意 entouré、suivi、accompagné、aimé 等词在不同语境下 par 与 de 两可（如时间紧接 suivie d'un concert 与具体跟踪 suivi par un inconnu），不能脱离语境把合法介词直接判错。表示情感、认知与静态环绕时，用 {p:de} 往往更自然。",
           "formula": [
             "情感 / 认知 / 材质 / 静态状态 + {p:de} + 施动者或无冠词泛指/物质名词（couvert {p:de} neige）",
-            "泛指省冠词（entouré {p:d'}arbres）↔ 特指缩合（entouré {p:des} grands chênes du parc）"
+            "泛指省冠词（entouré {p:d'}arbres）↔ 已确指缩合（entouré {p:des} mêmes chênes du parc）· 物主限定（de ses élèves）"
           ],
           "ex": [
             [
               "Il est aimé et respecté {p:de} tous ses collègues.",
               "他受到全体同事的喜爱和尊敬。",
-              "情感动词常用 de（带物主限定词 ses 保留）"
+              "情感动词常用 de（带物主限定词 ses 时直接作 de ses，无冠词缩合）"
             ],
             [
-              "La maison est entourée {p:d'}arbres, mais le pavillon est entouré {p:des} grands chênes plantés au XVIIIe siècle.",
-              "房子四周环绕着树木，而亭子周围是十八世纪种下的高大橡树。",
-              "泛指复数省冠词（d'arbres），后置限定特指复数保留缩合（des = de + les）"
+              "La maison est entourée {p:d'}arbres, tandis que le pavillon est entouré {p:des} mêmes arbres centenaires du parc.",
+              "房子四周环绕着树木，而亭子周围是公园里那批已提到的百年古树。",
+              "泛指复数省冠词（泛指即使带后置修饰也可用 de）；已确指的特定复数保留定冠词并缩合（des = de + les）"
             ],
             [
               "En hiver, les sommets sont couverts {p:de} neige et les murs sont faits {p:de} pierre locale.",
@@ -6580,6 +6595,11 @@
               "La cérémonie sera suivie {p:d'}un concert, et le ministre avançait accompagné {p:de} ses conseillers.",
               "开幕式后紧接着一场音乐会，部长在顾问陪同下前行。",
               "时间先后紧接与静态随行常用 de（部分具体语境亦可用 par）"
+            ],
+            [
+              "Chaque chapitre de ce manuel est précédé {p:d'}un bref résumé.",
+              "这本手册的每一章前面都有一段简短提要。",
+              "précéder 表顺序在先的排列关系常用 de"
             ]
           ]
         },
@@ -6613,6 +6633,11 @@
               "Votre carte doit {c:vous} {v:être} remi{a:se} en main propre ; les candidatures tardives ne pourront pas {v:être} accept{a:ées}.",
               "您的卡必须当面交到您手中；逾期申请将不予受理。",
               "弱代词 vous 置于被动不定式 être 前；将来时情态动词 + 被动不定式"
+            ],
+            [
+              "À la lecture du rapport, cette hypothèse {v:paraît être} confirm{a:ée} par les mesures.",
+              "读完报告后，这一假设似乎得到了实测数据的印证。",
+              "paraître 与 sembler 一样，后接被动不定式 être + 配合过去分词"
             ]
           ]
         },
@@ -6621,16 +6646,16 @@
           "tier": "advanced",
           "group": "施动者与易混结构",
           "h": "区分主动 être 复合过去时、被动事件与静态结果表语",
-          "text": "表面同为「est / sont + 过去分词」的结构有三类不同解读，须结合动词配价、时间锚与施动者判断：第一，arriver、partir、naître、mourir 等不及物动词以 être 构成主动复合过去时（Elle est arrivée，表过去）；第二，monter、descendre、sortir、rentrer、passer 既可作不及物移动动词（les passagers sont descendus 主动过去），带直接宾语时又可作及物动词变被动（nos valises ont été montées par le bagagiste 被动过去）；第三，一般及物动词的「est + 过去分词」既可表惯常现在时被动（Elle est invitée chaque année），也可表持续至今的静态结果表语（La librairie est ouverte depuis neuf heures），而指过去某一具体被动事件时须用 {v:a été} + 过去分词（Hier à huit heures, les grilles ont été ouvertes par le gardien）。",
+          "text": "表面同为「est / sont + 过去分词」的结构有三类不同解读，须结合动词配价、时间锚与施动者判断：第一，arriver、partir、naître、mourir 等不及物动词以 être 构成主动复合过去时（Elle est arrivée，表过去）；第二，monter、descendre、sortir、rentrer、passer 既可作不及物移动动词（les passagers sont descendus 主动过去），带直接宾语时又可作及物动词变被动（nos valises ont été montées par le bagagiste 被动过去）；第三，一般及物动词的「est + 过去分词」既可表惯常现在时被动（Elle est invitée chaque année），也可表持续至今的静态结果表语（La librairie est ouverte depuis neuf heures）；而指过去某一具体被动事件时，日常叙述常用复合过去时被动 {v:a été} / {v:ont été} + 过去分词，书面叙事可用简单过去时（fut / furent + 过去分词），历史现在时另论（日常非历史叙述中不单用 est / sont 表过去事件，如 Hier à huit heures, les grilles ont été ouvertes par le gardien）。",
           "formula": [
             "不及物 être 动词：Elle {v:est} arriv{a:ée} / Les passagers {v:sont} descendu{a:s}（主动·复合过去时）",
-            "及物移动 / 一般及物：La librairie {v:est} ouver{a:te} depuis 9 h（状态表语）↔ Hier, les grilles {v:ont été} ouver{a:tes} par…（过去被动事件）"
+            "及物移动 / 一般及物：La librairie {v:est} ouver{a:te} depuis 9 h（状态表语）↔ Hier, les grilles {v:ont été} ouver{a:tes} par…（日常叙述过去被动）"
           ],
           "ex": [
             [
               "Hier soir, Sophie {v:a été} invit{a:ée} au dîner de l'ambassade.",
               "昨晚，索菲受邀出席了大使馆的晚宴。",
-              "过去时间 hier soir + 及物动词被动 → 用 a été invitée"
+              "过去时间 hier soir + 日常叙述及物动词被动 → 常用 a été invitée"
             ],
             [
               "La délégation {v:est} arriv{a:ée} ce matin et {v:a été} accueill{a:ie} à l'aéroport par le maire.",
@@ -6650,7 +6675,17 @@
             [
               "La librairie {v:est} ouver{a:te} depuis neuf heures ; hier à huit heures, les grilles {v:ont été} ouver{a:tes} par le gardien.",
               "书店从九点起就开着门；昨天八点，大门由看门人打开了。",
-              "depuis 标明持续结果状态（est ouverte），时间点与施动者标明过去事件（ont été ouvertes）"
+              "depuis 标明持续结果状态（est ouverte），时间点与施动者标明过去事件（日常叙述常用 ont été ouvertes）"
+            ],
+            [
+              "Après la fête, les tables {v:ont été} rentr{a:ées} au garage et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
+              "聚会结束后，桌子被志愿者搬回车库，纸箱也被搬了出去。",
+              "rentrer（搬入）与 sortir（搬出）作及物动词时均构成标准被动"
+            ],
+            [
+              "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent.",
+              "昨天安检时，每件手提行李都由安检员送过了扫描仪。",
+              "passer 作及物动词（送过、处理）时可正常变被动，区别于不及物主动过去 est passé"
             ]
           ]
         },
@@ -6681,9 +6716,9 @@
               "用直接宾语 un jour de congé 作被动主语，保留间宾 aux employés"
             ],
             [
-              "Tous les candidats {v:ont été} inform{a:és} hier, et une pièce d'identité {v:est} demand{a:ée} en ligne.",
-              "全体考生昨天已获通知，网上注册需要提供身份证件。",
-              "informer qqn 直宾接人可被动；demander qqch 的直宾物亦可作被动主语"
+              "Tous les candidats {v:ont été} inform{a:és} hier, les habitants {v:ont été} prévenu{a:s} dès l'aube, et une pièce d'identité {v:est} demand{a:ée} en ligne.",
+              "全体考生昨天已获通知，居民清晨就收到了提醒，网上注册需要提供身份证件。",
+              "informer / prévenir qqn 直宾接人可被动；demander qqch 的直宾物亦可作被动主语"
             ]
           ]
         },
@@ -6695,7 +6730,7 @@
           "text": "当施动者是人称代词（moi、toi、lui、nous 等）时，带 par + 重读代词的被动句（如 Cette erreur n'a pas été commise par toi, mais par moi）在语法上完全成立，尤其在强烈对比强调时可以使用；但在无对比的日常法语里往往显得生硬。日常表达推荐直接改用主动句（Nous avons dessiné cette maquette），或用强调句 {c:c'est} … {c:qui} + 主动式（动词按重读代词人称变位），这样更自然地道。",
           "formula": [
             "日常更自然：主动句（Nous avons dessiné…）或强调句 {c:C'est} moi {c:qui} ai … / {c:C'est} nous {c:qui} avons …",
-            "强烈对比时合法：Ce n'a pas été commis {p:par} toi, mais {p:par} moi."
+            "强烈对比时合法：Cela n'a pas été commis {p:par} toi, mais {p:par} moi."
           ],
           "ex": [
             [
@@ -6753,16 +6788,16 @@
           "tier": "advanced",
           "group": "进阶时态与配价限制",
           "h": "历史例外（obéir / pardonner）、prier qqn de、度量动词与受限动词",
-          "text": "极少数接介词 à 的动词因历史演变而允许被动，主要是 {v:obéir}、{v:désobéir} 和 {v:pardonner}（人和物作主语均可证，如 Vous serez obéi、Ses ordres ont été obéis、Elle a été pardonnée、Votre erreur a été pardonnée；读到能认，不推及其他间宾动词，对齐「被动的其他说法」）。常见告示 Vous êtes {v:prié}(e) de… 并非例外：prier qqn de 的「人」原本就是直接宾语（同义的 demander à qqn de 是间宾，见上条）。度量动词 coûter、valoir、peser、mesurer 表示重量、尺寸、价格等度量义时无被动（Ce colis pèse trois kilos），但 peser、mesurer 表具体的「称重 / 测量」及物动作时可正常变被动（Les bagages sont pesés）。另外，表领属的 avoir、情态动词 pouvoir 及 comporter 等无标准被动；而 vouloir 须按义项区分：情态用法 vouloir + 不定式无被动，但及物动词 vouloir qqch 表「有意促成、期望」时可以变被动（Cette réforme a été voulue par le gouvernement）。",
+          "text": "极少数接介词 à 的动词因历史演变而允许间接宾语作被动主语，主要是 {v:obéir}、{v:désobéir}（人或物主语均可证，如 Vous serez obéi、Ses ordres ont été obéis、Cette consigne a été désobéie）和 {v:pardonner}（历史例外仅指以「人」作被动主语，如 Vous serez pardonné、Elle a été pardonnée；注意 pardonner une erreur 中的「物」原本就是直接宾语，故 Votre erreur a été pardonnée 属常规直宾被动；以上历史例外读到能认，不推及其他间宾动词，对齐「被动的其他说法」）。常见告示 Vous êtes {v:prié}(e) de… 并非例外：prier qqn de 的「人」原本就是直接宾语（同义的 demander à qqn de 是间宾，见上条）。度量动词 coûter、valoir、peser、mesurer 表示重量、尺寸、价格等度量义时无被动（Ce colis pèse trois kilos、Ce tableau coûte cher、Cette bague vaut une fortune），但 peser、mesurer 表具体的「称重 / 测量」及物动作时可正常变被动（Les colis sont pesés et mesurés）。另外，表领属的 avoir、情态动词 pouvoir 及 comporter 等无标准被动；而 vouloir 须按义项区分：情态用法 vouloir + 不定式无被动，但及物动词 vouloir qqch 表「有意促成、期望」时可以变被动（Cette réforme a été voulue par le gouvernement）。",
           "formula": [
-            "带 à 历史例外（读到能认）：{v:obéir} / {v:désobéir} / {v:pardonner} · 常规直宾被动：Vous êtes {v:prié}(e) de…",
-            "度量/领属无被动：avoir / comporter / coûter / valoir ↔ 动作/意向可被动：peser（称重）/ vouloir qqch（être voulu par）"
+            "带 à 历史例外（读到能认）：{v:obéir} / {v:désobéir} / {v:pardonner}（仅人主语）· 常规直宾被动：Vous êtes {v:prié}(e) de…",
+            "度量/领属/情态无被动：avoir / pouvoir / comporter / coûter / valoir ↔ 动作/意向可被动：peser / mesurer · vouloir qqch"
           ],
           "ex": [
             [
-              "Ne vous inquiétez pas, vous {v:serez} pardonn{a:é} et votre erreur {v:a été} pardonn{a:ée}.",
-              "别担心，您会得到原谅，您的过失也已得到原谅。",
-              "pardonner à 属历史例外，人与物均可作被动主语，读到能认"
+              "Ne vous inquiétez pas, vous {v:serez} pardonn{a:é} et elle {v:a été} pardonn{a:ée} par sa famille.",
+              "别担心，您会得到原谅，她也已得到家人的原谅。",
+              "pardonner à qqn 以「人」作被动主语属历史例外（pardonner une erreur 的物本为直宾，属常规被动），读到能认"
             ],
             [
               "Les voyageurs {v:sont} pri{a:és} de présenter leur billet.",
@@ -6770,19 +6805,24 @@
               "prier qqn de 直接接人（直宾），按常规变被动"
             ],
             [
-              "Ses ordres {v:ont} aussitôt {v:été} obé{a:is}.",
-              "他的命令立即得到了服从。",
-              "obéir à 同样属于历史例外，读到能认"
+              "Ses ordres {v:ont} aussitôt {v:été} obé{a:is}, mais ce règlement {v:a été} désobé{a:i}.",
+              "他的命令立即得到了服从，但这项规章却遭到了违抗。",
+              "obéir à 与 désobéir à 的人、物主语均属历史例外，读到能认"
             ],
             [
-              "Tous les bagages {v:sont} pes{a:és} au comptoir, alors que ce colis pèse trois kilos.",
-              "各件行李都在柜台称重，而这个包裹重三公斤。",
-              "peser 表称重动作可被动，表度量重量无被动"
+              "Les colis {v:sont} pes{a:és} et chaque pièce {v:est} mesur{a:ée} ; en revanche, ce colis pèse trois kilos et cette table mesure deux mètres.",
+              "包裹在称重，每个房间也要测量；相反，表「重三公斤、长两米」的度量义无被动。",
+              "peser / mesurer 表称重测量动作可被动，表度量重量尺寸无被动"
             ],
             [
-              "Cette réforme {v:a été} voulu{a:e} par le gouvernement ; cet appartement comporte trois chambres.",
-              "这项改革是政府有意推动的；这套公寓包含三间卧室。",
-              "vouloir qqch 表意向可被动，avoir（领属）与 comporter 无被动"
+              "Ce tableau coûte cher et cette bague vaut une fortune : ces verbes de mesure n'ont pas de passif.",
+              "这幅画价格不菲，这枚戒指价值连城：这类度量动词无被动语态。",
+              "coûter 与 valoir 表价格、价值度量义无标准被动"
+            ],
+            [
+              "Cette réforme {v:a été} voulu{a:e} par le gouvernement, alors que cet appartement comporte trois chambres et que nul ne peut tout prévoir.",
+              "这项改革是政府有意推动的，而这套公寓包含三间卧室、谁也无法预见一切。",
+              "及物 vouloir qqch 可被动；comporter、领属 avoir 与情态 pouvoir 无标准被动"
             ]
           ]
         },
@@ -6791,36 +6831,41 @@
           "tier": "detail",
           "group": "书面、文学与无人称被动",
           "h": "文学时态、省略 être 的被动分词与无人称被动（读到能认）",
-          "text": "以下书面、文学与公文被动结构读到能认即可：第一，文学与历史叙事常见简单过去时被动（{v:fut} / {v:furent} + 过去分词）、先将来时被动（{v:aura été} / {v:auront été} + 过去分词）和先过去时被动（{v:eut été} / {v:eurent été} + 过去分词）；第二，定语过去分词和句首独立分词从句常省略 être 表达被动义，分词仍与逻辑主语性数配合（Un contrat signé par les deux parties、Terminés avant midi, les travaux…）；第三，公告与公文常见无人称被动 {v:il est} / {v:il a été} + 过去分词 + de 不定式 / que 从句 / 后置名词（Il est interdit de fumer、Il a été pris des mesures urgentes），动词与过去分词保持阳性单数不变（对齐「无人称结构」与「被动的其他说法」）。",
+          "text": "以下书面、文学与公文被动结构读到能认即可：第一，文学与历史叙事常见简单过去时被动（{v:fut} / {v:furent} + 过去分词）、先将来时被动（{v:aura été} / {v:auront été} + 过去分词）和先过去时被动（{v:eut été} / {v:eurent été} + 过去分词）；第二，定语过去分词、句首分离过去分词（与主句共主语，如 Un contrat signé par les deux parties、Terminés avant midi, les travaux ont permis…）以及自带独立主语的独立分词从句（如 Les travaux terminés, le pont a rouvert）常省略 être 表达被动义，分词均与各自逻辑主语性数配合；第三，公告与公文常见无人称被动 {v:il est} / {v:il a été} + 过去分词 + de 不定式 / que 从句 / 后置名词（Il est interdit de fumer、Il a été décidé que la séance serait reportée、Il a été pris des mesures urgentes），动词与过去分词保持阳性单数不变（对齐「无人称结构」与「被动的其他说法」）。",
           "formula": [
-            "文学时态：{v:fut} / {v:furent} + 过去分词 · {v:aura été} + 过去分词 · {v:eut été} + 过去分词",
-            "省略 être 分词：Termin{a:és} avant midi, les travaux… · 无人称被动：{v:Il est} / {v:Il a été} + 阳单过去分词"
+            "文学时态：{v:fut} / {v:furent} + 过去分词 · {v:aura été} / {v:auront été} + 过去分词 · {v:eut été} / {v:eurent été} + 过去分词",
+            "省略 être 分词：分离分词 Termin{a:és} avant midi, les travaux… · 独立分词从句 Les travaux termin{a:és}, le pont a rouvert · 无人称被动：{v:Il est} / {v:Il a été} + 阳单过去分词"
           ],
           "ex": [
             [
-              "Le traité de paix {v:fut} sign{a:é} en 1783 à Versailles.",
-              "和平条约于 1783 年在凡尔赛签署。",
-              "简单过去时被动 fut signé，读到能认"
+              "Le traité de paix {v:fut} sign{a:é} en 1783, et plusieurs accords {v:furent} ratifi{a:és} la même année.",
+              "和平条约于 1783 年签署，同年还批准了多项协定。",
+              "简单过去时被动单数 fut signé 与复数 furent ratifiés，读到能认"
             ],
             [
-              "D'ici demain midi, toutes les demandes {v:auront été} trait{a:ées}.",
-              "到明天中午前，各项申请都将处理完毕。",
-              "先将来时被动 auront été traitées，读到能认"
+              "D'ici demain midi, chaque dossier {v:aura été} vérifi{a:é} et toutes les demandes {v:auront été} trait{a:ées}.",
+              "到明天中午前，每份档案都将核查完毕，各项申请也将处理完毕。",
+              "先将来时被动单数 aura été 与复数 auront été，读到能认"
             ],
             [
-              "Dès que la lettre {v:eut été} lu{a:e}, le messager repartit aussitôt.",
-              "信刚一读完，信使便立刻动身返回。",
-              "先过去时被动 eut été lue，读到能认"
+              "Dès que la lettre {v:eut été} lu{a:e} et que les portes {v:eurent été} ferm{a:ées}, le messager repartit.",
+              "信刚一读完、大门刚一关上，信使便立刻动身。",
+              "先过去时被动单数 eut été 与复数 eurent été，读到能认"
             ],
             [
-              "Termin{a:és} avant midi, les travaux ont permis la réouverture du pont.",
-              "工程在中午前完工，使大桥得以重新通车。",
-              "省略 être 的独立过去分词从句表被动义，读到能认"
+              "Un contrat sign{a:é} par les deux parties reste valable ; termin{a:és} avant midi, les travaux ont permis la réouverture du pont.",
+              "经双方签署的合同依然有效；工程在中午前完工，使大桥得以重新通车。",
+              "定语过去分词（signé）与句首分离过去分词（Terminés，与主句共主语 les travaux）省略 être 表被动义，读到能认"
             ],
             [
-              "{v:Il est} interdit de fumer ici, et {v:il a été} pris des mesures urgentes.",
-              "此处禁止吸烟，且已采取紧急措施。",
-              "无人称被动，动词与分词保持阳性单数不变，读到能认"
+              "Les travaux termin{a:és}, le pont a rouvert dès l'après-midi.",
+              "工程一完工，大桥下午便重新通车了。",
+              "自带独立主语 les travaux 的独立分词从句省略 être 表被动义，读到能认"
+            ],
+            [
+              "{v:Il est} interdit de fumer ici, {v:il a été} décidé que la séance serait reportée, et {v:il a été} pris des mesures urgentes.",
+              "此处禁止吸烟，会议已决定延期，且已采取紧急措施。",
+              "无人称被动接 de 不定式、que 从句与后置名词，分词保持阳性单数不变，读到能认"
             ]
           ]
         }
@@ -6897,7 +6942,7 @@
         {
           "wrong": "La semaine dernière, cette chercheuse est récompensée pour ses travaux.",
           "right": "La semaine dernière, cette chercheuse {v:a été} récompens{a:ée} pour ses travaux.",
-          "why": "把及物动词的被动现在时 est récompensée 误当成过去时。搭配过去时间 la semaine dernière 须用复合过去时被动 a été récompensée。",
+          "why": "把及物动词的被动现在时 est récompensée 误当成过去时。日常叙述搭配明确过去时间 la semaine dernière 常用复合过去时被动 a été récompensée（书面叙事可用简单过去时 fut récompensée，历史现在时另论）。",
           "tag": "passif-vs-etre-pc"
         },
         {
@@ -6983,7 +7028,7 @@
         { "match": "La tour Eiffel a été construite en 1889.", "g": "passif-pc-a-ete", "y": "复合过去时被动：a été + 过去分词；été 保持不变，后面的过去分词与阴性主语 la tour Eiffel 配合 → construite", "e": { "a étée construite": "主语 la tour Eiffel 配复合过去时被动，其中 été 保持阳性单数不变，不加阴性 -e", "a construit": "主语 La tour Eiffel 是被建造的受事，不能用主动式 a construit" } },
         { "match": "Ces maisons ont été vendues l'année dernière.", "g": "passif-pc-a-ete", "e": { "ont étées vendues": "主语 Ces maisons 配复合过去时被动，其中 été 保持阳性单数不变，不加 -es", "ont vendu": "主语 Ces maisons 是被出售的对象，需要用被动语态而非主动式 ont vendu" } },
         { "match": "Les blessés ont été transportés à l'hôpital.", "g": "passif-pc-a-ete", "e": { "ont étés transportés": "主语 Les blessés 配复合过去时被动，其中 été 保持阳性单数不变，不随复数主语加 -s", "ont transporté": "主语 Les blessés 是被送往 à l'hôpital 的受事，不能用主动式 ont transporté" } },
-        { "match": "Les deux candidates ont été reçues par la directrice ce matin.", "g": "passif-pc-a-ete", "h": "recevoir（被动，注意配合）" },
+        { "match": "Les deux candidates ont été reçues par la directrice ce matin.", "g": "passif-pc-a-ete", "h": "recevoir（被动，日常口语回顾今早已结束的一次会面，不用 venir de，注意配合）" },
         { "match": "Les victimes de l'incendie ont étées relogées dès le lendemain.", "g": "passif-pc-a-ete", "y": "复合时态被动里 été 保持阳性单数不变（不加 -es），与阴性复数主语配合的是后面的过去分词 relogées → ont été relogées" },
         { "match": "Hier soir, la pièce de théâtre a été applaudi pendant dix minutes.", "g": "passif-pc-a-ete" },
         { "match": "L'exposition de photographies a été prolongée jusqu'à la fin du mois.", "g": "passif-pc-a-ete" },
@@ -6991,7 +7036,7 @@
         { "match": "Je viens d'arriver dans le quartier : on m'a dit que cette boulangerie était excellente.", "g": "passif-no-coi" },
         { "match": "Pour le départ à la retraite de ma tante, on lui a offert une belle montre.", "g": "passif-no-coi" },
         { "match": "Claire attend toujours une réponse : on ne lui a pas encore répondu.", "g": "passif-no-coi" },
-        { "match": "À l'entrée du salon, on m'a demandé mon invitation.", "g": "passif-no-coi", "h": "demander（用 on 代替被动，述说入场时已完成的一次动作，宾语为「我」）" },
+        { "match": "À l'entrée du salon, on m'a demandé mon invitation.", "g": "passif-no-coi", "h": "demander（用 on 代替被动，日常口语述说入场时已完成的一次动作，不用 venir de，宾语为「我」）" },
         { "match": "À la fin du stage, nous avons été donné un certificat officiel.", "g": "passif-no-coi" },
         { "match": "Les habitants du quartier ont été prévenus dès l'aube par les pompiers.", "g": "passif-no-coi" },
         { "match": "La direction a accordé un jour de congé aux employés.", "g": "passif-no-coi", "y": "accorder qqch à qqn 中，由直接宾语 un jour de congé 作被动主语，间接宾语 aux employés 保留在后面（与 par la direction 两种先后语序皆可）" },
@@ -7022,7 +7067,7 @@
         { "match": "Ce tableau a été peint par Monet en 1872.", "g": "passif-pc-a-ete", "h": "peindre（被动）" },
         { "match": "Le français se parle dans de nombreux pays.", "g": "passif-alternatives" },
         { "match": "Les candidats ont été convoqués par le jury à 9 heures.", "g": "passif-pc-a-ete" },
-        { "match": "Le suspect a été arrêté ce matin par la gendarmerie.", "g": "passif-pc-a-ete", "h": "arrêter（被动）" },
+        { "match": "Le suspect a été arrêté ce matin par la gendarmerie.", "g": "passif-pc-a-ete", "h": "arrêter（被动，日常口语回顾今早已结束的一次行动，不用 venir de）" },
         { "match": "Ce projet doit être validé avant vendredi.", "g": "passif-modal-inf", "h": "devoir + valider（当前要求，被动不定式）" },
         { "match": "Hier soir, la décision a été prise à l'unanimité.", "g": "passif-pc-a-ete" },
         { "match": "J'ai été dit que la réunion était annulée.", "g": "passif-no-coi" },
@@ -7048,29 +7093,35 @@
         { "match": "Le directeur et la directrice ont été reçus ce matin par la ministre.", "g": "passif-formation" },
         { "match": "Tu as eu des nouvelles de ta candidature ? — Non, elle n'a pas encore été examinée par le jury.", "g": "passif-formation" },
         { "match": "Cette ancienne usine est en travaux : plusieurs ateliers y ont été aménagés l'an dernier.", "g": "passif-formation" },
+        { "match": "Pour le dossier de Paul, trois copies en ont été imprimées, et un reçu lui a été remis à l'accueil.", "g": "passif-formation" },
         { "match": "Pour le sujet collectif « la majorité des dossiers », l'accord au pluriel donne : « La majorité des dossiers ont été vérifiés avant lundi. »", "g": "passif-formation" },
         { "match": "Le comité examinera votre proposition mardi prochain.", "g": "passif-formation" },
         { "match": "Depuis la panne, le technicien n'a été vu par personne dans le bâtiment.", "g": "passif-pc-a-ete" },
-        { "match": "Bonne nouvelle : notre demande de visa a déjà été validée par le consulat ce matin !", "g": "passif-pc-a-ete" },
-        { "match": "Hier soir, la maison du suspect a été encerclée par la police en quelques minutes.", "g": "passif-agent-par" },
+        { "match": "Bonne nouvelle : notre demande de visa a déjà été validée par le consulat tout à l'heure !", "g": "passif-pc-a-ete" },
+        { "match": "Hier soir, la maison du suspect a été entourée par la police en quelques minutes.", "g": "passif-agent-par" },
         { "match": "En sortant de la gare, le témoin a remarqué qu'il était suivi par un inconnu.", "g": "passif-agent-par" },
+        { "match": "Pendant toute la visite du chantier, les journalistes ont été accompagnés par un ingénieur de sécurité.", "g": "passif-agent-par" },
         { "match": "La route de montagne a été coupée par un éboulement tôt ce matin.", "g": "passif-agent-par" },
         { "match": "Cette bourse d'études a été attribuée par le jury aux trois lauréates.", "g": "passif-agent-par" },
         { "match": "Dans cette région, le fromage de chèvre se fabrique par les bergers au printemps.", "g": "passif-alternatives" },
         { "match": "Attention au courant d'air : cette porte lourde se ferme toute seule dès qu'on la lâche.", "g": "passif-alternatives" },
         { "match": "En sortant du métro, Paul s'est fait voler son portefeuille dans la foule.", "g": "passif-alternatives" },
-        { "match": "Au centre du parc, le pavillon est entouré des grands chênes plantés au XVIIIe siècle.", "g": "passif-agent-de" },
+        { "match": "Dans un communiqué officiel, pour exprimer en style soutenu qu'on lui a remis un prix, on lit : « La chercheuse s'est vu attribuer une bourse européenne. »", "g": "passif-alternatives" },
+        { "match": "On reconnaît vite les vieux chênes du parc royal : le pavillon est entouré des mêmes arbres centenaires depuis sa construction.", "g": "passif-agent-de" },
         { "match": "Dans ce château, les murs de la grande salle sont faits de pierre locale.", "g": "passif-agent-de" },
         { "match": "La cérémonie d'ouverture sera suivie d'un concert dans la cour du musée.", "g": "passif-agent-de" },
+        { "match": "Dans cet ouvrage de référence, chaque chapitre est précédé d'un bref résumé historique.", "g": "passif-agent-de" },
         { "match": "Dans le hall d'exposition, le ministre avançait accompagné de ses conseillers.", "g": "passif-agent-de" },
         { "match": "Cet immeuble ancien va être rénové dès l'automne prochain.", "g": "passif-modal-inf" },
         { "match": "La demande étant incomplète, votre dossier peut ne pas être retenu par la commission.", "g": "passif-modal-inf" },
         { "match": "Votre carte d'accès est prête : elle doit vous être remise en main propre à l'accueil.", "g": "passif-modal-inf" },
-        { "match": "Cette nouvelle exposition semble être appréciée du public depuis son ouverture.", "g": "passif-modal-inf" },
-        { "match": "À notre arrivée à l'hôtel, nos valises ont été montées directement dans la chambre par le bagagiste.", "g": "passif-vs-etre-pc" },
-        { "match": "Après l'annonce de l'embarquement, les passagers sont descendus sur le quai.", "g": "passif-vs-etre-pc" },
+        { "match": "Depuis son ouverture, cette exposition semble être appréciée et son catalogue paraît être consulté par de nombreux visiteurs.", "g": "passif-modal-inf" },
+        { "match": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste.", "g": "passif-vs-etre-pc" },
+        { "match": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles.", "g": "passif-vs-etre-pc" },
+        { "match": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité.", "g": "passif-vs-etre-pc" },
+        { "match": "À l'arrivée du train en gare, les passagers sont descendus sur le quai avec leurs sacs.", "g": "passif-vs-etre-pc" },
         { "match": "Regarde l'horaire : la librairie est ouverte depuis neuf heures ce matin.", "g": "passif-vs-etre-pc" },
-        { "match": "Hier à huit heures précises, les grilles du musée sont ouvertes par le gardien.", "g": "passif-vs-etre-pc" },
+        { "match": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée sont ouvertes par le gardien, puis nous sommes entrés.", "g": "passif-vs-etre-pc" },
         { "match": "Tous les candidats ont été informés de la nouvelle date par courriel dès hier.", "g": "passif-no-coi" },
         { "match": "Pour valider votre inscription en ligne, une pièce d'identité est demandée.", "g": "passif-no-coi" },
         { "match": "Les salariés s'inquiètent car on ne leur a rien promis lors de la réunion d'hier.", "g": "passif-no-coi" },
@@ -7083,16 +7134,19 @@
         { "match": "Je suis ravi que votre proposition ait été retenue par le comité hier.", "g": "passif-pqp-recent" },
         { "match": "Heureusement, la fuite d'eau avait déjà été réparée quand les locataires sont rentrés.", "g": "passif-pqp-recent" },
         { "match": "Sur l'affiche du quai, on lit : « Les voyageurs sont priés de ne pas franchir la ligne jaune. »", "g": "passif-exceptions" },
-        { "match": "Dans un texte soutenu, quel verbe à complément indirect peut néanmoins se mettre au passif par héritage historique ? — « Vos ordres ont été obéis sans délai. »", "g": "passif-exceptions" },
-        { "match": "Dans un récit soutenu : « Ne vous inquiétez pas, votre erreur a été pardonnée par toute l'assemblée. »", "g": "passif-exceptions" },
-        { "match": "À l'aéroport, avant l'enregistrement, tous les bagages en soute sont pesés au comptoir.", "g": "passif-exceptions" },
+        { "match": "Dans un texte soutenu, deux verbes à complément indirect admettent le passif par héritage historique : « Ses ordres ont été obéis, mais ce règlement a été désobéi. »", "g": "passif-exceptions" },
+        { "match": "Dans un récit soutenu : « Après ses excuses sincères, elle a été pardonnée par toute sa famille. »", "g": "passif-exceptions" },
+        { "match": "Avant l'expédition, tous les colis sont pesés et mesurés au comptoir de la poste.", "g": "passif-exceptions" },
+        { "match": "Pourquoi les verbes « coûter » et « valoir » (sens de mesure) ainsi que le modal « pouvoir » n'admettent-ils pas le passif ? — Parce que coûter, valoir (mesure) et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif.", "g": "passif-exceptions" },
         { "match": "Bien que « avoir » (possession) et « comporter » n'aient pas de passif, « vouloir » au sens transitif de décider/souhaiter l'accepte : « Cette réforme a été voulue par le gouvernement. »", "g": "passif-exceptions" },
         { "match": "L'appartement que nous visitons est comporté de trois chambres lumineuses.", "g": "passif-exceptions" },
-        { "match": "Dans un manuel d'histoire : « Le traité de paix fut signé en 1783 à Versailles. »", "g": "passif-literary-impersonal" },
-        { "match": "Dans un avis administratif : « D'ici demain midi, toutes les demandes auront été traitées. »", "g": "passif-literary-impersonal" },
-        { "match": "Dans un récit littéraire : « Dès que la lettre eut été lue, le messager repartit aussitôt. »", "g": "passif-literary-impersonal" },
-        { "match": "Dans un communiqué officiel : « Terminés avant midi, les travaux ont permis la réouverture du pont. »", "g": "passif-literary-impersonal" },
-        { "match": "Sur la porte d'un laboratoire, on lit l'avis impersonnel : « Il est interdit de fumer dans ces locaux », et au compte rendu : « Il a été pris des mesures urgentes. »", "g": "passif-literary-impersonal" }
+        { "match": "Dans un manuel d'histoire : « Le traité fut signé en 1783 et les annexes furent ratifiées la même année. »", "g": "passif-literary-impersonal" },
+        { "match": "Dans un avis administratif : « D'ici demain midi, chaque dossier aura été vérifié et toutes les demandes auront été traitées. »", "g": "passif-literary-impersonal" },
+        { "match": "Dans un récit littéraire : « Dès que la lettre eut été lue et que les portes eurent été fermées, le messager repartit. »", "g": "passif-literary-impersonal" },
+        { "match": "Dans un communiqué officiel, on relève deux participes passifs sans « être » (détaché et épithète) : « Terminés avant midi, les travaux décidés par la mairie ont permis la réouverture du pont. »", "g": "passif-literary-impersonal" },
+        { "match": "Dans un communiqué officiel, la proposition participiale absolue sans « être » s'écrit : « Les travaux terminés, le pont a rouvert dès l'après-midi. »", "g": "passif-literary-impersonal" },
+        { "match": "Sur la porte d'un laboratoire, on lit l'avis impersonnel : « Il est interdit de fumer dans ces locaux. »", "g": "passif-literary-impersonal" },
+        { "match": "Dans le compte rendu officiel au passif impersonnel : « Il a été décidé que la séance serait reportée, et il a été pris des mesures urgentes. »", "g": "passif-literary-impersonal" }
       ]
     },
     "pc-imparfait": {
@@ -9895,8 +9949,8 @@
               "这辆自行车是谁的？"
             ],
             [
-              "Qu'est-ce que c'est que ce vacarme ? / Qu'est-ce que c'est que cette histoire ?",
-              "这吵闹声到底是什么？／这到底是怎么回事？"
+              "Qu'est-ce que c'est que la photosynthèse ? / Qu'est-ce que c'est que ce vacarme ?",
+              "什么是光合作用？／这吵闹声到底是什么？"
             ]
           ]
         },
@@ -10278,7 +10332,7 @@
           "tier": "advanced",
           "group": "间接问句进阶",
           "h": "间接问句中的名词主语",
-          "text": "询问地点或时间时，若动词不带直宾名词，名词放在动词前后都可以；主语较长而动词较短时，把名词放在动词后更自然（Savez-vous où se trouve la gare routière ?）。嵌入问句不用复合倒装。si 后保持正序；动词还有直接宾语名词时也保留正序。pourquoi 后一般把主语放在动词前。并列两个间接是非问从句时须重复 si（Je me demande s'il viendra ou s'il restera chez lui），不按条件句改为 et que；仅并列同一动词后的短语或词项（s'il préfère le train ou le bus）时则不必重复 si。",
+          "text": "询问地点或时间时，若动词不带直宾名词，名词放在动词前后都可以；主语较长而动词较短时，把名词放在动词后更自然（Savez-vous où se trouve la gare routière ?）。嵌入问句不用复合倒装。si 后保持正序；动词还有直接宾语名词时也保留正序。pourquoi 后一般把主语放在动词前。并列两个独立间接是非问从句（尤其各有主语或重出主语）时须重复 si（Je me demande s'il viendra ou si sa sœur restera chez elle），不按条件句改为 et que / ou que；同一从句内由同一主语共用并列谓语（Dis-moi s'il viendra avec nous et apportera les dossiers）或并列短语（s'il préfère le train ou le bus）时，可共用一个 si。",
           "ex": [
             [
               "Savez-vous à quelle heure ouvre la bibliothèque ?",
@@ -10301,9 +10355,14 @@
               "我想知道保罗为什么要离开。"
             ],
             [
-              "Je me demande s'il viendra ou s'il restera chez lui. / Dis-moi s'il préfère le train ou le bus.",
-              "我想知道他会来还是留在家里。／告诉我他更喜欢坐火车还是公交车。",
-              "并列间接是非问从句重复 si，仅并列短语时不必重复"
+              "Je me demande s'il viendra ou si sa sœur restera chez elle.",
+              "我想知道他会不会来，或者他姐姐会不会留在家里。",
+              "并列两个独立间接是非问从句须重复 si，不按条件句改为 ou que"
+            ],
+            [
+              "Dis-moi s'il viendra avec nous et apportera les dossiers. / Dis-moi s'il préfère le train ou le bus.",
+              "告诉我他会不会跟我们一起来并带上文件。／告诉我他更喜欢火车还是公交车。",
+              "同一从句内同主语并列谓语或并列短语时，共用一个 si"
             ]
           ]
         },
@@ -10939,6 +10998,7 @@
         {"match": "Quand pars-tu ? — Demain matin.", "g": "int-wh-adverbs"},
         {"match": "Que faire en cas de retard ?", "g": "int-infinitive-q"},
         {"match": "Cela change-t-il quelque chose ?", "g": "int-inv-other-subjects"},
+        {"match": "En cours de sciences, un élève demande la définition d'un terme nouveau : « Qu'est-ce que c'est que la photosynthèse ? »", "g": "int-identity-questions"},
         {"match": "Un bruit étrange vient du grenier ; surpris, Paul demande : « Qu'est-ce que c'est que ce vacarme ? »", "g": "int-identity-questions"},
         {"match": "Dans un dialogue surpris : « Qu'est-ce que c'est que cette histoire de règlement ? »", "g": "int-identity-questions"},
         {"match": "Dans un roman classique, la phrase soutenue « Je ne sais que faire face à ce dilemme » correspond au français courant « Je ne sais pas quoi faire ».", "g": "int-infinitive-q"},
@@ -10946,7 +11006,8 @@
         {"match": "En français soutenu, pour demander ce que ton ami pense qu'il va faire, on reconnaît la question à longue distance : « Que penses-tu qu'il fasse demain ? »", "g": "int-literary-fixed-questions"},
         {"match": "Dans un texte soutenu, pour interroger le sujet de la subordonnée (« qui va remporter le prix »), on reconnaît : « Qui crois-tu qui remportera ce concours ? »", "g": "int-literary-fixed-questions"},
         {"match": "Je me demande s'il viendra ce soir ou s'il préfère rester chez lui.", "g": "int-indirect-noun-inv"},
-        {"match": "Dis-moi s'il viendra avec nous et qu'il apportera les dossiers.", "g": "int-indirect-noun-inv"},
+        {"match": "Dis-moi si Paul viendra avec nous et que Marie apportera les dossiers.", "g": "int-indirect-noun-inv"},
+        {"match": "Dis-moi s'il viendra avec nous et apportera les dossiers demain matin.", "g": "int-indirect-noun-inv"},
         {"match": "En voyant la salle vide, le directeur s'étonne : « Pourquoi ce silence ? »", "g": "int-infinitive-q"},
         {"match": "Pour demander brièvement la raison d'un retard sans verbe conjugué, on dit : « Pourquoi tant de retard ? »", "g": "int-infinitive-q"}
       ],

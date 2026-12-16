@@ -1193,7 +1193,7 @@
         {
           "wrong": "Il est un bon médecin.",
           "right": "{c:C'est} un bon médecin.",
-          "why": "带不定冠词的名词短语前不能用 il est，须用 c'est；不带冠词谈职业本身才说 Il est médecin（定指特定职务如 Il est le directeur 除外）。"
+          "why": "指认、介绍用 c'est；规范教学不推荐 il est un + 职业，无修饰时通常不说（书面人物刻画中带修饰语的用法读到能认）；不带冠词说明职业本身才说 Il est médecin（定指特定职务如 Il est le directeur 除外）。"
         },
         {
           "wrong": "Cette ville, c'est belle.",

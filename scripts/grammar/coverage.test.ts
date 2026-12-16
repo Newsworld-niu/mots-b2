@@ -6409,9 +6409,9 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
   };
   expectGrade(ci, "cest-ilest:1k6aj2p", ["c'est", "on est", "nous sommes"], ["il est", "il fait"]);
   expectGrade(ci, "cest-ilest:6dcael", ["ce sont", "c'est"], ["ils sont", "il est"]);
-  expectGrade(ci, "cest-ilest:1v24b6c", ["c'est", "ce sera"], ["elle est", "il est"]);
-  expectGrade(ci, "cest-ilest:zj1ero", ["La poste, c'est", "C'est", "Elle est", "La poste est"], ["La poste, il est", "Il est"]);
-  expectGrade(ci, "cest-ilest:mdkpb5", ["ça dépend", "cela dépend"], ["ce dépend", "c'est dépend"]);
+  expectGrade(ci, "cest-ilest:1v24b6c", ["c'est", "ce sera", "ça sera", "cela sera"], ["elle est", "il est", "ça est"]);
+  expectGrade(ci, "cest-ilest:zj1ero", ["La poste, c'est", "La poste, elle est"], ["La poste, il est", "La poste, ça est"]);
+  expectGrade(ci, "cest-ilest:w1wxs6", ["Ça dépend", "Cela dépend"], ["Ce dépend", "Elle dépend"]);
   expectGrade(
     ps,
     "passif:8535hj",
@@ -6421,13 +6421,13 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
     ],
     ["Votre proposition sera examiné par le comité mardi prochain."],
   );
-  expectGrade(ps, "passif:v7ngys", ["est fabriqué par les bergers", "se fabrique"], ["se fabrique par les bergers", "est fabriquée par les bergers"]);
+  expectGrade(ps, "passif:v7ngys", ["est fabriqué par les bergers"], ["se fabrique par les bergers", "est fabriquée par les bergers", "se fabrique"]);
   expectGrade(ps, "passif:1hb8bx6", ["soient signés", "aient été signés"], ["sont signés", "soient signé"]);
   expectGrade(
     ps,
     "passif:1m5hze8",
-    ["comporte", "se compose de", "est composé de", "compte", "comprend", "a", "possède", "dispose de"],
-    ["est comporté de", "a été comporté de"],
+    ["comporte"],
+    ["est comporté de", "comporte de", "a été comporté de"],
   );
   expectGrade(ps, "passif:1qb4yr3", ["Nous avons dessiné cette maquette."], ["Nous sommes dessiné cette maquette."]);
 
@@ -6454,4 +6454,359 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
     0,
     "cest-ilest & passif lt-baseline entries must be 0",
   );
+
+  // 9. Rework seq 1 regression locks (R1–R10): counterexamples, tense/register anchors, gradeWritten, concepts, and per-form coverage
+  const drillAnswerText = (d: GrammarPoint["drills"][number]): string[] => {
+    if (d.k === "c") return [d.s.slice(d.b[0], d.b[1])];
+    if (d.k === "t") return [d.s.slice(d.b[0], d.b[1]), ...d.a];
+    if (d.k === "f") return d.r.length ? d.r : [d.s.slice(d.b[0], d.b[1])];
+    if (d.k === "x") return [d.s, ...d.a];
+    return [d.s];
+  };
+  const assertRuleFormEvidence = (pt: GrammarPoint, ruleId: string, forms: [string, RegExp][]) => {
+    const rule = pt.rules.find((r) => r.id === ruleId);
+    assert.ok(rule, `missing rule ${pt.id}#${ruleId}`);
+    const exTexts = rule.ex.map(([fr]) => fr.replace(/\{[a-z]:([^}]+)\}/g, "$1"));
+    const ansTexts = pt.drills.filter((d) => d.g === ruleId).flatMap(drillAnswerText);
+    for (const [label, re] of forms) {
+      assert.ok(exTexts.some((t) => re.test(t)), `${pt.id}#${ruleId} missing example evidence for form: ${label}`);
+      assert.ok(ansTexts.some((t) => re.test(t)), `${pt.id}#${ruleId} missing drill-answer evidence for form: ${label}`);
+    }
+  };
+
+  // R1: No valid French distractors on the 8 flagged choice drills
+  {
+    const cByStem = (pt: GrammarPoint, needle: string) => {
+      const d = pt.drills.find((x) => x.k === "c" && x.s.includes(needle));
+      assert.ok(d && d.k === "c", `${pt.id} missing choice drill matching ${needle}`);
+      return d;
+    };
+    assert.ok(!cByStem(ci, "quatre-vingts euros").o.includes("Il fait"), "R1: 47vu9l must not fault Il fait");
+    assert.ok(!cByStem(ci, "trois années décisives").o.includes("il y a"), "R1: 1xgg8gx must not fault il y a");
+    assert.ok(!cByStem(ci, "c'est le mien").o.includes("il est le mien"), "R1: 1uauoj1 must not fault il est le mien");
+    const dConv = cByStem(ci, "convaincre");
+    assert.ok(dConv.s.includes("elle est facile à"), "R1: t7uwsl must lock subject to concrete feminine elle");
+    assert.ok(!dConv.o.includes("il est facile de") && !dConv.o.includes("c'est facile de"), "R1: t7uwsl must not fault impersonal de");
+    assert.ok(!cByStem(ps, "en 1783").o.includes("est signé"), "R1: 1hv2me8 must not fault historical present est signé");
+    assert.ok(!cByStem(ps, "peint par Monet en 1872").o.includes("est peint"), "R1: 1ed1vcb must not fault historical present est peint");
+    const dValises = cByStem(ps, "nos valises ont été montées");
+    assert.match(dValises.s, /hier soir/i, "R1: f34hlx must carry a past time anchor");
+    assert.ok(!cByStem(ps, "n'a pas encore été examinée").o.includes("n'a pas été encore"), "R1: ry8az7 must not fault attested n'a pas été encore");
+  }
+
+  // R2: Passif tense anchors & non-absolute past passive wording
+  {
+    for (const id of ["passif:u0m6gj", "passif:1af32kj", "passif:aikhp2", "passif:9gpb8t"]) {
+      const d = ps.drills.find((x) => x.id === id);
+      assert.ok(d && d.k === "t", `R2: missing ${id}`);
+      assert.match(d.h ?? "", /日常口语/, `R2: ${id} hint must anchor spoken register`);
+    }
+    expectGrade(ps, "passif:1nry175", ["doit être validé", "doit avoir été validé"], ["doit valider", "doit être validée"]);
+    const dGrilles = ps.drills.find((x) => x.k === "f" && x.s.includes("les grilles du musée sont ouvertes"));
+    assert.ok(dGrilles && dGrilles.k === "f", "R2: missing grilles fix drill");
+    assert.match(dGrilles.s, /Tu as pu/, "R2: grilles fix drill must anchor spoken dialogue");
+    assert.match(dGrilles.h ?? "", /日常对话/, "R2: grilles fix drill hint must anchor spoken register");
+    const rVs = ps.rules.find((r) => r.id === "passif-vs-etre-pc")!;
+    assert.doesNotMatch(rVs.text, /须用\s*\{v:a été\}|不能只用\s*est/);
+    assert.match(rVs.text, /日常叙述常用复合过去时.*简单过去时.*历史现在时/);
+    const psCov = JSON.parse(readFileSync("data/grammar/coverage/passif.json", "utf8")) as { items: { id: string; claim: string }[] };
+    const vsClaim = psCov.items.find((it) => it.id === "passif-vs-etre-pc-event-state-err")!.claim;
+    assert.doesNotMatch(vsClaim, /须用\s*a été|不能只用\s*est/);
+  }
+
+  // R3: cest-ilest written/fix exhaustive grading & hints
+  {
+    const dPoste = ci.drills.find((x) => x.k === "f" && x.s.includes("La poste, il est"));
+    assert.ok(dPoste && dPoste.k === "f" && dPoste.id);
+    assert.match(dPoste.h ?? "", /保留话题 La poste,/);
+    expectGrade(ci, dPoste.id, ["La poste, c'est", "La poste, elle est"], ["La poste, il est", "La poste, ça est", "C'est"]);
+
+    const dRoman = ci.drills.find((x) => x.k === "f" && x.s.includes("passionnant à le lire"));
+    assert.ok(dRoman && dRoman.k === "f" && dRoman.id);
+    assert.match(dRoman.h ?? "", /保留介词 à/);
+    expectGrade(ci, dRoman.id, ["à lire"], ["à le lire", "de le lire"]);
+
+    expectGrade(ci, "cest-ilest:1v24b6c", ["c'est", "ce sera", "ça sera", "cela sera"], ["elle est", "il est", "ça est"]);
+
+    const dFroid = ci.drills.find((x) => x.k === "f" && x.s.includes("je suis froid"));
+    assert.ok(dFroid && dFroid.k === "f" && dFroid.id);
+    assert.match(dFroid.s, /maintenant/);
+    assert.match(dFroid.h ?? "", /保留原词 froid/);
+    expectGrade(ci, dFroid.id, ["j'ai froid"], ["je suis froid", "je suis gelé"]);
+
+    const dLib = ci.drills.find((x) => x.k === "t" && x.s.includes("deux petites librairies"));
+    assert.ok(dLib && dLib.k === "t" && dLib.id);
+    assert.match(dLib.h ?? "", /avoir/);
+    expectGrade(ci, dLib.id, ["il y a"], ["il existe", "il se trouve"]);
+
+    const dNous = ci.drills.find((x) => x.k === "f" && x.s.includes("Ce sont nous"));
+    assert.ok(dNous && dNous.k === "f" && dNous.id);
+    assert.match(dNous.h ?? "", /保留完整主谓结构/);
+    expectGrade(ci, dNous.id, ["C'est nous"], ["Ce sont nous", "Nous"]);
+
+    const dDep = ci.drills.find((x) => x.k === "f" && x.s.includes("de la taille du groupe"));
+    assert.ok(dDep && dDep.k === "f" && dDep.id);
+    assert.ok(!dDep.s.includes("nouvelle méthode"), "R3: mdkpb5 must not leave a feminine noun antecedent");
+    assert.match(dDep.h ?? "", /中性指示代词/);
+    expectGrade(ci, dDep.id, ["Ça dépend", "Cela dépend"], ["Ce dépend", "Elle dépend"]);
+
+    const dQui = ci.drills.find((x) => x.id === "cest-ilest:kazgse");
+    assert.ok(dQui && dQui.k === "t" && dQui.id);
+    assert.match(dQui.h ?? "", /标准单数倒装/);
+    expectGrade(ci, dQui.id, ["Qui est-ce"], ["Qui c'est", "C'est qui"]);
+  }
+
+  // R4: passif written/fix/rewrite exhaustive grading & adverb position softening
+  {
+    const dVisa = ps.drills.find((x) => x.k === "t" && x.s.includes("a déjà été validée"));
+    assert.ok(dVisa && dVisa.k === "t" && dVisa.id);
+    expectGrade(ps, dVisa.id, ["a déjà été", "a été déjà"], ["est déjà été", "a déjà étée"]);
+
+    const dFuite = ps.drills.find((x) => x.k === "t" && x.s.includes("avait déjà été réparée"));
+    assert.ok(dFuite && dFuite.k === "t" && dFuite.id);
+    expectGrade(ps, dFuite.id, ["avait déjà été", "avait été déjà"], ["avait déjà étée", "était déjà été"]);
+
+    const dProp = ps.drills.find((x) => x.id === "passif:8535hj");
+    assert.ok(dProp && dProp.k === "x");
+    assert.match(dProp.h ?? "", /不加逗号/);
+    expectGrade(
+      ps,
+      "passif:8535hj",
+      [
+        "Votre proposition sera examinée par le comité mardi prochain.",
+        "Votre proposition sera examinée mardi prochain par le comité.",
+      ],
+      [
+        "Votre proposition sera examiné par le comité mardi prochain.",
+        "Votre proposition, mardi prochain, sera examinée par le comité.",
+      ],
+    );
+
+    const dFromage = ps.drills.find((x) => x.id === "passif:v7ngys");
+    assert.ok(dFromage && dFromage.k === "f");
+    assert.match(dFromage.h ?? "", /保留施动者/);
+    expectGrade(ps, "passif:v7ngys", ["est fabriqué par les bergers"], ["se fabrique par les bergers", "se fabrique", "est fabriqué"]);
+
+    const dComporte = ps.drills.find((x) => x.id === "passif:1m5hze8");
+    assert.ok(dComporte && dComporte.k === "f");
+    assert.match(dComporte.h ?? "", /保留动词 comporter/);
+    expectGrade(ps, "passif:1m5hze8", ["comporte"], ["est comporté de", "comporte de", "se compose de"]);
+
+    assert.match(ps.rules.find((r) => r.id === "passif-pc-a-ete")!.text, /更常见/);
+  }
+
+  // R5: de/des definite anchor & par/de dual-use
+  {
+    const dChenes = ps.drills.find((x) => x.k === "c" && x.s.includes("mêmes arbres centenaires"));
+    assert.ok(dChenes && dChenes.k === "c", "R5: 1k3vxz9 must carry an explicit definite anchor");
+    const dSuivi = ps.drills.find((x) => x.k === "c" && x.s.includes("suivi par un inconnu"));
+    assert.ok(dSuivi && dSuivi.k === "c", "R5: missing suivi par drill");
+    assert.ok(!dSuivi.o.includes("de"), "R5: 1xwqivo must not fault de");
+    const rDe = ps.rules.find((r) => r.id === "passif-agent-de")!;
+    assert.match(rDe.text, /泛指即使带有后置修饰也可用 de/);
+    const rPar = ps.rules.find((r) => r.id === "passif-agent-par")!;
+    assert.doesNotMatch(rPar.text, /阻断静态 de|须用 par/);
+  }
+
+  // R6: No absolute ban on il est un + job; reviewed triples preserved
+  {
+    const ciCovText = readFileSync("data/grammar/coverage/cest-ilest.json", "utf8");
+    assert.doesNotMatch(ciCovText, /任何语体下禁止|任何语体下都不能|不能说 il est un/);
+    for (const rid of ["ci-ilest-adj-job", "ci-job-modified"]) {
+      assert.doesNotMatch(ci.rules.find((r) => r.id === rid)!.text, /任何语体下都不能|禁止 il est un/);
+    }
+    const matCi = (data.matrices ?? []).find((m) => m.id === "mat-cest-ilest");
+    assert.ok(matCi, "R6: missing mat-cest-ilest");
+    assert.ok(matCi.pitfalls?.some((p) => p.wrong === "Il est un bon médecin." && p.right === "{c:C'est} un bon médecin."));
+    assert.ok(ci.pitfalls?.some((p) => p.wrong === "Il est un médecin." && p.right === "{c:C'est} un médecin. / {c:Il} est médecin."));
+    for (const id of ["cest-ilest:xo5dus", "cest-ilest:kua4xw", "cest-ilest:6l1mpl", "cest-ilest:1qn0909", "cest-ilest:1c9bzj1"]) {
+      const d = ci.drills.find((x) => x.id === id);
+      assert.ok(d, `R6: missing ${id}`);
+      assert.doesNotMatch(d.y, /不能说 il est un|不能说 elle est une|任何语体下/);
+    }
+    assert.match(ci.drills.find((x) => x.id === "cest-ilest:1qn0909")!.h ?? "", /中性指认句式/);
+    assert.match(ci.drills.find((x) => x.id === "cest-ilest:1c9bzj1")!.h ?? "", /中性指认句式/);
+  }
+
+  // R7: ci-nationality-cap uses case-sensitive choice drills only; v0uak1 distractors are capitalization errors
+  {
+    const natDrills = ci.drills.filter((d) => d.g === "ci-nationality-cap");
+    assert.ok(natDrills.length >= 4 && natDrills.every((d) => d.k === "c"), "R7: ci-nationality-cap drills must be case-sensitive choice drills");
+    const dBelge = natDrills.find((d) => d.k === "c" && d.s.includes("Il est belge"));
+    assert.ok(dBelge && dBelge.k === "c");
+    assert.ok(!dBelge.o.some((o) => o.startsWith("Il est un Belge")), "R7: v0uak1 must not fault grammatical capitalization with il est un");
+    assert.ok(dBelge.o.some((o) => o.includes("un belge")), "R7: v0uak1 must test lowercase nationality noun");
+  }
+
+  // R8: pardonner human subject, detached vs absolute participle, formula Cela n'a pas été commis
+  {
+    const rExc = ps.rules.find((r) => r.id === "passif-exceptions")!;
+    assert.match(rExc.text, /仅指以「人」作被动主语/);
+    assert.ok(!ps.drills.some((d) => d.g === "passif-exceptions" && d.s.includes("votre erreur a été pardonnée")));
+    assert.ok(ps.drills.some((d) => d.g === "passif-exceptions" && d.s.includes("elle a été pardonnée")));
+    const rLit = ps.rules.find((r) => r.id === "passif-literary-impersonal")!;
+    assert.match(rLit.text, /分离过去分词.*独立分词从句/);
+    assert.ok(ps.drills.some((d) => d.g === "passif-literary-impersonal" && d.s.includes("Les travaux terminés, le pont a rouvert")));
+    const rPron = ps.rules.find((r) => r.id === "passif-agent-pronoun")!;
+    assert.ok(!rPron.formula?.some((f) => f.includes("Ce n'a pas été commis")), "R8: formula must not use Ce n'a pas été commis");
+  }
+
+  // R9: interrogation coordinated indirect si + same-clause coordinated predicates
+  {
+    const iq = pointById("interrogation");
+    const rInd = iq.rules.find((r) => r.id === "int-indirect-noun-inv")!;
+    assert.match(rInd.text, /并列谓语/);
+    assert.doesNotMatch(rInd.text, /仅并列同一动词后/);
+    const dSiFix = iq.drills.find((d) => d.k === "f" && d.s.includes("si Paul viendra avec nous et que Marie"));
+    assert.ok(dSiFix && dSiFix.k === "f" && dSiFix.id, "R9: coordinated indirect si fix drill must use two subjects");
+    expectGrade(iq, dSiFix.id, ["et si Marie"], ["et que Marie", "et"]);
+    assert.ok(
+      iq.drills.some((d) => d.k === "f" && d.r.length === 0 && d.s.includes("s'il viendra avec nous et apportera les dossiers")),
+      "R9: must include valid same-clause coordinated predicates drill",
+    );
+  }
+
+  // R10: Per-form evidence assertions & two broken examples fixed
+  {
+    assert.ok(
+      !ci.rules.some((r) => r.ex.some(([fr]) => fr.includes("Qui sont-ce ?") && fr.includes("Ç'a été"))),
+      "R10: broken Q&A example Qui sont-ce ? — Ç'a été must be split",
+    );
+    assert.ok(
+      !ps.rules.some((r) => r.ex.some(([fr]) => fr.includes("Elle {k:n'}{v:a} {k:pas} encore {v:été} examin{a:ée}"))),
+      "R10: broken example with missing candidature/y antecedent must be fixed",
+    );
+
+    const uw = (pat: string) => new RegExp(`(?<!\\p{L})(?:${pat})(?!\\p{L})`, "iu");
+    assertRuleFormEvidence(ci, "ci-cest-det-noun", [
+      ["C'est nous", uw("c'est nous")],
+      ["C'est vous", uw("c'est vous")],
+      ["Ce sont eux", uw("ce sont eux")],
+      ["Ce sont elles", uw("ce sont elles")],
+      ["spoken C'est eux", uw("c'est eux")],
+      ["spoken C'est elles", uw("c'est elles")],
+      ["spoken c'est + plural noun", uw("c'est (?:mes|les|des)")],
+      ["celui de", uw("celui de")],
+      ["celle de", uw("celle de")],
+      ["des centaines de", uw("des centaines de")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-ilest-adj-job", [
+      ["devenir", uw("est devenue?")],
+      ["rester", uw("est restée?")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-cest-comment", [
+      ["C'est bon bodily/food", uw("c'est vraiment bon")],
+      ["C'est bien", uw("c'est très bien")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-time-date", [
+      ["il est temps de", uw("il est temps de")],
+      ["il est temps que", uw("il est temps que")],
+    ]);
+    // midi & minuit: examples and drills where the blank tests il est for midi / minuit
+    const timeEx = ci.rules.find((r) => r.id === "ci-time-date")!.ex.map(([fr]) => fr.replace(/\{[a-z]:([^}]+)\}/g, "$1"));
+    assert.ok(timeEx.some((t) => uw("midi").test(t)) && timeEx.some((t) => uw("minuit").test(t)), "R10: ci-time-date ex must include midi and minuit");
+    assert.ok(ci.drills.some((d) => d.g === "ci-time-date" && uw("midi").test(d.s)), "R10: ci-time-date drill must test midi");
+    assert.ok(ci.drills.some((d) => d.g === "ci-time-date" && uw("minuit").test(d.s)), "R10: ci-time-date drill must test minuit");
+    assertRuleFormEvidence(ci, "ci-il-y-a-voila", [
+      ["voici", uw("voici")],
+      ["voilà", uw("voilà")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-weather-il-fait", [
+      ["il fait du vent", uw("du vent")],
+      ["du soleil", uw("du soleil")],
+      ["weather il y a", uw("il y a")],
+      ["il pleut", uw("il pleut")],
+      ["il neige", uw("il neige")],
+      ["il gèle", uw("il gèle")],
+      ["object il est froid", uw("il est froid")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-questions-singular", [
+      ["Qui est-ce", uw("qui est-ce")],
+      ["Qu'est-ce que c'est", uw("qu'est-ce que c'est")],
+      ["C'est qui", uw("c'est qui")],
+      ["C'est quoi", uw("c'est quoi")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-tense-neg-neutral", [
+      ["ce ne sont pas des", uw("ce ne sont pas des")],
+      ["ce n'est pas du", uw("ce n'est pas du")],
+      ["c'était", uw("c'était")],
+      ["ce sera", uw("ce sera")],
+      ["ce serait", uw("ce serait")],
+      ["ça a été", uw("ça a été")],
+    ]);
+    assertRuleFormEvidence(ci, "ci-literary-register-variants", [
+      ["ce fut", uw("ce fut")],
+      ["ce furent", uw("ce furent")],
+      ["il est existential", uw("il est des moments")],
+      ["ce doit être", uw("ce doit être")],
+      ["ce peut être", uw("ce peut être")],
+      ["ce me semble", uw("ce me semble")],
+      ["Qui sont-ce", uw("qui sont-ce")],
+      ["ç'a été", uw("ç'a été")],
+    ]);
+
+    assertRuleFormEvidence(ps, "passif-formation", [
+      ["clitic y", uw("y ont été")],
+      ["clitic en", uw("en ont été")],
+      ["clitic lui", uw("lui a été")],
+    ]);
+    assertRuleFormEvidence(ps, "passif-agent-par", [
+      ["dynamic entourer", uw("entourée par")],
+      ["dynamic suivre", uw("suivi par")],
+      ["dynamic accompagner", uw("accompagnés par")],
+    ]);
+    assertRuleFormEvidence(ps, "passif-alternatives", [
+      ["se faire", uw("s'est fait")],
+      ["se voir", uw("s'est vu")],
+    ]);
+    // passif-agent-de: suivi d', précédé d', accompagné de (examples & drills where blank tests preposition/participle)
+    const deEx = ps.rules.find((r) => r.id === "passif-agent-de")!.ex.map(([fr]) => fr.replace(/\{[a-z]:([^}]+)\}/g, "$1"));
+    assert.ok(deEx.some((t) => /suivie d'/iu.test(t)), "R10: passif-agent-de ex must include suivie d'");
+    assert.ok(deEx.some((t) => /précédé d'/iu.test(t)), "R10: passif-agent-de ex must include précédé d'");
+    assert.ok(deEx.some((t) => uw("accompagné de").test(t)), "R10: passif-agent-de ex must include accompagné de");
+    assert.ok(ps.drills.some((d) => d.g === "passif-agent-de" && /suivie d'/iu.test(d.s) && drillAnswerText(d).some((a) => /^d'/.test(a))), "R10: passif-agent-de drill must test suivie d'");
+    assert.ok(ps.drills.some((d) => d.g === "passif-agent-de" && drillAnswerText(d).some((a) => /précédé d'/iu.test(a))), "R10: passif-agent-de drill must test précédé d'");
+    assert.ok(ps.drills.some((d) => d.g === "passif-agent-de" && uw("accompagné de").test(d.s) && drillAnswerText(d).includes("de")), "R10: passif-agent-de drill must test accompagné de");
+    assertRuleFormEvidence(ps, "passif-modal-inf", [
+      ["sembler", uw("semble être")],
+      ["paraître", uw("paraît être")],
+    ]);
+    assertRuleFormEvidence(ps, "passif-vs-etre-pc", [
+      ["monter transitive passive", uw("ont été montées")],
+      ["sortir transitive passive", uw("ont été sortis?|ont été sorties")],
+      ["rentrer transitive passive", uw("ont été rentrées?")],
+      ["passer transitive passive", uw("a été passé")],
+    ]);
+    assertRuleFormEvidence(ps, "passif-exceptions", [
+      ["obéir", uw("obéis?")],
+      ["désobéir", uw("désobéie?")],
+      ["pardonner", uw("pardonnée?")],
+      ["peser", uw("pesés?")],
+      ["mesurer", uw("mesurés?|mesurée")],
+      ["coûter", uw("coûte(?:r)?")],
+      ["valoir", uw("vaut|valoir")],
+      ["pouvoir", uw("pouvoir|peut")],
+    ]);
+    assertRuleFormEvidence(ps, "passif-literary-impersonal", [
+      ["fut", uw("fut signé")],
+      ["furent", uw("furent ratifiées|furent")],
+      ["aura été", uw("aura été")],
+      ["auront été", uw("auront été")],
+      ["eut été", uw("eut été")],
+      ["eurent été", uw("eurent été")],
+      ["detached participle", uw("terminés avant midi")],
+      ["absolute participle", uw("terminés")],
+      ["impersonal que clause", uw("il a été décidé que")],
+    ]);
+
+    const iq = pointById("interrogation");
+    assert.ok(
+      iq.rules.find((r) => r.id === "int-identity-questions")!.ex.some(([fr]) => fr.includes("photosynthèse")),
+      "R10: interrogation int-identity-questions must include neutral definition example",
+    );
+    assert.ok(
+      iq.drills.some((d) => d.g === "int-identity-questions" && d.s.includes("photosynthèse")),
+      "R10: interrogation int-identity-questions must include neutral definition drill",
+    );
+  }
 });

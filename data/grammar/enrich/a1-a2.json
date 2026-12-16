@@ -9627,7 +9627,7 @@
           ],
           [
             "最后为什么改用 c'est une amie formidable？",
-            "后面带了冠词 une 和评价形容词 formidable，带限定词的名词短语须用 c'est"
+            "介绍克莱尔并带有冠词 une 和评价形容词 formidable，指认介绍用 c'est"
           ]
         ]
       },
@@ -9649,9 +9649,9 @@
               "带不定冠词 un 的名词 → c'est"
             ],
             [
-              "{c:Ce sont} mes collègues.",
-              "这些是我的同事。",
-              "复数名词前书面推荐 ce sont（口语也常见 c'est）"
+              "{c:Ce sont} mes collègues. / À l'oral : « {c:C'est} mes amis ! »",
+              "这些是我的同事。／口语里：「这些是我朋友！」",
+              "复数名词前书面推荐 ce sont，日常口语也常见 c'est"
             ],
             [
               "{c:C'est} Camille, ma voisine. / Allô, {c:c'est} Claire à l'appareil.",
@@ -9659,9 +9659,9 @@
               "专有名词及电话自报姓名 → c'est"
             ],
             [
-              "— Qui frappe ? — {c:C'est} {c:nous} ! / {c:Ce sont} {c:eux} qui ont écrit ce rapport.",
-              "——谁在敲门？——是我们！／正是他们写的这份报告。",
-              "nous / vous 前保持单数 C'est；eux / elles 前书面推荐 Ce sont"
+              "— Qui frappe ? — {c:C'est} {c:nous} ! / Entrez, {c:c'est} {c:vous} qu'on attendait !",
+              "——谁在敲门？——是我们！／请进，大家等的就是你们！",
+              "nous / vous 前须保持单数 C'est，不能用 Ce sont"
             ],
             [
               "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros.",
@@ -9669,14 +9669,19 @@
               "并列人名可用 ce sont / c'est；金额视作整体常用单数 c'est"
             ],
             [
-              "{c:Ce sont} trois années décisives qui ont orienté ses travaux.",
-              "这关键的三年左右了她的研究方向。",
-              "逐个强调多个复数时间单位时书面可用 ce sont"
+              "{c:Ce sont} trois années décisives qui ont orienté ses travaux ; devant la mairie, {c:c'est} une foule immense et {c:ce sont} des centaines de spectateurs.",
+              "这关键的三年左右了她的研究方向；市政厅前是一大群人，足有数百名观众。",
+              "单数集合名词用 c'est，逐个计数时间单位与复数数量短语书面推荐 ce sont"
             ],
             [
-              "— C'est à Paul ? — Non, {c:c'est} le mien. / {c:C'est} une foule immense devant la mairie.",
-              "——这是保罗的吗？——不是，是我的。／市政厅前是一大群人。",
-              "主有代词与单数集合名词前用 c'est"
+              "— C'est à Paul ? — Non, {c:c'est} le mien ; ce sac, {c:c'est} celui de Luc, et cette veste, {c:c'est} celle de Claire.",
+              "——这是保罗的吗？——不是，是我的；这个包是吕克的，这件外套是克莱尔的。",
+              "主有代词（le mien）与指示代词（celui de / celle de）前指认物品用 c'est"
+            ],
+            [
+              "{c:Ce sont} {c:eux} et {c:ce sont} {c:elles} qui ont rédigé ce rapport ; à l'oral, on entend aussi « {c:c'est} {c:eux} / {c:c'est} {c:elles} ».",
+              "正是他们和她们撰写了这份报告；口语里也常听到 c'est eux / c'est elles。",
+              "eux / elles 前书面推荐 Ce sont，日常口语也常见 C'est"
             ]
           ]
         },
@@ -9685,7 +9690,7 @@
           "tier": "core",
           "group": "指认 vs 描述",
           "h": "il / elle est + 配合形容词，或无冠词职业、国籍、身份",
-          "text": "描述一个已经明确知道的人或物时，用人称代词 {c:il} / {c:elle} est（以及 je suis、tu es、nous sommes、vous êtes、ils / elles sont），后面直接接随主语性数配合的形容词，或者不带冠词、不带评价修饰的职业、国籍、宗教和身份名词（此时它们起到形容词作用）。除 être 外，devenir、rester、paraître、sembler 等系动词后接无修饰语职业同样不加冠词（对齐「部分冠词」零冠词规则）。注意 Il est médecin（描述职业）与 C'est un médecin（指认身份）两者都合法，但不能混写成带冠词的 il est un + 职业。",
+          "text": "描述一个已经明确知道的人或物时，用人称代词 {c:il} / {c:elle} est（以及 je suis、tu es、nous sommes、vous êtes、ils / elles sont），后面直接接随主语性数配合的形容词，或者不带冠词、不带评价修饰的职业、国籍、宗教和身份名词（此时它们起到形容词作用）。除 être 外，devenir、rester、paraître、sembler 等系动词后接无修饰语职业同样不加冠词（对齐「部分冠词」零冠词规则）。注意 Il est médecin（描述职业）与 C'est un médecin（指认身份）两者都合法；指认、介绍用 c'est，规范教学不推荐 il est un + 职业，无修饰时通常不说（书面人物刻画中带修饰语的用法读到能认）。",
           "formula": [
             "{c:Il} / {c:Elle} est + 配合形容词（描述具体人或物）",
             "人称主语 + être / devenir / rester + 无冠词职业 / 国籍 / 宗教 / 身份"
@@ -9715,6 +9720,11 @@
               "Après dix ans de recherche, ma sœur est devenue professeure et son grand-père est bouddhiste.",
               "经过十年研究，我姐姐成了教授，而她祖父是佛教徒。",
               "devenir 等系动词后无修饰职业及宗教身份同样零冠词"
+            ],
+            [
+              "Malgré les promotions, son frère {v:est resté} technicien dans le même atelier.",
+              "尽管获得晋升机会，他弟弟仍留在同一车间当技术员。",
+              "系动词 rester 后接无修饰职业名词同样零冠词"
             ]
           ]
         },
@@ -9758,6 +9768,11 @@
               "Tu aimes cette veste verte ? — Oui, {c:c'est} très joli !",
               "你喜欢这件绿外套吗？——喜欢，真好看！",
               "口语 c'est 回指具体事物时形容词仍保持阳性单数"
+            ],
+            [
+              "Après une longue marche dans le froid, un bain chaud, {c:c'est} vraiment bon !",
+              "在寒风里走了很久之后，洗个热水澡真是太舒服了！",
+              "评价温暖、舒畅等身体感受同样用 C'est bon"
             ]
           ]
         },
@@ -9801,6 +9816,11 @@
               "Nous sommes en hiver maintenant, et on est mardi.",
               "我们现在是冬天，今天是星期二。",
               "星期及介词 en 引出的月份季节可用 on est / nous sommes"
+            ],
+            [
+              "Dépêche-toi, {c:il} est déjà midi ! / Allons dormir, {c:il} est presque minuit.",
+              "快点，已经中午十二点了！／去睡吧，快半夜十二点了。",
+              "报正午 midi 与午夜 minuit 同样用无人称 il est"
             ]
           ]
         },
@@ -9847,10 +9867,10 @@
           "tier": "advanced",
           "group": "职业与国籍边界",
           "h": "职业带修饰语、定指职务与无冠词评价的语体边界",
-          "text": "职业或身份名词带有冠词、评价性形容词（excellent、bon、très patient）、关系从句或归属补语（de ma fille）时，通常作为完整名词短语加冠词并改用 {c:c'est}（复数书面推荐 ce sont；对齐「冠词进阶与特例」）。注意两类重要边界，不能一刀切：第一，表示某一机构中定指的特定职务时（如 Elle est la directrice du lycée、Il est le maire de la ville），il / elle est + 定冠词 + 职务完全合法；第二，在考究书面语或传记体中，少数带程度或评价形容词的职业表语也能保留无冠词（如 Il est très bon médecin），这类写法读到能认。但任何语体下都不能在 il est 后接不定冠词 un / une + 职业。",
+          "text": "职业或身份名词带有冠词、评价性形容词（excellent、bon、très patient）、关系从句或归属补语（de ma fille）时，通常作为完整名词短语加冠词并改用 {c:c'est}（复数书面推荐 ce sont；对齐「冠词进阶与特例」）。注意三类边界，不能一刀切：第一，表示某一机构中定指的特定职务时（如 Elle est la directrice du lycée、Il est le maire de la ville），il / elle est + 定冠词 + 职务完全合法；第二，在考究书面语或传记体中，少数带程度或评价形容词的职业表语也能保留无冠词（如 Il est très bon médecin），这类写法读到能认；第三，指认、介绍用 c'est，规范教学不推荐 il est un / une + 职业，无修饰时通常不说，但在书面人物刻画中带修饰语的用法（如 Il est un écrivain attentif aux paysages de son enfance）偶见书证，读到能认。",
           "formula": [
             "带不定冠词 / 评价修饰 / 归属：{c:C'est} + un / une / le / la + (评价形容词) + 职业 (+ 修饰语)",
-            "定指特定职务：Elle est la directrice du lycée（合法）；书面无冠评价：Il est très bon médecin（读到能认）"
+            "定指特定职务：Elle est la directrice du lycée（合法）；书面无冠评价或人物刻画：Il est très bon médecin / Il est un écrivain attentif…（读到能认）"
           ],
           "ex": [
             [
@@ -9877,6 +9897,11 @@
               "Bien qu'il soit jeune, {c:il} est très bon médecin.",
               "尽管年轻，他却是一位很出色的医生。",
               "书面语中少数无冠词评价职业表语，读到能认"
+            ],
+            [
+              "Dans cette étude littéraire, {c:il} est un écrivain attentif aux paysages de son enfance.",
+              "在这篇文学研究中，他是一位关注童年风光的作家。",
+              "书面人物刻画中带修饰语的 il est un + 职业偶见书证，读到能认（指认介绍用 c'est）"
             ]
           ]
         },
@@ -9929,9 +9954,9 @@
               "说天气好用 il fait beau"
             ],
             [
-              "Ferme bien les volets, {v:il fait} du vent ce soir et {v:il neige} depuis ce matin.",
-              "把百叶窗关紧，今晚刮风，而且从今早起就一直在下雪。",
-              "il fait + 部分冠词与专用天气动词 il neige"
+              "Ferme bien les volets : {v:il fait} du vent ce soir, {v:il pleut} fort et {v:il neige} sur les sommets.",
+              "把百叶窗关紧：今晚刮风、下着大雨，山顶上还在下雪。",
+              "il fait + 部分冠词与专用天气动词 il pleut / il neige"
             ],
             [
               "Aujourd'hui, le temps {v:est} très doux, mais moi j'{v:ai} froid sans manteau.",
@@ -9942,6 +9967,21 @@
               "Quel plaisir de se promener : {v:il fait} très doux en automne ici.",
               "散步真惬意：这里秋天天气很温和。",
               "天气温和用 il fait doux"
+            ],
+            [
+              "Sors tes lunettes : {v:il fait} du soleil aujourd'hui, mais {k:il y a} encore du vent sur la plage.",
+              "把墨镜拿出来：今天出太阳了，但海滩上还有风。",
+              "il fait du soleil 与天气存在表达 il y a 并存"
+            ],
+            [
+              "Attention aux trottoirs ce matin : {v:il gèle} depuis minuit.",
+              "今天早上小心人行道：从午夜起就一直在结冰。",
+              "结冰用专用无人称天气动词 il gèle"
+            ],
+            [
+              "Ne bois pas ce café : {c:il} est froid depuis longtemps.",
+              "别喝这杯咖啡了：它早就凉了。",
+              "说具体物体（le café）凉了用 il est froid，不用 il fait froid"
             ]
           ]
         },
@@ -10005,9 +10045,9 @@
               "名词主语是不定式直宾，但可保留其他补语 en chinois"
             ],
             [
-              "Mon directeur est ouvert : {c:il} est facile {p:à} convaincre.",
-              "我的主管很开明：他很容易被说服。",
-              "人称主语 il 作 convaincre 的承受者 → 形容词 + à + 不定式"
+              "Ma directrice est ouverte : {c:elle} est facile {p:à} convaincre.",
+              "我的女主管很开明：她很容易被说服。",
+              "具体人称主语 elle 作 convaincre 的承受者 → 形容词 + à + 不定式"
             ]
           ]
         },
@@ -10089,9 +10129,9 @@
           ],
           "ex": [
             [
-              "Non, {k:ce ne sont pas} des erreurs, {c:ce sont} des exceptions.",
-              "不，这些不是错误，而是例外。",
-              "être 否定后保留不定冠词 des，不改为 d'"
+              "Non, {k:ce n'est pas} du sucre, et {k:ce ne sont pas} des erreurs, {c:ce sont} des exceptions.",
+              "不，这不是糖，这些也不是错误，而是例外。",
+              "être 否定后保留部分冠词 du 与不定冠词 des，不改为 de / d'"
             ],
             [
               "Hier soir, dîner face au port, {c:c'était} inoubliable ; demain, {c:ce sera} encore mieux.",
@@ -10107,6 +10147,16 @@
               "Paul, {c:c'est} mon voisin ; {c:c'est} Paul {c:qui} a réparé la porte.",
               "保罗是我的邻居；正是保罗修好了门。",
               "话题前置指认对比主语强调句 C'est … qui"
+            ],
+            [
+              "Si nous partions tôt demain, {c:ce serait} plus calme sur la route.",
+              "如果我们明天早点出发，路上就会清净些。",
+              "条件式现在时作 ce serait"
+            ],
+            [
+              "— Comment s'est passé ton entretien hier ? — Merci, {c:ça a été} très intéressant !",
+              "——你昨天的面试怎么样？——谢谢，非常有意思！",
+              "复合过去时日常常用 ça a été"
             ]
           ]
         },
@@ -10132,14 +10182,24 @@
               "文学存在式无人称单数 il est（= il y a），读到能认"
             ],
             [
-              "{c:Ce doit être} une erreur de calcul, ce me semble.",
-              "依我看，这准是一处计算失误。",
-              "书面 ce + devoir être 与旧式 ce me semble，读到能认"
+              "{c:Ce doit être} une erreur de calcul, ou {c:ce peut être} un simple oubli.",
+              "这准是一处计算失误，或者也可能是单纯疏漏。",
+              "书面 ce + devoir / pouvoir + être，读到能认"
             ],
             [
-              "{c:Qui sont-ce ?} — {c:Ç'a été} une rencontre inattendue.",
-              "这些人是谁？——那曾是一次意想不到的相遇。",
-              "罕见书面复数倒装 Qui sont-ce ? 与 ç'a été，读到能认"
+              "Votre raisonnement reste solide, {c:ce me semble}.",
+              "依我看，您的推理依然站得住脚。",
+              "旧式典雅插入语 ce me semble，读到能认"
+            ],
+            [
+              "— {c:Qui sont-ce} donc ? — Ce sont des messagers venus de la ville.",
+              "——这究竟是些什么人？——是从城里来的信使。",
+              "古典罕见复数倒装问句 Qui sont-ce ?，读到能认"
+            ],
+            [
+              "{c:Ç'a été} une rencontre inattendue qui a marqué toute sa jeunesse.",
+              "那曾是一次深刻影响他整个青年时代的意外相遇。",
+              "复合过去时书面变体 ç'a été（ce 加软音符，日常常用 ça a été），读到能认"
             ]
           ]
         }
@@ -10270,7 +10330,7 @@
         {
           "wrong": "Il est un médecin.",
           "right": "{c:C'est} un médecin. / {c:Il} est médecin.",
-          "why": "按英语 He is a doctor 直译，同时保留了 il est 和冠词 un。法语里要么去掉冠词用 il est，要么保留冠词改用 c'est。",
+          "why": "按英语 He is a doctor 直译，同时保留了 il est 和不定冠词 un。指认、介绍用 c'est；规范教学不推荐 il est un + 职业，无修饰时通常不说（书面人物刻画中带修饰语的用法读到能认）。",
           "tag": "ci-ilest-adj-job"
         },
         {
@@ -10320,7 +10380,7 @@
         {
           "a": "Il est médecin.",
           "b": "C'est un médecin.",
-          "d": "不带冠词的职业用 il est；加上不定冠词 un 后改用 c'est（两者均合法，但不混写成带冠词的 il est un médecin）",
+          "d": "不带冠词说明职业用 il est；指认、介绍身份带不定冠词用 c'est（规范教学不推荐无修饰时写作 il est un médecin）",
           "tag": "ci-ilest-adj-job"
         },
         {
@@ -10400,15 +10460,15 @@
         { "match": "Tu connais Paul ? Il est pharmacien dans le centre-ville.", "g": "ci-ilest-adj-job" },
         { "match": "Voici Nadia : c'est une dentiste qui travaille près de la gare.", "g": "ci-job-modified" },
         { "match": "Mon cousin travaille au tribunal : il est avocat.", "g": "ci-ilest-adj-job" },
-        { "match": "Tu vois cet homme ? Il est un architecte.", "g": "ci-ilest-adj-job" },
+        { "match": "Tu vois cet homme ? Il est un architecte.", "g": "ci-ilest-adj-job", "y": "前文 Tu vois cet homme ? 为指认介绍语境，且无修饰职业通常不说 Il est un architecte，保留冠词指认用 C'est un architecte" },
         { "match": "Qui a peint ce tableau ? — C'est un artiste de Lyon.", "g": "ci-job-modified" },
         { "match": "C'est un boulanger.", "g": "ci-ilest-adj-job" },
         { "match": "Elle est journaliste.", "g": "ci-ilest-adj-job" },
-        { "match": "C'est un excellent professeur.", "g": "ci-job-modified" },
-        { "match": "Tu connais Léo ? C'est un bon médecin.", "g": "ci-job-modified" },
-        { "match": "Les patients adorent Sophie : c'est une infirmière très patiente.", "g": "ci-job-modified" },
-        { "match": "Tout le monde aime les plats de Clara : c'est une cuisinière très créative.", "g": "ci-job-modified", "h": "介绍带评价修饰语的职业（含冠词）" },
-        { "match": "Hugo joue dans un orchestre : il est musicien très doué.", "g": "ci-job-modified" },
+        { "match": "C'est un excellent professeur.", "g": "ci-job-modified", "h": "日常口头介绍人物", "y": "日常介绍带评价形容词 excellent 的职业短语用 C'est un；规范教学不推荐 il est un + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "Il est un": "提示为日常口头介绍语境，指认介绍带评价形容词 excellent 的职业用 C'est un，此语境一般不用 il est un + 职业", "C'est": "c'est 后接单数可数职业名词 professeur 时须保留冠词 un，不能省略" } },
+        { "match": "Tu connais Léo ? C'est un bon médecin.", "g": "ci-job-modified", "y": "日常对话介绍带评价形容词的职业短语用 C'est un；规范教学不推荐 il est un + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "Il est un": "前文 Tu connais Léo ? 为日常介绍指认对话，指认带冠词和评价修饰 bon médecin 用 C'est un，此语境一般不用 il est un", "C'est": "前文 Tu connais Léo ? 介绍人物，c'est 后接单数可数名词 bon médecin 时须保留冠词 un" } },
+        { "match": "Les patients adorent Sophie : c'est une infirmière très patiente.", "g": "ci-job-modified", "h": "日常口头指认介绍人物", "y": "日常介绍带后置评价形容词 très patiente 的职业短语用 c'est une；规范教学不推荐日常用 elle est une + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "elle est une": "提示为日常指认介绍语境，介绍带评价修饰语 très patiente 的职业用 c'est une，日常指认一般不用 elle est une", "elle est": "infirmière 后带后置评价形容词 très patiente，日常介绍须加冠词 une 并用 c'est une，不作无冠词 *elle est infirmière très patiente", "c'est": "c'est 后接单数职业名词短语 infirmière très patiente 时须保留冠词 une" } },
+        { "match": "Tout le monde aime les plats de Clara : c'est une cuisinière très créative.", "g": "ci-job-modified", "h": "用中性指认句式介绍带评价修饰语的职业（含冠词）", "y": "按提示用中性指认句式介绍带评价形容词 très créative 的职业，加冠词 une 并用 c'est → c'est une（规范教学不推荐日常用 elle est une + 职业）" },
+        { "match": "Hugo joue dans un orchestre : il est musicien très doué.", "g": "ci-job-modified", "h": "如有错，改用中性指认句式修改划线部分", "y": "musicien 后带后置评价形容词 très doué，按提示改用中性指认句式加冠词 un 并改作 c'est un musicien（规范教学不推荐日常用 il est un + 职业）" },
         { "match": "Tu as vu son dernier film ? C'est une réalisatrice très talentueuse.", "g": "ci-job-modified" },
         { "match": "Il est photographe.", "g": "ci-job-modified" },
         { "match": "Elle est chanteuse.", "g": "ci-job-modified" },
@@ -10433,22 +10493,26 @@
         { "match": "Quel plaisir de se promener : il fait très doux en automne ici.", "g": "ci-weather-il-fait" },
         { "match": "Il est difficile de traduire ce texte.", "g": "ci-adj-de-vs-a" },
         { "match": "Ce texte est difficile à traduire.", "g": "ci-adj-de-vs-a" },
-        { "match": "Je te présente Paul : c'est un excellent cardiologue.", "g": "ci-job-modified" },
-        { "match": "— Qui a appelé tout à l'heure ? — C'est nous, ne t'inquiète pas !", "g": "ci-cest-det-noun" },
+        { "match": "Je te présente Paul : c'est un excellent cardiologue.", "g": "ci-job-modified", "e": { "il est": "前文 Je te présente Paul 为初次介绍语境，带不定冠词 un 和评价形容词 excellent 的职业用 c'est，此语境一般不用 il est", "ce sont": "前文 Je te présente Paul 介绍单个人物，用单数 c'est" } },
+        { "match": "Entrez donc, Madame et Monsieur : c'est vous que le directeur attendait !", "g": "ci-cest-det-noun" },
         { "match": "Dans un rapport officiel, pour désigner les deux auteurs de l'étude, on écrit : « Ce sont eux qui ont rédigé cette synthèse. »", "g": "ci-cest-det-noun" },
-        { "match": "— Qui a laissé ce parapluie dans l'entrée ? — Ce sont nous, excusez-nous !", "g": "ci-cest-det-noun" },
+        { "match": "Dans le compte rendu officiel, les deux chercheuses sont saluées : « Ce sont elles qui ont mené cette enquête. »", "g": "ci-cest-det-noun" },
+        { "match": "Dans une conversation familière entre amis, on entend couramment le singulier : « Tu vois les musiciens et leurs sœurs ? C'est eux, c'est elles, c'est mes voisins ! »", "g": "ci-cest-det-noun" },
+        { "match": "— Qui sonne à la porte ? — Ce sont nous, ouvrez-nous !", "g": "ci-cest-det-noun" },
         { "match": "— Allô, bonjour ! C'est Claire à l'appareil.", "g": "ci-cest-det-noun" },
         { "match": "— Combien coûte ce manteau en laine ? — C'est quatre-vingts euros.", "g": "ci-cest-det-noun" },
         { "match": "Dans la carrière de cette chercheuse, ce sont trois années décisives qui ont orienté ses travaux.", "g": "ci-cest-det-noun" },
         { "match": "— Ce carnet bleu sur le bureau, c'est à Paul ? — Non, c'est le mien.", "g": "ci-cest-det-noun" },
-        { "match": "Regarde devant la mairie : c'est une foule immense qui attend les résultats.", "g": "ci-cest-det-noun" },
+        { "match": "— Ce sont tes clés et ton dossier ? — Non, la clé, c'est celle de Claire, et le dossier, c'est celui de Luc.", "g": "ci-cest-det-noun" },
+        { "match": "Regarde devant la mairie : c'est une foule immense et ce sont des centaines de spectateurs qui attendent les résultats.", "g": "ci-cest-det-noun" },
         { "match": "Sur cette photo de famille, ce sont Paul et Marie qui sourient au premier plan.", "g": "ci-cest-det-noun" },
-        { "match": "Après dix ans de recherche, ma sœur est devenue professeure à l'université de Lille.", "g": "ci-ilest-adj-job" },
+        { "match": "Après dix ans dans ce laboratoire, ma sœur est devenue professeure et son frère est resté technicien à l'université de Lille.", "g": "ci-ilest-adj-job" },
         { "match": "Son grand-père va souvent au temple : il est bouddhiste.", "g": "ci-ilest-adj-job" },
         { "match": "Mes parents travaillent dans le même hôpital : ils sont médecins.", "g": "ci-ilest-adj-job" },
         { "match": "— Que fait ton voisin dans la vie ? — Il est comptable dans une petite entreprise.", "g": "ci-ilest-adj-job" },
         { "match": "Cette nouvelle exposition au musée ? C'est quelque chose d'inoubliable !", "g": "ci-cest-comment" },
         { "match": "Goûte cette tarte aux fraises que j'ai préparée : c'est vraiment bon !", "g": "ci-cest-comment" },
+        { "match": "Après deux heures de marche dans la neige, se réchauffer près de la cheminée, c'est vraiment bon !", "g": "ci-cest-comment" },
         { "match": "Tu fais du sport trois fois par semaine ? C'est très bien pour garder la forme !", "g": "ci-cest-comment" },
         { "match": "Tu aimes cette veste verte ? — Oui, en conversation courante on entend : « C'est très joli ! »", "g": "ci-cest-comment" },
         { "match": "Dépêche-toi, il est temps de partir si nous voulons attraper le dernier train.", "g": "ci-time-date" },
@@ -10458,24 +10522,27 @@
         { "match": "En quelle saison sommes-nous ? — Il est en hiver maintenant.", "g": "ci-time-date" },
         { "match": "Il y a trois ans que nous habitons dans ce quartier et nous nous y plaisons beaucoup.", "g": "ci-il-y-a-voila" },
         { "match": "J'ai obtenu mon diplôme il y a cinq ans, à l'université de Lyon.", "g": "ci-il-y-a-voila" },
-        { "match": "Regarde au bout du quai : voilà notre train qui entre en gare !", "g": "ci-il-y-a-voila" },
-        { "match": "Dans cette rue calme, il y a deux petites librairies indépendantes.", "g": "ci-il-y-a-voila" },
+        { "match": "Regarde autour de nous : voici notre billet et voilà notre train qui entre en gare !", "g": "ci-il-y-a-voila" },
+        { "match": "Dans cette rue calme, on aime flâner : il y a deux petites librairies indépendantes.", "g": "ci-il-y-a-voila" },
         { "match": "Tout le monde connaît Madame Laurent : elle est la directrice du lycée depuis cinq ans.", "g": "ci-job-modified" },
         { "match": "Dans une biographie en style soutenu, on lit : « Bien qu'il soit jeune, il est très bon médecin. » Cette tournure sans article est acceptable en style soigné, à reconnaître à la lecture.", "g": "ci-job-modified" },
+        { "match": "Dans un portrait littéraire, on lit : « Il est un écrivain attentif aux paysages de son enfance. » Cette tournure avec « il est un » devant un métier qualifié est attestée en style littéraire (à reconnaître), alors qu'on emploie « c'est » pour présenter quelqu'un.", "g": "ci-job-modified" },
         { "match": "Voici le docteur Moreau : c'est le chirurgien qui a opéré mon père l'an dernier.", "g": "ci-job-modified" },
         { "match": "Ma cousine adore les animaux : après ses études, elle est vétérinaire de campagne.", "g": "ci-job-category" },
-        { "match": "Ferme bien les volets, il fait du vent ce soir près de la côte.", "g": "ci-weather-il-fait" },
-        { "match": "Regarde par la fenêtre : il neige depuis ce matin sur les toits.", "g": "ci-weather-il-fait" },
+        { "match": "Sur la côte aujourd'hui, il fait du vent et du soleil, et il y a quelques nuages à l'horizon.", "g": "ci-weather-il-fait" },
+        { "match": "En montagne cet hiver, selon l'altitude, il pleut dans la vallée, il neige sur les pistes et il gèle la nuit.", "g": "ci-weather-il-fait" },
+        { "match": "Ne bois pas ce café oublié sur la table : il est froid maintenant.", "g": "ci-weather-il-fait" },
         { "match": "Aujourd'hui, le temps est particulièrement doux pour un mois de janvier.", "g": "ci-weather-il-fait" },
-        { "match": "J'ai oublié mon manteau et je suis froid en attendant le bus.", "g": "ci-weather-il-fait" },
+        { "match": "Comme j'ai oublié mon manteau, je suis froid maintenant en attendant le bus.", "g": "ci-weather-il-fait" },
         { "match": "— Qui est-ce ? — Ce sont mes cousins de Lyon qui viennent passer le week-end.", "g": "ci-questions-singular" },
         { "match": "— Qu'est-ce que c'est ? — Ce sont des épices que j'ai rapportées du Maroc.", "g": "ci-questions-singular" },
         { "match": "— Qui est-ce ? — Ce sont les nouveaux voisins du troisième étage.", "g": "ci-questions-singular" },
         { "match": "— Qui est-ce ? — Ce sont mes deux collègues de Bruxelles.", "g": "ci-questions-singular" },
         { "match": "Entre amis, pour demander familièrement ce qu'est un objet posé sur la table, on entend souvent : « C'est quoi ? »", "g": "ci-questions-singular" },
+        { "match": "Entre amis, en entendant frapper à la porte, on demande familièrement qui arrive : « C'est qui ? »", "g": "ci-questions-singular" },
         { "match": "Dans une lettre officielle adressée à la mairie, pour garder un registre soutenu, on préfère écrire : « Il est indispensable de rénover cette école. »", "g": "ci-adj-de-vs-a" },
         { "match": "Dans une conversation entre amis : « C'est difficile de trouver un appartement dans ce quartier. »", "g": "ci-adj-de-vs-a" },
-        { "match": "Mon directeur est très ouvert : il est facile à convaincre quand on présente des chiffres précis.", "g": "ci-adj-de-vs-a" },
+        { "match": "Ma directrice est très ouverte : elle est facile à convaincre dès qu'on lui présente des chiffres précis.", "g": "ci-adj-de-vs-a" },
         { "match": "Ce roman policier, c'est vraiment passionnant à le lire.", "g": "ci-adj-de-vs-a" },
         { "match": "Ce manuel technique est très simple à traduire en chinois.", "g": "ci-adj-de-vs-a" },
         { "match": "Ne cherche plus l'entrée du musée : c'est ici, juste après le feu rouge.", "g": "ci-cest-adv-prep" },
@@ -10487,17 +10554,22 @@
         { "match": "Voici notre nouvelle collègue de Lyon : c'est une Française très dynamique.", "g": "ci-nationality-cap" },
         { "match": "Dans la phrase « C'est une Canadienne qui parle français », pourquoi « Canadienne » prend-il une majuscule mais pas « français » ? — Parce que « Canadienne » est un nom de nationalité avec article, alors que « français » est un nom de langue.", "g": "ci-nationality-cap" },
         { "match": "Laquelle de ces phrases applique la norme de majuscule des nationalités, langues et religions ? — Il est belge, parle néerlandais et est catholique.", "g": "ci-nationality-cap" },
-        { "match": "Mon amie est suisse, mais elle parle couramment l'allemand et le français.", "g": "ci-nationality-cap" },
-        { "match": "Voici un invité venu de Montréal : c'est un Canadien très chaleureux.", "g": "ci-nationality-cap" },
-        { "match": "Non, regarde mieux la liste : ce ne sont pas des erreurs, ce sont des exceptions.", "g": "ci-tense-neg-neutral" },
+        { "match": "Laquelle de ces phrases applique la norme de majuscule pour les habitants et les langues ? — « C'est une Suisse qui parle couramment l'allemand. »", "g": "ci-nationality-cap" },
+        { "match": "Pour présenter un invité de Montréal en respectant les majuscules (habitant, langue, religion), on écrit : « C'est un Canadien qui parle français et anglais. »", "g": "ci-nationality-cap" },
+        { "match": "Non, regarde mieux : dans ce bol, ce n'est pas du sucre, et sur la liste, ce ne sont pas des erreurs.", "g": "ci-tense-neg-neutral" },
         { "match": "Hier soir, dîner sur la terrasse face au port, c'était vraiment inoubliable !", "g": "ci-tense-neg-neutral" },
+        { "match": "N'oublie pas la conférence de demain : ce sera une belle occasion de rencontrer les auteurs.", "g": "ci-tense-neg-neutral" },
+        { "match": "Si nous réservions dès aujourd'hui, ce serait beaucoup plus simple pour tout le groupe.", "g": "ci-tense-neg-neutral" },
+        { "match": "— Tu as passé ton examen oral hier ? — Oui, et finalement ça a été plus facile que prévu !", "g": "ci-tense-neg-neutral" },
         { "match": "Tu as redémarré l'ordinateur ? Parfait, maintenant ça marche sans problème !", "g": "ci-tense-neg-neutral" },
-        { "match": "On a essayé cette nouvelle méthode hier, et ce dépend surtout de la taille du groupe.", "g": "ci-tense-neg-neutral" },
+        { "match": "Peut-on finir vite ou faut-il plus de temps ? Ce dépend surtout de la taille du groupe.", "g": "ci-tense-neg-neutral" },
         { "match": "Compare ces deux phrases : « Paul, c'est mon voisin » et « C'est Paul qui a réparé la porte ». La seconde met en relief le sujet.", "g": "ci-tense-neg-neutral" },
-        { "match": "Dans un récit historique : « Ce furent des années décisives pour toute la région. » Cette forme est le passé simple pluriel de « c'est ».", "g": "ci-literary-register-variants" },
+        { "match": "Dans un récit historique, le passé simple singulier puis pluriel de « c'est » donne : « Ce fut une journée décisive et ce furent des années inoubliables. »", "g": "ci-literary-register-variants" },
         { "match": "Dans un essai littéraire, pour exprimer « il y a des moments » en style soutenu, on rencontre : « Il est des moments où le silence vaut mieux. »", "g": "ci-literary-register-variants" },
-        { "match": "En français soutenu, la tournure « Ce doit être une erreur de calcul » (tout comme le vieilli « ce me semble ») emploie « ce » devant un semi-auxiliaire ou verbe d'état.", "g": "ci-literary-register-variants" },
-        { "match": "Dans un texte classique ou très soutenu, on peut lire la question « Qui sont-ce ? » (et la forme « ç'a été » au passé composé), rares à l'oral courant.", "g": "ci-literary-register-variants" }
+        { "match": "En français soutenu, devant un semi-auxiliaire suivi de « être », on peut lire : « Ce doit être un malentendu ou ce peut être un retard postal. »", "g": "ci-literary-register-variants" },
+        { "match": "Dans un essai classique, pour dire « à mon avis / il me semble » en incise vieillie, on reconnaît : « Votre raisonnement reste solide, ce me semble. »", "g": "ci-literary-register-variants" },
+        { "match": "Dans un texte classique, on lit la rare interrogation plurielle : « Qui sont-ce donc ? — Ce sont des messagers venus de la ville. »", "g": "ci-literary-register-variants" },
+        { "match": "En français soutenu, la variante graphique de « ça a été » au passé composé (élision de « ce » avec cédille devant « a ») s'écrit : « Ç'a été une rencontre inattendue. »", "g": "ci-literary-register-variants" }
       ]
     },
     "pluriel": {

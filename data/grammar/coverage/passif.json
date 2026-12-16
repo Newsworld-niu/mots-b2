@@ -100,14 +100,16 @@
       "kind": "condition",
       "strength": "must",
       "rule": "passif-formation",
-      "claim": "被动句中的否定成分（ne…pas）、短副词（encore、déjà）与弱代词（y、en、lui）按标准语序围绕变位助动词排列。",
+      "claim": "被动句中的否定成分（ne…pas）与弱代词（y、en、lui）围绕变位助动词排列，短副词（encore、déjà）更常见于助动词（或 pas）与 été 之间（偶见置于 été 后）。",
       "cue": "围绕变位助动词排列",
       "examples": [
-        "Elle {k:n'}{v:a} {k:pas} encore {v:été} examin{a:ée}, mais plusieurs ateliers {c:y} {v:ont été} aménag{a:és}."
+        "Ta candidature {k:n'}{v:a} {k:pas} encore {v:été} examin{a:ée} ; quant à l'ancienne usine, plusieurs ateliers {c:y} {v:ont été} aménag{a:és}.",
+        "Pour le dossier de Paul, trois copies {c:en} {v:ont été} imprim{a:ées}, et un reçu {c:lui} {v:a été} remi{a:s} à l'accueil."
       ],
       "drills": [
         { "s": "Tu as eu des nouvelles de ta candidature ? — Non, elle n'a pas encore été examinée par le jury." },
-        { "s": "Cette ancienne usine est en travaux : plusieurs ateliers y ont été aménagés l'an dernier." }
+        { "s": "Cette ancienne usine est en travaux : plusieurs ateliers y ont été aménagés l'an dernier." },
+        { "s": "Pour le dossier de Paul, trois copies en ont été imprimées, et un reçu lui a été remis à l'accueil." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合助动词旁的否定、副词与代词位置", "status": "unchecked" }
@@ -153,13 +155,13 @@
       "kind": "condition",
       "strength": "must",
       "rule": "passif-pc-a-ete",
-      "claim": "被动复合过去时中短副词（déjà、encore）置于助动词与 été 之间，后置否定成分（personne 等）不与 pas 叠用而置于实义分词后。",
+      "claim": "被动复合过去时中短副词（déjà、encore）更常见于助动词与 été 之间（置于 été 后亦偶见书证），后置否定成分（personne 等）不与 pas 叠用而置于实义分词后。",
       "cue": "后置否定成分",
       "examples": [
         "Notre demande {v:a} déjà {v:été} valid{a:ée}, mais le technicien {k:n'}{v:a été} vu {p:par} personne."
       ],
       "drills": [
-        { "s": "Bonne nouvelle : notre demande de visa a déjà été validée par le consulat ce matin !" },
+        { "s": "Bonne nouvelle : notre demande de visa a déjà été validée par le consulat tout à l'heure !" },
         { "s": "Depuis la panne, le technicien n'a été vu par personne dans le bâtiment." }
       ],
       "refs": [
@@ -201,17 +203,19 @@
     },
     {
       "id": "passif-agent-par-concrete-action-shift",
-      "kind": "blocker",
-      "strength": "must",
+      "kind": "boundary",
+      "strength": "preferred",
       "rule": "passif-agent-par",
-      "claim": "平时常配 de 的动词（entourer、suivre、accompagner 等）在语境表达具体动态行动（包围、尾随跟踪）时阻断静态 de 而改用 par。",
-      "cue": "阻断静态 de 而改用 par",
+      "claim": "平时常配 de 的两可动词（entourer、suivre、accompagner 等）在语境强调具体动态行动（包围、尾随跟踪、全程陪同）时倾向改用 par 引出施动者（不脱离语境把合法 de 判错）。",
+      "cue": "更推荐改用 par 引出施动者",
       "examples": [
-        "Hier soir, la maison a été encerclée {p:par} la police et le témoin était suivi {p:par} un inconnu."
+        "Hier soir, la maison a été entourée {p:par} la police et le témoin était suivi {p:par} un inconnu.",
+        "Pendant toute la visite du chantier, les journalistes {v:ont été} accompagn{a:és} {p:par} un ingénieur de sécurité."
       ],
       "drills": [
-        { "s": "Hier soir, la maison du suspect a été encerclée par la police en quelques minutes." },
-        { "s": "En sortant de la gare, le témoin a remarqué qu'il était suivi par un inconnu." }
+        { "s": "Hier soir, la maison du suspect a été entourée par la police en quelques minutes." },
+        { "s": "En sortant de la gare, le témoin a remarqué qu'il était suivi par un inconnu." },
+        { "s": "Pendant toute la visite du chantier, les journalistes ont été accompagnés par un ingénieur de sécurité." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "动态行为施事 par 对静态 de 的替代", "status": "unchecked" }
@@ -252,12 +256,14 @@
       "cue": "更自然的替代方式",
       "examples": [
         "{c:On} a volé mon vélo devant la gare.",
-        "En sortant du métro, Paul {c:s'}est {v:fait} voler son portefeuille."
+        "En sortant du métro, Paul {c:s'}est {v:fait} voler son portefeuille.",
+        "En style administratif, la chercheuse {c:s'}est {v:vu} attribuer une bourse européenne."
       ],
       "drills": [
         { "s": "Un nouveau pont a été construit près de la gare.", "answer": "On a construit un nouveau pont près de la gare." },
         { "s": "On a volé mon vélo devant la gare.", "answer": "Mon vélo a été volé devant la gare." },
-        { "s": "En sortant du métro, Paul s'est fait voler son portefeuille dans la foule." }
+        { "s": "En sortant du métro, Paul s'est fait voler son portefeuille dans la foule." },
+        { "s": "Dans un communiqué officiel, pour exprimer en style soutenu qu'on lui a remis un prix, on lit : « La chercheuse s'est vu attribuer une bourse européenne. »" }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "被动的语义替代：泛指 on 与使役被动 se faire", "status": "unchecked" }
@@ -326,12 +332,14 @@
       "examples": [
         "Il est aimé et respecté {p:de} tous ses collègues.",
         "En hiver, les sommets sont couverts {p:de} neige et les murs sont faits {p:de} pierre locale.",
-        "La cérémonie sera suivie {p:d'}un concert, et le ministre avançait accompagné {p:de} ses conseillers."
+        "La cérémonie sera suivie {p:d'}un concert, et le ministre avançait accompagné {p:de} ses conseillers.",
+        "Chaque chapitre de ce manuel est précédé {p:d'}un bref résumé."
       ],
       "drills": [
         { "s": "Ce médecin de campagne est connu et aimé de tous ses patients." },
         { "s": "Dans ce château, les murs de la grande salle sont faits de pierre locale." },
         { "s": "La cérémonie d'ouverture sera suivie d'un concert dans la cour du musée." },
+        { "s": "Dans cet ouvrage de référence, chaque chapitre est précédé d'un bref résumé historique." },
         { "s": "Dans le hall d'exposition, le ministre avançait accompagné de ses conseillers." }
       ],
       "refs": [
@@ -344,10 +352,10 @@
       "kind": "error",
       "strength": "must",
       "rule": "passif-agent-de",
-      "claim": "de 后接泛指复数名词或不可数物质名词时省略冠词（entouré d'arbres，不说 *entouré des arbres）；带后置限定特指复数或物主限定词时保留冠词缩合（entouré des grands chênes…）。",
-      "cue": "冠词须分清泛指与特指",
+      "claim": "de 后接泛指复数名词或不可数物质名词时省略冠词（entouré d'arbres，不说 *entouré des arbres），泛指即使带后置修饰也可用 de；名词已确指时保留定冠词并缩合（des = de + les）；带物主限定词时直接作 de + 物主限定词（aimé de ses élèves），不含冠词缩合。",
+      "cue": "冠词须分清泛指与已确指",
       "examples": [
-        "La maison est entourée {p:d'}arbres, mais le pavillon est entouré {p:des} grands chênes plantés au XVIIIe siècle.",
+        "La maison est entourée {p:d'}arbres, tandis que le pavillon est entouré {p:des} mêmes arbres centenaires du parc.",
         "En hiver, les sommets sont couverts {p:de} neige et les murs sont faits {p:de} pierre locale."
       ],
       "wrong": [
@@ -355,7 +363,7 @@
       ],
       "drills": [
         { "s": "Ce petit village médiéval est entouré de collines boisées." },
-        { "s": "Au centre du parc, le pavillon est entouré des grands chênes plantés au XVIIIe siècle." }
+        { "s": "On reconnaît vite les vieux chênes du parc royal : le pavillon est entouré des mêmes arbres centenaires depuis sa construction." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 零冠词泛指补语与 de + 定冠词特指补语", "status": "unchecked" }
@@ -371,7 +379,8 @@
       "cue": "后接被动不定式",
       "examples": [
         "Le dossier doit {v:être} rendu avant vendredi, et cet immeuble va {v:être} rénov{a:é}.",
-        "Votre dossier peut {k:ne pas} {v:être} retenu, et cette exposition semble {v:être} appréci{a:ée}."
+        "Votre dossier peut {k:ne pas} {v:être} retenu, et cette exposition semble {v:être} appréci{a:ée}.",
+        "À la lecture du rapport, cette hypothèse {v:paraît être} confirm{a:ée} par les mesures."
       ],
       "wrong": [
         "Le dossier doit rendre avant vendredi."
@@ -379,7 +388,7 @@
       "drills": [
         { "s": "Les voitures mal garées peuvent enlever par la fourrière à tout moment." },
         { "s": "Cet immeuble ancien va être rénové dès l'automne prochain." },
-        { "s": "Cette nouvelle exposition semble être appréciée du public depuis son ouverture." }
+        { "s": "Depuis son ouverture, cette exposition semble être appréciée et son catalogue paraît être consulté par de nombreux visiteurs." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态动词与半助动词后的被动不定式", "status": "unchecked" }
@@ -413,7 +422,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "passif-vs-etre-pc",
-      "claim": "结合动词配价、时间锚与施动者区分不及物 être 主动过去、惯常现在时被动、静态结果表语与过去被动事件（过去事件须用 a été + 过去分词，不能只用 est）。",
+      "claim": "结合动词配价、时间锚与施动者区分不及物 être 主动过去、惯常现在时被动、静态结果表语与过去被动事件（日常叙述常用复合过去时 a été / ont été + 过去分词，书面可用简单过去时 fut / furent + 过去分词，历史现在时另论）。",
       "cue": "结合动词配价、时间锚与施动者判断",
       "examples": [
         "Hier soir, Sophie {v:a été} invit{a:ée} au dîner de l'ambassade.",
@@ -427,7 +436,7 @@
       "drills": [
         { "s": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat." },
         { "s": "Regarde l'horaire : la librairie est ouverte depuis neuf heures ce matin." },
-        { "s": "Hier à huit heures précises, les grilles du musée sont ouvertes par le gardien." },
+        { "s": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée sont ouvertes par le gardien, puis nous sommes entrés." },
         { "s": "Elle est invitée chaque année à ce festival." }
       ],
       "refs": [
@@ -443,11 +452,15 @@
       "claim": "monter、descendre、sortir、rentrer、passer 不及物移动时以 être 作主动过去（sont descendus），带直接宾语作及物动词时可正常变被动（ont été montées par…）。",
       "cue": "既可作不及物移动动词",
       "examples": [
-        "Les passagers {v:sont} descendu{a:s} sur le quai, et nos valises {v:ont été} mont{a:ées} par le bagagiste."
+        "Les passagers {v:sont} descendu{a:s} sur le quai, et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
+        "Après la fête, les tables {v:ont été} rentr{a:ées} au garage et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
+        "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent."
       ],
       "drills": [
-        { "s": "À notre arrivée à l'hôtel, nos valises ont été montées directement dans la chambre par le bagagiste." },
-        { "s": "Après l'annonce de l'embarquement, les passagers sont descendus sur le quai." }
+        { "s": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste." },
+        { "s": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles." },
+        { "s": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité." },
+        { "s": "À l'arrivée du train en gare, les passagers sont descendus sur le quai avec leurs sacs." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "双向配价移动动词 monter/descendre 的助动词与被动", "status": "unchecked" }
@@ -488,10 +501,10 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "passif-no-coi",
-      "claim": "对照直宾接人的 informer/prévenir/inviter qqn（人可作被动主语），并区分 demander à qqn de（人不可被动）与 demander qqch（物可被动：une pièce d'identité est demandée）。",
+      "claim": "对照直宾接人的动词（如 informer / prévenir qqn，人可作被动主语），并区分 demander à qqn de（人不可被动）与 demander qqch（物可被动：une pièce d'identité est demandée）。",
       "cue": "直接接人作直宾",
       "examples": [
-        "Tous les candidats {v:ont été} inform{a:és} hier, et une pièce d'identité {v:est} demand{a:ée} en ligne."
+        "Tous les candidats {v:ont été} inform{a:és} hier, les habitants {v:ont été} prévenu{a:s} dès l'aube, et une pièce d'identité {v:est} demand{a:ée} en ligne."
       ],
       "drills": [
         { "s": "Tous les candidats ont été informés de la nouvelle date par courriel dès hier." },
@@ -556,17 +569,17 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "passif-exceptions",
-      "claim": "obéir、désobéir、pardonner 因历史演变允许被动（人主语与物主语均可证），读到能认且不类推其他间宾动词；prier qqn de 因人是直宾并非例外。",
-      "cue": "因历史演变而允许被动",
+      "claim": "obéir、désobéir（人或物主语均可证）与 pardonner（历史例外仅指以「人」作主语；pardonner une erreur 的物本为直宾，属常规被动）因历史演变允许被动，读到能认且不类推其他间宾动词；prier qqn de 因人是直宾并非例外。",
+      "cue": "因历史演变而允许间接宾语作被动主语",
       "examples": [
-        "Ne vous inquiétez pas, vous {v:serez} pardonn{a:é} et votre erreur {v:a été} pardonn{a:ée}.",
+        "Ne vous inquiétez pas, vous {v:serez} pardonn{a:é} et elle {v:a été} pardonn{a:ée} par sa famille.",
         "Les voyageurs {v:sont} pri{a:és} de présenter leur billet.",
-        "Ses ordres {v:ont} aussitôt {v:été} obé{a:is}."
+        "Ses ordres {v:ont} aussitôt {v:été} obé{a:is}, mais ce règlement {v:a été} désobé{a:i}."
       ],
       "drills": [
         { "s": "Sur l'affiche du quai, on lit : « Les voyageurs sont priés de ne pas franchir la ligne jaune. »" },
-        { "s": "Dans un texte soutenu, quel verbe à complément indirect peut néanmoins se mettre au passif par héritage historique ? — « Vos ordres ont été obéis sans délai. »" },
-        { "s": "Dans un récit soutenu : « Ne vous inquiétez pas, votre erreur a été pardonnée par toute l'assemblée. »" }
+        { "s": "Dans un texte soutenu, deux verbes à complément indirect admettent le passif par héritage historique : « Ses ordres ont été obéis, mais ce règlement a été désobéi. »" },
+        { "s": "Dans un récit soutenu : « Après ses excuses sincères, elle a été pardonnée par toute sa famille. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "历史遗留被动 obéir、désobéir、pardonner 与 prier", "status": "unchecked" }
@@ -588,11 +601,13 @@
       "claim": "coûter/valoir/peser/mesurer 度量义及领属 avoir、情态 pouvoir、comporter 无标准被动；peser/mesurer 表称重测量具体动作及 vouloir qqch 表有意促成可正常变被动。",
       "cue": "度量动词",
       "examples": [
-        "Tous les bagages {v:sont} pes{a:és} au comptoir, alors que ce colis pèse trois kilos.",
-        "Cette réforme {v:a été} voulu{a:e} par le gouvernement ; cet appartement comporte trois chambres."
+        "Les colis {v:sont} pes{a:és} et chaque pièce {v:est} mesur{a:ée} ; en revanche, ce colis pèse trois kilos et cette table mesure deux mètres.",
+        "Ce tableau coûte cher et cette bague vaut une fortune : ces verbes de mesure n'ont pas de passif.",
+        "Cette réforme {v:a été} voulu{a:e} par le gouvernement, alors que cet appartement comporte trois chambres et que nul ne peut tout prévoir."
       ],
       "drills": [
-        { "s": "À l'aéroport, avant l'enregistrement, tous les bagages en soute sont pesés au comptoir." },
+        { "s": "Avant l'expédition, tous les colis sont pesés et mesurés au comptoir de la poste." },
+        { "s": "Pourquoi les verbes « coûter » et « valoir » (sens de mesure) ainsi que le modal « pouvoir » n'admettent-ils pas le passif ? — Parce que coûter, valoir (mesure) et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif." },
         { "s": "Bien que « avoir » (possession) et « comporter » n'aient pas de passif, « vouloir » au sens transitif de décider/souhaiter l'accepte : « Cette réforme a été voulue par le gouvernement. »" },
         { "s": "L'appartement que nous visitons est comporté de trois chambres lumineuses." }
       ],
@@ -609,14 +624,14 @@
       "claim": "文学与公文常见简单过去时（fut/furent）、先将来时（aura/auront été）与先过去时（eut/eurent été）被动，读到能认。",
       "cue": "简单过去时被动",
       "examples": [
-        "Le traité de paix {v:fut} sign{a:é} en 1783 à Versailles.",
-        "D'ici demain midi, toutes les demandes {v:auront été} trait{a:ées}.",
-        "Dès que la lettre {v:eut été} lu{a:e}, le messager repartit aussitôt."
+        "Le traité de paix {v:fut} sign{a:é} en 1783, et plusieurs accords {v:furent} ratifi{a:és} la même année.",
+        "D'ici demain midi, chaque dossier {v:aura été} vérifi{a:é} et toutes les demandes {v:auront été} trait{a:ées}.",
+        "Dès que la lettre {v:eut été} lu{a:e} et que les portes {v:eurent été} ferm{a:ées}, le messager repartit."
       ],
       "drills": [
-        { "s": "Dans un manuel d'histoire : « Le traité de paix fut signé en 1783 à Versailles. »" },
-        { "s": "Dans un avis administratif : « D'ici demain midi, toutes les demandes auront été traitées. »" },
-        { "s": "Dans un récit littéraire : « Dès que la lettre eut été lue, le messager repartit aussitôt. »" }
+        { "s": "Dans un manuel d'histoire : « Le traité fut signé en 1783 et les annexes furent ratifiées la même année. »" },
+        { "s": "Dans un avis administratif : « D'ici demain midi, chaque dossier aura été vérifié et toutes les demandes auront été traitées. »" },
+        { "s": "Dans un récit littéraire : « Dès que la lettre eut été lue et que les portes eurent été fermées, le messager repartit. »" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La conjugaison pour tous", "topic": "简单过去、先将来与先过去被动态", "status": "unchecked" }
@@ -628,13 +643,15 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "passif-literary-impersonal",
-      "claim": "定语过去分词与句首独立分词从句常省略 être 表达被动义且与逻辑主语配合，读到能认。",
+      "claim": "定语过去分词、句首分离过去分词（与主句共主语）以及自带独立主语的独立分词从句常省略 être 表达被动义且与各自逻辑主语配合，读到能认。",
       "cue": "省略 être 表达被动义",
       "examples": [
-        "Termin{a:és} avant midi, les travaux ont permis la réouverture du pont."
+        "Un contrat sign{a:é} par les deux parties reste valable ; termin{a:és} avant midi, les travaux ont permis la réouverture du pont.",
+        "Les travaux termin{a:és}, le pont a rouvert dès l'après-midi."
       ],
       "drills": [
-        { "s": "Dans un communiqué officiel : « Terminés avant midi, les travaux ont permis la réouverture du pont. »" }
+        { "s": "Dans un communiqué officiel, on relève deux participes passifs sans « être » (détaché et épithète) : « Terminés avant midi, les travaux décidés par la mairie ont permis la réouverture du pont. »" },
+        { "s": "Dans un communiqué officiel, la proposition participiale absolue sans « être » s'écrit : « Les travaux terminés, le pont a rouvert dès l'après-midi. »" }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "省略助动词的被动过去分词短语与独立分词", "status": "unchecked" }
@@ -649,10 +666,11 @@
       "claim": "公告与公文常见无人称被动 il est / il a été + 过去分词 + de 不定式 / que 从句 / 后置名词，动词与分词保持阳性单数不变，读到能认。",
       "cue": "公告与公文常见无人称被动",
       "examples": [
-        "{v:Il est} interdit de fumer ici, et {v:il a été} pris des mesures urgentes."
+        "{v:Il est} interdit de fumer ici, {v:il a été} décidé que la séance serait reportée, et {v:il a été} pris des mesures urgentes."
       ],
       "drills": [
-        { "s": "Sur la porte d'un laboratoire, on lit l'avis impersonnel : « Il est interdit de fumer dans ces locaux », et au compte rendu : « Il a été pris des mesures urgentes. »" }
+        { "s": "Sur la porte d'un laboratoire, on lit l'avis impersonnel : « Il est interdit de fumer dans ces locaux. »" },
+        { "s": "Dans le compte rendu officiel au passif impersonnel : « Il a été décidé que la séance serait reportée, et il a été pris des mesures urgentes. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称被动结构 il est / il a été + 过去分词", "status": "unchecked" }
@@ -674,10 +692,10 @@
       "topic": "vouloir-and-restricted-valence-verbs",
       "positions": {
         "neon": "将 avoir、pouvoir、vouloir、comporter 列入无被动动词，并与 coûter/valoir/peser/mesurer 度量义并列限制。",
-        "opus": "vouloir 在及物义「有意促成、期望」下可自然变被动（Cette réforme a été voulue par le gouvernement），且 obéir/pardonner 历史例外不仅有「人」主语也有「物」主语。",
-        "astra": "按动词义项与配价边界细分，区分情态 vouloir + 不定式与及物 vouloir qqch、度量义与动作义 peser/mesurer。"
+        "opus": "vouloir 在及物义「有意促成、期望」下可自然变被动（Cette réforme a été voulue par le gouvernement），obéir/désobéir 历史例外有物主语，而 pardonner 历史例外仅指人主语（pardonner une erreur 的物本为直宾，属常规被动）。",
+        "astra": "按动词义项与配价边界细分，区分情态 vouloir + 不定式与及物 vouloir qqch、度量义与动作义 peser/mesurer，并明确 pardonner 历史例外仅限人主语。"
       },
-      "ruling": "保留领属 avoir、情态 pouvoir、comporter 与度量义 coûter/valoir/peser/mesurer 的被动阻断（must）；单列动作义 peser/mesurer 与及物 vouloir qqch 合法被动，历史例外同时展示人与物主语（recognize）。",
+      "ruling": "保留领属 avoir、情态 pouvoir、comporter 与度量义 coûter/valoir/peser/mesurer 的被动阻断（must）；单列动作义 peser/mesurer 与及物 vouloir qqch 合法被动；历史例外中 obéir/désobéir 保留人/物主语、pardonner 仅以人主语示范（recognize）。",
       "reason": "避免按词形一刀切造成真句子被误判，所有断言均经词典与语料配价核实。",
       "items": [
         "passif-historical-coi-exceptions",
@@ -689,10 +707,10 @@
       "id": "D2",
       "topic": "par-de-dual-use-and-article-determination",
       "positions": {
-        "neon": "必须区分 de 后泛指复数/物质名词零冠词（*entouré des arbres）与特指缩合/物主限定（entouré des grands chênes plantés…），以及 suivre/accompagner 的伴随与动态跟踪差别。",
-        "opus": "entouré、suivi、accompagné、aimé 等词在不同语境下 par/de 两可，严禁仅靠频率或提示指定介词把合法介词判错，避免重犯 run_e2029f-R13。"
+        "neon": "必须区分 de 后泛指复数/物质名词零冠词（*entouré des arbres）与已确指复数缩合（entouré des mêmes arbres…），单独说明物主限定（de ses élèves）无冠词缩合，并梳理 suivre/accompagner 的伴随与动态跟踪差别。",
+        "opus": "entouré、suivi、accompagné、aimé 等词在不同语境下 par/de 两可，泛指即使带后置修饰也可用 de，严禁仅靠频率、动态语义或提示指定介词把合法介词判错，避免重犯 run_e2029f-R13。"
       },
-      "ruling": "将 de 泛指零冠词与特指缩合立为 must/error，动态具体动作阻断 de 立为 blocker/must，情感状态 de 倾向立为 preferred 并明示两可边界，练习只对存在句内矛盾的情形设错。",
+      "ruling": "将 de 泛指零冠词与已确指缩合立为 must/error（单独说明物主限定无冠词缩合，泛指带后置修饰亦可用 de）；动态具体动作倾向改用 par 立为 boundary/preferred，情感状态 de 倾向立为 preferred，两可动词练习不把合法 de 当错项。",
       "reason": "兼顾泛指零冠词教学重点与双介词真实语境边界，杜绝脱离语境的伪单选。",
       "items": [
         "passif-agent-par-concrete-action-shift",
