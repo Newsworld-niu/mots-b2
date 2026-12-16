@@ -680,7 +680,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "conn-cause-clause",
-      "claim": "car 不能引导前置的原因从句（不能写成 *Car A, B），前置原因应改用 comme / puisque / étant donné que。",
+      "claim": "car 不能引导前置的原因从句（不能写成 *Car A, B），前置原因可改用 comme / parce que / puisque / étant donné que。",
       "cue": "car 不引导前置原因从句",
       "examples": [
         "Comme il pleuvait, on reste. / Comme j'entrais, il est parti. / Il agit comme son père."
@@ -999,7 +999,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "conn-consequence",
-      "claim": "程度结果从句修饰形容词或副词用 si / tellement … que，动词用 tellement / tant … que，名词用 tant de … que，不能误写 *très … que。",
+      "claim": "程度结果从句修饰形容词或副词用 si / tellement / à tel point / à ce point … que，动词用 tellement / tant … que，名词用 tant de … que，不能误写 *très … que。",
       "cue": "不用 très … que",
       "examples": [
         "L'article est si clair que chacun comprend. / Il a tant plu que la rue est inondée. / Il y a tant de bruit qu'on sort."

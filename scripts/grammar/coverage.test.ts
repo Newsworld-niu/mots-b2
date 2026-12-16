@@ -4994,10 +4994,10 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     [conn, "connecteurs:1i9tbrd", ["quant"], ["quand", "Pour ce qui concerne le"]],
     [conn, "connecteurs:234nfz", ["grâce à"], ["à cause de", "en raison de", "du fait de", "de par"]],
     [conn, "connecteurs:1xwd993", ["à cause de", "à la suite de"], ["grâce à", "en raison de", "suite à", "compte tenu de"]],
-    [conn, "connecteurs:25mybp", ["Comme"], ["Car", "Puisque", "Parce que", "Dans la mesure où"]],
-    [conn, "connecteurs:124ahkb", ["Comme il"], ["Car il", "Puisqu'il", "Parce qu'il", "Dans la mesure où il"]],
-    [conn, "connecteurs:11gze8n", ["car"], ["comme", "puisque", "parce que", "dans la mesure où"]],
-    [conn, "connecteurs:11cr8p3", ["si"], ["très", "tellement", "à tel point", "à un tel point"]],
+    [conn, "connecteurs:25mybp", ["Parce que"], ["Car", "Comme", "Puisque", "Dans la mesure où"]],
+    [conn, "connecteurs:124ahkb", ["Parce qu'il"], ["Car il", "Comme il", "Puisqu'il", "Dans la mesure où il"]],
+    [conn, "connecteurs:11gze8n", ["parce que"], ["comme", "car", "puisque", "dans la mesure où"]],
+    [conn, "connecteurs:11cr8p3", ["à tel point", "à ce point"], ["très", "si", "tellement", "à un tel point"]],
     [
       conn,
       "connecteurs:scgr6k",
@@ -5043,9 +5043,20 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     [conn, "connecteurs:bwwmns", "规范书面语"],
     [conn, "connecteurs:1qb4ri5", "沿用划线部分的第一个词"],
     [conn, "connecteurs:ljgp3e", "沿用划线部分的第一个词"],
-    [conn, "connecteurs:124ahkb", "以 c 开头、只有一个单词"],
+    [conn, "connecteurs:124ahkb", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:25mybp", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:11gze8n", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:11cr8p3", "以 à 开头、以 point 结尾、共三个词的短语"],
     [conn, "connecteurs:1xwd993", "以 à 开头"],
     [conn, "connecteurs:234nfz", "以 g 开头"],
+    [oc, "opposition-concession:183o6h6", "三个词"],
+    [oc, "opposition-concession:4ccque", "两个词"],
+    [oc, "opposition-concession:i0r48h", "四词固定表达"],
+    [oc, "opposition-concession:15ey0pi", "两个词"],
+    [conn, "connecteurs:1cfoe1g", "c'est …"],
+    [conn, "connecteurs:1j1htoc", "两词短语（en …）"],
+    [conn, "connecteurs:hdt8k0", "两词短语"],
+    [conn, "connecteurs:jawssu", "把 donc 移到助动词 avons 后面"],
   ] as const) {
     const entry = inst[id];
     assert.ok(entry, `instructions.json missing ${id}`);
@@ -5076,14 +5087,16 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     assert.equal(new Set(group.map((x) => x.hint)).size, 1, `${ids.join(", ")} must share one hint`);
     assert.ok(group.some((x) => x.correct) && group.some((x) => !x.correct), `${ids.join(", ")}: hint gives the answer away`);
   }
-  assert.ok(!fixHint("11cr8p3").correct && fixHint("n3t58b").correct);
-  // Answers of a single word: "starts" in instructions.json needs a following word, so the hint is checked here.
-  for (const [id, cue] of [
-    ["25mybp", "换成另一个以 c 开头、只有一个单词的原因连词"],
-    ["11gze8n", "换成另一个以 c 开头、只有一个单词的原因连词"],
-    ["11cr8p3", "换成以 s 开头的一个单词"],
-  ] as const)
-    assert.ok(fixHint(id).hint.includes(cue), `${id}: hint missing narrowing phrase "${cue}"`);
+  const h11cr8p3 = fixHint("11cr8p3");
+  const hn3t58b = fixHint("n3t58b");
+  assert.ok(!h11cr8p3.correct && hn3t58b.correct);
+  for (const h of [h11cr8p3.hint, hn3t58b.hint]) {
+    assert.ok(h.includes("共三个词的短语"), `degree/consequence pair hint must share neutral 3-word phrase frame: ${h}`);
+    assert.doesNotMatch(h, /程度/u, `degree/consequence pair hint must stay neutral: ${h}`);
+  }
+  for (const id of ["connecteurs:25mybp", "connecteurs:124ahkb", "connecteurs:11gze8n", "connecteurs:11cr8p3"]) {
+    assert.ok(inst[id]?.starts, `${id} must declare starts in instructions.json`);
+  }
 
   // 8e. R4, R5 & R19 form-demonstration and discourse context assertions on coverage items
   type CovItem = { id: string; claim?: string; cue?: string; examples?: string[]; drills?: { s: string }[] };

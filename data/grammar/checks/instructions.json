@@ -142,9 +142,24 @@
     "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
   },
   "connecteurs:124ahkb": {
-    "cue": "换成另一个以 c 开头、只有一个单词的原因连词",
-    "starts": "Comme",
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-err-car-front"
+  },
+  "connecteurs:25mybp": {
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-err-car-front"
+  },
+  "connecteurs:11gze8n": {
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
     "source": "data/grammar/coverage/connecteurs.json#conn-cause-car-comme-puisque"
+  },
+  "connecteurs:11cr8p3": {
+    "cue": "换成以 à 开头、以 point 结尾、共三个词的短语",
+    "starts": "à",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-degree-err"
   },
   "connecteurs:1xwd993": {
     "cue": "换成以 à 开头的原因短语",
@@ -155,5 +170,45 @@
     "cue": "换成以 g 开头的原因短语",
     "starts": "grâce",
     "source": "data/grammar/coverage/connecteurs.json#conn-cause-noun-polarity"
+  },
+  "opposition-concession:183o6h6": {
+    "cue": "比 quand même 更正式的书面表达（三个词）",
+    "starts": "tout",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-register-tout-de-meme"
+  },
+  "opposition-concession:4ccque": {
+    "cue": "兼表让步与责备的短语（两个词）",
+    "starts": "quand",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-quand-meme-uses"
+  },
+  "opposition-concession:i0r48h": {
+    "cue": "表示「任何东西 / 任何事」的四词固定表达",
+    "starts": "quoi",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-qui-ou-que-idioms"
+  },
+  "opposition-concession:15ey0pi": {
+    "cue": "把口语表达 par contre 改成对应的正式书面表达（两个词）",
+    "starts": "L'hôtel est un peu loin du centre ; en",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-register-en-revanche"
+  },
+  "connecteurs:1cfoe1g": {
+    "cue": "c'est …",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-cest-pourquoi"
+  },
+  "connecteurs:1j1htoc": {
+    "cue": "两词短语（en …）",
+    "starts": "en",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-adv-register"
+  },
+  "connecteurs:hdt8k0": {
+    "cue": "通用举例的两词短语（「例如」）",
+    "starts": "par",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-examples-ainsi"
+  },
+  "connecteurs:jawssu": {
+    "cue": "用分号连接两句，并把 donc 移到助动词 avons 后面",
+    "starts": "Les délais étaient serrés ; nous avons donc",
+    "source": "data/grammar/coverage/connecteurs.json#conn-donc-word-order"
   }
 }
