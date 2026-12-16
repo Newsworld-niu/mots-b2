@@ -3394,7 +3394,8 @@
         "modaux",
         "impersonnel",
         "comparatif",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "negation-nuances"
       ],
       "intro": "在 que 引导的从句里选直陈式还是虚拟式，关键看主句或连词表达的是确定陈述，还是意愿、情感、怀疑与评价。先掌握核心层：直陈式与虚拟式的主句及连词触发器，以及同主语改不定式的优先原则；进阶层展开看法动词否定与倒装疑问、espérer / souhaiter、probable / possible 与 il semble que、après que / avant que、trouver 看法与评价、同词异语式异义、主句过去时不做退格，以及关系从句、de sorte que、le fait que、句首 Que 与并列从句；细节层补充书面赘词 ne、文学虚拟式未完成过去时与固定虚拟表达。",
       "motto": "确定陈述用直陈，意愿情感怀疑用虚拟；看法否定看断言立场，同主语优先不定式",
@@ -9380,6 +9381,14 @@
     "participe-present": {
       "format": "tiered",
       "category": "tense",
+      "related": [
+        "relatifs",
+        "accord-pp",
+        "cause-consequence",
+        "anteriorite",
+        "infinitif",
+        "negation-nuances"
+      ],
       "intro": "以 -ant 结尾的形式在法语里有三种主要身份：作动词用的现在分词（不随名词做性数配合）、作形容词用的动形容词（随名词性数配合）以及带 en 的副动词。先掌握核心层：现在分词的构成与高频不规则、定语与状语核心用法、与动形容词的联合判据，以及主动/代动/被动复合分词；进阶层展开逻辑主语与感知动词、拼写差异词对与不变反例、与副动词对照、书面独立分词从句、否定代词语序、口语改写及招聘公文句式；细节层补充固化为介词/名词的 -ant 词、书信边界与施事非发出者的动形容词辨认。",
       "motto": "动词性分词不配合，动形容词随名词配；分清拼写对与主语，先完成用 ayant/étant",
       "decide": [
@@ -10754,7 +10763,8 @@
         "impersonnel",
         "present",
         "pc-imparfait",
-        "registre-inversion"
+        "registre-inversion",
+        "restriction"
       ],
       "intro": "法语不靠重读把某个词说重，而是借助强调句型把目标成分单拎出来。掌握「{c:c'est} … {c:qui} / {c:que}」分裂句、「{c:ce qui} / {c:ce que} / {c:ce dont} / {c:ce à quoi} …, {c:c'est} …」悬念揭晓句、口语脱位复指，以及「{k:voilà} / {k:ça fait} + 时长 + {k:que}」，口头表达和议论文都能准确聚焦重点。",
       "motto": "主语 qui 配人称，其余用 que 不换 où/dont；介词前置，ce dont 后光杆名词保 de",
@@ -20898,15 +20908,27 @@
     "negation-nuances": {
       "format": "tiered",
       "category": "syntax",
-      "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应、语气的强弱与不耐烦表达、多个否定词及 sans 的连用语序，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词单用 ne 却仍表否定。",
+      "related": [
+        "subj-indicatif",
+        "comparaison-nuances",
+        "anteriorite",
+        "but",
+        "partitif",
+        "registre-inversion",
+        "articles-nuances",
+        "lieu",
+        "participe-present",
+        "comparatif"
+      ],
+      "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应与全称部分否定、语气的强弱与不耐烦表达、多个否定词（含翻转双重否定与 nulle part 语序）及 sans 的连用边界、pas de … ni de 与 pas que、口语与书面语体区分、plus 的稳定与浮动读音，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词及固定套语单用 ne 却仍表否定。",
       "motto": "déjà→pas encore，encore→plus；连用无pas；赘词ne非否定；四动词省pas；书面留ne",
       "decide": [
-        "先看句意与肯定词对应：否定 déjà 用 pas encore（还没，打算做）或 jamais（从未）；否定 encore / toujours（仍然）用 ne … plus；quelqu'un / quelque chose / quelque part 分别对应 personne / rien / nulle part；加强、减弱或不耐烦选用 pas du tout / absolument pas / pas un seul / presque pas / pas grand-chose / ne … guère / toujours pas",
-        "多个否定词或 sans 连用时检查语序：plus、jamais、rien、personne、aucun 可以组合（如 plus jamais、jamais rien、plus personne、plus aucun），不再加 pas；否定不定式时 ne pas / ne plus / ne jamais / ne rien 前置，personne / aucun / nulle part 放不定式或过去分词后；sans 后直接接 rien / jamais / personne / aucun，不加 ne 也不加 pas",
-        "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de）；若前项已用 pas de X，后项对称接 ni de Y（pas de X ni de Y），不要混成 *pas ni 或 *ni de",
-        "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也正确；从句要表达真否定须加上 pas",
-        "书面语里 pouvoir、savoir、oser、cesser（及条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词在书面语不能省 pas，也不能在正式文本里省略 ne",
-        "区分 plus 的读音：表示否定（ne … plus、non plus）在句末或辅音前读 [ply]（遇元音联诵读 [plyz]）；表示「更多、此外」（J'en veux plus、en plus）时读 [plys]"
+        "先看句意与肯定词对应：否定 déjà 用 pas encore（还没，打算做）或 jamais（从未）；否定 encore / toujours（仍然）用 ne … plus；部分否定全称用 pas tous / pas tout（区别于 personne / rien）；加强、减弱或不耐烦选用 pas du tout / absolument pas / pas le moins du monde / pas un seul / presque pas / pas grand-chose / ne … guère (de) / toujours pas",
+        "多个否定词或 sans 连用时检查语序：plus、jamais、rien、personne、aucun 可以组合（如 plus jamais、jamais rien、plus personne、plus aucun），常规不再加 pas（ce n'est pas rien、non sans 属有义翻转）；否定不定式时 ne pas / ne plus / ne jamais / ne rien 前置，personne / aucun 放不定式或过去分词后，nulle part 常规推荐放不定式或过去分词后（正式书面带长补语偶见插在助动词与分词之间，读到能认）；sans 后直接接 rien / jamais / personne / aucun / nulle part，不加 ne 也不加 pas",
+        "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de，但动词自带介词 de 如 parler de 须保留）；若前项已用 pas de X，后项对称接 ni de Y 更稳妥（pas de X ni de Y），不要混成 *pas ni 或直接宾语无 pas 的 *ni de",
+        "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que、ne pas douter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也成立；从句要表达真否定须加上 pas；否定担心主句（je ne crains pas que）一般不加赘词 ne 但仍触发虚拟式",
+        "书面语里 pouvoir、savoir、oser、cesser（后接不定式或 savoir 接间接问句，以及表委婉能力否定的条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词（如 comprendre）及 savoir 接具体名词宾语不能省 pas；正式书面语不可按口语省去 ne",
+        "区分 plus 的读音（勿单凭 s 发不发音判肯否）：否定句末与辅音前、以及比较级辅音形副前均稳定读 [ply]；比较级元音或哑音 h 前稳定联诵读 [plyz]；句末肯定「更多」、算术「加」及 en plus / de plus 稳定读 [plys]；plus de + 名词、动词后 plus que 及否定元音前存在合法读音浮动"
       ],
       "walk": {
         "s": "Bien que le directeur n'ait toujours pas répondu, je crains qu'il ne prenne cette décision sans consulter personne, et je n'ose le déranger.",
@@ -20935,12 +20957,12 @@
           "id": "nn-correlatives",
           "tier": "core",
           "group": "肯定与否定对应",
-          "h": "déjà、encore、toujours 与 quelqu'un / quelque chose 的精确否定",
-          "text": "法语肯定词与否定词成对对应：déjà（已经）对应 {k:ne} … {k:pas encore}（还没，打算做）或 {k:ne} … {k:jamais}（从未）；encore 和表「仍然」的 toujours 对应 {k:ne} … {k:plus}（不再、没有了）；quelqu'un / quelque chose / quelque part 分别对应 {k:personne} / {k:rien} / {k:nulle part}。尤其要分清 toujours 的三种否定：Il n'est {k:pas toujours} là（不总在，部分否定）、Il n'est {k:jamais} là（从不在，否定频率）、Il n'est {k:plus} là（不再在，否定「仍然」）。",
+          "h": "déjà、encore、toujours、全称词与不定词的精确否定",
+          "text": "法语肯定词与否定词成对对应：déjà（已经）对应 {k:ne} … {k:pas encore}（还没，打算做）或 {k:ne} … {k:jamais}（从未）；encore 和表「仍然」的 toujours 对应 {k:ne} … {k:plus}（不再、没有了）；quelqu'un / quelque chose / quelque part 分别对应 {k:personne} / {k:rien} / {k:nulle part}。尤其要分清 toujours 的三种否定：Il n'est {k:pas toujours} là（不总在，部分否定）、Il n'est {k:jamais} là（从不在，否定频率）、Il n'est {k:plus} là（不再在，否定「仍然」）；以及全称词的部分否定（{k:pas tous} / {k:pas tout} = 不是全都）与完全否定（personne / rien）的边界。",
           "formula": [
             "déjà → {k:pas encore} / {k:jamais}；encore / toujours（仍然）→ {k:ne} … {k:plus}",
             "toujours 三分：{k:pas toujours}（不总）/ {k:jamais}（从不）/ {k:plus}（不再）",
-            "quelqu'un → {k:personne}；quelque chose → {k:rien}；quelque part → {k:nulle part}"
+            "全称部分否定：{k:pas tous} / {k:pas tout}（不是全都）≠ {k:personne} / {k:rien}（完全否定）"
           ],
           "ex": [
             [
@@ -20962,6 +20984,16 @@
               "Nous {k:ne} partons {k:nulle part} cet été.",
               "今年夏天我们哪儿也不去。",
               "quelque part → ne … nulle part（不加 pas）"
+            ],
+            [
+              "— Tous les invités sont venus ? — Non, {k:pas tous}, deux collègues étaient absents.",
+              "——客人们全都来了吗？——没有，不是全都来了，有两位同事缺席。",
+              "全称 tous 的部分否定用 pas tous，区别于完全否定 personne"
+            ],
+            [
+              "Il a compris la moitié de la leçon, mais il {k:n'}a {k:pas tout} retenu.",
+              "他听懂了一半课程，但没有把整节课内容都记住。",
+              "全称 tout 的部分否定用 ne … pas tout，区别于完全否定 rien"
             ]
           ]
         },
@@ -20969,11 +21001,11 @@
           "id": "nn-strengthen-weaken",
           "tier": "core",
           "group": "语气强弱与不耐烦",
-          "h": "加强、减弱否定与 toujours pas（还是没有）",
-          "text": "加强否定常用 {k:pas du tout}、{k:plus du tout}、{k:absolument pas}、{k:pas le moins du monde}，以及表「连一个也没有」的 {k:pas un seul}、{k:aucun}(e)。减弱否定常用 {k:presque pas}、{k:presque jamais}、{k:pas grand-chose}（没多少，grand 不变阴性且不加 de）和书面语 {k:ne} … {k:guère}（不太、几乎不，不加 pas）。注意词序对立：{k:toujours pas} 表示「还是没有」（带焦急或不耐烦语气），不同于部分否定 {k:pas toujours}。",
+          "h": "加强、减弱否定（含 guère de）与 toujours pas（还是没有）",
+          "text": "加强否定常用 {k:pas du tout}、{k:plus du tout}、{k:absolument pas}、{k:pas le moins du monde}（丝毫不），以及表「连一个也没有」的 {k:pas un seul}、{k:aucun}(e)。减弱否定常用 {k:presque pas}、{k:presque jamais}、{k:pas grand-chose}（没多少，grand 不变阴性且不加 de）和书面语 {k:ne} … {k:guère}（不太、几乎不，不加 pas，后接名词写作 {k:guère de} + 无冠词名词）。注意词序对立：{k:toujours pas} 表示「还是没有」（带焦急或不耐烦语气），不同于部分否定 {k:pas toujours}。",
           "formula": [
-            "加强：{k:pas du tout} / {k:plus du tout} / {k:absolument pas} / {k:pas un seul} / {k:aucun}(e)",
-            "减弱：{k:presque pas} / {k:presque jamais} / {k:pas grand-chose} / {k:ne} … {k:guère}",
+            "加强：{k:pas du tout} / {k:plus du tout} / {k:absolument pas} / {k:pas le moins du monde} / {k:pas un seul}",
+            "减弱：{k:presque pas} / {k:presque jamais} / {k:pas grand-chose} / {k:ne} … {k:guère} ({k:guère de} + 名词)",
             "{k:toujours pas}（还是没有）≠ {k:pas toujours}（不总）"
           ],
           "ex": [
@@ -20981,6 +21013,11 @@
               "Je {k:ne} comprends {k:pas du tout} cette explication.",
               "我完全听不懂这个解释。",
               "pas du tout 加强否定"
+            ],
+            [
+              "Cette proposition {k:ne} me convainc {k:pas le moins du monde}.",
+              "这项提议丝毫没有说服我。",
+              "加强否定固定短语 pas le moins du monde"
             ],
             [
               "Il {k:n'}a {k:toujours pas} répondu à mon message.",
@@ -20993,6 +21030,11 @@
               "书面减弱 ne … guère，不加 pas"
             ],
             [
+              "Dans ce village isolé, il {k:n'}y a {k:guère de} transports en commun.",
+              "在这个偏僻的村子里，几乎没有什么公共交通。",
+              "guère 后接名词用 guère de（不加冠词也不加 pas）"
+            ],
+            [
               "Nous {k:n'}avons {k:pas grand-chose} à ajouter.",
               "我们没什么可补充的。",
               "pas grand-chose 固定不变，不加 de"
@@ -21003,11 +21045,12 @@
           "id": "nn-chain-position",
           "tier": "core",
           "group": "连用与语序",
-          "h": "否定词连用顺序与复合时态 / 不定式两分位置",
-          "text": "plus、jamais、rien、personne、aucun、nulle part 可以组合连用，如 {k:plus jamais}、{k:jamais rien}、{k:plus personne}、{k:plus aucun}，常见顺序为 plus → jamais → rien / personne / aucun，且不再加 pas。在复合时态和不定式中仍分两类：ne pas / ne plus / ne jamais / ne rien（及 ne jamais rien）靠前放在助动词后或不定式前；personne、aucun + 名词、nulle part 靠后放在过去分词或不定式之后。",
+          "h": "否定词连用、翻转例外、nulle part 语序与 aucuns 复数",
+          "text": "plus、jamais、rien、personne、aucun、nulle part 可以组合连用（如 {k:plus jamais}、{k:jamais rien}、{k:plus personne}、{k:plus aucun}），常规不再加 pas。但有义双重否定翻转可合法保留 pas / non：{k:ce n'est pas rien}（并非小事）、{k:non sans} / {k:pas sans}（并非没有，读到能认）。在复合时态和不定式中：ne pas / ne plus / ne jamais / ne rien 靠前；personne、aucun + 名词靠后；{k:nulle part}（不加介词 à）常规推荐放在过去分词或不定式之后，正式书面带较长补语时偶见插在助动词与过去分词之间（读到能认，见「地点与方向」）。搭配仅用复数的名词（如 frais、archives）时，aucun 取复数 {k:aucuns} / {k:aucunes}（读到能认；详见「不定词」）。",
           "formula": [
-            "{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne} / {k:plus aucun}（不加 pas）",
-            "靠前：{k:ne jamais rien} + 不定式；靠后：{k:ne} + 不定式 / 过去分词 + {k:personne} / {k:aucun} / {k:nulle part}"
+            "连用：{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne} / {k:plus aucun}（常规不加 pas）",
+            "有义翻转（读到能认）：{k:ce n'est pas rien} · {k:non sans} / {k:pas sans}",
+            "nulle part：常规放分词后（推荐），书面长补语偶见插助动词与分词间（读到能认）；复数名词用 {k:aucuns} / {k:aucunes}"
           ],
           "ex": [
             [
@@ -21029,6 +21072,26 @@
               "Ce village {k:n'}a {k:plus aucun} commerce.",
               "这个村子不再有任何商铺。",
               "plus aucun 连用，不加 pas"
+            ],
+            [
+              "Vingt ans de travail pour ce laboratoire : ce {k:n'}est {k:pas rien} !",
+              "二十年耕耘建成这座实验室：这可不是小事！",
+              "ce n'est pas rien 属于有义双重否定翻转（读到能认）"
+            ],
+            [
+              "Pendant toute l'après-midi, nous {k:ne} sommes allés {k:nulle part}.",
+              "整个下午我们哪儿也没去。",
+              "复合时态中 nulle part 常规推荐放过去分词后，不加 à"
+            ],
+            [
+              "Dans cet arrêt, la cour {k:n'}a {k:nulle part} mentionné la demande déposée en mars.",
+              "在这份判决书中，法院在任何地方都没有提及三月提交的请求。",
+              "正式书面带较长补语时偶见插入式 nulle part（读到能认）"
+            ],
+            [
+              "Le contrat stipule que l'inscription {k:n'}entraîne {k:aucuns} frais supplémentaires.",
+              "合同规定报名不产生任何额外费用。",
+              "frais 为仅用复数名词，配复数 aucuns（读到能认）"
             ]
           ]
         },
@@ -21036,11 +21099,12 @@
           "id": "nn-sans-neg",
           "tier": "core",
           "group": "连用与语序",
-          "h": "sans 直接接 rien / jamais / personne / aucun",
-          "text": "介词 {k:sans} 本身已含否定意义，后面可以直接搭配 {k:rien}、{k:jamais}、{k:personne}、{k:aucun}(e)，既不加 ne 也不加 pas。接不定式时语序与否定不定式一致：rien / jamais 放在不定式前（sans rien dire、sans jamais se plaindre），personne 放在不定式后（sans prévenir personne）。",
+          "h": "sans 接否定词、冠词例外与 sans que 从句边界",
+          "text": "介词 {k:sans} 本身已含否定意义，可直接搭配 {k:rien}、{k:jamais}、{k:personne}、{k:aucun}(e)、{k:nulle part}，既不加 ne 也不加 pas。接不定式时语序与否定不定式一致：rien / jamais 前置（sans rien dire、sans jamais se plaindre），personne / nulle part 后置（sans prévenir personne、sans s'arrêter nulle part；见 A1「否定句」）。sans 后一般接零冠词名词，但遇明确特指修饰保留定冠词（sans l'aide précieuse que les bénévoles ont apportée），强调「连一次也没有」时可保留不定冠词 un / une（sans une hésitation，读到能认；见「冠词细节」）。连词 {k:sans que} 引导虚拟式从句，本身含否定意味，常直接配 personne / rien（书面偶见有争议的赘词 ne，如 sans qu'un seul incident ne vienne，读到能认）。",
           "formula": [
-            "{k:sans} + {k:rien} / {k:jamais} + 不定式（不加 ne / pas）",
-            "{k:sans} + 不定式 + {k:personne}；{k:sans} + {k:aucun}(e) + 单数名词"
+            "{k:sans} + {k:rien} / {k:jamais} + 不定式；{k:sans} + 不定式 + {k:personne} / {k:nulle part}（不加 ne / pas）",
+            "{k:sans} + 零冠词名词（特指保留定冠词，强调可留 un / une）",
+            "{k:sans que} + (personne / rien) + 虚拟式（书面偶见有争议赘词 ne，读到能认）"
           ],
           "ex": [
             [
@@ -21054,9 +21118,29 @@
               "personne 放在不定式 prévenir 后面"
             ],
             [
+              "Il a traversé toute la région {k:sans} s'arrêter {k:nulle part}.",
+              "他穿过了整个大区，途中哪儿也没停。",
+              "nulle part 放在 sans + 不定式之后，不加 ne / pas"
+            ],
+            [
               "Le conseil a adopté le budget {k:sans aucune} opposition.",
               "委员会在没有任何反对意见的情况下通过了预算。",
               "sans + aucune + 阴性单数名词"
+            ],
+            [
+              "Ce projet n'aurait pas abouti {k:sans} l'aide précieuse que les bénévoles ont apportée.",
+              "没有志愿者们提供的宝贵帮助，这个项目不会成功。",
+              "名词带明确特指限定时，sans 后保留定冠词 l'"
+            ],
+            [
+              "Il a répondu {k:sans} une hésitation devant tout le jury.",
+              "面对全体评委，他毫不犹豫地作出了回答。",
+              "强调「丝毫没有」时 sans 后可保留不定冠词 une（读到能认）"
+            ],
+            [
+              "Elle est sortie de la salle {k:sans que} {k:personne} s'en aperçoive.",
+              "她走出大厅，没有任何人察觉。",
+              "sans que 引导虚拟式从句，直接配 personne，不加 pas"
             ]
           ]
         },
@@ -21064,16 +21148,17 @@
           "id": "nn-pas-de-ni-de",
           "tier": "advanced",
           "group": "并列否定与语体",
-          "h": "pas de X ni de Y 与 ni X ni Y 的等价转换",
-          "text": "并列否定两个不定或不可数名词时，法语有两种等价结构：{k:pas de} X {k:ni de} Y（两项都带否定后的 de / d'）与 {k:ni} X {k:ni} Y（不加 pas，且省去冠词和 de）。两套写法意思相同，但不能混杂：不要把 pas 和 ni … ni 叠用（不说 *pas ni X ni Y），也不要在无 pas 的 ni 后加否定 de（不说 *ne propose ni de repas ni de boisson）。",
+          "h": "pas de X ni de Y 与 ni X ni Y 的等价转换（及动词支配介词 de）",
+          "text": "并列否定两个不定或不可数直接宾语时，法语有两种等价结构：{k:pas de} X {k:ni de} Y（两项对称带否定后的 de / d'，更稳妥清晰）与 {k:ni} X {k:ni} Y（不加 pas，且省去冠词和 de；主讲见 B1「ne … que 和 ni … ni」）。切忌混杂成 *pas ni X ni Y，也不要在直接宾语无 pas 的 ni 后乱加否定 de（不说 *ne propose ni de repas ni de boisson）。注意区分动词本身支配介词 de 的情况（如 parler de、se souvenir de）：此时 de 属于动词配价，在无 pas 的 ni … ni 中必须保留（ne parle ni de son budget ni de ses délais）。",
           "formula": [
-            "{k:ne} + 动词 + {k:pas de} X {k:ni de} Y = {k:ne} + 动词 + {k:ni} X {k:ni} Y"
+            "直接宾语：{k:ne} + 动词 + {k:pas de} X {k:ni de} Y = {k:ne} + 动词 + {k:ni} X {k:ni} Y",
+            "动词自带介词 de：{k:ne} + parler + {k:ni de} X {k:ni de} Y（必须保留动词介词 de）"
           ],
           "ex": [
             [
               "Elle {k:ne} met {k:pas de} lait {k:ni de} beurre dans cette pâte.",
               "她在这块面团里既不放牛奶也不放黄油。",
-              "pas de X ni de Y：两项前对称带 de"
+              "pas de X ni de Y：两项前对称带 de（推荐稳妥写法）"
             ],
             [
               "Ce studio {k:n'}a {k:ni} balcon {k:ni} ascenseur.",
@@ -21084,6 +21169,11 @@
               "Il {k:n'}y avait {k:pas de} chauffage {k:ni d'}eau chaude.",
               "当时既没有暖气也没有热水。",
               "元音开头前 de 省音为 d'"
+            ],
+            [
+              "En réunion, ce responsable {k:ne} parle {k:ni} {p:de} son budget {k:ni} {p:de} ses délais.",
+              "在会议上，这位负责人既不谈他的预算也不谈他的工期。",
+              "parler de 自带支配介词 de，在无 pas 的 ni 后照常保留"
             ]
           ]
         },
@@ -21091,10 +21181,11 @@
           "id": "nn-register-ne",
           "tier": "advanced",
           "group": "并列否定与语体",
-          "h": "口语省略 ne 与正式书面保留 ne",
-          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas d'erreur），属于口语语体特征，并非语法错误。但在公文、报告、求职信和正式写作中必须完整写出 ne / n'，包括含 aucun、rien、plus 等其他否定词的句子。尤其是 {k:on n'a pas}、{k:il n'y a pas}、{k:ce n'est pas}，书写时切勿按口语读音漏写 ne / n'。",
+          "h": "口语省略 ne、正式书面保留 ne 与书面否定词约束",
+          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas de place），属于自然口语语体特征（读到能认），并非口语错误。但在公文、报告、求职信和正式写作中推荐并按规范保留 ne / n'，包括含 aucun、rien、plus 等否定词的句子（对齐「语体与倒装」与 A1「否定句」引桥）。特别注意 {k:on n'a pas}、{k:il n'y a pas}、{k:ce n'est pas} 在联诵中与口语同音，书面切勿漏写 n'。此外，guère、point、aucunement、nullement 等偏书面否定词在实际用法中极少省略 ne（读到能认）。",
           "formula": [
-            "正式书面：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas} / {k:il n'y a aucune}…"
+            "口语常省 ne（读到能认）；正式书面保留：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas}",
+            "偏书面否定词（guère / point / aucunement / nullement）极少省略 {k:ne}"
           ],
           "ex": [
             [
@@ -21111,6 +21202,11 @@
               "Dans une lettre formelle, on écrit « {k:Ce n'est pas} possible ».",
               "在正式信函里应写「Ce n'est pas possible」。",
               "书面将口语 C'est pas 还原为 Ce n'est pas"
+            ],
+            [
+              "Cette hypothèse {k:ne} convainc {k:guère} les spécialistes.",
+              "这一假设几乎无法说服专家。",
+              "偏书面否定词 guère 在正式文本中极少省略 ne（读到能认）"
             ]
           ]
         },
@@ -21118,27 +21214,43 @@
           "id": "nn-plus-pronunciation",
           "tier": "advanced",
           "group": "读音辨义",
-          "h": "plus 的读音三辨：[ply]、[plyz] 与 [plys]",
-          "text": "plus 的末尾 s 发不发音直接区分肯定与否定：表示否定「不再 / 不要了 / 也不」（ne … plus、non plus）时，在句末或辅音前 s 不发音，读 [ply]；后接元音开头词联诵时可读 [plyz]（如 il n'y a plus aucun billet）。表示肯定「更多、此外、加」（J'en veux plus、en plus、de plus）时，s 发清音，读 [plys]。",
+          "h": "plus 的稳定读音与可变语境：[ply]、[plyz] 与 [plys]",
+          "text": "不能单凭 plus 末尾 s 发不发音机械判断肯否，须区分稳定语境与浮动语境（与「比较级与最高级」完全对齐）：一、稳定读 [ply]（s 不发音）：否定句末或辅音前（Je n'en veux plus、moi non plus），以及比较级辅音开头形容词/副词前（Cette veste est plus légère）；二、稳定联诵读 [plyz]：比较级元音或哑音 h 开头形容词/副词前（Ce roman est plus utile）；三、稳定读 [plys]：句末肯定表「更多」（J'en veux plus !）、算术加号（Quatre plus deux font six），以及短语 en plus / de plus；四、可变浮动语境（当代法语两读并存，不可判错）：plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定 ne … plus 后接元音开头词（如 plus aucun）则存在联诵 [plyz] 与不联诵 [ply] 两读（读到能认）。",
           "formula": [
-            "否定（ne … plus / non plus）：句末或辅音前 [ply]，元音前联诵 [plyz]",
-            "肯定「更多 / 此外」（j'en veux plus / en plus）：[plys]"
+            "稳定 [ply]：否定句末/辅音前 · 比较级辅音形副前；稳定 [plyz]：比较级元音/哑音 h 前",
+            "稳定 [plys]：句末肯定「更多」· 算术「加」· en plus / de plus",
+            "浮动（两读皆合法）：plus de + 名词 / 动词后 plus que（[plys] 或 [ply]）· 否定元音前（[plyz] 或 [ply]）"
           ],
           "ex": [
             [
               "Je {k:n'}en veux {k:plus}.",
               "我不要了。",
-              "否定句末 → plus 读 [ply]"
+              "否定句末 → plus 稳定读 [ply]"
+            ],
+            [
+              "Cette veste est {k:plus} légère que ce manteau.",
+              "这件夹克比这件大衣更轻。",
+              "肯定比较级在辅音开头形容词前仍稳定读 [ply]（勿仅凭 s 不发音判否定）"
+            ],
+            [
+              "Ce roman est {k:plus} utile que ce manuel.",
+              "这本小说比这本手册更有用。",
+              "比较级在元音开头形容词前稳定联诵读 [plyz]"
             ],
             [
               "Ce gâteau est délicieux, j'en veux {k:plus} !",
               "这蛋糕真好吃，我还要多来点！",
-              "肯定句表「更多」→ plus 读 [plys]"
+              "肯定句末表「更多」→ plus 稳定读 [plys]"
             ],
             [
-              "{k:En plus}, la réunion a été reportée à lundi.",
-              "此外，会议推迟到了星期一。",
-              "en plus 表「此外」→ plus 读 [plys]"
+              "Quatre {k:plus} deux font six ; {k:en plus}, le calcul est simple.",
+              "四加二等于六；此外，这个计算很简单。",
+              "算术加号与 en plus 均稳定读 [plys]"
+            ],
+            [
+              "Il a {k:plus} de temps libre et il lit {k:plus} que son frère.",
+              "他空闲时间更多，读的书也比他哥哥多。",
+              "plus de + 名词与动词后 plus que 存在 [plys] 与 [ply] 两读（读到能认）"
             ]
           ]
         },
@@ -21146,23 +21258,23 @@
           "id": "nn-ne-expletif-subj",
           "tier": "advanced",
           "group": "书面语特殊的 ne",
-          "h": "虚拟式从句中的赘词 ne（可选书面用法，三类触发器）",
-          "text": "书面语的虚拟式从句里常出现不表否定的赘词 {k:ne}（ne explétif），它属于可选书面用法，在日常法语中省略完全正确；若从句要表达真否定，仍须加 pas。按主句极性分清三类触发器：一、表担心的 craindre que、avoir peur que、redouter que 仅在肯定主句时带赘词 ne（否定主句如 je ne crains pas que 一般不加）；二、连词 avant que、à moins que、de peur que、de crainte que 不依赖主句极性，书面常带赘词 ne；三、阻止或怀疑动词 empêcher que、éviter que，以及否定/疑问形式的 ne pas douter que、ne pas nier que 后也可见赘词 ne（对齐「虚拟式」与「虚拟式还是直陈式」）。",
+          "h": "虚拟式从句中的赘词 ne（可选书面用法，三类触发器与主句极性）",
+          "text": "书面语的虚拟式从句里常出现不表否定的赘词 {k:ne}（ne explétif），它属于可选书面用法（读到能认），写与省皆成立，不能单独判错；若从句要表达真否定，仍须加 pas。按主句极性分清三类触发器：一、表担心的 craindre que、avoir peur que、redouter que 在肯定主句时可带赘词 ne，主句为否定时（如 je ne crains pas que ce projet soit retardé）一般不加赘词 ne，但从句仍由语义触发虚拟式（赘词与语式触发相互独立）；二、连词 avant que、à moins que、de peur que、de crainte que 书面常带赘词 ne；三、阻止动词 empêcher que、éviter que，以及否定/疑问怀疑动词 ne pas douter que、ne pas nier que 后也可见赘词 ne（主讲见「虚拟式还是直陈式」，协同「虚拟式」「时间先时」与 A1「否定句」引桥）。",
           "formula": [
-            "肯定主句：craindre / avoir peur / redouter {k:que} + ({k:ne}) + 虚拟式（可选）",
-            "连词：{k:avant que} / {k:à moins que} / {k:de peur que} + ({k:ne}) + 虚拟式（可选）",
-            "真否定必须加 pas：Je crains qu'il {k:ne} vienne {k:pas}（我怕他不来）"
+            "肯定主句：craindre / avoir peur / redouter {k:que} + ({k:ne}) + 虚拟式（否定主句一般不加 ne，仍用虚拟式）",
+            "连词与阻止/否定怀疑：{k:avant que} / {k:à moins que} / empêcher / éviter / {k:ne pas douter que} + ({k:ne}) + 虚拟式",
+            "真否定须加 pas：Je crains qu'il {k:ne} vienne {k:pas}（我怕他不来）"
           ],
           "ex": [
             [
               "Je crains qu'il {k:ne} {v:soit} trop tard.",
               "我怕已经太晚了。",
-              "肯定主句 craindre que + 赘词 ne（无否定意义）"
+              "肯定主句 craindre que + 可选赘词 ne（无否定意义）"
             ],
             [
               "Le projet sera lancé, {k:à moins que} le conseil {k:ne} {v:prenne} une décision contraire.",
               "该项目将会启动，除非委员会作出相反的决定。",
-              "à moins que + 赘词 ne + 虚拟式"
+              "à moins que + 可选赘词 ne + 虚拟式"
             ],
             [
               "Signons cet accord {k:avant que} les conditions ({k:ne}) {v:changent}.",
@@ -21170,9 +21282,19 @@
               "赘词 ne 可选，写成 ne changent 或 changent 均正确"
             ],
             [
-              "Je crains qu'il {k:ne} {v:vienne} {k:pas} ce soir.",
-              "我怕他今晚不来了。",
-              "表达真正否定必须加 pas"
+              "La direction évite que cette fuite {k:ne} {v:compromette} les négociations.",
+              "管理层设法避免这次泄露危及谈判。",
+              "阻止/避免类动词 éviter que / empêcher que 书面可带可选赘词 ne"
+            ],
+            [
+              "Je ne doute pas que ce candidat {k:ne} {v:réussisse} à convaincre le jury.",
+              "我毫不怀疑这位候选人能说服评审团。",
+              "否定怀疑 ne pas douter que 书面偶见可选赘词 ne + 虚拟式（读到能认）"
+            ],
+            [
+              "Je ne crains pas que ce projet {v:soit} retardé, et je crains qu'il {k:ne} {v:vienne} {k:pas} ce soir.",
+              "我不怕项目延期，却怕他今晚不来。",
+              "否定主句一般不加赘词 ne 仍用虚拟式；真否定从句须加 pas"
             ]
           ]
         },
@@ -21180,11 +21302,12 @@
           "id": "nn-ne-alone",
           "tier": "advanced",
           "group": "书面语特殊的 ne",
-          "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定",
-          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可以只用 {k:ne}、省去 pas 而仍表示否定（例如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式也是高频正式委婉否定（「实在无法……」，固定不加 pas）；{k:ne savoir que} + 不定式见细节层。一般动词（如 comprendre、vouloir）不可照搬省去 pas。",
+          "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定与禁用边界",
+          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可只用 {k:ne}、省去 pas 而仍表示否定（加 pas 同样正确；详见「现在分词」书面省 pas 协同），如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure；savoir 接间接问句（Je ne sais s'il reviendra）在书面亦可见省 pas（读到能认）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式为高频正式委婉能力否定，意为「无法 / 不能」（= je ne pourrais pas），区别于「不知道」。注意禁用边界：savoir 接具体名词宾语（je ne sais pas cette adresse）以及一般动词（如 comprendre、vouloir）不可省略 pas。",
           "formula": [
-            "{k:ne} + cesser de / savoir / pouvoir / oser + 不定式（书面，可省 pas）",
-            "{k:je ne saurais} / {k:ils ne sauraient} + 不定式（委婉正式「无法……」，不加 pas）"
+            "书面省 pas（读到能认）：{k:ne} + cesser de / savoir / pouvoir / oser + 不定式；savoir + 间接问句",
+            "能力否定：{k:je ne saurais} / {k:ils ne sauraient} + 不定式（= 无法……，区别于不知道）",
+            "阻断（须加 pas）：savoir + 具体名词宾语 · 一般动词（comprendre / vouloir 等）"
           ],
           "ex": [
             [
@@ -21199,13 +21322,23 @@
             ],
             [
               "Je {k:ne} saurais vous dire à quelle heure il arrivera.",
-              "我实在说不准他几点到。",
-              "je ne saurais + 不定式，正式委婉否定，不加 pas"
+              "我实在无法告诉您他几点到。",
+              "je ne saurais + 不定式，正式委婉能力否定（= 无法）"
             ],
             [
               "Sans l'accord écrit des propriétaires, l'agence {k:ne} peut conclure la vente.",
               "没有房主的书面同意，中介机构无法成交这笔买卖。",
               "pouvoir + 不定式在书面语可省 pas"
+            ],
+            [
+              "Je {k:ne} sais s'il reviendra cet automne.",
+              "我不知道他今年秋天是否会回来。",
+              "savoir 接间接问句在正式书面偶见省 pas（读到能认）"
+            ],
+            [
+              "Désolé, je {k:ne} sais {k:pas} cette adresse par cœur.",
+              "抱歉，我记不住这个地址。",
+              "savoir 后接具体名词宾语须保留 pas（不可省）"
             ]
           ]
         },
@@ -21213,10 +21346,11 @@
           "id": "nn-pas-que",
           "tier": "advanced",
           "group": "语气补充",
-          "h": "ne … pas que（不只、不仅仅）与冠词保留",
-          "text": "在限制结构 ne … que（「只」）中加入 pas，构成 {k:ne} … {k:pas que}，意思是「不只、不仅仅」。它否定的是「仅仅」，并未把数量归零，因此后面的不定冠词和部分冠词与 ne … que 一样保持不变（关于 si 反驳否定问句、non plus 附和否定句，见 A1「否定句」细节层）。",
+          "h": "ne … pas que（不只、不仅仅）、冠词保留与 non seulement",
+          "text": "在限制结构 ne … que（「只」）中加入 pas，构成 {k:ne} … {k:pas que}，意思是「不只、不仅仅」（主讲，与 B1「ne … que 和 ni … ni」互链）。它否定的是「仅仅」，并未把数量归零，因此后面的不定冠词（un、une、des）和部分冠词（du、de la、de l'）保持原形不变，不改 de。在较正式的书面论述中，连接两项递进优势更推荐关联结构 {k:non seulement} … {k:mais aussi}（ne … pas que 在日常与通用书面同样合法）。",
           "formula": [
-            "{k:ne} + 动词 + {k:pas que} + 成分（= 不只……；不定/部分冠词不变）"
+            "{k:ne} + 动词 + {k:pas que} + 成分（= 不只……；不定/部分冠词不变）",
+            "正式书面关联（推荐）：{k:non seulement} A, {k:mais aussi} B"
           ],
           "ex": [
             [
@@ -21228,6 +21362,16 @@
               "Il {k:ne} boit {k:pas que} {p:du} thé, il aime aussi le café.",
               "他不只喝茶，也喜欢咖啡。",
               "pas que 后部分冠词 du 保持不变"
+            ],
+            [
+              "Les enfants {k:ne} mangent {k:pas que} {a:des} légumes ; ils adorent aussi les pâtes.",
+              "孩子们不只吃蔬菜，他们也很爱吃意大利面。",
+              "不定冠词复数 des 在 pas que 后不变 de"
+            ],
+            [
+              "Ce plan réduit {k:non seulement} les coûts, {k:mais} améliore {k:aussi} la sécurité.",
+              "这项计划不仅降低成本，还提升了安全性。",
+              "正式书面表达「不仅……而且……」更推荐 non seulement … mais aussi"
             ]
           ]
         },
@@ -21235,21 +21379,37 @@
           "id": "nn-ne-expletif-comp-bound",
           "tier": "detail",
           "group": "书面细节与固定搭配",
-          "h": "比较从句里的赘词 ne 与否定主句边界",
-          "text": "书面语中，当主句为肯定不等比较（plus … que、moins … que、meilleur … que、autre … que）时，从句动词前可加不表否定的可选赘词 {k:ne}（仍用直陈式）。若主句本身已是否定（如 Il n'est pas plus grand qu'il était），从句通常不再加赘词 ne。",
+          "h": "比较从句里的赘词 ne 与否定 / 等比边界（读到能认）",
+          "text": "书面语中，当主句为肯定不等比较（plus … que、moins … que、meilleur … que、autre … que）时，从句动词前可加不表否定的可选赘词 {k:ne}（仍用直陈式，省略同样正确，读到能认；主讲见「比较的细节」与「虚拟式还是直陈式」）。当主句本身已是否定（如 Ce parcours n'est pas plus difficile qu'on le disait）时，现代标准通常不加赘词 ne；等比比较（aussi … que、autant … que）从句中不加赘词 ne。",
           "formula": [
-            "肯定主句：plus / moins / autre … {k:que} + 主语 + ({k:ne}) + 直陈式动词（可选书面）"
+            "肯定不等比较：plus / moins / meilleur / autre … {k:que} + 主语 + ({k:ne}) + 直陈式（可选书面）",
+            "否定比较主句与等比比较（aussi / autant … que）：通常不加赘词 ne"
           ],
           "ex": [
             [
               "Le chantier s'est achevé plus rapidement que les habitants {k:ne} l'espéraient.",
               "这项工程比居民们期望的更快完工了。",
-              "肯定比较从句 + 可选赘词 ne + 直陈式"
+              "肯定比较从句 + 可选赘词 ne + 直陈式（读到能认）"
             ],
             [
               "La procédure a été moins longue que les candidats {k:ne} le craignaient.",
               "流程没有考生们担心的那么冗长。",
-              "moins … que 从句里的赘词 ne 不表否定"
+              "moins … que 从句里的赘词 ne 不表否定（读到能认）"
+            ],
+            [
+              "Le résultat final est autre que nous {k:ne} l'avions imaginé.",
+              "最终结果与我们原本想象的不一样。",
+              "autre que 肯定比较从句亦可带可选赘词 ne + 直陈式（读到能认）"
+            ],
+            [
+              "Ce parcours n'est pas plus difficile qu'on le disait au départ.",
+              "这条路线并不比一开始大家说的更难。",
+              "主句已是否定，比较从句通常不加赘词 ne（读到能认）"
+            ],
+            [
+              "Cette salle est aussi spacieuse que nous l'espérions.",
+              "这个大厅和我们期望的一样宽敞。",
+              "等比比较 aussi … que 从句不加赘词 ne（读到能认）"
             ]
           ]
         },
@@ -21257,32 +21417,81 @@
           "id": "nn-ne-alone-fixed",
           "tier": "detail",
           "group": "书面细节与固定搭配",
-          "h": "je ne puis、je ne sais que faire 与固定省 pas 套语",
-          "text": "书面的 {k:je ne puis}（pouvoir 雅语第一人称）固定单用 ne 不加 pas；若要加 pas，应换回日常形 je ne peux pas。{k:je ne sais que faire} 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）。此外，一批固定套语也保留了省 pas 的古旧写法，如 n'importe（不要紧 / 无论）、qu'à cela ne tienne（这有什么关系）、si je ne me trompe（如果我没记错）。",
+          "h": "je ne puis、je ne sais que faire、固定套语与时间式单用 ne（读到能认）",
+          "text": "书面的 {k:je ne puis}（pouvoir 雅语第一人称）固定单用 ne 不加 pas；若要加 pas，应换回日常形 je ne peux pas。{k:je ne sais que faire} 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）。一批固定套语保留了省 pas 的古旧写法，如 {k:n'importe}（不要紧 / 无论）、{k:qu'à cela ne tienne}（这有什么关系）、{k:si je ne me trompe}（如果我没记错，加 pas 亦合法）。此外，在 {k:il y a … que} / {k:depuis que} + 复合过去时的正式书面句里，也偶见单用 ne 省 pas 表示「多久没做某事」（读到能认）。",
           "formula": [
             "书面：{k:je ne puis} + 不定式 ↔ 标准：je {k:ne} peux {k:pas} + 不定式",
-            "书面：{k:je ne sais que} + 不定式 ↔ 标准：je {k:ne} sais {k:pas quoi} + 不定式"
+            "书面：{k:je ne sais que} + 不定式 ↔ 标准：je {k:ne} sais {k:pas quoi} + 不定式",
+            "固定套语与时间式：{k:n'importe} · {k:qu'à cela ne tienne} · {k:si je ne me trompe} · {k:il y a … que} + {k:ne} + 复合过去时"
           ],
           "ex": [
             [
               "Je {k:ne} puis accepter une telle offre.",
               "我无法接受这样的提议。",
-              "雅语 je ne puis 不加 pas；加 pas 时改说 je ne peux pas"
+              "雅语 je ne puis 固定单用 ne 不加 pas（读到能认）"
             ],
             [
               "Si je {k:ne} me trompe, la séance commence à quinze heures.",
               "如果我没记错，会议十五点开始。",
-              "固定书面套语 si je ne me trompe，省略 pas"
+              "固定书面套语 si je ne me trompe，省略 pas（读到能认）"
             ],
             [
               "Vous préférez reporter la date ? Qu'à cela {k:ne} tienne !",
               "您想推迟日期？这没关系！",
-              "固定习语 qu'à cela ne tienne"
+              "固定习语 qu'à cela ne tienne（读到能认）"
             ],
             [
               "Je {k:ne} sais que faire.",
               "我不知道该怎么办。",
               "ne savoir que + 不定式，书面省 pas；加 pas 时改用 quoi（je ne sais pas quoi faire）"
+            ],
+            [
+              "Vous pouvez choisir {k:n'}importe quel créneau entre neuf heures et midi.",
+              "您可以在九点到十二点之间任选一个时段。",
+              "固定搭配 n'importe 保留单用 ne 省 pas（读到能认）"
+            ],
+            [
+              "Il y a bien cinq ans que je {k:ne} l'ai vu dans ce quartier.",
+              "我足足有五年没在这个街区见过他了。",
+              "il y a … que / depuis que + 复合过去时书面偶见单用 ne 省 pas（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "nn-literary-negators",
+          "tier": "detail",
+          "group": "书面细节与固定搭配",
+          "h": "书面高雅否定词（point / nullement / aucunement / jamais plus）与非否定义 jamais（读到能认）",
+          "text": "正式书面与文学文本中常见强否定词替代 pas（读到能认）：{k:ne} … {k:point}（古雅强否定）、{k:ne} … {k:nullement} 与 {k:ne} … {k:aucunement}（丝毫不、绝非），以及书面连用 {k:ne} … {k:jamais plus}（与 plus jamais 同义）。这些词本身已构成否定，不与 pas 叠用，且极少省去 ne。另须辨认不带否定意义的 {k:jamais}：在肯定条件或比较语境中的 {k:si jamais}（万一）、{k:plus que jamais}（比以往任何时候都）、{k:à jamais}（长久地）里，jamais 不表否定，不加 ne / pas。",
+          "formula": [
+            "书面强否定：{k:ne} + 动词 + {k:point} / {k:nullement} / {k:aucunement} / {k:jamais plus}（不加 pas）",
+            "非否定义 jamais：{k:si jamais}（万一）· {k:plus que jamais}（比以往都）· {k:à jamais}（长久地）"
+          ],
+          "ex": [
+            [
+              "Ce projet {k:ne} manque {k:point} d'ambition.",
+              "这项计划一点也不缺乏雄心。",
+              "ne … point 为书面/古雅否定，不加 pas（读到能认）"
+            ],
+            [
+              "Cette mesure {k:n'}affecte {k:nullement} les petites entreprises.",
+              "这项措施丝毫不影响小企业。",
+              "书面强否定副词 nullement，不与 pas 叠用（读到能认）"
+            ],
+            [
+              "L'auteure précise qu'elle {k:ne} remet {k:aucunement} en cause ces résultats.",
+              "女作者说明她丝毫不质疑这些结果。",
+              "书面强否定副词 aucunement 修饰动词，不加 pas（读到能认）"
+            ],
+            [
+              "Si {k:jamais} tu passes par Lyon, appelle-moi sans hésiter !",
+              "万一你路过里昂，别犹豫，给我打电话！",
+              "肯定条件语境中的 si jamais 意为「万一」，不表否定（读到能认）"
+            ],
+            [
+              "Après cette expérience, nous sommes {k:plus que jamais} déterminés à réussir.",
+              "经历此事之后，我们比以往任何时候都更有决心成功。",
+              "plus que jamais 中的 jamais 不带否定意义（读到能认）"
             ]
           ]
         }
@@ -21384,9 +21593,9 @@
       ],
       "pitfalls": [
         {
-          "wrong": "Je n'ai pas déjà fini mon rapport.",
-          "right": "Je {k:n'}ai {k:pas encore} fini mon rapport.",
-          "why": "按「还没有」把 déjà 留在否定句里。déjà 的否定要换成 pas encore（还没，打算做）或 jamais（从未）。",
+          "wrong": "— Tu as déjà fini ton rapport ? — Non, je n'ai pas déjà fini mon rapport, il me reste deux pages.",
+          "right": "— Tu as déjà fini ton rapport ? — Non, je {k:n'}ai {k:pas encore} fini mon rapport, il me reste deux pages.",
+          "why": "在回答「还没有写完」的语境里照搬了肯定词 déjà。常规否定 déjà 表「尚未完成」须换成 pas encore（或表「从未」用 jamais）。",
           "tag": "nn-correlatives"
         },
         {
@@ -21552,7 +21761,60 @@
         { "match": "Je crains qu'il ne vienne pas.", "g": "nn-ne-expletif-subj" },
         { "match": "Je ne prends pas de fromage ni de dessert.", "g": "nn-pas-de-ni-de" },
         { "match": "Il est dix heures : il n'a pas encore envoyé son dossier, mais il le finira avant midi.", "g": "nn-correlatives" },
-        { "match": "Je ne saurais vous dire à quelle heure il arrivera.", "g": "nn-ne-alone" }
+        { "match": "Je ne saurais vous dire à quelle heure il arrivera.", "g": "nn-ne-alone" },
+        { "match": "Tous les invités sont venus ? — Non, pas tous, deux collègues étaient en déplacement.", "g": "nn-correlatives" },
+        { "match": "Il a compris la moitié de la leçon, mais il n'a pas tout retenu.", "g": "nn-correlatives" },
+        { "match": "— Tu vas souvent à la piscine ? — Non, je n'y vais pas toujours : seulement quand j'ai le temps.", "g": "nn-correlatives" },
+        { "match": "Cette proposition ne me convainc pas le moins du monde.", "g": "nn-strengthen-weaken" },
+        { "match": "Dans ce village isolé, il n'y a guère de transports en commun le dimanche.", "g": "nn-strengthen-weaken" },
+        { "match": "Il est midi passé et le livreur n'est toujours pas arrivé !", "g": "nn-strengthen-weaken" },
+        { "match": "Vingt ans de travail acharné pour bâtir ce laboratoire : ce n'est pas rien !", "g": "nn-chain-position" },
+        { "match": "Elle a accepté cette mission délicate, non sans hésitation.", "g": "nn-chain-position" },
+        { "match": "Je ne prends pas guère de café après seize heures.", "g": "nn-strengthen-weaken" },
+        { "match": "Elle a tout vérifié, mais elle n'a pas trouvé aucun défaut sur la pièce.", "g": "nn-chain-position" },
+        { "match": "Dans cet arrêt, la cour n'a nulle part mentionné la demande déposée par l'association en mars.", "g": "nn-chain-position" },
+        { "match": "Pendant toute l'après-midi, nous ne sommes allés nulle part à cause de la pluie.", "g": "nn-chain-position" },
+        { "match": "Le contrat stipule que l'inscription n'entraîne aucuns frais supplémentaires.", "g": "nn-chain-position" },
+        { "match": "Il a traversé toute la région sans s'arrêter nulle part.", "g": "nn-sans-neg" },
+        { "match": "Ce projet n'aurait pas abouti sans l'aide précieuse que les bénévoles ont apportée.", "g": "nn-sans-neg" },
+        { "match": "Il a répondu sans une hésitation devant tout le jury.", "g": "nn-sans-neg" },
+        { "match": "Elle est sortie de la salle sans que personne s'en aperçoive.", "g": "nn-sans-neg" },
+        { "match": "Le directeur est parti sans ne rien expliquer aux journalistes.", "g": "nn-sans-neg" },
+        { "match": "Dans ce récit soutenu, « Cet écrivain a traversé l'époque sans qu'un seul incident ne vienne troubler sa retraite » emploie un « ne » explétif littéraire.", "g": "nn-sans-neg" },
+        { "match": "En réunion, ce responsable ne parle ni de son budget ni de ses délais.", "g": "nn-pas-de-ni-de" },
+        { "match": "Dans cette cantine, on ne sert pas de porc ni de fruits de mer.", "g": "nn-pas-de-ni-de" },
+        { "match": "Dans un dialogue familier, « Il y a plus de place » est courant ; dans un compte rendu, on écrit « Il n'y a plus de place ».", "g": "nn-register-ne" },
+        { "match": "Dans un essai soutenu contenant « guère », on écrit : « Cette hypothèse ne convainc guère les spécialistes. »", "g": "nn-register-ne" },
+        { "match": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "La direction évite que cette fuite d'informations ne compromette les négociations.", "g": "nn-ne-expletif-subj" },
+        { "match": "Je ne doute pas que ce candidat ne réussisse à convaincre le jury.", "g": "nn-ne-expletif-subj" },
+        { "match": "Je ne crains pas que ce projet soit retardé, car l'équipe est très expérimentée.", "g": "nn-ne-expletif-subj" },
+        { "match": "Dans un rapport officiel, pour écrire poliment « je ne peux pas affirmer qu'il a tort », on utilise : « Je ne saurais affirmer qu'il a tort. »", "g": "nn-ne-alone" },
+        { "match": "Dans sa correspondance, l'auteur écrit : « Je ne sais s'il reviendra cet automne. »", "g": "nn-ne-alone" },
+        { "match": "Désolé, je ne sais cette adresse par cœur.", "g": "nn-ne-alone" },
+        { "match": "Ce festival ne propose pas que des concerts : il organise aussi des ateliers gratuits.", "g": "nn-pas-que" },
+        { "match": "À la cantine, les enfants ne mangent pas que des légumes ; ils adorent aussi les pâtes.", "g": "nn-pas-que" },
+        { "match": "Ce métier ne demande pas que de la rigueur : il exige aussi de l'imagination.", "g": "nn-pas-que" },
+        { "match": "Il n'y a pas que de travail dans la vie, il faut aussi prendre du temps pour ses proches.", "g": "nn-pas-que" },
+        { "match": "Dans un rapport officiel, pour lier deux avantages, on préfère : « Ce plan réduit non seulement les coûts, mais améliore aussi la sécurité. »", "g": "nn-pas-que" },
+        { "match": "Le résultat final est autre que nous ne l'avions imaginé.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Ce film est meilleur que les critiques ne l'avaient annoncé.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Ce parcours n'est pas plus difficile qu'on le disait au départ.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Cette salle est aussi spacieuse que nous l'espérions.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Dans un texte soutenu, on rencontre « Je ne puis accéder à votre demande. »", "g": "nn-ne-alone-fixed" },
+        { "match": "Face à ce dilemme, je ne sais que faire.", "g": "nn-ne-alone-fixed" },
+        { "match": "Si je ne me trompe, la séance débute à quatorze heures.", "g": "nn-ne-alone-fixed" },
+        { "match": "Vous souhaitez avancer l'horaire ? Qu'à cela ne tienne !", "g": "nn-ne-alone-fixed" },
+        { "match": "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi.", "g": "nn-ne-alone-fixed" },
+        { "match": "Il y a bien cinq ans que je ne l'ai vu dans ce quartier.", "g": "nn-ne-alone-fixed" },
+        { "match": "Dans un essai littéraire, « Ce projet ne manque point d'ambition » exprime une négation soutenue.", "g": "nn-literary-negators" },
+        { "match": "Le rapport conclut que cette mesure n'affecte nullement les petites entreprises.", "g": "nn-literary-negators" },
+        { "match": "Dans cette préface, l'auteure précise qu'elle ne remet aucunement en cause les résultats initiaux.", "g": "nn-literary-negators" },
+        { "match": "Si jamais tu passes par Lyon, appelle-moi sans hésiter !", "g": "nn-literary-negators" },
+        { "match": "Après cette expérience, nous sommes plus que jamais déterminés à réussir.", "g": "nn-literary-negators" }
       ]
     },
     "causatif": {

@@ -1621,7 +1621,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系从句中虚拟式与直陈式选择边界", "status": "unchecked" }
       ],
-      "from": ["F-48"]
+      "from": ["F-48"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" }
+        ]
+      }
     }
   ]
 }

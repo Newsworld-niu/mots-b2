@@ -1,0 +1,683 @@
+{
+  "v": 1,
+  "point": "restriction",
+  "listers": [
+    { "model": "astra", "mode": "draft-author" },
+    { "model": "neon", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "A-01", "by": "astra", "text": "ne…que 焦点位置、复合时态代词与时间状语「直到……才」" },
+    { "id": "A-02", "by": "astra", "text": "ne…que 保留不定/部分冠词及复数前置形容词 de 通则" },
+    { "id": "A-03", "by": "astra", "text": "ni…ni 并列宾语/表语/不定式/双主语及不加 pas" },
+    { "id": "A-04", "by": "astra", "text": "ni…ni 省不定/部分冠词，保留定指/主有/指示词与动词介词" },
+    { "id": "A-05", "by": "astra", "text": "限定前置主语改用 seul(e)(s) 或 il n'y a que…qui" },
+    { "id": "A-06", "by": "astra", "text": "限定动词：ne faire que、n'avoir qu'à 与仅" },
+    { "id": "A-07", "by": "astra", "text": "sans…ni…、ne…plus que（只剩）与 ne…pas que（不只）" },
+    { "id": "A-08", "by": "astra", "text": "il n'y a que…qui 从句事实直陈式与评价虚拟式" },
+    { "id": "A-09", "by": "astra", "text": "正式书面不及物动词倒装用 ne…que 限定后置主语" },
+    { "id": "A-10", "by": "astra", "text": "Ni A ni B 主语累加复数、互斥单数与混合人称配合" },
+    { "id": "N-01", "by": "neon", "text": "ne…que 焦点移位、复合时态代词及与 seulement 辨义排斥" },
+    { "id": "N-02", "by": "neon", "text": "ne…que 冠词保留与复数前置形容词 de 通则例外" },
+    { "id": "N-03", "by": "neon", "text": "ni…ni 并列多项、双主语、双变位动词与不加 pas 边界" },
+    { "id": "N-04", "by": "neon", "text": "ni…ni 冠词省略、定指主有指示保留、动词支配介词与 pas de 互通" },
+    { "id": "N-05", "by": "neon", "text": "前置主语限制、seul 性数配合与 il n'y a que…qui 人称配合" },
+    { "id": "N-06", "by": "neon", "text": "ne faire que 持续义、带 de 近过去与 n'avoir qu'à" },
+    { "id": "N-07", "by": "neon", "text": "sans…ni… 与 plus/pas/jamais/rien + que" },
+    { "id": "N-08", "by": "neon", "text": "限制性关系从句直陈式推荐与虚拟式辨认" },
+    { "id": "N-09", "by": "neon", "text": "书面倒装 ne + 不及物动词 + que 限定后置主语（辨认）" },
+    { "id": "N-10", "by": "neon", "text": "Ni A ni B 累加复数、互斥单数、ni l'un 与混合人称" },
+    { "id": "O-01", "by": "opus", "text": "ne…que 限制焦点与冠词保留" },
+    { "id": "O-02", "by": "opus", "text": "前置主语替代、人称配合与 seul 前后置义差（辨认）" },
+    { "id": "O-03", "by": "opus", "text": "ni…ni 冠词及动词介词保留、pas 后单 ni（辨认）" },
+    { "id": "O-04", "by": "opus", "text": "书面双变位动词 ne V1 ni ne V2 归书面辨认" },
+    { "id": "O-05", "by": "opus", "text": "ne…plus que、n'avoir qu'à、rien que 与近过去" },
+    { "id": "O-06", "by": "opus", "text": "并列排除主语复数推荐、倒装单复浮动与关系从句两语式辨认" }
+  ],
+  "items": [
+    {
+      "id": "rest-ne-que-focus-compound",
+      "rule": "rest-ne-que-pos",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "ne … que（= seulement）中 ne 置于动词或代词+助动词前，que 紧贴被限定成分前（复合时态在过去分词后，限定时间表「直到……才」），不与 seulement 叠用",
+      "cue": "que（元音前 qu'）紧贴在被限定的那个成分",
+      "examples": [
+        "Ce magasin n'ouvre que le matin.",
+        "Pendant notre séjour, nous n'avons visité que deux musées.",
+        "Je ne lui ai parlé que deux minutes.",
+        "Nous ne partirons qu'en juillet.",
+        "Cette ligne ne dessert que le centre-ville le dimanche."
+      ],
+      "drills": [
+        { "s": "Cette ligne de bus est directe : elle ne dessert que le centre-ville le dimanche." },
+        { "s": "Je l'ai vue brièvement : je ne lui ai parlé que deux minutes." },
+        { "s": "Le colis a été expédié tard : il n'arrivera qu'en fin de semaine." },
+        { "s": "Cette boutique n'ouvre seulement le week-end." }
+      ],
+      "from": ["A-01", "N-01", "O-01"],
+      "cross": {
+        "topic": "ne-que-restriction-bridge",
+        "owner": { "point": "restriction", "rule": "rest-ne-que-pos" },
+        "peers": [{ "point": "negation", "rule": "neg-que-ni-bridge" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "La locution restrictive ne … que et sa focalisation", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ne-que-no-seulement-blocker",
+      "rule": "rest-ne-que-pos",
+      "kind": "blocker",
+      "strength": "must",
+      "claim": "同一分句中 ne … que 与副词 seulement 互相排斥，不能叠用成 ne + 动词 + seulement",
+      "cue": "两者不能在同一分句叠用",
+      "examples": [
+        "Ce magasin n'ouvre que le matin."
+      ],
+      "drills": [
+        { "s": "Cette boutique n'ouvre seulement le week-end." },
+        { "s": "Il a seulement deux semaines de congé cette année." }
+      ],
+      "from": ["N-01"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Pléonasme à éviter : ne … que et seulement", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ne-que-keeps-article",
+      "rule": "rest-ne-que-article",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "ne … que 表示肯定限定而非否定，后面的不定冠词（un / une / des）和部分冠词（du / de la / de l'）保持原形不变",
+      "cue": "部分冠词（du、de la、de l'）保持原形",
+      "examples": [
+        "Il ne boit que du thé le matin.",
+        "Dans cette librairie, on ne vend que des ouvrages d'occasion.",
+        "Après sa séance de sport, Nadia ne boit que de l'eau fraîche.",
+        "Elle n'a demandé qu'une journée de congé."
+      ],
+      "drills": [
+        { "s": "Il ne reste que du pain et un peu de fromage." },
+        { "s": "Pour ce projet, elle n'a demandé qu'une journée de congé." },
+        { "s": "Dans cette librairie, on ne vend que des ouvrages d'occasion." }
+      ],
+      "from": ["A-02", "N-02", "O-01"],
+      "cross": {
+        "topic": "ne-que-keeps-article",
+        "owner": { "point": "restriction", "rule": "rest-ne-que-article" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-neg-keep" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Maintien de l'article indéfini et partitif après ne … que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ne-que-de-error",
+      "rule": "rest-ne-que-article",
+      "kind": "error",
+      "strength": "must",
+      "claim": "不能把 ne … que 误当成否定句而把部分冠词或不定冠词改成 de",
+      "cue": "把 ne … que 当成否定句，按「否定变 de」改了冠词",
+      "wrong": [
+        "Il ne boit que de thé."
+      ],
+      "examples": [
+        "Il ne boit que du thé le matin."
+      ],
+      "drills": [
+        { "s": "Dans le réfrigérateur, il n'y a que de lait et deux œufs." }
+      ],
+      "from": ["A-02", "N-02", "O-01"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Déterminant après ne … que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ne-que-prenominal-adj-de",
+      "rule": "rest-ne-que-article",
+      "kind": "exception",
+      "strength": "must",
+      "claim": "ne … que 后遇「前置形容词 + 复数名词」（如 de bonnes farines）按标准书面复数前置形容词通则改用 de（与否定无关）",
+      "cue": "若名词组是「前置形容词 + 复数名词」",
+      "examples": [
+        "Ce boulanger ne sélectionne que de bonnes farines locales."
+      ],
+      "drills": [
+        { "s": "Ce boulanger ne sélectionne que de bonnes farines locales." },
+        { "s": "Dans ce verger biologique, on ne récolte que de gros fruits mûrs au soleil." }
+      ],
+      "from": ["A-02", "N-02"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "De devant adjectif antéposé pluriel même après ne … que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-coord-basic",
+      "rule": "rest-ni-ni-basic",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "ni … ni 并列否定两项及以上宾语、表语、不定式、介词组或双主语（动词前留 ne），常规不加 pas",
+      "cue": "用来同时否定两个或多个并列成分",
+      "examples": [
+        "Ce candidat ne veut ni déménager ni travailler le week-end.",
+        "Cet appartement n'est ni trop grand ni trop cher.",
+        "Ni mon père ni ma mère ne parlent anglais.",
+        "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille."
+      ],
+      "drills": [
+        { "s": "Ce candidat ne veut ni déménager ni travailler le week-end." },
+        { "s": "Ni mon père ni ma mère ne parlent anglais." },
+        { "s": "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille." },
+        { "s": "Pendant la tempête, ce navire ne peut ni avancer ni reculer." }
+      ],
+      "from": ["A-03", "N-03"],
+      "cross": {
+        "topic": "ni-ni-double-negation-bridge",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-basic" },
+        "peers": [{ "point": "negation", "rule": "neg-que-ni-bridge" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "La coordination négative ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-pas-error",
+      "rule": "rest-ni-ni-basic",
+      "kind": "error",
+      "strength": "must",
+      "claim": "使用 ni … ni 并列否定时不能在动词后叠加 pas",
+      "cue": "在 ni … ni 里又保留了 pas",
+      "wrong": [
+        "Je n'aime pas ni le jazz ni le rap."
+      ],
+      "examples": [
+        "Cet appartement n'est ni trop grand ni trop cher."
+      ],
+      "drills": [
+        { "s": "À Paris, mon cousin ne possède pas ni voiture ni vélo." }
+      ],
+      "from": ["A-03", "N-03"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Absence de pas dans ne … ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-two-verbs-and-single-ni",
+      "rule": "rest-ni-ni-basic",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "正式书面并列两个变位动词写作 ne V1 ni ne V2；ne … pas 后以单个 ni 续接第二项（pas A ni B）亦合法（读到能认）",
+      "cue": "正式书面语并列否定两个变位动词写作",
+      "examples": [
+        "Depuis sa fièvre, le malade ne boit ni ne mange.",
+        "Le témoin n'a pas reconnu l'homme ni sa voiture."
+      ],
+      "drills": [
+        { "s": "Depuis sa fièvre, le malade ne boit ni ne mange." },
+        { "s": "Dans cette affaire, le témoin n'a pas reconnu l'homme ni sa voiture." }
+      ],
+      "from": ["N-03", "O-03", "O-04"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Coordination de deux verbes conjugués (ne … ni ne) et pas … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-omit-indef-partitif",
+      "rule": "rest-ni-ni-article",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "ni … ni 后省去原来的不定冠词和部分冠词且不改为 de（直接接裸名词）",
+      "cue": "部分冠词（du、de la、de l'）直接省去",
+      "examples": [
+        "Ce gâteau ne contient ni farine ni œufs."
+      ],
+      "drills": [
+        { "s": "Ce gâteau ne contient ni farine ni œufs." },
+        { "s": "Je prends mon café nature : je ne mets ni sucre ni lait." }
+      ],
+      "from": ["A-04", "N-04", "O-03"],
+      "cross": {
+        "topic": "ni-ni-article",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-article" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Effacement de l'article indéfini et partitif après ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-article-error",
+      "rule": "rest-ni-ni-article",
+      "kind": "error",
+      "strength": "must",
+      "claim": "直接宾语在 ni … ni 后不能保留部分冠词或不定冠词",
+      "cue": "在 ni 后保留了部分冠词",
+      "wrong": [
+        "Il ne mange ni de la viande ni du poisson."
+      ],
+      "examples": [
+        "Ce gâteau ne contient ni farine ni œufs."
+      ],
+      "drills": [
+        { "s": "Ce marché ne propose ni des fruits ni légumes bio." }
+      ],
+      "from": ["A-04", "N-04"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Omission de l'article partitif après ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-keep-def-poss-dem-prep",
+      "rule": "rest-ni-ni-article",
+      "kind": "exception",
+      "strength": "must",
+      "claim": "ni … ni 后定冠词、主有词、指示词以及动词支配介词 de / à（parler de、se souvenir de、téléphoner à）照常保留",
+      "cue": "主有词（mon、sa、son）、指示词（ce、cet）须照常保留",
+      "examples": [
+        "Mes voisins ne supportent ni le froid ni la pluie.",
+        "Cet étudiant n'a consulté ni ce manuel ni cet article.",
+        "Je ne reconnais ni sa voix ni son écriture.",
+        "Il ne parle ni de son travail ni de sa famille.",
+        "Il ne téléphone ni à son frère ni à sa sœur."
+      ],
+      "drills": [
+        { "s": "Mes voisins ne supportent ni le froid ni la pluie." },
+        { "s": "Cet étudiant n'a consulté ni ce manuel ni cet article." },
+        { "s": "Je ne reconnais ni sa voix ni son écriture." },
+        { "s": "Depuis son départ, il ne téléphone ni à son frère ni à sa sœur." },
+        { "s": "Après cette dispute, elle ne se souvient ni de cette date ni de ce lieu." },
+        { "s": "Ce stagiaire ne parle ni son projet ni ses résultats pendant la réunion." }
+      ],
+      "from": ["A-04", "N-04", "O-03"],
+      "cross": {
+        "topic": "ni-ni-definite-keep",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-article" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-ni-definite-keep" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Maintien des déterminants définis et prépositions régies après ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-ni-pas-de-equiv",
+      "rule": "rest-ni-ni-article",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "作宾语时 ni X ni Y 与 pas de X ni de Y 语义等价，可按语体互换（读到能认）",
+      "cue": "pas de X ni de Y 语义等价",
+      "examples": [
+        "Ce restaurant ne sert pas de viande ni de poisson."
+      ],
+      "drills": [
+        { "s": "« Ce restaurant ne sert pas de viande ni de poisson » équivaut à « Ce restaurant ne sert ni viande ni poisson »." }
+      ],
+      "from": ["N-04"],
+      "cross": {
+        "topic": "pas-de-ni-de-vs-ni-ni",
+        "owner": { "point": "negation-nuances", "rule": "nn-pas-de-ni-de" },
+        "peers": [{ "point": "restriction", "rule": "rest-ni-ni-article" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Équivalence pas de X ni de Y et ni X ni Y", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-subject-seul-agree",
+      "rule": "rest-subject-seul",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "限定动词前主语可用前置 seul(e)(s) 并随主语做性数配合",
+      "cue": "把随主语性数配合的 seul(e)(s) 放在主语名词前",
+      "examples": [
+        "Seule la directrice peut signer ce document.",
+        "Seuls les membres du club ont accès à la piscine."
+      ],
+      "drills": [
+        { "s": "Seule la directrice peut signer ce type de document." },
+        { "s": "Seuls les membres du club ont accès à la piscine." }
+      ],
+      "from": ["A-05", "N-05", "O-02"],
+      "cross": {
+        "topic": "seul-focus-emphasis",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-other-focus" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Restriction sur le sujet : seul(e)(s) antéposé", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-subject-il-ny-a-que-person",
+      "rule": "rest-subject-seul",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "用 il n'y a que + 主语 + qui 限定主语，先行词为重读代词（moi / toi / nous / vous）时从句动词配合该人称和数",
+      "cue": "用焦点句 il n'y a que + 主语 + qui + 动词",
+      "examples": [
+        "Dans cette équipe, il n'y a que Samira qui parle japonais.",
+        "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre."
+      ],
+      "drills": [
+        { "s": "Il n'y a que toi qui me comprends." },
+        { "s": "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre." },
+        { "s": "Dans notre service, il n'y a que nous qui avons accès aux archives anciennes." }
+      ],
+      "from": ["A-05", "N-05", "O-02"],
+      "cross": {
+        "topic": "il-ny-a-que-qui-focus",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-other-focus" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Accord du verbe après il n'y a que + pronom tonique + qui", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-subject-ne-que-blocker-error",
+      "rule": "rest-subject-seul",
+      "kind": "error",
+      "strength": "must",
+      "claim": "常规语序下不能把 ne … que 拆开限定放在动词前的主语（如 Que Julien ne travaille）",
+      "cue": "ne … que 不能用来限定位于动词前面的主语",
+      "wrong": [
+        "Parmi mes amis, que Julien ne travaille le dimanche.",
+        "Que Julien ne travaille le dimanche"
+      ],
+      "examples": [
+        "Seule la directrice peut signer ce document."
+      ],
+      "drills": [
+        { "s": "Parmi tous mes amis, que Julien ne travaille le dimanche." }
+      ],
+      "from": ["A-05", "N-05", "O-02"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Impossibilité de ne … que devant le sujet antéposé", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-subject-seul-postposed-meaning",
+      "rule": "rest-subject-seul",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "seul 置于名词后（如 une femme seule）意为「独自一人、孤单」，区别于前置表限定（读到能认）",
+      "cue": "名词后的 seule 如 une femme seule 表「独自一人、孤单」",
+      "examples": [
+        "C'est une femme seule qui aime le silence."
+      ],
+      "drills": [
+        { "s": "Elle préfère vivre tranquille : c'est une femme seule qui aime le silence." }
+      ],
+      "from": ["O-02"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Sens de seul antéposé vs postposé au nom", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-verb-ne-faire-que-avoir-qua",
+      "rule": "rest-ne-faire-que",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "限定动词动作持续用 ne faire que + 不定式；表「只需要」用 n'avoir qu'à + 不定式；句中无 ne 用 seulement / uniquement",
+      "cue": "表示「只是一个劲儿地做某事、不停地……」用 ne faire que + 不定式",
+      "examples": [
+        "Il ne fait que se plaindre depuis ce matin.",
+        "Pendant la réunion, le directeur n'a fait que répéter les mêmes chiffres.",
+        "Si tu hésites encore, tu n'as qu'à demander conseil à ton tuteur.",
+        "Ce tarif réduit s'applique uniquement aux étudiants."
+      ],
+      "drills": [
+        { "s": "Pendant toute la réunion, le directeur n'a fait que répéter les mêmes chiffres." },
+        { "s": "Si tu hésites encore, tu n'as qu'à demander conseil à ton tuteur." },
+        { "s": "Pour réserver une place, vous n'avez qu'à remplir ce formulaire en ligne." },
+        { "s": "Si tu as besoin d'aide, tu n'as que téléphoner au secrétariat." },
+        { "s": "Ce billet donne accès seulement aux expositions permanentes." }
+      ],
+      "from": ["A-06", "N-06", "O-05"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Ne faire que + infinitif et n'avoir qu'à + infinitif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-verb-ne-faire-que-de-recent",
+      "rule": "rest-ne-faire-que",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "书面语带 de 的 ne faire que de + 不定式表示近过去「刚刚……」（= venir de），区别于不带 de 的「不停地……」（读到能认）",
+      "cue": "ne faire que de + 不定式表示近过去「刚刚……」",
+      "examples": [
+        "Attends une seconde, ce train ne fait que d'arriver en gare."
+      ],
+      "drills": [
+        { "s": "Attends une seconde, ce train ne fait que d'arriver en gare." }
+      ],
+      "from": ["N-06", "O-05"],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "Distinction ne faire que + inf. vs ne faire que de + inf.", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-sans-ni-and-plus-que",
+      "rule": "rest-sans-ni-and-combos",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "sans A ni B 并列否定零冠词不加 ne/pas；ne … plus que 表示「只剩……」（不与 seulement 叠用，区别于数字界线 plus de）",
+      "cue": "ne … plus que 表示「不再多于、只剩……」",
+      "examples": [
+        "Il est parti sans dire au revoir ni merci.",
+        "Il ne reste plus que deux places pour le concert."
+      ],
+      "drills": [
+        { "s": "Il a travaillé toute la nuit sans bruit ni lumière pour ne réveiller personne." },
+        { "s": "Après la vente de ce matin, il ne reste plus que trois exemplaires en stock." },
+        { "s": "Dépêche-toi, il ne reste plus que cinq minutes avant la fermeture des portes !" },
+        { "s": "Dans ce texte officiel, il ne reste plus seulement deux semaines avant la clôture." }
+      ],
+      "from": ["A-07", "N-07", "O-05"],
+      "cross": {
+        "topic": "ne-plus-que-restrictive",
+        "owner": { "point": "restriction", "rule": "rest-sans-ni-and-combos" },
+        "peers": [{ "point": "comparatif", "rule": "comp-plus-de-num" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Sans … ni … et restriction temporelle/quantitative ne … plus que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-combos-pas-que-link",
+      "rule": "rest-sans-ni-and-combos",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "ne … pas que 表示「不只、不仅仅」，不定冠词与部分冠词保持不变（与 negation-nuances 互链）",
+      "cue": "ne … pas que 表示「不只、不仅仅」",
+      "examples": [
+        "Il ne boit pas que du café, il apprécie aussi le thé."
+      ],
+      "drills": [
+        { "s": "Ce magasin ne vend pas que des livres : on y trouve aussi des disques vinyles." },
+        { "s": "Dans ce restaurant, on ne sert pas que de salades : il y a aussi des plats chauds." }
+      ],
+      "from": ["A-07", "N-07"],
+      "cross": {
+        "topic": "ne-pas-que-not-only",
+        "owner": { "point": "negation-nuances", "rule": "nn-pas-que" },
+        "peers": [{ "point": "restriction", "rule": "rest-sans-ni-and-combos" }]
+      },
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Emploi de ne … pas que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-combos-rien-que-jamais-que",
+      "rule": "rest-sans-ni-and-combos",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "句首无动词短语 rien que（光是、仅仅）与 ne … jamais que（向来只）表达限制强化，读到能认",
+      "cue": "短语 rien que（「光是、仅仅」）与 ne … jamais que",
+      "examples": [
+        "Rien que le billet d'avion coûte déjà la moitié de notre budget.",
+        "Cet artisan n'a jamais travaillé que le bois massif."
+      ],
+      "drills": [
+        { "s": "Rien que le billet d'avion coûte déjà la moitié de notre budget." },
+        { "s": "Dans sa longue carrière, cet artisan n'a jamais travaillé que le bois massif." }
+      ],
+      "from": ["N-07", "O-05"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Locutions restrictives rien que et ne … jamais que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-il-ny-a-que-mood-indicative",
+      "rule": "rest-il-ny-a-que-mood",
+      "kind": "condition",
+      "strength": "preferred",
+      "claim": "il n'y a que … qui 客观陈述既成事实时日常更推荐直陈式（虚拟式亦合法，不可互判错）",
+      "cue": "客观陈述既成事实时日常更推荐直陈式",
+      "examples": [
+        "Il n'y a que toi qui me comprends.",
+        "Parmi les candidats, il n'y a que Léa qui connaît bien ce logiciel."
+      ],
+      "drills": [
+        { "s": "Parmi les candidats, il n'y a que Léa qui connaît bien ce logiciel : elle l'utilise chaque jour." },
+        { "s": "Dans ce village, il n'y a que la pharmacie qui est ouverte le dimanche." }
+      ],
+      "from": ["A-08", "N-08", "O-06"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [{ "point": "relatifs", "rule": "rel-mood-boundary" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Mode dans la relative restrictive après il n'y a que … qui", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-il-ny-a-que-mood-subjunctive",
+      "rule": "rest-il-ny-a-que-mood",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "il n'y a que … qui 强调主观排他评价或书面抒情时可用虚拟式，直陈式与虚拟式均合法（读到能认）",
+      "cue": "强调主观排他评价或书面抒情时可用虚拟式",
+      "examples": [
+        "Il n'y a que toi qui puisses m'aider dans cette affaire."
+      ],
+      "drills": [
+        { "s": "Dans un registre soutenu, pour souligner l'exclusivité : « Il n'y a que cette méthode qui puisse garantir la fiabilité. »" },
+        { "s": "Il n'y a que ce technicien qui sache réparer cet ancien modèle." }
+      ],
+      "from": ["A-08", "N-08", "O-06"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Subjonctif ou indicatif après il n'y a que … qui", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-inv-subject-literary",
+      "rule": "rest-inv-subject-que",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "正式书面语中 rester / subsister / venir / manquer / demeurer 等不及物动词主谓倒装可用 ne … que 限定后置主语（单复数书面有浮动，读到能认）",
+      "cue": "作主谓倒装、把主语移到动词后面时",
+      "examples": [
+        "Ne restent que quelques places pour la représentation de samedi.",
+        "Après l'incendie, ne subsistent que des ruines.",
+        "À cette réunion tardive, ne vinrent que deux représentants du comité.",
+        "Pour compléter ce dossier, ne manque qu'une signature du directeur."
+      ],
+      "drills": [
+        { "s": "Dans ce communiqué, on lit : « Ne restent que trois places pour la conférence de vendredi. »" },
+        { "s": "Après la tempête, ne subsiste que le mur nord de l'ancien moulin." },
+        { "s": "À cette réunion tardive, ne vinrent que deux représentants du comité." },
+        { "s": "Pour compléter ce dossier, ne manque qu'une signature du directeur." },
+        { "s": "De tout ce bâtiment historique, ne demeurent que deux colonnes de pierre." }
+      ],
+      "from": ["A-09", "N-09", "O-06"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Inversion du sujet postposé avec ne … que (rester, subsister, venir)", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-subject-cumulative-plural",
+      "rule": "rest-ni-subject-agree",
+      "kind": "condition",
+      "strength": "preferred",
+      "claim": "Ni A ni B 作主语表示并列累加排除时，现代法语更推荐用复数动词（单数亦见于书面，不判错）",
+      "cue": "表示两者并列累加排除时，现代法语更推荐用复数",
+      "examples": [
+        "Ni Paul ni Marie ne viendront demain."
+      ],
+      "drills": [
+        { "s": "Ni Claire ni Julien ne souhaitent déménager cette année." }
+      ],
+      "from": ["A-10", "N-10", "O-06"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Accord du verbe avec sujets coordonnés par ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "rest-ni-subject-exclusive-and-mixed",
+      "rule": "rest-ni-subject-agree",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "两项语义互斥时可用单数动词；ni l'un ni l'autre 单复数皆合法；混合人称主语按 1 > 2 > 3 取复数动词（读到能认）",
+      "cue": "ni l'un ni l'autre 作主语时单复数均可",
+      "examples": [
+        "Ni l'un ni l'autre ne sera élu président.",
+        "Ni l'un ni l'autre ne sont parvenus à résoudre cette énigme.",
+        "Ni toi ni moi ne savons où le dossier a été rangé.",
+        "Ni toi ni ton frère ne pourrez entrer sans badge d'accès."
+      ],
+      "drills": [
+        { "s": "Dans cette élection à un seul siège, ni l'un ni l'autre ne sera élu président." },
+        { "s": "Ni l'un ni l'autre ne sont parvenus à résoudre cette énigme." },
+        { "s": "Ni toi ni moi ne savons où le dossier a été rangé." },
+        { "s": "Ni toi ni ton frère ne pourrez entrer sans badge d'accès." }
+      ],
+      "from": ["A-10", "N-10"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Accord avec ni l'un ni l'autre et personnes coordonnées", "status": "unchecked" }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-REST-01",
+      "topic": "书面双变位动词并列（ne V1 ni ne V2）与 pas 后单 ni 的强度分层",
+      "positions": {
+        "astra": "ni…ni 基本并列归核心层，书面少见结构按语体区分",
+        "neon": "倾向将双变位动词并列（ne boit ni ne mange）纳入主动掌握",
+        "opus": "双变位动词并列与 pas 后单 ni（n'a pas reconnu l'homme ni sa voiture）在当代多属书面辨认（recognize），常用宾语/主语/不定式并列为 must"
+      },
+      "ruling": "常用宾语、表语、不定式、介词组与双主语并列定为 must；双变位动词并列（ne boit ni ne mange）与 pas 后单 ni 定为 recognize",
+      "reason": "区分 B1 主动高频产出与偏书面结构，避免在常规练习中苛求书面并列式或误判 pas A ni B 为错",
+      "items": ["rest-ni-ni-coord-basic", "rest-ni-ni-two-verbs-and-single-ni"],
+      "candidates": ["A-03", "N-03", "O-03", "O-04"]
+    },
+    {
+      "id": "D-REST-02",
+      "topic": "Ni A ni B 主语单复数浮动与 restriction:cigty8 接受集补全",
+      "positions": {
+        "astra": "分清累加复数、互斥单数、ni l'un ni l'autre 浮动与混合人称",
+        "neon": "累加排除复数为 preferred，互斥单数、ni l'un ni l'autre 浮动与混合人称为 recognize",
+        "opus": "并列排除复数推荐但不把单数判错，核验 cigty8 补全两主语反序单数"
+      },
+      "ruling": "累加排除复数定为 preferred，互斥单数、ni l'un ni l'autre 与混合人称定为 recognize；为 restriction:cigty8 补收第四式 Ni Marie ni Paul ne viendra.",
+      "reason": "尊重法语语法规范中的单复数合法浮动，消除原有转换题漏收反序单数变体的缺口",
+      "items": ["rest-ni-subject-cumulative-plural", "rest-ni-subject-exclusive-and-mixed"],
+      "candidates": ["A-10", "N-10", "O-06"]
+    },
+    {
+      "id": "D-REST-03",
+      "topic": "6a 三点主讲归属与 cross 边界（ne…que / ni…ni / pas que / pas de…ni de）",
+      "positions": {
+        "astra": "ne…que 与 ni…ni 主讲归 restriction，pas que 与 pas de…ni de 主讲归 negation-nuances，negation 仅作引桥",
+        "neon": "补齐 restriction 与 comparatif（plus que）、mise-en-relief（il n'y a que / seul）、relatifs（语式）双向互链",
+        "opus": "认同按现象定单一主讲点并双向互链，subj-indicatif#mood-relative-subj 留待补 cross 避免挤占容量"
+      },
+      "ruling": "restriction 主讲 rest-ne-que-pos 与 rest-ni-ni-*，negation-nuances 主讲 nn-pas-que 与 nn-pas-de-ni-de，三点内部与外点全部按单一主讲点双向互链，subj-indicatif#mood-relative-subj 记入待补 cross",
+      "reason": "消除三个相邻语法点的重复主讲并满足每点 related 上限 ≤12 的约束（依 T1 裁决）",
+      "items": ["rest-ne-que-focus-compound", "rest-ni-ni-coord-basic", "rest-combos-pas-que-link", "rest-il-ny-a-que-mood-indicative"],
+      "candidates": ["A-01", "A-03", "A-07", "A-08", "N-01", "N-07", "O-01", "O-06"]
+    }
+  ]
+}

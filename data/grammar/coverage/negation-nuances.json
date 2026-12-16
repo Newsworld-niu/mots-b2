@@ -1,0 +1,907 @@
+{
+  "v": 1,
+  "point": "negation-nuances",
+  "listers": [
+    { "model": "astra", "mode": "draft-author" },
+    { "model": "neon", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "A-01", "by": "astra", "text": "déjà / encore / toujours 与不定词否定及部分否定" },
+    { "id": "A-02", "by": "astra", "text": "否定强弱表达、不耐烦 toujours pas 与 guère" },
+    { "id": "A-03", "by": "astra", "text": "复合否定连用顺序、pas 排斥与有义翻转例外" },
+    { "id": "A-04", "by": "astra", "text": "nulle part 复合时态位置（常规后置与书面插入按 D-L01）" },
+    { "id": "A-05", "by": "astra", "text": "sans 接否定词、名词冠词例外与 sans que 从句边界" },
+    { "id": "A-06", "by": "astra", "text": "pas de X ni de Y 与 ni X ni Y 转换及动词配价 de" },
+    { "id": "A-07", "by": "astra", "text": "口语省略 ne 与正式书面保留 ne（含书面否定词）" },
+    { "id": "A-08", "by": "astra", "text": "plus 稳定读音与可变浮动读音（与 comparatif 对齐）" },
+    { "id": "A-09", "by": "astra", "text": "虚拟式从句赘词 ne 三类环境、主句极性与真否定" },
+    { "id": "A-10", "by": "astra", "text": "书面四动词省 pas、条件式 je ne saurais 与禁用边界" },
+    { "id": "A-11", "by": "astra", "text": "ne…pas que「不只」与冠词保留及 non seulement" },
+    { "id": "A-12", "by": "astra", "text": "比较从句赘词 ne 可选性与否定/等比边界" },
+    { "id": "A-13", "by": "astra", "text": "固定省 pas（je ne puis / 套语）与文学否定词" },
+    { "id": "N-01", "by": "neon", "text": "déjà/encore/toujours 多义与 pas tous/tout" },
+    { "id": "N-02", "by": "neon", "text": "pas toujours/toujours pas、du tout、guère" },
+    { "id": "N-03", "by": "neon", "text": "否定链、pas rien / non sans 翻转与 aucuns 复数" },
+    { "id": "N-04", "by": "neon", "text": "nulle part 不加 à、常规后置（推荐）与书面插入（辨认）" },
+    { "id": "N-05", "by": "neon", "text": "sans 冠词例外、接否定词顺序与 sans que 赘词争议" },
+    { "id": "N-06", "by": "neon", "text": "pas de…ni de 对称（推荐）、混用错形与动词支配 de" },
+    { "id": "N-07", "by": "neon", "text": "ne…pas que 不只义与冠词保留、non seulement 书面语体" },
+    { "id": "N-08", "by": "neon", "text": "口语省 ne、正式书面保留与联诵及偏书面否定词少省 ne" },
+    { "id": "N-09", "by": "neon", "text": "plus 稳定读音（句末/辅音/元音/加法）与浮动语境" },
+    { "id": "N-10", "by": "neon", "text": "虚拟式三类赘词环境、主句极性分离、比较从句可选性与真否定" },
+    { "id": "N-11", "by": "neon", "text": "四动词与间接问句省 pas、saurais 能力义、禁省边界" },
+    { "id": "N-12", "by": "neon", "text": "puis / ne sais que / n'importe / 时间式单 ne" },
+    { "id": "N-13", "by": "neon", "text": "aucunement/nullement/point/jamais plus" },
+    { "id": "O-01", "by": "opus", "text": "toujours pas 与 pas toujours、grand-chose" },
+    { "id": "O-02", "by": "opus", "text": "sans 与四类否定词连用及 sans que 争议赘词（辨认）" },
+    { "id": "O-03", "by": "opus", "text": "craindre 从句真否定加 pas 与赘词 ne 辨别" },
+    { "id": "O-04", "by": "opus", "text": "ne…pas que 不只义与冠词保留" },
+    { "id": "O-05", "by": "opus", "text": "否定与比较 plus 读音区分（勿凭 s 发音机械判肯否）" },
+    { "id": "O-06", "by": "opus", "text": "nulle part 常规后置（推荐）与书面插入（辨认）" },
+    { "id": "O-07", "by": "opus", "text": "pas de…ni de 对称式推荐" },
+    { "id": "O-08", "by": "opus", "text": "四动词省 pas 书面辨认、固定套语与时间式单用 ne" },
+    { "id": "O-09", "by": "opus", "text": "pas rien 翻转、jamais 非否定义及文学否定词语域" }
+  ],
+  "items": [
+    {
+      "id": "nn-corr-temporal-indef",
+      "rule": "nn-correlatives",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "déjà 对应 pas encore / jamais，encore 与「仍然」toujours 对应 ne…plus，「总是」toujours 对应 jamais / pas toujours，quelqu'un / quelque chose / quelque part 对应 personne / rien / nulle part",
+      "cue": "法语肯定词与否定词成对对应",
+      "examples": [
+        "— Tu as déjà mangé ? — Non, pas encore.",
+        "— Il habite toujours à Paris ? — Non, il n'y habite plus.",
+        "Il n'est jamais là le lundi.",
+        "Nous ne partons nulle part cet été."
+      ],
+      "drills": [
+        { "s": "— Tu as déjà visité le Louvre ? — Non, pas encore, mais j'y vais samedi." },
+        { "s": "— Tu fumes toujours ? — Non, je ne fume plus." },
+        { "s": "— Vous partez quelque part cet été ? — Non, nous ne partons nulle part : nous restons chez nous." },
+        { "s": "— Tu as croisé quelqu'un dans le couloir ? — Non, je n'ai pas croisé quelqu'un." }
+      ],
+      "from": ["A-01", "N-01"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Corrélations affirmatif / négatif (déjà, encore, toujours)", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-corr-partial-tous-tout",
+      "rule": "nn-correlatives",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "全称词的部分否定用 pas tous / pas tout（不是全都），区别于完全否定 personne / rien",
+      "cue": "全称词的部分否定（pas tous / pas tout",
+      "examples": [
+        "— Tous les invités sont venus ? — Non, pas tous, deux collègues étaient absents.",
+        "Il a compris la moitié de la leçon, mais il n'a pas tout retenu."
+      ],
+      "drills": [
+        { "s": "Tous les invités sont venus ? — Non, pas tous, deux collègues étaient en déplacement." },
+        { "s": "Il a compris la moitié de la leçon, mais il n'a pas tout retenu." },
+        { "s": "— Tu vas souvent à la piscine ? — Non, je n'y vais pas toujours : seulement quand j'ai le temps." }
+      ],
+      "from": ["A-01", "N-01"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Négation partielle de tous et tout", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-corr-pas-deja-error",
+      "rule": "nn-correlatives",
+      "kind": "error",
+      "strength": "must",
+      "claim": "回答尚未完成时不能把肯定词 déjà 照搬成 pas déjà，须换用 pas encore",
+      "cue": "在回答「还没有写完」的语境里照搬了肯定词 déjà",
+      "wrong": [
+        "— Tu as déjà fini ton rapport ? — Non, je n'ai pas déjà fini mon rapport, il me reste deux pages."
+      ],
+      "examples": [
+        "— Tu as déjà mangé ? — Non, pas encore."
+      ],
+      "drills": [
+        { "s": "— Le jury a-t-il déjà annoncé les résultats ? — Non, il ne les a pas encore annoncés, nous attendons sa décision." },
+        { "s": "Je n'ai pas encore fini mon rapport." }
+      ],
+      "from": ["A-01", "N-01"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Négation de déjà par ne … pas encore", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-str-intensifiers-weakeners",
+      "rule": "nn-strengthen-weaken",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "加强否定用 pas du tout / plus du tout / absolument pas / pas le moins du monde / pas un seul；减弱用 presque pas / presque jamais / pas grand-chose（不变形不加 de）",
+      "cue": "加强否定常用 pas du tout",
+      "examples": [
+        "Je ne comprends pas du tout cette explication.",
+        "Cette proposition ne me convainc pas le moins du monde.",
+        "Nous n'avons pas grand-chose à ajouter."
+      ],
+      "drills": [
+        { "s": "Je ne comprends pas du tout ce qu'il dit." },
+        { "s": "Cette proposition ne me convainc pas le moins du monde." },
+        { "s": "Après deux heures de réunion, nous n'avons pas grand-chose à ajouter." },
+        { "s": "Dans cette région aride, il ne pleut pas presque jamais en été." }
+      ],
+      "from": ["A-02", "N-02", "O-01"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Renforcement et atténuation de la négation", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-str-toujours-pas-order",
+      "rule": "nn-strengthen-weaken",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "toujours pas 表示带不耐烦语气的「还是没有」，与部分否定 pas toujours 词序和语义对立",
+      "cue": "toujours pas 表示「还是没有」",
+      "examples": [
+        "Il n'a toujours pas répondu à mon message."
+      ],
+      "drills": [
+        { "s": "Mon colis aurait dû arriver lundi, mais il n'est toujours pas arrivé." },
+        { "s": "Il est midi passé et le livreur n'est toujours pas arrivé !" }
+      ],
+      "from": ["A-02", "N-02", "O-01"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Toujours pas vs pas toujours", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-str-guere-de",
+      "rule": "nn-strengthen-weaken",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "书面减弱否定 ne … guère 不与 pas 叠用，后接名词写作 guère de + 无冠词名词",
+      "cue": "书面语 ne … guère（不太、几乎不，不加 pas",
+      "examples": [
+        "Cette réforme n'a guère convaincu les économistes.",
+        "Dans ce village isolé, il n'y a guère de transports en commun."
+      ],
+      "drills": [
+        { "s": "À vrai dire, cette réforme fiscale n'a guère convaincu les économistes." },
+        { "s": "Dans ce village isolé, il n'y a guère de transports en commun le dimanche." },
+        { "s": "Je ne prends pas guère de café après seize heures." }
+      ],
+      "from": ["A-02", "N-02", "O-09"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Emploi de ne … guère et guère de", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-combos-order",
+      "rule": "nn-chain-position",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "plus / jamais / rien / personne / aucun 可连用且常规不加 pas，复合时态与不定式遵循前后两分位置",
+      "cue": "可以组合连用",
+      "examples": [
+        "Je ne veux plus jamais le revoir.",
+        "Il n'a jamais rien demandé à ses voisins.",
+        "Elle a choisi de ne rencontrer personne dimanche.",
+        "Ce village n'a plus aucun commerce."
+      ],
+      "drills": [
+        { "s": "Bien qu'il vive ici depuis dix ans, il n'a jamais rien demandé à ses voisins." },
+        { "s": "Depuis la fermeture de l'usine, ce village n'a plus aucun commerce." },
+        { "s": "Elle a tout vérifié, mais elle n'a pas trouvé aucun défaut sur la pièce." }
+      ],
+      "from": ["A-03", "N-03"],
+      "cross": {
+        "topic": "negation-chain-combos",
+        "owner": { "point": "negation-nuances", "rule": "nn-chain-position" },
+        "peers": [{ "point": "negation", "rule": "neg-chain-and-encore" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Combinaison et ordre des termes négatifs", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-redundant-pas-error",
+      "rule": "nn-chain-position",
+      "kind": "error",
+      "strength": "must",
+      "claim": "常规多否定词连用（如 plus jamais）不能再叠加 pas",
+      "cue": "多个否定词连用时又多加了 pas",
+      "wrong": [
+        "Il ne veut pas plus jamais revenir."
+      ],
+      "examples": [
+        "Je ne veux plus jamais le revoir."
+      ],
+      "drills": [
+        { "s": "Je ne veux plus jamais le revoir." },
+        { "s": "Il n'a jamais rien dit à personne." }
+      ],
+      "from": ["A-03", "N-03"],
+      "cross": {
+        "topic": "neg-combos-sans-elliptic",
+        "owner": { "point": "negation-nuances", "rule": "nn-chain-position" },
+        "peers": [{ "point": "indefinis", "rule": "indef-neg-position-combos" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Exclusion de pas dans le cumul négatif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-meaningful-reversal",
+      "rule": "nn-chain-position",
+      "kind": "exception",
+      "strength": "recognize",
+      "claim": "ce n'est pas rien（并非小事）与 non sans / pas sans（并非没有）属于有义双重否定翻转，读到能认",
+      "cue": "有义双重否定翻转可合法保留 pas / non",
+      "examples": [
+        "Vingt ans de travail pour ce laboratoire : ce n'est pas rien !"
+      ],
+      "drills": [
+        { "s": "Vingt ans de travail acharné pour bâtir ce laboratoire : ce n'est pas rien !" },
+        { "s": "Elle a accepté cette mission délicate, non sans hésitation." }
+      ],
+      "from": ["A-03", "N-03", "O-09"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Double négation positive : pas rien, non sans", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-nulle-part-after-pp",
+      "rule": "nn-chain-position",
+      "kind": "condition",
+      "strength": "preferred",
+      "claim": "复合时态中 nulle part 常规推荐放在过去分词之后（且不加介词 à），依 D-L01 不把书面插入判错",
+      "cue": "nulle part（不加介词 à）常规推荐放在过去分词或不定式之后",
+      "examples": [
+        "Pendant toute l'après-midi, nous ne sommes allés nulle part."
+      ],
+      "drills": [
+        { "s": "Pendant toute la grève des transports, nous ne sommes allés nulle part." },
+        { "s": "Pendant toute l'après-midi, nous ne sommes allés nulle part à cause de la pluie." }
+      ],
+      "from": ["A-04", "N-04", "O-06"],
+      "cross": {
+        "topic": "nulle-part-compound-order",
+        "owner": { "point": "lieu", "rule": "lieu-nulle-part" },
+        "peers": [{ "point": "negation-nuances", "rule": "nn-chain-position" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Place usuelle de nulle part après le participe passé", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-nulle-part-literary-mid",
+      "rule": "nn-chain-position",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "正式书面语带较长补语时偶见将 nulle part 插在助动词与过去分词之间，读到能认（与 lieu D-L01 一致）",
+      "cue": "正式书面带较长补语时偶见插在助动词与过去分词之间",
+      "examples": [
+        "Dans cet arrêt, la cour n'a nulle part mentionné la demande déposée en mars."
+      ],
+      "drills": [
+        { "s": "Dans cet arrêt, la cour n'a nulle part mentionné la demande déposée par l'association en mars." }
+      ],
+      "from": ["A-04", "N-04", "O-06"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Antéposition littéraire de nulle part entre auxiliaire et participe", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-chain-aucuns-plural-only",
+      "rule": "nn-chain-position",
+      "kind": "exception",
+      "strength": "recognize",
+      "claim": "搭配仅用复数的名词（如 frais / archives）时，aucun 取复数形式 aucuns / aucunes（读到能认）",
+      "cue": "搭配仅用复数的名词（如 frais、archives）时",
+      "examples": [
+        "Le contrat stipule que l'inscription n'entraîne aucuns frais supplémentaires."
+      ],
+      "drills": [
+        { "s": "Le contrat stipule que l'inscription n'entraîne aucuns frais supplémentaires." }
+      ],
+      "from": ["N-03"],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "Emploi pluriel aucuns / aucunes devant noms toujours pluriels", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-sans-neg-words-inf-order",
+      "rule": "nn-sans-neg",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "sans 直接接 rien / jamais（不定式前）、personne / nulle part（不定式后）及 aucun(e) + 名词，不加 ne 也不加 pas",
+      "cue": "介词 sans 本身已含否定意义",
+      "examples": [
+        "Il est parti sans rien dire.",
+        "Il a quitté la réunion sans prévenir personne.",
+        "Il a traversé toute la région sans s'arrêter nulle part.",
+        "Le conseil a adopté le budget sans aucune opposition."
+      ],
+      "drills": [
+        { "s": "Il est parti sans rien dire." },
+        { "s": "Il a traversé toute la région sans s'arrêter nulle part." },
+        { "s": "Le conseil a adopté le budget sans aucune opposition." },
+        { "s": "Le directeur est parti sans ne rien expliquer aux journalistes." }
+      ],
+      "from": ["A-05", "N-05", "O-02"],
+      "cross": {
+        "topic": "sans-plus-infinitive",
+        "owner": { "point": "negation", "rule": "neg-infinitive" },
+        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Emploi de sans avec les forclusifs et l'infinitif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-sans-article-specific-emphatic",
+      "rule": "nn-sans-neg",
+      "kind": "exception",
+      "strength": "must",
+      "claim": "sans 后名词带明确特指限定时保留定冠词，强调「连一次也没有」时可保留不定冠词 un / une（对照常规零冠词）",
+      "cue": "sans 后一般接零冠词名词，但遇明确特指修饰保留定冠词",
+      "examples": [
+        "Ce projet n'aurait pas abouti sans l'aide précieuse que les bénévoles ont apportée.",
+        "Il a répondu sans une hésitation devant tout le jury."
+      ],
+      "drills": [
+        { "s": "Ce projet n'aurait pas abouti sans l'aide précieuse que les bénévoles ont apportée." },
+        { "s": "Il a répondu sans une hésitation devant tout le jury." }
+      ],
+      "from": ["A-05", "N-05"],
+      "cross": {
+        "topic": "sans-article-exceptions",
+        "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
+        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Déterminant après la préposition sans (défini et un emphatique)", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-sans-que-clause-expletif",
+      "rule": "nn-sans-neg",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "sans que 引导虚拟式从句直接搭配 personne / rien；书面偶见有争议的赘词 ne，读到能认",
+      "cue": "连词 sans que 引导虚拟式从句",
+      "examples": [
+        "Elle est sortie de la salle sans que personne s'en aperçoive."
+      ],
+      "drills": [
+        { "s": "Elle est sortie de la salle sans que personne s'en aperçoive." },
+        { "s": "Dans ce récit soutenu, « Cet écrivain a traversé l'époque sans qu'un seul incident ne vienne troubler sa retraite » emploie un « ne » explétif littéraire." }
+      ],
+      "from": ["A-05", "N-05", "O-02"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Sans que et emploi controversé du ne explétif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-pas-de-ni-de-symmetry",
+      "rule": "nn-pas-de-ni-de",
+      "kind": "condition",
+      "strength": "preferred",
+      "claim": "并列否定两个不定/不可数直接宾语时，pas de X ni de Y（两项对称带 de 更稳妥）与 ni X ni Y 语义等价",
+      "cue": "两项对称带否定后的 de / d'，更稳妥清晰",
+      "examples": [
+        "Elle ne met pas de lait ni de beurre dans cette pâte.",
+        "Ce studio n'a ni balcon ni ascenseur.",
+        "Il n'y avait pas de chauffage ni d'eau chaude."
+      ],
+      "drills": [
+        { "s": "À cause de ses allergies, elle ne met pas de lait ni de beurre dans cette pâte." },
+        { "s": "Dans cette cantine, on ne sert pas de porc ni de fruits de mer." },
+        { "s": "Ce studio est très simple : il n'a ni balcon ni ascenseur." }
+      ],
+      "from": ["A-06", "N-06", "O-07"],
+      "cross": {
+        "topic": "pas-de-ni-de-vs-ni-ni",
+        "owner": { "point": "negation-nuances", "rule": "nn-pas-de-ni-de" },
+        "peers": [{ "point": "restriction", "rule": "rest-ni-ni-article" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Symétrie pas de X ni de Y et équivalence avec ni X ni Y", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-pas-de-ni-de-mix-error",
+      "rule": "nn-pas-de-ni-de",
+      "kind": "error",
+      "strength": "must",
+      "claim": "不可把 pas 与 ni … ni 混杂成 pas ni X ni Y，也不可在直接宾语无 pas 的 ni 后加否定 de",
+      "cue": "切忌混杂成 *pas ni X ni Y",
+      "wrong": [
+        "Ce village n'a pas ni gare ni poste.",
+        "pas ni X ni Y",
+        "ne propose ni de repas ni de boisson"
+      ],
+      "examples": [
+        "Ce studio n'a ni balcon ni ascenseur."
+      ],
+      "drills": [
+        { "s": "Ce village isolé n'a pas ni gare ni bureau de poste." },
+        { "s": "Cette compagnie aérienne ne propose ni de repas ni de boisson sur les vols courts." }
+      ],
+      "from": ["A-06", "N-06"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Erreurs de croisement entre pas de et ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-pas-de-ni-de-verb-prep-boundary",
+      "rule": "nn-pas-de-ni-de",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "动词自带支配介词 de（如 parler de）属于动词配价，在无 pas 的 ni … ni 中必须保留",
+      "cue": "区分动词本身支配介词 de 的情况",
+      "examples": [
+        "En réunion, ce responsable ne parle ni de son budget ni de ses délais."
+      ],
+      "drills": [
+        { "s": "En réunion, ce responsable ne parle ni de son budget ni de ses délais." }
+      ],
+      "from": ["A-06", "N-06"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Maintien de la préposition de régie par le verbe après ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-register-formal-keep-ne",
+      "rule": "nn-register-ne",
+      "kind": "register",
+      "strength": "preferred",
+      "claim": "正式书面语（含 aucun / rien / plus 与 on n'a pas 联诵）推荐并按规范完整保留 ne / n'",
+      "cue": "在公文、报告、求职信和正式写作中推荐并按规范保留 ne / n'",
+      "examples": [
+        "Dans ce rapport officiel, on n'a pas encore chiffré le coût.",
+        "Le comité conclut qu'il n'y a aucune preuve de fraude.",
+        "Dans une lettre formelle, on écrit « Ce n'est pas possible »."
+      ],
+      "drills": [
+        { "s": "Dans ce rapport officiel, on n'a pas encore chiffré le coût exact des réparations." },
+        { "s": "Dans une lettre de motivation, on écrit : « Ce n'est pas la première fois que je gère une équipe. »" },
+        { "s": "À l'issue de l'enquête, le comité conclut qu'il n'y a aucune preuve de fraude." }
+      ],
+      "from": ["A-07", "N-08"],
+      "cross": {
+        "topic": "register-keep-ne",
+        "owner": { "point": "negation-nuances", "rule": "nn-register-ne" },
+        "peers": [{ "point": "registre-inversion", "rule": "ri-register-upgrade" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Maintien de ne dans le registre écrit soutenu", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-register-spoken-and-literary-negators",
+      "rule": "nn-register-ne",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "日常口语省略 ne 属自然语体而非错误，而 guère / point / aucunement 等偏书面否定词极少省略 ne（读到能认）",
+      "cue": "偏书面否定词在实际用法中极少省略 ne（读到能认）",
+      "examples": [
+        "Cette hypothèse ne convainc guère les spécialistes."
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier, « Il y a plus de place » est courant ; dans un compte rendu, on écrit « Il n'y a plus de place »." },
+        { "s": "Dans un essai soutenu contenant « guère », on écrit : « Cette hypothèse ne convainc guère les spécialistes. »" }
+      ],
+      "from": ["A-07", "N-08"],
+      "cross": {
+        "topic": "spoken-ne-omission-bridge",
+        "owner": { "point": "negation-nuances", "rule": "nn-register-ne" },
+        "peers": [{ "point": "negation", "rule": "neg-register-ne" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Chute de ne à l'oral familier et maintien avec guère / point", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-plus-pron-stable",
+      "rule": "nn-plus-pronunciation",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "plus 稳定读音：否定句末/辅音前及比较级辅音形副前读 [ply]，比较级元音/哑音 h 前读 [plyz]，句末肯定「更多」、算术加号及 en plus / de plus 读 [plys]",
+      "cue": "不能单凭 plus 末尾 s 发不发音机械判断肯否",
+      "examples": [
+        "Je n'en veux plus.",
+        "Cette veste est plus légère que ce manteau.",
+        "Ce roman est plus utile que ce manuel.",
+        "Ce gâteau est délicieux, j'en veux plus !",
+        "Quatre plus deux font six ; en plus, le calcul est simple."
+      ],
+      "drills": [
+        { "s": "Dans « Je n'en veux plus », le mot « plus » se prononce /ply/." },
+        { "s": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/." },
+        { "s": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/." },
+        { "s": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/." },
+        { "s": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/." },
+        { "s": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/." }
+      ],
+      "from": ["A-08", "N-09", "O-05"],
+      "cross": {
+        "topic": "plus-pronunciation",
+        "owner": { "point": "negation-nuances", "rule": "nn-plus-pronunciation" },
+        "peers": [{ "point": "comparatif", "rule": "comp-plus-pron" }]
+      },
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Prononciation de plus", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-plus-pron-variable",
+      "rule": "nn-plus-pronunciation",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "plus de + 名词/数字、动词后 plus que、辅音前 plus…plus（[plys] / [ply]）及否定元音前（[plyz] / [ply]）存在合法读音浮动",
+      "cue": "可变浮动语境（当代法语两读并存，不可判错）",
+      "examples": [
+        "Il a plus de temps libre et il lit plus que son frère."
+      ],
+      "drills": [
+        { "s": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/." }
+      ],
+      "from": ["A-08", "N-09", "O-05"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Flottement phonétique de plus devant de et que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-expletif-subj-triggers",
+      "rule": "nn-ne-expletif-subj",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "肯定担心动词、avant / à moins / de peur que 连词、阻止动词及否定怀疑动词从句可带无否定义的可选书面赘词 ne（写与省皆成立）",
+      "cue": "按主句极性分清三类触发器",
+      "examples": [
+        "Je crains qu'il ne soit trop tard.",
+        "Le projet sera lancé, à moins que le conseil ne prenne une décision contraire.",
+        "Signons cet accord avant que les conditions (ne) changent.",
+        "La direction évite que cette fuite ne compromette les négociations.",
+        "Je ne doute pas que ce candidat ne réussisse à convaincre le jury."
+      ],
+      "drills": [
+        { "s": "Le projet sera lancé en septembre, à moins que le conseil ne prenne une décision contraire." },
+        { "s": "La direction évite que cette fuite d'informations ne compromette les négociations." },
+        { "s": "Je ne doute pas que ce candidat ne réussisse à convaincre le jury." }
+      ],
+      "from": ["A-09", "N-10"],
+      "cross": {
+        "topic": "ne-expletif-subj",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Ne explétif dans les subordonnées au subjonctif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-expletif-subj-polarity-bridge",
+      "rule": "nn-ne-expletif-subj",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "否定担心主句（je ne crains pas que）一般不加赘词 ne，但从句仍由语义触发虚拟式（赘词与语式触发独立）",
+      "cue": "一般不加赘词 ne，但从句仍由语义触发虚拟式",
+      "examples": [
+        "Je ne crains pas que ce projet soit retardé, et je crains qu'il ne vienne pas ce soir."
+      ],
+      "drills": [
+        { "s": "Je ne crains pas que ce projet soit retardé, car l'équipe est très expérimentée." }
+      ],
+      "from": ["A-09", "N-10"],
+      "cross": {
+        "topic": "ne-expletif-bridge-link",
+        "owner": { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" },
+        "peers": [{ "point": "negation", "rule": "neg-expletif-bridge" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Absence de ne explétif après principale de crainte négative", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-expletif-subj-true-neg-error",
+      "rule": "nn-ne-expletif-subj",
+      "kind": "error",
+      "strength": "must",
+      "claim": "担心从句要表达真正的否定意义（「怕他不来」）必须加 pas，不能误把赘词 ne 当成真否定",
+      "cue": "想说「我怕他不来，因为我需要他」，却把赘词 ne 当成了真否定",
+      "wrong": [
+        "Je crains qu'il ne vienne, car j'ai besoin de lui."
+      ],
+      "examples": [
+        "Je ne crains pas que ce projet soit retardé, et je crains qu'il ne vienne pas ce soir."
+      ],
+      "drills": [
+        { "s": "Il est très en retard et son téléphone est éteint : je crains qu'il ne vienne pas ce soir." },
+        { "s": "Vu le peu de neige cette année, les hôteliers craignent que la saison de ski ne soit rentable." }
+      ],
+      "from": ["A-09", "N-10", "O-03"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Ne explétif vs négation réelle ne … pas", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-ne-alone-four-verbs",
+      "rule": "nn-ne-alone",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "正式书面语中 cesser / savoir / pouvoir / oser + 不定式及 savoir + 间接问句可单用 ne 省 pas（加 pas 同样正确，读到能认）",
+      "cue": "四个高频动词后接不定式时，可只用 ne、省去 pas",
+      "examples": [
+        "La fréquentation de cette gare ne cesse d'augmenter.",
+        "Le jeune chercheur n'ose prendre la parole.",
+        "Sans l'accord écrit des propriétaires, l'agence ne peut conclure la vente.",
+        "Je ne sais s'il reviendra cet automne."
+      ],
+      "drills": [
+        { "s": "Depuis l'ouverture de la ligne à grande vitesse, la fréquentation de cette gare ne cesse d'augmenter." },
+        { "s": "Devant une telle assemblée, le jeune chercheur n'ose prendre la parole." },
+        { "s": "Sans l'accord écrit des propriétaires, l'agence ne peut conclure la vente." },
+        { "s": "Dans sa correspondance, l'auteur écrit : « Je ne sais s'il reviendra cet automne. »" }
+      ],
+      "from": ["A-10", "N-11", "O-08"],
+      "cross": {
+        "topic": "literary-ne-without-pas",
+        "owner": { "point": "negation-nuances", "rule": "nn-ne-alone" },
+        "peers": [{ "point": "participe-present", "rule": "ppres-neg-pronouns" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Ne seul avec cesser, oser, pouvoir, savoir", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-ne-alone-saurais-ability",
+      "rule": "nn-ne-alone",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "条件式 je ne saurais / ils ne sauraient + 不定式单用 ne 表正式委婉能力否定「无法 / 不能」，区别于「不知道」",
+      "cue": "为高频正式委婉能力否定",
+      "examples": [
+        "Je ne saurais vous dire à quelle heure il arrivera."
+      ],
+      "drills": [
+        { "s": "Dans un rapport officiel, pour écrire poliment « je ne peux pas affirmer qu'il a tort », on utilise : « Je ne saurais affirmer qu'il a tort. »" },
+        { "s": "Je ne saurais vous dire à quelle heure il arrivera." }
+      ],
+      "from": ["A-10", "N-11"],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "Emploi modal je ne saurais + infinitif (= je ne pourrais pas)", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-ne-alone-blockers-error",
+      "rule": "nn-ne-alone",
+      "kind": "error",
+      "strength": "must",
+      "claim": "一般动词（如 comprendre）及 savoir 接具体名词宾语时不能省略 pas",
+      "cue": "把四动词单用 ne 的规则套到一般动词上",
+      "wrong": [
+        "Malgré vos explications, je ne comprends votre refus."
+      ],
+      "examples": [
+        "Désolé, je ne sais pas cette adresse par cœur."
+      ],
+      "drills": [
+        { "s": "Malgré vos explications détaillées, je ne comprends votre refus." },
+        { "s": "Désolé, je ne sais cette adresse par cœur." }
+      ],
+      "from": ["A-10", "N-11"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Limites de l'omission de pas (verbes ordinaires et savoir + nom)", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-pas-que-not-only-article",
+      "rule": "nn-pas-que",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "ne … pas que 表示「不只、不仅仅」，不定冠词与部分冠词保持原形不变（不改 de）",
+      "cue": "部分冠词（du、de la、de l'）保持原形不变",
+      "examples": [
+        "Il n'y a pas que l'argent dans la vie.",
+        "Il ne boit pas que du thé, il aime aussi le café.",
+        "Les enfants ne mangent pas que des légumes ; ils adorent aussi les pâtes."
+      ],
+      "drills": [
+        { "s": "Ce festival ne propose pas que des concerts : il organise aussi des ateliers gratuits." },
+        { "s": "À la cantine, les enfants ne mangent pas que des légumes ; ils adorent aussi les pâtes." },
+        { "s": "Ce métier ne demande pas que de la rigueur : il exige aussi de l'imagination." },
+        { "s": "Il n'y a pas que de travail dans la vie, il faut aussi prendre du temps pour ses proches." }
+      ],
+      "from": ["A-11", "N-07", "O-04"],
+      "cross": {
+        "topic": "ne-pas-que-not-only",
+        "owner": { "point": "negation-nuances", "rule": "nn-pas-que" },
+        "peers": [{ "point": "restriction", "rule": "rest-sans-ni-and-combos" }]
+      },
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Ne … pas que et maintien du déterminant", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-pas-que-non-seulement-register",
+      "rule": "nn-pas-que",
+      "kind": "register",
+      "strength": "preferred",
+      "claim": "正式书面论述表达「不仅……而且……」更推荐关联结构 non seulement … mais aussi（ne … pas que 亦合法）",
+      "cue": "更推荐关联结构 non seulement … mais aussi",
+      "examples": [
+        "Ce plan réduit non seulement les coûts, mais améliore aussi la sécurité."
+      ],
+      "drills": [
+        { "s": "Dans un rapport officiel, pour lier deux avantages, on préfère : « Ce plan réduit non seulement les coûts, mais améliore aussi la sécurité. »" }
+      ],
+      "from": ["A-11", "N-07"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Corrélation non seulement … mais aussi", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-expletif-comp-optional",
+      "rule": "nn-ne-expletif-comp-bound",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "肯定不等比较（plus / moins / meilleur / autre … que）从句书面可带可选赘词 ne + 直陈式（读到能认）",
+      "cue": "主句为肯定不等比较",
+      "examples": [
+        "Le chantier s'est achevé plus rapidement que les habitants ne l'espéraient.",
+        "La procédure a été moins longue que les candidats ne le craignaient.",
+        "Le résultat final est autre que nous ne l'avions imaginé."
+      ],
+      "drills": [
+        { "s": "Le chantier s'est achevé plus rapidement que les habitants ne l'espéraient." },
+        { "s": "Le résultat final est autre que nous ne l'avions imaginé." },
+        { "s": "Ce film est meilleur que les critiques ne l'avaient annoncé." }
+      ],
+      "from": ["A-12", "N-10"],
+      "cross": {
+        "topic": "ne-expletif-comparatif",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-comp-bound" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Ne explétif dans les subordonnées comparatives d'inégalité", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-expletif-comp-neg-eq-boundary",
+      "rule": "nn-ne-expletif-comp-bound",
+      "kind": "blocker",
+      "strength": "recognize",
+      "claim": "否定比较主句与等比比较（aussi / autant … que）从句通常不加赘词 ne（读到能认）",
+      "cue": "等比比较（aussi … que、autant … que）从句中不加赘词 ne",
+      "examples": [
+        "Ce parcours n'est pas plus difficile qu'on le disait au départ.",
+        "Cette salle est aussi spacieuse que nous l'espérions."
+      ],
+      "drills": [
+        { "s": "Ce parcours n'est pas plus difficile qu'on le disait au départ." },
+        { "s": "Cette salle est aussi spacieuse que nous l'espérions." }
+      ],
+      "from": ["A-12", "N-10"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Absence de ne explétif en comparative d'égalité et principale négative", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-ne-alone-fixed-expressions",
+      "rule": "nn-ne-alone-fixed",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "je ne puis、je ne sais que + 不定式（加 pas 改 quoi）、n'importe、qu'à cela ne tienne、si je ne me trompe 及时间式 il y a…que / depuis que 单用 ne（读到能认）",
+      "cue": "固定套语保留了省 pas 的古旧写法",
+      "examples": [
+        "Je ne puis accepter une telle offre.",
+        "Je ne sais que faire.",
+        "Si je ne me trompe, la séance commence à quinze heures.",
+        "Vous préférez reporter la date ? Qu'à cela ne tienne !",
+        "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi.",
+        "Il y a bien cinq ans que je ne l'ai vu dans ce quartier."
+      ],
+      "drills": [
+        { "s": "Dans un texte soutenu, on rencontre « Je ne puis accéder à votre demande. »" },
+        { "s": "Face à ce dilemme, je ne sais que faire." },
+        { "s": "Si je ne me trompe, la séance débute à quatorze heures." },
+        { "s": "Vous souhaitez avancer l'horaire ? Qu'à cela ne tienne !" },
+        { "s": "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi." },
+        { "s": "Il y a bien cinq ans que je ne l'ai vu dans ce quartier." }
+      ],
+      "from": ["A-13", "N-12", "O-08"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Locutions figées et propositions temporelles avec ne seul", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "nn-literary-point-nullement-jamais",
+      "rule": "nn-literary-negators",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "书面强否定 ne…point / nullement / aucunement / jamais plus 不加 pas；肯定/条件语境中 si jamais / plus que jamais 的 jamais 不表否定（读到能认）",
+      "cue": "正式书面与文学文本中常见强否定词替代 pas",
+      "examples": [
+        "Ce projet ne manque point d'ambition.",
+        "Cette mesure n'affecte nullement les petites entreprises.",
+        "L'auteure précise qu'elle ne remet aucunement en cause ces résultats.",
+        "Si jamais tu passes par Lyon, appelle-moi sans hésiter !",
+        "Après cette expérience, nous sommes plus que jamais déterminés à réussir."
+      ],
+      "drills": [
+        { "s": "Dans un essai littéraire, « Ce projet ne manque point d'ambition » exprime une négation soutenue." },
+        { "s": "Le rapport conclut que cette mesure n'affecte nullement les petites entreprises." },
+        { "s": "Dans cette préface, l'auteure précise qu'elle ne remet aucunement en cause les résultats initiaux." },
+        { "s": "Si jamais tu passes par Lyon, appelle-moi sans hésiter !" },
+        { "s": "Après cette expérience, nous sommes plus que jamais déterminés à réussir." }
+      ],
+      "from": ["A-13", "N-13", "O-09"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Forclusifs soutenus (point, nullement, aucunement) et jamais positif", "status": "unchecked" }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-NN-01",
+      "topic": "nulle part 复合时态语序口径与 lieu D-L01 统一（含 R17 修正）",
+      "positions": {
+        "astra": "遵循 lieu 既有裁决 D-L01，修正 5a93wx 错因与讲义步骤",
+        "neon": "nulle part 形态不加 à 为 must，常规后置为 preferred，书面插入式为 recognize",
+        "opus": "常规后置为 preferred，书面插入式限辨认（recognize），不得把短句或书面插入判为语法错"
+      },
+      "ruling": "nulle part 复合时态常规后置定为 preferred，正式书面带长补语插入定为 recognize，修正 negation-nuances:5a93wx 干扰项与错因并与 lieu#lieu-nulle-part 双向互链",
+      "reason": "消除 5a93wx 与 lieu D-L01 的跨点口径冲突，防止将书面语序误判为错误（解决 run_a9909b-R17）",
+      "items": ["nn-chain-nulle-part-after-pp", "nn-chain-nulle-part-literary-mid"],
+      "candidates": ["A-04", "N-04", "O-06"]
+    },
+    {
+      "id": "D-NN-02",
+      "topic": "条件式 je ne saurais 能力辨义与书面四动词省 pas 分层",
+      "positions": {
+        "astra": "四动词省 pas 与固定式分放 advanced 与 detail，区分一般动词禁省边界",
+        "neon": "强调条件式 je ne saurais 委婉能力否定须与「不知道」辨义（must/preferred），具体名词与一般动词禁省为 must",
+        "opus": "四动词书面省 pas 本身归书面辨认（recognize），避免在日常主动产出中强制省 pas"
+      },
+      "ruling": "四动词及间接问句书面省 pas 定为 recognize，条件式 je ne saurais 能力辨义与具体名词/一般动词禁省边界定为 must",
+      "reason": "既保证阅读与正式写作不误读 je ne saurais 且不泛化省 pas 到一般动词，又避免将书面可选项当成强制规则",
+      "items": ["nn-ne-alone-four-verbs", "nn-ne-alone-saurais-ability", "nn-ne-alone-blockers-error"],
+      "candidates": ["A-10", "N-11", "O-08"]
+    },
+    {
+      "id": "D-NN-03",
+      "topic": "guère de 数量结构与文学否定词（point / nullement / aucunement）分层",
+      "positions": {
+        "astra": "guère 归语气强弱规则，书面古雅否定词放细节层辨认",
+        "neon": "guère de 的冠词归零结构属主动掌握（must），point / nullement / aucunement / jamais plus 归辨认（recognize）",
+        "opus": "point / nullement / guère 强调语域辨认，补充 jamais 非否定义（si jamais / plus que jamais）"
+      },
+      "ruling": "ne…guère (de) 留在 core 规则 nn-strengthen-weaken 作 must；新增 detail 规则 nn-literary-negators 集中收录 point / nullement / aucunement / jamais plus 与非否定义 jamais 作 recognize",
+      "reason": "兼顾 guère de 的句法结构训练与文学否定词、非否定义 jamais 的辨认分层，不遗漏也不超纲加重主干负担",
+      "items": ["nn-str-guere-de", "nn-literary-point-nullement-jamais"],
+      "candidates": ["A-02", "A-13", "N-02", "N-13", "O-09"]
+    },
+    {
+      "id": "D-NN-04",
+      "topic": "plus 读音规则与 comparatif 对齐（破除 s 发音直接判肯否）",
+      "positions": {
+        "astra": "同步 comparatif 口径，区分稳定与浮动语境",
+        "neon": "细列句末、辅音、元音联诵、肯定/否定、算术加法、en/de plus 及 plus de / plus que 浮动读音",
+        "opus": "不能用 s 是否发音直接推肯否（比较级辅音前肯定也读 [ply]），核查 1xq1nxj 错因"
+      },
+      "ruling": "稳定读音（含比较级辅音前 [ply]、元音前 [plyz]、句末肯定与算术与 en/de plus [plys]）定为 must，可变浮动语境定为 recognize，与 comparatif#comp-plus-pron 双向互链并校准 1xq1nxj",
+      "reason": "消除旧讲义把 s 不发音等同于否定的过度简化，保持跨点语音口径一致",
+      "items": ["nn-plus-pron-stable", "nn-plus-pron-variable"],
+      "candidates": ["A-08", "N-09", "O-05"]
+    }
+  ]
+}

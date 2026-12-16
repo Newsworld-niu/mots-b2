@@ -987,7 +987,14 @@
       "examples": ["{k:Il n'y a que} Marc {c:qui} {v:connaisse} ce code."],
       "drills": [{ "s": "Il n'y a que cette salle qui puisse accueillir deux cents personnes." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "限制聚焦句 il n'y a que … qui", "status": "unchecked" }],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "il-ny-a-que-qui-focus",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-other-focus" }
+        ]
+      }
     },
     {
       "id": "meme-seul",
@@ -999,7 +1006,14 @@
       "examples": ["La directrice {c:elle-même} {v:a accueilli} les invités."],
       "drills": [{ "s": "Le maire lui-même a remis les clés aux nouveaux habitants." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词 -même 与形容词 seul 的聚焦功能", "status": "unchecked" }],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "seul-focus-emphasis",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-other-focus" }
+        ]
+      }
     },
     {
       "id": "il-y-a-qui-presentative",
