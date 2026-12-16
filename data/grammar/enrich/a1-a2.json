@@ -15243,7 +15243,7 @@
         "涉及 bon / bien / mauvais / mal 或「最好做某事」吗？ → bon → meilleur(e)(s)（修饰名词、食物评价 c'est meilleur、天气 il fait meilleur），bien → mieux（修饰动词、做法评价 c'est mieux）；mauvais 多用 (le) plus mauvais（具体）或 (le) pire（抽象），两者常可互换；「最好……」用 il vaut mieux + 不定式（指明主语加 que + 虚拟式）",
         "比较形容词/副词、名词、动词，还是具体数字/差值？ → 形/副用 plus / moins / aussi + 词 + que；名词用 plus de / moins de / autant de + 裸名词 + que（限定集合留限定词，省略名词用 en）；动词用 动词 + plus / moins / autant + que（复合时态放助动词后）；数字界线用 plus de / moins de + 数字，具体差值用 de + 数量",
         "最高级修饰名词、动词还是副词？前有主有词吗？ → 副词、动词和名词最高级固定用中性 le（le mieux、le plus vite、le plus de temps）；形容词最高级冠词随名词变，后置时重复定冠词（主有词只替代前置定冠词，后置仍保留）",
-        "读到 plus 时怎么发音？ → 辅音开头的形/副前读 [ply]；元音或哑音 h 前联诵读 [plyz]；句末表「更多」及算术「加」读 [plys]；plus de、动词后 plus que 及数字前在当代法语存在 [plys] 与 [ply] 两读"
+        "读到 plus 时怎么发音？ → 辅音开头的形/副前读 [ply]；元音或哑音 h 前联诵读 [plyz]；句末表「更多」及算术「加」读 [plys]；plus de、动词后 plus que 及 plus de + 数字在当代法语存在 [plys] 与 [ply] 两读（不可判错）"
       ],
       "walk": {
         "s": "C'est la boulangerie la plus connue du quartier : ses croissants sont meilleurs qu'ailleurs, et elle a autant de clients que le supermarché.",
@@ -15370,34 +15370,39 @@
           ],
           "ex": [
             [
-              "Ce gâteau est {a:meilleur} que l'autre.",
-              "这个蛋糕比另一个好吃。",
-              "bon 修饰名词的比较级 → meilleur"
+              "Ce café fraîchement moulu est {k:bien} {a:meilleur} que celui d'hier.",
+              "这杯现磨咖啡比昨天的好喝得多。",
+              "bon 修饰名词的比较级用 meilleur；加强程度用 bien 等，不用 très"
             ],
             [
-              "Elle chante {a:mieux} que moi.",
-              "她唱得比我好。",
-              "bien 修饰动词的比较级 → 副词 mieux"
+              "C'est la {a:meilleure} violoniste du groupe : elle joue {a:mieux} que moi.",
+              "她是乐团里最出色的小提琴手，拉得比我好。",
+              "修饰阴性名词用最高级 la meilleure；修饰动词 joue 用副词 mieux"
             ],
             [
-              "Mon grand-père va {a:mieux} aujourd'hui.",
-              "我爷爷今天好一些。",
-              "身体或状况好转用副词 aller mieux"
+              "Mon grand-père va {a:mieux} aujourd'hui ; marcher un peu le matin, c'est {a:mieux} pour sa santé.",
+              "我爷爷今天好一些；早上散散步对他的健康更好。",
+              "状况好转用 aller mieux；评价做法用 c'est mieux"
             ],
             [
-              "C'est la {a:meilleure} décision de l'année.",
-              "这是今年最好的决定。",
-              "meilleure 随阴性名词 décision 配合"
+              "Goûte cette tarte aux fraises faite maison : c'est {a:meilleur}.",
+              "尝尝这个自制草莓派：更好吃。",
+              "评价食物品质味道用 c'est meilleur"
             ],
             [
-              "Prendre le métro, c'est {a:mieux}, mais cette tarte, c'est {a:meilleur}.",
-              "坐地铁更好，不过这个派更好吃。",
-              "评价做法用 c'est mieux，评价食物品质用 c'est meilleur"
+              "Au bord de la mer, il fait {a:meilleur} en juin qu'en plein mois d'août.",
+              "在海边，六月的天气比八月盛夏更舒适。",
+              "天气固定表达 il fait bon 的比较级用 il fait meilleur"
             ],
             [
-              "Cette version est {k:aussi} bonne que la première, et ce café est {k:bien} {a:meilleur}.",
-              "这个版本和第一个一样好，这杯咖啡也比之前好喝得多。",
-              "同级用 aussi bonne；程度加强用 bien 等，不用 très"
+              "Cette version est {k:aussi} bonne que la première, mais la troisième reste {k:moins} bonne.",
+              "这个版本和第一个一样好，但第三个仍然差一些。",
+              "bon 的同级与劣等比较仍用原级 aussi / moins bon(ne)"
+            ],
+            [
+              "Elle parle {k:aussi} bien anglais qu'espagnol, mais elle comprend {k:moins} bien l'italien.",
+              "她英语说得和西班牙语一样好，但意大利语听懂的程度不如前两者。",
+              "bien 的同级与劣等比较仍用原级 aussi / moins bien"
             ],
             [
               "Cet homme est {k:plus} bon qu'habile en affaires.",
@@ -15476,9 +15481,14 @@
               "副词 mal 最高级固定用 le plus mal"
             ],
             [
-              "Le bus est parti sans nous : {k:tant pis}, l'état de la route va déjà {k:de mal en pis}.",
-              "公交车没等我们就开走了：算了吧，本来路况就每况愈下。",
-              "固定短语 tant pis / de mal en pis 保留 pis（读到能认）"
+              "Le train est complet : {k:tant pis}, nous partirons demain.",
+              "火车满员：没办法，我们明天再走。",
+              "固定叹词 tant pis 保留古旧副词 pis（读到能认）"
+            ],
+            [
+              "Sans réparations, l'état de ce pont va {k:de mal en pis}.",
+              "如果不加修缮，这座桥的状况会每况愈下。",
+              "固定短语 de mal en pis 保留古旧副词 pis（读到能认）"
             ]
           ]
         },
@@ -15487,9 +15497,9 @@
           "tier": "advanced",
           "group": "进阶比较变化",
           "h": "固定句型 il vaut mieux 各结构",
-          "text": "表达「最好做某事」用无人称 {k:il vaut mieux} + 不定式（来自 valoir，不加 de，不说 *il faut mieux），委婉建议用条件式 {k:il vaudrait mieux}，简短书面用 {k:mieux vaut}。否定把 ne pas 放在不定式前（il vaut mieux ne pas + 不定式，表示「最好不做」；il ne vaut pas mieux 否定整个比较判断）。比较两个不定式推荐用 {k:que de}（省去 de 用 que 也常见）；指明执行主语时接 {k:que} + 虚拟式。",
+          "text": "表达「最好做某事」用无人称 {k:il vaut mieux} + 不定式（来自 valoir，不加 de，不说 *il faut mieux），委婉建议用条件式 {k:il vaudrait mieux}，简短书面可用 {k:mieux vaut} / {k:mieux vaudrait}。否定把 ne pas 放在不定式前（il vaut mieux ne pas + 不定式，表示「最好不做」；il ne vaut pas mieux 否定整个比较判断，表示「并不比……更好」）。比较两个不定式推荐用 {k:que de}（省去 de 用 que 也常见）；指明执行主语时接 {k:que} + 虚拟式。",
           "formula": [
-            "{k:il vaut mieux} / {k:il vaudrait mieux} / {k:mieux vaut} (+ {k:ne pas}) + 不定式",
+            "{k:il vaut mieux} / {k:il vaudrait mieux} / {k:mieux vaut} / {k:mieux vaudrait} (+ {k:ne pas}) + 不定式",
             "{k:il vaut mieux} A {k:que (de)} B · {k:il vaut mieux que} + 主语 + 虚拟式"
           ],
           "ex": [
@@ -15504,9 +15514,19 @@
               "否定不定式把 ne pas 置于 prendre 前"
             ],
             [
+              "Il {k:ne} {v:vaut} {k:pas mieux} partir sous l'orage que d'attendre une heure.",
+              "冒着雷雨出发并不比等一小时更好。",
+              "il ne vaut pas mieux 否定整个比较判断，与 il vaut mieux ne pas 辖域不同"
+            ],
+            [
               "Il {v:vaudrait} mieux partir tôt {k:que de} rester bloqué dans les bouchons.",
               "早点出发比堵在车流里更好。",
-              "委婉条件式 vaudrait；两不定式比较推荐 que de（que 亦可）"
+              "委婉条件式 vaudrait；两不定式比较推荐 que de"
+            ],
+            [
+              "Dans ce cas, il {v:vaut} mieux attendre demain {k:que} décider dans la précipitation.",
+              "这种情况下，等到明天比仓促决定更好。",
+              "比较两个不定式也可省去 de 写 que + 不定式"
             ],
             [
               "La tempête approche : il {v:vaut} mieux {k:que} tu {v:fasses} demi-tour.",
@@ -15591,10 +15611,10 @@
           "tier": "advanced",
           "group": "进阶比较变化",
           "h": "plus 的读音：[ply]、[plyz] 与 [plys]",
-          "text": "比较词 plus 的稳定读音分三类：辅音开头的形/副前不发 s，读 [ply]（plus grand）；元音或哑音 h 开头的形/副前联诵读 [plyz]（plus intéressant、plus heureux）；肯定句句末表「更多」及算术「加」读出清音 s，作 [plys]（J'en veux plus !、trois plus cinq）。而在 plus de、动词后 plus que 与数字前，当代法语存在 [plys]（推荐，便于区别否定）与 [ply] 两读。",
+          "text": "比较词 plus 的稳定读音分三类：辅音开头的形/副前不发 s，读 [ply]（plus grand）；元音或哑音 h 开头的形/副前联诵读 [plyz]（plus intéressant、plus heureux）；肯定句句末表「更多」及算术「加」读出清音 s，作 [plys]（J'en veux plus !、trois plus cinq）。而在 plus de、动词后 plus que 及 plus de + 数字语境中，当代法语存在 [plys] 与 [ply] 两读（本应用出于与否定区分的教学建议更推荐读出清音 s，但两读均合法，不把 s 不发音判错）。",
           "formula": [
             "稳定对立：辅音前形/副 → [ply] · 元音/哑音 h 前联诵 → [plyz] · 句末肯定义 / 算术「加」→ [plys]",
-            "可变语境：plus de / 动词后 plus que / 数字前 → 推荐 [plys]，亦见 [ply]"
+            "可变语境：plus de / 动词后 plus que / plus de + 数字 → [plys] 与 [ply] 两读均可（教学常建议读出 s 以区别否定）"
           ],
           "ex": [
             [
@@ -15621,6 +15641,11 @@
               "Elle lit {k:plus} de romans et voyage {k:plus} que moi.",
               "她读的小说更多，出行也比我多。",
               "plus de 与动词后 plus que 在当代用法中有 [plys] / [ply] 两读"
+            ],
+            [
+              "Ce projet demande {k:plus} de dix heures de travail.",
+              "这个项目需要十多个小时的工作。",
+              "plus de + 数字同样存在 [plys] / [ply] 两读（区别于算术加号固定读 [plys]）"
             ]
           ]
         },
@@ -15657,9 +15682,9 @@
           "tier": "advanced",
           "group": "差值与拓展比较",
           "h": "带具体差值的比较与年龄差",
-          "text": "给比较级标明具体差值时，用介词 {p:de} 引出数量（plus grand de cinq centimètres que Marc，de + 差值可放 que 前或句末，不用 par）。表达年龄差或数量多出/少出多少时，常用「数量 + {k:de plus} / {k:de moins} + {k:que}」（avoir trois ans de plus que moi、coûter dix euros de moins que l'autre）。",
+          "text": "给比较级标明具体差值时，用介词 {p:de} 引出数量（plus grand de cinq centimètres que Marc，de + 差值可放 que 前或句末，也可前置作 de cinq centimètres plus grand 或省略 de 作 cinq centimètres plus grand，不用 par）。表达年龄差或数量多出/少出多少时，常用「数量 + {k:de plus} / {k:de moins} + {k:que}」（avoir trois ans de plus que moi、coûter dix euros de moins que l'autre）。",
           "formula": [
-            "形容词/动词差值：{k:plus} / {k:moins} + 形容词 + {p:de} + 差值 + {k:que}（或 que … de + 差值）",
+            "形容词/动词差值：{k:plus} / {k:moins} + 形容词 + {p:de} + 差值 + {k:que}（de + 差值亦可置句末或前置）",
             "年龄与数量差：数量 + {k:de plus} / {k:de moins} + {k:que}（avoir X ans de plus que）"
           ],
           "ex": [
@@ -15672,6 +15697,11 @@
               "Paul est {k:plus} grand {k:que} Marc {p:de} cinq centimètres.",
               "保罗比马克高五厘米。",
               "de + 差值亦可置于比较对象之后"
+            ],
+            [
+              "Paul est {p:de} cinq centimètres {k:plus} grand {k:que} Marc.",
+              "保罗比马克高五厘米。",
+              "差值也可前置在比较级前（口语或日常也见省去 de 的 cinq centimètres plus grand）"
             ],
             [
               "Ma sœur aînée a trois ans {k:de plus} {k:que} moi.",
@@ -15690,10 +15720,10 @@
           "tier": "advanced",
           "group": "差值与拓展比较",
           "h": "名动最高级、un des plus 与 possible",
-          "text": "名词最高级用中性 {a:le} {k:plus de} / {k:moins de} + 无冠词名词；动词最高级用动词 + {a:le} {k:plus} / {k:moins}。「最……之一」用 {k:un(e) des plus} + 复数形容词 + 复数名词。「尽可能……」结构 {k:le plus … possible} 中的 {a:possible} 保持单数不变；书面极高程度 {k:des plus} + 复数形容词（des plus encourageants）读到能认。",
+          "text": "名词最高级用中性 {a:le} {k:plus de} / {k:moins de} + 裸名词；动词最高级用 {a:le} {k:plus} / {k:moins}。「最……之一」用 {k:un(e) des plus} + 复数形/名。最高级配 {a:possible} 分三种情形：紧跟 le plus / le moins / le mieux 时不变；中间隔名词时不变为佳、配合也可；跟在复数形容词最高级后单复数两式均可、配合更受推荐。书面 {k:des plus} + 复数形容词表极高程度，读到能认。",
           "formula": [
-            "名词：{a:le} {k:plus de} + 裸名词 · 动词：动词 + {a:le} {k:plus} / {k:moins}",
-            "{k:un(e) des plus} + 复数形/名 · {k:le / la / les plus} + 形/副 + {a:possible}（不变）· {k:des plus} + 复数形"
+            "名：{a:le} {k:plus / moins de} + 裸名词 · 动：动词 + {a:le} {k:plus / moins} · {k:un(e) des plus} + 复数形/名",
+            "le plus {a:possible}（不变）· 隔名词不变为佳 · 复数形容词最高级 + {a:possible(s)}（两式均可）· {k:des plus} + 复数形"
           ],
           "ex": [
             [
@@ -15702,9 +15732,19 @@
               "名词最高级固定用中性 le plus de"
             ],
             [
+              "C'est cette salle qui consomme {a:le} {k:moins d'}électricité.",
+              "是这间教室耗电最少。",
+              "名词最高级表「最少」用中性 le moins de（元音前 d'）"
+            ],
+            [
               "C'est ce roman qui m'a {a:le} {k:plus} marqué.",
               "最打动我的是这部小说。",
               "动词最高级固定用中性 le plus"
+            ],
+            [
+              "Parmi ces trois sports, c'est la natation qui me fatigue {a:le} {k:moins}.",
+              "在这三项运动中，游泳最不让我觉得累。",
+              "动词最高级表「最不」用动词后中性 le moins"
             ],
             [
               "Le Louvre est l'{k:un des plus} grands musées d'Europe.",
@@ -15712,9 +15752,14 @@
               "un des plus 后接复数形容词与复数名词"
             ],
             [
+              "Évitez {k:le plus} {a:possible} les retards.",
+              "请尽可能避免迟到。",
+              "possible 紧跟 le plus / le moins / le mieux 时保持不变"
+            ],
+            [
               "Rédigez les réponses les {k:plus} claires {a:possible}.",
               "请把回答写得尽可能清楚。",
-              "le plus … possible 中的 possible 不变性数"
+              "跟在复数形容词最高级后，possible 与 possibles 两式均可（配合更受推荐）"
             ],
             [
               "Les résultats de cette étude sont {k:des plus} encourageants.",
@@ -15748,6 +15793,11 @@
               "Ce débit est nettement {a:supérieur} {p:à} celui d'avant.",
               "这个网速明显高于以前。",
               "supérieur 自带比较义，配介词 à，不加 plus"
+            ],
+            [
+              "Le coût final reste {a:inférieur} {p:à} notre budget initial.",
+              "最终花费仍然低于我们最初的预算。",
+              "inférieur 同样自带比较义，固定配介词 à"
             ],
             [
               "En hiver, il {v:préfère} le thé chaud {p:au} café glacé.",
@@ -15786,6 +15836,16 @@
               "Ce détail reste de {a:moindre} importance dans le rapport.",
               "这个细节在报告中不太重要。",
               "固定书面搭配 de moindre importance（读到能认）"
+            ],
+            [
+              "Si vous avez {a:le moindre} doute, relisez la consigne.",
+              "如果您有丝毫疑问，请重读说明。",
+              "固定抽象搭配 le moindre doute（读到能认）"
+            ],
+            [
+              "Je n'ai pas {a:la moindre} idée de l'heure qu'il est.",
+              "我完全不知道现在是几点。",
+              "固定抽象搭配 la moindre idée（读到能认）"
             ]
           ]
         },
@@ -15952,9 +16012,9 @@
               "J'en veux plus ! · Trois plus cinq"
             ],
             [
-              "plus de / 动词后 plus que / 数字前",
-              "[plys]（亦见 [ply]）",
-              "plus de temps、voyager plus que moi"
+              "plus de / 动词后 plus que / plus de + 数字",
+              "[plys] 与 [ply] 两读均可",
+              "plus de temps、voyager plus que moi、plus de dix heures"
             ]
           ]
         }
@@ -16155,6 +16215,8 @@
         { "match": "Cette deuxième version du texte est aussi bonne que la première.", "g": "comp-meilleur-mieux" },
         { "match": "Après la rénovation, l'acoustique de cette salle est bien meilleure qu'avant.", "g": "comp-meilleur-mieux" },
         { "match": "Dans ce portrait littéraire, l'auteur écrit que ce personnage est plus bon qu'habile en affaires.", "g": "comp-meilleur-mieux" },
+        { "match": "Après trois jours de repos, mon grand-père va mieux ce matin.", "g": "comp-meilleur-mieux" },
+        { "match": "Dans cette salle bruyante, j'entends moins bien qu'au premier rang.", "g": "comp-meilleur-mieux" },
         { "match": "Le mont Blanc est le plus haut sommet des Alpes occidentales.", "g": "comp-superlatif-basic" },
         { "match": "Selon cet article, le safran reste l'épice la plus chère au monde.", "g": "comp-superlatif-basic" },
         { "match": "Cette bibliothèque figure parmi les bâtiments les plus anciens de la ville.", "g": "comp-superlatif-basic" },
@@ -16167,6 +16229,8 @@
         { "match": "Ce sentier est verglacé : il vaut mieux ne pas sortir sans chaussures adaptées.", "g": "comp-vaut-mieux" },
         { "match": "La salle est déjà presque pleine : il vaudrait mieux arriver dix minutes plus tôt.", "g": "comp-vaut-mieux" },
         { "match": "Le verglas rend la route dangereuse : il vaut mieux que tu feras demi-tour maintenant.", "g": "comp-vaut-mieux" },
+        { "match": "Les deux solutions coûtent aussi cher : il ne vaut pas mieux choisir la première que la seconde.", "g": "comp-vaut-mieux" },
+        { "match": "Face à ce doute, il vaut mieux vérifier les chiffres que répondre au hasard.", "g": "comp-vaut-mieux" },
         { "match": "La réparation de cette montre prendra moins de vingt minutes.", "g": "comp-plus-de-num" },
         { "match": "Ce grand four consomme plus que deux petits appareils réunis.", "g": "comp-plus-de-num" },
         { "match": "Dépêche-toi : il ne reste plus que trois places pour la séance de 20 h.", "g": "comp-plus-de-num" },
@@ -16177,9 +16241,10 @@
         { "match": "Cette année, l'hiver n'est pas aussi rigoureux que l'an dernier.", "g": "comp-neg-omit" },
         { "match": "J'ai essayé les deux vestes : la bleue est nettement plus légère.", "g": "comp-neg-omit" },
         { "match": "Ce film est moins long que le roman.", "g": "comp-neg-omit" },
-        { "match": "Dans ce bassin, cet enfant nage que un poisson.", "g": "comp-neg-omit" },
+        { "match": "Dans cette piscine, cet enfant nage que son grand frère.", "g": "comp-neg-omit" },
         { "match": "Dans « Elle marche plus lentement après sa blessure », le mot « plus » se prononce /ply/.", "g": "comp-plus-pron" },
         { "match": "Dans « Trois plus cinq font huit », le mot « plus » se prononce /plys/.", "g": "comp-plus-pron" },
+        { "match": "Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce /plys/ ou /ply/.", "g": "comp-plus-pron" },
         { "match": "Pour moi, Paris reste ma plus belle découverte de ce voyage.", "g": "comp-poss-superlatif" },
         { "match": "J'ai encadré ma photo la plus ancienne dans le salon.", "g": "comp-poss-superlatif" },
         { "match": "Claire est ma meilleure amie depuis l'école primaire.", "g": "comp-poss-superlatif" },
@@ -16196,14 +16261,19 @@
         { "match": "Pour respecter le délai, rédigez les réponses les plus claires possible.", "g": "comp-superlatif-ext" },
         { "match": "L'architecte souhaite utiliser les matériaux les moins coûteux possibles.", "g": "comp-superlatif-ext" },
         { "match": "Les résultats de cette étude se révèlent des plus encourageants.", "g": "comp-superlatif-ext" },
+        { "match": "Parmi les quatre candidats, c'est lui qui a commis le moins de fautes.", "g": "comp-superlatif-ext" },
+        { "match": "De toutes ces tâches ménagères, c'est le repassage que j'aime le moins.", "g": "comp-superlatif-ext" },
         { "match": "Depuis sa promotion, elle voyage davantage pour son travail.", "g": "comp-lexical-davantage" },
         { "match": "Le débit de cette fibre est nettement supérieur à celui de notre ancienne connexion.", "g": "comp-lexical-davantage" },
         { "match": "En hiver, mon frère préfère le thé chaud au café glacé.", "g": "comp-lexical-davantage" },
         { "match": "La qualité de ce tissu est plus supérieure à celle du modèle standard.", "g": "comp-lexical-davantage" },
         { "match": "Ce nouveau service offre davantage de souplesse aux usagers.", "g": "comp-lexical-davantage" },
+        { "match": "Grâce aux économies d'énergie, la facture de janvier est inférieure à celle de décembre.", "g": "comp-lexical-davantage" },
         { "match": "Cette chambre d'amis est plus petite que notre salon.", "g": "comp-petit-moindre" },
         { "match": "Grâce au recyclage, l'atelier fabrique ces pièces à moindre coût.", "g": "comp-petit-moindre" },
         { "match": "Si vous avez le moindre doute sur ce calcul, vérifiez le tableau.", "g": "comp-petit-moindre" },
+        { "match": "Dans ce dossier, le risque financier reste moindre que prévu.", "g": "comp-petit-moindre" },
+        { "match": "Dans le bilan annuel, ce retard technique reste un point de moindre importance.", "g": "comp-petit-moindre" },
         { "match": "À mon avis, c'est le meilleur film que j'aie vu jusqu'à présent.", "g": "comp-superlatif-nuances" },
         { "match": "Le Nil reste l'un des plus longs fleuves qui traversent le continent africain.", "g": "comp-superlatif-nuances" },
         { "match": "C'est à l'aube que la mer est le plus calme dans cette baie.", "g": "comp-superlatif-nuances" },

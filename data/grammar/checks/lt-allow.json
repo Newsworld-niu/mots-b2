@@ -182,7 +182,7 @@
   {"text":"Dans ce rapport, les enquêteurs n'ont nulle part mentionné l'origine exacte du retard.","rule":"AGREEMENT_PARTICULAR","match":"nulle part mentionné","offset":38,"why":"正式书面语中带较长后置补语时，否定地点副词 nulle part 插在助动词 ont 与过去分词 mentionné 之间，LT 误把 mentionné 解析为修饰阴性名词 part 的形容词。"},
   {"text":"Dans cet arrêt ancien, la cour n'a nulle part constaté d'infraction aux statuts de l'association.","rule":"AGREEMENT_PARTICULAR","match":"nulle part constaté","offset":35,"why":"正式文书原句正确识读题展示带较长后置补语时 nulle part 插在助动词 a 与过去分词 constaté 之间的书面用法，LT 误把 constaté 解析为修饰阴性名词 part 的形容词。"},
   {"text":"Elle a dix livres ; son frère en a moins qu'elle.","rule":"A_ACCENT","match":"a","offset":33,"why":"en a moins 中 a 为动词 avoir 的第三人称单数（主语 son frère，代词 en 替代数量），非介词 à。"},
-  {"text":"Rédigez les réponses les plus claires possible.","rule":"AGREEMENT_POSTPONED_ADJ","match":"possible","offset":38,"why":"复数形容词最高级后 possible 作省略结构保持不变（OQLF BDL 21561）。"},
+  {"text":"Rédigez les réponses les plus claires possible.","rule":"AGREEMENT_POSTPONED_ADJ","match":"possible","offset":38,"why":"复数形容词最高级后 possible 与 possibles 两式均可，配合更受推荐（OQLF BDL 21561）。"},
   {"text":"Ce détail reste de moindre importance dans le rapport.","rule":"AGREEMENT_PARTICULAR","match":"moindre importance","offset":19,"why":"de moindre importance 为法语固定单数搭配，表示「次要的、不太重要的」，不改复数。"},
   {"text":"Le magasin ferme à 19 h : mieux vaut y aller maintenant.","rule":"IL_FAUT","match":"mieux vaut","offset":26,"why":"mieux vaut + 不定式是 il vaut mieux 的规范精炼变体（Académie / Grevisse），该题专门展示并接受此变体。"},
   {"text":"Mieux vaut vérifier l'horaire du train avant de partir.","rule":"IL_FAUT","match":"Mieux vaut","offset":0,"why":"mieux vaut + 不定式是 il vaut mieux 的规范精炼变体（Académie / Grevisse），该题专门展示并接受此变体。"},
@@ -192,5 +192,13 @@
   {"text":"Dans « Ce dessert est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.","rule":"FR_SPELLING_RULE","match":"plys","offset":82,"why":"两斜线之间是句末肯定义 plus 的音标转写 /plys/，非拼写错误。"},
   {"text":"Dans « Elle marche plus lentement après sa blessure », le mot « plus » se prononce /ply/.","rule":"FR_SPELLING_RULE","match":"ply","offset":84,"why":"两斜线之间是 plus 在辅音前副词比较级的音标转写 /ply/，非拼写错误。"},
   {"text":"Dans « Trois plus cinq font huit », le mot « plus » se prononce /plys/.","rule":"FR_SPELLING_RULE","match":"plys","offset":65,"why":"两斜线之间是算术加号 plus 的音标转写 /plys/，非拼写错误。"},
-  {"text":"Pour respecter le délai, rédigez les réponses les plus claires possible.","rule":"AGREEMENT_POSTPONED_ADJ","match":"possible","offset":63,"why":"复数形容词最高级后 possible 作省略结构保持不变（OQLF BDL 21561）。"}
+  {"text":"Pour respecter le délai, rédigez les réponses les plus claires possible.","rule":"AGREEMENT_POSTPONED_ADJ","match":"possible","offset":63,"why":"复数形容词最高级后 possible 与 possibles 两式均可，配合更受推荐（OQLF BDL 21561）。"},
+  {"text":"Léa a autant de frères qu'en a Tom.","rule":"A_ACCENT","match":"a","offset":29,"why":"qu'en a Tom 中 a 为动词 avoir 的第三人称单数（倒装主语 Tom，代词 en 替代数量），非介词 à。"},
+  {"text":"Léa a tout autant de frères qu'en a Tom.","rule":"A_ACCENT","match":"a","offset":34,"why":"qu'en a Tom 中 a 为动词 avoir 的第三人称单数（倒装主语 Tom，代词 en 替代数量），非介词 à。"},
+  {"text":"Le magasin ferme à 19 h : mieux vaudrait y aller maintenant.","rule":"IL_FAUT","match":"mieux vaudrait","offset":26,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条并列收录的规范条件式变体，该题按 R6 接受此写法。"},
+  {"text":"Mieux vaudrait vérifier l'horaire du train avant de partir.","rule":"IL_FAUT","match":"Mieux vaudrait","offset":0,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条并列收录的规范条件式变体，该题按 R6 接受此写法。"},
+  {"text":"Avant de partir, mieux vaut vérifier l'horaire du train.","rule":"IL_FAUT","match":"mieux vaut","offset":17,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条收录的规范精炼变体，状语 avant de partir 前置亦成立。"},
+  {"text":"Avant de partir, mieux vaudrait vérifier l'horaire du train.","rule":"IL_FAUT","match":"mieux vaudrait","offset":17,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条收录的规范条件式变体，状语 avant de partir 前置亦成立。"},
+  {"text":"Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce /plys/ ou /ply/.","rule":"FR_SPELLING_RULE","match":"plys","offset":96,"why":"两斜线之间是 plus 可变语境两读之一的音标转写 /plys/，非拼写错误。"},
+  {"text":"Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce /plys/ ou /ply/.","rule":"FR_SPELLING_RULE","match":"ply","offset":106,"why":"两斜线之间是 plus 可变语境两读之一的音标转写 /ply/，非拼写错误。"}
 ]

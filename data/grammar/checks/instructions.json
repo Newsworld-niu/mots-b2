@@ -55,5 +55,122 @@
     "cue": "保留前句的具体方位介词",
     "starts": "devant",
     "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
+  },
+  "comparatif:u0azuh": {
+    "cue": "以 Ta voiture 开头",
+    "starts": "Ta voiture",
+    "source": "data/grammar/coverage/comparatif.json#comp-adj-adv-basic"
+  },
+  "comparatif:xse72k": {
+    "cue": "用 plus 构成",
+    "starts": "plus",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-bare-and-verb"
+  },
+  "comparatif:zjrl9p": {
+    "cue": "以 Léa 开头",
+    "starts": "Léa",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-bare-and-verb"
+  },
+  "comparatif:7868t6": {
+    "cue": "以 Ce gâteau 开头",
+    "starts": "Ce gâteau",
+    "source": "data/grammar/coverage/comparatif.json#comp-meilleur-mieux-core"
+  },
+  "comparatif:1516hfu": {
+    "cue": "以 C'est le parc… 开头",
+    "starts": "C'est le parc",
+    "source": "data/grammar/coverage/comparatif.json#comp-superlatif-position"
+  },
+  "comparatif:1kzosfr": {
+    "cue": "以 La robe 开头",
+    "starts": "La robe",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-aussi-autant-err"
+  },
+  "comparatif:aecsoz": {
+    "cue": "委婉建议语气",
+    "tense": "cond",
+    "compound": false,
+    "source": "data/grammar/coverage/comparatif.json#comp-vaut-mieux-inf-cond"
+  },
+  "comparatif:dfupvv": {
+    "cue": "日常习惯",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/comparatif.json#comp-plus-dun-moins-de-deux-agree"
+  },
+  "comparatif:1uejtgb": {
+    "cue": "以 Ce film 开头",
+    "starts": "Ce film",
+    "source": "data/grammar/coverage/comparatif.json#comp-neg-pas-si-aussi"
+  },
+  "comparatif:1ctx574": {
+    "cue": "以 C'est mon roman… 开头",
+    "starts": "C'est mon roman",
+    "source": "data/grammar/coverage/comparatif.json#comp-poss-superlatif-pre-post"
+  },
+  "comparatif:6bci70": {
+    "cue": "以 Paul 开头",
+    "starts": "Paul",
+    "source": "data/grammar/coverage/comparatif.json#comp-diff-amount-de"
+  },
+  "comparatif:1yxaduf": {
+    "cue": "用 davantage 构成",
+    "starts": "davantage",
+    "source": "data/grammar/coverage/comparatif.json#comp-davantage-usage"
+  },
+  "comparaison-nuances:1swyfc3": {
+    "cue": "用 pareil 搭配介词",
+    "starts": "pareilles",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-same-pareil-register"
+  },
+  "comparaison-nuances:3yxfi2": {
+    "cue": "补上赘词与中性代词",
+    "structure": "expletive",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-ne-expletif-le-optional"
+  },
+  "comparaison-nuances:mrwvye": {
+    "cue": "用 tel que",
+    "starts": "telles",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-comme-tel-que-agree"
+  },
+  "comparaison-nuances:1gipns6": {
+    "cue": "用 plutôt 构成的表达",
+    "starts": "plutôt",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-choice-plutot-parallel"
+  },
+  "comparaison-nuances:namylh": {
+    "cue": "用 plus … plus … 合并成一句",
+    "starts": "Plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-plus-directions-et"
+  },
+  "comparaison-nuances:1fbes7s": {
+    "cue": "用 plus 构成",
+    "starts": "plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-de-num-boundary"
+  },
+  "comparaison-nuances:46wte9": {
+    "cue": "以 Il commente 开头",
+    "starts": "Il commente",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-comme-si-anterior"
+  },
+  "comparaison-nuances:1qu84xg": {
+    "cue": "用 Plus … plus … 改写",
+    "starts": "Plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-plus-noun-de-shift"
+  },
+  "comparaison-nuances:175ndep": {
+    "cue": "用 tel quel",
+    "starts": "telle",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-tel-quel-agree"
+  },
+  "comparaison-nuances:162kgln": {
+    "cue": "以 Nous restons à la maison 开头",
+    "starts": "Nous restons à la",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-choice-plutot-que-de-inf"
+  },
+  "comparaison-nuances:1ajfdee": {
+    "cue": "用 tout 构成",
+    "starts": "tout",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
   }
 }

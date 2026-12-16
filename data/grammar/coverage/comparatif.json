@@ -239,9 +239,8 @@
       "claim": "形容词 bon 的优等比较级与最高级为 meilleur(e)(s) / le meilleur，副词 bien 为 mieux / le mieux；原级词类分工与 adverbes、mots-confondus 互链。",
       "cue": "bon 和 bien 的优等比较级与最高级不规则",
       "examples": [
-        "Ce gâteau est {a:meilleur} que l'autre.",
-        "Elle chante {a:mieux} que moi.",
-        "C'est la {a:meilleure} décision de l'année."
+        "Ce café fraîchement moulu est {k:bien} {a:meilleur} que celui d'hier.",
+        "C'est la {a:meilleure} violoniste du groupe : elle joue {a:mieux} que moi."
       ],
       "drills": [
         { "s": "C'est le meilleur film de l'année." },
@@ -270,16 +269,20 @@
       "claim": "评价做法或情况好转用副词 c'est mieux / aller mieux，评价食物品质或天气用 c'est meilleur / il fait meilleur；同级与劣等比较仍用 aussi / moins bon(ne) 与 aussi / moins bien。",
       "cue": "食物评价 c'est meilleur、天气 il fait meilleur",
       "examples": [
-        "Mon grand-père va {a:mieux} aujourd'hui.",
-        "Prendre le métro, c'est {a:mieux}, mais cette tarte, c'est {a:meilleur}.",
-        "Cette version est {k:aussi} bonne que la première, et ce café est {k:bien} {a:meilleur}."
+        "Mon grand-père va {a:mieux} aujourd'hui ; marcher un peu le matin, c'est {a:mieux} pour sa santé.",
+        "Goûte cette tarte aux fraises faite maison : c'est {a:meilleur}.",
+        "Au bord de la mer, il fait {a:meilleur} en juin qu'en plein mois d'août.",
+        "Cette version est {k:aussi} bonne que la première, mais la troisième reste {k:moins} bonne.",
+        "Elle parle {k:aussi} bien anglais qu'espagnol, mais elle comprend {k:moins} bien l'italien."
       ],
       "drills": [
         { "s": "Pour rentrer sous cette pluie, prendre le métro, c'est mieux que de marcher une heure." },
         { "s": "Goûte cette tarte aux fraises faite maison : c'est meilleur que le gâteau industriel." },
         { "s": "Au bord de la mer, il fait meilleur en juin qu'en plein mois d'août." },
         { "s": "Cette deuxième version du texte est aussi bonne que la première." },
-        { "s": "Cette tarte est moins bonne que ce gâteau." }
+        { "s": "Cette tarte est moins bonne que ce gâteau." },
+        { "s": "Après trois jours de repos, mon grand-père va mieux ce matin." },
+        { "s": "Dans cette salle bruyante, j'entends moins bien qu'au premier rang." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Meilleur et mieux", "topic": "c'est meilleur / c'est mieux 与 aussi bon", "status": "unchecked" }
@@ -291,10 +294,10 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "comp-meilleur-mieux",
-      "claim": "加强 meilleur / mieux 等比较级程度时不能用 très，须用 bien、beaucoup、nettement 等副词，完整开放集合主讲见 comparaison-nuances。",
+      "claim": "加强 meilleur / mieux 等比较级程度时不能用 très，常用 bien、beaucoup、nettement 等副词，完整开放集合主讲见 comparaison-nuances。",
       "cue": "加强程度用 bien、beaucoup、nettement 等，不用 très",
       "examples": [
-        "Cette version est {k:aussi} bonne que la première, et ce café est {k:bien} {a:meilleur}."
+        "Ce café fraîchement moulu est {k:bien} {a:meilleur} que celui d'hier."
       ],
       "drills": [
         { "s": "Après la rénovation, l'acoustique de cette salle est bien meilleure qu'avant." },
@@ -346,8 +349,8 @@
         "Elle chante meilleure que moi."
       ],
       "examples": [
-        "Ce gâteau est {a:meilleur} que l'autre.",
-        "Elle chante {a:mieux} que moi."
+        "Ce café fraîchement moulu est {k:bien} {a:meilleur} que celui d'hier.",
+        "C'est la {a:meilleure} violoniste du groupe : elle joue {a:mieux} que moi."
       ],
       "drills": [
         { "s": "À mon avis, le pain de cette boulangerie est plus bon que celui du supermarché." },
@@ -503,7 +506,8 @@
       "claim": "副词 mal 的古旧比较级 pis 保留在 tant pis、de mal en pis 等固定说法中，读到能认。",
       "cue": "古旧形式 pis 保留在 tant pis",
       "examples": [
-        "Le bus est parti sans nous : {k:tant pis}, l'état de la route va déjà {k:de mal en pis}."
+        "Le train est complet : {k:tant pis}, nous partirons demain.",
+        "Sans réparations, l'état de ce pont va {k:de mal en pis}."
       ],
       "drills": [
         { "s": "Le bus est parti sans nous : tant pis, nous prendrons le suivant." },
@@ -519,7 +523,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "comp-vaut-mieux",
-      "claim": "表达「最好做某事」用无人称 il vaut mieux / il vaudrait mieux / mieux vaut 直接接不定式（不加 de）；委婉建议用法与 conditionnel 互链。",
+      "claim": "表达「最好做某事」用无人称 il vaut mieux / il vaudrait mieux / mieux vaut / mieux vaudrait 直接接不定式（不加 de）；委婉建议用法与 conditionnel 互链。",
       "cue": "表达「最好做某事」用无人称 il vaut mieux + 不定式",
       "examples": [
         "Il {v:vaut} mieux réserver les billets à l'avance.",
@@ -552,11 +556,13 @@
       "cue": "否定把 ne pas 放在不定式前",
       "examples": [
         "Par ce verglas, il {v:vaut} mieux {k:ne pas} prendre la voiture.",
+        "Il {k:ne} {v:vaut} {k:pas mieux} partir sous l'orage que d'attendre une heure.",
         "La tempête approche : il {v:vaut} mieux {k:que} tu {v:fasses} demi-tour."
       ],
       "drills": [
         { "s": "Ce sentier est verglacé : il vaut mieux ne pas sortir sans chaussures adaptées." },
         { "s": "Si tu as mal au dos, il vaut mieux ne pas porter cette caisse." },
+        { "s": "Les deux solutions coûtent aussi cher : il ne vaut pas mieux choisir la première que la seconde." },
         { "s": "Avant ce long trajet sur autoroute, il vaut mieux que tu fasses vérifier tes freins." },
         { "s": "Le verglas rend la route dangereuse : il vaut mieux que tu feras demi-tour maintenant." }
       ],
@@ -573,10 +579,12 @@
       "claim": "比较两个不定式时推荐用 il vaut mieux A que de B，省去 de 写 que B 在现代法语中也常见。",
       "cue": "比较两个不定式推荐用 que de（省去 de 用 que 也常见）",
       "examples": [
-        "Il {v:vaudrait} mieux partir tôt {k:que de} rester bloqué dans les bouchons."
+        "Il {v:vaudrait} mieux partir tôt {k:que de} rester bloqué dans les bouchons.",
+        "Dans ce cas, il {v:vaut} mieux attendre demain {k:que} décider dans la précipitation."
       ],
       "drills": [
-        { "s": "Pour éviter les erreurs, il vaut mieux relire lentement que de copier à toute vitesse." }
+        { "s": "Pour éviter les erreurs, il vaut mieux relire lentement que de copier à toute vitesse." },
+        { "s": "Face à ce doute, il vaut mieux vérifier les chiffres que répondre au hasard." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Valoir mieux", "topic": "il vaut mieux A que (de) B", "status": "unchecked" }
@@ -730,7 +738,7 @@
         { "s": "J'ai essayé les deux vestes : la bleue est nettement plus légère." },
         { "s": "Elle est rousse comme sa grand-mère." },
         { "s": "Ma petite sœur est gauchère comme notre oncle." },
-        { "s": "Dans ce bassin, cet enfant nage que un poisson." }
+        { "s": "Dans cette piscine, cet enfant nage que son grand frère." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "比较对象省略与 comme 表「像」", "status": "unchecked" }
@@ -768,13 +776,14 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "comp-plus-pron",
-      "claim": "在 plus de、动词后 plus que 与数字前，当代法语存在 [plys]（推荐，便于与否定区分）与 [ply] 两读，不将 [ply] 判错。",
-      "cue": "而在 plus de、动词后 plus que 与数字前",
+      "claim": "在 plus de、动词后 plus que 与 plus de + 数字语境中，当代法语存在 [plys] 与 [ply] 两读（教学建议读出清音 s 以便区分否定，但两读均合法，不将 [ply] 判错）。",
+      "cue": "plus de、动词后 plus que 及 plus de + 数字语境中",
       "examples": [
-        "Elle lit {k:plus} de romans et voyage {k:plus} que moi."
+        "Elle lit {k:plus} de romans et voyage {k:plus} que moi.",
+        "Ce projet demande {k:plus} de dix heures de travail."
       ],
       "drills": [
-        { "s": "Dans « Ce dessert est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/." }
+        { "s": "Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce /plys/ ou /ply/." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Prononciation de plus", "topic": "plus de / plus que 的两读变体", "status": "unchecked" }
@@ -832,11 +841,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "comp-diff-amount",
-      "claim": "给比较级标明具体差值时用介词 de 引出数量（plus longue de vingt centimètres que，亦可置于句末），不用 par。",
+      "claim": "给比较级标明具体差值时用介词 de 引出数量（plus longue de vingt centimètres que，亦可置于句末或前置作 de cinq centimètres plus grand / cinq centimètres plus grand），不用 par。",
       "cue": "给比较级标明具体差值时，用介词 de 引出数量",
       "examples": [
         "Cette table est {k:plus} longue {p:de} vingt centimètres {k:que} l'ancienne.",
-        "Paul est {k:plus} grand {k:que} Marc {p:de} cinq centimètres."
+        "Paul est {k:plus} grand {k:que} Marc {p:de} cinq centimètres.",
+        "Paul est {p:de} cinq centimètres {k:plus} grand {k:que} Marc."
       ],
       "drills": [
         { "s": "Cette table en chêne est plus longue de vingt centimètres que l'ancienne." },
@@ -877,12 +887,16 @@
       "cue": "名词最高级用中性 le plus de",
       "examples": [
         "C'est notre équipe qui a recueilli {a:le} {k:plus de} réponses.",
+        "C'est cette salle qui consomme {a:le} {k:moins d'}électricité.",
         "C'est ce roman qui m'a {a:le} {k:plus} marqué.",
+        "Parmi ces trois sports, c'est la natation qui me fatigue {a:le} {k:moins}.",
         "Le Louvre est l'{k:un des plus} grands musées d'Europe."
       ],
       "drills": [
         { "s": "Parmi les trois équipes, c'est la nôtre qui a recueilli le plus de réponses." },
+        { "s": "Parmi les quatre candidats, c'est lui qui a commis le moins de fautes." },
         { "s": "De tous les romans de cet auteur, c'est celui-ci qui m'a le plus marqué." },
+        { "s": "De toutes ces tâches ménagères, c'est le repassage que j'aime le moins." },
         { "s": "Le Louvre reste l'un des plus grands musées d'Europe." }
       ],
       "refs": [
@@ -895,9 +909,10 @@
       "kind": "condition",
       "strength": "must",
       "rule": "comp-superlatif-ext",
-      "claim": "le / la / les plus … possible 中的 possible 保持单数不变；书面 des plus + 复数形容词表极高程度（配合细则与 adj-agree 互链）。",
-      "cue": "le plus … possible 中的 possible 保持单数不变",
+      "claim": "最高级配 possible 分三种情形：紧跟 le plus / le moins / le mieux 时不变；中间隔名词时不变为佳、配合也可；跟在复数形容词最高级后单复数两式均可、配合更受推荐（均不判错）；书面 des plus + 复数形容词表极高程度（配合细则与 adj-agree 互链）。",
+      "cue": "最高级配 possible 分三种情形",
       "examples": [
+        "Évitez {k:le plus} {a:possible} les retards.",
         "Rédigez les réponses les {k:plus} claires {a:possible}.",
         "Les résultats de cette étude sont {k:des plus} encourageants."
       ],
@@ -950,14 +965,16 @@
       "kind": "condition",
       "strength": "must",
       "rule": "comp-lexical-davantage",
-      "claim": "词汇性比较形容词 supérieur / inférieur / antérieur / postérieur 固定配介词 à；préférer A à B 比较两事物同样配介词 à。",
+      "claim": "词汇性比较形容词 supérieur / inférieur 固定配介词 à（不加 plus）；préférer A à B 比较两事物同样配介词 à。",
       "cue": "词汇性比较形容词 supérieur、inférieur",
       "examples": [
         "Ce débit est nettement {a:supérieur} {p:à} celui d'avant.",
+        "Le coût final reste {a:inférieur} {p:à} notre budget initial.",
         "En hiver, il {v:préfère} le thé chaud {p:au} café glacé."
       ],
       "drills": [
         { "s": "Le débit de cette fibre est nettement supérieur à celui de notre ancienne connexion." },
+        { "s": "Grâce aux économies d'énergie, la facture de janvier est inférieure à celle de décembre." },
         { "s": "En hiver, mon frère préfère le thé chaud au café glacé." }
       ],
       "refs": [
@@ -1004,7 +1021,8 @@
         "Le {a:moindre} bruit le réveille aussitôt."
       ],
       "drills": [
-        { "s": "Cette chambre d'amis est plus petite que notre salon." }
+        { "s": "Cette chambre d'amis est plus petite que notre salon." },
+        { "s": "Dans ce dossier, le risque financier reste moindre que prévu." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "plus petit 与 moindre 的语义倾向", "status": "unchecked" }
@@ -1020,12 +1038,15 @@
       "cue": "高频固定搭配如 le moindre doute",
       "examples": [
         "Cette solution fonctionne à {a:moindre} coût.",
-        "Ce détail reste de {a:moindre} importance dans le rapport."
+        "Ce détail reste de {a:moindre} importance dans le rapport.",
+        "Si vous avez {a:le moindre} doute, relisez la consigne.",
+        "Je n'ai pas {a:la moindre} idée de l'heure qu'il est."
       ],
       "drills": [
         { "s": "Je n'en ai pas la moindre idée." },
         { "s": "Grâce au recyclage, l'atelier fabrique ces pièces à moindre coût." },
-        { "s": "Si vous avez le moindre doute sur ce calcul, vérifiez le tableau." }
+        { "s": "Si vous avez le moindre doute sur ce calcul, vérifiez le tableau." },
+        { "s": "Dans le bilan annuel, ce retard technique reste un point de moindre importance." }
       ],
       "refs": [
         { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.)", "topic": "moindre 的固定搭配", "status": "unchecked" }
@@ -1086,35 +1107,37 @@
       "id": "dec-comp-poss-tier",
       "topic": "comp-poss-superlatif 从 detail 升至 advanced",
       "positions": {
-        "fable": "保留在 detail，仅补题消除零题规则。",
-        "opus": "该规则含高频正误卡与行内错形 *ma la meilleure amie，按契约 error 须为 must 且不能落在 detail，且主有词最高级属 A2/B1 常用高频表达，应升至 advanced。"
+        "fable": "提名 F-C09（最高级冠词与主有词），定稿确认将 comp-poss-superlatif 从 detail 升至 advanced，保留原 id、正误卡与首例。",
+        "opus": "提名 O-C14（主有词与冠词），并指出该规则含高频正误卡与行内错形 *ma la meilleure amie，按契约 error 须为 must 且不能落在 detail，三方一致同意升至 advanced。"
       },
       "ruling": "将 comp-poss-superlatif 从 detail 升至 advanced，保留原 id、正误卡与首例，补足 5 道练习题。",
-      "reason": "既符合日常使用频率，又满足 detail 规则不承载 must/error 与正误卡的统一契约。",
+      "reason": "旧讲义将该规则置于 detail 层且零题、同时挂有正误卡；三方一致决定升至 advanced，既符合 A2/B1 日常频率，又满足 detail 规则不承载 must/error 与正误卡的统一契约。",
       "items": ["comp-poss-superlatif-pre-post", "comp-poss-superlatif-double-det-err"],
       "candidates": ["F-C09", "O-C14"]
     },
     {
       "id": "dec-comp-plus-pron-variable",
-      "topic": "动词后 plus que 与 plus de 的读音是否把 [ply] 判错",
+      "topic": "动词后 plus que 与 plus de 的读音口径（不把 [ply] 判错）",
       "positions": {
-        "fable": "初稿沿用旧题把动词后 plus que 统一归入 [plys]。",
-        "opus": "据 OQLF 记载，plus de 与动词后 plus que 在当代法语中存在 [plys] 与 [ply] 两读，旧题 bz6g0h 将 /ply/ 判错失准，应撤题并只考稳定对立。"
+        "fable": "提名 F-C17（plus 读音），核查旧题 bz6g0h 将动词后 plus que 的 /ply/ 判错失准，定稿要求分语境说明稳定对立与可变两读。",
+        "astra": "提名 A-C15（plus 在数字、联诵、句末的读音），强调稳定对立语境与可变语境分开考核。",
+        "opus": "提名 O-C29（plus 两读），同意撤换 bz6g0h，稳定读音题仅考辅音前、联诵、句末肯定义与算术加号，可变语境改考两读均可。"
       },
-      "ruling": "撤下 bz6g0h 并在 drill-changes.json 登记理由，读音练习仅考辅音前、元音联诵、句末肯定义与算术加号四类稳定对立，讲义如实说明可变语境的两读。",
-      "reason": "防止将母语者广泛使用的合法读音判作错误，同时保持教学上推荐 [plys] 以便区分否定的指导价值。",
+      "ruling": "撤下 bz6g0h 并在 drill-changes.json 登记理由，读音练习区分稳定对立与可变语境（plus de、动词后 plus que、plus de + 数字考两读均可）。",
+      "reason": "旧题 bz6g0h 误将动词后 plus que 的 /ply/ 判错；据 OQLF 23066，plus de 可读 [ply] 或 [plys]，动词后 plus que 有时读 [plys] 亦可保留 [ply]（本应用出于与否定区分的教学建议推荐读出清音 s，并非 OQLF 排他要求），三方一致同意两读均不可判错。",
       "items": ["comp-plus-pron-stable", "comp-plus-pron-variable"],
       "candidates": ["F-C17", "A-C15", "O-C29"]
     },
     {
       "id": "dec-comp-plus-bon-and-tendencies",
-      "topic": "plus bon 例外与 pire / moindre 的规范强度",
+      "topic": "plus bon 例外与 pire / moindre 的规范强度共识",
       "positions": {
-        "fable": "按常规教学把 plus bon 写成禁止，pire / moindre 按具体与抽象划分。",
-        "astra": "同一对象的两种性质对举（plus bon qu'habile）属合法书面例外；pire / plus mauvais 与 moindre / plus petit 是语义倾向而非硬性禁区，不能相互判错。"
+        "fable": "提名 F-C07（plus bon 的例外）与 F-C08（pire / moindre 的倾向），定稿要求不将 plus bon 写成无条件禁止，并将 pire / moindre 写成倾向。",
+        "astra": "提名 A-C11（两性质对举）与 A-C12（好坏、大小的偏好和例外），强调交叉用法可接受、不得相互判错。",
+        "opus": "提名 O-C08（plus bon que 对举）、O-C10（pire 与 plus mauvais）与 O-C12（moindre 与 plus petit），认同按例外与倾向分级处理。"
       },
       "ruling": "将两性质对举 plus bon 列为 recognize 例外，将 pire / plus mauvais 与 moindre / plus petit 标为 preferred 倾向，并在讲义与测试中杜绝相互判错。",
-      "reason": "避免用一种过度简化替代另一种，忠实反映现代法语规范。",
+      "reason": "旧讲义对 plus bon、pire 与 moindre 存在过度简化表述；三方达成共识，忠实反映现代法语规范，避免用一种过度简化替代另一种。",
       "items": ["comp-meilleur-mieux-plus-bon-exception", "comp-mauvais-pire-tendency", "comp-petit-moindre-tendency"],
       "candidates": ["F-C07", "F-C08", "A-C11", "A-C12", "O-C08", "O-C10", "O-C12"]
     },
@@ -1122,11 +1145,12 @@
       "id": "dec-comp-superlatif-nuances-recognize",
       "topic": "最高级后关系从句语式与同一事物自身比较的定位与分层",
       "positions": {
-        "astra": "同一事物跨时间自身程度比较（le plus calme）易与多对象排序混淆，需纳入清单并与多对象排序对照。",
-        "opus": "最高级后关系从句语式已由 subj-indicatif 主讲，在 A2 comparatif 中与自身比较一起放在 detail 仅作辨认即可。"
+        "fable": "提名 F-C12（最高级后语式），定稿确认在 A2 comparatif 中将最高级后语式与同一事物自身程度比较一并仅作辨认。",
+        "astra": "提名 A-C08（同一对象跨时与多对象排序），指出同一事物跨时间自身程度比较（le plus calme）易与多对象排序混淆，需纳入清单对照。",
+        "opus": "提名 O-C20（最高级后虚拟式），赞成主讲留在 subj-indicatif，本点与自身比较一起放在 detail 规则并入既有 topic relative-subjonctif。"
       },
       "ruling": "新增 detail 规则 comp-superlatif-nuances，两项考点均标为 recognize 并配读到能认练习，最高级后语式并入既有 topic relative-subjonctif。",
-      "reason": "保证 A2 核心与进阶层不超载，同时完整覆盖考点并打通跨点互链。",
+      "reason": "三方对两项细节考点的辨认定位一致，保证 A2 核心与进阶层不超载，同时完整覆盖考点并打通跨点互链。",
       "items": ["comp-superlatif-relative-mood", "comp-superlatif-self-comparison"],
       "candidates": ["F-C12", "A-C08", "O-C20"]
     }

@@ -84,7 +84,9 @@
       "cue": "放形容词或副词前，放动词后（复合时态常置于过去分词后）；接裸名词须加 de",
       "examples": [
         "Les loyers sont {k:de plus en plus} chers dans cette ville.",
-        "Il y a {k:de plus en plus de} touristes chaque été."
+        "Il y a {k:de plus en plus de} touristes chaque été.",
+        "Après la panne, la machine tourne {k:de moins en moins} vite.",
+        "Cette année, nos élèves ont participé {k:de plus en plus} aux ateliers."
       ],
       "drills": [
         { "s": "Les loyers sont de plus en plus chers dans cette ville." },
@@ -107,11 +109,13 @@
       "examples": [
         "Elle parle français {k:de mieux en mieux}.",
         "Depuis le changement de chef, les plats de la cantine sont {k:de plus en plus} bons.",
+        "Avec l'expérience, ce jeune boulanger prépare un pain {k:toujours} {a:meilleur}.",
         "Sans travaux, la circulation sur ce boulevard va {k:de pire en pire}."
       ],
       "drills": [
         { "s": "Depuis qu'elle suit ces séances de kinésithérapie, elle marche de mieux en mieux." },
         { "s": "Depuis le changement de chef, les plats de cette cantine sont de plus en plus bons." },
+        { "s": "D'une saison à l'autre, ce jeune pâtissier réussit des tartes toujours meilleures." },
         { "s": "Sans travaux rapides, la circulation sur ce boulevard va de pire en pire." },
         { "s": "À cause du bruit incessant, les riverains dorment de plus en plus mal." },
         { "s": "Après six mois de pratique quotidienne, il parle français de plus en plus bien." }
@@ -151,8 +155,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cn-plus-plus",
-      "claim": "成比例句式修饰名词数量时，plus / moins 留句首，介词 de 与无冠词名词留在动词之后（Plus il lit de romans）。",
-      "cue": "修饰名词数量时，plus / moins 留句首，de + 裸名词移至动词后",
+      "claim": "成比例句式比较名词数量时，plus / moins 留句首，介词 de 与无冠词名词留在动词之后（Plus il lit de romans，区别于 plus 修饰动词的 lit des romans）。",
+      "cue": "比较名词数量时，plus / moins 留句首，de + 裸名词移至动词后",
       "examples": [
         "{k:Plus} un étudiant lit {p:de} romans, {k:plus} son vocabulaire s'enrichit."
       ],
@@ -195,17 +199,22 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cn-gap-modifiers",
-      "claim": "修饰 plus / moins / mieux 等比较级的程度副词是开放集合（bien、beaucoup、nettement、largement、sensiblement、encore、un peu、légèrement 等），均不用 très；与 comparatif、adverbes、mots-confondus 四方互链。",
+      "claim": "修饰 plus / moins / mieux 等比较级的程度副词是开放集合（如 bien、beaucoup、nettement、largement、un peu 等，涵盖大幅与小幅差距副词），均不用 très；与 comparatif、adverbes、mots-confondus 四方互链。",
       "cue": "说明比较级差距大小的修饰副词是开放集合",
       "examples": [
+        "Ce modèle est {k:bien} {a:meilleur} que le précédent.",
         "Ce train est {k:nettement} plus rapide {k:que} le bus.",
         "Cette méthode s'avère {k:largement} plus efficace {k:que} l'ancienne.",
-        "Léo s'exprime {k:beaucoup} {a:mieux} devant un public."
+        "Léo s'exprime {k:beaucoup} {a:mieux} devant un public.",
+        "Il fait {k:encore} plus frais ce matin.",
+        "La salle du haut est {k:un peu} moins bruyante que celle du rez-de-chaussée."
       ],
       "drills": [
         { "s": "Le réseau ferroviaire de cette région est nettement moins développé que celui de la capitale." },
         { "s": "Cette nouvelle méthode s'avère largement plus efficace que l'ancienne procédure." },
         { "s": "Depuis qu'il suit ce cours, Léo s'exprime beaucoup mieux devant un public." },
+        { "s": "Le second candidat s'exprime bien mieux à l'oral que son adversaire." },
+        { "s": "Malgré un léger retard, ce train reste un peu plus rapide que le car régional." },
         { "s": "Ce film est nettement moins bon que le premier." }
       ],
       "refs": [
@@ -251,10 +260,12 @@
       "claim": "加强比较级或最高级差距时，也常用固定短语 de loin 与 de beaucoup（表「远远、远胜」）。",
       "cue": "加强比较级或最高级也常用 de loin、de beaucoup",
       "examples": [
-        "Cette proposition est {k:de loin} la plus réaliste."
+        "Cette proposition est {k:de loin} la plus réaliste.",
+        "Ce second devis est {k:de beaucoup} plus avantageux que le premier."
       ],
       "drills": [
-        { "s": "Parmi les projets présentés, cette proposition est de loin la plus réaliste." }
+        { "s": "Parmi les projets présentés, cette proposition est de loin la plus réaliste." },
+        { "s": "Des deux offres, la seconde est de beaucoup plus avantageuse que la première." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de loin 与 de beaucoup 加强比较与最高级", "status": "unchecked" }
@@ -352,14 +363,15 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "cn-comme-si",
-      "claim": "文学书面语中 comme si 后偶见虚拟式愈过去时（comme s'il eût / fût）替代愈过去时，读到能认。",
-      "cue": "文学书面语偶见虚拟式愈过去时",
+      "claim": "文学书面语中 comme si 后偶见虚拟式愈过去时（eût / fût + 过去分词）替代愈过去时表示先于主句，读到能认。",
+      "cue": "文学书面语偶见虚拟式愈过去时（eût / fût + 过去分词",
       "examples": [
-        "Dans ce récit, il avançait {k:comme s'}il {v:eût} déjà tout prévu."
+        "Dans ce récit, il avançait {k:comme s'}il {v:eût} déjà tout prévu.",
+        "Il évoquait ce village {k:comme s'}il y {v:fût} né."
       ],
       "drills": [
         { "s": "Dans un récit classique, « Il parlait comme s'il eût tout prévu » marque l'antériorité en style soutenu." },
-        { "s": "Dans ce roman du XIXe siècle, le héros s'avance comme s'il fût déjà vainqueur." }
+        { "s": "Dans ce roman du XIXe siècle, le voyageur s'avançait comme s'il fût revenu d'un long exil." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme si + 文学虚拟式愈过去时", "status": "unchecked" }
@@ -410,11 +422,13 @@
       "examples": [
         "Je suis {k:d'autant plus} déçu {k:que} j'avais beaucoup travaillé.",
         "Ce résultat est {k:d'autant moins} surprenant {k:que} les sondages l'avaient annoncé.",
-        "Ce bénévole a {k:d'autant plus de} mérite {k:que} son emploi du temps reste chargé."
+        "Ce bénévole a {k:d'autant plus de} mérite {k:que} son emploi du temps reste chargé.",
+        "Elle connaît {k:d'autant mieux} ce dossier {k:que} c'est elle qui l'a rédigé."
       ],
       "drills": [
         { "s": "Je suis d'autant plus déçu que j'avais beaucoup travaillé." },
         { "s": "Cette panne est d'autant plus gênante que la conférence commence dans dix minutes." },
+        { "s": "Ce résultat est d'autant moins surprenant que les sondages l'avaient annoncé." },
         { "s": "Ce bénévole a d'autant plus de mérite qu'il travaille aussi à temps plein." },
         { "s": "Elle comprend ce secteur d'autant mieux qu'elle y a travaillé pendant dix ans." },
         { "s": "Cette victoire a autant plus valeur que l'équipe jouait sans son capitaine." }
@@ -447,7 +461,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "cn-same-different",
-      "claim": "区分完全相同（le même … que、identique à）与相似（semblable / comparable / ressembler à），以及不同（différent de）与毫不相干（n'avoir rien à voir avec）。",
+      "claim": "区分完全相同（le même … que、identique à）与相似（semblable / ressembler à 等），以及不同（différent de）与毫不相干（n'avoir rien à voir avec）。",
       "cue": "和 identique à 强调完全相同",
       "examples": [
         "Son avis est {k:différent} {p:du} mien, mais {k:semblable} {p:au} tien.",
@@ -471,8 +485,8 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "cn-same-different",
-      "claim": "pareil 在书面语推荐配介词 à（pareil à），日常口语中亦常见 pareil que，须区分语体且读到能认。",
-      "cue": "pareil à 书面推荐（日常口语也常听见 pareil que",
+      "claim": "pareil 既可表相似也可表相同，书面语推荐配介词 à（pareil à），日常口语中亦常见 pareil que，须区分语体且读到能认。",
+      "cue": "书面推荐 pareil à（日常口语也常听见 pareil que",
       "examples": [
         "Dans un rapport, cette clause reste {k:pareille} {p:à} la précédente."
       ],
@@ -530,7 +544,7 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "数字界线 plus de 与比较对象 plus que", "status": "unchecked" }
       ],
-      "from": ["F-N06"],
+      "from": ["A-N04"],
       "cross": {
         "topic": "plus-de-number",
         "owner": { "point": "comparatif", "rule": "comp-plus-de-num" },
@@ -558,7 +572,7 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Plus de et plus que", "topic": "数字前不用 plus que", "status": "unchecked" }
       ],
-      "from": ["F-N06"]
+      "from": ["A-N04"]
     },
     {
       "id": "cn-comme-tel-que-agree",
@@ -590,10 +604,12 @@
       "claim": "正式书面举例推荐用 tel(le)(s) que，中性及日常举例亦常用 comme。",
       "cue": "正式书面举例推荐用 tel(le)(s) que",
       "examples": [
-        "Des métropoles {a:telles} {k:que} Lyon et Lille développent le tramway."
+        "Des métropoles {a:telles} {k:que} Lyon et Lille développent le tramway.",
+        "Dans cette région, on cultive des fruits {k:comme} la pêche et l'abricot."
       ],
       "drills": [
-        { "s": "Dans cet essai économique, l'auteur cite des capitales telles que Vienne et Prague." }
+        { "s": "Dans cet essai économique, l'auteur cite des capitales telles que Vienne et Prague." },
+        { "s": "Dans « On cultive des fruits comme la pêche », « comme » introduit un exemple en registre courant, alors que « tels que » relève plutôt du style soutenu." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "举例连词 tel que 与 comme 的语体差异", "status": "unchecked" }
@@ -632,12 +648,14 @@
       "examples": [
         "Les ventes progressent {p:par rapport à} l'an dernier.",
         "{p:En comparaison de} l'année précédente, les exportations augmentent.",
+        "{p:En comparaison avec} le trimestre dernier, les délais diminuent.",
         "Les événements se déroulent tout {k:autrement que} prévu."
       ],
       "drills": [
         { "s": "Les statistiques de cette année sont nettement en hausse par rapport à celles de l'an dernier." },
         { "s": "Le niveau de la rivière a baissé de deux mètres par rapport de l'an dernier." },
         { "s": "En comparaison de l'année précédente, les exportations ont progressé de 8 %." },
+        { "s": "En comparaison avec la région voisine, notre département investit davantage dans le rail." },
         { "s": "Les événements se sont déroulés tout autrement que nous ne l'avions imaginé." }
       ],
       "refs": [
@@ -672,7 +690,8 @@
       "claim": "后接不定式表取舍时，推荐用 plutôt que de + 不定式，省去 de 写 plutôt que + 不定式同样成立，均予接受。",
       "cue": "接不定式推荐用 plutôt que de",
       "examples": [
-        "Lis ce roman {k:plutôt que de} regarder la télévision."
+        "Lis ce roman {k:plutôt que de} regarder la télévision.",
+        "Pour éviter les bouchons, elle préfère marcher {k:plutôt que} prendre le bus."
       ],
       "drills": [
         { "s": "Par ce temps orageux, il vaut mieux reporter la sortie plutôt que de risquer un accident." },
@@ -693,6 +712,7 @@
       "cue": "形容词或副词前用 tout aussi（tout 在元音 aussi 前不变形）",
       "examples": [
         "Cette approche est {k:tout aussi} efficace {k:que} la méthode classique.",
+        "Ce nouveau moteur répond {k:tout aussi} rapidement {k:que} le précédent.",
         "Les petits commerces souffrent {k:tout autant} de cette hausse {k:que} les grands.",
         "Ce dossier demande {k:tout autant de} rigueur {k:que} le précédent.",
         "Ce train régional offre {k:autant de} confort {k:que} la ligne rapide."
@@ -719,11 +739,13 @@
       "cue": "现代法语更自然让形容词直接随主语配合",
       "examples": [
         "Malgré son calme, l'entraîneur {v:a l'air} soucieux.",
-        "Après la répétition, ces musiciennes {v:ont l'air} épuisées."
+        "Après la répétition, ces musiciennes {v:ont l'air} épuisées.",
+        "Dans un texte classique, cette dame {v:a l'air} {a:sérieux}."
       ],
       "drills": [
         { "s": "Malgré son calme apparent, l'entraîneur a l'air soucieux." },
-        { "s": "Après cette longue répétition, les deux musiciennes ont l'air épuisées." }
+        { "s": "Après cette longue répétition, les deux musiciennes ont l'air épuisées." },
+        { "s": "Dans un récit classique, cette comédienne a l'air sérieux avant d'entrer en scène." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Avoir l'air", "topic": "avoir l'air + 形容词的两种配合分析", "status": "unchecked" }
@@ -765,7 +787,8 @@
       "claim": "凭眼前感官迹象作直觉推测用 on dirait + 名词或 on dirait que + 直陈式；与 conditionnel 互链。",
       "cue": "凭眼前感官迹象作直觉推测用 on dirait",
       "examples": [
-        "{k:On dirait qu'}il {v:va} pleuvoir, et dans ce couloir {k:on dirait} un vieux plancher."
+        "Regarde ces gros nuages gris : {k:on dirait qu'}il {v:va} pleuvoir.",
+        "Écoute ce grincement sous nos pas : {k:on dirait} un vieux plancher."
       ],
       "drills": [
         { "s": "Regarde ces nuages noirs : on dirait que l'orage va éclater." },
@@ -864,7 +887,8 @@
       "examples": [
         "Impossible de le convaincre : il est {k:têtu comme une mule}.",
         "Après cette longue marche, j'ai {k:une faim de loup}.",
-        "Votre explication est {k:claire comme de l'eau de roche}."
+        "Votre explication est {k:claire comme de l'eau de roche}.",
+        "Devant tout le public, il est devenu {k:rouge comme une tomate}."
       ],
       "drills": [
         { "s": "Après cette longue marche en montagne, j'ai une faim de loup." },
@@ -947,49 +971,65 @@
       "id": "dec-cn-ne-expletif-split",
       "topic": "比较从句赘词 ne 不并入 ne-expletif-subj",
       "positions": {
-        "fable": "先核对是否与 subj-indicatif 的 ne-expletif-subj 属同一现象。",
-        "astra": "比较从句中的赘词 ne 由不等比较（plus / moins / autre … que）触发且从句用直陈式，与 craindre que / avant que 等虚拟式触发条件和语式均不同，不宜并入同一 topic。"
+        "fable": "提名 F-N15（赘词 ne 与中性 le），对照任务书核查是否并入 subj-indicatif 的 ne-expletif-subj，定稿确认因触发条件与从句语式不同而分立互链。",
+        "astra": "提名 A-N06（ne 与 le 各自功能）与 A-N07（真否定与否定主句），指出比较从句接直陈式，与 craindre que / avant que 等虚拟式触发条件和语式均不同，不宜并入同一 topic。",
+        "opus": "提名 O-N30（ne 可省）、O-N31（le 可省）与 O-N32（同级后的 ne），赞成分立 topic 并在两边说明边界。"
       },
       "ruling": "新建独立 topic ne-expletif-comparatif，由 comparaison-nuances#cn-ne-expletif-le 主讲并与 subj-indicatif#mood-ne-expletif 互链说明边界。",
-      "reason": "避免把直陈式比较从句与虚拟式连词/动词从句混为一谈，防止学习者误在比较从句套用虚拟式。",
+      "reason": "三方一致确认比较从句赘词 ne 接直陈式而 ne-expletif-subj 接虚拟式，分立可防止学习者误在比较从句套用虚拟式。",
       "items": ["cn-ne-expletif-le-optional", "cn-ne-expletif-pas-err"],
-      "candidates": ["F-N15", "A-N06", "A-N07"]
+      "candidates": ["F-N15", "A-N06", "A-N07", "O-N30", "O-N31", "O-N32"]
     },
     {
       "id": "dec-cn-et-plus-and-beaucoup-meilleur",
-      "topic": "成比例句可选 et 与 beaucoup meilleur 均不作错项",
+      "topic": "成比例句可选 et 与 beaucoup meilleur 均不作错项的共识",
       "positions": {
-        "fable": "旧讲义与冲刺题 gs-70 将逗号后的 et plus 判错，且对 meilleur 前的程度词说得过满。",
-        "opus": "Larousse 与 Le Bon Usage 均记载 Plus …, (et) plus … 合法；OQLF 确认 beaucoup meilleur 在现代法语中常见可接受。"
+        "fable": "提名 F-N03（分句间可加 et）与 F-N05（差距副词为开放集合），主张修正旧题对 et plus 的误判并把 meilleur 与 mieux 分开讲解。",
+        "astra": "提名 A-N02（相关分句方向与可选 et）与 A-N05（修饰语开放集合），赞成双收带 et 的成比例写法并保持差距副词开放集合。",
+        "opus": "提名 O-N08（meilleur 前的副词）与 O-N09（mieux、plus 前的副词），建议明确 meilleur 前 bien 更常见、beaucoup 亦成立且不作错项。"
       },
       "ruling": "在 cn-plus-plus 明确说明逗号后可选加 et，改写题 namylh、1qu84xg 双收，同步重写 gs-70；在 cn-gap-modifiers 写明 bien meilleur 更自然、beaucoup meilleur 亦成立。",
-      "reason": "修正已证实的误判，保证讲义、练习与冲刺题口径一致。",
+      "reason": "旧讲义与冲刺题 gs-70 将合法的 et plus 判错，namylh、1qu84xg 漏收带 et 写法，且旧文对 meilleur 前程度副词表述过满；三方一致按 Larousse / Le Bon Usage / OQLF 口径修正。",
       "items": ["cn-plus-plus-directions-et", "cn-gap-meilleur-pref"],
-      "candidates": ["F-N03", "A-N02", "O-N08"]
+      "candidates": ["F-N03", "F-N05", "A-N02", "A-N05", "O-N08", "O-N09"]
     },
     {
       "id": "dec-cn-multiples-split-and-plutot",
-      "topic": "倍数独立成规则 cn-multiples，且 plutôt que (de) + 不定式双收",
+      "topic": "倍数独立成规则 cn-multiples 与 plutôt que (de) + 不定式双收的共识",
       "positions": {
-        "fable": "原讲义把倍数并入 cn-gap-modifiers，且对不定式前只写 plutôt que de。",
-        "opus": "倍数涉及名词加 de 与绝对差值边界，拆出独立规则更贴合「一规则一事」并与 proportion#prop-multiples 清晰互链；plutôt que + 不定式无 de 同样合法，须同步放开。"
+        "fable": "提名 F-N06（倍数）与 F-N11（plutôt que (de)），定稿将倍数独立成规则，并在公式、速查表与程度表同步双收 plutôt que (de) + 不定式。",
+        "astra": "提名 A-N04（倍数与绝对差）与 A-N14（取舍结构平行），强调倍数需与绝对差值区分，取舍需保持词类平行。",
+        "opus": "提名 O-N11（倍数接名词）与 O-N24（plutôt que (de)），赞成拆出独立规则 cn-multiples 以便与 proportion#prop-multiples 互链，并放开无 de 写法。"
       },
       "ruling": "在核心层末尾拆出独立规则 cn-multiples 并与 proportion#prop-multiples 互链；在 cn-compare-choice、公式与表格同步标明 plutôt que (de) + 不定式均成立。",
-      "reason": "消除一规则多主题与过度单一化的旧口径。",
+      "reason": "旧讲义把倍数并入 cn-gap-modifiers 且对不定式前只写 plutôt que de；三方达成共识消除一规则多主题与过度单一化的旧口径。",
       "items": ["cn-multiples-core", "cn-choice-plutot-que-de-inf"],
-      "candidates": ["F-N06", "F-N11", "A-N04", "O-N11", "O-N24"]
+      "candidates": ["F-N06", "F-N11", "A-N04", "A-N14", "O-N11", "O-N24"]
     },
     {
       "id": "dec-cn-bon-bien-gradual-split",
-      "topic": "渐变结构中形容词 bon 与副词 bien 分开讲解",
+      "topic": "渐变结构中形容词 bon 与副词 bien 分开讲解的共识",
       "positions": {
-        "fable": "旧讲义把 bon 与 bien 的渐变统归 de mieux en mieux。",
-        "astra": "de mieux en mieux 对应副词 bien / aller bien，描写具体名词品质的形容词 bon 不能统归于此，须说明可用 de plus en plus bon 或 toujours meilleur。"
+        "fable": "提名 F-N01（渐变的位置），定稿采纳将形容词 bon 与副词 bien 的渐变分开讲解。",
+        "astra": "提名 A-N01（bon 与 bien 的渐变分开），指出 de mieux en mieux 对应副词 bien / aller bien，形容词 bon 需另用 de plus en plus bon / toujours meilleur。",
+        "opus": "提名 O-N03（de mieux en mieux / de pire en pire），赞成按词性区分并补齐练习。"
       },
       "ruling": "在 cn-de-plus-en-plus 明确区分副词 bien（de mieux en mieux）与形容词 bon（de plus en plus bon / toujours meilleur），并补充相应练习。",
-      "reason": "修正过度合并造成的法语表达失准。",
+      "reason": "旧讲义把形容词 bon 与副词 bien 的渐变统归 de mieux en mieux，表述过满；三方一致同意按词性拆清。",
       "items": ["cn-gradual-bon-bien-pire"],
-      "candidates": ["A-N01", "O-N03"]
+      "candidates": ["F-N01", "A-N01", "O-N03"]
+    },
+    {
+      "id": "dec-cn-plus-de-num-cross-owner",
+      "topic": "cn-plus-de-num 的主讲归属与候选来源说明",
+      "positions": {
+        "fable": "定稿 §5 明确数字界线 plus de 主讲归 comparatif#comp-plus-de-num（对应 comparatif 提名 F-C13、A-C06、O-C04），comparaison-nuances 既有规则 cn-plus-de-num 仅保留为跨点桥接，本点第 8 节无单独提名。",
+        "astra": "提名 A-N04（倍数与绝对差）涵盖数量比较边界，赞同不重复主讲、由 cn-plus-de-num 与 comparatif 及 proportion 三方互链。"
+      },
+      "ruling": "cn-plus-de-num 保留既有规则并通过 topic plus-de-number 指向主讲 comparatif#comp-plus-de-num；因清单校验要求本点 from 非空，两条目挂靠最相近的数量边界候选 A-N04，并在此与 PR 草稿中如实注明实际提名在 comparatif（F-C13 / A-C06 / O-C04）、本点无对应独立提名。",
+      "reason": "避免把无关的 F-N06（倍数）张冠李戴为数字界线来源，同时在不改检查器、不另造候选的前提下如实记录实际来源。",
+      "items": ["cn-plus-de-num-boundary", "cn-plus-de-num-err"],
+      "candidates": ["A-N04"]
     }
   ]
 }

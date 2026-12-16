@@ -16343,7 +16343,7 @@
       "decide": [
         "表示「越来越」还是「越……越……」？ → 渐变用 de plus en plus / de moins en moins（接裸名词加 de），副词 bien 用 de mieux en mieux，形容词 bon 另用 de plus en plus bon / toujours meilleur；成比例用 plus …, (et) plus … / moins … plus …（不加 le）；「因故更甚」用 d'autant plus / moins … que 或 d'autant que",
         "要说明差距大小、倍数还是数字界线？ → 比较级差距修饰是开放副词集合（bien、beaucoup、nettement、largement、sensiblement、encore、un peu、légèrement 等，不用 très；meilleur 前 bien 更常见、beaucoup 亦见）；倍数用 deux / trois fois plus (de) … que；数字前表「超过 / 不到」用 plus de / moins de + 数字",
-        "表达「相同、相似、不同」或对照取舍时怎么搭词？ → le même … que（不用 comme）；identique à 表完全相同，semblable / comparable / ressembler à 偏相似，pareil à 书面推荐（口语亦见 pareil que）；différent de；n'avoir rien à voir avec；tel que / tel quel 随名词配合；取舍接不定式 plutôt que de 与 plutôt que 皆可；对等强调形副 tout aussi、名动 tout autant",
+        "表达「相同、相似、不同」或对照取舍时怎么搭词？ → le même … que（不用 comme）；identique à 表完全相同，semblable / comparable / ressembler à 偏相似，pareil 可表相似也可表相同、书面推荐 pareil à（口语亦见 pareil que）；différent de；n'avoir rien à voir avec；tel que / tel quel 随名词配合；取舍接不定式 plutôt que de 与 plutôt que 皆可；对等强调形副 tout aussi、名动 tout autant",
         "表示「好像」时用 comme si 还是 on dirait / avoir l'air？ → comme si 常规配未完成过去时（同时）或愈过去时（先前），不用现在时或条件式（文学另见虚拟式愈过去时）；on dirait + 名词或 on dirait que + 直陈式；avoir l'air 直接接形容词，接名词或不定式加 de",
         "书面语不等比较 plus / moins … que 后接完整从句？ → 肯定主句后的不等比较从句（直陈式）中，无否定意义的赘词 ne 与不变中性代词 le 各自独立可选，不可为表肯定而加 pas；同级 aussi … que 不加 ne",
         "遇到固定比喻、书面倒装或平行对照？ → 固定比喻整块记忆（rouge comme une tomate、têtu comme une mule、une faim de loup、clair comme de l'eau de roche）；书面倒装 Plus grande est… 与平行对比 Autant …, autant … 读到能认"
@@ -16406,6 +16406,21 @@
               "Sans travaux, la circulation sur ce boulevard va {k:de pire en pire}.",
               "如果不施工，这条大道上的交通会越来越糟。",
               "局势恶化渐变用 de pire en pire"
+            ],
+            [
+              "Après la panne, la machine tourne {k:de moins en moins} vite.",
+              "故障之后，这台机器转得越来越慢。",
+              "de moins en moins 置于副词 vite 前"
+            ],
+            [
+              "Cette année, nos élèves ont participé {k:de plus en plus} aux ateliers.",
+              "今年，我们的学生越来越多地参与工作坊。",
+              "复合时态中 de plus en plus 置于过去分词 participé 后"
+            ],
+            [
+              "Avec l'expérience, ce jeune boulanger prépare un pain {k:toujours} {a:meilleur}.",
+              "随着经验积累，这位年轻面包师做出的面包越来越好吃。",
+              "形容词 bon 的渐变亦可用 toujours meilleur"
             ]
           ]
         },
@@ -16414,7 +16429,7 @@
           "tier": "core",
           "group": "核心渐进与比例比较",
           "h": "成比例变化：Plus …, plus …（不加 le）",
-          "text": "表示两件事同向或反向成比例变化用 {k:Plus} / {k:Moins} + 分句, ({k:et}) {k:plus} / {k:moins} + 分句，也可用 mieux … mieux / plus 等组合。两个分句保持正常语序，前面不加定冠词 le（不说 *Le plus je lis…）；第二分句前直接用逗号更简洁，加连词 {k:et} 同样合法。修饰名词数量时，plus / moins 留句首，{p:de} + 裸名词移至动词后。",
+          "text": "表示两件事同向或反向成比例变化用 {k:Plus} / {k:Moins} + 分句, ({k:et}) {k:plus} / {k:moins} + 分句，也可用 mieux … mieux / plus 等组合。两个分句保持正常语序，前面不加定冠词 le（不说 *Le plus je lis…）；第二分句前直接用逗号更简洁，加连词 {k:et} 同样合法。比较名词数量时，plus / moins 留句首，{p:de} + 裸名词移至动词后（如 Plus il lit de romans 表读的小说数量越多；若写 lit des romans 则 plus 修饰动词 lit，表读小说越勤）。",
           "formula": [
             "{k:Plus} / {k:Moins} / {k:Mieux} + 分句 1 , ({k:et}) {k:plus} / {k:moins} + 分句 2（不加 le）",
             "修饰名词：{k:Plus} + 主语 + 动词 + {p:de} + 裸名词 , {k:plus} …"
@@ -16480,8 +16495,23 @@
             ],
             [
               "Cette proposition est {k:de loin} la plus réaliste.",
-              "这项提议无疑最为切实可行。",
-              "de loin / de beaucoup 加强最高级或比较级"
+              "这项提议远远是最切实可行的。",
+              "de loin 加强最高级或比较级，表示「远远、远胜」"
+            ],
+            [
+              "Ce second devis est {k:de beaucoup} plus avantageux que le premier.",
+              "第二份报价远远比第一份划算。",
+              "de beaucoup 同样用于加强比较级或最高级"
+            ],
+            [
+              "Il fait {k:encore} plus frais ce matin.",
+              "今天早上天气还要凉爽一些。",
+              "encore 加强比较级，表示「更加、还要」"
+            ],
+            [
+              "La salle du haut est {k:un peu} moins bruyante que celle du rez-de-chaussée.",
+              "楼上的房间比一楼稍微安静一些。",
+              "un peu / légèrement 等用于说明小幅差距"
             ]
           ]
         },
@@ -16490,10 +16520,10 @@
           "tier": "core",
           "group": "核心渐进与比例比较",
           "h": "假设比拟：comme si 的时态搭配",
-          "text": "{k:comme si}（「好像……似的」）引出与事实不符的假设比拟，按相对时间选时态：表示仿佛与主句同时如此，用未完成过去时；表示仿佛先于主句已经发生，用愈过去时。现代法语中 comme si 后不接现在时，也不接条件式（不说 *comme s'il est、*comme s'il serait）。文学书面语偶见虚拟式愈过去时（comme s'il eût / fût），读到能认。",
+          "text": "{k:comme si}（「好像……似的」）引出与事实不符的假设比拟，按相对时间选时态：表示仿佛与主句同时如此，用未完成过去时；表示仿佛先于主句已经发生，用愈过去时。现代法语中 comme si 后不接现在时，也不接条件式（不说 *comme s'il est、*comme s'il serait）。文学书面语偶见虚拟式愈过去时（eût / fût + 过去分词，如 comme s'il eût prévu、comme s'il fût revenu），读到能认。",
           "formula": [
             "{k:comme si} + 未完成过去时（同时）/ 愈过去时（先前）（不接现在时或条件式）",
-            "文学书面：{k:comme si} + 虚拟式愈过去时（如 comme s'il {v:eût} vu，读到能认）"
+            "文学书面：{k:comme si} + 虚拟式愈过去时（eût / fût + 过去分词，如 comme s'il {v:eût} prévu，读到能认）"
           ],
           "ex": [
             [
@@ -16514,7 +16544,12 @@
             [
               "Dans ce récit, il avançait {k:comme s'}il {v:eût} déjà tout prévu.",
               "在这段叙事里，他步步向前，仿佛早已料到一切。",
-              "文学体虚拟式愈过去时 eût prévu（读到能认）"
+              "文学体虚拟式愈过去时 eût prévu（eût + 过去分词，读到能认）"
+            ],
+            [
+              "Il évoquait ce village {k:comme s'}il y {v:fût} né.",
+              "他提起这座村庄时，仿佛自己曾出生在那里。",
+              "文学体虚拟式愈过去时 fût né（fût + 过去分词，表先于主句，读到能认）"
             ]
           ]
         },
@@ -16578,6 +16613,11 @@
               "接名词 mérite 加裸 de"
             ],
             [
+              "Elle connaît {k:d'autant mieux} ce dossier {k:que} c'est elle qui l'a rédigé.",
+              "这份材料本来就是她起草的，因此她再熟悉不过。",
+              "d'autant mieux 修饰动词 connaît"
+            ],
+            [
               "Réservons dès aujourd'hui, {k:d'autant que} les tarifs augmentent lundi.",
               "我们今天就预订吧，更何况票价周一上涨。",
               "d'autant que 直接引出补充原因"
@@ -16589,9 +16629,9 @@
           "tier": "advanced",
           "group": "原因递进与异同搭配",
           "h": "相同、相似与不同的介词搭配",
-          "text": "区分语义与搭配词：{k:le / la / les même(s)} + 名词 + {k:que}（不说 *le même … comme）和 {k:identique} {p:à} 强调完全相同；{k:semblable} / {k:comparable} / {v:ressembler} {p:à} 侧重相似；{k:pareil} {p:à} 书面推荐（日常口语也常听见 pareil que，读到能认其口语语体）；{k:différent} {p:de} 配 de；{k:n'avoir rien à voir avec} 配 avec。",
+          "text": "区分语义与搭配词：{k:le / la / les même(s)} + 名词 + {k:que}（不说 *le même … comme）和 {k:identique} {p:à} 强调完全相同；{k:semblable} / {k:comparable} / {v:ressembler} {p:à} 侧重相似；{k:pareil} 既可表相似也可表相同，书面推荐 {k:pareil} {p:à}（日常口语也常听见 pareil que，读到能认其口语语体）；{k:différent} {p:de} 配 de；{k:n'avoir rien à voir avec} 配 avec。",
           "formula": [
-            "完全相同：{k:le / la / les même(s)} + 名词 + {k:que} · {k:identique} {p:à} · {k:pareil} {p:à}（口语见 pareil que）",
+            "完全相同：{k:le / la / les même(s)} + 名词 + {k:que} · {k:identique} {p:à} · 相同或相似：{k:pareil} {p:à}（口语见 pareil que）",
             "相似与不同：{k:semblable / comparable / ressembler} {p:à} · {k:différent} {p:de} · {k:n'avoir rien à voir avec}"
           ],
           "ex": [
@@ -16612,8 +16652,8 @@
             ],
             [
               "Dans un rapport, cette clause reste {k:pareille} {p:à} la précédente.",
-              "在报告中，这条条款与前一条完全一致。",
-              "书面推荐 pareil à 并随阴性配合（口语可见 pareil que）"
+              "在报告中，这条条款与前一条一致。",
+              "pareil 既可表相似也可表相同，书面推荐 pareil à（口语可见 pareil que）"
             ],
             [
               "Cela {k:n'a rien à voir avec} ce que tu racontes.",
@@ -16677,6 +16717,11 @@
               "正式书面举例，telles 与阴性复数 métropoles 配合"
             ],
             [
+              "Dans cette région, on cultive des fruits {k:comme} la pêche et l'abricot.",
+              "这一带种植桃子和杏子之类的水果。",
+              "日常中性语体举例常用 comme"
+            ],
+            [
               "Les archives ont été conservées {a:telles quelles}, sans retouche.",
               "档案未经改动原封不动地保存了下来。",
               "阴性复数 archives 带动两词配合为 telles quelles"
@@ -16710,6 +16755,11 @@
               "en comparaison de 表数据对照"
             ],
             [
+              "{p:En comparaison avec} le trimestre dernier, les délais diminuent.",
+              "与上季度相比，办理周期正在缩短。",
+              "en comparaison avec 同样规范表「与……相比」"
+            ],
+            [
               "Nous prenons le train {k:plutôt que} l'avion pour ce trajet.",
               "这段行程我们坐火车而不是飞机。",
               "比较两个平行名词，不加 de"
@@ -16717,7 +16767,12 @@
             [
               "Lis ce roman {k:plutôt que de} regarder la télévision.",
               "读这本小说吧，别看电视。",
-              "不定式前推荐 plutôt que de（plutôt que + 不定式亦成立）"
+              "不定式前推荐 plutôt que de"
+            ],
+            [
+              "Pour éviter les bouchons, elle préfère marcher {k:plutôt que} prendre le bus.",
+              "为了避开堵车，她宁愿步行也不坐公交车。",
+              "不定式前省去 de 写 plutôt que + 不定式同样成立"
             ],
             [
               "Les événements se déroulent tout {k:autrement que} prévu.",
@@ -16741,6 +16796,11 @@
               "Cette approche est {k:tout aussi} efficace {k:que} la méthode classique.",
               "这种做法和传统方法同样有效。",
               "修饰形容词 efficace → tout aussi"
+            ],
+            [
+              "Ce nouveau moteur répond {k:tout aussi} rapidement {k:que} le précédent.",
+              "这款新发动机的响应速度与上一代同样迅速。",
+              "修饰副词 rapidement → tout aussi"
             ],
             [
               "Les petits commerces souffrent {k:tout autant} de cette hausse {k:que} les grands.",
@@ -16781,6 +16841,11 @@
               "现代法语更自然随主语配合为 épuisées"
             ],
             [
+              "Dans un texte classique, cette dame {v:a l'air} {a:sérieux}.",
+              "在古典文本中，这位女士神情显得很严肃。",
+              "主语为人时传统书面也可与阳性 air 配合为 sérieux（读到能认）"
+            ],
+            [
               "À son sourire, elle {v:a l'air} {p:de} préparer une bonne nouvelle.",
               "看她的笑容，她似乎在准备一个好消息。",
               "avoir l'air de + 不定式"
@@ -16791,9 +16856,14 @@
               "avoir l'air de + 名词"
             ],
             [
-              "{k:On dirait qu'}il {v:va} pleuvoir, et dans ce couloir {k:on dirait} un vieux plancher.",
-              "看样子就要下雨，而且这走廊听起来像老木地板。",
-              "on dirait que + 直陈式 / on dirait + 名词"
+              "Regarde ces gros nuages gris : {k:on dirait qu'}il {v:va} pleuvoir.",
+              "看那些浓重的灰云：看样子马上要下雨。",
+              "on dirait que + 直陈式，凭感官迹象推测"
+            ],
+            [
+              "Écoute ce grincement sous nos pas : {k:on dirait} un vieux plancher.",
+              "听脚下这嘎吱声：听起来像老木地板。",
+              "on dirait + 名词，凭感官迹象推测"
             ]
           ]
         },
@@ -16864,6 +16934,11 @@
               "Votre explication est {k:claire comme de l'eau de roche}.",
               "您的解释一清二楚。",
               "固定比喻 clair comme de l'eau de roche"
+            ],
+            [
+              "Devant tout le public, il est devenu {k:rouge comme une tomate}.",
+              "当着全场观众的面，他的脸红得像番茄一样。",
+              "固定比喻 rouge comme une tomate"
             ],
             [
               "Ce témoin est {k:blanc comme neige} dans cette affaire.",
@@ -16960,7 +17035,7 @@
             ],
             [
               "相同与不同",
-              "{k:le même … que} · {k:identique / pareil} {p:à} · {k:différent} {p:de}",
+              "{k:le même … que} · {k:identique / semblable / pareil} {p:à} · {k:différent} {p:de}",
               "Son avis est {k:différent} {p:du} mien."
             ],
             [
@@ -17169,6 +17244,7 @@
         { "match": "Sans travaux rapides, la circulation sur ce boulevard va de pire en pire.", "g": "cn-de-plus-en-plus" },
         { "match": "À cause du bruit incessant, les riverains dorment de plus en plus mal.", "g": "cn-de-plus-en-plus" },
         { "match": "Après six mois de pratique quotidienne, il parle français de plus en plus bien.", "g": "cn-de-plus-en-plus" },
+        { "match": "D'une saison à l'autre, ce jeune pâtissier réussit des tartes toujours meilleures.", "g": "cn-de-plus-en-plus" },
         { "match": "Plus un étudiant lit de romans, plus son vocabulaire s'enrichit.", "g": "cn-plus-plus" },
         { "match": "Mieux une équipe prépare son dossier, plus vite elle obtient l'accord.", "g": "cn-plus-plus" },
         { "match": "Moins on ajoute de sucre dans ce dessert, plus on sent le goût du fruit.", "g": "cn-plus-plus" },
@@ -17176,6 +17252,8 @@
         { "match": "Cette nouvelle méthode s'avère largement plus efficace que l'ancienne procédure.", "g": "cn-gap-modifiers" },
         { "match": "Depuis qu'il suit ce cours, Léo s'exprime beaucoup mieux devant un public.", "g": "cn-gap-modifiers" },
         { "match": "Parmi les projets présentés, cette proposition est de loin la plus réaliste.", "g": "cn-gap-modifiers" },
+        { "match": "Des deux offres, la seconde est de beaucoup plus avantageuse que la première.", "g": "cn-gap-modifiers" },
+        { "match": "Malgré un léger retard, ce train reste un peu plus rapide que le car régional.", "g": "cn-gap-modifiers" },
         { "match": "Selon plusieurs critiques, ce second album est beaucoup meilleur que le premier.", "g": "cn-gap-modifiers" },
         { "match": "Ce nouvel entrepôt peut accueillir deux fois plus de marchandises que l'ancien.", "g": "cn-multiples" },
         { "match": "Grâce à l'isolation, ce logement est trois fois moins énergivore que l'ancien.", "g": "cn-multiples" },
@@ -17185,7 +17263,7 @@
         { "match": "Hier encore, elle décrivait ce village comme si elle y avait passé toute son enfance.", "g": "cn-comme-si" },
         { "match": "Dans un récit classique, « Il parlait comme s'il eût tout prévu » marque l'antériorité en style soutenu.", "g": "cn-comme-si" },
         { "match": "Ce matin, il a répondu comme s'il aurait oublié notre accord d'hier.", "g": "cn-comme-si" },
-        { "match": "Dans ce roman du XIXe siècle, le héros s'avance comme s'il fût déjà vainqueur.", "g": "cn-comme-si" },
+        { "match": "Dans ce roman du XIXe siècle, le voyageur s'avançait comme s'il fût revenu d'un long exil.", "g": "cn-comme-si" },
         { "match": "Ce bénévole a d'autant plus de mérite qu'il travaille aussi à temps plein.", "g": "cn-dautant-plus" },
         { "match": "Nous devons réserver dès aujourd'hui, d'autant que les tarifs augmentent lundi.", "g": "cn-dautant-plus" },
         { "match": "Elle comprend ce secteur d'autant mieux qu'elle y a travaillé pendant dix ans.", "g": "cn-dautant-plus" },
@@ -17198,12 +17276,14 @@
         { "match": "Les archives anciennes ont été conservées telles quelles, sans aucune retouche.", "g": "cn-comme-tel-que" },
         { "match": "Le manuscrit d'origine sera publié tel quel par l'éditeur.", "g": "cn-comme-tel-que" },
         { "match": "Dans cet essai économique, l'auteur cite des capitales telles que Vienne et Prague.", "g": "cn-comme-tel-que" },
+        { "match": "Dans « On cultive des fruits comme la pêche », « comme » introduit un exemple en registre courant, alors que « tels que » relève plutôt du style soutenu.", "g": "cn-comme-tel-que" },
         { "match": "Nous avons laissé la vieille maison telle quelle après l'achat.", "g": "cn-comme-tel-que" },
         { "match": "Les contrats signés en janvier restent valables tel quel jusqu'en décembre.", "g": "cn-comme-tel-que" },
         { "match": "Par ce temps orageux, il vaut mieux reporter la sortie plutôt que de risquer un accident.", "g": "cn-compare-choice" },
         { "match": "Cet atelier privilégie le dialogue plutôt que la confrontation.", "g": "cn-compare-choice" },
         { "match": "Pour gagner du temps, elle préfère marcher plutôt que prendre un bus bloqué dans les bouchons.", "g": "cn-compare-choice" },
         { "match": "Le niveau de la rivière a baissé de deux mètres par rapport de l'an dernier.", "g": "cn-compare-choice" },
+        { "match": "En comparaison avec la région voisine, notre département investit davantage dans le rail.", "g": "cn-compare-choice" },
         { "match": "Nous restons à la maison. Nous ne sortons pas sous la pluie.", "g": "cn-compare-choice" },
         { "match": "Cette réforme suscite tout autant de débats que le projet précédent.", "g": "cn-tout-aussi-autant" },
         { "match": "Le train régional offre autant de confort que la ligne à grande vitesse.", "g": "cn-tout-aussi-autant" },
@@ -17213,6 +17293,7 @@
         { "match": "Avec ce grand manteau, ce garçon a l'air d'un explorateur.", "g": "cn-appear-on-dirait" },
         { "match": "Après cette longue répétition, les deux musiciennes ont l'air épuisées.", "g": "cn-appear-on-dirait" },
         { "match": "Écoute ce grincement dans le couloir : on dirait un vieux plancher en bois.", "g": "cn-appear-on-dirait" },
+        { "match": "Dans un récit classique, cette comédienne a l'air sérieux avant d'entrer en scène.", "g": "cn-appear-on-dirait" },
         { "match": "Dans la langue courante, « Ce trajet est plus court que je le pensais » omet le « ne » sans changer le sens.", "g": "cn-ne-expletif-le" },
         { "match": "Ce deuxième exercice est aussi difficile que je l'avais imaginé.", "g": "cn-ne-expletif-le" },
         { "match": "Elle n'est pas plus riche que son frère l'est, contrairement à ce que disent les rumeurs.", "g": "cn-ne-expletif-le" },

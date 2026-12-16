@@ -165,6 +165,28 @@
         "g": "comp-meilleur-mieux"
       },
       {
+        "s": "Après trois jours de repos, mon grand-père va [mieux] ce matin.",
+        "z": "休息三天后，我爷爷今天早上好一些了。",
+        "x": [
+          ["meilleur", "与动词 va 搭配表示身体或状况好转用副词 aller mieux，不用形容词 meilleur"],
+          ["plus bien", "bien 修饰动词 va 的比较级是不规则副词 mieux，不说 plus bien"],
+          ["meilleure", "主语 mon grand-père 为阳性，且与动词 va 搭配表好转用不变副词 mieux"]
+        ],
+        "y": "表示身体或状况好转用固定表达 aller mieux（副词），不用 meilleur",
+        "g": "comp-meilleur-mieux"
+      },
+      {
+        "s": "Dans cette salle bruyante, j'entends [moins bien] qu'au premier rang.",
+        "z": "在这间嘈杂的厅里，我听得不如第一排清楚。",
+        "x": [
+          ["moins bon", "修饰动词 entends 须用副词 bien 的劣等比较 moins bien，不用形容词 bon"],
+          ["moins mieux", "修饰动词 entends 时，mieux 本身已含「更」义，副词 bien 的劣等比较仍用原级 moins bien，不叠用 moins mieux"],
+          ["pire", "pire 是形容词 mauvais 的比较级，不能修饰动词 entends"]
+        ],
+        "y": "副词 bien 的劣等比较仍用原级 moins bien，不能写成 moins mieux 或 moins bon",
+        "g": "comp-meilleur-mieux"
+      },
+      {
         "s": "Le mont Blanc est [le plus haut] sommet des Alpes occidentales.",
         "z": "勃朗峰是西阿尔卑斯山脉最高的山峰。",
         "x": [
@@ -287,10 +309,29 @@
         "g": "comp-vaut-mieux"
       },
       {
+        "s": "Les deux solutions coûtent aussi cher : [il ne vaut pas mieux] choisir la première que la seconde.",
+        "z": "这两种方案同样昂贵：选第一种并不比选第二种更好。",
+        "x": [
+          ["il vaut mieux ne pas", "前文说明 les deux solutions coûtent aussi cher 且后接 que la seconde 作比较，这里否定整个比较判断（「并不更好」），应用 il ne vaut pas mieux，而非表「最好别选」的 il vaut mieux ne pas"],
+          ["il ne faut pas mieux", "在 choisir la première 前表达比较判断「并不更好」用动词 valoir（il ne vaut pas mieux），不说 il ne faut pas mieux"],
+          ["il ne vaut pas meilleur", "在 choisir la première 前固定与 valoir 搭配的是副词 mieux（il ne vaut pas mieux），不能换成形容词 meilleur"]
+        ],
+        "y": "il ne vaut pas mieux 否定整个比较判断（「并不比……更好」），区别于把 ne pas 放在不定式前的 il vaut mieux ne pas（「最好不做」）",
+        "g": "comp-vaut-mieux"
+      },
+      {
+        "k": "f",
+        "s": "Face à ce doute, il vaut mieux vérifier les chiffres {que répondre} au hasard.",
+        "r": [],
+        "z": "面对这个疑问，最好先核实数据，而不是随意作答。",
+        "y": "比较两个不定式时推荐用 il vaut mieux A que de B，省去 de 写 que + 不定式在现代法语中也成立，原句正确",
+        "g": "comp-vaut-mieux"
+      },
+      {
         "s": "La réparation de cette montre prendra [moins de] vingt minutes.",
         "z": "修这块手表用不到二十分钟。",
         "x": [
-          ["moins que", "后接具体数字 vingt minutes 表示数量下限「不到」用 moins de，不用 moins que"],
+          ["moins que", "后接具体数字 vingt minutes 表示数量上限「不到」用 moins de，不用 moins que"],
           ["moins des", "moins de 后直接接数词 vingt，不加冠词 des"],
           ["moins du", "数词 vingt 前用介词 de，不用阳性单数缩合冠词 du"]
         ],
@@ -340,7 +381,7 @@
         "k": "f",
         "s": "Avec cette nouvelle ligne, moins de deux heures {suffisent} pour relier Lyon à Paris.",
         "r": [],
-        "z": "有了这条新线路，不到两小时就能往返里昂和巴黎。",
+        "z": "有了这条新线路，不到两小时就能从里昂到巴黎。",
         "y": "moins de deux + 复数名词作主语时，动词随复数名词配合为 suffisent，原句正确",
         "g": "comp-plus-de-num"
       },
@@ -380,17 +421,21 @@
         "h": "改写成否定同级比较句（保留形容词 long），以 Ce film 开头",
         "a": [
           "Ce film n'est pas aussi long que le roman.",
-          "Ce film n'est pas si long que le roman."
+          "Ce film n'est pas si long que le roman.",
+          "Ce film n'est pas aussi long que le roman l'est.",
+          "Ce film n'est pas si long que le roman l'est.",
+          "Ce film n'est pas aussi long que l'est le roman.",
+          "Ce film n'est pas si long que l'est le roman."
         ],
         "z": "这部电影没有原著小说那么长。",
-        "y": "否定同级比较用 ne … pas aussi … que 或 ne … pas si … que，两种均成立",
+        "y": "否定同级比较用 ne … pas aussi … que 或 ne … pas si … que，两种均成立（que 后补出完整从句如 que le roman l'est / que l'est le roman 亦成立）",
         "g": "comp-neg-omit"
       },
       {
         "k": "f",
-        "s": "Dans ce bassin, cet enfant nage {que} un poisson.",
+        "s": "Dans cette piscine, cet enfant nage {que} son grand frère.",
         "r": ["comme"],
-        "z": "在这个泳池里，这孩子游得像条鱼一样。",
+        "z": "在这个泳池里，这孩子游得像他哥哥一样。",
         "y": "句中没有比较级，单纯表示「像……一样」用 comme，不用 que → comme",
         "g": "comp-neg-omit"
       },
@@ -414,6 +459,18 @@
           ["/plyz/", "后接辅音开头的 cinq，且算术「加」固定读清音 /plys/，不读浊音 /plyz/"]
         ],
         "y": "算术中表示「加」的 plus 固定读出清音 s → /plys/",
+        "g": "comp-plus-pron"
+      },
+      {
+        "s": "Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce [/plys/ ou /ply/].",
+        "z": "在「Elle lit plus de dix romans et voyage plus que son frère（她读了十多本小说，出行也比她哥哥多）」里，plus 既可读作 /plys/，也可读作 /ply/。",
+        "h": "选出句中 plus 的读音情况（/ply/：s 不发音；/plyz/：联诵读 z；/plys/：读出 s）",
+        "x": [
+          ["/plyz/", "plus de dix 与 voyage plus que 后紧跟辅音开头的 de 与 que，不发生元音或哑音 h 联诵，不读 /plyz/"],
+          ["uniquement /plys/", "在 plus de + 数字与动词后 plus que 的可变语境中，当代法语 /plys/ 与 /ply/ 两读并存，并非只能读 /plys/"],
+          ["uniquement /ply/", "在 plus de + 数字与动词后 plus que 的可变语境中，当代法语 /plys/ 与 /ply/ 两读并存，并非只能读 /ply/"]
+        ],
+        "y": "plus de（含 plus de + 数字）与动词后 plus que 属可变语境，当代法语 /plys/ 与 /ply/ 两读均成立（区别于算术加号 trois plus cinq 固定读 /plys/）",
         "g": "comp-plus-pron"
       },
       {
@@ -509,10 +566,12 @@
         "h": "用 plus grand 与差值 cinq centimètres 合并成一句，以 Paul 开头",
         "a": [
           "Paul est plus grand de cinq centimètres que Marc.",
-          "Paul est plus grand que Marc de cinq centimètres."
+          "Paul est plus grand que Marc de cinq centimètres.",
+          "Paul est de cinq centimètres plus grand que Marc.",
+          "Paul est cinq centimètres plus grand que Marc."
         ],
         "z": "保罗比马克高五厘米。",
-        "y": "具体差值用 de + 数量引出，可放在 que 前或句末 → plus grand de cinq centimètres que Marc",
+        "y": "具体差值常用介词 de 引出，可放在 plus grand 后、句末，也可置于比较级前（de cinq centimètres plus grand 或省略 de 写 cinq centimètres plus grand）",
         "g": "comp-diff-amount"
       },
       {
@@ -552,19 +611,19 @@
         "s": "Pour respecter le délai, rédigez les réponses les plus claires [possible].",
         "z": "为了按期完成，请把回答写得尽可能清楚。",
         "x": [
-          ["possibles", "在 le / la / les plus … possible 结构中，possible 保持单数不变，不随 réponses 加 -s"],
-          ["possiblement", "固定表达是 les plus claires possible，不用副词 possiblement"],
+          ["de possible", "在 les plus claires 后固定直接接 possible（或 possibles），中间不加介词 de"],
+          ["possiblement", "固定表达为 les plus claires possible / possibles，不用副词 possiblement"],
           ["la possible", "possible 在该结构中直接跟在形容词 claires 后，不加定冠词 la"]
         ],
-        "y": "「尽可能……」结构 le / la / les plus + 形/副 + possible 中，possible 不变性数",
+        "y": "跟在复数形容词最高级后，possible 与 possibles 两式均可（配合更受推荐）；此处直接接 possible，不加介词或冠词，也不用副词 possiblement",
         "g": "comp-superlatif-ext"
       },
       {
         "k": "f",
         "s": "L'architecte souhaite utiliser les matériaux les moins coûteux {possibles}.",
-        "r": ["possible"],
+        "r": [],
         "z": "建筑师希望使用尽可能低廉的材料。",
-        "y": "les moins coûteux possible 中的 possible 相当于「尽其可能」，保持单数不变 → possible",
+        "y": "跟在复数形容词最高级 les moins coûteux 后，possible 与 possibles 两式均可，且随复数名词 matériaux 配合更受推荐，原句正确",
         "g": "comp-superlatif-ext"
       },
       {
@@ -576,12 +635,34 @@
         "g": "comp-superlatif-ext"
       },
       {
+        "s": "Parmi les quatre candidats, c'est lui qui a commis [le moins de] fautes.",
+        "z": "在四名候选人中，是他犯的错误最少。",
+        "x": [
+          ["le moins des", "名词最高级 le moins de 后直接接无冠词名词 fautes，不加冠词 des"],
+          ["les moins de", "名词最高级固定用中性单数 le moins de，不随复数 fautes 变 les"],
+          ["le moins", "后面紧跟名词 fautes，构成名词最高级不能漏掉介词 de"]
+        ],
+        "y": "名词最高级表「最少」用固定中性的 le moins de + 无冠词名词 → le moins de fautes",
+        "g": "comp-superlatif-ext"
+      },
+      {
+        "s": "De toutes ces tâches ménagères, c'est le repassage que j'aime [le moins].",
+        "z": "在所有这些家务中，我最不喜欢熨衣服。",
+        "x": [
+          ["la moins", "修饰动词 aime 的最高级固定用中性不变的 le moins，不随阴性名词 tâches 变 la"],
+          ["le moins de", "直接修饰动词 aime 且后无名词，不加介词 de"],
+          ["les moins", "动词最高级固定用单数 le moins，不随复数 tâches 变 les"]
+        ],
+        "y": "动词最高级表「最不」固定置于动词后，用中性单数 le moins",
+        "g": "comp-superlatif-ext"
+      },
+      {
         "s": "Depuis sa promotion, elle voyage [davantage] pour son travail.",
         "z": "升职以来，她因公出差比以前更多。",
         "x": [
-          ["d'avantage", "表示「更多」的副词连写作 davantage；分写 d'avantage 意为「优势、好处」，不能修饰动词 voyage"],
-          ["plus de", "后接介词短语 pour son travail 而非被比较的名词，修饰动词 voyage 不能用 plus de"],
-          ["aussi", "aussi 修饰形容词或副词，不能单独放在动词 voyage 后表「更多」"]
+          ["d'avantage", "表示「更多」修饰动词 voyage 须连写作 davantage；分写 d'avantage 意为「优势、好处」，不能作副词"],
+          ["plus de", "动词 voyage 后接介词短语 pour son travail 而非被比较的名词，不能用接名词的 plus de"],
+          ["davantage de", "动词 voyage 后接介词短语 pour son travail 而非名词，不能在 davantage 后多加 de"]
         ],
         "y": "davantage 是 plus 的较正式同义副词，修饰动词（不可分写成 d'avantage）",
         "g": "comp-lexical-davantage"
@@ -626,6 +707,17 @@
         "g": "comp-lexical-davantage"
       },
       {
+        "s": "Grâce aux économies d'énergie, la facture de janvier est [inférieure à] celle de décembre.",
+        "z": "多亏了节能措施，一月份的账单低于十二月份。",
+        "x": [
+          ["plus inférieure à", "在主语 la facture 后，词汇性比较形容词 inférieure 本身已含比较义，前面不能再叠加 plus"],
+          ["inférieure que", "在 celle de décembre 前，词汇性比较形容词 inférieure 固定搭配介词 à，不用连词 que"],
+          ["inférieur à", "主语 la facture 为阴性单数，形容词须配合为 inférieure"]
+        ],
+        "y": "inférieur 自带比较义（不加 plus），固定搭配介词 à 并随阴性单数 la facture 配合 → inférieure à",
+        "g": "comp-lexical-davantage"
+      },
+      {
         "s": "Cette chambre d'amis est [plus petite] que notre salon.",
         "z": "这间客房比我们的客厅小。",
         "x": [
@@ -653,6 +745,25 @@
         "r": [],
         "z": "如果您对这项计算有丝毫疑问，请核对表格。",
         "y": "le moindre + 抽象名词（doute、bruit、idée）表示「丝毫、一点点」，读到能认，原句正确",
+        "g": "comp-petit-moindre"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce dossier, le risque financier reste {moindre} que prévu.",
+        "r": [],
+        "z": "在这个项目中，财务风险比预想的要小。",
+        "y": "表示抽象的程度、重要性或风险较小时更自然用 moindre（部分语境也可用 plus petit），原句正确",
+        "g": "comp-petit-moindre"
+      },
+      {
+        "s": "Dans le bilan annuel, ce retard technique reste un point [de moindre importance].",
+        "z": "在年度总结中，这项技术延误仍属于次要问题。",
+        "x": [
+          ["de plus moindre importance", "在 un point 后，moindre 本身已是 petit 的比较级，不能叠加 plus"],
+          ["en moindre importance", "在 un point 后表「次要的」固定搭配为 de moindre importance，不用介词 en"],
+          ["de moindres importance", "在 un point 后修饰单数名词 importance，moindre 不加复数词尾 -s"]
+        ],
+        "y": "de moindre importance 是常见抽象固定搭配，意为「次要的、不太重要的」（读到能认）",
         "g": "comp-petit-moindre"
       },
       {
@@ -747,14 +858,26 @@
         "g": "cn-de-plus-en-plus"
       },
       {
+        "s": "D'une saison à l'autre, ce jeune pâtissier réussit des tartes [toujours meilleures].",
+        "z": "一季又一季，这位年轻的甜点师做出的果馅派越来越美味。",
+        "x": [
+          ["toujours mieux", "修饰阴性复数名词 des tartes 须用形容词 meilleures，不能用副词 mieux"],
+          ["toujours meilleur", "des tartes 是阴性复数名词，形容词 meilleur 须配合为 meilleures"],
+          ["toujours plus bonnes", "修饰名词 des tartes 表品质越来越好，常规不说 plus bonnes，而用 toujours meilleures"]
+        ],
+        "y": "描写具体名词品质「越来越好」可用 de plus en plus bon(ne)(s) 或 toujours meilleur(e)(s)（随阴性复数 tartes 配合为 meilleures）",
+        "g": "cn-de-plus-en-plus"
+      },
+      {
         "s": "Plus un étudiant lit [de romans], plus son vocabulaire s'enrichit.",
+        "h": "比较小说的数量（与句首 Plus 搭配）",
         "z": "学生读的小说越多，他的词汇量就越丰富。",
         "x": [
-          ["des romans", "成比例句中 plus 修饰名词时，名词前用裸 de 置于动词 lit 后，不加冠词 des"],
-          ["les romans", "与句首 Plus 搭配表数量「越多小说」时，lit 后用 de romans 而非定冠词 les romans"],
-          ["romans", "与句首 Plus 呼应比较名词数量，动词 lit 后不能省去介词 de"]
+          ["des romans", "提示要求与句首 Plus 搭配比较小说的数量，须用 de romans；lit des romans 则是 Plus 修饰动词 lit（读小说越勤），两种结构意思不同"],
+          ["les romans", "提示要求与句首 Plus 搭配比较小说的数量，须用 de romans；les romans 表特指某批小说而非比较数量"],
+          ["romans", "提示要求与句首 Plus 搭配比较小说的数量，动词 lit 后不能省去介词 de"]
         ],
-        "y": "Plus …, plus … 修饰名词数量时，plus 留句首，de + 无冠词名词移至动词后 → Plus … lit de romans",
+        "y": "Plus …, plus … 比较名词数量时，plus 留句首，de + 无冠词名词移至动词后（区别于 Plus 修饰动词的 lit des romans）→ Plus … lit de romans",
         "g": "cn-plus-plus"
       },
       {
@@ -809,13 +932,35 @@
       },
       {
         "s": "Parmi les projets présentés, cette proposition est [de loin] la plus réaliste.",
-        "z": "在提交的各项方案中，这项提议无疑最为切实可行。",
+        "z": "在提交的各项方案中，这项提议远远是最切实可行的。",
         "x": [
           ["très loin", "加强最高级 la plus réaliste 的固定程度短语是 de loin（或 de beaucoup），不说 très loin"],
           ["si loin", "加强最高级 la plus réaliste 不用 si loin，而用 de loin"],
           ["plus loin", "la plus réaliste 前表示「远胜、远远」用 de loin，不用表空间距离的 plus loin"]
         ],
         "y": "de loin / de beaucoup 可用于加强比较级或最高级，表示「远远、远胜」",
+        "g": "cn-gap-modifiers"
+      },
+      {
+        "s": "Des deux offres, la seconde est [de beaucoup] plus avantageuse que la première.",
+        "z": "在两份报价中，第二份远远比第一份划算。",
+        "x": [
+          ["très beaucoup", "très 不能与 beaucoup 叠用，加强比较级 plus avantageuse 用 de beaucoup 或 beaucoup"],
+          ["à beaucoup", "加强比较级 plus avantageuse 的固定短语用介词 de（de beaucoup），不用 à"],
+          ["en beaucoup", "加强比较级 plus avantageuse 的固定短语是 de beaucoup，不用 en beaucoup"]
+        ],
+        "y": "de beaucoup 与 de loin 均可加强比较级或最高级，表示「远远、远胜」",
+        "g": "cn-gap-modifiers"
+      },
+      {
+        "s": "Malgré un léger retard, ce train reste [un peu] plus rapide que le car régional.",
+        "z": "尽管稍有晚点，这趟火车仍比大区长途汽车略快一些。",
+        "x": [
+          ["très", "在比较级 plus rapide 前不能用 très 修饰差距，小幅差距可用 un peu、légèrement 等副词"],
+          ["si", "在肯定句比较级 plus rapide 前不用 si 修饰差距，小幅差距可用 un peu 等副词"],
+          ["assez", "在比较级 plus rapide 前常规不用 assez 修饰差距，小幅差距可用 un peu 等副词"]
+        ],
+        "y": "说明比较级小幅差距可用 un peu、légèrement 等开放副词集合成员，不用 très",
         "g": "cn-gap-modifiers"
       },
       {
@@ -863,7 +1008,7 @@
         "k": "t",
         "s": "Cette année, la bibliothèque a reçu [trois fois plus de] visiteurs que l'an dernier.",
         "a": [],
-        "h": "三倍多（用 fois plus 构成，后接名词 visiteurs）",
+        "h": "三倍（用 fois plus 构成，后接名词 visiteurs）",
         "z": "今年图书馆接待的访客数量是去年的三倍。",
         "y": "倍数修饰复数名词 visiteurs 时加裸 de → trois fois plus de",
         "g": "cn-multiples"
@@ -902,17 +1047,17 @@
       {
         "k": "f",
         "s": "Ce matin, il a répondu comme s'il {aurait oublié} notre accord d'hier.",
-        "r": ["avait oublié"],
+        "r": ["avait oublié", "eût oublié"],
         "z": "今天早上他回答得好像忘了我们昨天的约定似的。",
-        "y": "comme si 后不接条件式过去时 aurait oublié，表示先于主句的假设改用愈过去时 → avait oublié",
+        "y": "comme si 后不接条件式过去时 aurait oublié，表示先于主句的假设现代常规改用愈过去时 avait oublié（文学书面语偶见虚拟式愈过去时 eût oublié，亦成立）",
         "g": "cn-comme-si"
       },
       {
         "k": "f",
-        "s": "Dans ce roman du XIXe siècle, le héros s'avance {comme s'il fût} déjà vainqueur.",
+        "s": "Dans ce roman du XIXe siècle, le voyageur s'avançait {comme s'il fût revenu} d'un long exil.",
         "r": [],
-        "z": "在这部十九世纪小说中，主人公迈步上前，仿佛早已胜券在握。",
-        "y": "文学书面语中 comme si 后偶见虚拟式愈过去时（fût / eût），读到能认即可，原句正确",
+        "z": "在这部十九世纪小说中，这位旅人迈步向前，仿佛刚从漫长的流放中归来。",
+        "y": "文学书面语中 comme si 后偶见虚拟式愈过去时（eût / fût + 过去分词，此处 fût revenu 表示先于主句的假设），读到能认即可，原句正确",
         "g": "cn-comme-si"
       },
       {
@@ -961,10 +1106,10 @@
         "z": "这两幅画色彩相近，但尺寸不同：它们相似，而非一模一样。",
         "x": [
           ["identiques", "前文说明 leurs formats diffèrent 且后文写 non identiques，填 identiques 自相矛盾"],
-          ["pareils", "pareils 意为「一模一样」，与前文 leurs formats diffèrent 及 non identiques 矛盾"],
-          ["les mêmes", "les mêmes 表示完全相同，与前文 leurs formats diffèrent 矛盾"]
+          ["ressemblent", "前面已有系动词 sont，不能直接接变位动词 ressemblent，须用形容词 semblables"],
+          ["les mêmes", "les mêmes 表示完全相同，与前文 leurs formats diffèrent 及 non identiques 矛盾"]
         ],
-        "y": "semblable（相似）与 identique / pareil / le même（完全相同）词义有别",
+        "y": "semblable 表「相似」，与表「完全相同」的 identique / le même 词义有别（pareil 既可表相似，也可表相同）",
         "g": "cn-same-different"
       },
       {
@@ -1043,6 +1188,17 @@
         "g": "cn-comme-tel-que"
       },
       {
+        "s": "Dans « On cultive des fruits comme la pêche », « comme » introduit un exemple en registre [courant], alors que « tels que » relève plutôt du style soutenu.",
+        "z": "在「On cultive des fruits comme la pêche」中，comme 是在日常中性语体下举例，而 tels que 偏正式书面语体。",
+        "x": [
+          ["soutenu", "后半句已点明 tels que 偏正式书面语体（style soutenu），而 comme 举例属日常中性语体，并非 soutenu"],
+          ["archaïque", "用 comme 引出举例（des fruits comme la pêche）是现代法语常用表达，并非古旧语体 archaïque"],
+          ["argotique", "用 comme 引出举例（des fruits comme la pêche）属规范日常用语，并非俚语 argotique"]
+        ],
+        "y": "日常与中性语体举例常用 comme，正式书面语举例多选用 tel(le)(s) que（需区分语体）",
+        "g": "cn-comme-tel-que"
+      },
+      {
         "k": "t",
         "s": "Nous avons laissé la vieille maison [telle quelle] après l'achat.",
         "a": [],
@@ -1091,10 +1247,21 @@
       },
       {
         "k": "f",
-        "s": "Le niveau de la rivière a baissé de deux mètres {par rapport de} l'an dernier.",
-        "r": ["par rapport à"],
+        "s": "Le niveau de la rivière a baissé de deux mètres par rapport {de} l'an dernier.",
+        "r": ["à"],
         "z": "与去年相比，河流水位下降了两米。",
-        "y": "「与……相比」固定搭配介词 à → par rapport à",
+        "y": "「与……相比」固定搭配介词 à（par rapport à），不用 de → à",
+        "g": "cn-compare-choice"
+      },
+      {
+        "s": "[En comparaison avec] la région voisine, notre département investit davantage dans le rail.",
+        "z": "与邻近大区相比，我们省在铁路方面的投入更多。",
+        "x": [
+          ["À comparaison avec", "在 la région voisine 前表「与……相比」的固定介词短语开头用 en（en comparaison avec / de），不说 à comparaison avec"],
+          ["Par rapport avec", "在 la région voisine 前，par rapport 固定搭配介词 à（par rapport à），不搭配 avec"],
+          ["En comparaison que", "后接名词短语 la région voisine，en comparaison 搭配 de 或 avec，不用连词 que"]
+        ],
+        "y": "表「与……相比」可用 par rapport à、en comparaison de 或 en comparaison avec",
         "g": "cn-compare-choice"
       },
       {
@@ -1103,10 +1270,12 @@
         "h": "用 plutôt 引导的取舍结构合并成一句，以 Nous restons à la maison 开头（后接不定式 sortir）",
         "a": [
           "Nous restons à la maison plutôt que de sortir sous la pluie.",
-          "Nous restons à la maison plutôt que sortir sous la pluie."
+          "Nous restons à la maison plutôt que sortir sous la pluie.",
+          "Nous restons à la maison, plutôt que de sortir sous la pluie.",
+          "Nous restons à la maison, plutôt que sortir sous la pluie."
         ],
         "z": "我们待在家里，而不冒雨出门。",
-        "y": "不定式前表取舍用 plutôt que de + 不定式，亦可省去 de 写 plutôt que + 不定式",
+        "y": "不定式前表取舍用 plutôt que de + 不定式，亦可省去 de 写 plutôt que + 不定式（plutôt 前加或不加逗号均成立）",
         "g": "cn-compare-choice"
       },
       {
@@ -1143,9 +1312,9 @@
       {
         "k": "f",
         "s": "Cette clause annexe est {tout autant} contraignante que l'article principal.",
-        "r": ["tout aussi"],
+        "r": ["tout aussi", "aussi"],
         "z": "这条附加条款与主条款同样具有约束力。",
-        "y": "contraignante 是形容词，强调对等用 tout aussi，不用 tout autant → tout aussi",
+        "y": "contraignante 是形容词，对等比较用 tout aussi（强调）或 aussi（普通），不用 tout autant → tout aussi / aussi",
         "g": "cn-tout-aussi-autant"
       },
       {
@@ -1190,6 +1359,14 @@
           ["il a l'air", "avoir l'air 接名词短语 un vieux plancher 缺少介词 de，且前文指声音现象不用 il a l'air"]
         ],
         "y": "凭感官迹象推测并直接接名词短语时，用 on dirait + 名词（不加 que）",
+        "g": "cn-appear-on-dirait"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit classique, cette comédienne a l'air {sérieux} avant d'entrer en scène.",
+        "r": [],
+        "z": "在古典叙事中，这位女演员登台前神情显得十分严肃。",
+        "y": "主语为人物时，avoir l'air 后的形容词现代更自然随主语配合（sérieuse），传统书面也可与阳性名词 air 配合（sérieux，指神情），读到能认，原句正确",
         "g": "cn-appear-on-dirait"
       },
       {

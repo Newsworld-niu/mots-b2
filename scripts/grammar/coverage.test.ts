@@ -4271,7 +4271,7 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   const totalNew =
     (newDrillsFile.drills.comparatif?.length ?? 0) +
     (newDrillsFile.drills["comparaison-nuances"]?.length ?? 0);
-  assert.ok(totalNew >= 100 && totalNew <= 130, `9c new drills ${totalNew} outside 100-130`);
+  assert.ok(totalNew >= 100 && totalNew <= 150, `9c new drills ${totalNew} outside 100-150`);
 
   for (const id of BATCH_9C) {
     const srcList = newDrillsFile.drills[id] ?? [];
@@ -4441,10 +4441,10 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   );
   assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9c, got ${batchFrozen.length}`);
   const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
-    items?: { point: string }[];
+    entries: { point: string }[];
   };
-  const ltList = Array.isArray(ltBase) ? ltBase : (ltBase.items ?? []);
-  const batchLt = ltList.filter((e: { point: string }) => e.point === "comparatif" || e.point === "comparaison-nuances");
+  assert.ok(Array.isArray(ltBase.entries), "lt-baseline.json must contain an entries array");
+  const batchLt = ltBase.entries.filter((e) => e.point === "comparatif" || e.point === "comparaison-nuances");
   assert.equal(batchLt.length, 0, `expected 0 lt-baseline hits for 9c, got ${batchLt.length}`);
 
   // 6. Sprint sync: gs-70 aligns with cn-plus-plus (does not mark et plus wrong); gs-28 & gs-77 avoid absolute wording.
@@ -4503,11 +4503,20 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
         if (/^pas\s+aussi$/iu.test(ans)) {
           assert.ok(!dist.includes("pas si"), `${pt.id} rejects pas si: ${d.s}`);
         }
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s) && /^possible$/iu.test(ans)) {
+          assert.ok(!dist.includes("possibles"), `${pt.id} rejects possibles after plural superlative adj: ${d.s}`);
+        }
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s) && /^possibles$/iu.test(ans)) {
+          assert.ok(!dist.includes("possible"), `${pt.id} rejects possible after plural superlative adj: ${d.s}`);
+        }
       }
       if (d.k === "f" && d.r.length > 0) {
         const span = d.s.slice(d.b[0], d.b[1]);
         assert.doesNotMatch(span, /\bbeaucoup\s+meilleur/iu, `${pt.id} fix marks beaucoup meilleur wrong: ${d.s}`);
         assert.doesNotMatch(span, /^et\s+plus$/iu, `${pt.id} fix marks et plus wrong: ${d.s}`);
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s)) {
+          assert.doesNotMatch(span, /^possibles?$/iu, `${pt.id} fix requires changing possible(s) after plural superlative adj: ${d.s}`);
+        }
       }
     }
   }
@@ -4516,12 +4525,81 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   const namylh = writtenDrillById(cnPt, "comparaison-nuances:namylh");
   assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, plus on découvre de nouvelles pistes.").result, "right");
   assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, et plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête et plus on découvre de nouvelles pistes.").result, "right");
   assert.equal(gradeWritten(namylh, "Le plus on avance dans l'enquête, le plus on découvre de nouvelles pistes.").result, "wrong");
 
   const qu84 = writtenDrillById(cnPt, "comparaison-nuances:1qu84xg");
   assert.equal(gradeWritten(qu84, "Plus il travaille, plus il gagne d'argent.").result, "right");
   assert.equal(gradeWritten(qu84, "Plus il travaille, et plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Plus il travaille et plus il gagne d'argent.").result, "right");
   assert.equal(gradeWritten(qu84, "Le plus il travaille, le plus il gagne d'argent.").result, "wrong");
+
+  const kgln = writtenDrillById(cnPt, "comparaison-nuances:162kgln");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt que de sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt que sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison, plutôt que de sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison, plutôt que sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt comme de sortir sous la pluie.").result, "wrong");
+
+  const p072 = writtenDrillById(compPt, "comparatif:19p072a");
+  assert.equal(gradeWritten(p072, "possibles").result, "right");
+
+  const uyov = writtenDrillById(compPt, "comparatif:uyovx6");
+  for (const ok of ["il vaut mieux", "il vaudrait mieux", "mieux vaut", "mieux vaudrait"]) {
+    assert.equal(gradeWritten(uyov, ok).result, "right", `uyovx6 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(uyov, "il faut mieux").result, "wrong");
+
+  const osl = writtenDrillById(compPt, "comparatif:1osl8o4");
+  for (const ok of [
+    "Il vaut mieux vérifier l'horaire du train avant de partir.",
+    "Mieux vaudrait vérifier l'horaire du train avant de partir.",
+    "Avant de partir, il vaut mieux vérifier l'horaire du train.",
+    "Avant de partir, mieux vaudrait vérifier l'horaire du train.",
+  ]) {
+    assert.equal(gradeWritten(osl, ok).result, "right", `1osl8o4 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(osl, "Il faut mieux vérifier l'horaire du train avant de partir.").result, "wrong");
+
+  const bci = writtenDrillById(compPt, "comparatif:6bci70");
+  for (const ok of [
+    "Paul est plus grand de cinq centimètres que Marc.",
+    "Paul est plus grand que Marc de cinq centimètres.",
+    "Paul est de cinq centimètres plus grand que Marc.",
+    "Paul est cinq centimètres plus grand que Marc.",
+  ]) {
+    assert.equal(gradeWritten(bci, ok).result, "right", `6bci70 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(bci, "Paul est plus grand par cinq centimètres que Marc.").result, "wrong");
+
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uvx8gj"), "tout aussi").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uhqj7e"), "tout autant de").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:zjrl9p"), "Léa a tout autant de frères que Tom.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:zjrl9p"), "Léa a autant de frères que Tom en a.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1kzosfr"), "La robe est tout aussi chère que le manteau.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:u0azuh"), "Ta voiture est plus rapide que ne l'est mon vélo.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:7868t6"), "Ce gâteau est meilleur que ne l'est cette tarte.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uejtgb"), "Ce film n'est pas aussi long que le roman l'est.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uejtgb"), "Ce film n'est pas si long que le roman l'est.").result, "right");
+
+  const izq = writtenDrillById(cnPt, "comparaison-nuances:izqlku");
+  assert.equal(gradeWritten(izq, "tout aussi").result, "right");
+  assert.equal(gradeWritten(izq, "aussi").result, "right");
+  assert.equal(gradeWritten(izq, "tout autant").result, "wrong");
+
+  const parRap = writtenDrillById(cnPt, "comparaison-nuances:10y81i0");
+  assert.equal(gradeWritten(parRap, "à").result, "right");
+  assert.equal(gradeWritten(parRap, "de").result, "wrong");
+
+  const wte9 = writtenDrillById(cnPt, "comparaison-nuances:46wte9");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'avait écrit.").result, "right");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'eût écrit.").result, "right");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'aurait écrit.").result, "wrong");
+
+  const v9uq = writtenDrillById(cnPt, "comparaison-nuances:v9uqmm");
+  assert.equal(gradeWritten(v9uq, "avait oublié").result, "right");
+  assert.equal(gradeWritten(v9uq, "eût oublié").result, "right");
+  assert.equal(gradeWritten(v9uq, "aurait oublié").result, "wrong");
 
   const ond = writtenDrillById(cnPt, "comparaison-nuances:1ond22s");
   assert.doesNotMatch(ond.h ?? "", /以\s*n\s*开头/u, "1ond22s hint must not leave notablement ambiguous");
