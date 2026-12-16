@@ -61,6 +61,45 @@ export function protectJourney(p: Progress, newer: Progress): Progress {
   return { ...p, cards, vocab, scoreHistory, session, today, journey, days, mistakes };
 }
 
+const isSame = (a: unknown, b: unknown) => canonicalJson(a) === canonicalJson(b);
+const itemKey = (v: unknown) => typeof v === "string" ? v : isObj(v) && typeof v.id === "string" ? v.id : canonicalJson(v);
+
+/** What changed from `base` to `edited`, put onto `onto`: key by key in a record, item by item in a list. A key both
+ * sides changed keeps `onto`'s value, except inside a word's edits (`depth` 2), which are merged field by field. */
+function replayValue(base: unknown, edited: unknown, onto: unknown, depth = 1): unknown {
+  if (isSame(base, edited)) return onto;
+  if (isSame(base, onto)) return edited;
+  const sides = [base, edited, onto].filter(v => v !== undefined);
+  if (!depth) return onto;
+  if (sides.every(Array.isArray)) {
+    const [before, after, current] = [base, edited, onto].map(v => new Map((Array.isArray(v) ? v : []).map(x => [itemKey(x), x])));
+    const added = [...after.keys()].filter(k => !current.has(k));
+    return [...added, ...current.keys()].map(k => replayValue(before.get(k), after.get(k), current.get(k), depth - 1)).filter(v => v !== undefined);
+  }
+  if (!sides.every(isObj)) return onto;
+  const [before, after, current] = [base, edited, onto].map(v => isObj(v) ? v : {});
+  return Object.fromEntries([...new Set([...Object.keys(current), ...Object.keys(after)])]
+    .map(k => [k, replayValue(before[k], after[k], current[k], depth - 1)]).filter(([, v]) => v !== undefined));
+}
+
+/** Replay one writer's unrelated edits over a copy with a newer journey. The journey and the deck members stay
+ * `onto`'s: protectJourney and rebaseMembership decide those. Texts and essays are united by their own merge. */
+export function replayEdits(base: Progress, edited: Progress, onto: Progress): Progress {
+  const { version, datasetId, replacedAt, cards, vocab, scoreHistory, session, today, journey, days, mistakes,
+    decks, coreMigrated, bookmarks, hidden, suspendedLeeches, ...current } = onto;
+  const before: Record<string, unknown> = { ...base };
+  const after: Record<string, unknown> = { ...edited };
+  const values: Record<string, unknown> = current;
+  const replayed: Partial<Progress> = {};
+  for (const key of new Set([...Object.keys(base), ...Object.keys(edited), ...Object.keys(current)])) {
+    if (key in onto && !(key in current)) continue;
+    Object.assign(replayed, { [key]: replayValue(before[key], after[key], values[key], key === "edits" ? 2 : 1) });
+  }
+  const typing = [...(replayed.typing ?? [])].sort((a, b) => a.at - b.at);
+  return { ...replayed, typing, version, datasetId, replacedAt, cards, vocab, scoreHistory, session, today, journey, days, mistakes,
+    decks, coreMigrated, bookmarks, hidden, suspendedLeeches, texts: edited.texts, essays: edited.essays };
+}
+
 /** A late flush may carry a bookmark or another unrelated edit. A queue cannot
  * be restored against the deck list from before the user chose its range.
  * Replay only this writer's membership edits over the committed deck list. */

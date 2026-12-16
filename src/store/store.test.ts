@@ -17,7 +17,11 @@ import {
   store,
   toggleBookmark,
 } from "./store";
-import { addToDeck, createDeck, deleteDeck, removeFromDeck, setHidden } from "./decks";
+import { addToDeck, createCustomWord, createDeck, deleteDeck, removeFromDeck, setHidden } from "./decks";
+import { addPointToGrammarDeck, appendToGrammarOverlay, createCustomGrammarPoint } from "./grammar-custom";
+import { gradePoint } from "./grammar";
+import { saveText } from "./texts";
+import { setDictNote, toggleDictFav } from "../lib/lexdb/store";
 import { DRAFT_PREFIX, getHeavy, putHeavy, resetVaultConnection } from "./vault";
 
 function makeMemoryStorage() {
@@ -1264,3 +1268,148 @@ for (const journey of [false, true]) {
     verify(store.get().progress);
   });
 }
+
+/* A late storage event is the only place left for what the other page wrote once this page has saved over it. */
+
+const otherPageEdits: Record<string, { edit: () => void; kept: (p: Progress) => void }> = {
+  "own word": {
+    edit: () => void createCustomWord({ w: "truc", pos: "n.m.", zh: "东西" }),
+    kept: p => assert.deepEqual(Object.values(p.custom ?? {}).map(w => w.w), ["truc"]),
+  },
+  "dictionary favourite": { edit: () => void toggleDictFav("chien"), kept: p => assert.ok(p.dictFavs?.includes("chien")) },
+  "dictionary note": { edit: () => setDictNote("chien", "另一页的笔记"), kept: p => assert.equal(p.dictNotes?.chien, "另一页的笔记") },
+  "saved text": {
+    edit: () => void saveText({ src: "paste", text: "Bonjour le monde." }),
+    kept: p => assert.deepEqual(p.texts?.map(t => t.text), ["Bonjour le monde."]),
+  },
+  "grammar round": {
+    edit: () => void gradePoint("subjonctif", [{ ok: true }]),
+    kept: p => {
+      assert.equal(p.gram?.subjonctif?.reps, 1);
+      assert.equal(p.gramDays?.[dayKey()]?.r, 1);
+    },
+  },
+  "grammar additions": {
+    edit: () => {
+      assert.ok(appendToGrammarOverlay("subjonctif", { notes: ["另一页的补充"] }).ok);
+      assert.ok(addPointToGrammarDeck("gd-shared001", "present").ok);
+    },
+    kept: p => {
+      assert.ok(p.grammarOverlays?.subjonctif?.notes?.some(n => n.text === "另一页的补充"));
+      assert.ok(p.grammarDecks?.find(d => d.id === "gd-shared001")?.points.includes("present"));
+    },
+  },
+};
+
+const twoSteps = (index: number) => ({
+  id: "learn", started: 1, index, graded: {}, newIds: ["chat", "lit"], reviewIds: [],
+  steps: [{ id: "chat", kind: "intro" as const }, { id: "lit", kind: "intro" as const }],
+});
+
+for (const journey of ["none", "same", "newer"] as const) {
+  for (const [name, { edit, kept }] of Object.entries(otherPageEdits)) {
+    test(`a late native event keeps the closed page's ${name} and this page's own edits (journey=${journey})`, async () => {
+      const ds = `late-${journey}-${name.replace(/ /g, "-")}`;
+      const { storage, key } = openJourneyStore(ds);
+      const commit = (index: number) => commitJourney(journeyGuard(), index ? "step" : "start", () =>
+        store.progress(p => ({ ...p, session: twoSteps(index) })));
+      store.progress(p => ({ ...p, grammarDecks: [{ id: "gd-shared001", name: "第一课", created: 1, updatedAt: 1, order: 0, points: [] }] }));
+      if (journey !== "none") assert.equal(await commit(0), "ok");
+      flush();
+      const m0 = storage.getItem(key)!;
+      edit();
+      flush();
+      const m1 = storage.getItem(key)!;
+      kept(sanitizeProgress(JSON.parse(m1), ds));
+      // this page still holds M0 and saves over M1 before it hears of it; the other page is closed by then
+      storage.setItem(key, m0);
+      store.useDataset(ds);
+      storage.setItem(key, m1);
+      toggleBookmark("chat");
+      setHidden("jour", true);
+      assert.ok(appendToGrammarOverlay("subjonctif", { notes: ["本页的补充"] }).ok);
+      const point = createCustomGrammarPoint({ title: "本页的语法点" }, { deckId: "gd-shared001" });
+      assert.ok(point.ok);
+      flush();
+      if (journey === "newer") {
+        setDictNote("loup", "本页的笔记");
+        flush();
+        assert.equal(await commit(1), "ok");
+        assert.ok(JSON.parse(storage.getItem(key)!).journey.revision > JSON.parse(m1).journey.revision);
+      }
+      handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+      const verify = (p: Progress) => {
+        kept(p);
+        assert.ok(p.bookmarks.includes("chat"));
+        assert.ok(p.hidden?.includes("jour"));
+        assert.ok(p.grammarOverlays?.subjonctif?.notes?.some(n => n.text === "本页的补充"));
+        assert.ok(p.grammarDecks?.find(d => d.id === "gd-shared001")?.points.includes(point.value));
+        assert.equal(p.session?.index, { none: undefined, same: 0, newer: 1 }[journey]);
+        if (journey === "newer") assert.equal(p.dictNotes?.loup, "本页的笔记");
+      };
+      verify(store.get().progress);
+      // the next save of this page, then both pages closed
+      setHidden("lundi", true);
+      flush();
+      store.useDataset(ds);
+      verify(store.get().progress);
+      assert.ok(store.get().progress.hidden?.includes("lundi"));
+    });
+  }
+}
+
+test("late events in a row behind a newer journey keep each other's changes, deletions and this page's unsaved edits", async () => {
+  const ds = "late-chain";
+  const { storage, key } = openJourneyStore(ds);
+  const commit = (index: number) => commitJourney(journeyGuard(), index ? "step" : "start", () =>
+    store.progress(p => ({ ...p, session: twoSteps(index) })));
+  for (const id of ["eau", "feu"]) toggleDictFav(id);
+  assert.equal(await commit(0), "ok");
+  const writes = [storage.getItem(key)!];
+  for (const edit of [() => setDictNote("chien", "另一页"), () => toggleDictFav("eau"), () => toggleBookmark("pomme")]) {
+    edit();
+    flush();
+    writes.push(storage.getItem(key)!);
+  }
+  storage.setItem(key, writes[0]);
+  store.useDataset(ds);
+  storage.setItem(key, writes[3]);
+  toggleDictFav("terre");
+  flush();
+  assert.equal(await commit(1), "ok");
+  setDictNote("loup", "还没保存");
+  for (let i = 1; i < writes.length; i++) handleStorageEvent({ key, oldValue: writes[i - 1], newValue: writes[i] });
+  const verify = (p: Progress) => {
+    assert.deepEqual(p.dictNotes, { chien: "另一页", loup: "还没保存" });
+    assert.deepEqual(p.dictFavs?.slice().sort(), ["feu", "terre"]);
+    assert.ok(p.bookmarks.includes("pomme"));
+    assert.equal(p.session?.index, 1);
+  };
+  verify(store.get().progress);
+  flush();
+  store.useDataset(ds);
+  verify(store.get().progress);
+});
+
+test("a late write from before a replacement of the progress is not replayed over the replacement", async () => {
+  const ds = "late-replaced";
+  const { storage, key, start } = openJourneyStore(ds);
+  setDictNote("chien", "替换前");
+  flush();
+  const m0 = storage.getItem(key)!;
+  const replaced = JSON.stringify({ ...emptyProgress(ds), replacedAt: Date.now(), dictNotes: { loup: "替换后" }, dictNotesAt: { loup: 1 } });
+  storage.setItem(key, replaced);
+  store.useDataset(ds);
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  const m2 = storage.getItem(key)!;
+  // the page that still has the progress from before gets the replacement once the disk holds a newer journey on it
+  storage.setItem(key, m0);
+  const journals = storage.getItem(JOURNAL)!;
+  storage.removeItem(JOURNAL);
+  store.useDataset(ds);
+  storage.setItem(key, m2);
+  storage.setItem(JOURNAL, journals);
+  handleStorageEvent({ key, oldValue: m0, newValue: replaced });
+  assert.deepEqual(store.get().progress.dictNotes, { loup: "替换后" });
+  assert.equal(store.get().progress.session?.id, "learn");
+});

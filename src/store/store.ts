@@ -1,6 +1,6 @@
 import { compactVocab, legacyCompletion, preserveLegacyScores, pruneDailyQueue } from "./daily";
 import {
-  JOURNAL, captureJourney, exclusiveJourney, matchesJourney, newerJourney, protectJourney, publish, rebaseMembership,
+  JOURNAL, captureJourney, exclusiveJourney, matchesJourney, newerJourney, protectJourney, publish, rebaseMembership, replayEdits,
   readJournal, restoredSettings, restoreJourney, revision, withRevision,
   type JourneyGuard, type JourneyAction, type JourneyResult,
 } from "./journey";
@@ -1237,6 +1237,33 @@ function retainCardContent(merged: Progress, cards: ReturnType<typeof heavyAll>)
   return light;
 }
 
+/**
+ * The journey on disk is newer than this late event, but the disk may hold a copy this tab wrote before it saw the
+ * event: the other tab's data is then only in the event. Put this tab's unsaved edits and what the event changed
+ * (`oldValue` → `incoming`) onto the disk copy. Undefined when the event is a replacement of the whole progress, not an edit.
+ */
+function replayLateWrite(oldValue: string | null, raw: unknown, incoming: Progress, actual: unknown, disk: Progress): Progress | undefined {
+  const before = parseRaw(oldValue);
+  const old = sanitizeProgress(before, disk.datasetId);
+  const prev = state.progress;
+  if (old.replacedAt !== incoming.replacedAt || prev.replacedAt !== incoming.replacedAt) return undefined;
+  const compact = !!readCardHeavyIndex(actual);
+  const local = replayEdits(sanitizeProgress(parseRaw(lastMirror), disk.datasetId),
+    compact ? compactCardHeavyForLocalStorage(prev, hc.index) : prev, disk);
+  const next = replayEdits(old, incoming, local);
+  // A whole copy next to compact ones (IndexedDB failing in the other tab) can be the only place its card content is
+  // in: like any event, it comes in as it is, with the version it names.
+  if ([raw, before].some(x => isObj(x) && (!!readCardHeavyIndex(x) !== compact || readCardHeavyFallbackRev(x) !== null))) {
+    next.edits = incoming.edits;
+    next.custom = incoming.custom;
+  }
+  // The learner's own study items have a merge of their own, which needs both copies whole.
+  const { customGrammar, grammarOverlays, grammarDecks, customExpr, customCommScenarios, customCommTopics, commOverlays, commCardLinks } = incoming;
+  return mergeTabCustomData(disk, sanitizeProgress(withCustomFields(next, {
+    customGrammar, grammarOverlays, grammarDecks, customExpr, customCommScenarios, customCommTopics, commOverlays, commCardLinks,
+  }), disk.datasetId));
+}
+
 export function handleStorageEvent(e: { key: string | null; newValue: string | null; oldValue?: string | null }): void {
   if (!e.newValue) return;
   try {
@@ -1267,10 +1294,14 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           membership = disk;
           membershipMirror = stored;
         }
-        if (newerJourney(incoming, disk) || (e.oldValue !== undefined && membership === disk)) {
-          mirror = stored;
-          raw = actual;
-          incoming = disk;
+        if (newerJourney(incoming, disk)) {
+          const late = e.oldValue === undefined ? undefined : replayLateWrite(e.oldValue, raw, incoming, actual, disk);
+          if (late) incoming = late;
+          else {
+            mirror = stored;
+            raw = actual;
+            incoming = disk;
+          }
         }
       }
       // Membership writes do not advance the journey revision. Replay only

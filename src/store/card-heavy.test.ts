@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { compactCardHeavyForLocalStorage, extractCardHeavy, readCardHeavyIndex, setCardHeavyBackendForTest, stripCardHeavy } from "./card-heavy";
 import { createMemoryCardHeavyBackend, idbCardHeavyBackend, resetCardHeavyIdbConnection, sanitizeCardHeavyFields } from "./card-heavy-io";
-import { emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, resetProgress, store, type CustomWord, type Progress, type WordEdit } from "./store";
+import { commitJourney, emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, journeyGuard, resetProgress, store, toggleBookmark, type CustomWord, type Progress, type WordEdit } from "./store";
 import { planExplanationBatch } from "./decks";
 import { createBatchExplainer, type BatchDeps, type BatchJob } from "../ai/batch-explain";
 import type { WordExplanation } from "../ai/tasks/lexicon";
@@ -2589,4 +2589,76 @@ test("IndexedDB failing after migration, then fields and cards deleted, then a r
   assert.equal(await reopen(ds), true);
   assert.equal(store.get().progress.edits?.chat, undefined);
   assert.equal(store.get().progress.edits?.voir?.tip, "另一页写的");
+});
+
+for (const journey of [false, true]) {
+  test(`a late native event after this page saved still brings the card another page changed (newer journey=${journey})`, async () => {
+    const ds = "heavy-late-" + journey;
+    const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" }, lire: { zh: "读" } } });
+    store.useDataset(ds);
+    await store.waitHydrated(ds);
+    await tick();
+    const m0 = ls.getItem(key)!;
+    const saved = JSON.parse(m0);
+    const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "另一页的新提示" }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+    assert.ok(res.ok);
+    const rev = res.ok ? res.rev : 0;
+    const m1 = JSON.stringify({ ...saved, edits: { ...saved.edits, chat: { zh: "猫咪" } }, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { chat: rev } } });
+    ls.map.set(key, m1);
+    toggleBookmark("chien");
+    store.progress(p => ({ ...p, edits: { ...p.edits, lire: { zh: "阅读" } } }));
+    flush();
+    await tick();
+    if (journey) {
+      assert.equal(await commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+        ...p, session: { id: "learn", started: 1, index: 0, steps: [{ id: "lit", kind: "intro" }], graded: {}, newIds: ["lit"], reviewIds: [] },
+      }))), "ok");
+      await tick();
+    }
+    assert.ok(JSON.parse(ls.getItem(key)!).cardHeavyIndex.rev < rev);
+    handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+    await tick();
+    await tick();
+    const verify = () => {
+      const p = store.get().progress;
+      assert.deepEqual(p.edits?.chat, { zh: "猫咪", tip: "另一页的新提示" });
+      if (journey) assert.equal(p.edits?.lire?.zh, "阅读");
+      assert.ok(p.bookmarks.includes("chien"));
+    };
+    verify();
+    toggleBookmark("pomme");
+    flush();
+    await tick();
+    const index = JSON.parse(ls.getItem(key)!).cardHeavyIndex;
+    assert.equal(index.e.chat, rev);
+    assert.ok(index.rev >= rev);
+    assert.equal(await reopen(ds), true);
+    verify();
+    assert.ok(store.get().progress.bookmarks.includes("pomme"));
+  });
+}
+
+test("a late whole copy of a page whose database failed keeps its card content behind a newer journey", async () => {
+  const ds = "heavy-late-fallback";
+  const { ls, key } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const m0 = ls.getItem(key)!;
+  const { cardHeavyIndex, ...whole } = JSON.parse(m0);
+  const m1 = JSON.stringify({ ...whole, edits: { chat: { zh: "猫", tip: "只在这份副本里" } }, cardHeavyFallbackRev: cardHeavyIndex.rev });
+  toggleBookmark("chien");
+  flush();
+  assert.equal(await commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+    ...p, session: { id: "learn", started: 1, index: 0, steps: [{ id: "lit", kind: "intro" }], graded: {}, newIds: ["lit"], reviewIds: [] },
+  }))), "ok");
+  handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+  await tick();
+  flush();
+  await tick();
+  assert.equal(await reopen(ds), true);
+  const p = store.get().progress;
+  assert.equal(p.edits?.chat?.tip, "只在这份副本里");
+  assert.ok(p.bookmarks.includes("chien"));
+  assert.equal(p.session?.id, "learn");
 });
