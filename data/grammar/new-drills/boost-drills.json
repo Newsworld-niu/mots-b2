@@ -14,7 +14,7 @@
    {"k": "f", "s": "Je n'ai {pas ni} le temps ni l'argent pour ce voyage.", "r": ["ni"], "z": "我既没时间也没钱去旅行。", "y": "ni … ni 句中不再加 pas：Je n'ai ni le temps ni l'argent", "g": "t1"},
    {"k": "f", "s": "Ce marché ne propose {ni des fruits} ni légumes bio.", "r": ["ni fruits"], "z": "这个市场既不卖有机水果也不卖有机蔬菜。", "y": "ni 后省去不定冠词或部分冠词：ni fruits ni légumes", "g": "t2"},
    {"k": "x", "q": "Il a seulement deux semaines de congé cette année.", "a": ["Il n'a que deux semaines de congé cette année.", "Cette année, il n'a que deux semaines de congé."], "h": "用 ne … que 改写", "z": "他今年只有两周假。", "y": "seulement → ne … que，que 放在被限定的 deux semaines 前", "g": "r0"},
-   {"k": "x", "q": "Paul ne viendra pas. Marie ne viendra pas non plus.", "a": ["Ni Paul ni Marie ne viendront.", "Ni Paul ni Marie ne viendra.", "Ni Marie ni Paul ne viendront.", "Ni Marie ni Paul ne viendra."], "h": "用 Ni … ni … 合并为一句", "z": "保罗和玛丽都不会来。", "y": "否定两个主语：Ni … ni … + ne + 动词（并列排除常规用复数，书面亦可见单数），不加 pas", "g": "r2"}
+   {"k": "x", "q": "Paul ne viendra pas. Marie ne viendra pas non plus.", "a": ["Ni Paul ni Marie ne viendront.", "Ni Paul ni Marie ne viendra.", "Ni Marie ni Paul ne viendront.", "Ni Marie ni Paul ne viendra.", "Ni Paul, ni Marie ne viendront.", "Ni Paul, ni Marie ne viendra.", "Ni Marie, ni Paul ne viendront.", "Ni Marie, ni Paul ne viendra."], "h": "按规范书面语用 Ni … ni … 合并为一句", "z": "保罗和玛丽都不会来。", "y": "否定两个主语：规范书面语写 Ni … ni … + ne + 动词（并列排除常规用复数，书面亦可见单数；第二个 ni 前可加可不加逗号），不加 pas", "g": "r2"}
   ],
   "toniques": [
    {"s": "Tu viens au cinéma avec [nous] ce soir ?", "x": [["on", "on 只能作主语，不能放在介词 avec 后"], ["nos", "nos 是主有形容词，后面必须接名词"], ["notre", "notre 是主有形容词，不能单独作介词宾语"]], "h": "介词后的人称代词", "z": "你今晚和我们一起去看电影吗？", "y": "介词后用重读人称代词：avec nous", "g": "t0"},

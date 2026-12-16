@@ -10800,9 +10800,9 @@
           "tier": "core",
           "group": "限定「只」：ne … que",
           "h": "ne … que = seulement 的焦点位置（复合时态、代词与「直到……才」）",
-          "text": "{k:ne} … {k:que} 相当于 seulement，表示「只、仅仅」，并非否定（两者不能在同一分句叠用）。{k:ne}（元音或哑音 h 前写 n'）放在变位动词或助动词（及宾语 / 自反代词）前面，{k:que}（元音前 qu'）紧贴在被限定的那个成分（宾语、介词补语、数量、时间等）前面；移动 que 会改变限定焦点。复合时态里 que 放在过去分词之后（Je ne lui ai parlé que deux minutes）。当 que 限定时间状语时，汉语常译作「直到……才」（主讲，A1「否定句」作入门引桥）。",
+          "text": "{k:ne} … {k:que} 相当于 seulement，表示「只、仅仅」，并非否定（同一焦点上不能叠用 ne … que 与 seulement；而表「不再只是」的 ne … plus seulement 另有其义，合语法）。{k:ne}（元音或哑音 h 前写 n'）放在变位动词或助动词（及宾语 / 自反代词）前面，{k:que}（元音前 qu'）紧贴在被限定的那个成分（宾语、介词补语、数量、时间等）前面；移动 que 会改变限定焦点。复合时态里 que 放在过去分词之后（Je ne lui ai parlé que deux minutes）。当 que 限定时间状语时，汉语常译作「直到……才」（主讲，A1「否定句」作入门引桥）。",
           "formula": [
-            "简单时态：主语 + {k:ne} + (代词) + 变位动词 + {k:que} + 被限定成分（不与 seulement 叠用）",
+            "简单时态：主语 + {k:ne} + (代词) + 变位动词 + {k:que} + 被限定成分（同一焦点不与 seulement 叠用）",
             "复合时态：主语 + {k:ne} + (代词) + 助动词 + 过去分词 + {k:que} + 被限定成分"
           ],
           "ex": [
@@ -10919,7 +10919,7 @@
           "tier": "core",
           "group": "双重否定：ni … ni",
           "h": "ni … ni 后的冠词、介词保留与 pas de X ni de Y 互通",
-          "text": "在 {k:ni} … {k:ni} 后面，原来的不定冠词（un、une、des）和部分冠词（du、de la、de l'）直接省去，也不改 de（ni farine ni œufs）。但定冠词（le、la、l'、les）、主有词（mon、sa、son）、指示词（ce、cet）须照常保留；动词本身支配的介词 de 或 à（如 parler de、se souvenir de、téléphoner à）同样保留（详见「冠词细节」）。作宾语时，ni X ni Y 与 B2「否定的细节」所讲的 pas de X ni de Y 语义等价、可按语体互换（读到能认）。",
+          "text": "在 {k:ni} … {k:ni} 后面，原来的不定冠词（un、une、des）和部分冠词（du、de la、de l'）直接省去，也不改 de（ni farine ni œufs）。但定冠词（le、la、l'、les）、主有词（mon、sa、son）、指示词（ce、cet）须照常保留；动词本身支配的介词 de 或 à（如 parler de、téléphoner à）同样保留（详见「冠词细节」）。作宾语时，ni X ni Y 与 B2「否定的细节」所讲的 pas de X ni de Y 语义等价、可按语体互换（读到能认）。",
           "formula": [
             "原为 un / une / des / du / de la → {k:ni} + 零冠词名词（不加 de）",
             "原为定冠词 / 主有词 / 指示词 / 动词支配介词 de、à → 照常保留",
@@ -10998,6 +10998,11 @@
               "C'est une femme {k:seule} qui aime le silence.",
               "她是一位喜欢宁静的独居女性。",
               "seul 置于名词后表「独自一人、孤单」，区别于前置表限定（读到能认）"
+            ],
+            [
+              "Dans ce bâtiment, {k:il n'y a que} vous {k:qui} connaissez le code d'accès.",
+              "在这栋大楼里，仅您知道门禁密码。",
+              "先行词为重读代词 vous 时，qui 后动词配合为第二人称复数 connaissez"
             ]
           ]
         },
@@ -11044,7 +11049,7 @@
           "tier": "advanced",
           "group": "拓展搭配",
           "h": "sans … ni …、ne … plus que（只剩）、pas que 与 rien que / jamais que",
-          "text": "介词 {k:sans} 后并列否定两项时，第二项用 {k:ni} 引出（sans bruit ni lumière、sans dire au revoir ni merci），且省去不定/部分冠词、不加 ne / pas。此外，ne … que 可与其他词组合：{k:ne} … {k:plus que} 表示「不再多于、只剩……」（不与 seulement 叠用，对齐「比较级与最高级」数字界线区分）；{k:ne} … {k:pas que} 表示「不只、不仅仅」（主讲见 B2「否定的细节」，两者冠词均不变）；短语 {k:rien que}（「光是、仅仅」）与 {k:ne} … {k:jamais que}（「向来不过是」）属表达强化，读到能认。",
+          "text": "介词 {k:sans} 后并列否定两项时，第二项用 {k:ni} 引出（sans bruit ni lumière、sans dire au revoir ni merci），且省去不定/部分冠词、不加 ne / pas。此外，ne … que 可与其他词组合：{k:ne} … {k:plus que} 表示「不再多于、只剩……」（同一焦点不把 ne … (plus) que 与 seulement 叠用，区别于另有「不再只是」义且合语法的 ne … plus seulement，也与「比较级与最高级」数字界线 plus de 区分）；{k:ne} … {k:pas que} 表示「不只、不仅仅」（主讲见 B2「否定的细节」，两者冠词均不变）；短语 {k:rien que}（「光是、仅仅」）与 {k:ne} … {k:jamais que}（「向来不过是」）属表达强化，读到能认。",
           "formula": [
             "{k:sans} A {k:ni} B（零冠词，不加 ne / pas）",
             "{k:ne} … {k:plus que}（只剩……）· {k:ne} … {k:pas que}（不只……，冠词不变）",
@@ -11059,7 +11064,7 @@
             [
               "Il {k:ne} reste {k:plus que} deux places pour le concert.",
               "这场音乐会只剩两个座位了。",
-              "ne … plus que = 只剩（不与 seulement 叠用）"
+              "ne … plus que = 只剩（区别于表「不再只是」的 ne … plus seulement）"
             ],
             [
               "Il {k:ne} boit {k:pas que} {p:du} café, il apprécie aussi le thé.",
@@ -11134,6 +11139,11 @@
               "Pour compléter ce dossier, {k:ne} manque {k:qu'}une signature du directeur.",
               "要补全这份材料，只差主任的一个签名。",
               "manquer 倒装配合单数后置主语 une signature（读到能认）"
+            ],
+            [
+              "De cette ancienne cité, {k:ne} reste {k:que} quelques pierres éparses.",
+              "这座古城如今只剩下几块散落的石头。",
+              "复数后置主语 quelques pierres 前，书面亦偶见类无人称单数动词 reste（与 restent 并存，读到能认）"
             ]
           ]
         },
@@ -11347,37 +11357,35 @@
         { "match": "Seul Paul a répondu à la question.", "g": "rest-subject-seul" },
         { "match": "Il n'y a que toi qui puisses m'aider.", "g": "rest-il-ny-a-que-mood" },
         { "match": "Le matin, il ne boit que du thé.", "g": "rest-ne-que-article" },
-        { "match": "Cette ligne de bus est directe : elle ne dessert que le centre-ville le dimanche.", "g": "rest-ne-que-pos" },
+        { "match": "Ce bus va directement au cœur de la ville sans arrêt en banlieue : il ne dessert que le centre-ville le dimanche.", "g": "rest-ne-que-pos" },
         { "match": "Je l'ai vue brièvement : je ne lui ai parlé que deux minutes.", "g": "rest-ne-que-pos" },
-        { "match": "Le colis a été expédié tard : il n'arrivera qu'en fin de semaine.", "g": "rest-ne-que-pos" },
+        { "match": "Le suivi postal annonce la livraison pour samedi : le colis n'arrivera qu'en fin de semaine.", "g": "rest-ne-que-pos" },
         { "match": "Cette boutique n'ouvre seulement le week-end.", "g": "rest-ne-que-pos" },
         { "match": "Ce boulanger ne sélectionne que de bonnes farines locales.", "g": "rest-ne-que-article" },
         { "match": "Pour ce projet, elle n'a demandé qu'une journée de congé.", "g": "rest-ne-que-article" },
-        { "match": "Dans ce verger biologique, on ne récolte que de gros fruits mûrs au soleil.", "g": "rest-ne-que-article" },
         { "match": "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille.", "g": "rest-ni-ni-basic" },
         { "match": "Depuis sa fièvre, le malade ne boit ni ne mange.", "g": "rest-ni-ni-basic" },
         { "match": "Dans cette affaire, le témoin n'a pas reconnu l'homme ni sa voiture.", "g": "rest-ni-ni-basic" },
-        { "match": "Pendant la tempête, ce navire ne peut ni avancer ni reculer.", "g": "rest-ni-ni-basic" },
-        { "match": "Cet étudiant n'a consulté ni ce manuel ni cet article.", "g": "rest-ni-ni-article" },
+        { "match": "Dans ce récit littéraire, de cette ancienne cité, ne reste que quelques pierres éparses.", "g": "rest-inv-subject-que" },
+        { "match": "Il a lu d'autres sources, mais parmi les deux documents précis remis par le professeur, cet étudiant n'a consulté ni ce manuel ni cet article.", "g": "rest-ni-ni-article" },
         { "match": "Depuis son départ, il ne téléphone ni à son frère ni à sa sœur.", "g": "rest-ni-ni-article" },
-        { "match": "Après cette dispute, elle ne se souvient ni de cette date ni de ce lieu.", "g": "rest-ni-ni-article" },
         { "match": "Je ne reconnais ni sa voix ni son écriture.", "g": "rest-ni-ni-article" },
         { "match": "Ce stagiaire ne parle ni son projet ni ses résultats pendant la réunion.", "g": "rest-ni-ni-article" },
         { "match": "« Ce restaurant ne sert pas de viande ni de poisson » équivaut à « Ce restaurant ne sert ni viande ni poisson ».", "g": "rest-ni-ni-article" },
         { "match": "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre.", "g": "rest-subject-seul" },
-        { "match": "Elle préfère vivre tranquille : c'est une femme seule qui aime le silence.", "g": "rest-subject-seul" },
+        { "match": "Dans cette nuance de place, « une femme seule » désigne une femme sans compagnon, alors que « une seule femme » signifie « uniquement une femme ».", "g": "rest-subject-seul" },
         { "match": "Dans notre service, il n'y a que nous qui avons accès aux archives anciennes.", "g": "rest-subject-seul" },
-        { "match": "Si tu hésites encore, tu n'as qu'à demander conseil à ton tuteur.", "g": "rest-ne-faire-que" },
+        { "match": "Dans ce bâtiment, il n'y a que vous qui connaissez le code d'accès.", "g": "rest-subject-seul" },
         { "match": "Attends une seconde, ce train ne fait que d'arriver en gare.", "g": "rest-ne-faire-que" },
         { "match": "Pour réserver une place, vous n'avez qu'à remplir ce formulaire en ligne.", "g": "rest-ne-faire-que" },
         { "match": "Si tu as besoin d'aide, tu n'as que téléphoner au secrétariat.", "g": "rest-ne-faire-que" },
         { "match": "Ce billet donne accès seulement aux expositions permanentes.", "g": "rest-ne-faire-que" },
         { "match": "Il a travaillé toute la nuit sans bruit ni lumière pour ne réveiller personne.", "g": "rest-sans-ni-and-combos" },
-        { "match": "Après la vente de ce matin, il ne reste plus que trois exemplaires en stock.", "g": "rest-sans-ni-and-combos" },
+        { "match": "Presque tout a été vendu ce matin : il ne reste plus que trois exemplaires en stock.", "g": "rest-sans-ni-and-combos" },
         { "match": "Ce magasin ne vend pas que des livres : on y trouve aussi des disques vinyles.", "g": "rest-sans-ni-and-combos" },
         { "match": "Rien que le billet d'avion coûte déjà la moitié de notre budget.", "g": "rest-sans-ni-and-combos" },
         { "match": "Dépêche-toi, il ne reste plus que cinq minutes avant la fermeture des portes !", "g": "rest-sans-ni-and-combos" },
-        { "match": "Dans ce texte officiel, il ne reste plus seulement deux semaines avant la clôture.", "g": "rest-sans-ni-and-combos" },
+        { "match": "Le compte à rebours est lancé : il ne reste plus que seulement deux semaines avant la clôture.", "g": "rest-sans-ni-and-combos" },
         { "match": "Dans ce restaurant, on ne sert pas que de salades : il y a aussi des plats chauds.", "g": "rest-sans-ni-and-combos" },
         { "match": "Dans sa longue carrière, cet artisan n'a jamais travaillé que le bois massif.", "g": "rest-sans-ni-and-combos" },
         { "match": "Parmi les candidats, il n'y a que Léa qui connaît bien ce logiciel : elle l'utilise chaque jour.", "g": "rest-il-ny-a-que-mood" },
@@ -11389,7 +11397,7 @@
         { "match": "À cette réunion tardive, ne vinrent que deux représentants du comité.", "g": "rest-inv-subject-que" },
         { "match": "Pour compléter ce dossier, ne manque qu'une signature du directeur.", "g": "rest-inv-subject-que" },
         { "match": "De tout ce bâtiment historique, ne demeurent que deux colonnes de pierre.", "g": "rest-inv-subject-que" },
-        { "match": "Ni Claire ni Julien ne souhaitent déménager cette année.", "g": "rest-ni-subject-agree" },
+        { "match": "Actuellement, ni Claire ni Julien ne souhaitent déménager.", "g": "rest-ni-subject-agree" },
         { "match": "Dans cette élection à un seul siège, ni l'un ni l'autre ne sera élu président.", "g": "rest-ni-subject-agree" },
         { "match": "Ni toi ni moi ne savons où le dossier a été rangé.", "g": "rest-ni-subject-agree" },
         { "match": "Ni toi ni ton frère ne pourrez entrer sans badge d'accès.", "g": "rest-ni-subject-agree" },

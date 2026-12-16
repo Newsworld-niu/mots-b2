@@ -8601,7 +8601,6 @@
 {"id":"negation:1b3vgkg","key":["Je","ne hais","personne dans cette entreprise"]}
 {"id":"negation:1xh1ngy","key":["En août il","n'y a pas","de permanence le samedi après-midi"]}
 {"id":"negation:ulia45","key":["En hiver il ne sort","pas beaucoup","après vingt heures"]}
-{"id":"negation:2s3xzx","key":["Malgré ses efforts Paul","ne réussit pas","à ouvrir ce vieux verrou"]}
 {"id":"negation:x1s3g8","key":["Après la panne les techniciens","ne se sont pas","arrêtés avant minuit"]}
 {"id":"negation:fvunpb","key":["Quand nous arriverons les invités","ne seront pas","encore partis"]}
 {"id":"negation:1eqh11c","key":["Je ne prends pas","du thé","mais du café le matin"]}
@@ -8620,15 +8619,16 @@
 {"id":"negation:as2s66","key":["Dans ce récit littéraire le voyageur n'a découvert","rien qui puisse","expliquer ce mystère"]}
 {"id":"negation:hl3x0z","key":["Pendant son enquête la journaliste n'a reçu","aucune","réponse officielle"]}
 {"id":"negation:xtvrqe","key":["Hier après-midi nous ne sommes allés","à nulle part","à cause de l'orage"]}
-{"id":"negation:32up8d","key":["","Aucun train","ne part avant six heures le dimanche"]}
+{"id":"negation:8ug70x","key":["Ce musée est loin du centre nous","n'y allons jamais","en semaine"]}
+{"id":"negation:19ma5kz","key":["Après cette longue semaine je préfère","ne voir personne","ce soir"]}
 {"id":"negation:emn5co","key":["","Aucune solution","n'a été retenue lors de la réunion d'hier"]}
 {"id":"negation:lf5ejk","key":["La salle est complètement vide","personne n'est pas venu","à la conférence"]}
 {"id":"negation:1mcanga","key":["Habitez-vous encore à Lyon Non nous n'y habitons","plus","depuis deux ans"]}
 {"id":"negation:1o8aqu9","key":["Tu as déjà lu cet article Non","Non je n'ai pas encore lu cet article"]}
 {"id":"negation:1eicu7r","key":["Dans un dialogue familier entre amis","Je sais pas","où il est est une tournure orale courante"]}
-{"id":"negation:uivvji","key":["Dans ce procès-verbal officiel on","a pas encore","fixé la date de la prochaine séance"]}
-{"id":"negation:jd5ox9","key":["Dans ce bistro on ne sert","que du","café moulu sur place"]}
-{"id":"negation:1hcqu9w","key":["Tu ne viens pas au cinéma avec nous ce soir","Si","j'arrive dans dix minutes"]}
+{"id":"negation:f8ffvy","key":["Ce document est confidentiel je","ne veux le pas","montrer au public"]}
+{"id":"negation:g4zyd","key":["Tu as déjà visité ce musée","Jamais",""]}
+{"id":"negation:17t6ifd","key":["Qu'est-ce que tu as trouvé dans ce vieux tiroir","Rien","il est complètement vide"]}
 {"id":"negation:jzht9i","key":["Vous n'avez pas reçu mon colis","Non","rien n'est arrivé pour l'instant"]}
 {"id":"negation:16opzv7","key":["Je n'aime pas voyager en hiver Moi","non plus","je préfère le printemps"]}
 {"id":"negation:1vexa6z","key":["Moi je ne bois jamais de café le soir Moi","si","ça ne m'empêche pas de dormir"]}
@@ -8641,41 +8641,39 @@
 {"id":"negation:qol85f","key":["Dans ce club j'ai rencontré une personne très","intéressante",""]}
 {"id":"negation:f7wffb","key":["Malgré ses recherches il n'a rien trouvé","de nouveau","dans ces archives"]}
 {"id":"negation:fvjcdv","key":["Il n'y a","rien intéressant","dans ce journal aujourd'hui"]}
-{"id":"negation:j5awde","key":["Personne","de sérieux","n'accepterait une proposition aussi floue"]}
+{"id":"negation:16mkln0","key":["Il m'a conseillé de","ne jamais","signer un document sans le relire"]}
 {"id":"negation:q0s0tf","key":["Je crains qu'il","ne fasse","trop froid pour pique-niquer prenons des manteaux"]}
 {"id":"negation:1maqcak","key":["Nous irons randonner demain à moins que la tempête","ne bloque","la route"]}
 {"id":"negation:o3pp79","key":["J'ai peur que le train","arrive","en retard à cause de la neige"]}
-{"id":"restriction:769g7k","key":["Cette ligne de bus est directe elle ne dessert","que le centre-ville","le dimanche"]}
+{"id":"restriction:1v4t4gx","key":["Ce bus va directement au cœur de la ville sans arrêt en banlieue il ne dessert","que le centre-ville","le dimanche"]}
 {"id":"restriction:1s7cga","key":["Je l'ai vue brièvement je","ne lui ai parlé que","deux minutes"]}
-{"id":"restriction:1st7zcg","key":["Le colis a été expédié tard il n'arrivera","qu'en fin de semaine",""]}
+{"id":"restriction:10onl2s","key":["Le suivi postal annonce la livraison pour samedi le colis n'arrivera","qu'en fin de semaine",""]}
 {"id":"restriction:3arxre","key":["Cette boutique","n'ouvre seulement","le week-end"]}
 {"id":"restriction:2mzqyi","key":["Ce boulanger ne sélectionne que","de bonnes farines","locales"]}
 {"id":"restriction:kovlhi","key":["Pour ce projet elle n'a demandé qu'","une","journée de congé"]}
-{"id":"restriction:1wghaao","key":["Dans ce verger biologique on ne récolte que","de gros fruits","mûrs au soleil"]}
 {"id":"restriction:n30s7t","key":["Ce voyageur ne veut passer","ni à Paris ni à Lyon ni à Marseille",""]}
 {"id":"restriction:t1677u","key":["Depuis sa fièvre le malade","ne boit ni ne mange",""]}
 {"id":"restriction:1pbhqbb","key":["Dans cette affaire le témoin","n'a pas reconnu","l'homme ni sa voiture"]}
-{"id":"restriction:kbn0ku","key":["Pendant la tempête ce navire","ne peut ni avancer ni reculer",""]}
-{"id":"restriction:8l2bay","key":["Cet étudiant n'a consulté","ni ce manuel ni cet article",""]}
+{"id":"restriction:otp0mj","key":["Dans ce récit littéraire de cette ancienne cité","ne reste que","quelques pierres éparses"]}
+{"id":"restriction:paj553","key":["Il a lu d'autres sources mais parmi les deux documents précis remis par le professeur cet étudiant n'a consulté","ni ce manuel ni cet article",""]}
 {"id":"restriction:tk027t","key":["Depuis son départ il ne téléphone","ni à son frère ni à sa sœur",""]}
-{"id":"restriction:1sbwjnh","key":["Après cette dispute elle ne se souvient","ni de cette date ni de ce lieu",""]}
 {"id":"restriction:uwkp4j","key":["Je ne reconnais","ni sa voix ni son écriture",""]}
 {"id":"restriction:193fzxj","key":["Ce stagiaire ne parle","ni son projet ni ses résultats","pendant la réunion"]}
 {"id":"restriction:a1wmak","key":["Ce restaurant ne sert","pas de viande ni de poisson","équivaut à Ce restaurant ne sert ni viande ni poisson"]}
 {"id":"restriction:i8614b","key":["Dans ce groupe il n'y a que moi","qui sais","ouvrir ce coffre"]}
-{"id":"restriction:1913m9v","key":["Elle préfère vivre tranquille c'est une femme","seule","qui aime le silence"]}
+{"id":"restriction:x3v4sc","key":["Dans cette nuance de place une femme seule désigne une femme sans compagnon alors que","une seule femme","signifie uniquement une femme"]}
 {"id":"restriction:117uk2w","key":["Dans notre service","il n'y a que nous qui avons","accès aux archives anciennes"]}
-{"id":"restriction:1k0otoj","key":["Si tu hésites encore tu","n'as qu'à","demander conseil à ton tuteur"]}
+{"id":"restriction:f7nyw5","key":["Dans ce bâtiment il n'y a que vous","qui connaissez","le code d'accès"]}
 {"id":"restriction:74zzko","key":["Attends une seconde ce train","ne fait que d'arriver","en gare"]}
 {"id":"restriction:1xfxpag","key":["Pour réserver une place vous","n'avez qu'à","remplir ce formulaire en ligne"]}
 {"id":"restriction:1x1nidn","key":["Si tu as besoin d'aide tu","n'as que","téléphoner au secrétariat"]}
 {"id":"restriction:130yzmi","key":["Ce billet donne accès","seulement","aux expositions permanentes"]}
 {"id":"restriction:1be2cn0","key":["Il a travaillé toute la nuit","sans bruit ni lumière","pour ne réveiller personne"]}
-{"id":"restriction:190yib3","key":["Après la vente de ce matin il ne reste","plus que","trois exemplaires en stock"]}
+{"id":"restriction:1urcyvs","key":["Presque tout a été vendu ce matin il ne reste","plus que","trois exemplaires en stock"]}
 {"id":"restriction:1kz5do3","key":["Ce magasin ne vend","pas que","des livres on y trouve aussi des disques vinyles"]}
 {"id":"restriction:pmk2a4","key":["","Rien que","le billet d'avion coûte déjà la moitié de notre budget"]}
 {"id":"restriction:18s32x2","key":["Dépêche-toi il ne reste","plus que","cinq minutes avant la fermeture des portes"]}
-{"id":"restriction:1u5uu9k","key":["Dans ce texte officiel il ne reste","plus seulement","deux semaines avant la clôture"]}
+{"id":"restriction:ln5zty","key":["Le compte à rebours est lancé il ne reste","plus que seulement","deux semaines avant la clôture"]}
 {"id":"restriction:12f24ee","key":["Dans ce restaurant on ne sert","pas que de","salades il y a aussi des plats chauds"]}
 {"id":"restriction:x2ms5x","key":["Dans sa longue carrière cet artisan","n'a jamais travaillé que","le bois massif"]}
 {"id":"restriction:r6zi5l","key":["Parmi les candidats il n'y a que Léa","qui connaît","bien ce logiciel elle l'utilise chaque jour"]}
@@ -8687,23 +8685,24 @@
 {"id":"restriction:q8z7ng","key":["À cette réunion tardive","ne vinrent que","deux représentants du comité"]}
 {"id":"restriction:1khp2r5","key":["Pour compléter ce dossier","ne manque qu'","une signature du directeur"]}
 {"id":"restriction:1meavx5","key":["De tout ce bâtiment historique","ne demeurent que","deux colonnes de pierre"]}
-{"id":"restriction:11i9c1t","key":["Ni Claire ni Julien","ne souhaitent","déménager cette année"]}
-{"id":"restriction:t2ldon","key":["Dans cette élection à un seul siège ni l'un ni l'autre","ne sera","élu président"]}
+{"id":"restriction:13vxpuq","key":["Actuellement ni Claire ni Julien","ne souhaitent","déménager"]}
+{"id":"restriction:rymywr","key":["Dans cette élection à un seul siège ni l'un ni l'autre","ne sera élu","président"]}
 {"id":"restriction:1ha30zp","key":["Ni toi ni moi","ne savons","où le dossier a été rangé"]}
 {"id":"restriction:ju8rez","key":["Ni toi ni ton frère","ne pourrez","entrer sans badge d'accès"]}
 {"id":"restriction:aq8pv3","key":["Ni l'un ni l'autre","ne sont parvenus","à résoudre cette énigme"]}
 {"id":"negation-nuances:gt0ln0","key":["Tous les invités sont venus Non","pas tous","deux collègues étaient en déplacement"]}
-{"id":"negation-nuances:1lvt2ra","key":["Il a compris la moitié de la leçon mais il n'a","pas tout","retenu"]}
+{"id":"negation-nuances:hyz1qw","key":["Il se souvient des règles principales mais il n'a","pas tout","retenu"]}
 {"id":"negation-nuances:1p3yqsg","key":["Tu vas souvent à la piscine Non je n'y vais","pas toujours","seulement quand j'ai le temps"]}
 {"id":"negation-nuances:d2xil4","key":["Cette proposition ne me convainc","pas le moins du monde",""]}
 {"id":"negation-nuances:tvqkle","key":["Dans ce village isolé il n'y a","guère de","transports en commun le dimanche"]}
 {"id":"negation-nuances:1wal7ey","key":["Il est midi passé et le livreur n'est","toujours pas","arrivé"]}
+{"id":"negation-nuances:12wn302","key":["Il arrive parfois en retard mais il n'est","pas toujours","en retard ce matin il était là à l'heure"]}
 {"id":"negation-nuances:1p76u6n","key":["Vingt ans de travail acharné pour bâtir ce laboratoire ce","n'est pas rien",""]}
 {"id":"negation-nuances:19jfo3m","key":["Elle a accepté cette mission délicate","non sans","hésitation"]}
 {"id":"negation-nuances:r3atii","key":["Je ne prends","pas guère","de café après seize heures"]}
 {"id":"negation-nuances:ykf03o","key":["Elle a tout vérifié mais elle n'a","pas trouvé aucun","défaut sur la pièce"]}
 {"id":"negation-nuances:kl5dnm","key":["Dans cet arrêt la cour n'a","nulle part","mentionné la demande déposée par l'association en mars"]}
-{"id":"negation-nuances:190n75q","key":["Pendant toute l'après-midi nous ne sommes","allés nulle part","à cause de la pluie"]}
+{"id":"negation-nuances:1eh4u5p","key":["Malgré les assurances données cette réforme","n'est pas sans","conséquence pour les communes"]}
 {"id":"negation-nuances:102fod4","key":["Le contrat stipule que l'inscription n'entraîne","aucuns frais","supplémentaires"]}
 {"id":"negation-nuances:1sv8684","key":["Il a traversé toute la région","sans s'arrêter","nulle part"]}
 {"id":"negation-nuances:5pkm8z","key":["Ce projet n'aurait pas abouti","sans l'aide","précieuse que les bénévoles ont apportée"]}
@@ -8712,15 +8711,17 @@
 {"id":"negation-nuances:pp0gxi","key":["Le directeur est parti","sans ne rien","expliquer aux journalistes"]}
 {"id":"negation-nuances:1sucomf","key":["Dans ce récit soutenu Cet écrivain a traversé l'époque","sans qu'un seul incident ne","vienne troubler sa retraite emploie un ne explétif littéraire"]}
 {"id":"negation-nuances:ffw3zl","key":["En réunion ce responsable ne parle","ni de son budget ni de ses délais",""]}
-{"id":"negation-nuances:10yrap3","key":["Dans cette cantine on ne sert","pas de porc ni de fruits de mer",""]}
-{"id":"negation-nuances:1vi0vfk","key":["Dans un dialogue familier Il y a plus de place est courant dans un compte rendu on écrit","Il n'y a plus","de place"]}
+{"id":"negation-nuances:187c9l8","key":["Cet atelier demande autant de soin que nous","l'avions prévu",""]}
+{"id":"negation-nuances:58blrq","key":["La salle est complète dans un dialogue familier Il y a plus de place est courant dans un compte rendu on écrit","Il n'y a plus","de place"]}
 {"id":"negation-nuances:1216cc0","key":["Dans un essai soutenu contenant guère on écrit Cette hypothèse","ne convainc guère","les spécialistes"]}
 {"id":"negation-nuances:frm68x","key":["Dans Ce roman est plus utile que ce manuel le mot plus se prononce","plyz",""]}
 {"id":"negation-nuances:tc9p4b","key":["Dans Cette veste est plus légère que ce manteau le mot plus se prononce","ply",""]}
-{"id":"negation-nuances:1au7kvw","key":["Dans Quatre plus deux font six le mot plus se prononce","plys",""]}
+{"id":"negation-nuances:17ek2g8","key":["Dans Quatre plus deux font six de plus le calcul est simple le mot plus se prononce","plys",""]}
 {"id":"negation-nuances:rzo2zu","key":["Dans Il a plus de temps libre et il lit plus que son frère la prononciation de plus est","plys ou ply",""]}
+{"id":"negation-nuances:dxpyh","key":["Dans Il y a plus de dix inscrits plus tu lis plus tu progresses la prononciation de plus est","plys ou ply",""]}
+{"id":"negation-nuances:1q782uk","key":["Dans Depuis ce déménagement je n'ai plus aucun doute la prononciation de plus devant aucun est","plyz ou ply",""]}
 {"id":"negation-nuances:1certvt","key":["La direction évite que cette fuite d'informations","ne compromette","les négociations"]}
-{"id":"negation-nuances:5qilz4","key":["Je ne doute pas que ce candidat","ne réussisse","à convaincre le jury"]}
+{"id":"negation-nuances:1uwoz7q","key":["Son dossier est remarquable je ne doute pas que ce candidat","ne réussisse","à convaincre le jury"]}
 {"id":"negation-nuances:rygzo2","key":["Je ne crains pas que ce projet","soit","retardé car l'équipe est très expérimentée"]}
 {"id":"negation-nuances:fw2czi","key":["Dans un rapport officiel pour écrire poliment je ne peux pas affirmer qu'il a tort on utilise Je","ne saurais","affirmer qu'il a tort"]}
 {"id":"negation-nuances:lzg2nj","key":["Dans sa correspondance l'auteur écrit Je","ne sais","s'il reviendra cet automne"]}
@@ -8740,8 +8741,10 @@
 {"id":"negation-nuances:8o0vux","key":["Vous souhaitez avancer l'horaire Qu'à cela","ne tienne",""]}
 {"id":"negation-nuances:1pd24x2","key":["Vous pouvez choisir","n'importe quel","créneau entre neuf heures et midi"]}
 {"id":"negation-nuances:1qgivwk","key":["Il y a bien cinq ans que je","ne l'ai vu","dans ce quartier"]}
+{"id":"negation-nuances:1x10evm","key":["Bien des années ont passé depuis que je","ne l'ai revu","dans cette ville"]}
 {"id":"negation-nuances:dr8pg2","key":["Dans un essai littéraire Ce projet","ne manque point","d'ambition exprime une négation soutenue"]}
 {"id":"negation-nuances:9x7iu8","key":["Le rapport conclut que cette mesure n'affecte","nullement","les petites entreprises"]}
 {"id":"negation-nuances:jkl5wu","key":["Dans cette préface l'auteure précise qu'elle ne remet","aucunement","en cause les résultats initiaux"]}
 {"id":"negation-nuances:14stuoe","key":["Si","jamais","tu passes par Lyon appelle-moi sans hésiter"]}
 {"id":"negation-nuances:1qty4gz","key":["Après cette expérience nous sommes","plus que jamais","déterminés à réussir"]}
+{"id":"negation-nuances:p40cvn","key":["Dans ce récit littéraire le narrateur promet qu'il ne reviendra","jamais plus","dans cette vallée"]}

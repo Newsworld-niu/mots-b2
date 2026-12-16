@@ -55,13 +55,17 @@
         "— Tu as déjà mangé ? — Non, pas encore.",
         "— Il habite toujours à Paris ? — Non, il n'y habite plus.",
         "Il n'est jamais là le lundi.",
-        "Nous ne partons nulle part cet été."
+        "Nous ne partons nulle part cet été.",
+        "— Il s'est passé quelque chose ? — Non, il ne s'est rien passé.",
+        "— Tu viens toujours en métro ? — Non, pas toujours, parfois je marche."
       ],
       "drills": [
         { "s": "— Tu as déjà visité le Louvre ? — Non, pas encore, mais j'y vais samedi." },
         { "s": "— Tu fumes toujours ? — Non, je ne fume plus." },
         { "s": "— Vous partez quelque part cet été ? — Non, nous ne partons nulle part : nous restons chez nous." },
-        { "s": "— Tu as croisé quelqu'un dans le couloir ? — Non, je n'ai pas croisé quelqu'un." }
+        { "s": "— Tu as croisé quelqu'un dans le couloir ? — Non, je n'ai pas croisé quelqu'un." },
+        { "s": "— Est-ce qu'il s'est passé quelque chose pendant mon absence ? — Non, il ne s'est rien passé." },
+        { "s": "— Tu vas souvent à la piscine ? — Non, je n'y vais pas toujours : seulement quand j'ai le temps." }
       ],
       "from": ["A-01", "N-01"],
       "refs": [
@@ -77,12 +81,11 @@
       "cue": "全称词的部分否定（pas tous / pas tout",
       "examples": [
         "— Tous les invités sont venus ? — Non, pas tous, deux collègues étaient absents.",
-        "Il a compris la moitié de la leçon, mais il n'a pas tout retenu."
+        "Il se souvient des règles principales, mais il n'a pas tout retenu."
       ],
       "drills": [
         { "s": "Tous les invités sont venus ? — Non, pas tous, deux collègues étaient en déplacement." },
-        { "s": "Il a compris la moitié de la leçon, mais il n'a pas tout retenu." },
-        { "s": "— Tu vas souvent à la piscine ? — Non, je n'y vais pas toujours : seulement quand j'ai le temps." }
+        { "s": "Il se souvient des règles principales, mais il n'a pas tout retenu." }
       ],
       "from": ["A-01", "N-01"],
       "refs": [
@@ -119,15 +122,21 @@
       "claim": "加强否定用 pas du tout / plus du tout / absolument pas / pas le moins du monde / pas un seul；减弱用 presque pas / presque jamais / pas grand-chose（不变形不加 de）",
       "cue": "加强否定常用 pas du tout",
       "examples": [
-        "Je ne comprends pas du tout cette explication.",
+        "Je ne comprends pas du tout ce texte et je ne lis plus du tout ce journal.",
         "Cette proposition ne me convainc pas le moins du monde.",
-        "Nous n'avons pas grand-chose à ajouter."
+        "Nous n'avons pas grand-chose à ajouter.",
+        "Je ne suis absolument pas inquiet : il n'y a pas un seul nuage dans le ciel.",
+        "En été, il ne pleut presque jamais ici et on n'a presque pas de vent."
       ],
       "drills": [
         { "s": "Je ne comprends pas du tout ce qu'il dit." },
+        { "s": "Depuis son accident, il ne conduit plus du tout la nuit." },
+        { "s": "Les riverains ne sont absolument pas favorables à l'élargissement de cette route." },
         { "s": "Cette proposition ne me convainc pas le moins du monde." },
-        { "s": "Après deux heures de réunion, nous n'avons pas grand-chose à ajouter." },
-        { "s": "Dans cette région aride, il ne pleut pas presque jamais en été." }
+        { "s": "Ce matin-là, il n'y avait pas un seul nuage au-dessus de la vallée." },
+        { "s": "Ce médicament n'a presque pas d'effets secondaires." },
+        { "s": "Dans cette région aride, il ne pleut pas presque jamais en été." },
+        { "s": "Après deux heures de réunion, nous n'avons pas grand-chose à ajouter." }
       ],
       "from": ["A-02", "N-02", "O-01"],
       "refs": [
@@ -142,11 +151,12 @@
       "claim": "toujours pas 表示带不耐烦语气的「还是没有」，与部分否定 pas toujours 词序和语义对立",
       "cue": "toujours pas 表示「还是没有」",
       "examples": [
-        "Il n'a toujours pas répondu à mon message."
+        "Il n'a toujours pas répondu : il ne lit pas toujours ses courriels le matin."
       ],
       "drills": [
         { "s": "Mon colis aurait dû arriver lundi, mais il n'est toujours pas arrivé." },
-        { "s": "Il est midi passé et le livreur n'est toujours pas arrivé !" }
+        { "s": "Il est midi passé et le livreur n'est toujours pas arrivé !" },
+        { "s": "Il arrive parfois en retard, mais il n'est pas toujours en retard : ce matin il était là à l'heure." }
       ],
       "from": ["A-02", "N-02", "O-01"],
       "refs": [
@@ -237,11 +247,12 @@
       "claim": "ce n'est pas rien（并非小事）与 non sans / pas sans（并非没有）属于有义双重否定翻转，读到能认",
       "cue": "有义双重否定翻转可合法保留 pas / non",
       "examples": [
-        "Vingt ans de travail pour ce laboratoire : ce n'est pas rien !"
+        "Réussir ce concours n'est pas rien : ce succès n'est pas sans mérite et s'est fait non sans effort."
       ],
       "drills": [
         { "s": "Vingt ans de travail acharné pour bâtir ce laboratoire : ce n'est pas rien !" },
-        { "s": "Elle a accepté cette mission délicate, non sans hésitation." }
+        { "s": "Elle a accepté cette mission délicate, non sans hésitation." },
+        { "s": "Malgré les assurances données, cette réforme n'est pas sans conséquence pour les communes." }
       ],
       "from": ["A-03", "N-03", "O-09"],
       "refs": [
@@ -259,8 +270,7 @@
         "Pendant toute l'après-midi, nous ne sommes allés nulle part."
       ],
       "drills": [
-        { "s": "Pendant toute la grève des transports, nous ne sommes allés nulle part." },
-        { "s": "Pendant toute l'après-midi, nous ne sommes allés nulle part à cause de la pluie." }
+        { "s": "Pendant toute la grève des transports, nous ne sommes allés nulle part." }
       ],
       "from": ["A-04", "N-04", "O-06"],
       "cross": {
@@ -295,8 +305,8 @@
       "rule": "nn-chain-position",
       "kind": "exception",
       "strength": "recognize",
-      "claim": "搭配仅用复数的名词（如 frais / archives）时，aucun 取复数形式 aucuns / aucunes（读到能认）",
-      "cue": "搭配仅用复数的名词（如 frais、archives）时",
+      "claim": "搭配仅用复数的阳性名词（如 frais）时，aucun 取复数形式 aucuns（读到能认）",
+      "cue": "搭配仅用复数的阳性名词（如 frais）时",
       "examples": [
         "Le contrat stipule que l'inscription n'entraîne aucuns frais supplémentaires."
       ],
@@ -319,13 +329,15 @@
         "Il est parti sans rien dire.",
         "Il a quitté la réunion sans prévenir personne.",
         "Il a traversé toute la région sans s'arrêter nulle part.",
-        "Le conseil a adopté le budget sans aucune opposition."
+        "Le conseil a adopté le budget sans aucune opposition.",
+        "Elle travaille dans cet hôpital depuis vingt ans sans jamais se plaindre."
       ],
       "drills": [
         { "s": "Il est parti sans rien dire." },
         { "s": "Il a traversé toute la région sans s'arrêter nulle part." },
         { "s": "Le conseil a adopté le budget sans aucune opposition." },
-        { "s": "Le directeur est parti sans ne rien expliquer aux journalistes." }
+        { "s": "Le directeur est parti sans ne rien expliquer aux journalistes." },
+        { "s": "Elle travaille dans cet hôpital depuis vingt ans sans jamais se plaindre." }
       ],
       "from": ["A-05", "N-05", "O-02"],
       "cross": {
@@ -395,7 +407,7 @@
       ],
       "drills": [
         { "s": "À cause de ses allergies, elle ne met pas de lait ni de beurre dans cette pâte." },
-        { "s": "Dans cette cantine, on ne sert pas de porc ni de fruits de mer." },
+        { "s": "Pour cette recette traditionnelle, on n'ajoute pas de sucre ni de crème." },
         { "s": "Ce studio est très simple : il n'a ni balcon ni ascenseur." }
       ],
       "from": ["A-06", "N-06", "O-07"],
@@ -488,7 +500,7 @@
         "Cette hypothèse ne convainc guère les spécialistes."
       ],
       "drills": [
-        { "s": "Dans un dialogue familier, « Il y a plus de place » est courant ; dans un compte rendu, on écrit « Il n'y a plus de place »." },
+        { "s": "La salle est complète : dans un dialogue familier, « Il y a plus de place » est courant ; dans un compte rendu, on écrit « Il n'y a plus de place »." },
         { "s": "Dans un essai soutenu contenant « guère », on écrit : « Cette hypothèse ne convainc guère les spécialistes. »" }
       ],
       "from": ["A-07", "N-08"],
@@ -513,14 +525,14 @@
         "Cette veste est plus légère que ce manteau.",
         "Ce roman est plus utile que ce manuel.",
         "Ce gâteau est délicieux, j'en veux plus !",
-        "Quatre plus deux font six ; en plus, le calcul est simple."
+        "Quatre plus deux font six ; de plus, il a ajouté deux exercices en plus."
       ],
       "drills": [
         { "s": "Dans « Je n'en veux plus », le mot « plus » se prononce /ply/." },
         { "s": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/." },
         { "s": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/." },
         { "s": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/." },
-        { "s": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/." },
+        { "s": "Dans « Quatre plus deux font six ; de plus, le calcul est simple », le mot « plus » se prononce /plys/." },
         { "s": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/." }
       ],
       "from": ["A-08", "N-09", "O-05"],
@@ -541,10 +553,14 @@
       "claim": "plus de + 名词/数字、动词后 plus que、辅音前 plus…plus（[plys] / [ply]）及否定元音前（[plyz] / [ply]）存在合法读音浮动",
       "cue": "可变浮动语境（当代法语两读并存，不可判错）",
       "examples": [
-        "Il a plus de temps libre et il lit plus que son frère."
+        "Il a plus de temps libre et il lit plus que son frère.",
+        "Il y a plus de dix inscrits ; plus tu lis, plus tu progresses.",
+        "Depuis ce déménagement, je n'ai plus aucun doute."
       ],
       "drills": [
-        { "s": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/." }
+        { "s": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/." },
+        { "s": "Dans « Il y a plus de dix inscrits : plus tu lis, plus tu progresses », la prononciation de « plus » est /plys/ ou /ply/." },
+        { "s": "Dans « Depuis ce déménagement, je n'ai plus aucun doute », la prononciation de « plus » devant « aucun » est /plyz/ ou /ply/." }
       ],
       "from": ["A-08", "N-09", "O-05"],
       "refs": [
@@ -568,7 +584,7 @@
       "drills": [
         { "s": "Le projet sera lancé en septembre, à moins que le conseil ne prenne une décision contraire." },
         { "s": "La direction évite que cette fuite d'informations ne compromette les négociations." },
-        { "s": "Je ne doute pas que ce candidat ne réussisse à convaincre le jury." }
+        { "s": "Son dossier est remarquable : je ne doute pas que ce candidat ne réussisse à convaincre le jury." }
       ],
       "from": ["A-09", "N-10"],
       "cross": {
@@ -755,7 +771,8 @@
       "examples": [
         "Le chantier s'est achevé plus rapidement que les habitants ne l'espéraient.",
         "La procédure a été moins longue que les candidats ne le craignaient.",
-        "Le résultat final est autre que nous ne l'avions imaginé."
+        "Le résultat final est autre que nous ne l'avions imaginé.",
+        "Ce film est meilleur que les critiques ne l'avaient annoncé."
       ],
       "drills": [
         { "s": "Le chantier s'est achevé plus rapidement que les habitants ne l'espéraient." },
@@ -784,11 +801,13 @@
       "cue": "等比比较（aussi … que、autant … que）从句中不加赘词 ne",
       "examples": [
         "Ce parcours n'est pas plus difficile qu'on le disait au départ.",
-        "Cette salle est aussi spacieuse que nous l'espérions."
+        "Cette salle est aussi spacieuse que nous l'espérions.",
+        "Cet atelier demande autant de soin que nous l'avions prévu."
       ],
       "drills": [
         { "s": "Ce parcours n'est pas plus difficile qu'on le disait au départ." },
-        { "s": "Cette salle est aussi spacieuse que nous l'espérions." }
+        { "s": "Cette salle est aussi spacieuse que nous l'espérions." },
+        { "s": "Cet atelier demande autant de soin que nous l'avions prévu." }
       ],
       "from": ["A-12", "N-10"],
       "refs": [
@@ -800,7 +819,7 @@
       "rule": "nn-ne-alone-fixed",
       "kind": "register",
       "strength": "recognize",
-      "claim": "je ne puis、je ne sais que + 不定式（加 pas 改 quoi）、n'importe、qu'à cela ne tienne、si je ne me trompe 及时间式 il y a…que / depuis que 单用 ne（读到能认）",
+      "claim": "je ne puis（常单用 ne，加 pas 也合法）、je ne sais que + 不定式（加 pas 改 quoi）、n'importe、qu'à cela ne tienne、si je ne me trompe 及时间式 il y a…que / depuis que 单用 ne（读到能认）",
       "cue": "固定套语保留了省 pas 的古旧写法",
       "examples": [
         "Je ne puis accepter une telle offre.",
@@ -808,7 +827,8 @@
         "Si je ne me trompe, la séance commence à quinze heures.",
         "Vous préférez reporter la date ? Qu'à cela ne tienne !",
         "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi.",
-        "Il y a bien cinq ans que je ne l'ai vu dans ce quartier."
+        "Il y a bien cinq ans que je ne l'ai vu dans ce quartier.",
+        "Bien des années ont passé depuis que je ne l'ai revu."
       ],
       "drills": [
         { "s": "Dans un texte soutenu, on rencontre « Je ne puis accéder à votre demande. »" },
@@ -816,7 +836,8 @@
         { "s": "Si je ne me trompe, la séance débute à quatorze heures." },
         { "s": "Vous souhaitez avancer l'horaire ? Qu'à cela ne tienne !" },
         { "s": "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi." },
-        { "s": "Il y a bien cinq ans que je ne l'ai vu dans ce quartier." }
+        { "s": "Il y a bien cinq ans que je ne l'ai vu dans ce quartier." },
+        { "s": "Bien des années ont passé depuis que je ne l'ai revu dans cette ville." }
       ],
       "from": ["A-13", "N-12", "O-08"],
       "refs": [
@@ -835,14 +856,16 @@
         "Cette mesure n'affecte nullement les petites entreprises.",
         "L'auteure précise qu'elle ne remet aucunement en cause ces résultats.",
         "Si jamais tu passes par Lyon, appelle-moi sans hésiter !",
-        "Après cette expérience, nous sommes plus que jamais déterminés à réussir."
+        "Après cette expérience, nous sommes plus que jamais déterminés à réussir.",
+        "Dans ce récit, le narrateur promet qu'il ne reviendra jamais plus dans cette vallée."
       ],
       "drills": [
         { "s": "Dans un essai littéraire, « Ce projet ne manque point d'ambition » exprime une négation soutenue." },
         { "s": "Le rapport conclut que cette mesure n'affecte nullement les petites entreprises." },
         { "s": "Dans cette préface, l'auteure précise qu'elle ne remet aucunement en cause les résultats initiaux." },
         { "s": "Si jamais tu passes par Lyon, appelle-moi sans hésiter !" },
-        { "s": "Après cette expérience, nous sommes plus que jamais déterminés à réussir." }
+        { "s": "Après cette expérience, nous sommes plus que jamais déterminés à réussir." },
+        { "s": "Dans ce récit littéraire, le narrateur promet qu'il ne reviendra jamais plus dans cette vallée." }
       ],
       "from": ["A-13", "N-13", "O-09"],
       "refs": [
@@ -869,8 +892,8 @@
       "topic": "条件式 je ne saurais 能力辨义与书面四动词省 pas 分层",
       "positions": {
         "astra": "四动词省 pas 与固定式分放 advanced 与 detail，区分一般动词禁省边界",
-        "neon": "强调条件式 je ne saurais 委婉能力否定须与「不知道」辨义（must/preferred），具体名词与一般动词禁省为 must",
-        "opus": "四动词书面省 pas 本身归书面辨认（recognize），避免在日常主动产出中强制省 pas"
+        "neon": "书面 pouvoir / savoir / oser / cesser 省 pas 与间接问句归 preferred/recognize，强调条件式 je ne saurais 委婉能力否定辨义（must/preferred），具体名词宾语与一般动词禁省为 must",
+        "opus": "四动词书面省 pas 及义项归书面辨认（recognize），避免在日常主动产出中强制省 pas"
       },
       "ruling": "四动词及间接问句书面省 pas 定为 recognize，条件式 je ne saurais 能力辨义与具体名词/一般动词禁省边界定为 must",
       "reason": "既保证阅读与正式写作不误读 je ne saurais 且不泛化省 pas 到一般动词，又避免将书面可选项当成强制规则",
@@ -883,7 +906,7 @@
       "positions": {
         "astra": "guère 归语气强弱规则，书面古雅否定词放细节层辨认",
         "neon": "guère de 的冠词归零结构属主动掌握（must），point / nullement / aucunement / jamais plus 归辨认（recognize）",
-        "opus": "point / nullement / guère 强调语域辨认，补充 jamais 非否定义（si jamais / plus que jamais）"
+        "opus": "point / nullement / guère 均归语域辨认（recognize），补充 jamais 非否定义（si jamais / plus que jamais）"
       },
       "ruling": "ne…guère (de) 留在 core 规则 nn-strengthen-weaken 作 must；新增 detail 规则 nn-literary-negators 集中收录 point / nullement / aucunement / jamais plus 与非否定义 jamais 作 recognize",
       "reason": "兼顾 guère de 的句法结构训练与文学否定词、非否定义 jamais 的辨认分层，不遗漏也不超纲加重主干负担",
@@ -895,8 +918,8 @@
       "topic": "plus 读音规则与 comparatif 对齐（破除 s 发音直接判肯否）",
       "positions": {
         "astra": "同步 comparatif 口径，区分稳定与浮动语境",
-        "neon": "细列句末、辅音、元音联诵、肯定/否定、算术加法、en/de plus 及 plus de / plus que 浮动读音",
-        "opus": "不能用 s 是否发音直接推肯否（比较级辅音前肯定也读 [ply]），核查 1xq1nxj 错因"
+        "neon": "细列 plus 稳定读音为 must，变化浮动读音（plus de / plus que / 比例 / 否定元音前）为 preferred/recognize",
+        "opus": "否定与比较 plus 读音列为 must，强调不能用 s 是否发音直接推肯否（比较级辅音前肯定也读 [ply]）"
       },
       "ruling": "稳定读音（含比较级辅音前 [ply]、元音前 [plyz]、句末肯定与算术与 en/de plus [plys]）定为 must，可变浮动语境定为 recognize，与 comparatif#comp-plus-pron 双向互链并校准 1xq1nxj",
       "reason": "消除旧讲义把 s 不发音等同于否定的过度简化，保持跨点语音口径一致",

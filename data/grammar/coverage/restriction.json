@@ -40,7 +40,7 @@
       "rule": "rest-ne-que-pos",
       "kind": "condition",
       "strength": "must",
-      "claim": "ne … que（= seulement）中 ne 置于动词或代词+助动词前，que 紧贴被限定成分前（复合时态在过去分词后，限定时间表「直到……才」），不与 seulement 叠用",
+      "claim": "ne … que（= seulement）中 ne 置于动词或代词+助动词前，que 紧贴被限定成分前（复合时态在过去分词后，限定时间表「直到……才」），同一焦点不与 seulement 叠用",
       "cue": "que（元音前 qu'）紧贴在被限定的那个成分",
       "examples": [
         "Ce magasin n'ouvre que le matin.",
@@ -50,9 +50,9 @@
         "Cette ligne ne dessert que le centre-ville le dimanche."
       ],
       "drills": [
-        { "s": "Cette ligne de bus est directe : elle ne dessert que le centre-ville le dimanche." },
+        { "s": "Ce bus va directement au cœur de la ville sans arrêt en banlieue : il ne dessert que le centre-ville le dimanche." },
         { "s": "Je l'ai vue brièvement : je ne lui ai parlé que deux minutes." },
-        { "s": "Le colis a été expédié tard : il n'arrivera qu'en fin de semaine." },
+        { "s": "Le suivi postal annonce la livraison pour samedi : le colis n'arrivera qu'en fin de semaine." },
         { "s": "Cette boutique n'ouvre seulement le week-end." }
       ],
       "from": ["A-01", "N-01", "O-01"],
@@ -70,8 +70,8 @@
       "rule": "rest-ne-que-pos",
       "kind": "blocker",
       "strength": "must",
-      "claim": "同一分句中 ne … que 与副词 seulement 互相排斥，不能叠用成 ne + 动词 + seulement",
-      "cue": "两者不能在同一分句叠用",
+      "claim": "同一焦点上不能叠用 ne … que 与 seulement（如 *n'ouvre seulement / *ne reste plus que seulement），但 ne … plus seulement 表「不再只是……」另有其义",
+      "cue": "同一焦点上不能叠用 ne … que 与 seulement",
       "examples": [
         "Ce magasin n'ouvre que le matin."
       ],
@@ -144,8 +144,7 @@
         "Ce boulanger ne sélectionne que de bonnes farines locales."
       ],
       "drills": [
-        { "s": "Ce boulanger ne sélectionne que de bonnes farines locales." },
-        { "s": "Dans ce verger biologique, on ne récolte que de gros fruits mûrs au soleil." }
+        { "s": "Ce boulanger ne sélectionne que de bonnes farines locales." }
       ],
       "from": ["A-02", "N-02"],
       "refs": [
@@ -168,8 +167,7 @@
       "drills": [
         { "s": "Ce candidat ne veut ni déménager ni travailler le week-end." },
         { "s": "Ni mon père ni ma mère ne parlent anglais." },
-        { "s": "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille." },
-        { "s": "Pendant la tempête, ce navire ne peut ni avancer ni reculer." }
+        { "s": "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille." }
       ],
       "from": ["A-03", "N-03"],
       "cross": {
@@ -272,7 +270,7 @@
       "rule": "rest-ni-ni-article",
       "kind": "exception",
       "strength": "must",
-      "claim": "ni … ni 后定冠词、主有词、指示词以及动词支配介词 de / à（parler de、se souvenir de、téléphoner à）照常保留",
+      "claim": "ni … ni 后定冠词、主有词、指示词以及动词支配介词 de / à（parler de、téléphoner à）照常保留",
       "cue": "主有词（mon、sa、son）、指示词（ce、cet）须照常保留",
       "examples": [
         "Mes voisins ne supportent ni le froid ni la pluie.",
@@ -283,10 +281,9 @@
       ],
       "drills": [
         { "s": "Mes voisins ne supportent ni le froid ni la pluie." },
-        { "s": "Cet étudiant n'a consulté ni ce manuel ni cet article." },
+        { "s": "Il a lu d'autres sources, mais parmi les deux documents précis remis par le professeur, cet étudiant n'a consulté ni ce manuel ni cet article." },
         { "s": "Je ne reconnais ni sa voix ni son écriture." },
         { "s": "Depuis son départ, il ne téléphone ni à son frère ni à sa sœur." },
-        { "s": "Après cette dispute, elle ne se souvient ni de cette date ni de ce lieu." },
         { "s": "Ce stagiaire ne parle ni son projet ni ses résultats pendant la réunion." }
       ],
       "from": ["A-04", "N-04", "O-03"],
@@ -356,12 +353,14 @@
       "cue": "用焦点句 il n'y a que + 主语 + qui + 动词",
       "examples": [
         "Dans cette équipe, il n'y a que Samira qui parle japonais.",
-        "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre."
+        "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre.",
+        "Dans ce bâtiment, il n'y a que vous qui connaissez le code d'accès."
       ],
       "drills": [
         { "s": "Il n'y a que toi qui me comprends." },
         { "s": "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre." },
-        { "s": "Dans notre service, il n'y a que nous qui avons accès aux archives anciennes." }
+        { "s": "Dans notre service, il n'y a que nous qui avons accès aux archives anciennes." },
+        { "s": "Dans ce bâtiment, il n'y a que vous qui connaissez le code d'accès." }
       ],
       "from": ["A-05", "N-05", "O-02"],
       "cross": {
@@ -406,7 +405,7 @@
         "C'est une femme seule qui aime le silence."
       ],
       "drills": [
-        { "s": "Elle préfère vivre tranquille : c'est une femme seule qui aime le silence." }
+        { "s": "Dans cette nuance de place, « une femme seule » désigne une femme sans compagnon, alors que « une seule femme » signifie « uniquement une femme »." }
       ],
       "from": ["O-02"],
       "refs": [
@@ -428,7 +427,6 @@
       ],
       "drills": [
         { "s": "Pendant toute la réunion, le directeur n'a fait que répéter les mêmes chiffres." },
-        { "s": "Si tu hésites encore, tu n'as qu'à demander conseil à ton tuteur." },
         { "s": "Pour réserver une place, vous n'avez qu'à remplir ce formulaire en ligne." },
         { "s": "Si tu as besoin d'aide, tu n'as que téléphoner au secrétariat." },
         { "s": "Ce billet donne accès seulement aux expositions permanentes." }
@@ -461,7 +459,7 @@
       "rule": "rest-sans-ni-and-combos",
       "kind": "condition",
       "strength": "must",
-      "claim": "sans A ni B 并列否定零冠词不加 ne/pas；ne … plus que 表示「只剩……」（不与 seulement 叠用，区别于数字界线 plus de）",
+      "claim": "sans A ni B 并列否定零冠词不加 ne/pas；ne … plus que 表示「只剩……」（同一焦点不与 seulement 叠用，区别于「不再只是」ne … plus seulement 及数字界线 plus de）",
       "cue": "ne … plus que 表示「不再多于、只剩……」",
       "examples": [
         "Il est parti sans dire au revoir ni merci.",
@@ -469,9 +467,9 @@
       ],
       "drills": [
         { "s": "Il a travaillé toute la nuit sans bruit ni lumière pour ne réveiller personne." },
-        { "s": "Après la vente de ce matin, il ne reste plus que trois exemplaires en stock." },
+        { "s": "Presque tout a été vendu ce matin : il ne reste plus que trois exemplaires en stock." },
         { "s": "Dépêche-toi, il ne reste plus que cinq minutes avant la fermeture des portes !" },
-        { "s": "Dans ce texte officiel, il ne reste plus seulement deux semaines avant la clôture." }
+        { "s": "Le compte à rebours est lancé : il ne reste plus que seulement deux semaines avant la clôture." }
       ],
       "from": ["A-07", "N-07", "O-05"],
       "cross": {
@@ -582,14 +580,16 @@
         "Ne restent que quelques places pour la représentation de samedi.",
         "Après l'incendie, ne subsistent que des ruines.",
         "À cette réunion tardive, ne vinrent que deux représentants du comité.",
-        "Pour compléter ce dossier, ne manque qu'une signature du directeur."
+        "Pour compléter ce dossier, ne manque qu'une signature du directeur.",
+        "De cette ancienne cité, ne reste que quelques pierres éparses."
       ],
       "drills": [
         { "s": "Dans ce communiqué, on lit : « Ne restent que trois places pour la conférence de vendredi. »" },
         { "s": "Après la tempête, ne subsiste que le mur nord de l'ancien moulin." },
         { "s": "À cette réunion tardive, ne vinrent que deux représentants du comité." },
         { "s": "Pour compléter ce dossier, ne manque qu'une signature du directeur." },
-        { "s": "De tout ce bâtiment historique, ne demeurent que deux colonnes de pierre." }
+        { "s": "De tout ce bâtiment historique, ne demeurent que deux colonnes de pierre." },
+        { "s": "Dans ce récit littéraire, de cette ancienne cité, ne reste que quelques pierres éparses." }
       ],
       "from": ["A-09", "N-09", "O-06"],
       "refs": [
@@ -607,7 +607,7 @@
         "Ni Paul ni Marie ne viendront demain."
       ],
       "drills": [
-        { "s": "Ni Claire ni Julien ne souhaitent déménager cette année." }
+        { "s": "Actuellement, ni Claire ni Julien ne souhaitent déménager." }
       ],
       "from": ["A-10", "N-10", "O-06"],
       "refs": [
@@ -645,8 +645,8 @@
       "topic": "书面双变位动词并列（ne V1 ni ne V2）与 pas 后单 ni 的强度分层",
       "positions": {
         "astra": "ni…ni 基本并列归核心层，书面少见结构按语体区分",
-        "neon": "倾向将双变位动词并列（ne boit ni ne mange）纳入主动掌握",
-        "opus": "双变位动词并列与 pas 后单 ni（n'a pas reconnu l'homme ni sa voiture）在当代多属书面辨认（recognize），常用宾语/主语/不定式并列为 must"
+        "neon": "将双变位动词并列（ne boit ni ne mange）与基本并列同列为 must",
+        "opus": "双变位动词并列与 pas 后单 ni（n'a pas reconnu l'homme ni sa voiture）归书面辨认（recognize），常用宾语/主语/不定式并列为 must"
       },
       "ruling": "常用宾语、表语、不定式、介词组与双主语并列定为 must；双变位动词并列（ne boit ni ne mange）与 pas 后单 ni 定为 recognize",
       "reason": "区分 B1 主动高频产出与偏书面结构，避免在常规练习中苛求书面并列式或误判 pas A ni B 为错",
@@ -659,9 +659,9 @@
       "positions": {
         "astra": "分清累加复数、互斥单数、ni l'un ni l'autre 浮动与混合人称",
         "neon": "累加排除复数为 preferred，互斥单数、ni l'un ni l'autre 浮动与混合人称为 recognize",
-        "opus": "并列排除复数推荐但不把单数判错，核验 cigty8 补全两主语反序单数"
+        "opus": "并列排除主语复数推荐（preferred）但不把单数判错，倒装单复数浮动归 recognize"
       },
-      "ruling": "累加排除复数定为 preferred，互斥单数、ni l'un ni l'autre 与混合人称定为 recognize；为 restriction:cigty8 补收第四式 Ni Marie ni Paul ne viendra.",
+      "ruling": "累加排除复数定为 preferred，互斥单数、ni l'un ni l'autre 与混合人称定为 recognize；为 restriction:cigty8 补全含逗号/无逗号、双主语正反序与单复数的 8 种合法组合",
       "reason": "尊重法语语法规范中的单复数合法浮动，消除原有转换题漏收反序单数变体的缺口",
       "items": ["rest-ni-subject-cumulative-plural", "rest-ni-subject-exclusive-and-mixed"],
       "candidates": ["A-10", "N-10", "O-06"]

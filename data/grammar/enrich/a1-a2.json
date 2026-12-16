@@ -4272,7 +4272,7 @@
       "motto": "ne…pas 夹变位或助动，代词贴动词；personne 居分词后；不定式前连写 ne pas；非 être 变 de",
       "decide": [
         "要否定的是不定式还是变位动词？ → 不定式：前置组（ne pas / ne plus / ne jamais / ne rien）并拢放在不定式前（短副词如 bien 放 ne pas 后、不定式前）；后置组（personne / aucun + 名词 / nulle part）放不定式后（ne voir personne，不说 *ne personne voir）；变位动词 → 下一步",
-        "否定词（personne、rien、aucun + 名词、ni … ni）作主语吗？ → 是：放句首主语位置，动词前保留 ne（n'），谓语用三单，常规不再加 pas；不是 → 下一步",
+        "否定词（personne、rien、aucun + 单数名词）作主语吗？ → 是：放句首主语位置，动词前保留 ne（n'），谓语用三单，常规不再加 pas（若为 ni … ni 并列主语，动词前同样保留 ne 且不加 pas，数与人称配合按 B1「ne … que 和 ni … ni」处理，常规用复数并按人称配合）；不是 → 下一步",
         "找出变位动词（复合时态看助动词，最近将来时看 aller）及紧贴它的宾语或自反代词 → ne（元音、哑音 h 或代词 y / en 前写 n'，嘘音 h 前不省音）放最前面；正式书面语须写全（留意 on n'a pas 联诵易漏写 n'）",
         "第二个否定词放哪儿？ → pas、jamais、plus 及作直宾的 rien 紧跟变位动词或助动词（程度副词 beaucoup 放 pas 后）；复合时态里 personne、aucun + 名词放过去分词后，nulle part 常规推荐放过去分词后（书面带长补语偶见插在助动词与分词之间，读到能认）；已用其他否定词或 ni … ni 时常规不再加 pas",
         "否定动词的直接宾语（或 il y a 后）带 un / une / des / du / de la / de l' 吗？ → 改用 de（d'）；但 être 后面、定冠词（le / la / les）、更正对比（pas … mais）、动词自带介词 de + 定冠词缩合，以及表「只」的 ne … que 后面均保留原形（礼貌否定问句亦可见保留 un / une）"
@@ -4308,7 +4308,7 @@
           "text": "在现在时、未完成过去时、简单将来时等简单时态里，{k:ne} 放在变位动词前，{k:pas}（或 jamais、plus、rien 等）紧跟在变位动词后。动词以元音、哑音 h 或代词 y 开头时，ne 省音为 {k:n'}（Il n'aime pas、Je n'habite pas、Il n'y a pas）；以嘘音 h 开头时阻断省音（Je ne hais personne）。c'est 变否定时还原为 {k:ce n'est pas}；最近将来时（aller + 不定式）与半助动词结构夹住变位动词，不定式留在后面；修饰动词的程度副词 beaucoup 放在 pas 之后构成部分否定（ne sort pas beaucoup；详见「副词」）。",
           "formula": [
             "主语 + {k:ne} (n') + 变位动词 + {k:pas} / {k:jamais} / {k:plus} + 其余成分（嘘音 h 前不省音）",
-            "c'est → {k:ce n'est pas}；il y a → {k:il n'y a pas}；半助动词：{k:ne} + aller / réussir + {k:pas} + (à) 不定式",
+            "c'est → {k:ce n'est pas}；il y a → {k:il n'y a pas}；半助动词：{k:ne} + aller / pouvoir + {k:pas} + 不定式",
             "部分否定副词辖域：{k:ne} + 动词 + {k:pas} + beaucoup / souvent / très + 形容词"
           ],
           "ex": [
@@ -4391,7 +4391,7 @@
           "tier": "core",
           "group": "基本否定框架",
           "h": "否定后的冠词：不定 / 部分冠词变 de，例外保留原形",
-          "text": "一般动词处于否定句中时，直接宾语（及 il y a 后）的不定冠词（un、une、des）和部分冠词（du、de la、de l'）改用 {p:de}（元音或哑音 h 前写 {p:d'}）。但有常见例外保留原冠词不变：动词是 être（Ce n'est pas un problème）、定冠词（Mes enfants n'aiment pas les épinards）、更正对比句（Je ne bois pas du vin rouge, mais du vin blanc）、动词本身自带介词 de 引起的缩合（Claire ne parle pas du film），以及表「只」的 ne … que；礼貌否定问句或期待肯定回答时（如 N'avez-vous pas un stylo à me prêter ?）也常见保留不定冠词（读到能认；详见「部分冠词」「冠词细节」与「缩合冠词」）。",
+          "text": "一般动词处于否定句中时，直接宾语（及 il y a 后）的不定冠词（un、une、des）和部分冠词（du、de la、de l'）改用 {p:de}（元音或哑音 h 前写 {p:d'}）。但有常见例外保留原冠词不变：动词是 être（Ce n'est pas un problème）、定冠词（Mes enfants n'aiment pas les épinards）、更正对比句（Je ne bois pas du vin rouge, mais du vin blanc，可保留原冠词）、动词本身自带介词 de 引起的缩合（Claire ne parle pas du film），以及表「只」的 ne … que；礼貌否定问句或期待肯定回答时（如 N'avez-vous pas un stylo à me prêter ?）也常见保留不定冠词（读到能认；详见「部分冠词」「冠词细节」与「缩合冠词」）。",
           "formula": [
             "一般动词否定 + un / une / des / du / de la / de l' → {p:de} / {p:d'}",
             "保留原形：être 后 · 定冠词 le / la / les · 对比 pas … mais · 动词自带介词 de + 定冠词 · ne … que · 礼貌否定问句"
@@ -4439,9 +4439,9 @@
           "tier": "core",
           "group": "基本否定框架",
           "h": "不定式的否定：ne pas / plus / jamais / rien 并拢前置与辖域",
-          "text": "否定动词不定式时，{k:ne pas}、{k:ne plus}、{k:ne jamais}、{k:ne rien} 两部分并拢，一起放在不定式前面（带短副词 bien / mal 时置于 ne pas 与不定式之间，如 ne pas bien comprendre；详见「副词」与 B2「否定的细节」sans + 不定式）。注意半助动词辖域差异：Tu {k:ne} peux {k:pas} venir 表示「不能来」，Tu peux {k:ne pas} venir 表示「可以不来」。复合不定式现代用法更推荐并拢前置（de ne pas avoir appelé），正式书面语偶见分置助动词两侧（de n'avoir pas répondu，读到能认）。",
+          "text": "否定动词不定式时，{k:ne pas}、{k:ne plus}、{k:ne jamais}、{k:ne rien} 两部分并拢，一起放在不定式前面（带短副词 bien 时置于 ne pas 与不定式之间，如 ne pas bien comprendre；详见「副词」与 B2「否定的细节」sans + 不定式）。注意半助动词辖域差异：Tu {k:ne} peux {k:pas} venir 表示「不能来」，Tu peux {k:ne pas} venir 表示「可以不来」。复合不定式现代用法更推荐并拢前置（de ne pas avoir appelé），正式书面语偶见分置助动词两侧（de n'avoir pas répondu，读到能认）。",
           "formula": [
-            "{k:ne pas} / {k:ne plus} / {k:ne jamais} / {k:ne rien} + (bien / mal) + 动词不定式",
+            "{k:ne pas} / {k:ne plus} / {k:ne jamais} / {k:ne rien} + (bien) + 动词不定式",
             "复合不定式：推荐 {k:ne pas} + avoir / être + 过去分词（书面偶见 {k:n'}avoir {k:pas} + 过去分词）",
             "辖域对立：{k:ne} peux {k:pas} venir（不能来）≠ peux {k:ne pas} venir（可以不来）"
           ],
@@ -4475,6 +4475,16 @@
               "J'ai peur de {k:ne pas} bien comprendre ce contrat.",
               "我担心没法好好理解这份合同。",
               "短副词 bien 置于 ne pas 与不定式之间，不拆开 ne pas"
+            ],
+            [
+              "Elle a promis de {k:ne plus} mentir à ses parents.",
+              "她答应不再对父母撒谎。",
+              "不定式前 ne plus 并拢前置"
+            ],
+            [
+              "Il m'a conseillé de {k:ne jamais} signer sans lire.",
+              "他劝我切勿没看就签字。",
+              "不定式前 ne jamais 并拢前置"
             ]
           ]
         },
@@ -4518,6 +4528,11 @@
               "Claire {k:ne} peut {k:pas} {c:lui} faire confiance.",
               "克莱尔无法信任他。",
               "半助动词结构：ne … pas 夹住 peut，代词 lui 贴着 faire"
+            ],
+            [
+              "Ce musée est loin : nous {k:n'}{c:y} allons {k:jamais} en semaine.",
+              "这家博物馆很远：我们工作日从不去那儿。",
+              "代词 y 读元音，ne 置于 y 前并省音为 n'y"
             ]
           ]
         },
@@ -4763,7 +4778,17 @@
             [
               "— Tu as croisé quelqu'un dans l'escalier ? — {k:Personne} !",
               "——你在楼梯里碰到什么人了吗？——一个也没有！",
-              "省略否定答语直接单用 Personne / Rien / Jamais（读到能认）"
+              "省略否定答语直接单用 Personne（读到能认）"
+            ],
+            [
+              "— Qu'est-ce que tu as trouvé dans ce tiroir ? — {k:Rien} !",
+              "——你在这个抽屉里找到了什么？——什么也没有！",
+              "省略否定答语可直接单用 Rien，不带 ne（读到能认）"
+            ],
+            [
+              "— Tu as déjà visité ce musée ? — {k:Jamais} !",
+              "——你去过这家博物馆吗？——从未去过！",
+              "省略否定答语可直接单用 Jamais，不带 ne（读到能认）"
             ]
           ]
         },
@@ -5113,7 +5138,6 @@
         { "match": "Je ne hais personne dans cette entreprise.", "g": "neg-simple-tense" },
         { "match": "En août, il n'y a pas de permanence le samedi après-midi.", "g": "neg-simple-tense" },
         { "match": "En hiver, il ne sort pas beaucoup après vingt heures.", "g": "neg-simple-tense" },
-        { "match": "Malgré ses efforts, Paul ne réussit pas à ouvrir ce vieux verrou.", "g": "neg-simple-tense" },
         { "match": "Après la panne, les techniciens ne se sont pas arrêtés avant minuit.", "g": "neg-compound-tense" },
         { "match": "Quand nous arriverons, les invités ne seront pas encore partis.", "g": "neg-compound-tense" },
         { "match": "Je ne prends pas du thé, mais du café le matin.", "g": "neg-article-de" },
@@ -5132,15 +5156,16 @@
         { "match": "Dans ce récit littéraire, le voyageur n'a découvert rien qui puisse expliquer ce mystère.", "g": "neg-personne-aucun-pos" },
         { "match": "Pendant son enquête, la journaliste n'a reçu aucune réponse officielle.", "g": "neg-personne-aucun-pos" },
         { "match": "Hier après-midi, nous ne sommes allés à nulle part à cause de l'orage.", "g": "neg-personne-aucun-pos" },
-        { "match": "Aucun train ne part avant six heures le dimanche.", "g": "neg-subject-neg" },
+        { "match": "Ce musée est loin du centre : nous n'y allons jamais en semaine.", "g": "neg-pronoun-order" },
+        { "match": "Après cette longue semaine, je préfère ne voir personne ce soir.", "g": "neg-personne-aucun-pos" },
         { "match": "Aucune solution n'a été retenue lors de la réunion d'hier.", "g": "neg-subject-neg" },
         { "match": "La salle est complètement vide : personne n'est pas venu à la conférence.", "g": "neg-subject-neg" },
         { "match": "— Habitez-vous encore à Lyon ? — Non, nous n'y habitons plus depuis deux ans.", "g": "neg-chain-and-encore" },
         { "match": "Tu as déjà lu cet article ? (Non, ...)", "g": "neg-chain-and-encore" },
         { "match": "Dans un dialogue familier entre amis, « Je sais pas où il est » est une tournure orale courante.", "g": "neg-register-ne" },
-        { "match": "Dans ce procès-verbal officiel, on a pas encore fixé la date de la prochaine séance.", "g": "neg-register-ne" },
-        { "match": "Dans ce bistro, on ne sert que du café moulu sur place.", "g": "neg-que-ni-bridge" },
-        { "match": "— Tu ne viens pas au cinéma avec nous ce soir ? — Si, j'arrive dans dix minutes !", "g": "neg-replies-si-nonplus" },
+        { "match": "Ce document est confidentiel : je ne veux le pas montrer au public.", "g": "neg-pronoun-order" },
+        { "match": "— Tu as déjà visité ce musée ? — Jamais !", "g": "neg-replies-si-nonplus" },
+        { "match": "— Qu'est-ce que tu as trouvé dans ce vieux tiroir ? — Rien, il est complètement vide !", "g": "neg-replies-si-nonplus" },
         { "match": "— Vous n'avez pas reçu mon colis ? — Non, rien n'est arrivé pour l'instant.", "g": "neg-replies-si-nonplus" },
         { "match": "— Je n'aime pas voyager en hiver. — Moi non plus, je préfère le printemps.", "g": "neg-replies-si-nonplus" },
         { "match": "— Moi, je ne bois jamais de café le soir. — Moi si, ça ne m'empêche pas de dormir.", "g": "neg-replies-si-nonplus" },
@@ -5153,7 +5178,7 @@
         { "match": "Dans ce club, j'ai rencontré une personne très intéressante.", "g": "neg-rien-personne-de-adj" },
         { "match": "Malgré ses recherches, il n'a rien trouvé de nouveau dans ces archives.", "g": "neg-rien-personne-de-adj" },
         { "match": "Il n'y a rien intéressant dans ce journal aujourd'hui.", "g": "neg-rien-personne-de-adj" },
-        { "match": "Personne de sérieux n'accepterait une proposition aussi floue.", "g": "neg-rien-personne-de-adj" },
+        { "match": "Il m'a conseillé de ne jamais signer un document sans le relire.", "g": "neg-infinitive" },
         { "match": "Je crains qu'il ne fasse trop froid pour pique-niquer ; prenons des manteaux.", "g": "neg-expletif-bridge" },
         { "match": "Nous irons randonner demain, à moins que la tempête ne bloque la route.", "g": "neg-expletif-bridge" },
         { "match": "J'ai peur que le train arrive en retard à cause de la neige.", "g": "neg-expletif-bridge" }

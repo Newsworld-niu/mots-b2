@@ -102,8 +102,7 @@
       "drills": [
         { "s": "Non, ce n'est pas mon manteau, le mien est bleu." },
         { "s": "En août, il n'y a pas de permanence le samedi après-midi." },
-        { "s": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève." },
-        { "s": "Malgré ses efforts, Paul ne réussit pas à ouvrir ce vieux verrou." }
+        { "s": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève." }
       ],
       "from": ["A-01", "N-02"],
       "refs": [
@@ -262,12 +261,15 @@
       "cue": "两部分并拢，一起放在不定式前面",
       "examples": [
         "Je préfère ne pas sortir ce soir.",
-        "Il m'a demandé de ne rien dire."
+        "Il m'a demandé de ne rien dire.",
+        "Elle a promis de ne plus mentir à ses parents.",
+        "Il m'a conseillé de ne jamais signer sans lire."
       ],
       "drills": [
         { "s": "Le médecin lui a conseillé de ne pas fumer pendant deux semaines." },
         { "s": "Il vaut mieux ne rien dire avant de connaître toute l'histoire." },
-        { "s": "Elle a promis de ne plus mentir à ses parents." }
+        { "s": "Elle a promis de ne plus mentir à ses parents." },
+        { "s": "Il m'a conseillé de ne jamais signer un document sans le relire." }
       ],
       "from": ["A-05", "N-05", "O-04"],
       "cross": {
@@ -305,8 +307,8 @@
       "rule": "neg-infinitive",
       "kind": "boundary",
       "strength": "must",
-      "claim": "否定不定式带短副词 bien / mal 时保持 ne pas 并拢，副词放 ne pas 与不定式之间",
-      "cue": "带短副词 bien / mal 时置于 ne pas 与不定式之间",
+      "claim": "否定不定式带短副词 bien 时保持 ne pas 并拢，副词放 ne pas 与不定式之间",
+      "cue": "带短副词 bien 时置于 ne pas 与不定式之间",
       "examples": [
         "J'ai peur de ne pas bien comprendre ce contrat."
       ],
@@ -389,13 +391,15 @@
         "Elle ne s'est pas réveillée à temps.",
         "Je ne t'en parlerai pas devant eux.",
         "Il vaut mieux ne pas le lui révéler maintenant.",
-        "Je préfère ne pas le déranger."
+        "Je préfère ne pas le déranger.",
+        "Ce musée est loin : nous n'y allons jamais en semaine."
       ],
       "drills": [
         { "s": "Cette actrice est très connue, mais je ne la connais pas." },
         { "s": "J'adore les cerises, mais cet été je n'en ai pas mangé." },
         { "s": "Ce dossier est confidentiel, je ne t'en parlerai pas devant eux." },
-        { "s": "Ce secret est fragile : il vaut mieux ne pas le lui révéler maintenant." }
+        { "s": "Ce secret est fragile : il vaut mieux ne pas le lui révéler maintenant." },
+        { "s": "Ce musée est loin du centre : nous n'y allons jamais en semaine." }
       ],
       "from": ["A-06", "N-04", "O-04"],
       "cross": {
@@ -425,7 +429,7 @@
       ],
       "drills": [
         { "s": "Claire ne peut pas lui faire confiance." },
-        { "s": "Ce quartier est trop bruyant, nous y n'allons jamais." }
+        { "s": "Ce document est confidentiel : je ne veux le pas montrer au public." }
       ],
       "from": ["A-06", "N-04"],
       "refs": [
@@ -479,7 +483,8 @@
       "drills": [
         { "s": "J'ai cherché partout dans le bureau, mais je n'ai trouvé personne." },
         { "s": "Ne t'inquiète pas, tu n'as rien cassé." },
-        { "s": "Ce soir, je ne pense à rien de précis." }
+        { "s": "Ce soir, je ne pense à rien de précis." },
+        { "s": "Après cette longue semaine, je préfère ne voir personne ce soir." }
       ],
       "from": ["A-08", "N-05", "N-08"],
       "cross": {
@@ -505,8 +510,7 @@
         "Je n'ai rien vu, mais je n'ai entendu personne."
       ],
       "drills": [
-        { "s": "Je n'ai personne vu à la réunion." },
-        { "s": "À la réunion d'hier, nous n'avons pas parlé à personne de cette affaire." }
+        { "s": "Je n'ai personne vu à la réunion." }
       ],
       "from": ["A-08", "N-05"],
       "refs": [
@@ -595,7 +599,6 @@
       "drills": [
         { "s": "C'est étrange : personne n'a répondu au téléphone ce matin." },
         { "s": "Dans cette pièce, rien ne marche depuis la coupure de courant." },
-        { "s": "Aucun train ne part avant six heures le dimanche." },
         { "s": "Aucune solution n'a été retenue lors de la réunion d'hier." }
       ],
       "from": ["A-09", "O-03"],
@@ -712,8 +715,7 @@
         "On ne sert que des plats sans viande ici."
       ],
       "drills": [
-        { "s": "Dans ce restaurant végétarien, on ne sert que des plats sans viande." },
-        { "s": "Dans ce bistro, on ne sert que du café moulu sur place." }
+        { "s": "Dans ce restaurant végétarien, on ne sert que des plats sans viande." }
       ],
       "from": ["A-12", "N-15"],
       "cross": {
@@ -763,7 +765,6 @@
         "— Je ne bois jamais de café le soir. — Moi si, ça ne m'empêche pas de dormir."
       ],
       "drills": [
-        { "s": "— Tu ne viens pas au cinéma avec nous ce soir ? — Si, j'arrive dans dix minutes !" },
         { "s": "— Vous n'avez pas reçu mon colis ? — Non, rien n'est arrivé pour l'instant." },
         { "s": "— Je n'aime pas voyager en hiver. — Moi non plus, je préfère le printemps." },
         { "s": "— Moi, je ne bois jamais de café le soir. — Moi si, ça ne m'empêche pas de dormir." },
@@ -809,11 +810,15 @@
       "cue": "可不带 ne 独立作短答",
       "examples": [
         "— Qui a laissé la fenêtre ouverte ? — Pas moi !",
-        "— Tu as croisé quelqu'un dans l'escalier ? — Personne !"
+        "— Tu as croisé quelqu'un dans l'escalier ? — Personne !",
+        "— Qu'est-ce que tu as trouvé dans ce tiroir ? — Rien !",
+        "— Tu as déjà visité ce musée ? — Jamais !"
       ],
       "drills": [
         { "s": "— Qui a laissé la fenêtre ouverte ? — Pas moi, je n'étais pas dans cette salle." },
-        { "s": "— Tu as croisé quelqu'un dans l'escalier ? — Personne !" }
+        { "s": "— Tu as croisé quelqu'un dans l'escalier ? — Personne !" },
+        { "s": "— Qu'est-ce que tu as trouvé dans ce vieux tiroir ? — Rien, il est complètement vide !" },
+        { "s": "— Tu as déjà visité ce musée ? — Jamais !" }
       ],
       "from": ["A-13", "N-11", "O-09"],
       "refs": [
@@ -834,8 +839,7 @@
       "drills": [
         { "s": "Ce soir, il n'y a rien d'intéressant à la télévision." },
         { "s": "Au guichet, il n'y avait personne de disponible pour nous renseigner." },
-        { "s": "Malgré ses recherches, il n'a rien trouvé de nouveau dans ces archives." },
-        { "s": "Personne de sérieux n'accepterait une proposition aussi floue." }
+        { "s": "Malgré ses recherches, il n'a rien trouvé de nouveau dans ces archives." }
       ],
       "from": ["A-14", "N-12", "O-02"],
       "refs": [
@@ -938,14 +942,14 @@
     },
     {
       "id": "D-NEG-03",
-      "topic": "否定应答与 rien/personne + de + 形容词层级提升",
+      "topic": "否定应答与 rien/personne + de + 形容词层级提升及省略短答强度",
       "positions": {
         "astra": "补齐零题考点并纳入默认学习路径",
-        "neon": "四种应答（si / non / moi non plus / moi si）与 une personne 对比均为 must，省略答语为 recognize",
-        "opus": "si / non 命题极性、moi non plus / moi si 及 pas 独立否定须清晰分层，主动项移出 detail"
+        "neon": "四种否定应答（si / non / moi non plus / moi si）、无动词 pas 与省略否定答语，以及 rien/personne + de + 形容词和 une personne 对比均为 must",
+        "opus": "si / non 命题极性、moi non plus / moi si 及 rien/personne + de + 阳性单数形容词为 must；无动词独立 pas 否定成分归 recognize"
       },
-      "ruling": "将 neg-replies-si-nonplus 与 neg-rien-personne-de-adj 移出 detail 升入 advanced；主动应答与 de+阳单形容词标 must，无动词短答标 recognize",
-      "reason": "满足 must 规则须在默认层且高频交际易错点优先训练的要求",
+      "ruling": "将 neg-replies-si-nonplus 与 neg-rien-personne-de-adj 移出 detail 升入 advanced；主动应答与 de+阳单形容词标 must，无动词 pas 与省略否定短答按 Opus 意见标 recognize",
+      "reason": "高频交际易错的主动应答与 de + 形容词须在默认层训练；无动词 pas 与省略短答（Pas moi / Personne / Rien / Jamais）在日常阅读与对话中只需能辨认不带 ne 的合法性，不必在 A1 核心层作为必会产出强制考核",
       "items": ["neg-replies-four-way-polarity", "neg-replies-verbless-elliptic", "neg-rien-personne-de-masc"],
       "candidates": ["A-13", "A-14", "N-11", "N-12", "O-01", "O-02", "O-09"]
     }
