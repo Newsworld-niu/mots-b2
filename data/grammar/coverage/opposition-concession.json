@@ -1074,7 +1074,7 @@
       ],
       "drills": [
         {
-          "s": "Dans un commentaire nuancé, on lit : « Même s'il faudrait encore vérifier deux annexes, l'essentiel du bilan est déjà prêt. »"
+          "s": "Dans un commentaire nuancé, on lit : « Même s'il faudrait encore vérifier deux annexes, l'essentiel du bilan est déjà prêt. Même si cette réforme sera sans doute débattue, son principe demeure solide. »"
         }
       ],
       "refs": [
@@ -2387,9 +2387,6 @@
           "s": "Le projet paraît viable, encore que plusieurs détails fassent encore débat."
         },
         {
-          "s": "Cette réforme répond à une vraie attente, encore qu'elle ne puisse pas tout régler dès cette année."
-        },
-        {
           "s": "L'article est bien documenté, encore que la conclusion vaille la peine d'être nuancée."
         }
       ],
@@ -2425,6 +2422,9 @@
       "drills": [
         {
           "s": "Dans un essai nuancé, on rencontre : « Cet itinéraire est agréable, encore qu'il faudrait prévoir deux heures de plus en hiver. »"
+        },
+        {
+          "s": "Dans un essai au ton libre, on lit : « Cette réforme répond à une vraie attente, encore qu'elle ne peut pas tout régler dès cette année. »"
         }
       ],
       "refs": [

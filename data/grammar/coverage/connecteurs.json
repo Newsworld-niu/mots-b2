@@ -174,7 +174,7 @@
     {
       "id": "F-32",
       "by": "fable",
-      "text": "enfin 列举末项与 finalement 权衡终局"
+      "text": "enfin 与 finalement 收束列举与终局辨析"
     },
     {
       "id": "F-33",
@@ -949,7 +949,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "conn-consequence",
-      "claim": "si bien que 与表既成结果的 de sorte que 后接直陈式，区别于表目的接虚拟式的 de sorte que / afin que。",
+      "claim": "si bien que 与表既成结果的 de sorte que 后接直陈式，区别于表目的接虚拟式的 de sorte que。",
       "cue": "引导结果从句用 si bien que、de sorte que + 直陈式",
       "examples": [
         "Les travaux durent trois semaines, si bien que la route est fermée jusqu'à lundi.",
@@ -957,7 +957,7 @@
       ],
       "drills": [
         {
-          "s": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier."
+          "s": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier ; la mairie a toutefois ouvert une déviation de sorte que les habitants puissent circuler."
         },
         {
           "s": "Le chantier a pris deux mois de retard, de sorte que la ligne est encore fermée en ce moment."
@@ -1202,8 +1202,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "conn-but-subject",
-      "claim": "避险目的同主语用 de peur de + 不定式，异主语用 de peur que + (ne) + 虚拟式（书面同义形式 de crainte de / que 见讲义与例句）。",
-      "cue": "避险用 de peur de / de crainte de + 不定式",
+      "claim": "避险目的同主语用 de peur de + 不定式，异主语用 de peur que + (ne) + 虚拟式。",
+      "cue": "避险用 de peur de",
       "examples": [
         "Il prend des notes de peur d'oublier un détail.",
         "Elle ferme les dossiers de peur qu'un visiteur ne les voie.",
@@ -1635,7 +1635,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "conn-or-reasoning",
-      "claim": "须区分推进推理的 or、直接转折的 mais、引出结论的 donc 与表并列选择的 ou，不可把推理词 or 误写成 ou。",
+      "claim": "须区分推进推理的 or、直接转折的 mais、引出结论的 donc 与表并列选择的 ou，不可将 or 与 ou 混用。",
       "cue": "把推理推进词 or 误拼成表选择的 ou",
       "examples": [
         "Tout contrat exige deux signatures. Or, ce papier n'en porte qu'une.",
@@ -1657,7 +1657,7 @@
           "s": "Vous pouvez choisir le train ou l'avion pour rejoindre Marseille."
         },
         {
-          "s": "L'entreprise promettait des livraisons en vingt-quatre heures ; ou, la plupart des colis arrivent après une semaine."
+          "s": "Dans ce tournoi, on tire à pile or face pour désigner l'équipe qui commence."
         }
       ],
       "refs": [
@@ -1790,14 +1790,18 @@
       "claim": "在纠正前句误解的反差语境中，不能误用表证实的 en effet，须改用 en fait / en réalité。",
       "cue": "把 en effet 误当作「实际上」来纠正前文误解",
       "examples": [
-        "On pensait l'accord signé ; en fait, les discussions se poursuivent."
+        "On pensait l'accord signé ; en fait, les discussions se poursuivent.",
+        "Nous pensions qu'il vivait à Nantes ; en réalité, il habite à Bordeaux."
       ],
       "wrong": [
         "Nous pensions qu'il vivait à Nantes ; en effet, il vit à Bordeaux."
       ],
       "drills": [
         {
-          "s": "Nous pensions qu'il habitait encore à Nantes ; en effet, il s'est installé à Bordeaux dès 2022."
+          "s": "Les voisins croyaient que cette boutique avait fermé définitivement. En fait, elle a simplement déménagé dans la rue voisine."
+        },
+        {
+          "s": "Nous pensions qu'il habitait encore à Nantes. En réalité, il s'est installé à Bordeaux dès 2022."
         }
       ],
       "refs": [
@@ -1830,10 +1834,10 @@
           "s": "Tout d'abord, il convient de rappeler le contexte historique de cette loi. Ensuite, nous en analyserons les effets."
         },
         {
-          "s": "Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes."
+          "s": "La ville a évalué ce nouveau réseau de chauffage pendant un an. Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes."
         },
         {
-          "s": "Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger."
+          "s": "L'université renforce cette année son soutien aux jeunes doctorants. Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger."
         },
         {
           "s": "Le rapport distingue deux priorités : d'une part, la formation des équipes ; d'autre part, le renouvellement du matériel."
@@ -1869,18 +1873,18 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "conn-discourse-markers",
-      "claim": "区分列举末项或表「终于」的 enfin 与强调经过波折权衡后的最终结果 finalement。",
-      "cue": "区分 enfin（列举最后一项或「终于」）与 finalement",
+      "claim": "列举末项常用 enfin，finalement 也能收束列举；enfin 可表期盼后的「终于」，finalement 还强调波折或改变原计划后的最终结果。",
+      "cue": "列举末项常用 enfin，finalement 也能收束列举",
       "examples": [
         "Après trois heures de débat, les élus ont finalement adopté le texte.",
         "Ce plan a trois étapes : d'abord l'audit, puis la formation, enfin le bilan."
       ],
       "drills": [
         {
-          "s": "Après trois heures de négociations et deux suspensions de séance, les syndicats ont finalement accepté le compromis."
+          "s": "Les organisateurs avaient prévu d'ouvrir le festival en plein air dès vendredi. En raison des rafales de vent, ils ont finalement annulé le concert d'ouverture."
         },
         {
-          "s": "Ce rapport comporte trois volets : premièrement, le bilan annuel ; deuxièmement, les risques financiers ; enfin, les priorités pour l'an prochain."
+          "s": "Ce rapport annuel s'organise en trois volets clairement distincts. Il présente premièrement le bilan financier, deuxièmement les risques opérationnels, et enfin les priorités pour l'an prochain."
         }
       ],
       "refs": [
@@ -1912,7 +1916,7 @@
       ],
       "drills": [
         {
-          "s": "Nous présenterons d'abord les chiffres clés, puis ensuite nous détaillerons les solutions proposées."
+          "s": "Nous présenterons d'abord les chiffres clés de l'année écoulée. Ensuite, nous détaillerons les solutions proposées. Enfin, nous ouvrirons un temps d'échange avec la salle."
         }
       ],
       "refs": [
@@ -1983,7 +1987,7 @@
       ],
       "drills": [
         {
-          "s": "Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime."
+          "s": "La protection des côtes atlantiques mobilise aujourd'hui de nombreux acteurs locaux. Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime."
         },
         {
           "s": "De nombreuses villes encouragent le vélo : à Strasbourg, par exemple, le réseau cyclable dépasse six cents kilomètres."
@@ -2058,10 +2062,10 @@
       ],
       "drills": [
         {
-          "s": "Les transports ferroviaires progressent vite ; quant aux lignes de bus rurales, elles attendent encore des financements."
+          "s": "Les transports ferroviaires progressent vite depuis cinq ans. Quant aux lignes de bus rurales, elles attendent encore des financements."
         },
         {
-          "s": "Quand au calendrier des travaux, la mairie publiera une note précise la semaine prochaine."
+          "s": "Les autres membres ont déjà voté ; quand à moi, je préfère relire le rapport complet avant de décider."
         },
         {
           "s": "Pour ce qui est du financement, le conseil votera en juin."
@@ -2085,7 +2089,7 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "conn-discourse-reformulate",
-      "claim": "正式议论文与报告收束全文推荐用 En conclusion / En somme（亦见 Pour conclure，见讲义与例句），Bref 偏简短口语收束。",
+      "claim": "正式议论文与报告收束全文推荐用 En conclusion / En somme，Bref 偏简短口语收束。",
       "cue": "正式议论文与报告推荐用 En conclusion",
       "examples": [
         "En conclusion, une réforme progressive semble préférable.",
@@ -2094,10 +2098,10 @@
       ],
       "drills": [
         {
-          "s": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « En conclusion, une action coordonnée reste indispensable pour relever ce défi. »"
+          "s": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « Les analyses précédentes montrent l'ampleur des enjeux climatiques. En conclusion, une action coordonnée reste indispensable pour relever ce défi. »"
         },
         {
-          "s": "Dans la synthèse finale d'un rapport, on préfère écrire : « En somme, l'expérimentation a atteint ses principaux objectifs. »"
+          "s": "Dans la synthèse finale d'un rapport, on préfère écrire : « Les délais ont été respectés et les coûts sont restés maîtrisés. En somme, l'expérimentation a atteint ses principaux objectifs. »"
         }
       ],
       "refs": [

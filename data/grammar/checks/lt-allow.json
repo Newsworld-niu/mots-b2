@@ -193,5 +193,6 @@
   {"text":"Rassure-toi : tout ce que vous avez proposé pendant la réunion est déjà noté.","rule":"ETRE_VPPA_OU_ADJ","match":"noté","offset":72,"why":"主句主语为中性短语 tout ce que vous avez proposé，过去分词 noté 按阳性单数配合，LanguageTool 误将其与临近阴性名词 la réunion 配合。"},
   {"text":"Quoique nous fassions des économies, le budget de l'association reste serré.","rule":"QUOIQUE_QUOI_QUE","match":"Quoique","offset":0,"why":"从句动词 fassions 已带直接宾语 des économies，此处为表「虽然」的让步连词 quoique（相当于 bien que），并非缺宾语的 quoi que。"},
   {"text":"Bien qu'il a peu de temps, il passe toujours nous voir.","rule":"SUBJ_LOCU","match":"a","offset":11,"why":"oc-bien-que-quoique-ind-rec 辨认（recognize）考点刻意展示口语或随笔中偶见的 bien que + 直陈式用法，例句注释已标明语体与正式写作虚拟式推荐。"},
-  {"text":"Ce quartier paraît calme, encore que le loyer y est élevé.","rule":"SUBJ_LOCU","match":"est","offset":48,"why":"oc-encore-que-cond-rec 辨认（recognize）考点刻意展示书面中偶见的 encore que + 直陈式补充限定用法（Grevisse, Le Bon Usage），例句注释已标明。"}
+  {"text":"Ce quartier paraît calme, encore que le loyer y est élevé.","rule":"SUBJ_LOCU","match":"est","offset":48,"why":"oc-encore-que-cond-rec 辨认（recognize）考点刻意展示书面中偶见的 encore que + 直陈式补充限定用法（Grevisse, Le Bon Usage），例句注释已标明。"},
+  {"text":"Dans un essai au ton libre, on lit : « Cette réforme répond à une vraie attente, encore qu'elle ne peut pas tout régler dès cette année. »","rule":"SUBJ_LOCU","match":"peut","offset":99,"why":"oc-encore-que-cond-rec 辨认（recognize）考点以随笔引文语境刻意训练辨认书面偶见的 encore que + 直陈式变体（Grevisse, Le Bon Usage），题干与解析已写清语体及常规虚拟式。"}
 ]

@@ -9279,6 +9279,11 @@
               "La séance reste ajournée : {k:en effet}, le quorum n'était pas atteint.",
               "会议暂定延期：因为当时未达到法定人数。",
               "单独用 en effet 解释原因，避免与 car 叠用冗余"
+            ],
+            [
+              "Nous pensions qu'il vivait à Nantes ; {k:en réalité}, il habite à Bordeaux.",
+              "我们以为他住在南特；实际上，他住在波尔多。",
+              "en réalité 与 en fait 同类，用来纠正前文误判"
             ]
           ]
         },
@@ -9287,9 +9292,9 @@
           "tier": "advanced",
           "group": "议论文篇章组织连接词",
           "h": "排序、双边呼应与收束进程：Tout d'abord、d'une part、non seulement、enfin / finalement",
-          "text": "组织 DELF B2 议论文段落先搭好主干顺序：开篇引入用 {k:Tout d'abord} / {k:Premièrement} / {k:Pour commencer}，推进用 {k:Ensuite} / {k:Puis}（puis 与 ensuite 语义重复，避免叠写成 puis ensuite），末项列举用 {k:Enfin}。分两点对称展开用固定双边呼应 {k:d'une part} … {k:d'autre part}；同向递进强化用 {k:non seulement} … {k:mais} … {k:aussi} / {k:mais encore}（置句首不省 non）。注意区分 {k:enfin}（列举最后一项或「终于」）与 {k:finalement}（强调经过波折、谈判或权衡之后的最终结果）。",
+          "text": "组织 DELF B2 议论文段落先搭好主干顺序：开篇引入用 {k:Tout d'abord} / {k:Premièrement} / {k:Pour commencer}，推进用 {k:Ensuite} / {k:Puis}（puis 与 ensuite 语义重复，避免叠写成 puis ensuite），列举末项常用 {k:Enfin}（{k:Finalement} 也能收束列举）。分两点对称展开用固定双边呼应 {k:d'une part} … {k:d'autre part}；同向递进强化用 {k:non seulement} … {k:mais} … {k:aussi} / {k:mais encore}（置句首不省 non）。注意辨析 {k:enfin} 与 {k:finalement}：列举末项常用 enfin，finalement 也能收束列举；此外 {k:enfin} 可表期盼后的「终于」，而 {k:finalement} 还常强调经过波折或改变原计划后的最终结果。",
           "formula": [
-            "排序：{k:Tout d'abord} → {k:Ensuite} / {k:Puis}（不叠用）→ {k:Enfin}",
+            "排序：{k:Tout d'abord} → {k:Ensuite} / {k:Puis}（不叠用）→ {k:Enfin} / {k:Finalement}",
             "双边：{k:d'une part} … {k:d'autre part} · 递进：{k:non seulement} … {k:mais} … {k:aussi}"
           ],
           "ex": [
@@ -9311,12 +9316,12 @@
             [
               "Après trois heures de débat, les élus ont {k:finalement} adopté le texte.",
               "经过三小时辩论，议员们最终通过了文本。",
-              "finalement 强调权衡波折后的最终结果"
+              "finalement 强调经过波折或权衡后的最终结果"
             ],
             [
               "Ce plan a trois étapes : d'abord l'audit, {k:puis} la formation, {k:enfin} le bilan.",
               "这项计划分三步：首先审计，然后培训，最后总结。",
-              "enfin 引出列举末项，并示范单用 puis"
+              "enfin 常用作列举末项（该位亦可用 finalement），并示范单用 puis"
             ],
             [
               "Nous présenterons d'abord les chiffres clés, {k:ensuite} nous détaillerons les solutions.",
@@ -10111,7 +10116,7 @@
           "g": "conn-consequence"
         },
         {
-          "match": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier.",
+          "match": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier ; la mairie a toutefois ouvert une déviation de sorte que les habitants puissent circuler.",
           "g": "conn-consequence"
         },
         {
@@ -10199,7 +10204,7 @@
           "g": "conn-or-reasoning"
         },
         {
-          "match": "L'entreprise promettait des livraisons en vingt-quatre heures ; ou, la plupart des colis arrivent après une semaine.",
+          "match": "Dans ce tournoi, on tire à pile or face pour désigner l'équipe qui commence.",
           "g": "conn-or-reasoning"
         },
         {
@@ -10231,7 +10236,7 @@
           "g": "conn-en-effet-en-fait"
         },
         {
-          "match": "Nous pensions qu'il habitait encore à Nantes ; en effet, il s'est installé à Bordeaux dès 2022.",
+          "match": "Nous pensions qu'il habitait encore à Nantes. En réalité, il s'est installé à Bordeaux dès 2022.",
           "g": "conn-en-effet-en-fait"
         },
         {
@@ -10247,19 +10252,19 @@
           "g": "conn-discourse-markers"
         },
         {
-          "match": "Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes.",
+          "match": "La ville a évalué ce nouveau réseau de chauffage pendant un an. Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes.",
           "g": "conn-discourse-markers"
         },
         {
-          "match": "Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger.",
+          "match": "L'université renforce cette année son soutien aux jeunes doctorants. Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger.",
           "g": "conn-discourse-markers"
         },
         {
-          "match": "Après trois heures de négociations et deux suspensions de séance, les syndicats ont finalement accepté le compromis.",
+          "match": "Les organisateurs avaient prévu d'ouvrir le festival en plein air dès vendredi. En raison des rafales de vent, ils ont finalement annulé le concert d'ouverture.",
           "g": "conn-discourse-markers"
         },
         {
-          "match": "Ce rapport comporte trois volets : premièrement, le bilan annuel ; deuxièmement, les risques financiers ; enfin, les priorités pour l'an prochain.",
+          "match": "Ce rapport annuel s'organise en trois volets clairement distincts. Il présente premièrement le bilan financier, deuxièmement les risques opérationnels, et enfin les priorités pour l'an prochain.",
           "g": "conn-discourse-markers"
         },
         {
@@ -10267,7 +10272,7 @@
           "g": "conn-discourse-markers"
         },
         {
-          "match": "Nous présenterons d'abord les chiffres clés, puis ensuite nous détaillerons les solutions proposées.",
+          "match": "Nous présenterons d'abord les chiffres clés de l'année écoulée. Ensuite, nous détaillerons les solutions proposées. Enfin, nous ouvrirons un temps d'échange avec la salle.",
           "g": "conn-discourse-markers"
         },
         {
@@ -10291,7 +10296,7 @@
           "g": "conn-discourse-addition"
         },
         {
-          "match": "Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime.",
+          "match": "La protection des côtes atlantiques mobilise aujourd'hui de nombreux acteurs locaux. Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime.",
           "g": "conn-discourse-addition"
         },
         {
@@ -10311,15 +10316,15 @@
           "g": "conn-discourse-reformulate"
         },
         {
-          "match": "Les transports ferroviaires progressent vite ; quant aux lignes de bus rurales, elles attendent encore des financements.",
+          "match": "Les transports ferroviaires progressent vite depuis cinq ans. Quant aux lignes de bus rurales, elles attendent encore des financements.",
           "g": "conn-discourse-reformulate"
         },
         {
-          "match": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « En conclusion, une action coordonnée reste indispensable pour relever ce défi. »",
+          "match": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « Les analyses précédentes montrent l'ampleur des enjeux climatiques. En conclusion, une action coordonnée reste indispensable pour relever ce défi. »",
           "g": "conn-discourse-reformulate"
         },
         {
-          "match": "Dans la synthèse finale d'un rapport, on préfère écrire : « En somme, l'expérimentation a atteint ses principaux objectifs. »",
+          "match": "Dans la synthèse finale d'un rapport, on préfère écrire : « Les délais ont été respectés et les coûts sont restés maîtrisés. En somme, l'expérimentation a atteint ses principaux objectifs. »",
           "g": "conn-discourse-reformulate"
         },
         {
@@ -10327,7 +10332,7 @@
           "g": "conn-discourse-reformulate"
         },
         {
-          "match": "Quand au calendrier des travaux, la mairie publiera une note précise la semaine prochaine.",
+          "match": "Les autres membres ont déjà voté ; quand à moi, je préfère relire le rapport complet avant de décider.",
           "g": "conn-discourse-reformulate"
         },
         {

@@ -90,5 +90,45 @@
     "cue": "改写开头",
     "starts": "Quant au",
     "source": "data/grammar/coverage/connecteurs.json#conn-disc-quant-a-err"
+  },
+  "opposition-concession:1rua6ef": {
+    "cue": "用 que … ou que … 改写前半句并置于句首（无条件让步）",
+    "starts": "Qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-que-ou-que-must"
+  },
+  "opposition-concession:wasjhp": {
+    "cue": "用 quel que soit 改写前半句并置于句首（注意与 la difficulté 配合）",
+    "starts": "Quelle que soit",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-quel-que-agreement"
+  },
+  "opposition-concession:kb5df4": {
+    "cue": "用 bien que 合并为一句，让步从句置于句首",
+    "starts": "Bien qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-bien-que-subj"
+  },
+  "connecteurs:1vi1t4a": {
+    "cue": "用 pour que 合并成一句话，目的从句置于句末（主句 La médiathèque élargit… 在前，从句其余词序不变）",
+    "starts": "La médiathèque élargit",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:qqd6e9": {
+    "cue": "用 malgré + 名词短语（le loyer élevé）改写让步部分并置于句首",
+    "starts": "Malgré",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-prep-choice"
+  },
+  "connecteurs:j4bycr": {
+    "cue": "去掉 très，用 si … que 合并成一句话（其余词序不变）",
+    "starts": "Ce médicament est si efficace que les symptômes",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-degree-err"
+  },
+  "connecteurs:nuzb8w": {
+    "cue": "单音节目的介词 + payer（同主语）",
+    "starts": "pour",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:bwwmns": {
+    "cue": "规范书面语两词让步连词（表「尽管」，以 B 开头，后接 soit）",
+    "starts": "Bien",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-clause-mood"
   }
 }
