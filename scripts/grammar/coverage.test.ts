@@ -6838,6 +6838,55 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   assert.equal(gradeWritten(d12f, "pas seulement des").result, "right");
   assert.equal(gradeWritten(d12f, "pas uniquement des").result, "right");
 
+  // R8/R10: use independent learner answers, including punctuation combined with word order.
+  const gaps6a: string[] = [];
+  for (const [pt, id, answers] of [
+    [nnPt, "negation-nuances:1umoct6", [
+      "L'entreprise ne verse pas de prime, ni d'indemnité de transport.",
+      "L’entreprise ne verse pas d’indemnité de transport, ni de prime.",
+    ]],
+    [nnPt, "negation-nuances:z4pc6c", [
+      "Nous n'allons nulle part ce weekend.",
+      "Nous n’allons nulle part, ce weekend.",
+      "Nous n'allons nulle part, ce week-end.",
+    ]],
+    [nnPt, "negation-nuances:1adzedv", ["pas de gare, ni de bureau de poste"]],
+    [nnPt, "negation-nuances:gew641", ["pas de repas, ni de boisson"]],
+    [restPt, "restriction:193fzxj", ["pas de son projet, ni de ses résultats"]],
+    [restPt, "restriction:3arxre", ["ouvre exclusivement", "ouvre simplement"]],
+    [restPt, "restriction:12f24ee", ["pas exclusivement des", "pas simplement des"]],
+    [nnPt, "negation-nuances:70ivll", ["pas exclusivement", "pas simplement"]],
+  ] as const) {
+    const d = writtenDrillById(pt, id);
+    for (const answer of answers) {
+      if (gradeWritten(d, answer).result !== "right") gaps6a.push(`${id} should accept ${answer}`);
+    }
+  }
+  // A correct French sentence can answer a different question. Check the visible constraint too.
+  for (const [pt, id, cue, correct, excluded] of [
+    [restPt, "restriction:3arxre", "只在周末", "n'ouvre que", ["n'ouvre pas seulement", "n'ouvre pas uniquement"]],
+    [negPt, "negation:f8ffvy", "否定变位动词 veux", "ne veux pas le", ["veux ne pas le"]],
+    [nnPt, "negation-nuances:kqk4yu", "不带时间变化", "ne sais pas", ["ne sais plus", "ne sais jamais"]],
+    [restPt, "restriction:1x1nidn", "保留 as", "n'as qu'à", ["n'auras qu'à", "n'aurais qu'à"]],
+    [restPt, "restriction:t7hlci", "保留原时态", "ne connaissent", ["ne connaissaient", "ne connaissent plus"]],
+    [nnPt, "negation-nuances:m2b7ty", "只补", "on n'a pas", ["on n'avait pas", "on n'a jamais"]],
+    [nnPt, "negation-nuances:pp0gxi", "只删一个词", "sans rien", ["sans"]],
+    [nnPt, "negation-nuances:1gczmig", "不再", "Elle ne travaille plus dans cette agence.", ["Elle ne travaille pas encore dans cette agence."]],
+    [nnPt, "negation-nuances:1a3cqe9", "两词", "ne rien", ["ne rien du tout"]],
+    [nnPt, "negation-nuances:ibeqni", "不用情态动词", "ne finisse pas", ["ne puisse pas finir"]],
+    [negPt, "negation:1o8aqu9", "保留宾语", "Non, je ne l'ai pas encore lu.", ["Non, je n'ai pas encore lu."]],
+  ] as const) {
+    const d = writtenDrillById(pt, id);
+    if (!d.h?.includes(cue) || !instr[id]?.cue.includes(cue) || !d.h.includes(instr[id].cue)) {
+      gaps6a.push(`${id} missing visible and registered constraint: ${cue}`);
+    }
+    assert.equal(gradeWritten(d, correct).result, "right", id);
+    for (const answer of excluded) assert.equal(gradeWritten(d, answer).result, "wrong", `${id}: ${answer}`);
+  }
+  assert.deepEqual(gaps6a, []);
+  assert.match(writtenDrillById(negPt, "negation:f8ffvy").y ?? "", /veux ne pas le/u);
+  assert.doesNotMatch(writtenDrillById(nnPt, "negation-nuances:kqk4yu").h ?? "", /\bpas\b/iu);
+
   // R11: every form listed in claims has both example and drill; mis-cited error drills fixed
   hasExAndDrill(covNeg, "neg-inf-preposed-core", /\bne jamais\b/i, "ne jamais");
   hasExAndDrill(covNeg, "neg-inf-preposed-core", /\bne plus\b/i, "ne plus");

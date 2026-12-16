@@ -210,6 +210,7 @@
         "k": "f",
         "s": "Hier après-midi, nous ne sommes allés {à nulle part} à cause de l'orage.",
         "r": ["nulle part"],
+        "h": "如有多余成分只删一词，保留「哪儿也没去」之意。",
         "z": "昨天下午因为暴风雨，我们哪儿也没去。",
         "y": "nulle part 本身作地点副词使用，前面不加介词 à → nulle part",
         "g": "neg-personne-aucun-pos"
@@ -249,7 +250,7 @@
         "k": "f",
         "s": "La salle est complètement vide : {personne n'est pas venu} à la conférence.",
         "r": ["personne n'est venu"],
-        "h": "按规范书面语检查，有错则改",
+        "h": "按规范书面语检查，如有多余成分只删一词，表示无人到场。",
         "z": "大厅里空无一人：没人来参加讲座。",
         "y": "前文 La salle est complètement vide 表明无人到场，按规范书面语 personne 作主语保留 n' 且不再加 pas → personne n'est venu",
         "g": "neg-subject-neg"
@@ -268,7 +269,7 @@
       {
         "k": "x",
         "q": "Tu as déjà lu cet article ? (Non, ...)",
-        "h": "按规范书面语，以 Non, je 开头作否定回答，表示「还没有读」（预计之后会读）",
+        "h": "按规范书面语，以 Non, je 开头，沿用问句时态和动词，保留宾语（原词组或代词），在助动词与分词之间用两词表达「还没读」。",
         "a": [
           "Non, je n'ai pas encore lu cet article.",
           "Non, je ne l'ai pas encore lu.",
@@ -291,9 +292,9 @@
         "k": "f",
         "s": "Ce document est confidentiel : je {ne veux le pas} montrer au public.",
         "r": ["ne veux pas le"],
-        "h": "按规范书面语检查，有错则改",
+        "h": "按规范书面语检查，否定变位动词 veux，只调整词序。",
         "z": "这份文件是机密的：我不想把它展示给公众。",
-        "y": "半助动词加不定式结构中，按规范书面语保留 ne，ne … pas 夹住变位半助动词 veux，宾语代词 le 紧贴不定式 montrer 前 → ne veux pas le",
+        "y": "ne veux pas le montrer 表示「不想展示」，否定的是 veux，宾语代词 le 紧贴 montrer。veux ne pas le montrer 也合语法，但否定的是 montrer，表示「有意不展示」。",
         "g": "neg-pronoun-order"
       },
       {
@@ -665,6 +666,7 @@
         "k": "f",
         "s": "Le directeur est parti {sans ne rien} expliquer aux journalistes.",
         "r": ["sans rien"],
+        "h": "如有多余成分，只删一个词，保留「什么也没解释」之意。",
         "z": "主任什么也没向记者解释就走了。",
         "y": "介词 sans 本身已含否定意义，后面直接接 rien + 不定式，不加 ne → sans rien",
         "g": "nn-sans-neg"
@@ -843,9 +845,9 @@
         "k": "f",
         "s": "Désolé, je {ne sais} cette adresse par cœur.",
         "r": ["ne sais pas"],
-        "h": "按规范书面语检查，有错则改",
+        "h": "按规范书面语检查，保留 sais，表达不带时间变化的单纯否定，用现代中性语体，只补一词。",
         "z": "抱歉，我记不住这个地址。",
-        "y": "savoir 后接具体名词宾语 cette adresse 时，规范书面语须保留 ne 并补全 pas（不能省 pas）→ ne sais pas",
+        "y": "savoir 后接具体名词宾语 cette adresse，这里用 ne sais pas 表示「不知道」。ne sais plus 是「不再记得」，含有先前知道的意思。",
         "g": "nn-ne-alone"
       },
       {
@@ -873,10 +875,10 @@
       {
         "k": "t",
         "s": "Ce métier ne demande [pas que] de la rigueur : il exige aussi de l'imagination.",
-        "a": ["pas seulement", "pas uniquement"],
+        "a": ["pas seulement", "pas uniquement", "pas exclusivement", "pas simplement"],
         "h": "不只（两词，与后文 aussi 呼应）",
         "z": "这份职业不只要求严谨，还需要想象力。",
-        "y": "ne … pas que 表「不只」，且后接部分冠词 de la 保持不变 → pas que（pas seulement / pas uniquement 亦成立）",
+        "y": "后面的 aussi 表明要求不止一项。pas que、pas seulement、pas uniquement、pas exclusivement 和 pas simplement 都可以表达「不只」，后面保留 de la。",
         "g": "nn-pas-que"
       },
       {
@@ -1114,10 +1116,10 @@
       {
         "k": "f",
         "s": "Cette boutique {n'ouvre seulement} le week-end.",
-        "r": ["n'ouvre que", "ouvre seulement", "ouvre uniquement"],
-        "h": "按规范书面语检查，有错则改",
+        "r": ["n'ouvre que", "ouvre seulement", "ouvre uniquement", "ouvre exclusivement", "ouvre simplement"],
+        "h": "按规范书面语检查，保留 ouvre 和「只在周末营业」之意，用 ouvrir 搭配限制结构或一个后置副词。",
         "z": "这家小店只在周末营业。",
-        "y": "按规范书面语，简单限定中 ne … que 与 seulement 不能混用：要么写 n'ouvre que，要么去掉 n' 改用 ouvre seulement / ouvre uniquement",
+        "y": "这里只在周末营业。可用 n'ouvre que，也可去掉 n'，用 ouvre seulement / uniquement / exclusivement / simplement。n'ouvre pas seulement 则表示「不只在周末营业」。",
         "g": "rest-ne-que-pos"
       },
       {
@@ -1216,9 +1218,9 @@
       {
         "k": "f",
         "s": "Ce stagiaire ne parle {ni son projet ni ses résultats} pendant la réunion.",
-        "r": ["ni de son projet ni de ses résultats", "ni de son projet, ni de ses résultats", "pas de son projet ni de ses résultats"],
+        "r": ["ni de son projet ni de ses résultats", "ni de son projet, ni de ses résultats", "pas de son projet ni de ses résultats", "pas de son projet, ni de ses résultats"],
         "z": "这位实习生在会上既不谈他的项目，也不谈他的成果。",
-        "y": "动词 parler 支配介词 de（parler de qqch），在 ni … ni 后须保留动词介词 de（第二个 ni 前可加逗号）→ ni de son projet ni de ses résultats",
+        "y": "parler de 表示「谈到」。两项各带介词 de，写 ni de son projet ni de ses résultats 或 pas de son projet ni de ses résultats。重复 ni 时第二个 ni 前可加逗号；单个 ni 前通常不加逗号，强调第二项时可加。",
         "g": "rest-ni-ni-article"
       },
       {
@@ -1297,7 +1299,7 @@
         "k": "f",
         "s": "Si tu as besoin d'aide, tu {n'as que} téléphoner au secrétariat.",
         "r": ["n'as qu'à"],
-        "h": "按规范书面语检查，有错则改",
+        "h": "按规范书面语检查，保留 as，用 avoir 的固定结构表示「只需打电话」。",
         "z": "如果你需要帮助，只需要给秘书处打个电话就行。",
         "y": "按规范书面语，固定结构「只需要做某事」须保留 n' 并带介词 à → n'avoir qu'à + 不定式（n'as qu'à）",
         "g": "rest-ne-faire-que"
@@ -1378,9 +1380,10 @@
       {
         "k": "f",
         "s": "Dans ce restaurant, on ne sert {pas que de} salades : il y a aussi des plats chauds.",
-        "r": ["pas que des", "pas seulement des", "pas uniquement des"],
+        "r": ["pas que des", "pas seulement des", "pas uniquement des", "pas exclusivement des", "pas simplement des"],
+        "h": "表示「不只」，用两词，后接泛指复数的不定冠词。",
         "z": "这家餐厅不只供应沙拉：还有热菜。",
-        "y": "ne … pas que 表示「不只」，不是数量归零否定，不定冠词复数 des 保持不变 → pas que des（pas seulement des / pas uniquement des 亦成立）",
+        "y": "这里否定的是「只供应沙拉」，不定冠词 des 保留。可写 pas que des，也可把 que 换成 seulement、uniquement、exclusivement 或 simplement。",
         "g": "rest-sans-ni-and-combos"
       },
       {
