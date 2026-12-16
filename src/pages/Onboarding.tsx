@@ -3,8 +3,8 @@ import { useState } from "react";
 import { useAtlas } from "../atlas/context";
 import { PLACEMENT_ESTIMATE, SECTION_META, type PlacementResult } from "../lib/placement";
 import { addMonthsDate, daysUntilExam } from "../lib/study-plan";
-import { runJourney } from "../ui/journey";
-import { journeyGuard, MAX_DAILY_NEW, store, type Settings } from "../store/store";
+import { runJourney, useLearningDay } from "../ui/journey";
+import { journeyGuard, MAX_DAILY_NEW, store, useStoreShallow, type Settings } from "../store/store";
 import { CountPicker } from "../ui/CountPicker";
 import { PlacementTest } from "../ui/PlacementTest";
 
@@ -47,7 +47,8 @@ export function Onboarding() {
   const daysLeft = exam ? daysUntilExam(examDate || null) : null;
   const underSixMonths = daysLeft !== null && daysLeft < 183;
 
-  const guard = journeyGuard();
+  useLearningDay();
+  const guard = useStoreShallow(journeyGuard);
   const finish = () => void runJourney(guard, "defaults", () => {
     if (placement) store.progress((p) => ({ ...p, placement }));
     store.settings({

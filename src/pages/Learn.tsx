@@ -19,7 +19,8 @@ import { runJourney, startDaily, usePlanEditor } from "../ui/journey";
 import { openSheetCount } from "../ui/Sheet";
 import { answer, advance, buildSession, needsFamilies, canRegradePending, canUndoStep, getPendingPrevCard, gradeFor, introduce, isTyped, matchPair, regradePending, sessionStats, undoLastStep, type IntroVerdict } from "../store/session";
 import { formatInterval, preview, Rating, type Grade } from "../store/srs";
-import { journeyGuard, store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
+import { journeyGuard, store, useStore, useStoreShallow, type ActiveSession, type QuizKind, type Step } from "../store/store";
+import { matchesJourney, type JourneyGuard } from "../store/journey";
 import { EntryView, Highlight, VoicePick } from "../ui/EntryView";
 import { Illustration, plateArticle } from "../ui/Illustration";
 import { Galaxy } from "../galaxy/Galaxy";
@@ -47,12 +48,19 @@ function Adjust({ session }: { session?: ActiveSession }) {
 
 function useStepAction() {
   const guard = journeyGuard();
+  const submitted = useRef<JourneyGuard | null>(null);
   const editing = useContext(Editing);
   return (reduce: () => void, success?: () => void) => {
     if (editing || openSheetCount()) return;
+    // Two clicks can arrive before Web Locks grants even the first request.
+    // Only coalesce this component's own submission for the same phase.
+    if (submitted.current && matchesJourney(submitted.current, guard, "step")) return;
+    submitted.current = guard;
     void runJourney(guard, "step", () => {
       if (!openSheetCount()) reduce();
-    }, success);
+    }, success).then(accepted => {
+      if (!accepted && submitted.current === guard) submitted.current = null;
+    });
   };
 }
 
@@ -1034,7 +1042,7 @@ function Summary({ session, stopped }: { session: ActiveSession; stopped: boolea
   const editing = useContext(Editing);
   const stats = sessionStats(session);
   const oversized = useStore(s => legacyCompletion(s.progress, s.settings)?.tooLarge);
-  const guard = journeyGuard();
+  const guard = useStoreShallow(journeyGuard);
   const words = Object.keys(session.graded).map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
   const minutes = Math.max(1, Math.round((session.seconds ?? ((session.finished ?? Date.now()) - session.started) / 1000) / 60));

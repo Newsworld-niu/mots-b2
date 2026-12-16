@@ -932,3 +932,252 @@ test("a delayed bookmark flush preserves a new deck underpinning the committed p
   assert.deepEqual(p.bookmarks, ["chien"]);
   assert.deepEqual(p.today?.newScope.studyDecks, [deck.id]);
 });
+
+async function partialDeckPlan(ds: string) {
+  const { storage, key, start, plan } = openJourneyStore(ds);
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  const old = { mirror: storage.getItem(key)!, journal: storage.getItem(JOURNAL)! };
+  const deck = { id: "d-dialogues", name: "Dialogues", created: 1, words: ["chat"] };
+  store.progress(p => ({ ...p, decks: [deck], hidden: ["jour"], suspendedLeeches: ["nuit"] }));
+  flush();
+  const mirror = storage.getItem(key)!;
+  assert.equal(JSON.parse(mirror).journey.revision, JSON.parse(old.mirror).journey.revision);
+  const set = storage.setItem;
+  storage.setItem = (k, v) => {
+    if (k === key) throw new Error("mirror denied");
+    set(k, v);
+  };
+  const today = { ...plan, newScope: { ...plan.newScope, studyDecks: [deck.id] } };
+  assert.equal(await commitJourney(journeyGuard(), "adjust", () => store.progress(p => ({
+    ...p, today, session: { ...p.session!, source: "daily", id: "dialogues" },
+  }))), "partial");
+  storage.setItem = set;
+  assert.equal(storage.getItem(key), mirror);
+  return { storage, key, old, mirror, journal: storage.getItem(JOURNAL)! };
+}
+
+function checkDeckPlan() {
+  const p = store.get().progress;
+  assert.equal(p.session?.id, "dialogues");
+  assert.deepEqual(p.decks?.find(d => d.id === "d-dialogues")?.words, ["chat"]);
+  assert.equal(p.journey?.revision, 2);
+  assert.ok(p.hidden?.includes("jour"));
+  assert.ok(p.suspendedLeeches?.includes("nuit"));
+}
+
+test("same-revision membership survives an older tab flushing after a partial plan commit", async () => {
+  const ds = "partial-members-flush";
+  const { storage, key, old, mirror, journal } = await partialDeckPlan(ds);
+  storage.setItem(key, old.mirror);
+  storage.setItem(JOURNAL, old.journal);
+  store.useDataset(ds);
+  store.progress(p => ({ ...p, bookmarks: ["chien"], hidden: ["lundi"], suspendedLeeches: ["mardi"] }));
+  storage.setItem(key, mirror);
+  storage.setItem(JOURNAL, journal);
+  flush();
+  store.useDataset(ds);
+  checkDeckPlan();
+  assert.deepEqual(store.get().progress.bookmarks, ["chien"]);
+  assert.ok(store.get().progress.hidden?.includes("lundi"));
+  assert.ok(store.get().progress.suspendedLeeches?.includes("mardi"));
+});
+
+test("a delayed same-revision membership event cannot prune the journal's partial commit", async () => {
+  const { key, old } = await partialDeckPlan("partial-members-event");
+  handleStorageEvent({ key, newValue: old.mirror });
+  checkDeckPlan();
+});
+
+test("same-revision deck deletion and unbookmark win over an unrelated unsaved edit in either order", async () => {
+  for (const remote of [true, false]) {
+    const ds = "members-delete-" + remote;
+    const { storage, key, start } = openJourneyStore(ds);
+    assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+    const deck = { id: "d-dialogues", name: "Dialogues", created: 1, words: ["chat"] };
+    store.progress(p => ({ ...p, decks: [deck], bookmarks: ["chat"], hidden: ["jour"], suspendedLeeches: ["nuit"] }));
+    flush();
+    const remove = { decks: [], bookmarks: [], hidden: [], suspendedLeeches: [] };
+    const add = { bookmarks: ["chat", "chien"] };
+    const disk = JSON.parse(storage.getItem(key)!);
+    store.progress(p => ({ ...p, ...remote ? add : remove }));
+    const other = JSON.stringify({ ...disk, ...remote ? remove : add });
+    storage.setItem(key, other);
+    if (!remote) handleStorageEvent({ key, newValue: other });
+    flush();
+    store.useDataset(ds);
+    const p = store.get().progress;
+    assert.deepEqual(p.bookmarks, ["chien"]);
+    assert.ok(!p.decks?.some(d => d.id === deck.id));
+    assert.ok(!p.hidden?.length);
+    assert.ok(!p.suspendedLeeches?.length);
+  }
+});
+
+import { review, Rating } from "./srs";
+import type { Progress, WordDay } from "./types";
+
+function yearOfScores(ds: string) {
+  const p: Progress = { ...emptyProgress(ds), vocab: {} };
+  for (let d = 365; d >= 0; d--) {
+    const date = new Date();
+    date.setDate(date.getDate() - d);
+    const day = dayKey(date);
+    const row: WordDay = { words: {}, unidentified: 0, changes: {} };
+    p.vocab![day] = row;
+    p.days[day] = { n: 10, r: 100, c: 100, t: 400 };
+    for (let j = 0; j < 100; j++) {
+      const id = "mot-" + ((365 - d) * 10 + j);
+      const at = date.getTime() + j;
+      const n = Number(j >= 90);
+      row.words[id] = n ? "new" : "review";
+      row.changes![id] = { at, attempt: at, contribution: { n, r: 1, c: 1, t: 4 } };
+      p.cards[id] = review(p.cards[id], Rating.Good, at);
+    }
+  }
+  return p;
+}
+
+test("a year's daily scores shrink on load, import and sync and leave quota to start, grade and adjust", async () => {
+  const ds = "year-of-words";
+  const { storage, key, start, plan } = openJourneyStore(ds);
+  const history = yearOfScores(ds);
+  storage.setItem(key, JSON.stringify(history));
+  store.useDataset(ds);
+  const check = (p: Progress) => {
+    assert.ok(JSON.stringify(p.vocab).length < 50000);
+    assert.equal(Object.keys(p.days).length, 366);
+    assert.equal(Object.keys(p.vocab![dayKey()].words).length, 100);
+  };
+  check(store.get().progress);
+  assert.ok(storage.getItem(key)!.length < 1000000);
+  const full = JSON.stringify({ ...JSON.parse(exportBackup()), progress: history });
+  const synced = mergeBackups(exportBackup(), full);
+  assert.ok(synced.ok);
+  check(JSON.parse(synced.json).progress);
+  assert.ok((await importBackupAsync(full)).ok);
+  check(store.get().progress);
+  const set = storage.setItem;
+  storage.setItem = (k, v) => {
+    const other = k === JOURNAL ? key : JOURNAL;
+    if (v.length + (storage.getItem(other)?.length ?? 0) > 5 * 1024 * 1024) throw new Error("quota");
+    set(k, v);
+  };
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  assert.equal(await commitJourney(journeyGuard(), "step", () => introduce("chat", "mastered", 4)), "ok");
+  assert.equal(await commitJourney(journeyGuard(), "adjust", () =>
+    store.progress(p => ({ ...p, today: { ...plan, dailyNew: 30 }, session: null }))), "ok");
+  assert.ok(storage.getItem(JOURNAL)!.length < 50000);
+  assert.ok(storage.getItem(key)!.length < 1000000);
+  store.useDataset(ds);
+  assert.equal(store.get().progress.days[dayKey()].r, 101);
+  assert.equal(store.get().progress.cards.chat.reps, 1);
+  assert.equal(store.get().progress.today?.dailyNew, 30);
+});
+
+test("aged undo survives a stale backup and a legacy card in both merge orders without double subtraction", async t => {
+  const ds = "aged-undo";
+  const { start } = openJourneyStore(ds);
+  const now = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: now - 365 * 86400000 });
+  const day = dayKey();
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  assert.equal(await commitJourney(journeyGuard(), "step", () => introduce("chat", "mastered", 4)), "ok");
+  const stale = JSON.parse(exportBackup());
+  stale.progress.days[day] = { n: 1, r: 2, c: 2, t: 11 };
+  assert.equal(await commitJourney(journeyGuard(), "step", undoLastStep), "ok");
+  t.mock.timers.setTime(now);
+  store.useDataset(ds);
+  const corrected = exportBackup();
+  for (const old of [JSON.stringify(stale), JSON.stringify({ ...stale, progress: { ...stale.progress, vocab: undefined } })]) {
+    const merge = (a: string, b: string) => {
+      const result = mergeBackups(a, b);
+      assert.ok(result.ok);
+      const p = JSON.parse(result.json).progress;
+      assert.equal(p.cards.chat, undefined);
+      assert.deepEqual(p.days[day], { n: 0, r: 1, c: 1, t: 7 });
+      assert.ok(!p.vocab?.[day]?.words.chat);
+      return result.json;
+    };
+    const once = merge(corrected, old);
+    for (const again of [merge(old, corrected), merge(once, old), merge(old, once), merge(once, once)]) {
+      assert.deepEqual(JSON.parse(again).progress, JSON.parse(once).progress);
+    }
+  }
+});
+
+test("only unmirrored heads survive dataset switches and their pending scores remain recoverable", async () => {
+  const ds = "pending-dataset";
+  const { storage, key, start } = openJourneyStore(ds);
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  const set = storage.setItem;
+  storage.setItem = (k, v) => {
+    if (k === key) throw new Error("mirror denied");
+    set(k, v);
+  };
+  assert.equal(await commitJourney(journeyGuard(), "step", () => introduce("chat", "mastered", 4)), "partial");
+  for (let i = 0; i < 12; i++) {
+    store.useDataset("other-" + i);
+    assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  }
+  assert.ok(Object.keys(JSON.parse(storage.getItem(JOURNAL)!).heads).length <= 2);
+  storage.setItem = set;
+  store.useDataset(ds);
+  assert.equal(store.get().progress.cards.chat.reps, 1);
+  assert.equal(store.get().progress.days[dayKey()].r, 1);
+});
+
+test("an unmirrored grade remains recoverable after the fact window rolls over and another commit fails to mirror", async t => {
+  const ds = "partial-rollover";
+  const { storage, key, start, plan } = openJourneyStore(ds);
+  const now = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: now - 10 * 86400000 });
+  const day = dayKey();
+  assert.equal(await commitJourney(journeyGuard(), "start", start), "ok");
+  const set = storage.setItem;
+  storage.setItem = (k, v) => {
+    if (k === key) throw new Error("mirror denied");
+    set(k, v);
+  };
+  assert.equal(await commitJourney(journeyGuard(), "step", () => introduce("chat", "mastered", 4)), "partial");
+  t.mock.timers.setTime(now);
+  store.useDataset(ds);
+  assert.equal(await commitJourney(journeyGuard(), "adjust", () =>
+    store.progress(p => ({ ...p, today: { ...plan, day: dayKey(), dailyNew: 8 }, session: null }))), "partial");
+  storage.setItem = set;
+  store.useDataset(ds);
+  const p = store.get().progress;
+  assert.equal(p.cards.chat.reps, 1);
+  assert.equal(p.days[day].r, 1);
+  assert.equal(p.today?.dailyNew, 8);
+  assert.equal(p.vocab?.[day], undefined);
+});
+
+test("unbookmark immediately after a rebased flush is a real deletion even before storage events arrive", async () => {
+  const ds = "partial-members-unbookmark";
+  const { storage, key, old, mirror, journal } = await partialDeckPlan(ds);
+  storage.setItem(key, old.mirror);
+  storage.setItem(JOURNAL, old.journal);
+  store.useDataset(ds);
+  store.progress(p => ({ ...p, bookmarks: ["chien"] }));
+  storage.setItem(key, mirror);
+  storage.setItem(JOURNAL, journal);
+  flush();
+  assert.deepEqual(JSON.parse(storage.getItem(key)!).bookmarks, ["chien"]);
+  store.progress(p => ({ ...p, bookmarks: [] }));
+  flush();
+  store.useDataset(ds);
+  checkDeckPlan();
+  assert.deepEqual(store.get().progress.bookmarks, []);
+});
+
+test("delayed native membership events before the first journey cannot bring back deleted members", () => {
+  const { storage, key } = openJourneyStore("members-before-first");
+  store.progress(p => ({ ...p, bookmarks: ["chien"], hidden: ["hier"] }));
+  flush();
+  const stale = storage.getItem(key);
+  store.progress(p => ({ ...p, bookmarks: [], hidden: [] }));
+  flush();
+  handleStorageEvent({ key, oldValue: null, newValue: stale });
+  assert.deepEqual(store.get().progress.bookmarks, []);
+  assert.ok(!store.get().progress.hidden?.length);
+});

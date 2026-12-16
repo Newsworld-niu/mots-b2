@@ -1,4 +1,4 @@
-import { resetTestDom } from "../test-dom";
+import { resetTestDom, testWindow } from "../test-dom";
 import assert from "node:assert/strict";
 import { register } from "node:module";
 import { afterEach, beforeEach, test } from "node:test";
@@ -15,7 +15,7 @@ import { stopAudio } from "../lib/audio";
 import { addToCard, createCustomWord } from "../store/decks";
 import { go } from "../lib/router";
 import { undoLastStep } from "../store/session";
-import { flush, resetProgress, store, useStore, type Step } from "../store/store";
+import { commitJourney, flush, journeyGuard, resetProgress, store, useStore, type Step } from "../store/store";
 import { evictingAtlas, testEntry, type EvictingAtlas } from "../test-atlas";
 
 // pages import their stylesheets: load .css as an empty module here (the build handles it for real)
@@ -575,4 +575,99 @@ test("in-journey stop is reversible, zero stays distinct and saving defaults is 
   assert.equal(store.get().settings.dailyReviewCap, 5);
   assert.equal(store.get().settings.dailyNew, 1);
   assert.equal(store.get().progress.session?.newIds.length, 1);
+});
+
+import { Toasts } from "../ui/Toast";
+import { Rating } from "../store/srs";
+
+for (const action of ["完成", "再练 1 个错词"]) {
+  test("summary uses updated defaults for " + action, async () => {
+    Object.assign(globalThis, {
+      screen: testWindow.screen, ResizeObserver: testWindow.ResizeObserver, IntersectionObserver: testWindow.IntersectionObserver,
+      matchMedia: testWindow.matchMedia.bind(testWindow), devicePixelRatio: testWindow.devicePixelRatio,
+    });
+    store.settings({ dailyNew: 10 });
+    startSession([{ id: "site", kind: "meaning" }]);
+    store.progress(p => ({ ...p, session: {
+      ...p.session!, source: "daily", index: 1, finished: Date.now(), graded: { site: Rating.Again },
+    } }));
+    flush();
+    render(<Shell base={fake.atlas} />);
+    await act(async () => {
+      assert.equal(await commitJourney(journeyGuard(), "defaults", () => store.settings({ dailyNew: 20 })), "ok");
+    });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: action })); });
+    const session = store.get().progress.session;
+    if (action === "完成") assert.equal(session, null);
+    else {
+      assert.equal(session?.source, "selection");
+      assert.deepEqual(session.newIds, ["site"]);
+    }
+  });
+}
+
+for (const intro of [true, false]) {
+  test(`two clicks before the lock is released submit one ${intro ? "intro" : "answer"} without a false conflict`, async t => {
+    startSession([...(intro ? [{ id: "site", kind: "intro" as const }] : []),
+      { id: "site", kind: "meaning", options: ["site", "lieu"] }]);
+    flush();
+    render(<><Shell base={fake.atlas} /><Toasts /></>);
+    const button = intro ? await screen.findByText("认识") : await screen.findByText("地方");
+    const previous = new Set(screen.queryAllByText(/日期、计划或当前步骤已变化/));
+    const held: (() => void)[] = [];
+    Object.defineProperty(navigator, "locks", { configurable: true, value: {
+      request: (_: string, run: () => Promise<unknown>) => new Promise(resolve => held.push(() => resolve(run()))),
+    } });
+    t.after(() => Reflect.deleteProperty(navigator, "locks"));
+    fireEvent.click(button);
+    fireEvent.click(button);
+    for (const release of held) await act(async () => release());
+    const { session, days } = store.get().progress;
+    assert.equal(session?.index, Number(intro));
+    if (!intro) assert.equal(session?.steps.filter(step => "retry" in step && step.retry).length, 1);
+    assert.equal(Object.values(days).reduce((n, d) => n + d.r, 0), Number(!intro));
+    assert.ok(screen.queryAllByText(/日期、计划或当前步骤已变化/).every(item => previous.has(item)));
+  });
+}
+
+test("a different tab advancing before submit still reports the stale step", async () => {
+  startSession([{ id: "site", kind: "meaning", options: ["site", "lieu"] }]);
+  flush();
+  render(<><Shell base={fake.atlas} /><Toasts /></>);
+  const button = await screen.findByText("网站");
+  const previous = document.querySelector(".toast:last-child");
+  const key = "word-atlas:v2:francais-b2-lexicon";
+  const other = JSON.parse(localStorage.getItem(key)!);
+  other.journey = { generation: 5, revision: 7 };
+  other.session.id = "other-tab";
+  localStorage.setItem(key, JSON.stringify(other));
+  await act(async () => { fireEvent.click(button); });
+  assert.equal(store.get().progress.session?.id, "other-tab");
+  assert.deepEqual(store.get().progress.cards, {});
+  const latest = document.querySelector(".toast:last-child");
+  assert.notEqual(latest, previous);
+  assert.match(latest?.textContent ?? "", /日期、计划或当前步骤已变化/);
+});
+
+test("summary rejects a late daily serial once and accepts the next deliberate click", async () => {
+  Object.assign(globalThis, {
+    screen: testWindow.screen, ResizeObserver: testWindow.ResizeObserver, IntersectionObserver: testWindow.IntersectionObserver,
+    matchMedia: testWindow.matchMedia.bind(testWindow), devicePixelRatio: testWindow.devicePixelRatio,
+  });
+  startSession([{ id: "site", kind: "meaning" }]);
+  store.progress(p => ({ ...p, session: {
+    ...p.session!, source: "daily", index: 1, finished: Date.now(), graded: { site: Rating.Again },
+  } }));
+  flush();
+  render(<><Shell base={fake.atlas} /><Toasts /></>);
+  const previous = document.querySelector(".toast:last-child");
+  const clickDone = () => act(async () => { fireEvent.click(screen.getByRole("button", { name: "完成" })); });
+  localStorage.setItem("word-atlas:journeys", JSON.stringify({ heads: {}, serial: 9 }));
+  await clickDone();
+  assert.equal(store.get().progress.session?.id, "s-test");
+  const latest = document.querySelector(".toast:last-child");
+  assert.notEqual(latest, previous);
+  assert.match(latest?.textContent ?? "", /日期、计划或当前步骤已变化/);
+  await clickDone();
+  assert.equal(store.get().progress.session, null);
 });

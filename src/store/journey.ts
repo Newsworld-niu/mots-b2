@@ -1,6 +1,7 @@
 import { canonicalJson } from "./custom-merge";
+import { compactVocab } from "./daily";
 import { isObj, sanitizeProgress, sanitizeSettings } from "./sanitize";
-import { dayKey, syncFavorites, type Progress, type Settings, type State } from "./types";
+import { dayKey, progressKey, syncFavorites, WORD_ID, type Progress, type Settings, type State } from "./types";
 
 // Store the chosen defaults, including missing dimensions that still inherit
 // the old shared range. An effective plan has already resolved these choices.
@@ -92,7 +93,7 @@ export function rebaseMembership(base: Progress | undefined, local: Progress, di
     bookmarks: merge(base?.bookmarks, local.bookmarks, disk.bookmarks),
   });
   return {
-    decks: members.decks, coreMigrated: members.coreMigrated, bookmarks: members.bookmarks,
+    decks: members.decks?.length ? members.decks : undefined, coreMigrated: members.coreMigrated, bookmarks: members.bookmarks,
     hidden: hidden.length ? hidden : undefined, suspendedLeeches: suspendedLeeches.length ? suspendedLeeches : undefined,
   };
 }
@@ -101,32 +102,105 @@ export function restoreJourney(p: Progress, journal: Journal): Progress {
   const raw = journal.heads[p.datasetId];
   if (!isObj(raw) || raw.datasetId !== p.datasetId || raw.replacedAt !== p.replacedAt || !isObj(raw.journey) ||
       typeof raw.journey.revision !== "number" || raw.journey.revision <= published(p)) return p;
-  const head = sanitizeProgress(raw, p.datasetId);
+  const head = sanitizeProgress(raw, p.datasetId, { replayHistory: true });
   const cards = { ...p.cards };
+  if (Array.isArray(raw.patchDays)) {
+    const days = { ...p.days };
+    const vocab = { ...p.vocab };
+    for (const day of raw.patchDays) {
+      if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      if (head.days[day]) days[day] = head.days[day];
+      else delete days[day];
+      if (head.vocab?.[day]) vocab[day] = head.vocab[day];
+      else delete vocab[day];
+    }
+    Object.assign(cards, head.cards);
+    if (Array.isArray(raw.removed)) for (const id of raw.removed) {
+      if (typeof id === "string" && WORD_ID.test(id)) delete cards[id];
+    }
+    return protectJourney(p, { ...head, cards, days, vocab: compactVocab(vocab) });
+  }
+  // Older journals were full snapshots with an implicit list of changed cards.
   for (const day of Object.values(head.vocab ?? {})) {
     for (const id of Object.keys(day.changes ?? {})) {
       if (head.cards[id]) cards[id] = head.cards[id];
       else delete cards[id];
     }
   }
-  return protectJourney(p, { ...head, cards });
+  return protectJourney(p, { ...head, cards, vocab: compactVocab(head.vocab) });
 }
 
-/** Store only affected schedules. A later undo may require restoring an earlier card or
- * removing it completely. An unchanged old card is still owned by the normal mirror. */
-function projection(p: Progress) {
-  const cards: Progress["cards"] = {};
-  for (const day of Object.values(p.vocab ?? {})) {
-    for (const id of Object.keys(day.changes ?? {})) if (p.cards[id]) cards[id] = p.cards[id];
+/** Keep today's changes for late writers. Carry earlier dates only while an
+ * unmirrored commit still owns them, even if a tab stayed open across midnight. */
+function projection(p: Progress, pending: unknown, currentDay: string) {
+  const touched = new Set([currentDay]);
+  const ids = new Set<string>();
+  if (isObj(pending) && pending.replacedAt === p.replacedAt) {
+    const previous = sanitizeProgress(pending, p.datasetId, { replayHistory: true });
+    const patch = Array.isArray(pending.patchDays) ? pending.patchDays :
+      [...Object.keys(previous.days), ...Object.keys(previous.vocab ?? {})];
+    for (const day of patch) if (typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) touched.add(day);
+    for (const id of Object.keys(previous.cards)) ids.add(id);
+    if (Array.isArray(pending.removed)) for (const id of pending.removed) {
+      if (typeof id === "string" && WORD_ID.test(id)) ids.add(id);
+    }
+    for (const day of Object.values(previous.vocab ?? {})) {
+      for (const id of Object.keys(day.changes ?? {})) ids.add(id);
+    }
   }
-  const { version, datasetId, replacedAt, today, session, journey, days, vocab, mistakes } = p;
-  return { version, datasetId, replacedAt, today, session, journey, days, vocab, mistakes, cards };
+  const days: Progress["days"] = {};
+  const vocab: NonNullable<Progress["vocab"]> = {};
+  for (const day of touched) {
+    if (p.days[day]) days[day] = p.days[day];
+    const record = p.vocab?.[day];
+    if (record) {
+      vocab[day] = record;
+      for (const id of Object.keys(record.changes ?? {})) ids.add(id);
+    }
+  }
+  const cards: Progress["cards"] = {};
+  const removed: string[] = [];
+  for (const id of ids) {
+    if (p.cards[id]) cards[id] = p.cards[id];
+    else removed.push(id);
+  }
+  const { version, datasetId, replacedAt, today, session, journey, mistakes } = p;
+  return { version, datasetId, replacedAt, today, session, journey, days, vocab, mistakes, cards, removed, patchDays: [...touched] };
+}
+
+/** Only a durable mirror can acknowledge a head. A derived local revision
+ * may have a higher number without containing the published transaction. */
+function mirrored(id: string, head: unknown) {
+  if (!isObj(head) || head.datasetId !== id || !isObj(head.journey) || typeof head.journey.revision !== "number") return false;
+  const text = localStorage.getItem(progressKey(id));
+  if (!text) return false;
+  let disk: unknown;
+  try {
+    disk = JSON.parse(text);
+  } catch (error) {
+    console.warn("无法确认其他词库的副本，保留恢复记录", error);
+    return false;
+  }
+  if (!isObj(disk) || disk.version !== 2 || disk.datasetId !== id) return false;
+  if (typeof disk.replacedAt === "number" && disk.replacedAt > (Number(head.replacedAt) || 0)) return true;
+  if (disk.replacedAt !== head.replacedAt || !isObj(disk.journey)) return false;
+  const accepted = disk.journey.base ?? disk.journey.revision;
+  return typeof accepted === "number" && accepted >= head.journey.revision;
 }
 
 export function publish(journal: Journal, p: Progress | undefined, defaults?: Settings) {
+  const today = dayKey();
+  const heads = Object.fromEntries(Object.entries(journal.heads).filter(([id, head]) => {
+    // A fresh projection already includes today's whole patch, even on
+    // partial writes. Avoid parsing a large progress mirror on every step.
+    if (id === p?.datasetId && isObj(head) && Array.isArray(head.patchDays) &&
+        head.patchDays.length === 1 && head.patchDays[0] === today) return false;
+    return !mirrored(id, head);
+  }));
+  if (p) heads[p.datasetId] = projection(p, heads[p.datasetId], today);
   const next: Journal = {
     ...journal,
-    heads: p ? { ...journal.heads, [p.datasetId]: projection(p) } : journal.heads,
+    heads,
     ...(defaults ? { daily: dailyPreferences(defaults), serial: journal.serial + 1 } : {}),
   };
   const text = JSON.stringify(next);

@@ -212,6 +212,20 @@ async function feedbackRace(browser, base, check) {
     await held(a);
     await adjust(b, 1);
     await apply(b);
+    // An unchanged, exactly filled goal keeps the regraded miss in practice.
+    // Finish that retry while the original tab's undo is still held.
+    const kept = await get(b);
+    assert.deepEqual(kept.session.pending, regraded.session.pending);
+    const practice = kept.session.steps.slice(kept.session.index + 1);
+    assert.deepEqual(practice.map(step => [step.id, step.retry]), [[id, true]]);
+    await b.locator(".feedback.is-wrong .btn-xl").click();
+    await b.locator(`[data-option="${id}"]:enabled`).click();
+    await b.locator(".feedback.is-right").waitFor();
+    const practiced = await get(b);
+    assert.deepEqual(practiced.cards, regraded.cards);
+    assert.deepEqual(practiced.session.graded, regraded.session.graded);
+    assert.equal(practiced.days[practiced.today.day].r, 1);
+    await b.locator(".feedback .btn-xl").click();
     await b.locator(".summary").waitFor();
     await b.locator(".summary-actions .btn-primary").click();
     await b.waitForURL(/#\/$/);

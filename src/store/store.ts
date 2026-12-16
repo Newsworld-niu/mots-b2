@@ -1,4 +1,4 @@
-import { legacyCompletion, preserveLegacyScores, pruneDailyQueue } from "./daily";
+import { compactVocab, legacyCompletion, preserveLegacyScores, pruneDailyQueue } from "./daily";
 import {
   JOURNAL, captureJourney, exclusiveJourney, matchesJourney, newerJourney, protectJourney, publish, rebaseMembership,
   readJournal, restoredSettings, restoreJourney, revision, withRevision,
@@ -40,7 +40,7 @@ import {
   type JobGuard,
   type StoredJob,
 } from "./card-heavy";
-import { sanitizeProgress, sanitizeSettings } from "./sanitize";
+import { isObj, sanitizeProgress, sanitizeSettings } from "./sanitize";
 import {
   SETTINGS_KEY,
   compactProgressForLocalStorage,
@@ -311,27 +311,34 @@ function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
  * rebase the journey projection. An older whole-dataset generation cannot write. */
 function writeMirror(p: Progress, value: unknown) {
   const key = progressKey(p.datasetId);
+  const local = value;
   try {
     const raw = localStorage.getItem(key);
     let latest = p;
     if (raw && (p.datasetId !== loadedId || raw !== lastMirror)) {
       const disk = sanitizeProgress(JSON.parse(raw), p.datasetId);
       if ((disk.replacedAt ?? 0) > (p.replacedAt ?? 0)) return false;
-      latest = protectJourney(p, disk);
-      if (latest !== p) {
+      if (disk.replacedAt === p.replacedAt) {
         const base = p.datasetId === loadedId ? sanitizeProgress(parseRaw(lastMirror), p.datasetId) : undefined;
-        value = { ...Object(value), ...rebaseMembership(base, p, disk) };
+        const members = rebaseMembership(base, p, disk);
+        latest = { ...protectJourney(p, disk), ...members };
+        value = { ...Object(value), ...members };
       }
     }
     latest = restoreJourney(latest, currentJournal());
     if (latest !== p) {
-      const { cards, days, mistakes, session, vocab, today, journey } = purgeTombstonedCustomWords(latest);
+      const { cards, days, mistakes, session, vocab, today, journey } = pruneDailyQueue(purgeTombstonedCustomWords(latest));
       value = { ...Object(value), cards, days, mistakes, session, vocab, today, journey };
     }
     const text = JSON.stringify(value);
     localStorage.setItem(key, text);
-    // A rebased write is not the snapshot in memory. Read it back before the next action.
-    if (loadedId === p.datasetId && latest === p) lastMirror = text;
+    // Acknowledge the membership edits this tab actually made. On a rebase
+    // its in-memory baseline still differs from disk, so the next action
+    // reads the merged copy without replaying already flushed edits.
+    if (loadedId === p.datasetId) {
+      if (latest === p) lastMirror = text;
+      else if (p === state.progress) lastMirror = JSON.stringify(local);
+    }
     return true;
   } catch (error) {
     console.warn("学习进度副本写入失败", error);
@@ -954,7 +961,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
   return task;
 }
 
+let notifiedSerial = journal.serial;
 function emit() {
+  notifiedSerial = journal.serial;
   listeners.forEach((l) => l());
 }
 
@@ -1228,7 +1237,7 @@ function retainCardContent(merged: Progress, cards: ReturnType<typeof heavyAll>)
   return light;
 }
 
-export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
+export function handleStorageEvent(e: { key: string | null; newValue: string | null; oldValue?: string | null }): void {
   if (!e.newValue) return;
   try {
     if (e.key === JOURNAL) {
@@ -1244,19 +1253,32 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       let raw = JSON.parse(mirror) as unknown;
       let incoming = sanitizeProgress(raw, prev.datasetId);
       const stored = readRaw(prev.datasetId);
+      let membership = incoming;
       if (stored && stored !== mirror) {
         // Delayed notifications can predate even the existence of a selected deck.
         // Identify the current mirror before restoring or pruning its journey.
         const actual = parseRaw(stored);
         const disk = sanitizeProgress(actual, prev.datasetId);
+        // Native storage notifications describe completed writes. A legacy
+        // unversioned update without oldValue can also be delivered directly,
+        // while the disk still holds the unchanged local baseline.
+        if (disk.replacedAt === incoming.replacedAt && (e.oldValue !== undefined || disk.journey || stored !== lastMirror)) {
+          membership = disk;
+        }
         if (newerJourney(incoming, disk)) {
           mirror = stored;
           raw = actual;
           incoming = disk;
         }
       }
+      // Membership writes do not advance the journey revision. Replay only
+      // local edits since the last mirror, before a recovered queue can be
+      // pruned against the wrong decks. Never carry edits across a replacement.
+      if (incoming.replacedAt === prev.replacedAt) {
+        const base = sanitizeProgress(parseRaw(lastMirror), prev.datasetId);
+        incoming = { ...protectJourney(incoming, prev), ...rebaseMembership(base, prev, membership) };
+      }
       incoming = recover(incoming);
-      incoming = protectJourney(incoming, prev);
       if (prev.session && revision(incoming) === revision(prev) && prev.replacedAt === incoming.replacedAt &&
           canonicalJson(prev.session) === canonicalJson(incoming.session)) incoming.session = prev.session;
       if (stored === mirror) lastMirror = stored;
@@ -1513,7 +1535,7 @@ export function refreshJourney() {
   const stored = localStorage.getItem(SETTINGS_KEY);
   const settings = stored || journal.daily
     ? { ...restoredSettings(parseRaw(stored), journal), ...settingsPatch } : state.settings;
-  if (progress === state.progress && JSON.stringify(state.settings) === JSON.stringify(settings)) return;
+  if (progress === state.progress && notifiedSerial === journal.serial && JSON.stringify(state.settings) === JSON.stringify(settings)) return;
   state = { ...state, progress: purgeTombstonedCustomWords(progress), settings };
   emit();
 }
@@ -1550,8 +1572,9 @@ export async function commitJourney(
           const legacy = legacyCompletion(before.progress, before.settings);
           if (legacy && !legacy.tooLarge) draft.progress = { ...draft.progress, today: legacy.plan };
         }
-        const p = draft.progress === before.progress ? before.progress :
-          withRevision(before.progress, draft.progress, action === "adjust" || action === "replace" || action === "start");
+        const p = draft.progress === before.progress ? before.progress : withRevision(before.progress,
+          { ...draft.progress, vocab: compactVocab(draft.progress.vocab, guard.day) },
+          action === "adjust" || action === "replace" || action === "start");
         const settings = draft.settings;
         const publication = publish(currentJournal(), p !== before.progress ? p : undefined, changedSettings ? settings : undefined);
         journal = publication.journal;
@@ -1664,7 +1687,17 @@ export const store = {
     const text = readRaw(datasetId);
     loadedId = datasetId;
     lastMirror = text;
-    const started = adoptStoredProgress(datasetId, text, recover(sanitizeProgress(parseRaw(text), datasetId)));
+    const raw = parseRaw(text);
+    const loaded = sanitizeProgress(raw, datasetId);
+    // Make space for the first journal write even when an earlier client
+    // already filled the quota. Preserve the exact heavy-card representation.
+    if (isObj(raw) && isObj(raw.vocab) && Object.entries(raw.vocab).some(([day, row]) => {
+      const kept = loaded.vocab?.[day];
+      return !kept || (isObj(row) && isObj(row.changes) && Object.keys(row.changes).length > Object.keys(kept.changes ?? {}).length);
+    })) {
+      writeMirror(loaded, { ...raw, vocab: loaded.vocab });
+    }
+    const started = adoptStoredProgress(datasetId, lastMirror, recover(loaded));
     if (switching) invalidateBatches("dataset");
     emit();
     if (!started) void hydrateVaultForDataset(datasetId);

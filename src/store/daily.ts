@@ -2,6 +2,25 @@ import { CORE_DECK, dayKey, MAX_DAILY_NEW, type DailyPlan, type Progress, type S
 
 type History = Pick<Progress, "cards" | "days" | "vocab"> & Partial<Pick<Progress, "session">>;
 
+// Keep the neighbouring dates for devices on opposite sides of midnight. Past
+// totals already live in days and schedules in cards. Only a revoked attempt
+// needs a durable exception: neither its absent card nor a lower counter can
+// defeat a pre-undo backup by itself.
+export function compactVocab(vocab: Progress["vocab"], today = dayKey()) {
+  if (!vocab) return;
+  const now = Date.parse(today);
+  const kept: NonNullable<Progress["vocab"]> = {};
+  for (const [day, record] of Object.entries(vocab)) {
+    if (Math.abs(Date.parse(day) - now) <= 86400000) {
+      kept[day] = record;
+      continue;
+    }
+    const revoked = Object.entries(record.changes ?? {}).filter(([, change]) => change.undone);
+    if (revoked.length) kept[day] = { words: {}, unidentified: 0, changes: Object.fromEntries(revoked) };
+  }
+  return Object.keys(kept).length ? kept : undefined;
+}
+
 export const scopeOf = (s: Settings, side: "newScope" | "reviewScope"): WordScope => {
   const scope = s[side];
   return {
@@ -66,7 +85,7 @@ export function rememberToday<P extends Progress>(p: P): P {
   if (p.vocab?.[day]) return p;
   const record = wordDay(p, day);
   return Object.keys(record.words).length || record.unidentified
-    ? { ...p, vocab: { ...p.vocab, [day]: record } }
+    ? { ...p, vocab: { ...compactVocab(p.vocab, day), [day]: record } }
     : p;
 }
 
@@ -93,7 +112,7 @@ export function changeWord(
   else delete words[id];
   const stamp = Math.max(at, (before.changes?.[id]?.at ?? 0) + 1);
   const changes = { ...before.changes, [id]: { at: stamp, ...change } };
-  return { ...p, vocab: { ...p.vocab, [day]: { ...before, words, changes } } };
+  return { ...p, vocab: { ...compactVocab(p.vocab, day), [day]: { ...before, words, changes } } };
 }
 
 export function effectivePlan(p: History & Pick<Progress, "today">, s: Settings, day = dayKey()): DailyPlan {

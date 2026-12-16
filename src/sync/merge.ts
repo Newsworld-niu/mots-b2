@@ -1,4 +1,4 @@
-import { wordDay } from "../store/daily";
+import { compactVocab, wordDay } from "../store/daily";
 import { dayKey, type DayStat } from "../store/types";
 import { MAX_MOCK_RECORDS, MAX_SPEAKING_SESSIONS, type WeeklyRemediationPlan } from "../lib/exam-schema";
 import { MAX_ESSAYS, sanitizeEssays, type SavedEssay } from "../lib/essay-schema";
@@ -119,7 +119,7 @@ function mergeVocabulary(a: Progress, b: Progress, out: Progress) {
       else delete record.words[id];
       // An older client may have retained the FSRS card but omitted the new fact.
       // Only a matching original score time identifies the revoked attempt in that case.
-      const revokedLegacy = !other && !stale.vocab?.[day] && change.undone && stale.cards[id]?.last === change.attempt;
+      const revokedLegacy = !other && change.undone && stale.cards[id]?.last === change.attempt;
       if (!other ? !revokedLegacy : other.at === change.at && other.undone === change.undone) continue;
       if ((stale.cards[id]?.last ?? 0) <= change.at) {
         if (winner.cards[id]) out.cards[id] = winner.cards[id];
@@ -148,6 +148,7 @@ function mergeVocabulary(a: Progress, b: Progress, out: Progress) {
     if (Object.keys(changes).length) record.changes = changes;
     out.vocab[day] = record;
   }
+  out.vocab = compactVocab(out.vocab, today);
 }
 
 function mergeNumberMap(
@@ -460,8 +461,8 @@ export function mergeBackups(
     return { ok: false, error: "两份备份属于不同词库，无法合并" };
   }
 
-  const lp: Progress = sanitizeProgress({ ...rawLocal.progress, session: null }, datasetId);
-  const rp: Progress = sanitizeProgress({ ...rawRemote.progress, session: null }, datasetId);
+  const lp: Progress = sanitizeProgress({ ...rawLocal.progress, session: null }, datasetId, { replayHistory: true });
+  const rp: Progress = sanitizeProgress({ ...rawRemote.progress, session: null }, datasetId, { replayHistory: true });
 
   const lTexts = sanitizeTexts(rawLocal.progress.texts) ?? lp.texts;
   const rTexts = sanitizeTexts(rawRemote.progress.texts) ?? rp.texts;

@@ -404,8 +404,11 @@ export function rearrange(atlas: Atlas, p: Progress, settings: Settings, plan: D
   const compatible = (id: string) => {
     const ref = atlas.byId.get(id);
     if (!ref || !isTaughtReady(ref) || p.suspendedLeeches?.includes(id)) return false;
-    if (!formerNew.has(id)) return queue.reviewOn && queue.due.length > 0 && queue.reviewRange.includes(id);
-    if (!queue.newOn || !queue.fresh.length || !queue.newRange.includes(id)) return false;
+    // Practice spends no quota. A full quota or the last available candidate
+    // can still leave an unfinished pairing or retry on an enabled side.
+    if (!formerNew.has(id)) return queue.reviewOn &&
+      (plan.dailyReviewCap === null || plan.dailyReviewCap >= queue.reviewed) && queue.reviewRange.includes(id);
+    if (!queue.newOn || plan.dailyNew < queue.learned || queue.invalidTopic || !queue.newRange.includes(id)) return false;
     // As in nextNew, a topic restricts the initial deck only.
     return topic === undefined || ref.topic === topic ||
       queue.newRange.range.decks.some(d => d.id !== CORE_DECK && d.words.includes(id));

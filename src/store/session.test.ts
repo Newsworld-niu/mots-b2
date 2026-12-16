@@ -670,3 +670,37 @@ test("pending feedback keeps active answer time through replan, stop and reload 
   assert.ok(undoLastStep());
   assert.deepEqual(store.get().progress.days, p.days);
 });
+
+for (const side of ["review", "new"] as const) {
+  test(`replanning preserves current pairing and retries when ${side} reaches its cap or runs out of candidates`, () => {
+    const { p, atlas } = dailyFixture();
+    const ids = Array.from({ length: 5 }, (_, i) => "w" + ((side === "new" ? 140 : 0) + i));
+    const pairing: Step = { id: ids[0], kind: "pairing", ids, matched: [ids[0]], misses: 1 };
+    const retry: Step = { id: ids[4], kind: "meaning", retry: true };
+    const plan = { ...dailyDefaults(settings), dailyNew: 12, dailyReviewCap: 12 };
+    p.today = plan;
+    p.session = {
+      ...buildSession(atlas, p, settings), source: "daily", steps: [pairing, retry],
+      graded: Object.fromEntries(ids.map(id => [id, Rating.Again])),
+      newIds: side === "new" ? ids : [], reviewIds: side === "review" ? ids : [],
+    };
+    const scope = side === "new" ? "newScope" : "reviewScope";
+    const target = side === "new" ? "dailyNew" : "dailyReviewCap";
+    const opposite = side === "new" ? "dailyReviewCap" : "dailyNew";
+    p.decks = [{ id: "d-drills", created: 1, name: "练习", words: ids }];
+    const limited = { ...plan, [scope]: { ...plan[scope], studyDecks: ["d-drills"] } };
+    for (const next of [plan, { ...plan, [opposite]: 15 }, { ...limited, [target]: side === "new" ? 20 : null }]) {
+      const result = rearrange(atlas, p, settings, next);
+      assert.deepEqual(result.session?.steps[0], pairing);
+      assert.ok(result.session?.steps.some(st => "retry" in st && st.retry && st.id === ids[4]));
+      assert.deepEqual(result.days, p.days);
+      assert.deepEqual(result.cards, p.cards);
+    }
+    for (const next of [
+      { ...plan, [target]: 11 }, { ...plan, [target]: 0 }, { ...plan, mode: "stop" as const },
+      { ...plan, [scope]: { ...plan[scope], studyDecks: ["d-other"] } },
+    ]) assert.equal(rearrange(atlas, p, settings, next).session, null);
+    p.suspendedLeeches = [ids[4]];
+    assert.equal(rearrange(atlas, p, settings, plan).session, null);
+  });
+}

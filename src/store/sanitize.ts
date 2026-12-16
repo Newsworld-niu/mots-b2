@@ -5,6 +5,7 @@ import { sanitizeAiTasks, sanitizeEssays, sanitizeNotes, type EssayCorrection } 
 import { sanitizeMisses, sanitizeSources } from "../lib/listening-schema";
 import { sanitizeDrillDays } from "../lib/drill-schema";
 import { migrateSkips } from "./grammar-skip";
+import { compactVocab } from "./daily";
 import type { BookProgressEntry, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
 import { sanitizePlacement } from "../lib/placement-schema";
 import { POS_OPTIONS } from "../lib/pos";
@@ -400,7 +401,7 @@ export function sanitizeUserData(v: Record<string, unknown>): Pick<Progress, "de
   return out;
 }
 
-export function sanitizeProgress(v: unknown, datasetId: string): Progress {
+export function sanitizeProgress(v: unknown, datasetId: string, options?: { replayHistory: boolean }): Progress {
   const out = emptyProgress(datasetId);
   if (!isObj(v) || v.version !== 2) return syncFavorites(out);
   if (isObj(v.cards)) for (const [k, c] of Object.entries(v.cards)) if (validCard(c)) out.cards[k] = c;
@@ -661,7 +662,10 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
     const { generation, revision, base } = v.journey;
     out.journey = { generation, revision, ...(whole(base, revision) ? { base } : {}) };
   }
-  const vocab = sanitizeVocab(v.vocab);
+  // A pre-compaction journal or backup may still need its original change ids
+  // to replay missing writes or resolve a competing undo before discarding them.
+  const history = sanitizeVocab(v.vocab);
+  const vocab = options?.replayHistory ? history : compactVocab(history);
   if (vocab) out.vocab = vocab;
   // the copy's own 交际 tombstones apply as a merge would apply them (an item deleted after its last edit is gone, a
   // link to a deleted card loses to a live one); then topics of a missing custom scenario and links to missing
