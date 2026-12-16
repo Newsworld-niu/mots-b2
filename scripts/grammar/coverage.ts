@@ -44,8 +44,19 @@ export function readCoverageDir(
     });
 }
 
-const models = ["fable", "astra", "opus"];
-const modes = ["draft-author", "saw-draft", "saw-draft"];
+type RosterEntry = { model: string; prefix: string; mode: string };
+const ROSTERS: readonly (readonly RosterEntry[])[] = [
+  [
+    { model: "fable", prefix: "F-", mode: "draft-author" },
+    { model: "astra", prefix: "A-", mode: "saw-draft" },
+    { model: "opus", prefix: "O-", mode: "saw-draft" },
+  ],
+  [
+    { model: "astra", prefix: "A-", mode: "draft-author" },
+    { model: "neon", prefix: "N-", mode: "saw-draft" },
+    { model: "opus", prefix: "O-", mode: "saw-draft" },
+  ],
+];
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function checkCoverage(
   data: Pick<GrammarData, "points">,
@@ -112,13 +123,26 @@ export function checkCoverage(
     const listers = list(raw.listers, "listers");
     if (listers.length !== 3)
       issue("listers", "expected three listers", listers);
-    for (const [i, l] of listers.entries()) {
-      if (
-        record(l, "model mode", "listers") &&
-        (l.model !== models[i] || l.mode !== modes[i])
-      )
-        issue("listers", "unexpected provenance", l);
+    let listersValid = listers.length === 3;
+    for (const l of listers) {
+      if (!record(l, "model mode", "listers")) listersValid = false;
     }
+    const roster = listersValid
+      ? ROSTERS.find((r) =>
+          r.every(
+            (slot, i) =>
+              isObject(listers[i]) &&
+              listers[i].model === slot.model &&
+              listers[i].mode === slot.mode,
+          ),
+        )
+      : undefined;
+    if (listersValid && !roster)
+      issue("listers", "unexpected provenance", listers);
+    const rosterModels = roster ? roster.map((r) => r.model) : [];
+    const prefixByModel = new Map(
+      (roster ?? []).map((r) => [r.model, r.prefix]),
+    );
     const candidates = new Set<string>(),
       cited = new Set<string>(),
       items = new Set<string>(),
@@ -126,16 +150,19 @@ export function checkCoverage(
     for (const c of list(raw.candidates, "candidates")) {
       if (!record(c, "id by text", "candidate")) continue;
       unique(candidates, c.id, "candidate.id");
-      const prefix = ["F-", "A-", "O-"][models.indexOf(String(c.by))];
+      const prefix =
+        typeof c.by === "string" ? prefixByModel.get(c.by) : undefined;
       if (
-        !prefix ||
-        !String(c.id).startsWith(prefix) ||
+        (roster &&
+          (!prefix ||
+            typeof c.id !== "string" ||
+            !c.id.startsWith(prefix))) ||
         !nonempty(c.text) ||
         [...c.text].length > 40
       )
         issue("candidate", "invalid nomination", c);
     }
-    for (const model of models)
+    for (const model of rosterModels)
       if (!objects(raw.candidates).some((c) => c.by === model))
         issue("candidates", "missing lister", model);
     const claimed = new Map<string, Set<string>>();
@@ -373,12 +400,20 @@ export function checkCoverage(
       unique(decisions, d.id, "decision.id");
       if (![d.topic, d.ruling, d.reason].every(nonempty))
         issue("decision", "missing rationale", d);
-      if (
-        record(d.positions, models.join(" "), "decision.positions") &&
-        (Object.keys(d.positions).length < 2 ||
-          !Object.values(d.positions).every(nonempty))
-      )
+      if (roster) {
+        if (
+          record(d.positions, rosterModels.join(" "), "decision.positions") &&
+          (Object.keys(d.positions).length < 2 ||
+            !Object.values(d.positions).every(nonempty))
+        )
+          issue("decision.positions", "expected two positions", d.positions);
+      } else if (
+        !isObject(d.positions) ||
+        Object.keys(d.positions).length < 2 ||
+        !Object.values(d.positions).every(nonempty)
+      ) {
         issue("decision.positions", "expected two positions", d.positions);
+      }
       for (const id of words(d.items, "decision.items"))
         if (!items.has(id)) issue("decision.items", "unknown item", id);
       for (const id of words(d.candidates, "decision.candidates"))

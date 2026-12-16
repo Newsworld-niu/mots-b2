@@ -5898,3 +5898,301 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
   assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
 });
+
+test("C7 provenance: accepts only legacy and T1-new closed rosters with strict candidate & decision coupling", () => {
+  const withDecision = (
+    f: Fixture,
+    positions: Record<string, string>,
+    cands: string[] = f.contract.candidates.map((c) => c.id),
+  ) => {
+    (f.contract.decisions as unknown[]).push({
+      id: "D1",
+      topic: "示例裁决",
+      positions,
+      ruling: "采纳条件仲裁结论，保留现行规则",
+      reason: "Fable 条件裁决只记入裁决与理由，不新增字段或名册条目。",
+      items: ["ask-where"],
+      candidates: cands,
+    });
+  };
+
+  const newFixture = () => {
+    const f = fixture();
+    const candidates = [
+      { by: "astra", id: "A-01", text: "询问地点" },
+      { by: "neon", id: "N-01", text: "询问地点" },
+      { by: "opus", id: "O-01", text: "询问地点" },
+    ];
+    f.contract.listers = [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ];
+    f.contract.candidates = candidates;
+    f.item.from = candidates.map((c) => c.id);
+    return f;
+  };
+
+  // Positive: legacy roster (fable/astra/opus) with decision
+  {
+    const f = fixture();
+    withDecision(f, { fable: "主讲规则", astra: "同意主讲" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  // Positive: new roster (astra/neon/opus) with Fable arbitration recorded only in ruling/reason
+  {
+    const f = newFixture();
+    withDecision(f, { astra: "归入常规层", neon: "改为辨认层", opus: "同意常规层" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  const expectError = (label: string, build: () => Fixture, pattern: RegExp) => {
+    const f = build();
+    const errs = f.check();
+    assert.ok(
+      errs.some((e) => pattern.test(e)),
+      `${label}: expected ${pattern}, got:\n${errs.join("\n")}`,
+    );
+  };
+
+  // Wrong order (legacy & new)
+  expectError(
+    "legacy wrong order",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "saw-draft" },
+        { model: "fable", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong order",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "neon", mode: "saw-draft" },
+        { model: "astra", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Wrong mode (legacy & new)
+  expectError(
+    "legacy wrong mode",
+    () => {
+      const f = fixture();
+      f.contract.listers[0].mode = "saw-draft";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong mode",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].mode = "draft-author";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in listers (no fallback to legacy)
+  expectError(
+    "listers missing third member",
+    () => {
+      const f = newFixture();
+      f.contract.listers = f.contract.listers.slice(0, 2);
+      return f;
+    },
+    /listers: expected three listers/,
+  );
+
+  // Mixed rosters & unknown model (no fallback, no free strings)
+  expectError(
+    "mixed fable + neon + opus",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "fable", mode: "draft-author" },
+        { model: "neon", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "mixed astra + fable + opus",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "draft-author" },
+        { model: "fable", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "free string unknown model",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].model = "gemini";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in candidates (legacy & new)
+  expectError(
+    "legacy missing opus candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "opus");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "opus"\)/,
+  );
+  expectError(
+    "new missing neon candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "neon");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "neon"\)/,
+  );
+
+  // Wrong prefix (legacy & new)
+  expectError(
+    "legacy wrong prefix",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new wrong prefix",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "neon", id: "A-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Cross-roster contamination: F-/fable in new roster, N-/neon in legacy roster
+  expectError(
+    "new roster rejects fable candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "fable", id: "F-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects F- prefix on astra",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "旧前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects neon candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "neon", id: "N-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects N- prefix on astra",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "N-02", text: "新前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Decision positions: non-roster keys (legacy & new)
+  expectError(
+    "new roster rejects fable in decision.positions",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "立场二", fable: "裁决方不能进 positions" });
+      return f;
+    },
+    /decision\.positions\.fable: unknown key/,
+  );
+  expectError(
+    "legacy roster rejects neon in decision.positions",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "立场一", astra: "立场二", neon: "新名册成员不能进旧清单" });
+      return f;
+    },
+    /decision\.positions\.neon: unknown key/,
+  );
+  expectError(
+    "new roster rejects unknown decision.positions key",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", claude: "自由字符串" });
+      return f;
+    },
+    /decision\.positions\.claude: unknown key/,
+  );
+
+  // Decision positions: fewer than 2 non-empty positions (legacy & new)
+  expectError(
+    "legacy roster rejects single decision position",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects single decision position",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects empty decision position value",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "   " });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+});
