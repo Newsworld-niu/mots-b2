@@ -98,10 +98,15 @@ test("changes in exercise count or proportion must be visible", () => {
   assert.throws(() => relaxations([b], [{ ...b, max: 3 }]));
   assert.equal(relaxations([b], [{ ...b, max: 3, reason: "增加一题用于辨析原句正确的情况。" }]).length, 1);
 });
+// 识别题数固定下限（起点 2880，每批按实际识别题数抬高、只升不降；低于既有下限按阻塞排查）。
+const MIN_ANALYZED_QUESTIONS = 2889;
 test("all three banks match the current review register without git or a language service", () => {
   const report = snapshot();
   verify(report);
-  assert.ok(report.analyzed / report.eligible >= 0.37, "morphology/variant coverage regressed");
+  assert.ok(
+    report.analyzed >= MIN_ANALYZED_QUESTIONS,
+    `morphology/variant analyzed count regressed: actual ${report.analyzed} < min ${MIN_ANALYZED_QUESTIONS} (eligible ${report.eligible})`,
+  );
 });
 
 // What the four advisory rules do with a finding nobody has registered. Every

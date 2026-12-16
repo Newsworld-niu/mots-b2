@@ -1,0 +1,3800 @@
+{
+  "note": "Batch 5c coverage drills for toniques, poss-dem, and indefinis.",
+  "drills": {
+    "toniques": [
+      {
+        "s": "C'est un collègue remarquable : toute l'équipe parle souvent [de lui].",
+        "x": [
+          [
+            "du lui",
+            "重读代词 lui 前直接用介词 de，不与定冠词缩合成 du"
+          ],
+          [
+            "de il",
+            "介词 de 后不能放主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "d'elle",
+            "前文 Un collègue remarquable 为阳性单数，重读代词须用阳性 de lui"
+          ]
+        ],
+        "h": "介词 de + 重读代词（指代前文同事）",
+        "z": "他是一位出色的同事：整个团队常常提起他。",
+        "y": "parler de + 具体个体的人时用 de + 重读代词，前文为阳性单数 → de lui",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "En évoquant sa professeure de piano, Claire dit qu'elle parle souvent [d'elle] avec gratitude.",
+        "x": [
+          [
+            "de la",
+            "介词 de 后不能放冠词或动词前宾语代词 la，指代前文 sa professeure 用重读代词 d'elle"
+          ],
+          [
+            "de lui",
+            "前文 sa professeure de piano 为女性，介词 de 后须用阴性重读代词 d'elle"
+          ],
+          [
+            "de sa",
+            "指代前文 sa professeure，动词 parle 后须接介词 de + 重读代词，sa 后缺名词不能单独使用"
+          ]
+        ],
+        "h": "介词 de + 重读代词（指 sa professeure）",
+        "z": "提起钢琴老师时，克莱尔说她常常满怀感激地谈起她。",
+        "y": "parler de + 具体人物 sa professeure 时，规范表达推荐用 de + 重读代词 d'elle（口语亦偶见 en 回指）",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Mon directeur ne connaissait pas encore Julie : il m'a présenté [à elle] ce matin.",
+        "x": [
+          [
+            "lui",
+            "前文 il m'a présenté 已含第一人称直宾 m'，禁用组合不能前置 lui，须在动词后写 à elle"
+          ],
+          [
+            "à la",
+            "介词 à 后指代前文女性 Julie 须用重读代词 elle，不能用冠词或宾语代词 la"
+          ],
+          [
+            "à lui",
+            "前文指代人物 Julie 为女性，介词 à 后须用阴性重读代词 à elle"
+          ]
+        ],
+        "h": "双宾语禁用组合改写",
+        "z": "我的主管还不认识朱莉：他今天早上把我介绍给了她。",
+        "y": "第一人称直宾 m' 不能与间宾 lui 并排，保留 m' 并在动词后改写为 à + 重读代词 → à elle",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Cet interlocuteur a déjà trahi ses promesses : nos partenaires se méfient beaucoup [de lui].",
+        "x": [
+          [
+            "le",
+            "代动词 se méfier 搭配介词 de 接人，不能改用直宾代词 le 替代 Cet interlocuteur"
+          ],
+          [
+            "de il",
+            "介词 de 后不能放主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "d'elle",
+            "前文 Cet interlocuteur 为阳性单数，重读代词须用阳性 de lui"
+          ]
+        ],
+        "h": "代动词 se méfier de + 人",
+        "z": "这位洽谈对象已经违背过承诺：我们的合作伙伴对他非常戒备。",
+        "y": "代动词 se méfier de 接具体人时留在动词后用 de + 重读代词，Cet interlocuteur 为阳性单数 → de lui",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Sophie a remporté le premier prix : ses parents sont très fiers [d'elle].",
+        "x": [
+          [
+            "de la",
+            "形容词 fiers 搭配介词 de 接人时用重读代词，不能写冠词或宾语代词 de la"
+          ],
+          [
+            "de lui",
+            "前文 Sophie 为女性，介词 de 后须用阴性重读代词 d'elle"
+          ],
+          [
+            "d'il",
+            "介词 de 后不能放主语代词 il，且前文 Sophie 为女性"
+          ]
+        ],
+        "h": "形容词 fier de + 人",
+        "z": "索菲获得了一等奖：她的父母为她感到非常骄傲。",
+        "y": "形容词 être fier de 接人时用 de + 重读代词，指代 Sophie → d'elle",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Malgré les pressions, cette musicienne reste fidèle [à elle-même] et à ses convictions.",
+        "x": [
+          [
+            "à se",
+            "se 是动词前自反代词，不能放在介词 à 后面构成 fidèle à 的补语"
+          ],
+          [
+            "à la",
+            "la 是动词前直宾代词或定冠词，不能跟在介词 à 后面指代 cette musicienne"
+          ],
+          [
+            "à lui-même",
+            "主语 cette musicienne 为阴性单数，反身强调须用阴性 à elle-même"
+          ]
+        ],
+        "h": "形容词 fidèle à + 强调自身（-même）",
+        "z": "尽管面临压力，这位女音乐家依然忠于自己和自己的信念。",
+        "y": "形容词 fidèle à 接人常规前置间宾代词 lui / leur；搭配 -même（或对比、并列）时在形容词后用 à + 重读代词，主语为阴性单数 → à elle-même",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Marc a félicité son frère Paul, mais il précise que Paul est surtout fier [de lui-même].",
+        "x": [
+          [
+            "de il-même",
+            "介词 de 后不能用主语代词 il 构成 -même，须用重读代词 lui-même"
+          ],
+          [
+            "de se",
+            "形容词 fier 后须接介词 de + 重读代词，se 是动词前自反代词，不能放在介词 de 后面"
+          ],
+          [
+            "d'elle-même",
+            "从句主语 Paul 为阳性单数，反身强调须用阳性 de lui-même"
+          ]
+        ],
+        "h": "消除 fier de lui 歧义（明确指保罗本人）",
+        "z": "马克祝贺了他的弟弟保罗，不过他补充说保罗最引以为傲的是他自己。",
+        "y": "fier de lui 在两位男性同句时可能产生指代歧义，用 de lui-même 明确回指保罗自身",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Parmi ces dix candidats, trois [d'entre eux] ont déjà travaillé à l'étranger.",
+        "x": [
+          [
+            "d'entre ils",
+            "介词短语 d'entre 后不能放主语代词 ils，须用重读代词 eux"
+          ],
+          [
+            "d'entre leur",
+            "leur 不能放在介词短语 d'entre 后作宾语，须用重读代词 eux"
+          ],
+          [
+            "d'entre elles",
+            "前文 ces dix candidats 为阳性复数，重读代词须用 eux"
+          ]
+        ],
+        "h": "d'entre + 复数重读代词",
+        "z": "在这十名候选人中，有三人已经在国外工作过。",
+        "y": "d'entre 后接复数重读代词，指代阳性复数 ces dix candidats → d'entre eux",
+        "g": "ton-after-prep"
+      },
+      {
+        "k": "t",
+        "s": "Les deux voisins ont réglé ce désaccord entre [eux].",
+        "a": [],
+        "h": "重读代词（指 Les deux voisins）",
+        "z": "两位邻居私下解决了这场分歧。",
+        "y": "介词 entre 后用复数重读代词，Les deux voisins 为阳性复数 → entre eux",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Cette valise est un peu lourde, mais je pars quand même [avec].",
+        "x": [
+          [
+            "avec lui",
+            "Cette valise 是阴性无生命名词，介词 avec 后既不能用阳性重读代词 lui，指物直接用副词 avec 收尾"
+          ],
+          [
+            "avec la",
+            "指代前文无生命物品 Cette valise，动词 je pars 后直接用副词性 avec，不能接冠词 la"
+          ],
+          [
+            "avec sa",
+            "指代前文无生命物品 Cette valise，sa 后缺名词，不能单独放在介词 avec 后面"
+          ]
+        ],
+        "h": "指代无生命物品 Cette valise",
+        "z": "这只箱子有点重，但我还是带着它出发了。",
+        "y": "介词 avec 后指代无生命事物 Cette valise 时，避免用重读代词，直接用副词 avec 收尾",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Mes collègues préfèrent le télétravail ; [quant à moi], je travaille mieux au bureau.",
+        "x": [
+          [
+            "quant à je",
+            "介词短语 quant à 后不能放主语代词 je，须用重读代词 moi"
+          ],
+          [
+            "quant à me",
+            "me 是动词前宾语代词，不能放在介词短语 quant à 后面"
+          ],
+          [
+            "quand à moi",
+            "与前句 Mes collègues 对比引出立场，固定介词短语拼作 quant à（带 t），不写作时间连词 quand"
+          ]
+        ],
+        "h": "引出个人立场",
+        "z": "我的同事们更喜欢居家办公；至于我，在办公室效率更高。",
+        "y": "引出个人立场用 quant à + 重读代词，对应主语 je → quant à moi",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Ce chercheur a convaincu le jury : selon [lui], l'expérience reste fiable malgré les délais.",
+        "x": [
+          [
+            "il",
+            "介词 selon 后不能放主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "le",
+            "le 是冠词或动词前直宾代词，不能放在介词 selon 后面"
+          ],
+          [
+            "elle",
+            "前文主语 Ce chercheur 为阳性单数，重读代词须用 lui"
+          ]
+        ],
+        "h": "介词 selon + 重读代词",
+        "z": "这位研究员说服了评审团：在他看来，尽管工期紧张，实验依然可靠。",
+        "y": "观点介词 selon 后用重读代词，指代阳性单数 Ce chercheur → selon lui",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Claire avait déconseillé ce départ, mais la décision a été prise malgré [elle].",
+        "x": [
+          [
+            "la",
+            "介词 malgré 后不能放宾语代词或冠词 la，须用重读代词 elle"
+          ],
+          [
+            "lui",
+            "前文人物 Claire 为女性，介词 malgré 后须用阴性重读代词 elle"
+          ],
+          [
+            "sa",
+            "sa 是主有形容词，后面须接名词，不能单独放在介词 malgré 后面"
+          ]
+        ],
+        "h": "介词 malgré + 重读代词",
+        "z": "克莱尔曾劝阻这次出发，但决定还是违背她的意愿作出了。",
+        "y": "让步介词 malgré 后用重读代词，指代女性 Claire → malgré elle",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Dans cet atelier, [lui] dessine les plans et sa sœur réalise les maquettes.",
+        "x": [
+          [
+            "le",
+            "le 是动词前直宾代词，不能放在动词 dessine 前直接作对比主语"
+          ],
+          [
+            "son",
+            "son 是主有形容词，后面须接名词，不能直接作动词 dessine 的主语"
+          ],
+          [
+            "moi",
+            "提示要求「第三人称对比直接主语」，且不带 seul 等限定成分时第一人称裸 moi 不能直接作变位动词 dessine 的主语"
+          ]
+        ],
+        "h": "第三人称对比直接主语",
+        "z": "在这间工作室里，他画图纸，他妹妹做模型。",
+        "y": "鲜明对比中第三人称重读代词 lui 可直接作动词 dessine 的主语，无需补 il",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "À l'oral, pour insister sur le destinataire : « [Moi], le directeur ne m'a rien annoncé. »",
+        "x": [
+          [
+            "Je",
+            "主语代词 Je 不能独立放在逗号前复指宾语 m'，须用重读代词 Moi"
+          ],
+          [
+            "Me",
+            "弱式宾语代词 Me 只能紧贴动词，不能放在句首逗号前复指"
+          ],
+          [
+            "Mon",
+            "复指后文宾语 m'（提示「句首复指宾语」），Mon 后缺名词，不能独立放在句首逗号前"
+          ]
+        ],
+        "h": "句首复指宾语 m'（口语强调）",
+        "z": "口语中为强调接收者：「我这边，主任什么也没通知我。」",
+        "y": "口语中可将重读代词 Moi 置于句首与宾语代词 m' 呼应，强调宾语对象",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "Parmi tous les techniciens, [lui seul] connaît le mot de passe du serveur.",
+        "x": [
+          [
+            "il seul",
+            "与 seul 连用强调「唯独他」时不能用弱式主语 il，须用重读代词 lui seul"
+          ],
+          [
+            "le seul",
+            "le seul 后缺中心名词，表示「唯独他」直接作主语须用 lui seul"
+          ],
+          [
+            "elle seul",
+            "提示为「唯独他」且从阳性复数群体 les techniciens 中选出单数男性个体，seul 为阳性单数，与阴性 elle 性别冲突"
+          ]
+        ],
+        "h": "重读代词 + seul（唯独他）",
+        "z": "在所有技术员里，只有他知道服务器密码。",
+        "y": "重读代词加 seul 突出排他性，阳性单数用 lui seul",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "Nos amis ont choisi le train, mais [nous deux], nous partons à vélo dès demain.",
+        "x": [
+          [
+            "on deux",
+            "弱式主语代词 on 不能直接接数词 deux 构成强调同位语，须用重读代词 nous deux"
+          ],
+          [
+            "nos deux",
+            "nos 是主有形容词，后面缺名词，复指主语 nous 须用 nous deux"
+          ],
+          [
+            "je deux",
+            "主语代词 je 不能接数词 deux，也与后文复数 nous partons 冲突"
+          ]
+        ],
+        "h": "重读代词 + 数词（我们俩）",
+        "z": "我们的朋友选了火车，但我们俩明天一早就骑车出发。",
+        "y": "重读代词后接数词构成限定同位语，呼应 nous partons → nous deux",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "[À elle seule], cette bénévole a organisé toute la collecte du quartier.",
+        "x": [
+          [
+            "À la seule",
+            "回指主句阴性主语 cette bénévole，介词 À 后须用重读代词 elle，不能用 la"
+          ],
+          [
+            "À lui seule",
+            "seule 与后文 cette bénévole 均为阴性单数，不能用阳性 lui"
+          ],
+          [
+            "À elle seul",
+            "前文 elle 与后文 cette bénévole 均为阴性单数，seul 须配合阴性作 seule"
+          ]
+        ],
+        "h": "表示「单凭她一己之力」",
+        "z": "单凭她一己之力，这位志愿者就组织了全街区的募捐。",
+        "y": "à + 重读代词 + seul(e) 表「单凭某人之力」，对应阴性单数 cette bénévole → À elle seule",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "Ne cherche pas ailleurs : ce n'était pas Paul au téléphone, c'était [moi].",
+        "x": [
+          [
+            "je",
+            "c'était 后面不能放主语代词 je，须用重读代词 moi"
+          ],
+          [
+            "me",
+            "me 是动词前宾语代词，不能放在 c'était 后面"
+          ],
+          [
+            "mon",
+            "mon 是主有形容词，后面须接名词，不能单独放在 c'était 后面"
+          ]
+        ],
+        "h": "c'était 后的重读代词（对应我）",
+        "z": "别找别人了：刚才打电话的不是保罗，是我。",
+        "y": "c'est 的其他时态（c'était / ce sera）与否定形式后同样接重读代词 → c'était moi",
+        "g": "ton-cest"
+      },
+      {
+        "k": "f",
+        "s": "{Ce sont} nous qui avons réservé cette salle pour la réunion.",
+        "r": [
+          "C'est",
+          "C'était"
+        ],
+        "z": "是我们预订了这间会议室。",
+        "y": "nous 与 vous 前面必须用单数 C'est（C'est nous / C'est vous），不能用 Ce sont → C'est（从句 avons réservé 表过去，C'était 亦成立）",
+        "g": "ton-cest"
+      },
+      {
+        "s": "Marc et Paul sont montés sur le podium : dans l'article officiel, on lit que [ce sont eux] qui ont remporté le prix.",
+        "x": [
+          [
+            "ce sont ils",
+            "ce sont 后不能放主语代词 ils，须用重读代词 eux"
+          ],
+          [
+            "ce sont leur",
+            "leur 是间宾代词或主有形容词，不能放在 ce sont 后接 qui 从句"
+          ],
+          [
+            "ce sont elles",
+            "前文 Marc et Paul 为阳性复数，重读代词须用阳性 eux，不能用阴性 elles"
+          ]
+        ],
+        "h": "正式书面表达（指 Marc et Paul）",
+        "z": "马克和保罗登上了领奖台：正式报道里写着是他们赢得了奖项。",
+        "y": "正式书面语指代阳性复数 Marc et Paul 用 ce sont eux",
+        "g": "ton-cest"
+      },
+      {
+        "s": "Tout le monde a accepté l'invitation, sauf [lui], qui voyageait ce soir-là.",
+        "x": [
+          [
+            "il",
+            "介词 sauf 后不能放主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "le",
+            "le 是动词前直宾代词，不能放在 sauf 后面"
+          ],
+          [
+            "son",
+            "son 是主有形容词，后面须接名词，不能单独放在 sauf 后面"
+          ]
+        ],
+        "h": "sauf + 重读代词（指他）",
+        "z": "除了那天晚上正在出差的他，大家都接受了邀请。",
+        "y": "sauf / comme 后接人称代词用重读形式 → sauf lui",
+        "g": "ton-comparative"
+      },
+      {
+        "s": "Dans cette grande salle pleine d'invités, je n'ai reconnu que [toi].",
+        "x": [
+          [
+            "tu",
+            "ne … que 限制结构中的宾语不能用主语代词 tu，须用重读代词 toi"
+          ],
+          [
+            "te",
+            "受 ne … que 限定的宾语不能置于 que 后写弱式代词 te，须用重读代词 toi"
+          ],
+          [
+            "ton",
+            "ton 是主有形容词，后面须接名词，不能单独放在 que 后面"
+          ]
+        ],
+        "h": "ne … que 限制宾语（指你）",
+        "z": "在这间挤满客人的大厅里，我只认出了你。",
+        "y": "宾语受 ne … que 限定时离开动词前槽位，放在 que 后改用重读代词 → que toi",
+        "g": "ton-comparative"
+      },
+      {
+        "s": "— Je vais courir sous la pluie ce soir. — [Pas moi], je reste au chaud !",
+        "x": [
+          [
+            "Moi non plus",
+            "前句 Je vais courir 是肯定句，不能用附和否定句的 Moi non plus"
+          ],
+          [
+            "Moi aussi",
+            "后文 je reste au chaud 表明不去跑步，与表示赞同的 Moi aussi 矛盾"
+          ],
+          [
+            "Moi si",
+            "前句 Je vais courir 是肯定句，Moi si 仅用于反驳否定句"
+          ]
+        ],
+        "h": "反驳对方的肯定说法",
+        "z": "——我今晚要冒雨去跑步。——我不去，我待在暖和屋里！",
+        "y": "对方说肯定句而你不同意，用 Pas moi",
+        "g": "ton-aussi-non-plus"
+      },
+      {
+        "s": "J'ai déjà fait la vaisselle hier soir : ce soir, c'est [à toi] de la faire !",
+        "x": [
+          [
+            "à tu",
+            "介词 à 后不能放主语代词 tu，表示「轮到你」须用 à toi"
+          ],
+          [
+            "à te",
+            "te 是动词前宾语代词，不能放在介词 à 后面"
+          ],
+          [
+            "le tien",
+            "c'est le tien 表物品归属，不能接 de la faire 表示「轮到你做」"
+          ]
+        ],
+        "h": "表示「轮到你做」",
+        "z": "昨晚我已经洗过碗了：今晚轮到你洗！",
+        "y": "c'est à + 重读代词 + de + 不定式表示「轮到某人做某事」→ c'est à toi de",
+        "g": "ton-etre-a"
+      },
+      {
+        "s": "Nadia attend notre confirmation : je vais [lui téléphoner] dès midi.",
+        "x": [
+          [
+            "téléphoner à elle",
+            "指代前文 Nadia 且提示「常规间宾动词」，je vais 后应将间宾代词前置为 lui，不留在动词后"
+          ],
+          [
+            "la téléphoner",
+            "指代前文 Nadia 且提示「常规间宾动词」，téléphoner à qqn 须用间宾代词 lui 而非直宾 la"
+          ],
+          [
+            "téléphoner à lui",
+            "指代前文 Nadia 且提示「常规间宾动词」，je vais 后应前置间宾代词 lui，不留在动词后"
+          ]
+        ],
+        "h": "常规间宾动词 téléphoner à + 人",
+        "z": "纳迪娅在等我们的确认：我一到中午就给她打电话。",
+        "y": "téléphoner à 与 parler à 同属常规间宾动词，接单数人时在不定式前用 lui → lui téléphoner",
+        "g": "ton-penser-a"
+      },
+      {
+        "s": "Ne t'inquiète pas : c'est moi qui [suis] chargé d'accueillir les invités ce soir.",
+        "x": [
+          [
+            "est",
+            "强调句 c'est moi qui 中，qui 代替第一人称 moi，动词须按 je 变位为 suis，不随 c'est 用 est"
+          ],
+          [
+            "es",
+            "es 是第二人称 tu 的变位，与前文第一人称 moi 冲突"
+          ],
+          [
+            "sommes",
+            "sommes 是复数 nous 的变位，与单数 moi 冲突"
+          ]
+        ],
+        "h": "être（随 moi 人称变位）",
+        "z": "别担心：今晚负责接待客人的是我。",
+        "y": "c'est moi qui 强调第一人称单数主语，qui 后动词按 moi 变位 → suis",
+        "g": "ton-cest-qui-coord"
+      },
+      {
+        "k": "f",
+        "s": "C'est toi qui {a} trouvé la bonne clé dès le premier essai.",
+        "r": [
+          "as"
+        ],
+        "z": "是你第一次尝试就找到了正确的钥匙。",
+        "y": "c'est toi qui 强调第二人称单数 toi，从句动词须随 toi 变位为第二人称单数 → as",
+        "g": "ton-cest-qui-coord"
+      },
+      {
+        "s": "Toi et lui, [vous] présenterez la deuxième partie de l'exposé demain.",
+        "x": [
+          [
+            "ils",
+            "并列主语 Toi et lui 含第二人称 toi，总结代词与动词 présenterez 须用 vous，不用 ils"
+          ],
+          [
+            "nous",
+            "并列主语 Toi et lui 不含第一人称 moi，与第二人称复数 présenterez 冲突"
+          ],
+          [
+            "tu",
+            "Toi et lui 是复数并列主语且动词为 présenterez，不能用单数 tu"
+          ]
+        ],
+        "h": "并列主语总结代词",
+        "z": "你和他明天负责展示报告的第二部分。",
+        "y": "并列主语含第二人称 toi 且不含 moi 时，用 vous 总结并按 vous 变位",
+        "g": "ton-cest-qui-coord"
+      },
+      {
+        "s": "Pour respecter la règle de politesse en français lors de cette présentation, on dit : « [Claire et moi], nous avons trié toutes les archives. »",
+        "x": [
+          [
+            "Moi et Claire",
+            "题干要求遵循法语礼貌规则（règle de politesse），并列人称时须将第一人称 moi 放在他者姓名 Claire 之后而非首位"
+          ],
+          [
+            "Claire et je",
+            "和名词 Claire 并列作主语时不能用弱式主语代词 je，须用重读代词 moi"
+          ],
+          [
+            "Claire et me",
+            "me 是动词前宾语代词，不能与 Claire 并列作主语"
+          ]
+        ],
+        "h": "并列主语礼貌排序（含第一人称）",
+        "z": "为了在这次展示中遵循法语礼貌规则，要说：「克莱尔和我整理了所有档案。」",
+        "y": "并列主语离开动词须用重读代词 moi，按礼貌习惯置于末位写作 Claire et moi，并以 nous 总结",
+        "g": "ton-cest-qui-coord"
+      },
+      {
+        "k": "f",
+        "s": "Pour réussir un examen oral, il faut avant tout avoir confiance en {lui-même}.",
+        "r": [
+          "soi",
+          "soi-même"
+        ],
+        "z": "要想通过口试，首先必须有自信。",
+        "y": "il faut + 不定式属于泛指任何人的结构，回指自身须用泛指重读代词 soi 或 soi-même，两项均成立 → soi / soi-même",
+        "g": "ton-soi-generic"
+      },
+      {
+        "s": "Ce soir, Léa et moi, on n'a pas envie de sortir : on dîne tranquillement chez [nous].",
+        "x": [
+          [
+            "soi",
+            "前文 Léa et moi 表明 on 指具体的「我们」（= nous），回指自身用 chez nous，不用泛指 soi"
+          ],
+          [
+            "on",
+            "主语代词 on 不能放在介词 chez 后面"
+          ],
+          [
+            "nos",
+            "nos 是主有形容词，后面须接名词，不能单独放在介词 chez 后面"
+          ]
+        ],
+        "h": "口语 on = nous 对应的重读代词",
+        "z": "今晚蕾雅和我不想出门：我们安安静静在自己家吃晚饭。",
+        "y": "前文 Léa et moi 明确 on 指具体群体「我们」，介词 chez 后用 nous",
+        "g": "ton-soi-generic"
+      },
+      {
+        "s": "Monsieur le directeur, vous pouvez vérifier ce dossier [vous-même] avant la signature.",
+        "x": [
+          [
+            "vous-mêmes",
+            "前文称呼 Monsieur le directeur 为单数尊称，-même 不加复数 s，须写 vous-même"
+          ],
+          [
+            "toi-même",
+            "句中主语是尊称 vous（vous pouvez），不能配第二人称单数 toi-même"
+          ],
+          [
+            "lui-même",
+            "句中主语是 vous（vous pouvez），自反强调须与主语同人称用 vous-même"
+          ]
+        ],
+        "h": "带 -même(s) 的重读代词（尊称单人）",
+        "z": "主任先生，签字前您可以亲自核对这份文件。",
+        "y": "尊称单个对象 Monsieur le directeur 时，vous-même 不加复数 s",
+        "g": "ton-meme-emphatic"
+      },
+      {
+        "k": "t",
+        "s": "Les enfants, vous êtes assez grands pour ranger votre chambre [vous-mêmes].",
+        "a": [],
+        "h": "带 -même(s) 的重读代词（对应复数 vous）",
+        "z": "孩子们，你们已经够大了，可以自己收拾房间。",
+        "y": "Les enfants 表明 vous 指多个对象，复数须加 s → vous-mêmes",
+        "g": "ton-meme-emphatic"
+      },
+      {
+        "s": "Dans cette salle bruyante, personne n'entendait l'orateur, pas [même moi], pourtant assis au premier rang.",
+        "x": [
+          [
+            "moi-même",
+            "前句 personne n'entendait 后接否定递进 pas même 表示「甚至连……也不」，不能用表「亲自」的 moi-même 构成 pas moi-même"
+          ],
+          [
+            "même je",
+            "副词 même 后不能直接放弱式主语代词 je，须用重读代词 moi"
+          ],
+          [
+            "moi-mêmes",
+            "pas 后须接前置 même moi 表「甚至连我也」，且第一人称单数 moi 不能加复数词尾 -mêmes"
+          ]
+        ],
+        "h": "表示「甚至连我也（没听见）」",
+        "z": "在这间嘈杂的大厅里，没人听得见演讲者，甚至连坐在第一排的我也听不见。",
+        "y": "副词 même 放在重读代词前表示「甚至连……也」（pas même moi），区别于后置强调「亲自」的 moi-même",
+        "g": "ton-meme-emphatic"
+      },
+      {
+        "k": "f",
+        "s": "Personne ne m'a aidé : j'ai réparé cette vieille horloge {moi-même}.",
+        "r": [],
+        "z": "没人帮我：这座旧座钟是我亲手修好的。",
+        "y": "重读代词后加 -même（moi-même）强调「亲自、自己动手」，原句正确",
+        "g": "ton-meme-emphatic"
+      },
+      {
+        "s": "Ma sœur habite à Lyon : je [lui] écris chaque semaine et je passe l'été chez elle.",
+        "x": [
+          [
+            "elle",
+            "动词 écris 前代替 à ma sœur 须用男女通用的间宾代词 lui，重读代词 elle 不能放动词前"
+          ],
+          [
+            "la",
+            "écrire à qqn 接间接宾语，动词前须用间宾代词 lui 而非直宾代词 la"
+          ],
+          [
+            "leur",
+            "前文 Ma sœur 为单数，动词前间宾代词须用单数 lui，不用复数 leur"
+          ]
+        ],
+        "h": "动词前间接宾语代词（指 Ma sœur）",
+        "z": "我姐姐住在里昂：我每周给她写信，夏天也去她家住。",
+        "y": "动词前的间接宾语代词 lui 男女通用，指代女性 Ma sœur 仍用 lui；介词 chez 后才用重读代词 elle",
+        "g": "ton-lui-two-roles"
+      },
+      {
+        "s": "J'ai téléphoné à Claire ce matin, puis je suis allé déjeuner avec [elle].",
+        "x": [
+          [
+            "lui",
+            "介词 avec 后须用重读代词，重读代词 lui 只指阳性，前文 Claire 为女性须用 elle"
+          ],
+          [
+            "la",
+            "la 是冠词或动词前直宾代词，不能放在介词 avec 后面"
+          ],
+          [
+            "sa",
+            "sa 是主有形容词，后面须接名词，不能单独放在介词 avec 后面"
+          ]
+        ],
+        "h": "介词 avec 后的重读代词（指 Claire）",
+        "z": "我今天早上给克莱尔打了电话，然后和她一起吃了午饭。",
+        "y": "介词 avec 后用重读代词，与动词前男女通用的间宾 lui 不同，重读代词须区分性别，指 Claire 用 elle",
+        "g": "ton-lui-two-roles"
+      },
+      {
+        "k": "t",
+        "s": "Mon amie Nadia arrive demain : je vais [lui] prêter mes clés et aller au musée avec elle.",
+        "a": [],
+        "h": "动词前间接宾语代词（指 Nadia）",
+        "z": "我的女性朋友纳迪娅明天到：我要把钥匙借给她，并和她一起去博物馆。",
+        "y": "prêter à qqn 动词前用男女通用的间宾代词 lui（不随 Nadia 变 elle）",
+        "g": "ton-lui-two-roles"
+      },
+      {
+        "s": "Tu pars déjà ? Attends-[moi] deux minutes, je prends mon manteau !",
+        "x": [
+          [
+            "me",
+            "肯定命令式动词 Attends 后面不能用弱式宾语代词 me，须改用重读形式 -moi"
+          ],
+          [
+            "je",
+            "主语代词 je 不能放在肯定命令式动词 Attends 后面作宾语"
+          ],
+          [
+            "mon",
+            "mon 是主有形容词，不能放在肯定命令式动词 Attends 后面作宾语"
+          ]
+        ],
+        "h": "肯定命令式宾语代词（指我）",
+        "z": "你这就走了？等我两分钟，我拿一下外套！",
+        "y": "肯定命令式动词后第一人称单数宾语代词改用重读形式 → Attends-moi",
+        "g": "ton-imperative-moi"
+      },
+      {
+        "s": "Ces cerises sont délicieuses : donne-[m'en] une poignée, s'il te plaît !",
+        "x": [
+          [
+            "moi-en",
+            "肯定命令式动词 donne 后紧接 en 时，moi 须省音回 m'en，不写 moi-en"
+          ],
+          [
+            "me-en",
+            "肯定命令式 donne- 后遇 en 须发生省音写成 m'en，不能不省音写 me-en"
+          ],
+          [
+            "en-moi",
+            "肯定命令式中 en 须放在人称代词之后，语序为 donne-m'en"
+          ]
+        ],
+        "h": "肯定命令式第一人称 + en",
+        "z": "这些樱桃真好吃：请给我抓一把吧！",
+        "y": "肯定命令式后 -moi 紧接 en 时省音回 -m'en → donne-m'en",
+        "g": "ton-imperative-moi"
+      },
+      {
+        "k": "t",
+        "s": "Il est déjà huit heures : lève-[toi] vite pour ne pas rater le bus !",
+        "a": [],
+        "h": "肯定命令式自反代词（对应 tu）",
+        "z": "已经八点了：快起床，免得错过公交车！",
+        "y": "代动词肯定命令式中，第二人称单数自反代词后置并改用重读形式 → lève-toi",
+        "g": "ton-imperative-moi"
+      },
+      {
+        "s": "À l'oral familier, dans « — Tu prends un dessert ? — Moi pas. », la réplique « Moi pas » équivaut à [Pas moi].",
+        "x": [
+          [
+            "Moi aussi",
+            "前文 réplique「Moi pas」含否定词 pas 表示拒绝甜点（un dessert），与赞同的 Moi aussi 相反"
+          ],
+          [
+            "Moi non plus",
+            "前句 Tu prends un dessert 是肯定问句，并非否定句，不能等同于附和否定的 Moi non plus"
+          ],
+          [
+            "Moi si",
+            "前句 Tu prends un dessert 是肯定问句，而 Moi si 仅用于反驳否定句"
+          ]
+        ],
+        "h": "辨认口语变体 Moi pas 的含义",
+        "z": "在随意口语里，「——你要甜点吗？——我不要。」中的 Moi pas 等同于 Pas moi。",
+        "y": "口语中反驳肯定句常见 Moi pas / Moi non，意思相当于规范的 Pas moi",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral courant : « {Toi et moi, on} va prendre le premier train demain matin. »",
+        "r": [],
+        "z": "日常口语里：「你和我明早坐第一班火车。」",
+        "y": "口语中并列主语常用 on 总结并配第三人称单数动词，属常见口语用法，原句正确",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "k": "f",
+        "s": "Dans un registre soutenu : « {Moi seul} connais l'emplacement exact de ce manuscrit. »",
+        "r": [],
+        "z": "较正式语体中：「只有我知道这份手稿的确切位置。」",
+        "y": "第一、二人称重读代词带 seul 限定时，在较正式语体中可直接作动词主语并按第一人称变位（connais），原句正确",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans « Nous autres, les habitants du quartier, nous tenons à ce parc », « Nous autres » sert à [délimiter un groupe].",
+        "x": [
+          [
+            "remplacer un complément d'objet",
+            "Nous autres 位于句首与主语 nous 呼应，不充当宾语"
+          ],
+          [
+            "nier une affirmation",
+            "句中 nous tenons 为肯定句，Nous autres 不含否定意义"
+          ],
+          [
+            "poser une question",
+            "句末为句号且无疑问词，Nous autres 不构成疑问"
+          ]
+        ],
+        "h": "辨认 Nous autres 的语用功能",
+        "z": "在「我们这些街区居民很珍视这座公园」中，Nous autres 用来界定特定群体。",
+        "y": "nous autres / vous autres 用于圈定特定群体「我们这些人 / 你们这些人」",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans l'exclamation « Moi qui croyais qu'il viendrait tôt ! », la tournure « Moi qui… » exprime [la surprise déçue].",
+        "x": [
+          [
+            "une obligation juridique",
+            "句中为感叹句且含 croyais（原以为），不表示法律义务"
+          ],
+          [
+            "un ordre direct",
+            "句中没有命令式动词，Moi qui croyais 不用于下达命令"
+          ],
+          [
+            "une appartenance matérielle",
+            "句中无 être à 表归属结构，Moi qui croyais 不表物品归属"
+          ]
+        ],
+        "h": "辨认感叹句 Moi qui… 的语气",
+        "z": "在感叹句「我还以为他会早点来呢！」中，Moi qui… 表达落空与意外反差。",
+        "y": "重读代词 + qui 构成的感叹句（Moi qui croyais…）常用来表达意外、委屈或与预期相反",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans l'exclamation « Lui, mentir ? Je ne le croirai jamais ! », la tournure « Lui, mentir ? » exprime [l'incrédulité].",
+        "x": [
+          [
+            "une demande polie",
+            "句中带问号与感叹语境 Je ne le croirai jamais，并非礼貌请求"
+          ],
+          [
+            "un fait confirmé",
+            "后文 Je ne le croirai jamais 明确否定他会撒谎，并非确认事实"
+          ],
+          [
+            "une consigne écrite",
+            "前文 exclamation 与 Je ne le croirai jamais 表明这是难以置信的感叹反问，并非书面操作指令"
+          ]
+        ],
+        "h": "辨认独立不定式感叹句的语气",
+        "z": "在感叹反问「他会撒谎？我决不相信！」中，Lui, mentir ? 表达难以置信。",
+        "y": "重读代词加独立不定式（Lui, mentir ?）用于表达强烈反问与难以置信",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans « Cette idée n'est pas mauvaise en soi, mais elle coûte trop cher », « en soi » signifie [en elle-même].",
+        "x": [
+          [
+            "chez lui",
+            "en soi 评价抽象主语 Cette idée 本身，不表示地点 chez lui"
+          ],
+          [
+            "avec eux",
+            "句中未提及复数人物，en soi 不表示陪同关系 avec eux"
+          ],
+          [
+            "pour nous",
+            "en soi 用于就事论事，不表示对象「为了我们」"
+          ]
+        ],
+        "h": "辨认书面短语 en soi 的意思",
+        "z": "在「这个想法本身不坏，但成本太高」中，en soi 意为「就其本身而言」。",
+        "y": "固定短语 en soi 意为「本身、就其自身而言」（en elle-même / en lui-même）",
+        "g": "ton-soi-idioms"
+      },
+      {
+        "s": "Dans « Vous êtes invité à la cérémonie, cela va de soi », l'expression « cela va de soi » signifie [c'est évident].",
+        "x": [
+          [
+            "c'est interdit",
+            "前文 Vous êtes invité 明确表示获邀，与「禁止」相反"
+          ],
+          [
+            "c'est incertain",
+            "cela va de soi 表示理所当然、不言而喻，并非「不确定」"
+          ],
+          [
+            "c'est impossible",
+            "前文肯定获邀，与「不可能」矛盾"
+          ]
+        ],
+        "h": "辨认固定表达 cela va de soi 的含义",
+        "z": "在「您受邀出席典礼，这是不言而喻的」中，cela va de soi 意为「理所当然」。",
+        "y": "cela va de soi 是固定书面表达，意为「不言而喻、理所当然」",
+        "g": "ton-soi-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Après des années d'hôtel, il est précieux d'avoir un vrai {chez-soi} et d'apprendre à agir de soi-même.",
+        "r": [],
+        "z": "住了多年旅馆之后，拥有一个真正属于自己的家并学会自主行动十分珍贵。",
+        "y": "名词化表达 un chez-soi（自己的家）与固定短语 agir de soi-même（自主行动）均保留 soi，原句正确",
+        "g": "ton-soi-idioms"
+      },
+      {
+        "s": "L'artisan travaille avec sérieux : ses anciens clients [lui] restent fidèles depuis vingt ans.",
+        "x": [
+          [
+            "le",
+            "形容词 fidèles 搭配介词 à（fidèle à qqn），常规前置须用间接宾语代词 lui 而非直宾 le"
+          ],
+          [
+            "la",
+            "fidèles 搭配介词 à，且前文 L'artisan 为阳性单数，不能用阴性直宾代词 la"
+          ],
+          [
+            "leur",
+            "前文 L'artisan 为单数人物，动词 restent 前的常规间宾代词须用单数 lui，不能用复数 leur"
+          ]
+        ],
+        "h": "形容词 fidèle à + 人（常规前置间宾）",
+        "z": "这位手艺人工作一丝不苟：他的老客户们二十年来一直忠于他。",
+        "y": "形容词 fidèle à 接人无对比强调时，常规做法是在动词前用间接宾语代词 lui / leur → lui restent fidèles",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Paul organise le pique-nique avec [toi et moi] samedi midi.",
+        "x": [
+          [
+            "tu et je",
+            "介词 avec 后接并列人称不能用弱式主语代词 tu / je，须用重读代词 toi et moi"
+          ],
+          [
+            "te et me",
+            "te / me 是动词前宾语代词，不能放在介词 avec 后面并列"
+          ],
+          [
+            "ton et mon",
+            "ton / mon 是主有形容词，后面缺名词，不能接在介词 avec 后指人"
+          ]
+        ],
+        "h": "介词 avec + 并列人称（你和我）",
+        "z": "保罗周六中午和你我一起筹备野餐。",
+        "y": "介词 avec 后接并列人称代词时，全部使用重读代词并把 moi 放后 → toi et moi",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Ces conseillers connaissent le dossier : pour toute question, les candidats [s'adressent à eux].",
+        "x": [
+          [
+            "se leur adressent",
+            "代词式动词 s'adresser à 接人时不能将间宾 leur 与 se 并排前置，须留在动词后写 à eux"
+          ],
+          [
+            "s'adressent à ils",
+            "介词 à 后不能接主语代词 ils，回指阳性复数 Ces conseillers 须用重读代词 eux"
+          ],
+          [
+            "s'adressent à elles",
+            "前文 Ces conseillers 为阳性复数，介词 à 后的重读代词须用阳性 à eux 而非阴性 à elles"
+          ]
+        ],
+        "h": "代词式动词 s'adresser à + 人（指 Ces conseillers）",
+        "z": "这些顾问熟悉这份材料：有任何问题，候选人们都直接向他们咨询。",
+        "y": "代词式动词 s'adresser à 接具体人时不能前置 leur，须在动词后写 à + 重读代词 → s'adressent à eux",
+        "g": "ton-after-prep"
+      },
+      {
+        "s": "Claire a beaucoup de talent : personne dans l'atelier ne peint comme [elle].",
+        "x": [
+          [
+            "la",
+            "la 是动词前直宾代词，不能放在 comme 后面指代 Claire"
+          ],
+          [
+            "sa",
+            "sa 是主有形容词，后面缺名词，不能单独跟在 comme 后面"
+          ],
+          [
+            "lui",
+            "前文 Claire 为阴性单数，comme 后须用阴性重读代词 elle 而非阳性 lui"
+          ]
+        ],
+        "h": "comme + 重读代词（指 Claire）",
+        "z": "克莱尔很有天赋：画室里没人画得像她一样好。",
+        "y": "comme 后面接人称代词须用重读代词，指代阴性单数 Claire → comme elle",
+        "g": "ton-comparative"
+      },
+      {
+        "s": "Dans la salle vide, je n'ai vu [ni lui ni elle] après le spectacle.",
+        "x": [
+          [
+            "ni il ni elle",
+            "ni … ni 并列宾语离开动词前槽位，不能用主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "ni le ni la",
+            "le / la 是动词前弱式直宾代词，不能放进 ni … ni 并列宾语结构中"
+          ],
+          [
+            "ni son ni sa",
+            "空位在 je n'ai vu 后作人物宾语，son / sa 是主有形容词且后面缺名词，不能用于 ni … ni 指代人物"
+          ]
+        ],
+        "h": "ni … ni 并列人称宾语（他、她）",
+        "z": "在空荡荡的大厅里，演出结束后我既没看见他也没看见她。",
+        "y": "ni … ni 并列人称宾语离开动词前弱式槽位，须全部用重读代词 → ni lui ni elle",
+        "g": "ton-comparative"
+      },
+      {
+        "s": "Non, tu confonds avec Paul : ce n'est pas [lui] sur cette photo.",
+        "x": [
+          [
+            "il",
+            "否定呈现结构 ce n'est pas 后不能接主语代词 il，须用重读代词 lui"
+          ],
+          [
+            "le",
+            "le 是动词前直宾代词，不能跟在 ce n'est pas 后面指代 Paul"
+          ],
+          [
+            "elle",
+            "前文明确提到男性 Paul，ce n'est pas 后回指须用阳性重读代词 lui 而非阴性 elle"
+          ]
+        ],
+        "h": "ce n'est pas + 重读代词（指 Paul）",
+        "z": "不，你把保罗弄混了：这张照片上不是他。",
+        "y": "c'est 的否定形式 ce n'est pas 后同样接重读代词，指代阳性 Paul → lui",
+        "g": "ton-cest"
+      },
+      {
+        "s": "Aujourd'hui j'ai ouvert le débat ; demain matin, ce sera [toi] qui accueilleras les invités.",
+        "x": [
+          [
+            "tu",
+            "将来时呈现结构 ce sera 后不能接主语代词 tu，须用重读代词 toi"
+          ],
+          [
+            "te",
+            "te 是动词前宾语代词，不能跟在 ce sera 后面"
+          ],
+          [
+            "moi",
+            "后文从句动词 accueilleras 为第二人称单数变位，主语须为 toi 而非第一人称 moi"
+          ]
+        ],
+        "h": "ce sera + 重读代词（与 accueilleras 呼应）",
+        "z": "今天由我开启了辩论；明天早上就该由你来迎接客人了。",
+        "y": "c'est 的将来时 ce sera 后同样接重读代词，且与第二人称单数 accueilleras 呼应 → toi",
+        "g": "ton-cest"
+      },
+      {
+        "s": "Il se fait tard et la porte va fermer : va-[t'en] tout de suite !",
+        "x": [
+          [
+            "toi-en",
+            "肯定命令式 va 后紧接 en 时，toi 须省音回 t'en，不能写作 toi-en"
+          ],
+          [
+            "te-en",
+            "肯定命令式 va 后遇元音 en 须发生省音写作 t'en，不能保留未省音的 te-en"
+          ],
+          [
+            "m'en",
+            "动词 va 是第二人称单数命令式（s'en aller），自反代词须同人称用 t'en，不能用第一人称 m'en"
+          ]
+        ],
+        "h": "肯定命令式 s'en aller（遇 en 省音）",
+        "z": "天色已晚，门马上要关了：赶紧走吧！",
+        "y": "肯定命令式动词后 -toi 紧接代词 en 时须省音回 -t'en → va-t'en",
+        "g": "ton-imperative-moi"
+      },
+      {
+        "s": "Tes parents attendent un appel : tu peux [leur parler] ce soir et leur répondre demain.",
+        "x": [
+          [
+            "leurs parler",
+            "位于动词前的间接宾语代词 leur 不加 -s，不能写成主有形容词 leurs"
+          ],
+          [
+            "les parler",
+            "parler 搭配介词 à（parler à qqn），不能用直接宾语代词 les 代替 à tes parents"
+          ],
+          [
+            "lui parler",
+            "前文 Tes parents 为复数，间接宾语代词须用复数 leur 而非单数 lui"
+          ]
+        ],
+        "h": "常规间宾动词 parler à + 人（指 Tes parents）",
+        "z": "你父母在等你的电话：你今晚可以和他们通话，明天再回复他们。",
+        "y": "parler à 与 téléphoner à 属常规间宾动词，接复数人 Tes parents 时前置 leur → leur parler",
+        "g": "ton-penser-a"
+      },
+      {
+        "s": "Mes cousins ont un programme chargé : [eux tous] partent visiter la citadelle dès huit heures.",
+        "x": [
+          [
+            "ils tous",
+            "tous 紧接代词作全体限定主语时不能用弱式主语代词 ils，须用重读代词 eux tous"
+          ],
+          [
+            "les tous",
+            "les 是冠词或直宾代词，不能与 tous 连用作动词 partent 的主语"
+          ],
+          [
+            "leurs tous",
+            "leurs 是主有形容词，后面须接名词，不能与 tous 连用作动词 partent 的主语"
+          ]
+        ],
+        "h": "重读代词 + tous（指 Mes cousins 全体）",
+        "z": "我的表兄弟们行程很满：他们全体八点就动身去参观城堡。",
+        "y": "重读代词后接 tous 限定全体，对应阳性复数 Mes cousins → eux tous",
+        "g": "ton-emphasis-standalone"
+      },
+      {
+        "s": "À l'oral familier, dans « — Tu veux encore du café ? — Moi non, merci. », la réplique « Moi non » équivaut à [Pas moi].",
+        "x": [
+          [
+            "Moi aussi",
+            "前文引语「Moi non, merci」含否定词 non 表示拒绝再来一杯咖啡，与赞同的 Moi aussi 相反"
+          ],
+          [
+            "Moi non plus",
+            "问句 Tu veux encore du café 是肯定问句，并非否定句，不能等同于附和否定的 Moi non plus"
+          ],
+          [
+            "Moi si",
+            "问句 Tu veux encore du café 是肯定问句，而 Moi si 仅用于反驳否定句"
+          ]
+        ],
+        "h": "辨认变体 Moi non 的含义",
+        "z": "在随意对话中，「——你还想要点咖啡吗？——我不要了，谢谢。」中的 Moi non 等同于 Pas moi。",
+        "y": "随意对话中反驳肯定说法除 Moi pas 外也常见 Moi non，意思相当于规范的 Pas moi",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans un registre soutenu, dans « Toi-même sais combien ce travail demande de soin », le groupe « Toi-même » remplit la fonction de [sujet direct du verbe].",
+        "x": [
+          [
+            "complément d'objet direct",
+            "Toi-même 置于变位动词 sais 之前并支配第二人称单数变位，充当主语而非直接宾语"
+          ],
+          [
+            "complément de lieu",
+            "Toi-même 指代听话人并支配动词 sais，不表示地点状语"
+          ],
+          [
+            "adjectif possessif",
+            "Toi-même 是带 -même 限定的重读代词，后面不接名词，不是主有形容词"
+          ]
+        ],
+        "h": "辨认带 -même 限定的直接主语功能",
+        "z": "在较正式语体「连你自己都知道这项工作需要多细心」中，Toi-même 充当动词的直接主语。",
+        "y": "第一、二人称重读代词带 seul 或 -même 限定时，在较正式语体中可直接充当变位动词主语（Toi-même sais）",
+        "g": "ton-literary-spoken-uses"
+      },
+      {
+        "s": "Dans « Vous autres, les musiciens, vous entendez chaque nuance », « Vous autres » sert à [délimiter un groupe].",
+        "x": [
+          [
+            "remplacer un complément d'objet",
+            "Vous autres 位于句首与主语 vous 呼应，不充当动词宾语"
+          ],
+          [
+            "exprimer une négation",
+            "句中 vous entendez 为肯定句，Vous autres 不含否定意义"
+          ],
+          [
+            "poser une question",
+            "句末为句号且无疑问词，Vous autres 不构成疑问"
+          ]
+        ],
+        "h": "辨认 Vous autres 的语用功能",
+        "z": "在「你们这些音乐家能听出每一处细微差别」中，Vous autres 用来界定特定群体。",
+        "y": "nous autres / vous autres 用于圈定特定群体「我们这些人 / 你们这些人」，读到能认",
+        "g": "ton-literary-spoken-uses"
+      }
+    ],
+    "poss-dem": [
+      {
+        "s": "Je te présente Paul : c'est [mon ami] d'enfance.",
+        "x": [
+          [
+            "un mon ami",
+            "主有形容词 mon 本身已是限定词，不能与不定冠词 un 并用于 ami 前"
+          ],
+          [
+            "le mon ami",
+            "主有形容词 mon 不能与定冠词 le 同时修饰名词 ami"
+          ],
+          [
+            "ce mon ami",
+            "c'est 后接单个名词短语（d'enfance 修饰），指示形容词 ce 与主有形容词 mon 不能并列叠加"
+          ]
+        ],
+        "h": "主有形容词（我的朋友）",
+        "z": "我给你介绍保罗：他是我的发小。",
+        "y": "主有形容词本身就是限定词，不能与冠词或指示形容词并列叠加 → mon ami",
+        "g": "poss-adj-basic"
+      },
+      {
+        "s": "Ce week-end, je pars à la montagne avec [un de mes amis].",
+        "x": [
+          [
+            "un mon ami",
+            "不能把不定冠词 un 与主有形容词 mon 直接叠放，表达「我的一个朋友」须用 un de mes amis"
+          ],
+          [
+            "un de mon ami",
+            "avec 后表示「我的一个朋友」，un de 指整体中的一位，须接复数 mes amis 而非单数"
+          ],
+          [
+            "une de mes amis",
+            "后文无阴性复数 amies，且 amis 为阳性复数，对应阳性单数用 un de mes amis"
+          ]
+        ],
+        "h": "表示「我的一个朋友」",
+        "z": "这个周末我和我的一个朋友去山上。",
+        "y": "表示「我的一个……」用 un / une de mes + 复数名词 → un de mes amis",
+        "g": "poss-adj-basic"
+      },
+      {
+        "k": "f",
+        "s": "Dimanche, nous invitons {mon frère et sœur} à déjeuner à la maison.",
+        "r": [
+          "mon frère et ma sœur"
+        ],
+        "z": "周日我们请我的哥哥和妹妹来家里吃午饭。",
+        "y": "frère（阳性）与 sœur（阴性）性数不同，并列时主有形容词须分别重复 → mon frère et ma sœur",
+        "g": "poss-adj-basic"
+      },
+      {
+        "s": "En voyant Paul et Claire devant le garage, le voisin précise : « C'est [sa voiture à lui]. »",
+        "x": [
+          [
+            "son voiture à lui",
+            "En voyant Paul et Claire 的语境中提示为 sa voiture，voiture 是辅音开头的阴性单数名词，主有形容词须用阴性 sa"
+          ],
+          [
+            "sa voiture à il",
+            "介词 à 后不能放主语代词 il，消歧须用重读代词 à lui"
+          ],
+          [
+            "ses voiture à lui",
+            "前文 C'est 为单数且中心词 voiture 为单数名词，不能搭配复数主有形容词 ses"
+          ]
+        ],
+        "h": "消除 sa voiture 归属歧义（指保罗的）",
+        "z": "看见克莱尔和保罗站在车库前，邻居说明道：「这是他（保罗）的车。」",
+        "y": "Claire（女）与 Paul（男）同在场时，第三者说 sa voiture 有男女归属歧义，补 à lui 明确指保罗的，且 voiture 为阴性单数用 sa",
+        "g": "poss-adj-basic"
+      },
+      {
+        "s": "Claire est venue avec moi : c'est [ma meilleure amie] depuis le lycée.",
+        "x": [
+          [
+            "mon meilleure amie",
+            "指代 Claire 且紧邻主有形容词的 meilleure 以辅音开头，阴性单数恢复用 ma，不换 mon"
+          ],
+          [
+            "mes meilleure amie",
+            "前文 Claire 与 c'est 均为单数，不能搭配复数主有形容词 mes"
+          ],
+          [
+            "m'meilleure amie",
+            "主有形容词 ma 不发生省音写法，辅音前直接用 ma"
+          ]
+        ],
+        "h": "主有形容词 + 前置形容词（我最好的女性朋友）",
+        "z": "克莱尔跟我一起来了：她从高中起就是我最好的朋友。",
+        "y": "是否换 mon 看紧邻的词：中间插入辅音开头的 meilleure 后，阴性单数恢复 ma → ma meilleure amie",
+        "g": "poss-adj-vowel-mon"
+      },
+      {
+        "s": "Mes étudiants m'ont posé des questions : je [leur] ai rendu leurs copies corrigées.",
+        "x": [
+          [
+            "leurs",
+            "位于助动词 ai 前的是间接宾语代词 leur，不加复数 s"
+          ],
+          [
+            "les",
+            "rendre quelque chose à quelqu'un 中人作间接宾语，动词前须用 leur 而非直宾 les"
+          ],
+          [
+            "lui",
+            "前文 Mes étudiants 为复数，间接宾语代词须用复数 leur，不能用单数 lui"
+          ]
+        ],
+        "h": "动词前间接宾语代词（指 Mes étudiants）",
+        "z": "我的学生们问了我几个问题：我把批改好的卷子还给他们了。",
+        "y": "动词前的间接宾语代词 leur 不加 s（对比名词前复数主有形容词 leurs copies）",
+        "g": "poss-adj-leur"
+      },
+      {
+        "k": "f",
+        "s": "En entrant dans la salle chauffée, tous les spectateurs ont enlevé {leur manteau}.",
+        "r": [],
+        "z": "走进暖气充足的大厅时，所有观众都脱下了各自的外套。",
+        "y": "多人各有一件同类物品的分配义中，侧重每人一件用单数 leur manteau 完全合法，原句正确",
+        "g": "poss-adj-leur"
+      },
+      {
+        "s": "Ce premier chapitre était long, mais [cet autre chapitre] se lit très vite.",
+        "x": [
+          [
+            "ce autre chapitre",
+            "后接单数动词 se lit，紧邻指示形容词的 autre 以元音开头且中心词为阳性单数，须用 cet"
+          ],
+          [
+            "cette autre chapitre",
+            "前文 Ce premier chapitre 已提示阳性单数且后接 se lit，不能用阴性 cette"
+          ],
+          [
+            "ces autre chapitre",
+            "后接单数动词 se lit，不能搭配复数指示形容词 ces"
+          ]
+        ],
+        "h": "阳性单数指示形容词 + autre chapitre",
+        "z": "第一章很长，但这另一章读起来很快。",
+        "y": "指示形容词看紧邻词读音：阳性单数 chapitre 前紧跟元音开头的 autre → cet autre chapitre",
+        "g": "dem-adj-forms"
+      },
+      {
+        "s": "Regarde [ces] tableaux accrochés au mur : leurs couleurs sont éclatantes.",
+        "x": [
+          [
+            "c'est",
+            "c'est 是「这是」主谓结构，不能放在复数名词 tableaux 前作限定词"
+          ],
+          [
+            "ce",
+            "tableaux 为复数名词，不能用阳性单数指示形容词 ce"
+          ],
+          [
+            "cet",
+            "tableaux 为复数且以辅音开头，不能用阳性单数 cet"
+          ]
+        ],
+        "h": "指示形容词（这些画）",
+        "z": "看看墙上挂着的这些画：它们的色彩真鲜亮。",
+        "y": "复数名词 tableaux 前的指示形容词写 ces（区别于呈现结构 c'est 与单数 ce / cet）",
+        "g": "dem-adj-forms"
+      },
+      {
+        "s": "De nombreux jeunes quittent la campagne pour la ville ; [ce phénomène] transforme les villages.",
+        "x": [
+          [
+            "cette phénomène",
+            "后接单数动词 transforme，中心词 phénomène 为阳性单数名词（un phénomène），不能用阴性 cette"
+          ],
+          [
+            "cet phénomène",
+            "后接单数动词 transforme，中心词 phénomène 以辅音开头，阳性单数前用 ce，不用 cet"
+          ],
+          [
+            "ces phénomène",
+            "phénomène 与动词 transforme 均为单数，不能用复数 ces"
+          ]
+        ],
+        "h": "指示形容词 + 概括名词（这一现象）",
+        "z": "许多年轻人离开乡村前往城市；这一现象正在改变村庄。",
+        "y": "书面语用「ce + 概括名词」回指前文整件事，phénomène 为辅音开头阳性单数 → ce phénomène",
+        "g": "dem-adj-forms"
+      },
+      {
+        "s": "Mon chien est très calme, mais [celui du] voisin aboie toute la nuit.",
+        "x": [
+          [
+            "celui de le",
+            "空后接阳性单数名词 voisin，介词 de 与定冠词 le 必须缩合为 du，不能分开写作 de le"
+          ],
+          [
+            "celle du",
+            "前文 Mon chien 为阳性单数，指示代词须用阳性单数 celui"
+          ],
+          [
+            "ceux du",
+            "前文 Mon chien 与动词 aboie 均为单数，不能用复数 ceux"
+          ]
+        ],
+        "h": "指示代词 + de + le voisin",
+        "z": "我的狗很安静，但邻居家的那只狗叫了一整夜。",
+        "y": "代替阳性单数 Mon chien 用 celui，后面的 de + le 缩合为 du → celui du",
+        "g": "dem-pron-celui"
+      },
+      {
+        "s": "Tu as vu ce livre sur la table ? C'est [celui dont] le professeur a parlé ce matin.",
+        "x": [
+          [
+            "celui qui",
+            "从句已有主语 le professeur，parler de 的 de 补语空位须用 dont，不能用主语关系词 qui"
+          ],
+          [
+            "celui que",
+            "parler 搭配介词 de（parler d'un livre），缺 de 补语时须用 dont 而非直宾 que"
+          ],
+          [
+            "celle dont",
+            "前文 ce livre 为阳性单数，指示代词须用阳性 celui"
+          ]
+        ],
+        "h": "指示代词 + 关系代词（parler de）",
+        "z": "你看到桌上那本书了吗？就是老师今早提到的那一本。",
+        "y": "代替阳性单数 ce livre 用 celui，从句动词 parler de 缺 de 补语 → celui dont",
+        "g": "dem-pron-celui"
+      },
+      {
+        "s": "Parmi tous ces candidats, je soutiens [ceux qui] proposent des solutions concrètes.",
+        "x": [
+          [
+            "ce qui",
+            "前文指代具体的人 tous ces candidats 且动词 proposent 为复数，不能用中性单数 ce qui"
+          ],
+          [
+            "celui qui",
+            "从句动词 proposent 为复数，不能搭配单数指示代词 celui"
+          ],
+          [
+            "ceux que",
+            "从句动词 proposent 缺主语而非直接宾语，须用主语关系词 qui"
+          ]
+        ],
+        "h": "指代具体人（那些提出方案的人）",
+        "z": "在所有候选人中，我支持那些提出具体方案的人。",
+        "y": "代替具体复数人 tous ces candidats 且作从句主语，用 ceux qui（区别于指抽象事物的中性 ce qui）",
+        "g": "dem-pron-celui"
+      },
+      {
+        "s": "Notre jardin est petit, mais nos voisins adorent [le leur].",
+        "x": [
+          [
+            "les leurs",
+            "提示明确所指为单数 leur jardin（un jardin），主有代词的数随所指对象定，须用单数 le leur，不能用复数 les leurs"
+          ],
+          [
+            "la leur",
+            "jardin 是阳性单数名词（un jardin），不能用阴性定冠词 la"
+          ],
+          [
+            "leur",
+            "动词 adorent 后须用完整主有代词代替 leur jardin，前面必须带定冠词 le，单独写 leur 缺冠词"
+          ]
+        ],
+        "h": "主有代词（代替 leur jardin）",
+        "z": "我们的花园很小，但邻居们很喜欢他们自己的花园。",
+        "y": "代替阳性单数 leur jardin 的主有代词带定冠词 le → le leur（区别于动词前双宾语代词）",
+        "g": "poss-pron-basic"
+      },
+      {
+        "s": "Le petit garçon a peur de traverser : sa mère lui tient [la] main.",
+        "x": [
+          [
+            "sa",
+            "间接宾语代词 lui 已明示归属，未带描绘性修饰的身体部位用定冠词 la，不用主有词 sa"
+          ],
+          [
+            "le",
+            "main 是阴性单数名词（une main），不能用阳性定冠词 le"
+          ],
+          [
+            "les",
+            "main 为单数名词（une main），不能搭配复数定冠词 les"
+          ]
+        ],
+        "h": "间接宾语 lui 后的身体部位限定词",
+        "z": "小男孩不敢过马路：他妈妈牵着他的手。",
+        "y": "间接宾语代词 lui 已经说明手的归属，身体部位用定冠词 → lui tient la main",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "Sur le passeport, on note qu'elle a [les] yeux verts et les cheveux bouclés.",
+        "x": [
+          [
+            "aux",
+            "avoir 是直接及物动词，描述外貌特征（yeux verts）直接接定冠词 les，不能加介词 à 缩合为 aux"
+          ],
+          [
+            "le",
+            "yeux 为复数名词（与复数形容词 verts 呼应），不能用单数定冠词 le"
+          ],
+          [
+            "son",
+            "yeux 为复数名词（与 verts 呼应），不能用单数主有形容词 son"
+          ]
+        ],
+        "h": "avoir 描述外貌的定冠词",
+        "z": "护照上记录着她有一双绿眼睛和一头卷发。",
+        "y": "avoir 描述人的外貌或状态特征常规用定冠词（avoir les yeux verts，不定冠词 des yeux verts 也可见）",
+        "g": "poss-body-def"
+      },
+      {
+        "k": "f",
+        "s": "Pour prêter serment devant le juge, le témoin lève {sa main droite}.",
+        "r": [
+          "la main droite"
+        ],
+        "z": "在法官面前宣誓时，证人举起右手。",
+        "y": "droite 属于区分左右的分类性修饰语，归属已由主语 le témoin 说清，仍用定冠词 → la main droite",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "Avant de monter sur scène, la violoniste respire lentement : [ses] mains tremblent encore un peu.",
+        "x": [
+          [
+            "sa",
+            "mains 与动词 tremblent 均为复数，不能用单数主有形容词 sa"
+          ],
+          [
+            "son",
+            "mains 与动词 tremblent 均为复数，不能用单数主有形容词 son"
+          ],
+          [
+            "leur",
+            "前文拥有者 la violoniste 为单数且 mains 为复数，不能用复数拥有者单数形 leur"
+          ]
+        ],
+        "h": "身体部位作主语且句无间宾代词（她的）",
+        "z": "登台前，这位女小提琴手缓缓呼吸：她的手还有些发抖。",
+        "y": "身体部位作句子主语且句中无 me / lui 等间接代词标明归属时，用主有形容词更自然 → ses mains tremblent",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "Malgré le froid, le promeneur avance tranquillement, [les] mains dans les poches.",
+        "x": [
+          [
+            "le",
+            "mains 是复数名词，姿态状语不能用单数定冠词 le"
+          ],
+          [
+            "la",
+            "mains 是复数名词，姿态状语不能用阴性单数定冠词 la"
+          ],
+          [
+            "de",
+            "姿态状语短语须带定冠词（les mains dans les poches），不能改用介词 de"
+          ]
+        ],
+        "h": "姿态状语短语的限定词",
+        "z": "尽管天冷，散步者仍双手插兜从容前行。",
+        "y": "表示姿态的独立状语短语用定冠词 → les mains dans les poches",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "Lors du vote en assemblée, chacun exprime librement [son] opinion personnelle.",
+        "x": [
+          [
+            "leur",
+            "主语是单数代词 chacun，对应的主有形容词须用单数系列 son / sa / ses，不用 leur"
+          ],
+          [
+            "sa",
+            "opinion 是以元音开头的阴性单数名词，须换用 son 避免元音碰撞"
+          ],
+          [
+            "ses",
+            "opinion personnelle 为单数，不能用复数主有形容词 ses"
+          ]
+        ],
+        "h": "主语 chacun 对应的主有形容词",
+        "z": "在大会投票时，每个人都自由表达自己的个人意见。",
+        "y": "chacun 作主语对应 son / sa / ses；opinion 虽为阴性但以元音开头 → son",
+        "g": "poss-on-chacun"
+      },
+      {
+        "s": "Les deux vestes sont à ta taille : tu préfères [cette veste-ci] ou celle-là ?",
+        "x": [
+          [
+            "ce veste-ci",
+            "与后文阴性单数 celle-là 对应，中心词 veste 为阴性单数（une veste），不能用阳性 ce"
+          ],
+          [
+            "cet veste-ci",
+            "与后文阴性单数 celle-là 对应，中心词 veste 为辅音开头的阴性名词，不能用阳性 cet"
+          ],
+          [
+            "ces veste-ci",
+            "与后文单数 celle-là 形成二者择一对比，不能用复数指示形容词 ces"
+          ]
+        ],
+        "h": "近远对比（这件外套）",
+        "z": "这两件外套都合你的尺码：你更喜欢这件还是那件？",
+        "y": "与后文 celle-là 形成近远对比时用 -ci，veste 为阴性单数 → cette veste-ci",
+        "g": "dem-ci-la-contrast"
+      },
+      {
+        "s": "À l'oral, pour insister sur une personne précise : « [Cette actrice-là], je ne l'oublierai jamais ! »",
+        "x": [
+          [
+            "Ce actrice-là",
+            "actrice 是阴性单数名词（une actrice），不能用阳性指示形容词 ce"
+          ],
+          [
+            "Cet actrice-là",
+            "提示「那位女演员」为阴性名词，即使元音开头也须用 cette，不用只配阳单的 cet"
+          ],
+          [
+            "Ces actrice-là",
+            "actrice 与后文 l' 均为单数，不能用复数 ces"
+          ]
+        ],
+        "h": "口语加强指示（那位女演员）",
+        "z": "口语中强调某位特定人物：「那位女演员，我决不会忘记她！」",
+        "y": "口语单用 -là 加强指示，actrice 为阴性单数 → Cette actrice-là",
+        "g": "dem-ci-la-contrast"
+      },
+      {
+        "s": "Je vis à Bordeaux maintenant, donc [en ce moment] je cherche un appartement près du tramway.",
+        "x": [
+          [
+            "à ce moment-là",
+            "前文 maintenant 与现在时 cherche 指当下，à ce moment-là 指过去或将来的「那时」"
+          ],
+          [
+            "en cet moment",
+            "前文 maintenant 提示眼下「目前」，moment 以辅音开头，阳性单数前用 ce，不用 cet"
+          ],
+          [
+            "en cette moment",
+            "moment 是阳性名词（un moment），不能用阴性 cette"
+          ]
+        ],
+        "h": "表示眼下「目前」",
+        "z": "我现在住在波尔多，所以目前正在找轻轨附近的公寓。",
+        "y": "表示眼下「目前」用 en ce moment（对比指过去或将来「那时」的 à ce moment-là）",
+        "g": "dem-time-ci-la"
+      },
+      {
+        "s": "Depuis lundi il pleut sans arrêt : [ces jours-ci], tout le monde sort avec un parapluie.",
+        "x": [
+          [
+            "ce jours-ci",
+            "提示「这几天」且名词 jours 为复数，不能用阳性单数指示形容词 ce"
+          ],
+          [
+            "cette jours-ci",
+            "提示「这几天」且名词 jours 为阳性复数，不能用阴性单数 cette"
+          ],
+          [
+            "ses jours-ci",
+            "此处表达近期「这几天」须用指示形容词 ces，不能用主有形容词 ses"
+          ]
+        ],
+        "h": "表示近期「这几天」",
+        "z": "从周一起雨就下个不停：这几天大家出门都带着伞。",
+        "y": "指延续到当下的近期时段用 ces jours-ci，jours 为复数配 ces",
+        "g": "dem-time-ci-la"
+      },
+      {
+        "k": "f",
+        "s": "Le 14 juillet, le village organise un grand feu d'artifice ; {ce jour}, la place reste réservée aux piétons.",
+        "r": [],
+        "z": "7 月 14 日村里会举办大型烟花表演；这一天广场只对行人开放。",
+        "y": "前文已明确点出 Le 14 juillet，回指该日期时省略 -là 写作 ce jour 在语境清晰时同样成立，原句正确",
+        "g": "dem-time-ci-la"
+      },
+      {
+        "s": "Avant de commencer l'examen, retenez bien [ceci] : les téléphones doivent rester éteints.",
+        "x": [
+          [
+            "ce",
+            "独立作动词 retenez 的宾语引出下文不能用非重读的 ce，须用中性指示代词 ceci"
+          ],
+          [
+            "celui",
+            "retenez bien 后冒号引出整条规定而非具体阳性名词，不能用 celui"
+          ],
+          [
+            "celle",
+            "retenez bien 后冒号引出整条规定而非具体阴性名词，不能用 celle"
+          ]
+        ],
+        "h": "引出下文的中性指示代词",
+        "z": "考试开始前请牢记这一点：手机必须保持关机。",
+        "y": "中性指示代词 ceci 用于引出冒号后的下文内容 → retenez bien ceci",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "s": "Le projet a pris deux mois de retard, et [cela] a surpris toute la direction.",
+        "x": [
+          [
+            "ce",
+            "实义动词 a surpris 的主语不能用 ce，须用中性指示代词 cela（口语 ça）"
+          ],
+          [
+            "celui",
+            "前文无指代具体阳性名词的先行词，回指整件事须用中性 cela"
+          ],
+          [
+            "cette",
+            "cette 是指示形容词，后面须接阴性名词，不能单独作主语"
+          ]
+        ],
+        "h": "正式书面回指前文整件事",
+        "z": "项目延误了两个月，这让整个管理层都很意外。",
+        "y": "正式书面语回指前文整件事并作实义动词主语，用 cela",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "k": "f",
+        "s": "Tu as essayé de redémarrer ? {Ce} marche presque à chaque fois !",
+        "r": [
+          "Ça",
+          "Cela"
+        ],
+        "z": "你试过重启了吗？这招几乎每次都管用！",
+        "y": "前句是动作「重启」而非具体名词，且 marche 是实义动词而非系动词 être，作中性主语不能用 ce，须改为 Ça 或 Cela",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "s": "Tu as encore mal au dos ? À l'oral, on dit simplement : « [Ça] dépend des jours. »",
+        "x": [
+          [
+            "Ce",
+            "实义动词 dépend 的主语不能用 ce，口语用 Ça（书面用 Cela）"
+          ],
+          [
+            "Celui",
+            "这里没有具体阳性名词先行词，表达「这看情况」须用中性代词 Ça"
+          ],
+          [
+            "Cette",
+            "Cette 是指示形容词，后缺名词，不能作动词 dépend 的主语"
+          ]
+        ],
+        "h": "口语中性主语（看情况）",
+        "z": "你背还疼吗？口语里简单说：「这得看哪天。」",
+        "y": "日常口语中作实义动词 dépend 的中性主语用 Ça（书面则用 Cela）",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "s": "Cette réforme réduit les coûts ; [cela dit], elle demande plusieurs mois de formation.",
+        "x": [
+          [
+            "ce dit",
+            "承接前句 Cette réforme 引出转折「话虽如此」，固定短语用中性代词 cela dit，不能缩略为 ce dit"
+          ],
+          [
+            "celui dit",
+            "承接前一整句话 Cette réforme réduit les coûts 作转折，不能用替代具体阳性名词的 celui"
+          ],
+          [
+            "ces dit",
+            "承接前句 Cette réforme 作转折，ces 是复数指示形容词，不能接过去分词 dit"
+          ]
+        ],
+        "h": "书面转折衔接「话虽如此」",
+        "z": "这项改革降低了成本；话虽如此，它需要几个月的培训。",
+        "y": "议论中承接前句引出转折用固定短语 cela dit",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "s": "Dans l'échange « Ça y est, j'ai trouvé mes clés ! », l'expression « Ça y est » signifie [c'est fait].",
+        "x": [
+          [
+            "c'est interdit",
+            "后文 j'ai trouvé mes clés 表示已经找到钥匙，与「禁止」相反"
+          ],
+          [
+            "c'est trop tard",
+            "后文是顺利找到钥匙的喜悦表达，Ça y est 并非「太晚了」"
+          ],
+          [
+            "c'est impossible",
+            "Ça y est 表示「好了 / 搞定了」，与「不可能」矛盾"
+          ]
+        ],
+        "h": "辨认口语表达 Ça y est 的意思",
+        "z": "在「搞定了，我找到钥匙了！」中，Ça y est 意为「好了 / 完成了」。",
+        "y": "高频口语固定表达 ça y est 表示「好了、搞定了、终于到了」",
+        "g": "dem-neutral-ceci-cela-ca"
+      },
+      {
+        "s": "Dans ce récit d'aventure, [ce héros] traverse la mer sans jamais renoncer.",
+        "x": [
+          [
+            "cet héros",
+            "动词 traverse 前的阳性单数名词 héros 以嘘音 h 开头，阻断换形，须保持 ce 而非 cet"
+          ],
+          [
+            "cette héros",
+            "动词 traverse 前的 héros 为阳性单数名词（un héros），不能用阴性 cette"
+          ],
+          [
+            "ces héros",
+            "动词 traverse 为单数，不能搭配复数指示形容词 ces"
+          ]
+        ],
+        "h": "嘘音 h 阳性单数名词前的指示形容词",
+        "z": "在这个冒险故事里，这位英雄毫不动摇地渡过了大海。",
+        "y": "héros 是嘘音 h 开头的阳性名词，阻断换形，保持 ce héros",
+        "g": "poss-dem-h-aspire"
+      },
+      {
+        "k": "f",
+        "s": "Pour la commémoration de ce onze novembre, la chorale fête {sa onzième année} d'existence.",
+        "r": [],
+        "z": "在 11 月 11 日的纪念仪式上，合唱团庆祝成立第十一周年。",
+        "y": "onze 与 onzième 阻断连诵和换形，阳性前保持 ce onze，阴性单数前保持 sa onzième，原句正确",
+        "g": "poss-dem-h-aspire"
+      },
+      {
+        "s": "Deux valises noires se ressemblent sur le tapis : celle avec l'étiquette verte, c'est [la mienne].",
+        "x": [
+          [
+            "le mien",
+            "从阴性复数集合 Deux valises 中选出的 celle 为阴性单数个体，主有代词须用阴性单数 la mienne，不能用阳性 le mien"
+          ],
+          [
+            "les miennes",
+            "前文 celle 与动词 c'est 均为单数，不能用复数 les miennes"
+          ],
+          [
+            "ma mienne",
+            "回指前文阴性单数 celle，主有代词前必须用定冠词 la，不能叠用主有形容词 ma"
+          ]
+        ],
+        "h": "从同类行李中指认「我的那只」",
+        "z": "传送带上有两只很像的黑箱子：贴着绿色标签的那只是我的。",
+        "y": "从同类物品中区分「哪一个是我的」用主有代词，对应阴性单数 valise → la mienne",
+        "g": "poss-emphatic-a-moi"
+      },
+      {
+        "s": "Quelqu'un a oublié ce parapluie rouge : il n'est pas à toi, il est [à moi].",
+        "x": [
+          [
+            "à je",
+            "介词 à 后不能放主语代词 je，强调归属须用重读代词 à moi"
+          ],
+          [
+            "à me",
+            "me 是动词前宾语代词，不能放在介词 à 后表归属"
+          ],
+          [
+            "à mon",
+            "与前分句 à toi 对应，il est 后须接介词 à + 重读代词，mon 后缺名词不能单独表归属"
+          ]
+        ],
+        "h": "强调物品归属「是我的」",
+        "z": "有人忘了这把红伞：它不是你的，是我的。",
+        "y": "强调物品归属用 être à + 重读代词 → il est à moi",
+        "g": "poss-emphatic-a-moi"
+      },
+      {
+        "s": "À l'oral, dans « C'est un collègue à moi qui m'a recommandé ce restaurant », « un collègue à moi » équivaut à [un de mes collègues].",
+        "x": [
+          [
+            "mon seul collègue",
+            "un collègue à moi 表示众多同事中的一位，不含「唯一一位」的意思"
+          ],
+          [
+            "le collègue de mon ami",
+            "à moi 表示归属于说话人「我」，而非「我朋友的同事」"
+          ],
+          [
+            "aucun collègue",
+            "句中为肯定句且后文有 qui m'a recommandé，不含否定意义"
+          ]
+        ],
+        "h": "辨认口语构式 un collègue à moi 的意思",
+        "z": "口语中「是我的一个同事向我推荐了这家餐馆」里的 un collègue à moi 等同于 un de mes collègues。",
+        "y": "口语构式「名词 + à + 重读代词」（un collègue à moi）意为「我的一个同事」（= un de mes collègues）",
+        "g": "poss-emphatic-a-moi"
+      },
+      {
+        "s": "Dans « J'ai comparé le train et l'avion : celui-ci est plus rapide, mais celui-là pollue moins », « celui-ci » désigne [l'avion].",
+        "x": [
+          [
+            "le train",
+            "celui-ci 指离得更近的后提项「后者」，先提到的 le train 对应 celui-là"
+          ],
+          [
+            "les deux transports",
+            "celui-ci 为单数且与 celui-là 形成对比，仅指其中一项而非两者"
+          ],
+          [
+            "le voyageur",
+            "前文只提到 le train 与 l'avion，句中并未出现 le voyageur"
+          ]
+        ],
+        "h": "辨认书面指代 celui-ci 所指对象",
+        "z": "在「我比较了火车和飞机：后者更快，但前者污染更少」中，celui-ci 指飞机。",
+        "y": "书面语前后项指代中，celui-ci 指最后提到的「后者」（l'avion），celui-là 指「前者」（le train）",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "s": "Dans « Claire a appelé son frère et sa sœur ; cette dernière arrivera ce soir », « cette dernière » désigne [sa sœur].",
+        "x": [
+          [
+            "son frère",
+            "cette dernière 为阴性单数且指后提项，阳性且先提到的 son frère 不符"
+          ],
+          [
+            "Claire",
+            "cette dernière 回指前分句并列宾语中的后者 sa sœur，而非主语 Claire"
+          ],
+          [
+            "toute la famille",
+            "cette dernière 为阴性单数且配单数动词 arrivera，不指多人"
+          ]
+        ],
+        "h": "辨认书面指代 cette dernière 所指对象",
+        "z": "在「克莱尔给哥哥和妹妹打了电话；后者今晚就到」中，cette dernière 指她妹妹。",
+        "y": "书面语 ce dernier / cette dernière 指前文最后提到的「后者」，阴性单数对应 sa sœur",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "k": "f",
+        "s": "Dans un article de presse : « Parmi ces archives, {celle publiée en 1936} a été numérisée en priorité. »",
+        "r": [],
+        "z": "一篇报刊报道里：「在这些档案中，1936 年发表的那一份被优先数字化了。」",
+        "y": "书面与新闻体中，celui / celle 后直接接过去分词短语（celle publiée en 1936）在当代法语中很常见，原句正确",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "s": "Dans « Sur ce, la présidente a levé la séance ; ce faisant, elle a clos le débat », « ce faisant » signifie [en faisant cela].",
+        "x": [
+          [
+            "sans rien faire",
+            "ce faisant 承接前句动作 a levé la séance，表示「这样做时」，并非「什么也没做」"
+          ],
+          [
+            "avant de venir",
+            "ce faisant 指做前句刚提到的动作的同时，并非「来之前」"
+          ],
+          [
+            "malgré son refus",
+            "句中主语主动宣布休会，与「尽管拒绝」矛盾"
+          ]
+        ],
+        "h": "辨认书面短语 ce faisant 的含义",
+        "z": "在「说完，主席宣布休会；这样做时，她结束了辩论」中，ce faisant 意为「这样做时」。",
+        "y": "书面公文固定表达 sur ce（言毕 / 于是）与 ce faisant（这样做时 = en faisant cela）保留中性 ce",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "k": "f",
+        "s": "Dans un compte rendu : « Les membres du jury ont chacun rédigé {leur} rapport séparé. »",
+        "r": [],
+        "z": "一份纪要中：「评审团成员各自撰写了自己的独立报告。」",
+        "y": "chacun 作复数主语 Les membres du jury 的同位语时，后面配复数 leur（或单数 son）均合法，原句正确",
+        "g": "poss-literary-idioms"
+      },
+      {
+        "s": "Dans « Cette ville ancienne me fascine : j'en admire les ponts », le pronom « en » remplace [de cette ville].",
+        "x": [
+          [
+            "aux ponts",
+            "les ponts 已直接出现在动词 admire 后，en 替代领属补语 de cette ville 而非 aux ponts"
+          ],
+          [
+            "chez les habitants",
+            "前文只提到 Cette ville ancienne，en 指代无生命城市领属关系而非人物"
+          ],
+          [
+            "pour moi",
+            "en 用于替代无生命事物的领属补语，不表示「为了我」"
+          ]
+        ],
+        "h": "辨认无生命领属中 en 的指代",
+        "z": "在「这座古城令我着迷：我欣赏它的桥梁」中，en 替代「这座城市的」。",
+        "y": "书面语表达无生命事物领属关系时，常用 en + 定冠词（j'en admire les ponts = j'admire ses ponts）",
+        "g": "poss-literary-idioms"
+      },
+      {
+        "s": "Dans « Pour que l'association avance, chacun doit y mettre du sien », « y mettre du sien » signifie [faire un effort personnel].",
+        "x": [
+          [
+            "vendre ses biens",
+            "y mettre du sien 是固定习语，指尽自己一份力，不指「变卖财产」"
+          ],
+          [
+            "quitter le groupe",
+            "前文 Pour que l'association avance 强调推动协会前进，与「离开团队」相反"
+          ],
+          [
+            "refuser de participer",
+            "y mettre du sien 强调主动配合出力，与「拒绝参与」相反"
+          ]
+        ],
+        "h": "辨认习语 y mettre du sien 的含义",
+        "z": "在「为了让协会向前发展，每个人都得尽一份力」中，y mettre du sien 意为「主动出力」。",
+        "y": "主有代词习语 y mettre du sien 意为「尽自己一份力、主动配合」（les miens 则指「我的亲友家人」）",
+        "g": "poss-literary-idioms"
+      },
+      {
+        "s": "Dans « Bien reçu, mon général ! », le mot « mon » devant le grade exprime [une formule de respect militaire].",
+        "x": [
+          [
+            "une possession familiale",
+            "军衔称呼 mon général 源自历史尊称 monsieur le général，不表示亲属或所有权"
+          ],
+          [
+            "un tutoiement familier",
+            "前文 Bien reçu, mon général 属于军衔敬语（devant le grade），用于对上级致敬而非随意你称"
+          ],
+          [
+            "une erreur d'accord",
+            "mon général 是法语军队保留的规范称呼，并非配合错误"
+          ]
+        ],
+        "h": "辨认军衔称呼 mon général 的用法",
+        "z": "在「收到，将军！」中，军衔前的 mon 属于军队传统敬称。",
+        "y": "军衔前加 mon（mon général、mon colonel）源自历史尊称 monsieur 的缩合，不表示私人所有",
+        "g": "poss-literary-idioms"
+      },
+      {
+        "s": "Avant la réunion, Paul relit attentivement [ses] propres notes de travail.",
+        "x": [
+          [
+            "ces",
+            "后接表「自己的」的 propres notes 且主语为 Paul，propres 不能与指示形容词 ces 搭配，须用主有形容词 ses"
+          ],
+          [
+            "c'est",
+            "c'est 是主谓呈现结构「这是」，不能放在复数名词短语 propres notes 前作限定词"
+          ],
+          [
+            "son",
+            "propres notes 为复数名词短语，不能用单数主有形容词 son"
+          ]
+        ],
+        "h": "区分主有形容词与指示形容词（他的）",
+        "z": "开会前，保罗仔细重读他自己的工作笔记。",
+        "y": "propres notes 要求主有形容词 ses（区别于指示形容词 ces 与呈现结构 c'est）",
+        "g": "dem-adj-forms"
+      },
+      {
+        "s": "Nos voisins attendaient ce dossier : je [le leur] ai remis dès huit heures.",
+        "x": [
+          [
+            "le leurs",
+            "动词 ai remis 前为双宾语代词（直宾 le + 间宾 leur），间接宾语代词 leur 不加 -s"
+          ],
+          [
+            "les leurs",
+            "前文 ce dossier 为单数，且位于动词 ai remis 前须用双宾语代词 le leur 而非主有代词 les leurs"
+          ],
+          [
+            "leur le",
+            "第三人称双宾语代词直宾在前、间宾在后，须写作 le leur，不能倒写为 leur le"
+          ]
+        ],
+        "h": "动词前双宾语代词（把这份文件交给他们）",
+        "z": "邻居们一直在等这份文件：我八点一到就交给他们了。",
+        "y": "动词前双宾语代词 le leur（直宾 le + 间宾 leur，leur 不加 s），须区别于带定冠词的主有代词 le leur / les leurs",
+        "g": "poss-pron-basic"
+      },
+      {
+        "s": "En tombant sur le verglas, le cycliste s'est blessé et il a [un] doigt cassé.",
+        "x": [
+          [
+            "une",
+            "doigt 是阳性单数名词（un doigt），不能用阴性不定冠词 une"
+          ],
+          [
+            "des",
+            "doigt 与过去分词 cassé 均为单数，不能用复数冠词 des"
+          ],
+          [
+            "du",
+            "doigt 为可数身体部位名词，描述单处未特指受伤不用部分冠词 du，须用不定冠词 un"
+          ]
+        ],
+        "h": "单处未特指受伤的不定冠词",
+        "z": "骑行者在冰面上摔倒受了伤，折断了一根手指。",
+        "y": "描述单处未特指的身体部位受伤可用不定冠词 → avoir un doigt cassé",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "En entrant aux urgences, le menuisier montre [sa] main blessée au médecin.",
+        "x": [
+          [
+            "son",
+            "main 是辅音开头的阴性单数名词（une main），不能用阳性主有形容词 son"
+          ],
+          [
+            "ses",
+            "main 与 blessée 均为单数，不能用复数主有形容词 ses"
+          ],
+          [
+            "leur",
+            "主语 le menuisier 为单数拥有者，不能用复数拥有者主有形容词 leur"
+          ]
+        ],
+        "h": "非 avoir 构式带描绘性修饰的限定词（他的）",
+        "z": "走进急诊室后，木匠把受伤的手给医生看。",
+        "y": "非 avoir 外貌构式且身体部位带描绘性修饰语（main blessée）时，用主有形容词更自然 → sa main blessée",
+        "g": "poss-body-def"
+      },
+      {
+        "s": "Nos équipes travaillent différemment : notre organisation est plus souple que [celle des] autres équipes.",
+        "x": [
+          [
+            "celle de les",
+            "代替 notre organisation 后接 autres équipes 时，介词 de 遇复数定冠词 les 必须缩合为 des，不能分开写作 celle de les"
+          ],
+          [
+            "celui des",
+            "被替代名词 organisation 为阴性名词（une organisation），指示代词须用阴性 celle 而非阳性 celui"
+          ],
+          [
+            "ceux des",
+            "被替代名词 organisation 为阴性名词（une organisation），指示代词须用阴性而非阳性复数 ceux des"
+          ]
+        ],
+        "h": "指示代词 + de + les 缩合（代替 l'organisation）",
+        "z": "我们的工作方法不同：我们的组织方式比其他团队的更灵活。",
+        "y": "代替阴性名词 organisation 用阴性 celle（比较多个复数对象的各自情况时，复数 celles des 同样成立），后接 de + les 缩合为 des → celle des",
+        "g": "dem-pron-celui"
+      },
+      {
+        "s": "En 2018, j'habitais encore à Lyon : [à ce moment-là], je préparais mon mémoire de master.",
+        "x": [
+          [
+            "en ce moment",
+            "前文 En 2018 与未完成过去时 habitais / préparais 指向过去时段，不能用表眼下「目前」的 en ce moment"
+          ],
+          [
+            "à cet moment-là",
+            "En 2018 引导的过去时段中，moment 是辅音开头的阳性单数名词，指示形容词须用 ce 而非元音前的 cet"
+          ],
+          [
+            "à cette moment-là",
+            "En 2018 引导的过去时段中，moment 是阳性单数名词（un moment），不能用阴性指示形容词 cette"
+          ]
+        ],
+        "h": "表示过去「那时候」的时间短语",
+        "z": "2018 年我还住在里昂：那时候我正在准备硕士论文。",
+        "y": "指过去或将来的「那时」用 à ce moment-là（对比表眼下「目前」的 en ce moment）",
+        "g": "dem-time-ci-la"
+      },
+      {
+        "s": "Dans un communiqué officiel : « Parmi les candidats, ceux présents en salle et celui sans dossier ont signé », ces tournures sans « qui » sont [admises dans la presse et les textes soutenus].",
+        "x": [
+          [
+            "toujours fautives en français",
+            "引文为官方公报（communiqué officiel），其中 celui / ceux 直接接形容词 présents 或非 de 介词 sans dossier 属常见合法用法，并非错句"
+          ],
+          [
+            "réservées aux questions directes",
+            "引文为陈述句 ont signé 且无疑问词，并非直接疑问句专用构式"
+          ],
+          [
+            "des formes du pluriel uniquement",
+            "引文中既有复数 ceux présents 也有单数 celui sans dossier，并非仅限复数"
+          ]
+        ],
+        "h": "辨认 celui + 形容词 / 非 de 介词短语的语体属性",
+        "z": "在一份官方公报中：「候选人中，在场人员和未带材料的那位已签字」，这类不加 qui 的构式在报刊与正式文本中是被接受的。",
+        "y": "报刊与正式文本中，celui / celle / ceux 后直接接形容词（ceux présents）或非 de 介词短语（celui sans dossier）属合法识读用法",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "s": "Dans un acte notarié : « Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause », les termes « ledit / ladite » signifient [mentionné(e) précédemment].",
+        "x": [
+          [
+            "interdit par la loi",
+            "引文 Le bailleur s'engage à respecter 表示承诺遵守，与「法律禁止」相反"
+          ],
+          [
+            "rédigé à l'avenir",
+            "ledit / ladite 回指前文已列出的合同与条款，意为「上述的」，而非将来起草的"
+          ],
+          [
+            "sans aucune valeur",
+            "引文强调承诺遵守 contrat 与 clause，ledit / ladite 指「上述的」，并非「毫无价值」"
+          ]
+        ],
+        "h": "辨认公文书面指示词的含义",
+        "z": "在公证书中：「出租方承诺遵守上述合同及上述条款」，ledit / ladite 意为「前面提到的（上述的）」。",
+        "y": "公文与法律文本中常见 ledit（阳单）/ ladite（阴单），意为「上述的、前面提到的」",
+        "g": "dem-celui-ci-la-literary"
+      },
+      {
+        "s": "Dans « Après trois ans à l'étranger, je suis heureux de retrouver les miens pour les fêtes », l'expression « les miens » désigne [ma famille et mes proches].",
+        "x": [
+          [
+            "mes bagages personnels",
+            "语境为在国外三年后回家过节 retrouver les miens pour les fêtes，固定表达 les miens 指亲友家人而非行李"
+          ],
+          [
+            "mes dossiers de bureau",
+            "retrouver les miens pour les fêtes 描述节假日与亲人团聚，并非寻找办公文件"
+          ],
+          [
+            "mes anciens tickets de train",
+            "固定习语 les miens 指代亲人朋友，与火车票无关"
+          ]
+        ],
+        "h": "辨认固定表达 les miens 的含义",
+        "z": "在「在国外待了三年后，我很高兴回家和亲友一起过节」中，les miens 指「我的家人和亲友」。",
+        "y": "主有代词复数 les miens / les siens 习惯上固定指代「我的 / 他的家人和亲友」",
+        "g": "poss-literary-idioms"
+      },
+      {
+        "s": "Dans l'échange « Tu veux changer la place du canapé ? — Non, laisse-le comme ça », l'expression « comme ça » signifie [de cette manière, tel quel].",
+        "x": [
+          [
+            "dans une autre pièce",
+            "回答 Non, laisse-le 明确拒绝移动沙发，与「搬到另一个房间」相反"
+          ],
+          [
+            "uniquement demain matin",
+            "laisse-le comme ça 描述保持当前摆放方式，并非限定「仅在明早」"
+          ],
+          [
+            "avec beaucoup d'effort",
+            "Non, laisse-le comme ça 表示保持原样不动，与「费很大力气」矛盾"
+          ]
+        ],
+        "h": "辨认固定搭配 comme ça 的含义",
+        "z": "在对话「你想换一下沙发的位置吗？——不了，就这样放着吧」中，comme ça 意为「就这样、按原样」。",
+        "y": "高频固定搭配 comme ça 表示「就这样、按这样的方式」，读到能认",
+        "g": "dem-neutral-ceci-cela-ca"
+      }
+    ],
+    "indefinis": [
+      {
+        "s": "Dans ce village de montagne, la navette passe [tous les deux jours].",
+        "x": [
+          [
+            "chaque deux jours",
+            "chaque 只接单数名词，表示「每两天」等复数周期须用 tous les deux jours"
+          ],
+          [
+            "tout les deux jours",
+            "la navette passe 后接复数时间周期（提示「每两天」），tout 须配合为复数 tous"
+          ],
+          [
+            "toutes les deux jours",
+            "la navette passe 后接固定周期，jour 是阳性名词（un jour），复数周期须用阳性 tous"
+          ]
+        ],
+        "h": "表示固定周期「每两天」",
+        "z": "在这座山村里，接驳车每两天一班。",
+        "y": "固定周期用 tous les / toutes les + 基数词 + 复数时间名词；jour 为阳性 → tous les deux jours",
+        "g": "indef-tout-adj"
+      },
+      {
+        "s": "Dans ce récit soutenu, les deux sœurs sont parties [toutes deux] dès l'aube.",
+        "x": [
+          [
+            "tous deux",
+            "主语 les deux sœurs 为阴性复数，须配合为阴性 toutes deux"
+          ],
+          [
+            "toute deux",
+            "deux 表示两人复数，修饰 les deux sœurs 须用复数 toutes"
+          ],
+          [
+            "tout deux",
+            "主语 les deux sœurs 为阴性复数，不能用阳性单数 tout"
+          ]
+        ],
+        "h": "书面表达「两人一起」（指 les deux sœurs）",
+        "z": "在这篇书面叙述里，两姐妹天一亮就结伴出发了。",
+        "y": "书面语「两人一起」用 tous deux / toutes deux；主语 les deux sœurs 为阴性复数 → toutes deux",
+        "g": "indef-tout-adj"
+      },
+      {
+        "s": "Dans ce récit soutenu, les deux frères ont [tous deux] choisi de rester au village.",
+        "x": [
+          [
+            "toutes deux",
+            "主语 les deux frères 为阳性复数，不能配合阴性形式 toutes deux"
+          ],
+          [
+            "tout deux",
+            "主语 les deux frères 为复数且后接 deux，须用阳性复数 tous deux，不能写单数 tout"
+          ],
+          [
+            "toute deux",
+            "主语 les deux frères 为阳性复数，不能用阴性单数 toute"
+          ]
+        ],
+        "h": "书面表达「两人一起」（指 les deux frères）",
+        "z": "在这篇书面叙述里，两兄弟都选择留在村里。",
+        "y": "书面语「两人一起」推荐用 tous deux / toutes deux（口语常见 tous les deux，均合法）；主语 les deux frères 为阳性复数 → tous deux",
+        "g": "indef-tout-adj"
+      },
+      {
+        "s": "Ce dossier est complexe, mais avant de signer je veux [tout comprendre].",
+        "x": [
+          [
+            "tout compris",
+            "情态动词 je veux 后须接动词不定式 comprendre，不能用过去分词 compris"
+          ],
+          [
+            "tous comprendre",
+            "此处指代单数抽象事物 Ce dossier 的全部内容而非复数人，须用单数代词 tout"
+          ],
+          [
+            "toute comprendre",
+            "je veux 后作不定式宾语指代前文 Ce dossier 全部内容，代词 tout 保持不变，没有阴性 toute"
+          ]
+        ],
+        "h": "代词 tout + 不定式 comprendre",
+        "z": "这份文件很复杂，但在签字前我想把一切都弄明白。",
+        "y": "代词 tout 作不定式直接宾语时常规置于不定式之前 → tout comprendre",
+        "g": "indef-tout-pron"
+      },
+      {
+        "s": "Ne t'inquiète pas : [tout ce qui] figure sur cette liste est déjà prêt.",
+        "x": [
+          [
+            "tout ce que",
+            "从句动词 figure 缺少主语而非直接宾语，须用主语关系代词 qui → tout ce qui"
+          ],
+          [
+            "tous ce qui",
+            "后接单数动词 figure 与 est déjà prêt，中性结构前须用单数 tout 而非复数 tous"
+          ],
+          [
+            "toute ce qui",
+            "后接单数动词 figure 与阳性表语 prêt，中性结构前用阳性单数 tout，不能用阴性 toute"
+          ]
+        ],
+        "h": "表示「清单上列出的所有内容」",
+        "z": "别担心：这份清单上列出的一切都已准备好。",
+        "y": "tout ce qui 表示「一切……的事物」且 qui 作从句动词 figure 的主语",
+        "g": "indef-tout-pron"
+      },
+      {
+        "s": "Pour ce projet collectif, les trois ingénieurs ont [chacun] rédigé un chapitre.",
+        "x": [
+          [
+            "chaque",
+            "chaque 是形容词，后须紧接名词，不能在 ont 与 rédigé 之间单独作同位代词"
+          ],
+          [
+            "chacune",
+            "前文主语 les trois ingénieurs 为阳性复数，同位代词须用阳性 chacun"
+          ],
+          [
+            "chacuns",
+            "位于 les trois ingénieurs ont 与 rédigé 之间作同位代词，chacun 没有复数形式，不能加 s"
+          ]
+        ],
+        "h": "作复数主语同位语的不定代词",
+        "z": "在这个集体项目里，三位工程师各自撰写了一章。",
+        "y": "chacun 作复数主语 les trois ingénieurs 的同位语（动词 ont 仍随复数主语变位）",
+        "g": "indef-chaque-chacun"
+      },
+      {
+        "s": "Parmi les étudiants inscrits à l'atelier, [plusieurs d'entre eux] viennent déjà de Lyon.",
+        "x": [
+          [
+            "plusieurs d'eux",
+            "承接前文 les étudiants 并作 viennent 主语，plusieurs 接重读代词须用 d'entre eux，不说 d'eux"
+          ],
+          [
+            "plusieurs eux",
+            "承接前文 les étudiants 并作 viennent 主语，重读代词前缺介词短语 d'entre，不能直接接"
+          ],
+          [
+            "plusieures d'entre eux",
+            "承接前文阳性复数 les étudiants，且 plusieurs 阴阳同形，没有加 e 的拼写 plusieures"
+          ]
+        ],
+        "h": "plusieurs + 限定群体（他们中的好几位）",
+        "z": "在报名参加工作坊的学生中，有好几位本就来自里昂。",
+        "y": "plusieurs 直接接无限定名词不加 de，但接重读代词限定群体时用 plusieurs d'entre eux",
+        "g": "indef-quelques-plusieurs"
+      },
+      {
+        "s": "J'ai relu ces vingt propositions : seules [quelques-unes] méritent un vote immédiat, tandis que plusieurs demandent encore un examen.",
+        "x": [
+          [
+            "quelques",
+            "quelques 是形容词，后面缺少中心名词，单独作主语须用代词 quelques-unes"
+          ],
+          [
+            "quelques-uns",
+            "前文 ces vingt propositions（une proposition）为阴性复数，须用阴性 quelques-unes"
+          ],
+          [
+            "quelqu'unes",
+            "跟在 seules 后指代 ces vingt propositions，复数代词须带连字符并保留 s，写作 quelques-unes"
+          ]
+        ],
+        "h": "少数代词（指代 ces vingt propositions 中的几项）",
+        "z": "我重读了这二十项提案：只有其中少数几项值得立刻表决，其余好几项仍需审查。",
+        "y": "对比强调少量的 quelques-unes 与表不确定复数的 plusieurs，代替阴性复数 propositions 作代词用 quelques-unes",
+        "g": "indef-quelques-plusieurs"
+      },
+      {
+        "s": "Au cours de son enquête, la journaliste a consulté [divers] dossiers et rencontré différents témoins.",
+        "x": [
+          [
+            "divers de",
+            "前置表「各种」的 divers 直接接复数名词 dossiers，不加介词 de"
+          ],
+          [
+            "diver",
+            "dossiers 为阳性复数名词，形容词须写作带 s 的 divers"
+          ],
+          [
+            "diverses",
+            "紧跟其后的名词 dossiers 是阳性复数（un dossier），须用阳性 divers 而非阴性 diverses"
+          ]
+        ],
+        "h": "前置不定形容词（各种文件）",
+        "z": "调查期间，这位记者查阅了各种档案并采访了多位不同证人。",
+        "y": "前置无冠词的 divers / différents 表「各种 / 若干不同的」，配阳性复数 dossiers → divers",
+        "g": "indef-quelques-plusieurs"
+      },
+      {
+        "s": "Dans ce bureau, [personne n'est] absent, et Paul reste une personne très ponctuelle.",
+        "x": [
+          [
+            "personne n'est pas",
+            "否定代词 personne 已构成否定，与 n' 连用时不再加 pas"
+          ],
+          [
+            "une personne n'est",
+            "前文无否定词 pas 且表达「没有一个人缺席」，须用无冠词否定代词 personne"
+          ],
+          [
+            "personne est",
+            "书面规范中否定代词 personne 作主语须保留否定副词 n'"
+          ]
+        ],
+        "h": "否定代词「没有人」（对比后文 une personne）",
+        "z": "这间办公室里没有人缺席，而且保罗一向是个非常守时的人。",
+        "y": "无冠词否定代词 personne + n' 配阳性单数表语 absent（对比后文固定阴性名词 une personne ponctuelle）",
+        "g": "indef-aucun-personne-rien"
+      },
+      {
+        "s": "Ce poste reste libre : l'équipe doit recruter [quelqu'un d'autre] avant la fin du mois.",
+        "x": [
+          [
+            "quelqu'un autre",
+            "动词 recruter 后表示「另外某个人」，quelqu'un 接 autre 修饰时必须加介词 d'"
+          ],
+          [
+            "quelqu'un de l'autre",
+            "动词 recruter 后表示泛指「另外某个人」，quelqu'un 后直接用 d'autre，不加定冠词 l'"
+          ],
+          [
+            "quelque chose d'autre",
+            "前文动词 recruter（招聘）与 Ce poste 指人，须用指人的 quelqu'un d'autre"
+          ]
+        ],
+        "h": "表示「另外某个人」",
+        "z": "这个岗位仍空缺：团队必须在月底前另聘他人。",
+        "y": "quelqu'un / quelque chose / personne / rien 接 autre 时中间须加 d' → quelqu'un d'autre",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "k": "f",
+        "s": "Ce matin, quelque chose d'inattendu est {arrivée} pendant la conférence.",
+        "r": [
+          "arrivé"
+        ],
+        "z": "今天早上会议期间发生了一件意想不到的事。",
+        "y": "quelque chose 虽然包含阴性词 chose，但整体语法性为阳性单数，过去分词须配阳性单数 → arrivé",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Je cherche [quelqu'un qui] sache réparer cette machine à écrire ancienne.",
+        "x": [
+          [
+            "quelqu'un que",
+            "从句动词 sache 缺主语而非直接宾语，须用主语关系代词 qui"
+          ],
+          [
+            "quelque chose qui",
+            "后文 réparer cette machine 的施事是人，须用指人的 quelqu'un"
+          ],
+          [
+            "quelqu'un dont",
+            "从句动词 sache 缺主语而非 de 补语，不能用 dont"
+          ]
+        ],
+        "h": "不定代词先行词 + 关系代词（会修理的人）",
+        "z": "我在找一个会修这台老式打字机的人。",
+        "y": "quelqu'un 可直接作关系从句先行词，从句缺主语接 qui → quelqu'un qui",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Parmi tous ces souvenirs, il y a quelque chose [à quoi] je repense souvent.",
+        "x": [
+          [
+            "à laquelle",
+            "先行词 quelque chose 为语法阳性单数（中性）不定代词而非阴性名词 une chose，不能用阴性关系代词 à laquelle"
+          ],
+          [
+            "à qui",
+            "à qui 仅指代人，不能回指表事物的中性不定代词 quelque chose"
+          ],
+          [
+            "que",
+            "动词 repenser 搭配介词 à（repenser à），不能省去介词改用直宾 que"
+          ]
+        ],
+        "h": "介词 à + 中性关系代词（repenser à）",
+        "z": "在所有这些回忆中，有件事我常常回想起来。",
+        "y": "中性不定代词 quelque chose / rien 作介词后关系先行词时，介词后首选并常用中性关系代词 quoi（quelque chose 后亦可见阳性 auquel，不用阴性 à laquelle）→ à quoi",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Julien est une personne très [sérieuse], et il m'a confié quelque chose de sérieux.",
+        "x": [
+          [
+            "sérieux",
+            "前文 Julien est une personne 中 une personne 是固定阴性普通名词，修饰它的形容词须配阴性 sérieuse"
+          ],
+          [
+            "de sérieux",
+            "une personne 是普通名词而非中性不定代词，后接形容词不加 de 且配阴性 sérieuse"
+          ],
+          [
+            "sérieuses",
+            "une personne 为单数名词，形容词不能用复数 sérieuses"
+          ]
+        ],
+        "h": "形容词 sérieux（对比后半句 quelque chose de sérieux）",
+        "z": "朱利安是一个非常严肃认真的人，而且他把一件很严肃的事托付给了我。",
+        "y": "固定阴性名词 une personne（即便指男性 Julien）直接配阴性形容词 sérieuse；中性不定代词 quelque chose 才用 de + 阳单 sérieux",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Dans cette commune, [un certain nombre] d'habitants demandent davantage de pistes cyclables.",
+        "x": [
+          [
+            "un nombre certain",
+            "后接 d'habitants 表「一定数量的居民」须将 certain 前置作固定短语 un certain nombre，后置 un nombre certain 不成立"
+          ],
+          [
+            "certains nombre",
+            "后接 d'habitants 表「一定数量的居民」时 nombre 为单数名词，不能搭配复数限定词 certains"
+          ],
+          [
+            "une certaine nombre",
+            "后接 d'habitants 时中心词 nombre 是阳性单数名词（un nombre），不能用阴性 une certaine"
+          ]
+        ],
+        "h": "前置 un certain 表「一定数量的」",
+        "z": "在这个市镇里，有一定数量的居民要求增设更多自行车道。",
+        "y": "certain 前置带不定冠词（un certain nombre）表示「一定的 / 若干的」，区别于后置表「确凿无疑的」（如 un fait certain）",
+        "g": "indef-certains"
+      },
+      {
+        "k": "f",
+        "s": "Dans cette région, {des certains} producteurs vendent directement au marché.",
+        "r": [
+          "certains"
+        ],
+        "z": "在这个地区，有些生产者直接在集市上销售。",
+        "y": "复数 certains 表示「某些」时本身即充当限定词，前面不加不定冠词 des → certains",
+        "g": "indef-certains"
+      },
+      {
+        "s": "Depuis dix ans, ces deux chercheurs s'écrivent [l'un à l'autre] chaque mois.",
+        "x": [
+          [
+            "à l'un l'autre",
+            "相互代词 l'un l'autre 搭配介词 à 时，介词须置于 l'un 与 l'autre 之间，写作 l'un à l'autre"
+          ],
+          [
+            "l'une à l'autre",
+            "前文 ces deux chercheurs 为阳性复数，相互代词须用阳性 l'un à l'autre"
+          ],
+          [
+            "les uns les autres",
+            "主语为 ces deux chercheurs（两人）且动词 s'écrivent 带介词 à，须用 l'un à l'autre"
+          ]
+        ],
+        "h": "相互代词 + 介词 à（互相写信）",
+        "z": "十年来，这两位研究员每个月都互相写信。",
+        "y": "相互代词 l'un l'autre 带介词时，介词放在两词中间 → l'un à l'autre",
+        "g": "indef-autre-dautres"
+      },
+      {
+        "s": "Paul et Marc sont arrivés ensemble à la cérémonie : [l'un et l'autre] ont pris la parole.",
+        "x": [
+          [
+            "l'une et l'autre",
+            "前文 Paul et Marc 为两位男性，须用阳性 l'un et l'autre"
+          ],
+          [
+            "l'un à l'autre",
+            "l'un à l'autre 带介词 à 表相互间接宾语，不能直接作主语搭配动词 ont pris"
+          ],
+          [
+            "ni l'un ni l'autre",
+            "后文 ont pris la parole 无否定副词 ne，且前文已说明 sont arrivés ensemble，不能用否定连词"
+          ]
+        ],
+        "h": "表示「两者都」（指 Paul et Marc）",
+        "z": "保罗和马克一同到达了典礼现场：他们两人都发了言。",
+        "y": "l'un et l'autre 表示「两者都」，指代两位男性且配复数动词 ont pris",
+        "g": "indef-autre-dautres"
+      },
+      {
+        "s": "Dans cet essai philosophique, le respect [d'autrui] passe avant l'intérêt personnel.",
+        "x": [
+          [
+            "de l'autrui",
+            "前文 le respect 后接不定代词 autrui 不带冠词，直接与 de 省音写作 d'autrui"
+          ],
+          [
+            "des autrui",
+            "autrui 不可数、不带复数冠词 des，泛指「他人」直接写 d'autrui"
+          ],
+          [
+            "d'autre chose",
+            "前文 le respect 与 l'intérêt personnel 讨论人际伦理，指「他人」用 d'autrui 而非指物的 autre chose"
+          ]
+        ],
+        "h": "书面不定代词（他人）",
+        "z": "在这篇哲学论文中，尊重他人高于个人利益。",
+        "y": "泛指「他人」用无冠词的 autrui（多用于宾语或介词后，较少作主语）→ le respect d'autrui",
+        "g": "indef-autre-dautres"
+      },
+      {
+        "k": "f",
+        "s": "Pour obtenir un renseignement fiable, ne pose pas cette question {n'importe à qui}.",
+        "r": [
+          "à n'importe qui"
+        ],
+        "z": "为了得到可靠的消息，别把这个问题随便问任何人。",
+        "y": "n'importe 系列搭配介词时，介词必须放在 n'importe 之前 → à n'importe qui",
+        "g": "indef-nimporte-nulle-part"
+      },
+      {
+        "s": "Ce document est confidentiel : je ne peux pas le confier à [n'importe qui], il me faut quelqu'un de fiable.",
+        "x": [
+          [
+            "quelqu'un",
+            "后文对比 il me faut quelqu'un de fiable，前句否定的是「随便哪个人」，须用任选义 n'importe qui"
+          ],
+          [
+            "n'importe quoi",
+            "动词 confier à 后结合 quelqu'un de fiable 明确指人，不能用指物的 n'importe quoi"
+          ],
+          [
+            "n'importe où",
+            "动词 confier à 后需要表示接收者「人」，不能用地点副词 n'importe où"
+          ]
+        ],
+        "h": "任选义「随便哪个人」（对比后半句 quelqu'un）",
+        "z": "这份文件是机密的：我不能随便交给任何人，我需要一个可靠的人。",
+        "y": "对比未定某人 quelqu'un，表示「随便谁、不加挑选的任何人」用 n'importe qui",
+        "g": "indef-nimporte-nulle-part"
+      },
+      {
+        "s": "Ne modifiez rien au texte original : nous publions cette lettre [telle quelle].",
+        "x": [
+          [
+            "tel quel",
+            "被修饰名词 cette lettre 为阴性单数，两个词都须配合为阴性 telle quelle"
+          ],
+          [
+            "telle que",
+            "后文没有接比较或例举成分，表示「原封不动」须用 telle quelle 而非 telle que"
+          ],
+          [
+            "telles quelles",
+            "cette lettre 为单数，不能用复数 telles quelles"
+          ]
+        ],
+        "h": "表示「原封不动地」（配合 cette lettre）",
+        "z": "不要改动原文任何地方：我们原封不动地发表这封信。",
+        "y": "tel(le)(s) quel(le)(s) 表示「原封不动地」，两词随阴性单数 cette lettre 配合 → telle quelle",
+        "g": "indef-tel"
+      },
+      {
+        "s": "Nous avons reçu la réponse le soir [même], et même les organisateurs ont été surpris.",
+        "x": [
+          [
+            "mêmes",
+            "le soir 为阳性单数，后置强调「就在当晚」的 même 用单数，不加 s"
+          ],
+          [
+            "le même",
+            "置于名词 le soir 之后表「就在当晚」直接写 même，不再重复冠词 le"
+          ],
+          [
+            "la même",
+            "le soir 为阳性单数且已带定冠词 le，名词后表「就在当晚」不能接阴性带冠词的 la même"
+          ]
+        ],
+        "h": "名词后置表「就在当晚」",
+        "z": "我们当天晚上就收到了回复，甚至连组织者都很惊讶。",
+        "y": "même 放在名词后表「就在当天 / 本身」，随单数 le soir 写作 le soir même",
+        "g": "indef-meme-quelconque"
+      },
+      {
+        "s": "Ma collègue prend tous les matins [le même bus que] moi pour aller à la gare.",
+        "x": [
+          [
+            "le même bus comme",
+            "与空后重读代词 moi 构成相同对象比较，le même 后须用连词 que，不能用 comme"
+          ],
+          [
+            "la même bus que",
+            "动词 prend 后接阳性单数名词 bus（un bus），须用阳性定冠词 le，不能用阴性 la"
+          ],
+          [
+            "le bus même que",
+            "表「同一辆公交车」时 même 须置于名词 bus 之前（le même bus que）"
+          ]
+        ],
+        "h": "比较相同对象（同一辆公交车）",
+        "z": "我同事每天早上和我坐同一班公交车去火车站。",
+        "y": "表示「与……相同的」用 le / la / les même(s) + 名词 + que → le même bus que",
+        "g": "indef-meme-quelconque"
+      },
+      {
+        "s": "Dans la critique « Malgré un budget énorme, le scénario reste assez quelconque », l'adjectif « quelconque » signifie [médiocre].",
+        "x": [
+          [
+            "exceptionnel",
+            "前文 Malgré un budget énorme 构成让步转折，说明剧本并不出众，与「卓越的」相反"
+          ],
+          [
+            "obligatoire",
+            "评价剧本的 assez quelconque 表质量平庸，并非「强制性的」"
+          ],
+          [
+            "historique",
+            "句中评价剧本水准平平，quelconque 不表示「历史性的」"
+          ]
+        ],
+        "h": "辨认评价语境中 quelconque 的义项",
+        "z": "在影评「尽管预算庞大，剧本依然相当平庸」中，quelconque 意为「平庸的」。",
+        "y": "quelconque 除中性义「随便哪一个」外，在评价语境中常作「平庸的、一般的」（médiocre）",
+        "g": "indef-meme-quelconque"
+      },
+      {
+        "s": "Après la chute de neige, elle est rentrée [toute] rouge de froid dans la cuisine.",
+        "x": [
+          [
+            "tout",
+            "rouge 是辅音开头的阴性单数表语形容词（对应主语 elle），副词 tout 须配合为 toute"
+          ],
+          [
+            "tous",
+            "主语 elle 为阴性单数，不能用阳性复数代词 tous"
+          ],
+          [
+            "toutes",
+            "主语 elle 与形容词 rouge 为单数，不能用复数 toutes"
+          ]
+        ],
+        "h": "程度副词 tout（非常 / 满脸通红）",
+        "z": "下雪后，她冻得满脸通红地回到了厨房。",
+        "y": "程度副词 tout 在辅音开头的阴性单数形容词 rouge 前须配合为阴性单数 → toute rouge",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Devant la surprise préparée par ses amis, Claire est restée [tout] étonnée.",
+        "x": [
+          [
+            "tous",
+            "主语 Claire 与形容词 étonnée 均为阴性单数，不能用阳性复数代词 tous"
+          ],
+          [
+            "toutes les",
+            "étonnée 是表语形容词而非复数名词，前面不能加限定词短语 toutes les"
+          ],
+          [
+            "touts",
+            "修饰阴性单数形容词 étonnée 的副词不存在 touts 拼写，元音前常规用不变的 tout"
+          ]
+        ],
+        "h": "程度副词 tout（十分惊讶，常规写法）",
+        "z": "面对朋友们准备的惊喜，克莱尔十分惊讶。",
+        "y": "常规写法中，程度副词 tout 在元音开头的阴性形容词 étonnée 前保持不变 → tout étonnée",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Ces jeunes voyageurs se sentent [tout] seuls dans cette grande gare la nuit.",
+        "x": [
+          [
+            "toute",
+            "主语 Ces jeunes voyageurs 与形容词 seuls 为阳性复数，不能用阴性单数 toute"
+          ],
+          [
+            "toutes",
+            "主语 Ces jeunes voyageurs 为阳性复数，不能用阴性复数 toutes"
+          ],
+          [
+            "touts",
+            "修饰阳性复数形容词 seuls 的副词不存在 touts 拼写，阳性前副词 tout 保持不变"
+          ]
+        ],
+        "h": "程度副词 tout（感到非常孤单）",
+        "z": "夜晚在这座大车站里，这些年轻旅客感到非常孤单。",
+        "y": "程度副词 tout 在阳性形容词（无论单复数）前均保持不变 → tout seuls",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Dans « Ils sont tout contents de leur voyage », le mot « tout » signifie [tout à fait].",
+        "x": [
+          [
+            "tous ensemble",
+            "引文写作不变的 tout（而非复数 tous），修饰形容词 contents 表程度「非常」，并非「全体一起」"
+          ],
+          [
+            "aucun d'entre eux",
+            "引文 Ils sont tout contents 为肯定句且无否定词，不含否定含义"
+          ],
+          [
+            "chaque voyageur",
+            "引文 Ils sont tout contents 中 tout 修饰形容词 contents 的程度，并非逐个指代旅行者"
+          ]
+        ],
+        "h": "根据句中拼写判断语义",
+        "z": "在「他们对这次旅行高兴极了」中，tout 意为「非常 / 十分」。",
+        "y": "Ils sont tout contents（副词 tout = 非常高兴）与 Ils sont tous contents（代词 tous = 全都高兴）词类与含义不同",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Dans « On a sonné à l'interphone pendant que je cuisinais », le pronom « On » correspond à [quelqu'un].",
+        "x": [
+          [
+            "nous tous",
+            "句中我（je cuisinais）正在屋里做饭，按门铃的是未知外部访客，并非「我们大家」"
+          ],
+          [
+            "les gens en général",
+            "动词复合过去时 a sonné 描述刚才发生的一次具体事件，并非泛指一般规律"
+          ],
+          [
+            "personne",
+            "引文 On a sonné à l'interphone 是肯定动作（有人按门铃），与否定代词 personne 相反"
+          ]
+        ],
+        "h": "判断句中 on 的语义读法",
+        "z": "在「我做饭时有人按了对讲门铃」中，on 指代不明施事「有人」。",
+        "y": "复合过去时叙述具体突发事件且施事不明时，on 读作「有人」（quelqu'un）",
+        "g": "indef-on-readings"
+      },
+      {
+        "s": "« Mes amis et moi, on [part] tôt demain matin pour éviter les embouteillages. »",
+        "x": [
+          [
+            "partons",
+            "即使口语中 on 指代 Mes amis et moi（= nous），on 作主语时动词须用第三人称单数 part"
+          ],
+          [
+            "partent",
+            "on 作主语时动词用第三人称单数 part，不能用第三人称复数 partent"
+          ],
+          [
+            "pars",
+            "pars 是第一、二人称单数变位，主语 on 须配第三人称单数 part"
+          ]
+        ],
+        "h": "partir（主语 on 的动词变位）",
+        "z": "「朋友们和我明早一早就出发，好避开堵车。」",
+        "y": "无论 on 读作泛指还是口语「我们」，作主语时变位动词均用第三人称单数 → on part",
+        "g": "indef-on-readings"
+      },
+      {
+        "k": "f",
+        "s": "Paul et moi, on est {très contents} d'avoir terminé ce travail avant l'orage.",
+        "r": [],
+        "z": "保罗和我非常高兴能在暴风雨前完成这项工作。",
+        "y": "口语中 on 明确指代具体复数人群 Paul et moi 时，动词用单数 est，表语形容词可按语义配合为 contents，原句正确",
+        "g": "indef-on-readings"
+      },
+      {
+        "k": "f",
+        "s": "Dépêchez-vous, {on a pas} encore réservé les billets pour le spectacle de samedi !",
+        "r": [
+          "on n'a pas"
+        ],
+        "z": "快点，我们还没订周六演出的票呢！",
+        "y": "元音前 on a 与 on n'a 联诵同音，书面否定句不可漏掉否定副词 n' → on n'a pas",
+        "g": "indef-on-readings"
+      },
+      {
+        "s": "Hier soir au musée, nous [n'avons rien vu] dans la galerie fermée.",
+        "x": [
+          [
+            "n'avons vu rien",
+            "此处 rien 单独作复合时态直接宾语（无后续 de 补语），须放在助动词 avons 与过去分词 vu 之间，不能后置"
+          ],
+          [
+            "n'avons pas rien vu",
+            "主语 nous 所在否定句中 rien 本身已表否定，与 n' 连用时不再加 pas"
+          ],
+          [
+            "avons rien vu",
+            "规范用法中 rien 作宾语须在助动词 avons 前保留否定副词 n'"
+          ]
+        ],
+        "h": "voir（复合时态 + 单独作宾语的 rien）",
+        "z": "昨晚在博物馆关闭的展厅里，我们什么也没看见。",
+        "y": "复合时态中 rien 单独作宾语放在助动词与过去分词之间，且不加 pas（带 de 补语时可整组后置）→ n'avons rien vu",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "k": "f",
+        "s": "Malgré son appel répété, Julie n'a {personne trouvé} dans l'atelier fermé.",
+        "r": [
+          "trouvé personne"
+        ],
+        "z": "尽管反复喊了几声，朱莉在关着的车间里一个人也没找到。",
+        "y": "与 rien 不同，复合时态中 personne 作宾语必须放在过去分词之后 → trouvé personne",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Pour rester discret pendant la séance, il a choisi de [ne rien dire] et de ne déranger personne.",
+        "x": [
+          [
+            "ne dire rien",
+            "il a choisi de 后的不定式否定结构中，rien 须放在不定式 dire 之前，写作 ne rien dire"
+          ],
+          [
+            "ne pas rien dire",
+            "il a choisi de 后的不定式否定中，rien 本身已含否定，与 ne 连用时不再加 pas"
+          ],
+          [
+            "rien ne dire",
+            "作不定式宾语时否定词 ne 须位于 rien 之前，语序为 ne rien dire"
+          ]
+        ],
+        "h": "不定式否定（什么也不说）",
+        "z": "为了在会议期间保持低调，他选择什么也不说，也不打扰任何人。",
+        "y": "不定式结构中 rien 置于不定式前（ne rien dire），personne 置于不定式后（ne déranger personne）",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Elle a accepté la mission [sans aucun] doute, et personne n'a rien objecté.",
+        "x": [
+          [
+            "sans n'aucun",
+            "修饰 doute 的介词 sans 本身带否定含义，后接 aucun 时不加否定副词 n'"
+          ],
+          [
+            "sans aucune",
+            "doute 是阳性单数名词（un doute），不能用阴性 aucune"
+          ],
+          [
+            "sans pas aucun",
+            "修饰 doute 的介词 sans 后接 aucun 既不加 ne 也不加 pas"
+          ]
+        ],
+        "h": "sans + aucun(e)（毫无疑问）",
+        "z": "她毫无疑问地接受了任务，而且谁也没有提出任何异议。",
+        "y": "介词 sans 后接 aucun / rien / personne 不加 ne 或 pas；doute 阳性单数 → sans aucun",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "— Qui est resté après la réunion ? — [Personne], et aucun d'entre eux n'a rien à ajouter.",
+        "x": [
+          [
+            "Ne personne",
+            "回答 Qui est resté 的无动词独立简答直接用 Personne，不加否定副词 ne"
+          ],
+          [
+            "Pas personne",
+            "回答 Qui est resté 的简答中，personne 本身已表否定，不加 pas"
+          ],
+          [
+            "Rien",
+            "前文问句 Qui 询问人，否定回答须用指人的 Personne 而非指物的 Rien"
+          ]
+        ],
+        "h": "无动词简答（没人）",
+        "z": "——会后有谁留下来了吗？——没人，而且他们谁也没什么要补充的。",
+        "y": "无动词简答单独用 Personne / Rien / Aucun，不加 ne；后半句另演示 aucun d'entre eux 与 rien à + 不定式",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Avec ce billet flexible, vous pouvez modifier votre date sans [aucuns frais].",
+        "x": [
+          [
+            "aucun de frais",
+            "介词 sans 后接名词 frais 时 aucun 直接修饰名词，中间不能加介词 de"
+          ],
+          [
+            "aucunes frais",
+            "介词 sans 后接阳性复数名词 frais（les frais），不能用阴性复数 aucunes"
+          ],
+          [
+            "pas aucuns frais",
+            "介词 sans 与 aucuns 均已表否定，不能叠加 pas"
+          ]
+        ],
+        "h": "仅复数名词 frais 前的 aucun 复数形式",
+        "z": "凭这张灵活机票，您可以免费更改日期。",
+        "y": "frais 为习惯仅复数的阳性名词，搭配复数形式 sans aucuns frais",
+        "g": "indef-aucun-pluralia"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce vieux bâtiment, les historiens n'ont découvert {aucunes archives} antérieures à 1850.",
+        "r": [],
+        "z": "在这座老建筑里，历史学家们没有发现任何早于 1850 年的档案。",
+        "y": "archives 是习惯仅用复数的阴性名词，配合阴性复数 aucunes archives，原句正确",
+        "g": "indef-aucun-pluralia"
+      },
+      {
+        "s": "Épuisé par la saison touristique, le boulanger n'a pris [aucunes vacances] depuis deux ans.",
+        "x": [
+          [
+            "aucune vacances",
+            "n'a pris 后接仅复数名词 vacances（les vacances），须配合复数 aucunes"
+          ],
+          [
+            "aucuns vacances",
+            "n'a pris 后接阴性复数名词 vacances（les vacances），不能用阳性 aucuns"
+          ],
+          [
+            "pas aucunes vacances",
+            "前文 n'a pris 已含否定副词 n'，与 aucunes 连用时不能再叠加 pas"
+          ]
+        ],
+        "h": "仅复数名词 vacances 前的 aucun 复数形式",
+        "z": "被旅游旺季折腾得精疲力竭，面包师两年来没休过任何假期。",
+        "y": "vacances（假期）为阴性仅复数名词，与 n' 连用时取阴性复数 aucunes vacances",
+        "g": "indef-aucun-pluralia"
+      },
+      {
+        "s": "Sur l'avis affiché à l'entrée : « [Tout candidat] doit présenter une pièce d'identité en cours de validité. »",
+        "x": [
+          [
+            "Tous candidat",
+            "后接单数动词 doit présenter，无冠词单数名词前表「任何一位」用单数 Tout，不用复数 Tous"
+          ],
+          [
+            "Toute candidat",
+            "后接单数动词 doit présenter，candidat 为阳性单数（un candidat），不能用阴性 Toute"
+          ],
+          [
+            "Toutes candidat",
+            "后接单数动词 doit présenter，candidat 为阳性单数，不能用阴性复数 Toutes"
+          ]
+        ],
+        "h": "告示书面语「任何一位候选人」",
+        "z": "入口处告示上写着：「任何候选人都必须出示有效身份证件。」",
+        "y": "规章告示中表示「任何、凡是」用 tout / toute + 无冠词单数名词，candidat 阳性单数 → Tout candidat",
+        "g": "indef-tout-sans-det"
+      },
+      {
+        "s": "Conformément au règlement, [toute demande] incomplète sera renvoyée à son auteur.",
+        "x": [
+          [
+            "tout demande",
+            "后接阴性单数形容词 incomplète 与 renvoyée，无冠词泛指须配合阴性 toute"
+          ],
+          [
+            "toutes demande",
+            "demande 与动词 sera 均为单数，不能用复数 toutes"
+          ],
+          [
+            "tous demande",
+            "后接阴性单数 incomplète 与单数动词 sera，不能用阳性复数 tous"
+          ]
+        ],
+        "h": "规章书面语「任何一份申请」",
+        "z": "根据规定，任何不完整的申请都将被退回给提交人。",
+        "y": "规章书面语中用 toute + 无冠词阴性单数名词表示「任何一份」→ toute demande",
+        "g": "indef-tout-sans-det"
+      },
+      {
+        "k": "f",
+        "s": "Grâce à ce service en ligne, les abonnés peuvent consulter leurs factures {à tout moment}.",
+        "r": [],
+        "z": "借助这项在线服务，订阅用户可以随时查阅账单。",
+        "y": "固定短语 à tout moment 用 tout + 无冠词阳单名词 moment 表示「在任何时候」，原句正确",
+        "g": "indef-tout-sans-det"
+      },
+      {
+        "s": "Dans « C'est une tout autre histoire », le mot « tout » signifie [complètement].",
+        "x": [
+          [
+            "chaque",
+            "une tout autre histoire 中 tout 位于冠词 une 与 autre 之间修饰 autre 表程度「截然不同」，并非「每一个」"
+          ],
+          [
+            "plusieurs",
+            "名词 une histoire 为单数，tout 不表示复数数量「好几个」"
+          ],
+          [
+            "aucune",
+            "句子为肯定句 C'est une tout autre histoire，不含否定意义"
+          ]
+        ],
+        "h": "辨认 une tout autre histoire 中 tout 的义项",
+        "z": "在「这完全是另一码事」中，不变副词 tout 意为「完全 / 截然」。",
+        "y": "une tout autre histoire 中 tout 作程度副词（截然不同的），区别于限定词 toute autre solution（任何其他方案）",
+        "g": "indef-tout-rare"
+      },
+      {
+        "k": "f",
+        "s": "Dans une édition suivant la tolérance grammaticale de 1976 : « À cette nouvelle, elle est {toute heureuse}. »",
+        "r": [],
+        "z": "一份采用 1976 年语法容许令的版本里写着：「听到这个消息，她开心极了。」",
+        "y": "常规写法作 tout heureuse，但依法国 1976 年教育容许令，元音或哑音 h 开头阴性形容词前偶见的配合写法 toute heureuse 亦属合法容许形式，原句正确",
+        "g": "indef-tout-rare"
+      },
+      {
+        "s": "Dans l'expression figée « À tous égards, ce bilan est positif », la liaison fait prononcer « tous » [/tuz/].",
+        "x": [
+          [
+            "/tu/",
+            "无限定词固定表达 à tous égards 中 tous 紧接元音 égards 发生联诵，末尾 s 读出浊音 [z]"
+          ],
+          [
+            "/tus/",
+            "此处 tous 修饰名词 égards 且发生联诵，不读独立代词的清音 [tus]"
+          ],
+          [
+            "/tut/",
+            "tous 为阳性复数形式，不发阴性词尾音 [t]"
+          ]
+        ],
+        "h": "辨认固定表达 à tous égards 中 tous 的联诵读音",
+        "z": "在固定表达「从各方面来看，这份总结都很积极」中，tous 联诵读作 /tuz/。",
+        "y": "常规形容词 tous 读 [tu]，但在无限定词固定表达 à tous égards 中紧接元音发生联诵读 [tuz]",
+        "g": "indef-tout-rare"
+      },
+      {
+        "s": "Dans « Tout Paris parlait de cette première au théâtre », « Tout Paris » désigne [l'ensemble des habitants de Paris].",
+        "x": [
+          [
+            "un seul quartier de Paris",
+            "tout + 城市名指整座城市的居民，并非单个街区"
+          ],
+          [
+            "la géographie de la France",
+            "动词 parlait 的施事是人，tout Paris 指代全城人而非地理概念"
+          ],
+          [
+            "aucun habitant",
+            "句中为肯定句，tout Paris 表全体市民，不含否定意义"
+          ]
+        ],
+        "h": "辨认 tout Paris 的指代含义",
+        "z": "在「全巴黎都在谈论剧院的这场首演」中，Tout Paris 指全城居民。",
+        "y": "tout + 城市名（tout Paris）常作阳性单数，借代整座城市的居民",
+        "g": "indef-tout-rare"
+      },
+      {
+        "k": "f",
+        "s": "Dans un article de revue : « Si {l'on} compare les chiffres sur dix ans, le progrès paraît évident. »",
+        "r": [],
+        "z": "一篇期刊文章中写道：「若对比十年间的数据，进步显而易见。」",
+        "y": "书面语在 si、et、ou、où、que 后常写作增音变体 l'on，与 si on 均合法，原句正确",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Sur une étiquette de marché « Ces melons coûtent quatre euros chaque », la forme normée correspondante est [chacun].",
+        "x": [
+          [
+            "chaques",
+            "chaque 没有复数形式，规范作代词后置表「每个」须用 chacun"
+          ],
+          [
+            "quelques",
+            "标价语 quatre euros chaque 表示「每个四欧元」，quelques 表「几个」且只作前置形容词"
+          ],
+          [
+            "aucun",
+            "标价语 Ces melons coûtent quatre euros chaque 为肯定句，aucun 表否定「一个也没有」"
+          ]
+        ],
+        "h": "辨认后置 chaque 对应的规范代词形式",
+        "z": "集市标价牌写着「这些甜瓜每个四欧元（quatre euros chaque）」，规范说法用 chacun。",
+        "y": "商业或口语中偶见后置 chaque，读到能认即可，规范产出用代词 chacun",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans « Ce bâtiment a été inauguré il y a quelque trente ans », le mot invariable « quelque » signifie [environ].",
+        "x": [
+          [
+            "exactement",
+            "不变副词 quelque 置于数词 trente 前表约数「大约」，并非「精确地」"
+          ],
+          [
+            "jamais",
+            "句中叙述落成时间，quelque + 数词不含否定词「从不」之意"
+          ],
+          [
+            "chaque",
+            "trente ans 是复数时间段，副词 quelque 表约数而非「每个」"
+          ]
+        ],
+        "h": "辨认书面副词 quelque + 数词的含义",
+        "z": "在「这座建筑大约三十年前落成」中，不变副词 quelque 意为「大约」。",
+        "y": "书面语中不变副词 quelque + 数词表「大约」（= environ），另见 quelque + 单数「某种」与 les quelques「仅有的几个」",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans la maxime juridique « Nul n'est censé ignorer la loi », le pronom littéraire « Nul » équivaut à [Personne].",
+        "x": [
+          [
+            "Tout le monde",
+            "Nul 与 n' 连用构成否定主语「没有任何人」，与肯定泛指 Tout le monde 相反"
+          ],
+          [
+            "Plusieurs",
+            "Nul 配单数动词 est 且表否定，不等于复数肯定 Plusieurs"
+          ],
+          [
+            "Quelqu'un",
+            "Nul 与 n' 构成全称否定，与肯定未定代词 Quelqu'un 相反"
+          ]
+        ],
+        "h": "辨认书面否定代词 Nul 的等价表达",
+        "z": "在法律格言「任何人不得不知法」中，书面词 Nul 等同于 Personne。",
+        "y": "书面语否定代词 nul（以及 pas un）作主语配 ne，意思等同于 personne（d'aucuns 则意为「有些人」）",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans « Quiconque franchit cette ligne doit présenter son badge », le pronom « Quiconque » signifie [toute personne qui].",
+        "x": [
+          [
+            "personne qui",
+            "引文 franchit cette ligne doit présenter 无否定词 ne，表「无论谁都须出示」，与否定相反"
+          ],
+          [
+            "ce qui",
+            "franchit cette ligne 与 son badge 明确指人，quiconque 指人而非中性事物 ce qui"
+          ],
+          [
+            "quelques personnes",
+            "动词 franchit 与 doit 均为单数，quiconque 表全称泛指「任何一个人」"
+          ]
+        ],
+        "h": "辨认书面泛指代词 Quiconque 的含义",
+        "z": "在「无论谁越过这条线都必须出示证件」中，Quiconque 意为「任何……的人」。",
+        "y": "书面泛指关系代词 quiconque（及让步短语 qui que ce soit）均指人，意为「无论谁、凡是……的人」",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Pendant ce dimanche pluvieux, je n'ai [rien à faire] avant le dîner.",
+        "x": [
+          [
+            "rien de faire",
+            "前文 je n'ai 后接不定式构成紧凑表达须用介词 à（rien à faire），不能用 de"
+          ],
+          [
+            "rien faire",
+            "前文 je n'ai 后接不定式必须由介词 à 连接，不能省去介词写 rien faire"
+          ],
+          [
+            "pas rien à faire",
+            "前文 je n'ai 已含否定副词 n'，与 rien 连用时不能再叠加 pas"
+          ]
+        ],
+        "h": "rien + 介词 + 不定式（没事可做）",
+        "z": "在这个下雨的周日，晚饭前我没事可做。",
+        "y": "rien / quelque chose / personne 后接不定式用介词 à 连接，结构紧凑自然 → rien à faire",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Dans « Les quelques témoins gardaient encore quelque espoir », « quelque espoir » signifie [un peu d'espoir].",
+        "x": [
+          [
+            "aucun espoir",
+            "引文 Les quelques témoins gardaient encore 为肯定句且无否定词 ne，与「毫无希望」相反"
+          ],
+          [
+            "tous les espoirs",
+            "引文 gardaient encore 后接单数 quelque espoir 表「几分 / 某种希望」，并非复数「全部希望」"
+          ],
+          [
+            "plusieurs espoirs",
+            "引文 gardaient encore 后为单数 quelque espoir，并非复数「多个希望」"
+          ]
+        ],
+        "h": "辨认 quelque + 单数名词的含义",
+        "z": "在「仅有的几位目击者仍抱有几分希望」中，quelque espoir 意为「几分 / 一点希望」。",
+        "y": "书面语中单数 quelque + 单数名词表示「某种 / 几分」，同时 les quelques 表「仅有的几个」",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Pendant les vacances, Nadia a lu [tout le] roman en deux jours.",
+        "x": [
+          [
+            "toute le",
+            "roman 为阳性单数名词（搭配阳性定冠词 le），不能用阴性 toute"
+          ],
+          [
+            "tous le",
+            "roman 与定冠词 le 均为单数，不能用复数 tous"
+          ],
+          [
+            "toutes le",
+            "roman 与定冠词 le 均为阳性单数，不能用阴性复数 toutes"
+          ]
+        ],
+        "h": "不定形容词 tout + 定冠词（修饰 roman）",
+        "z": "假期里，纳迪娅两天就读完了整本小说。",
+        "y": "tout 置于限定词前随名词性数取四形，阳性单数 le roman → tout le",
+        "g": "indef-tout-adj"
+      },
+      {
+        "s": "Rassure-toi : [tout ce que] vous avez proposé pendant la réunion est déjà noté.",
+        "x": [
+          [
+            "tout ce qui",
+            "从句已有主语 vous，所缺成分是 avez proposé 的直接宾语，须用 tout ce que 而非主语位 tout ce qui"
+          ],
+          [
+            "tous ce que",
+            "中性指代「一切事物」且主句动词 est 为单数，须用单数 tout ce que，不能写复数 tous"
+          ],
+          [
+            "toute ce que",
+            "中性指示代词 ce 为阳性单数且主句表语 noté 为阳性单数，前面不能用阴性 toute"
+          ]
+        ],
+        "h": "「一切……的事物」（作 proposé 的直接宾语）",
+        "z": "放心吧：你们在会上提出的一切建议都已经记下来了。",
+        "y": "tout ce que 作从句直接宾语，从句动词随从句主语 vous 变位（avez proposé），整组作主句主语时主句动词用单数（est）",
+        "g": "indef-tout-pron"
+      },
+      {
+        "s": "Dans la distinction entre « quelques », « plusieurs » et « certains » devant un nom pluriel, « plusieurs » présente [un nombre indéterminé au pluriel, sans souligner qu'il est faible].",
+        "x": [
+          [
+            "un petit nombre que le locuteur présente comme faible",
+            "题干对比 quelques、plusieurs 与 certains：刻意强调数量偏少的是 quelques，而 plusieurs 不强调数量少"
+          ],
+          [
+            "une partie distincte d'un groupe, opposée aux autres membres",
+            "题干对比 quelques、plusieurs 与 certains：从群体中分出某一部分并与其余对照的是 certains，而非 plusieurs"
+          ],
+          [
+            "l'absence totale d'éléments",
+            "plusieurs 修饰复数名词（nom pluriel）表示不确定的复数，并非完全没有元素"
+          ]
+        ],
+        "h": "辨析三个数量不定形容词的语义侧重",
+        "z": "在区分复数名词前的 quelques、plusieurs 与 certains 时，plusieurs 表示「不确定的复数，不强调少」。",
+        "y": "语义侧重上，quelques 强调少量，plusieurs 表示不确定的复数且不强调少，certains 强调群体中的一部分（常与其余对照）",
+        "g": "indef-quelques-plusieurs"
+      },
+      {
+        "s": "Après cette longue enquête, il n'y a [rien que] la commission ait laissé de côté.",
+        "x": [
+          [
+            "rien qui",
+            "从句已有主语 la commission，所缺成分是 ait laissé 的直接宾语，须用直宾关系代词 que 而非主语位 qui"
+          ],
+          [
+            "rien dont",
+            "laisser de côté 是直接及物动词短语（laisser qqch de côté），不缺 de 补语，不能用 dont"
+          ],
+          [
+            "rien quoi",
+            "从句 la commission ait laissé 缺少直接宾语，直宾位置不能用介词后关系代词 quoi，须用 que"
+          ]
+        ],
+        "h": "否定代词 rien + 关系代词（作 laissé 的直接宾语）",
+        "z": "这场漫长调查结束后，没有什么内容是委员会遗漏的。",
+        "y": "rien 作关系从句先行词且充当从句直接宾语时，接直宾关系代词 que → rien que",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Dans tout le service, je ne vois [personne qui] puisse remplacer Claire demain.",
+        "x": [
+          [
+            "personne que",
+            "从句动词 puisse 缺少主语而非直接宾语，须用主语关系代词 qui 而非 que"
+          ],
+          [
+            "personne dont",
+            "从句动词 puisse remplacer Claire 缺主语而非 de 补语，不能用 dont"
+          ],
+          [
+            "rien qui",
+            "后文 remplacer Claire 的施事是人，须用指人的 personne qui 而非指物的 rien qui"
+          ]
+        ],
+        "h": "否定代词 personne + 关系代词（作 puisse 的主语）",
+        "z": "在整个部门里，我看不出有谁明天能替克莱尔顶班。",
+        "y": "personne 作关系从句先行词且充当从句主语时，接主语关系代词 qui → personne qui",
+        "g": "indef-quelquun-de-adj"
+      },
+      {
+        "s": "Devant le jury, les deux candidates étaient [toutes] honteuses d'avoir oublié leurs notes.",
+        "x": [
+          [
+            "tout",
+            "honteuses 是嘘音 h 开头的阴性复数形容词，程度副词 tout 须配合为 toutes，不能保持不变"
+          ],
+          [
+            "toute",
+            "主语 les deux candidates 与形容词 honteuses 均为阴性复数，副词须配合复数 toutes"
+          ],
+          [
+            "tous",
+            "les deux candidates 与 honteuses 均为阴性复数，不能用阳性 tous"
+          ]
+        ],
+        "h": "程度副词 tout + 嘘音 h 开头阴性复数形容词",
+        "z": "在评委面前，两位女候选人因为忘带讲稿而十分羞愧。",
+        "y": "程度副词 tout 在辅音或嘘音 h 开头的阴性形容词前须配合，阴性复数 honteuses 前用 toutes",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Dans « Ils sont tous contents de leur voyage », le mot « tous » signifie [chacun d'entre eux, sans exception].",
+        "x": [
+          [
+            "tout à fait, très",
+            "引文写作复数代词 tous，指代主语 Ils 全体成员，而非表程度「非常」的不变副词 tout"
+          ],
+          [
+            "aucun d'entre eux",
+            "引文 Ils sont tous contents 为肯定句且无否定词，与「无一人」相反"
+          ],
+          [
+            "seulement un membre",
+            "tous 指代复数主语 Ils 的全体成员，与「只有一位成员」相反"
+          ]
+        ],
+        "h": "根据句中拼写判断语义",
+        "z": "在「他们全都对这次旅行感到高兴」中，tous 意为「他们全体、无一例外」。",
+        "y": "Ils sont tous contents 中复数代词 tous（读 [tus]）表「全体都」，对比 Ils sont tout contents（副词「非常」）",
+        "g": "indef-tout-adverb"
+      },
+      {
+        "s": "Dans la maxime « En hiver, on s'habille chaudement dans cette région », le pronom « on » désigne [les gens en général].",
+        "x": [
+          [
+            "une seule personne inconnue",
+            "句首 En hiver 与 dans cette région 描述普遍气候习惯，on 泛指一般人，而非单个不明施事"
+          ],
+          [
+            "personne",
+            "引文 s'habille chaudement 为肯定句且无否定词，与「没人」相反"
+          ],
+          [
+            "uniquement le locuteur",
+            "引文 En hiver 描述普遍规律且无说话人锚点，on 泛指一般人而非仅指说话人自己"
+          ]
+        ],
+        "h": "判断句中 on 的语义读法",
+        "z": "在俗语「冬天在这个地区人们穿得很暖和」中，on 泛指「人们、一般人」。",
+        "y": "描述普遍规律或风俗习惯时，不定代词 on 读作泛指「人们、大家」（les gens en général）",
+        "g": "indef-on-readings"
+      },
+      {
+        "s": "En voyage, quand on traverse une grande gare, on garde son billet près de [soi].",
+        "x": [
+          [
+            "on",
+            "介词短语 près de 后面不能放主语代词 on，泛指主语回指自身须用重读代词 soi"
+          ],
+          [
+            "se",
+            "se 是动词前自反代词，不能放在介词短语 près de 后面"
+          ],
+          [
+            "nous",
+            "前文 son billet 使用第三人称单数主有词证明 on 为泛指而非「我们」，介词后回指自身须用 soi 而非 nous"
+          ]
+        ],
+        "h": "泛指主语 on 回指自身的重读代词",
+        "z": "旅行途中穿过大型火车站时，大家都会把车票随身收好。",
+        "y": "泛指主语 on 动词用第三人称单数（traverse / garde），介词后回指自身配重读代词 soi",
+        "g": "indef-on-readings"
+      },
+      {
+        "s": "Après la dispute, il est sorti de la salle [sans rien] dire.",
+        "x": [
+          [
+            "sans ne rien",
+            "介词 sans 本身已带否定含义，后接 rien dire 时不加否定副词 ne"
+          ],
+          [
+            "sans pas rien",
+            "介词 sans 与 rien 均含否定意义，不能叠加 pas"
+          ],
+          [
+            "sans rien ne",
+            "介词 sans 引导否定不定式 sans rien dire 时不需要任何 ne"
+          ]
+        ],
+        "h": "介词 sans + rien（不加 ne）",
+        "z": "争吵过后，他一言不发地走出了房间。",
+        "y": "介词 sans 后接 rien / aucun / personne 不加 ne 或 pas → sans rien dire",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "— Qu'est-ce que tu as oublié dans le train ? — [Rien], j'ai toutes mes affaires.",
+        "x": [
+          [
+            "Ne rien",
+            "回答 Qu'est-ce que 的无动词简短回答直接用 Rien，前面不能带否定副词 ne"
+          ],
+          [
+            "Pas rien",
+            "回答 Qu'est-ce que 的无动词简答中 Rien 本身已构成完整否定，前面不能叠加 pas"
+          ],
+          [
+            "Personne",
+            "问句 Qu'est-ce que 询问物品而非人物（后文 toutes mes affaires），须用指物的 Rien 而非指人的 Personne"
+          ]
+        ],
+        "h": "无动词简答（什么也没忘）",
+        "z": "——你在火车上忘了什么吗？——什么也没忘，我的东西都在。",
+        "y": "无动词独立简答直接用 Rien / Personne / Aucun，不加 ne 或 pas",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Après cette longue marche au soleil, veux-tu [quelque chose à boire] ?",
+        "x": [
+          [
+            "quelque chose de boire",
+            "问句 veux-tu 后接不定代词 quelque chose 与不定式 boire 表用途须用介词 à，不能用 de"
+          ],
+          [
+            "quelque chose boire",
+            "问句 veux-tu 后 quelque chose 与不定式 boire 之间须由介词 à 连接，不能省去介词"
+          ],
+          [
+            "quelques choses à boire",
+            "问句 veux-tu 后表「喝点什么」的中性不定代词固定写作单数 quelque chose，不加复数 s"
+          ]
+        ],
+        "h": "quelque chose + 介词 + 不定式（喝点什么）",
+        "z": "在太阳下走了这么久，你想喝点什么吗？",
+        "y": "quelque chose / rien / personne 后接不定式用介词 à 连接 → quelque chose à boire",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Tout le monde est déjà au courant de l'horaire : je n'ai [personne à prévenir] ce soir.",
+        "x": [
+          [
+            "personne de prévenir",
+            "前文 je n'ai 后接 personne 与不定式 prévenir 表「没人需要通知」须用介词 à，不能用 de"
+          ],
+          [
+            "personne prévenir",
+            "前文 je n'ai 后 personne 与不定式 prévenir 之间须由介词 à 连接，不能直接相连"
+          ],
+          [
+            "pas personne à prévenir",
+            "前文 je n'ai 已含否定副词 n'，与 personne 连用时不再加 pas"
+          ]
+        ],
+        "h": "personne + 介词 + 不定式（没人需要通知）",
+        "z": "大家都已经知道时间表了：我今晚不需要通知任何人。",
+        "y": "personne / rien / quelque chose + à + 不定式结构紧凑自然 → personne à prévenir",
+        "g": "indef-neg-position-combos"
+      },
+      {
+        "s": "Pour ouvrir ce fichier, tu n'as besoin que d'un seul outil : [l'un ou l'autre] de ces deux logiciels suffit.",
+        "x": [
+          [
+            "l'une ou l'autre",
+            "前文 ces deux logiciels 为阳性名词（un logiciel），须用阳性 l'un ou l'autre"
+          ],
+          [
+            "ni l'un ni l'autre",
+            "主句 suffit 为肯定动词且无否定词 ne，不能用否定连词 ni l'un ni l'autre"
+          ],
+          [
+            "les uns ou les autres",
+            "前文明确指出 un seul outil 与 deux logiciels 且动词 suffit 为单数，不能用复数 les uns ou les autres"
+          ]
+        ],
+        "h": "「两者之一」（与 un seul outil、单数 suffit 呼应）",
+        "z": "要打开这个文件你只需一个工具：这两个软件任选其一就够了。",
+        "y": "对照两项表示「两者之一」用 l'un ou l'autre，配阳性名词 logiciels 与单数动词 suffit",
+        "g": "indef-autre-dautres"
+      },
+      {
+        "s": "Nous avons déjà réglé ce dossier : passons maintenant à [autre chose].",
+        "x": [
+          [
+            "autrui",
+            "autrui 泛指「他人」，不能在 passons à 后替代前文 ce dossier 对应的「别的事情」"
+          ],
+          [
+            "autres chose",
+            "在 passons maintenant à 后接单数名词 chose，不能搭配复数形容词 autres"
+          ],
+          [
+            "d'autrui",
+            "动词 passons 已带介词 à 且 autrui 指「他人」，不能叠加写成 passons à d'autrui"
+          ]
+        ],
+        "h": "表达「别的事情」（无冠词）",
+        "z": "我们已经处理完这份文件了：现在转到别的事情吧。",
+        "y": "表示「别的事情」日常用无冠词短语 autre chose（区别于泛指「他人」的 autrui）",
+        "g": "indef-autre-dautres"
+      },
+      {
+        "s": "Des écrivains [tels que] Victor Hugo et Émile Zola ont marqué le XIXe siècle.",
+        "x": [
+          [
+            "tel que",
+            "前文被举例名词 Des écrivains 为阳性复数，举例短语须随其配合为复数 tels que"
+          ],
+          [
+            "telles que",
+            "前文 Des écrivains 为阳性复数，不能用阴性复数 telles que"
+          ],
+          [
+            "tels quels",
+            "tels quels 意为「原封不动地」，不能放在 Victor Hugo 等专名列举前作举例连词"
+          ]
+        ],
+        "h": "举例「像……那样」（随 écrivains 配合）",
+        "z": "像维克多·雨果和埃米尔·左拉这样的作家深刻影响了十九世纪。",
+        "y": "tel(le)(s) que 用于举例如「像……那样」，随前文阳性复数 Des écrivains 配合 → tels que",
+        "g": "indef-tel"
+      },
+      {
+        "s": "Paul a rédigé ce discours [lui-même], mais il défend la même thèse que sa collègue.",
+        "x": [
+          [
+            "le même",
+            "位于动词短语 a rédigé ce discours 后强调主语 Paul 亲自完成，须用重读代词 lui-même，不能用表「相同」的 le même"
+          ],
+          [
+            "même lui",
+            "même lui 置于句首表示「甚至连他也」，不能放在 a rédigé ce discours 末尾强调主语 Paul 亲自完成"
+          ],
+          [
+            "elle-même",
+            "主语 Paul 为阳性单数，强调本人须用阳性 lui-même 而非阴性 elle-même"
+          ]
+        ],
+        "h": "强调「他亲自、本人」（区分后半句 la même … que）",
+        "z": "保罗亲自撰写了这篇讲稿，不过他主张的观点和同事相同。",
+        "y": "重读代词后置 -même（lui-même）强调本人亲自完成，区别于前置比较相同对象的 la même … que",
+        "g": "indef-meme-quelconque"
+      },
+      {
+        "s": "Dans « Toute autre solution reste envisageable si ce plan échoue », l'expression « Toute autre » signifie [n'importe quelle autre].",
+        "x": [
+          [
+            "complètement différente",
+            "无冠词且随阴性 solution 配合的 Toute autre 作限定词表「任何其他」，表「截然不同」的是带冠词且不变的 une tout autre"
+          ],
+          [
+            "aucune autre",
+            "主句 reste envisageable 为肯定句且无否定词，与「没有任何其他」相反"
+          ],
+          [
+            "toutes les mêmes",
+            "引语中 Toute autre solution reste envisageable 含 autre（其他的），与「全部相同的」语义相反"
+          ]
+        ],
+        "h": "辨认限定词 toute autre 的含义（对比 une tout autre）",
+        "z": "在「如果这项计划失败，任何其他方案都可以考虑」中，Toute autre 意为「任何其他的」。",
+        "y": "无冠词且配合阴性的 toute autre + 单数名词意为「任何其他的」，区别于副词 une tout autre「全然不同的」",
+        "g": "indef-tout-rare"
+      },
+      {
+        "s": "Dans « Pas un n'a osé interrompre l'orateur pendant son discours », l'expression littéraire « Pas un » équivaut à [Personne].",
+        "x": [
+          [
+            "Quelques personnes",
+            "引文配否定副词 n'（n'a osé）表完全否定，Pas un 意为「无一人」，与「几个人」相反"
+          ],
+          [
+            "Tout le monde",
+            "引文 Pas un n'a osé 为否定结构，意为「没有一个人敢」，与「所有人」相反"
+          ],
+          [
+            "La plupart",
+            "引文 Pas un n'a osé 表示数量为零，与「大多数」相反"
+          ]
+        ],
+        "h": "辨认否定代词 Pas un 的含义",
+        "z": "在「演讲期间无一人敢打断发言者」中，Pas un 等同于 Personne。",
+        "y": "书面否定代词 pas un 与 nul 均配 ne 表「无一人」，等同于 personne",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans « D'aucuns estiment que cette réforme arrive trop tard », le pronom littéraire affirmatif « D'aucuns » signifie [certaines personnes].",
+        "x": [
+          [
+            "personne",
+            "引文无否定词 ne 且动词 estiment 为复数，肯定代词 d'aucuns 意为「有些人」，并非否定「没人」"
+          ],
+          [
+            "tout le monde sans exception",
+            "d'aucuns 指群体中的一部分人（「某些人」），并非无一例外的全体"
+          ],
+          [
+            "aucun député",
+            "引文动词 estiment 为复数肯定句且无 ne，d'aucuns 表肯定「有些人」，并非否定「没有议员」"
+          ]
+        ],
+        "h": "辨认肯定代词 D'aucuns 的含义",
+        "z": "在「有些人认为这项改革来得太晚」中，肯定代词 D'aucuns 意为「某些人 / 有些人」。",
+        "y": "d'aucuns 是书面肯定代词，配复数动词，意为「有些人、某些人」（并非否定词）",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans « Ce règlement s'applique sans exception à qui que ce soit », la locution « qui que ce soit » signifie [n'importe quelle personne].",
+        "x": [
+          [
+            "personne en particulier",
+            "前文 sans exception 强调适用于所有人，qui que ce soit 意为「无论谁」，与否定「没有任何人」相反"
+          ],
+          [
+            "uniquement le directeur",
+            "前文 sans exception 表明无例外地覆盖所有人，qui que ce soit 并非仅限主管一人"
+          ],
+          [
+            "quelque chose de précis",
+            "qui que ce soit 中的 qui 仅用于指人（「无论何人」），不指代事物"
+          ]
+        ],
+        "h": "辨认泛指短语 qui que ce soit 的含义",
+        "z": "在「这项规定无一例外地适用于任何人」中，qui que ce soit 意为「无论谁 / 任何人」。",
+        "y": "泛指短语 qui que ce soit 意为「无论谁、任何人」，与关系代词 quiconque 均属高阶识读表达",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Dans « Les quelques témoins encore présents ont signé le registre », l'expression « Les quelques témoins » désigne [le petit nombre de témoins présents].",
+        "x": [
+          [
+            "l'ensemble de la foule",
+            "les quelques 强调数量稀少（「仅有的那几位」），与「整个人群」语义相反"
+          ],
+          [
+            "aucun témoin",
+            "引文 ont signé le registre 为肯定句且无否定词，与「没有目击者」相反"
+          ],
+          [
+            "environ quelques centaines",
+            "les quelques 指特指的少数几位，不表示几百个之多"
+          ]
+        ],
+        "h": "辨认定冠词 + quelques（les quelques）的含义",
+        "z": "在「仍在场的寥寥几位目击者在登记簿上签了名」中，Les quelques témoins 指「仅有的那几位在场目击者」。",
+        "y": "定冠词 + quelques（les quelques + 复数名词）表示「仅有的那几个、寥寥几个」",
+        "g": "indef-literary-variants"
+      },
+      {
+        "s": "Les résultats officiels sont publiés et vérifiés : cette victoire est désormais [un fait certain].",
+        "x": [
+          [
+            "un certain fait",
+            "前文 sont publiés et vérifiés 表明事实确凿无疑，须将 certain 后置作 un fait certain，前置表「某个不确定的事实」"
+          ],
+          [
+            "un fait certains",
+            "主语 cette victoire est désormais 为单数，名词 fait 与冠词 un 均为单数，后置形容词须用单数 certain"
+          ],
+          [
+            "une fait certaine",
+            "主语 cette victoire est désormais 后接阳性单数名词 fait（un fait），不能用阴性 une … certaine"
+          ]
+        ],
+        "h": "后置 certain 表「确凿无疑的」",
+        "z": "官方结果已经公布并核实：这场胜利如今已是确凿无疑的事实。",
+        "y": "certain 置于名词之后（un fait certain）表示「确凿无疑的」，区别于前置表「某 / 一定的」（un certain nombre）",
+        "g": "indef-certains"
+      }
+    ]
+  }
+}

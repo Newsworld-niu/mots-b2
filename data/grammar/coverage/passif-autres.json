@@ -128,7 +128,20 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "被动语态的替代结构与泛指代词 on", "status": "unchecked" }
       ],
-      "from": ["F-01", "A-01", "O-01"]
+      "from": ["F-01", "A-01", "O-01"],
+      "cross": {
+        "topic": "indefinite-on-readings",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-on-readings"
+        },
+        "peers": [
+          {
+            "point": "passif-autres",
+            "rule": "pa-on-active"
+          }
+        ]
+      }
     },
     {
       "id": "pa-on-third-singular-verb-err",
@@ -233,7 +246,24 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "泛指主语 on 对应的重读代词 soi", "status": "unchecked" }
       ],
-      "from": ["O-04"]
+      "from": ["O-04"],
+      "cross": {
+        "topic": "generic-on-soi",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-soi-generic"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-on-readings"
+          },
+          {
+            "point": "passif-autres",
+            "rule": "pa-on-active"
+          }
+        ]
+      }
     },
     {
       "id": "pa-pronominal-passive-general-tenses",
@@ -1212,7 +1242,20 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Emploi de l'on", "topic": "书面语增音变体 l'on", "status": "unchecked" }
       ],
-      "from": ["F-06"]
+      "from": ["F-06"],
+      "cross": {
+        "topic": "literary-lon-euphonic",
+        "owner": {
+          "point": "passif-autres",
+          "rule": "pa-literary-passive-variants"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-literary-variants"
+          }
+        ]
+      }
     },
     {
       "id": "pa-historical-exceptions-obeir-pardonner",

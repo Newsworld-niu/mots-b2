@@ -253,7 +253,20 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双宾语代词 le leur 与主有代词 le leur 的同形辨析", "status": "unchecked" }
       ],
-      "from": ["O-01"]
+      "from": ["O-01"],
+      "cross": {
+        "topic": "le-leur-double-pron-vs-possessive",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-pron-basic"
+        },
+        "peers": [
+          {
+            "point": "double-pronoms",
+            "rule": "dp-before-3-and-3"
+          }
+        ]
+      }
     },
     {
       "id": "dp-imp-aff-order-error",

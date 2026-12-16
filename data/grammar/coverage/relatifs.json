@@ -225,7 +225,20 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "主语关系代词 qui 的用法", "status": "unchecked" }
       ],
-      "from": ["F-02"]
+      "from": ["F-02"],
+      "cross": {
+        "topic": "indefinite-relative-qui",
+        "owner": {
+          "point": "relatifs",
+          "rule": "rel-qui-subject"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelquun-de-adj"
+          }
+        ]
+      }
     },
     {
       "id": "rel-qui-no-elision-error",
@@ -1305,7 +1318,20 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "指示代词 celui / ceux + 关系从句", "status": "unchecked" }
       ],
-      "from": ["F-51"]
+      "from": ["F-51"],
+      "cross": {
+        "topic": "celui-relative-antecedent",
+        "owner": {
+          "point": "relatifs",
+          "rule": "rel-celui-antecedent"
+        },
+        "peers": [
+          {
+            "point": "poss-dem",
+            "rule": "dem-pron-celui"
+          }
+        ]
+      }
     },
     {
       "id": "rel-interrogative-qui-que-homonymy",
