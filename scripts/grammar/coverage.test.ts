@@ -2,8 +2,9 @@ import { indicativeDistractors } from "./compounds.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { drillId } from "../../src/lib/grammar.ts";
+import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
+import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
 import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
@@ -14,7 +15,7 @@ import {
   normCoverageText,
   readCoverageDir,
 } from "./coverage.ts";
-import { personLeak } from "./written.ts";
+import { PERSON_IS_THE_POINT, personLeak } from "./written.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import type { GrammarPoint } from "../../src/lib/grammar.ts";
 
@@ -66,6 +67,12 @@ const REQUIRED_ALL = [
   "passif-autres",
   "lieu",
   "place-prep",
+  "toniques",
+  "poss-dem",
+  "indefinis",
+  "participe-present",
+  "infinitif",
+  "passe-simple",
   "comparatif",
   "comparaison-nuances",
 ];
@@ -1159,12 +1166,12 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "pronoun-no-contract-inf": ["contraction#pronoun-no-contract", "pronoms-objet#obj-place-inf"],
     "quantity-de-beaucoup": ["partitif#quantity-de", "mots-confondus#mc-tres-beaucoup"],
     "adj-as-adverb-invariable": ["adverbes#adv-adj-invariable", "adj-agree#adj-as-adverb"],
-    "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases"],
+    "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases", "indefinis#indef-tout-adverb"],
     "nouveau-vs-neuf": ["adj-place#adj-nouveau-neuf-nuances", "mots-confondus#mc-neuf-nouveau"],
     "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
     "pronominal-pp-agreement": ["pronominaux#pron-pp-cod-agree", "accord-pp#pp-pronominal-cod-coi", "passe-compose#pron-pp-agree"],
     "pronominal-pp-essential": ["pronominaux#pron-pp-essential", "accord-pp#pp-pronominal-essential"],
-    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price"],
+    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
     "se-laisser-inf-dual": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir-agree"],
     "se-voir-inf-invariable": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir"],
     "article-city-contraction": ["contraction#place-names-contract", "place-prep#pp-article-cities"],
@@ -1176,6 +1183,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       "articles-nuances#art-titles-names",
       "contraction#place-names-contract",
     ],
+    "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
+    "certain-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-certains"],
+    "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
+    "indef-de-adj-vs-personne-fem": ["indefinis#indef-quelquun-de-adj", "adj-agree#adj-regular"],
+    "quelque-approx-number": ["proportion#prop-approx-words", "indefinis#indef-literary-variants"],
     "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
     "plus-de-number": [
@@ -1868,7 +1880,7 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     "a-person-no-y-tonic": ["pronoms-objet#obj-penser-a-tonic", "y-en#y-no-person"],
     "a-thing-y-vs-coi": ["y-en#y-place-and-a-thing", "pronoms-objet#obj-coi-basic"],
     "causative-clitic-placement": ["causatif#caus-pronoun-pos", "double-pronoms#dp-causatif-faire", "pronoms-objet#obj-faire-laisser-place"],
-    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "clitic-cod-pp-agree": ["pronoms-objet#obj-cod-agree-bridge", "double-pronoms#dp-compound-inf"],
     "clitic-compound-neg-order": ["pronoms-objet#obj-place-simple-compound", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
     "clitic-infinitive-placement": ["pronoms-objet#obj-place-inf", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
@@ -1876,6 +1888,7 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     "cod-transitivity-traps": ["pronoms-objet#obj-cod-traps", "verbes-prep#vp-direct-noun-traps"],
     "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
     "definite-le-vs-partitive-en": ["y-en#en-de-partitif-place", "pronoms-objet#obj-cod-basic"],
+    "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
     "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],
     "forbidden-double-pron-tonic-a": ["double-pronoms#dp-forbidden-combo", "toniques#ton-after-prep"],
     "il-y-en-a-order": ["double-pronoms#dp-y-en-order", "y-en#yen-il-y-en-a"],
@@ -1885,7 +1898,10 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     "imperatif-no-s-boundary": ["imperatif#no-s-before-prep-inf", "y-en#yen-imp-no-s-boundary"],
     "imperatif-single-pronoun": ["imperatif#aff-pronoun", "pronoms-objet#obj-place-imp"],
     "imperatif-y-en-s": ["imperatif#tu-keep-s-y-en", "y-en#yen-imperatif-s"],
+    "inf-negation-clitics": ["infinitif#inf-negation", "double-pronoms#dp-compound-inf"],
+    "le-leur-double-pron-vs-possessive": ["poss-dem#poss-pron-basic", "double-pronoms#dp-before-3-and-3"],
     "manquer-a-inversion": ["pronoms-objet#obj-coi-special-verbs", "verbes-prep#vp-manquer-pairs"],
+    "ne-que-coord-tonic-blocker": ["pronoms-objet#obj-special-constructions", "toniques#ton-comparative"],
     "negation-clitic-order": ["negation#neg-pronoun-order", "pronoms-objet#obj-place-simple-compound", "y-en#yen-position-neg"],
     "neutral-le-en-y": ["y-en#yen-clause-neutral", "pronoms-objet#obj-neutral-le-preview"],
     "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
@@ -3139,14 +3155,18 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
   // 4. Exact cross-topic signatures across all 11 topics
   const expectedCross5b: Record<string, [string, ...string[]]> = {
     "among-dont-vs-parmi-lesquels": ["relatifs-composes#rc-parmi-entre-lesquels", "relatifs#rel-dont-among"],
+    "celui-relative-antecedent": ["relatifs#rel-celui-antecedent", "poss-dem#dem-pron-celui"],
     "cleft-vs-relative-dont": ["mise-en-relief#mr-prep-fronted", "relatifs#rel-dont-de"],
     "cleft-vs-relative-ou": ["mise-en-relief#mr-cest-que", "relatifs#rel-ou-time"],
+    "indefinite-prep-quoi": ["relatifs-composes#rc-rien-quoi", "indefinis#indef-quelquun-de-adj"],
+    "indefinite-relative-qui": ["relatifs#rel-qui-subject", "indefinis#indef-quelquun-de-adj"],
     "indirect-question-ce-qui-que": ["interrogation#int-indirect-q", "relatifs-composes#rc-indirect-q-quoi"],
     "lequel-a-de-contraction": ["relatifs-composes#rc-contract-a-de", "interrogation#int-lequel-contract"],
     "neutral-ce-relatives": ["relatifs-composes#rc-ce-qui-que-dont", "mise-en-relief#mr-ce-dont-a-quoi", "relatifs#rel-ce-preview"],
     "ou-source-path": ["relatifs-composes#rc-ou-ext", "relatifs#rel-ou-compound-preview"],
     "prep-phrase-duquel": ["relatifs-composes#rc-prep-phrase-duquel", "relatifs#rel-dont-prep-phrase"],
     "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
+    "relative-infinitive": ["infinitif#inf-relative", "relatifs#rel-ou-place", "relatifs-composes#rc-rien-quoi"],
     "relative-noun-subject-postposition": ["relatifs#rel-inversion", "mise-en-relief#mr-cest-clause-adv", "registre-inversion#ri-comme-inversion"],
     "relative-qui-no-elision": ["relatifs#rel-qui-subject", "mise-en-relief#mr-cest-qui"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
@@ -3644,14 +3664,19 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
   );
   // Batch 5d cross-link signatures lock
   const expectedCross5d: Record<string, [string, ...string[]]> = {
+    "a-infinitive-passive": ["infinitif#inf-a-passive", "passif-autres#pa-literary-passive-variants"],
     "causative-pronominal-drop-se": ["causatif#caus-pronominal-drop-se", "pronominaux#pron-se-faire-invar"],
+    "generic-on-soi": ["toniques#ton-soi-generic", "indefinis#indef-on-readings", "passif-autres#pa-on-active"],
     "imperatif-reflexive": ["imperatif#reflexive-imp", "pronominaux#pron-imperatif"],
     "impersonal-passive-structure": ["impersonnel#imp-passive", "passif-autres#pa-impersonal-passive"],
     "impersonal-sagir-subject-il": ["impersonnel#imp-sagir-de", "pronominaux#pron-prepositions-impersonal"],
+    "indefinite-on-readings": ["indefinis#indef-on-readings", "passif-autres#pa-on-active"],
+    "literary-lon-euphonic": ["passif-autres#pa-literary-passive-variants", "indefinis#indef-literary-variants"],
     "on-agreement": ["passe-compose#agree-on-vous", "present#on-singular", "pronominaux#pron-pc-etre-neg"],
     "pc-pronominal-etre": ["pronominaux#pron-pc-etre-neg", "passe-compose#etre-verbs"],
-    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price"],
+    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
     "pronominal-body-part-double-pron": ["pronominaux#pron-body-def", "double-pronoms#dp-reflexive-y-en"],
+    "pronominal-infinitive": ["pronominaux#pron-infinitive-match", "infinitif#inf-pronominal"],
     "pronominal-passive-sense": ["passif-autres#pa-pronominal-passive", "pronominaux#pron-passive-sense"],
     "pronominal-pp-agreement": [
       "pronominaux#pron-pp-cod-agree",
@@ -3659,6 +3684,11 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
       "passe-compose#pron-pp-agree",
     ],
     "pronominal-pp-essential": ["pronominaux#pron-pp-essential", "accord-pp#pp-pronominal-essential"],
+    "pronominal-prep-person-tonic": [
+      "toniques#ton-after-prep",
+      "pronominaux#pron-imperatif",
+      "pronominaux#pron-prepositions-impersonal",
+    ],
     "pronominal-se-faire-double-pron": ["pronominaux#pron-se-faire-invar", "double-pronoms#dp-causatif-faire"],
     "pronominal-sen-aller-imp": ["double-pronoms#dp-imp-men-ten", "pronominaux#pron-sen-aller-imp"],
     "se-faire-fait-invariable": [
@@ -3825,10 +3855,10 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     assert.ok(!ppCoreIds.includes(advId), `place-prep: ${advId} must not be in core`);
   }
 
-  // 3. Exact cross-topic signatures across all 8 topics
+  // 3. Exact cross-topic signatures across all 9 topics (entre-parmi-tonic was linked when 5c added toniques)
   const expectedCross8b: Record<string, [string, ...string[]]> = {
     "article-city-contraction": ["contraction#place-names-contract", "place-prep#pp-article-cities"],
-    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "compound-prep-a-contraction": ["contraction#a-contract", "lieu#lieu-route-direction"],
     "compound-prep-de-contraction": ["contraction#de-contract", "lieu#lieu-locutions-de"],
     "country-gender-prep": [
@@ -3838,6 +3868,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       "contraction#place-names-contract",
     ],
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
   };
@@ -4207,6 +4238,1062 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
   }
 });
 
+test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools, drills, distractors, tiers, pitfalls, cross, regressions, ABS_RE and related edges", () => {
+  const BATCH_5C = ["toniques", "poss-dem", "indefinis"] as const;
+  const pools: Record<(typeof BATCH_5C)[number], readonly [number, number, number]> = {
+    toniques: [37, 15, 9],
+    "poss-dem": [40, 15, 10],
+    indefinis: [44, 17, 14],
+  };
+  const expectedNewCounts: Record<(typeof BATCH_5C)[number], number> = {
+    toniques: 64,
+    "poss-dem": 54,
+    indefinis: 79,
+  };
+  const expectedRetained: Record<(typeof BATCH_5C)[number], number> = {
+    toniques: 133,
+    "poss-dem": 124,
+    indefinis: 148,
+  };
+  const expectedRuleCounts: Record<(typeof BATCH_5C)[number], number> = {
+    toniques: 15,
+    "poss-dem": 16,
+    indefinis: 19,
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const ids = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-pronoun-5c.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s: string; x?: unknown[]; r?: string[]; g: string }[]>;
+  };
+
+  // Narrow ABS_RE for 5c (does not ban 所有/全部 which are core glosses of tout)
+  const ABS_5C = /(一律|永远|永不|绝不|总是)/;
+  const CIRCLED_RE = /[①-⑩]/;
+
+  const actualCross5c: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+  for (const f of files) {
+    const raw = f.data as {
+      point?: string;
+      items?: {
+        cross?: {
+          owner: { point: string; rule: string };
+          peers: { point: string; rule: string }[];
+        };
+      }[];
+    };
+    if (!raw.point || !Array.isArray(raw.items)) continue;
+    for (const it of raw.items) {
+      if (!it.cross) continue;
+      const pts = [it.cross.owner.point, ...it.cross.peers.map((p) => p.point)];
+      for (const a of pts) for (const b of pts) if (a !== b) allCrossEndpoints.add(`${a}->${b}`);
+    }
+  }
+
+  for (const id of BATCH_5C) {
+    const pt = pointById(id);
+    const cov = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      point: string;
+      listers: { id: string; role: string }[];
+      candidates: { id: string; by: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: "must" | "preferred" | "recognize";
+        rule: string;
+        drills?: { s: string }[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+      decisions: { id: string }[];
+    };
+
+    // 1. Candidate pool lock & concise notes
+    const [fCnt, aCnt, oCnt] = pools[id];
+    assert.deepEqual(
+      cov.candidates.map((c) => c.id).sort(),
+      [...ids("A-", aCnt), ...ids("F-", fCnt), ...ids("O-", oCnt)],
+      `${id}: candidate pool mismatch`,
+    );
+    for (const c of cov.candidates) {
+      assert.ok([...c.text].length <= 40, `${id} candidate ${c.id} text > 40 chars`);
+    }
+
+    // 2. All 6 kinds & strength balance
+    const kinds = new Set(cov.items.map((it) => it.kind));
+    assert.equal(kinds.size, 6, `${id}: expected all 6 kinds`);
+    const counts = { must: 0, preferred: 0, recognize: 0 };
+    for (const it of cov.items) {
+      counts[it.strength]++;
+      assert.ok((it.drills?.length ?? 0) >= 1, `${id}: item ${it.id} needs >= 1 drill`);
+      if (it.cross) {
+        const sig: [string, ...string[]] = [
+          `${it.cross.owner.point}#${it.cross.owner.rule}`,
+          ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross5c[it.cross.topic]) {
+          assert.deepEqual(actualCross5c[it.cross.topic], sig, `inconsistent 5c cross ${it.cross.topic}`);
+        } else {
+          actualCross5c[it.cross.topic] = sig;
+        }
+      }
+    }
+    assert.ok(counts.must > counts.preferred + counts.recognize, `${id}: must must exceed preferred + recognize`);
+    assert.ok(counts.preferred >= 3, `${id}: preferred >= 3`);
+    assert.ok(counts.recognize >= 4, `${id}: recognize >= 4`);
+    assert.ok(cov.decisions.length >= 6, `${id}: decisions >= 6`);
+
+    // 3. Rules & drills counts, non-empty tiers, example bounds, no circled digits, narrow ABS_RE
+    assert.equal(pt.rules.length, expectedRuleCounts[id], `${id}: rule count`);
+    assert.equal(pt.drills.length, expectedRetained[id], `${id}: retained drill count`);
+    const tiersPresent = new Set(pt.rules.map((r) => r.tier));
+    assert.deepEqual([...tiersPresent].sort(), ["advanced", "core", "detail"], `${id}: all 3 tiers non-empty`);
+    const seenEx = new Set<string>();
+    for (const r of pt.rules) {
+      const rDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(rDrills.length >= 3, `${id}.${r.id}: expected >= 3 drills, got ${rDrills.length}`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}.${r.id}: ex count ${r.ex.length} out of [2,8]`);
+      assert.equal(CIRCLED_RE.test(r.text), false, `${id}.${r.id}: circled digit in rule.text`);
+      assert.equal(ABS_5C.test(r.text), false, `${id}.${r.id}: absolute wording in rule.text`);
+      for (const f of r.formula ?? []) {
+        assert.equal(ABS_5C.test(f), false, `${id}.${r.id}: absolute wording in formula`);
+      }
+      for (const ex of r.ex) {
+        const key = normCoverageText(ex[0]);
+        assert.ok(!seenEx.has(key), `${id}: duplicate example ${ex[0]}`);
+        seenEx.add(key);
+      }
+    }
+    for (const d of pt.drills) {
+      assert.equal(ABS_5C.test(d.y ?? ""), false, `${id} drill ${d.id}: absolute wording in y`);
+      assert.equal(ABS_5C.test(d.h ?? ""), false, `${id} drill ${d.id}: absolute wording in h`);
+      if (d.k === "c" && d.e) {
+        for (const [opt, why] of Object.entries(d.e)) {
+          assert.equal(ABS_5C.test(why), false, `${id} drill ${d.id} opt ${opt}: absolute wording in e`);
+        }
+      }
+    }
+
+    // 4. New drills file: exact count, tuple distractors, zero personLeak, visible clues
+    const added = newDrillsFile.drills[id] ?? [];
+    assert.equal(added.length, expectedNewCounts[id], `${id}: new drill count`);
+    for (const nd of added) {
+      if (!nd.k || nd.k === "c") {
+        assert.ok(Array.isArray(nd.x) && nd.x.length >= 2 && nd.x.length <= 3, `${id}: bad x on ${nd.s}`);
+        for (const pair of nd.x) {
+          assert.ok(Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].trim().length > 0, `${id}: distractor tuple required on ${nd.s}`);
+        }
+        const m = nd.s.match(/\[([^\]]+)\]/);
+        // Verb person-agreement rules (c'est moi qui suis / on part) intentionally contrast persons.
+        if (m && !["ton-cest-qui-coord", "indef-on-readings"].includes(nd.g)) {
+          const ans = m[1];
+          for (const [opt] of nd.x as [string, string][]) {
+            assert.equal(personLeak(ans, opt), null, `${id}: personLeak on ${nd.s} (${opt})`);
+          }
+        }
+      }
+    }
+    assert.ok((pt.related ?? []).length <= 12, `${id}: related length <= 12`);
+  }
+
+  // 5. Old pitfall tuples preserved verbatim
+  const ton = pointById("toniques");
+  const pd = pointById("poss-dem");
+  const ind = pointById("indefinis");
+  assert.deepEqual(
+    (ton.pitfalls ?? []).map((p) => [p.wrong, p.right, p.tag]),
+    [
+      ["Ce cadeau est pour il.", "Ce cadeau est pour {c:lui}.", "ton-after-prep"],
+      ["Paul et Marie ? Je dîne chez elles ce soir.", "Paul et Marie ? Je dîne chez {c:eux} ce soir.", "ton-eux-elles"],
+      ["— Je ne fume pas. — Moi aussi.", "— Je ne fume pas. — {c:Moi} non plus.", "ton-aussi-non-plus"],
+      ["Je lui pense souvent.", "Je pense souvent {p:à} {c:lui}.", "ton-penser-a"],
+      ["C'est moi qui est responsable.", "{c:C'est} {c:moi} {c:qui} {v:suis} responsable.", "ton-cest-qui-coord"],
+      ["Il faut avoir confiance en lui-même.", "Il faut avoir confiance en {c:soi}.", "ton-soi-generic"],
+    ],
+  );
+  assert.deepEqual(
+    (pd.pitfalls ?? []).map((p) => [p.wrong, p.right, p.tag]),
+    [
+      ["Marie adore sa père.", "Marie adore {a:son} père.", "poss-adj-basic"],
+      ["Ma amie arrive demain.", "{a:Mon} amie arrive demain.", "poss-adj-vowel-mon"],
+      ["Les voisins ont vendu leurs maison.", "Les voisins ont vendu {a:leur} maison.", "poss-adj-leur"],
+      ["Ce hôtel est très calme.", "{a:Cet} hôtel est très calme.", "dem-adj-forms"],
+      ["Cet église est très ancienne.", "{a:Cette} église est très ancienne.", "dem-adj-forms"],
+      ["Ta voiture est rouge, celle est bleue.", "Ta voiture est rouge, {c:celle-ci} est bleue.", "dem-pron-celui"],
+      ["Votre jardin est plus grand que le notre.", "Votre jardin est plus grand que {c:le nôtre}.", "poss-pron-basic"],
+      ["Tu parles de ton projet, et je parle de le mien.", "Tu parles de ton projet, et je parle {p:du} mien.", "poss-pron-contract"],
+      ["J'ai mal à ma tête.", "J'ai mal {p:à la} tête.", "poss-body-def"],
+    ],
+  );
+  assert.deepEqual(
+    (ind.pitfalls ?? []).map((p) => [p.wrong, p.right, p.tag]),
+    [
+      ["Il va à la salle de sport chaque jours.", "Il va à la salle de sport {a:chaque} jour.", "indef-chaque-chacun"],
+      ["Je n'ai pas aucune idée.", "Je {k:n'}ai {k:aucune} idée.", "indef-aucun-personne-rien"],
+      ["C'est quelque chose de sérieuse.", "C'est quelque chose {p:de} sérieux.", "indef-quelquun-de-adj"],
+      ["J'ai plusieurs d'amis à Paris.", "J'ai {a:plusieurs} amis à Paris.", "indef-quelques-plusieurs"],
+      ["Tu as des autres questions ?", "Tu as {p:d'}autres questions ?", "indef-autre-dautres"],
+      ["Ne t'en fais pas, tous va s'arranger.", "Ne t'en fais pas, {c:tout} va s'arranger.", "indef-tout-pron"],
+    ],
+  );
+
+  // 6. Section 4 old-content regressions & multi-answer guards
+  const d1rop = ton.drills.find((d) => d.id === "toniques:1rop7b6");
+  assert.ok(d1rop && d1rop.k === "t" && d1rop.a.includes("soi") && d1rop.a.includes("lui"), "1rop7b6 accepts soi and lui");
+  const d1rz = ton.drills.find((d) => d.id === "toniques:1rzsjxa");
+  assert.ok(d1rz && d1rz.k === "c" && !d1rz.o.includes("lui"), "1rzsjxa must not offer lui as distractor");
+  const d12p = ton.drills.find((d) => d.id === "toniques:12pkogj");
+  assert.ok(d12p && d12p.k === "c" && !d12p.o.includes("nous"), "12pkogj must not offer nous as distractor");
+  const d7n0 = ton.drills.find((d) => d.id === "toniques:7n0pxs");
+  assert.ok(d7n0 && d7n0.k === "f" && d7n0.r.includes("C'est") && d7n0.r.includes("C'était"), "7n0pxs accepts C'est and C'était");
+  const dgns = pd.drills.find((d) => d.id === "poss-dem:gnsu6f");
+  assert.ok(dgns && dgns.k === "c" && !dgns.o.includes("notre"), "gnsu6f must not offer notre as distractor");
+  const d1cb = pd.drills.find((d) => d.id === "poss-dem:1cb2rar");
+  assert.ok(d1cb && d1cb.k === "c" && !d1cb.o.includes("ce jour"), "1cb2rar must not offer ce jour as distractor");
+  const d16j = pd.drills.find((d) => d.id === "poss-dem:16j8emj");
+  assert.ok(d16j && d16j.k === "c" && !d16j.o.includes("cette semaine"), "16j8emj must not offer cette semaine as distractor");
+  const d1dv = pd.drills.find((d) => d.id === "poss-dem:1dv0q0k");
+  assert.ok(d1dv && d1dv.k === "f" && d1dv.r.includes("Ça") && d1dv.r.includes("Cela"), "1dv0q0k accepts Ça and Cela");
+  const d174 = ton.drills.find((d) => d.id === "toniques:174k2mn");
+  assert.ok(d174 && d174.k === "f" && d174.r.includes("soi") && d174.r.includes("soi-même"), "174k2mn accepts soi and soi-même");
+  const d1wh = ind.drills.find((d) => d.id === "indefinis:1whw3nv");
+  assert.ok(d1wh && d1wh.k === "t" && d1wh.a.includes("chacun") && d1wh.a.includes("chacun d'eux") && d1wh.a.includes("chacun d'entre eux"), "1whw3nv accepts chacun and chacun d'(entre) eux");
+  const d1xb = pd.drills.find((d) => d.id === "poss-dem:1xbrj16");
+  assert.ok(d1xb && d1xb.k === "t" && d1xb.a.includes("cette année-là") && d1xb.a.includes("cette année"), "1xbrj16 accepts cette année-là and cette année");
+  const d1ar = pd.drills.find((d) => d.id === "poss-dem:1arnout");
+  assert.ok(d1ar && d1ar.k === "c" && !d1ar.o.includes("celles des"), "1arnout must not offer celles des as distractor");
+  assert.equal(
+    ind.drills.some((d) => d.s.includes("supérieur à deux ou trois")),
+    false,
+    "indefinis must not contain old numeric-threshold plusieurs answer",
+  );
+  assert.ok(
+    ind.drills.some((d) => d.k === "c" && d.s.slice(...d.b) === "tous deux" && !d.o.includes("tous les deux")),
+    "indefinis must drill tous deux without tous les deux as distractor",
+  );
+
+  // 7. Frozen & LT-baseline cleared for batch 5c
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  assert.equal(frozen.filter((x) => /^(toniques|poss-dem|indefinis):/.test(x.id)).length, 0, "5c frozen items must be cleared");
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as { entries: { point: string }[] };
+  assert.equal(ltBase.entries.filter((x) => (BATCH_5C as readonly string[]).includes(x.point)).length, 0, "5c lt-baseline items must be cleared");
+
+  // 8. Exact cross-link signatures across all 31 topics (29 from 5c plus 2 shared with 8b lieu)
+  const expectedCross5c: Record<string, [string, ...string[]]> = {
+    "celui-relative-antecedent": ["relatifs#rel-celui-antecedent", "poss-dem#dem-pron-celui"],
+    "certain-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-certains"],
+    "cest-a-tonic-de-inf": ["toniques#ton-etre-a", "mise-en-relief#mr-prep-fronted"],
+    "cest-qui-coordinated-subject": ["mise-en-relief#mr-cest-qui", "toniques#ton-cest-qui-coord"],
+    "chacun-possessive-agreement": ["poss-dem#poss-on-chacun", "indefinis#indef-chaque-chacun"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
+    "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
+    "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
+    "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
+    "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
+    "etre-a-possession": ["toniques#ton-etre-a", "poss-dem#poss-emphatic-a-moi"],
+    "forbidden-double-pron-tonic-a": ["double-pronoms#dp-forbidden-combo", "toniques#ton-after-prep"],
+    "generic-on-soi": ["toniques#ton-soi-generic", "indefinis#indef-on-readings", "passif-autres#pa-on-active"],
+    "indef-de-adj-vs-personne-fem": ["indefinis#indef-quelquun-de-adj", "adj-agree#adj-regular"],
+    "indefinite-on-readings": ["indefinis#indef-on-readings", "passif-autres#pa-on-active"],
+    "indefinite-prep-quoi": ["relatifs-composes#rc-rien-quoi", "indefinis#indef-quelquun-de-adj"],
+    "indefinite-relative-qui": ["relatifs#rel-qui-subject", "indefinis#indef-quelquun-de-adj"],
+    "le-leur-double-pron-vs-possessive": ["poss-dem#poss-pron-basic", "double-pronoms#dp-before-3-and-3"],
+    "literary-lon-euphonic": ["passif-autres#pa-literary-passive-variants", "indefinis#indef-literary-variants"],
+    "meme-emphatic-tonic": ["toniques#ton-meme-emphatic", "indefinis#indef-meme-quelconque"],
+    "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
+    "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
+    "ne-que-coord-tonic-blocker": ["pronoms-objet#obj-special-constructions", "toniques#ton-comparative"],
+    "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
+    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
+    "pronominal-prep-person-tonic": ["toniques#ton-after-prep", "pronominaux#pron-imperatif", "pronominaux#pron-prepositions-impersonal"],
+    "pronoun-leur-vs-possessive-leurs": ["pronoms-objet#obj-coi-basic", "poss-dem#poss-adj-leur"],
+    "quelque-approx-number": ["proportion#prop-approx-words", "indefinis#indef-literary-variants"],
+    "tonic-left-dislocation": ["mise-en-relief#mr-dislocation", "toniques#ton-emphasis-standalone"],
+    "tout-adv-vs-tous-pron": ["indefinis#indef-tous-pronunciation", "adverbes#adv-tout-agree"],
+    "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases", "indefinis#indef-tout-adverb"],
+    "tout-autre-vs-toute-autre": ["adverbes#adv-tout-agree", "indefinis#indef-tout-rare"],
+  };
+  assert.deepEqual(actualCross5c, expectedCross5c);
+
+  // 9. Every newly added related edge is actually used by a cross topic
+  const addedRelated5c: Record<string, readonly string[]> = {
+    toniques: ["y-en", "double-pronoms", "pronominaux", "poss-dem", "indefinis", "passif-autres", "verbes-prep", "lieu"],
+    lieu: ["toniques"],
+    "poss-dem": ["pronoms-objet", "double-pronoms", "articles-nuances"],
+    indefinis: ["toniques", "adverbes", "adj-place", "y-en", "relatifs", "relatifs-composes", "passif-autres"],
+    "y-en": ["indefinis"],
+    "double-pronoms": ["poss-dem"],
+    pronominaux: ["toniques"],
+    "articles-nuances": ["poss-dem"],
+    relatifs: ["poss-dem", "indefinis"],
+    "relatifs-composes": ["indefinis"],
+    "adj-agree": ["indefinis"],
+    "passif-autres": ["toniques"],
+  };
+  for (const [pid, extras] of Object.entries(addedRelated5c)) {
+    const rel = pointById(pid).related ?? [];
+    assert.ok(rel.length <= 12, `${pid}: related length ${rel.length} > 12`);
+    for (const target of extras) {
+      assert.ok(rel.includes(target), `${pid}: missing 5c related edge ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 5c related edge ${target}`);
+    }
+  }
+});
+
+test("3c coverage batch (participe-present, infinitif, passe-simple): contracts, drills, tiers, cross, semantic regressions and skip migration", () => {
+  const BATCH_3C = ["participe-present", "infinitif", "passe-simple"] as const;
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const files = readCoverageDir("data/grammar/coverage");
+  const allErrors = checkCoverage(data, files, [...COVERAGE_REQUIRED, ...BATCH_3C]);
+  const missingBatch = BATCH_3C.filter((id) => !COVERAGE_REQUIRED.includes(id));
+
+  // Diagnostic check: collect root-cause symptoms cleanly so pre-fix red run shows every gap
+  const preCheckFailures: string[] = [];
+  if (missingBatch.length) preCheckFailures.push(`COVERAGE_REQUIRED missing: ${missingBatch.join(", ")}`);
+  if (allErrors.length) preCheckFailures.push(`checkCoverage errors (${allErrors.length}): ${allErrors.slice(0, 6).join(" | ")}`);
+  for (const id of BATCH_3C) {
+    const p = pointById(id);
+    for (const r of p.rules) {
+      const cnt = p.drills.filter((d) => d.g === r.id).length;
+      if (cnt < 3) preCheckFailures.push(`${id}#${r.id} has only ${cnt} drills (<3)`);
+    }
+  }
+  const psPt = pointById("passe-simple");
+  if ((psPt.pitfalls ?? []).some((pf) => normCoverageText(pf.wrong) === "Il plut quand il arriva au village.")) {
+    preCheckFailures.push("passe-simple pitfall still faults bare 'Il plut quand il arriva au village.' without exclusive context");
+  }
+  assert.deepEqual(preCheckFailures, [], "3c reproduction gaps:\n" + preCheckFailures.join("\n"));
+
+  // 1. COVERAGE_REQUIRED & contract structure (6 kinds, strengths, per-item drills, non-detail must, recognize drill types)
+  const byFile = new Map(files.map((f) => [f.file, f.data]));
+  const ALL_KINDS = ["condition", "blocker", "exception", "register", "boundary", "error"] as const;
+  for (const id of BATCH_3C) {
+    const p = pointById(id);
+    const raw = byFile.get(`data/grammar/coverage/${id}.json`) as {
+      point: string;
+      listers: { model: string; mode: string }[];
+      candidates: { id: string; by: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: string;
+        rule: string;
+        claim: string;
+        cue: string;
+        examples: string[];
+        drills?: { s: string; b?: [number, number]; answer?: string }[];
+        from: string[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+      decisions: { id: string; topic: string; items: string[]; candidates: string[] }[];
+    };
+    assert.ok(raw, `missing coverage file for ${id}`);
+    assert.deepEqual(raw.listers, [
+      { model: "fable", mode: "draft-author" },
+      { model: "astra", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ]);
+    assert.ok(raw.decisions.length >= 2, `${id}: expected recorded decisions`);
+
+    const kinds = new Set(raw.items.map((it) => it.kind));
+    for (const k of ALL_KINDS) assert.ok(kinds.has(k), `${id}: missing kind ${k}`);
+    const byStr = {
+      must: raw.items.filter((i) => i.strength === "must").length,
+      preferred: raw.items.filter((i) => i.strength === "preferred").length,
+      recognize: raw.items.filter((i) => i.strength === "recognize").length,
+    };
+    assert.ok(byStr.must > raw.items.length / 2, `${id}: must ${byStr.must}/${raw.items.length} should be majority`);
+    if (id === "passe-simple") {
+      assert.ok(byStr.preferred >= 1, `${id}: preferred ${byStr.preferred} < 1`);
+      const decs = (raw as { decisions?: { topic?: string; ruling?: string }[] }).decisions ?? [];
+      assert.ok(
+        decs.some((d) => /preferred/i.test(d.topic ?? "") || /preferred/i.test(d.ruling ?? "")),
+        `${id}: preferred < 3 must be explained in decisions`,
+      );
+    } else {
+      assert.ok(byStr.preferred >= 3, `${id}: preferred ${byStr.preferred} < 3`);
+    }
+    assert.ok(byStr.recognize >= 4, `${id}: recognize ${byStr.recognize} < 4`);
+
+    for (const it of raw.items) {
+      assert.ok(Array.isArray(it.drills) && it.drills.length >= 1, `${id}#${it.id}: every item must cite >= 1 drill`);
+      const r = p.rules.find((x) => x.id === it.rule)!;
+      assert.ok(r, `${id}#${it.id}: unknown rule ${it.rule}`);
+      if (r.tier === "detail") {
+        assert.notEqual(it.strength, "must", `${id}#${it.id}: detail rule cannot hold must`);
+        assert.notEqual(it.kind, "error", `${id}#${it.id}: detail rule cannot hold error`);
+      }
+      if (it.strength === "must") {
+        const hasDefault = it.drills.some((ref) => {
+          const m = p.drills.find(
+            (d) =>
+              d.g === it.rule &&
+              (d.k === "x" ? d.q : d.s) === ref.s &&
+              (!ref.b || ("b" in d && JSON.stringify(d.b) === JSON.stringify(ref.b))) &&
+              (!ref.answer || (d.k === "x" && d.s === ref.answer)),
+          );
+          return m && drillTier(p, m) !== "detail";
+        });
+        assert.ok(hasDefault, `${id}#${it.id}: must item needs a default-tier drill`);
+      }
+    }
+
+    // Rule invariants: contiguous groups per tier, 2-8 unique examples, >= 3 drills, no ①-⑩, detail toggle changes count
+    const seenEx = new Set<string>();
+    const tierGroups = new Map<string, string[]>();
+    for (const r of p.rules) {
+      assert.ok(!/[①-⑩]/.test(r.text + r.h), `${id}#${r.id}: circled digits forbidden`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}#${r.id}: ex count ${r.ex.length} out of [2,8]`);
+      for (const [fr] of r.ex) {
+        const norm = normCoverageText(fr);
+        assert.ok(!/[\p{Script=Han}↔（）]/u.test(fr), `${id}#${r.id}: Chinese or annotation in French example: ${fr}`);
+        assert.ok(!seenEx.has(norm), `${id}#${r.id}: duplicate example in point: ${fr}`);
+        seenEx.add(norm);
+      }
+      const list = tierGroups.get(r.tier ?? "") ?? [];
+      list.push(r.group ?? "");
+      tierGroups.set(r.tier ?? "", list);
+    }
+    for (const [tier, groups] of tierGroups) {
+      const closed = new Set<string>();
+      let prev = "";
+      for (const g of groups) {
+        if (g !== prev) {
+          assert.ok(!closed.has(g), `${id} tier ${tier}: non-contiguous group "${g}"`);
+          if (prev) closed.add(prev);
+          prev = g;
+        }
+      }
+    }
+    const defaultCount = countMatchingDrills(p, {}, []);
+    const fullCount = countMatchingDrills(p, {}, [], { includeDetail: true });
+    assert.ok(fullCount > defaultCount, `${id}: includeDetail toggle must increase drill count (${defaultCount} vs ${fullCount})`);
+  }
+
+  // 2. New drills file volume (120-150 retained), fix ratio [1/3, 2/3], distractor clues (new & modified) & no personLeak
+  const newDrillsRaw = JSON.parse(readFileSync("data/grammar/new-drills/coverage-3c.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; r?: string[] }[]>;
+  };
+  const modifiedChoiceIds = new Set<string>([
+    "participe-present:y7mz6n",
+    "infinitif:1avks1u",
+    "infinitif:1nnzdsj",
+    "infinitif:b8rbdg",
+    "passe-simple:1hdhz6z",
+  ]);
+  const b2Enrich = JSON.parse(readFileSync("data/grammar/enrich/b2.json", "utf8")) as {
+    points: Record<string, { drillPatches?: { match: string; e?: Record<string, string> }[] }>;
+  };
+  let retainedNew = 0;
+  for (const id of BATCH_3C) {
+    const p = pointById(id);
+    const rows = newDrillsRaw.drills[id] ?? [];
+    const fix = rows.filter((d) => d.k === "f");
+    assert.ok(fix.length >= 3, `${id}: expected >= 3 new fix drills`);
+    const okRatio = fix.filter((d) => d.r?.length === 0).length / fix.length;
+    assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: new fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
+    const newSurfaces = new Set<string>();
+    for (const row of rows) {
+      const rawText = row.k === "x" ? row.q : row.s;
+      assert.ok(typeof rawText === "string" && rawText.length > 0, `${id}: missing source text in coverage-3c.json`);
+      const targetText = rawText.replace(/[\[\]{}]/g, "");
+      if (p.drills.some((d) => (d.k === "x" ? d.q : d.s) === targetText)) {
+        retainedNew++;
+        newSurfaces.add(targetText);
+      }
+    }
+    const patchedChoiceSurfaces = new Set(
+      (b2Enrich.points[id]?.drillPatches ?? []).filter((patch) => patch.e).map((patch) => patch.match),
+    );
+    for (const d of p.drills) {
+      if (d.k !== "c") continue;
+      assert.ok(typeof d.id === "string" && d.id.length > 0, `${id}: published choice drill missing id (${d.s})`);
+      const ans = d.s.slice(...d.b);
+      const checkClue = newSurfaces.has(d.s) || modifiedChoiceIds.has(d.id) || patchedChoiceSurfaces.has(d.s);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        const why = d.e?.[opt]?.trim() ?? "";
+        assert.ok(why.length > 0, `${id}: missing distractor reason on ${d.id} (${opt})`);
+        if (checkClue) {
+          assert.ok(hasVisibleClue(d, opt, why, clueKeywords), `${id}: missing visible clue on ${d.id} (${opt}): ${why}`);
+        }
+        if (!PERSON_IS_THE_POINT.has(id)) {
+          assert.equal(personLeak(ans, opt), null, `${id}: person leak on ${d.id} (${ans} vs ${opt})`);
+        }
+      }
+    }
+  }
+  assert.ok(retainedNew >= 120 && retainedNew <= 150, `3c retained new drills ${retainedNew} outside [120, 150]`);
+
+  // 3. Exact bidirectional cross-topic signatures across all 3c topics
+  const expectedCross3c: Record<string, [string, ...string[]]> = {
+    "a-infinitive-passive": ["infinitif#inf-a-passive", "passif-autres#pa-literary-passive-variants"],
+    "a-peine-passe-anterieur": ["passe-simple#ps-passe-anterieur", "registre-inversion#ri-literary-tense-a-peine"],
+    "apres-inf-passe": ["infinitif#inf-passe", "anteriorite#ant-apres-inf-passe"],
+    "faire-laisser-infinitive": ["causatif#caus-faire-basic", "infinitif#inf-faire-laisser"],
+    "gerondif-vs-participe-present": ["gerondif#ger-vs-ppres", "participe-present#ppres-vs-gerondif"],
+    "il-est-adj-de-vs-a": ["impersonnel#imp-il-est-adj-de", "infinitif#inf-a-passive"],
+    "il-faut-inf-vs-que": ["infinitif#inf-il-faut", "impersonnel#imp-faut-vaut-suffit"],
+    "imparfait-narratif": ["pc-imparfait#imp-narratif", "imparfait#imp-stylistic-uses", "passe-simple#ps-vs-imparfait"],
+    "incise-inversion-passe-simple": ["registre-inversion#ri-incise-inversion", "passe-simple#ps-register-incise"],
+    "inf-negation-clitics": ["infinitif#inf-negation", "double-pronoms#dp-compound-inf"],
+    "interrogative-infinitive": ["interrogation#int-infinitive-q", "infinitif#inf-subject-notice"],
+    "participe-compose": ["participe-present#ppres-comp-form", "gerondif#ger-compound-form"],
+    "participiale-clause": ["participe-present#ppres-clause", "gerondif#ger-absolute-clause"],
+    "passe-anterieur-literary": ["plus-que-parfait#pqp-vs-passe-ant", "anteriorite#ant-passe-anterieur-idioms", "passe-simple#ps-passe-anterieur"],
+    "perception-inf-vs-ppres": ["infinitif#inf-perception-motion", "participe-present#ppres-subject-percep"],
+    "perception-infinitive-syntax": ["causatif#caus-laisser-percep-order", "infinitif#inf-perception-motion"],
+    "ppres-spell-pairs": ["participe-present#ppres-spell-pairs", "gerondif#ger-vs-ppres"],
+    "ppres-vs-adj": ["participe-present#ppres-vs-adj", "gerondif#ger-vs-ppres"],
+    "pronominal-infinitive": ["pronominaux#pron-infinitive-match", "infinitif#inf-pronominal"],
+    "recit-passe-simple": ["passe-simple#ps-vs-imparfait", "pc-imparfait#recit-passe-simple"],
+    "relative-infinitive": ["infinitif#inf-relative", "relatifs#rel-ou-place", "relatifs-composes#rc-rien-quoi"],
+    "same-subject-inf-passe": ["infinitif#inf-passe", "subj-passe#sp-same-subject-inf"],
+    "same-subject-infinitive": ["subjonctif#subj-same-subject", "infinitif#inf-same-subject", "subj-indicatif#mood-same-subject"],
+    "state-verb-bounded-shift": ["pc-imparfait#state-verb-shift", "passe-simple#ps-vs-imparfait"],
+    "venir-vs-venir-de-infinitive": ["modaux#periphrases-syntax", "infinitif#inf-perception-motion"],
+  };
+  const actualCross3c: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_3C) {
+    const c = byFile.get(`data/grammar/coverage/${id}.json`) as {
+      items: { cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+    };
+    for (const item of c.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((ep) => `${ep.point}#${ep.rule}`).sort(),
+      ];
+      if (actualCross3c[item.cross.topic]) {
+        assert.deepEqual(actualCross3c[item.cross.topic], sig, `inconsistent 3c cross ${item.cross.topic}`);
+      } else {
+        actualCross3c[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross3c, expectedCross3c);
+
+  // 4. Semantic regressions with independent positive/negative cases (never self-proofing)
+  const ppresPt = pointById("participe-present");
+  const infPt = pointById("infinitif");
+
+  // 4a. No absolute wording (永不/永远/绝不/一律) across all 3 points' explanations, pitfalls, and drills
+  const ABS_RE = /永不|永远|绝不|一律/;
+  for (const p of [ppresPt, infPt, psPt]) {
+    assert.doesNotMatch(p.intro + p.motto + (p.decide ?? []).join(" "), ABS_RE, `${p.id}: absolute wording in header`);
+    for (const r of p.rules) assert.doesNotMatch(r.text + r.h + (r.formula ?? []).join(" "), ABS_RE, `${p.id}#${r.id}: absolute wording`);
+    for (const pf of p.pitfalls ?? []) assert.doesNotMatch(pf.why, ABS_RE, `${p.id} pitfall: absolute wording`);
+    for (const d of p.drills) {
+      const extra = d.k === "c" ? Object.values(d.e ?? {}).join(" ") : "";
+      assert.doesNotMatch(d.y + " " + d.h + " " + extra, ABS_RE, `${p.id} ${d.id}: absolute wording`);
+    }
+  }
+
+  // 4b. Flagged old drills no longer penalize legal forms
+  const y7 = ppresPt.drills.find((d) => d.id === "participe-present:y7mz6n");
+  assert.ok(y7 && y7.k === "c" && !y7.o.includes("donnant"), "y7mz6n must not use bare 'donnant' as distractor");
+  for (const [did, forbidden] of [
+    ["infinitif:1avks1u", "avant que tu envoies"],
+    ["infinitif:1nnzdsj", "de peur que je rate"],
+    ["infinitif:b8rbdg", "que nous soyons informés"],
+  ] as const) {
+    const d = infPt.drills.find((x) => x.id === did);
+    assert.ok(d && d.k === "c" && !d.o.includes(forbidden), `${did} must not penalize legal '${forbidden}'`);
+  }
+
+  // 4c. Independent positive & negative behavioral checks on all 6 targeted oversimplifications
+  // (1) Bounded passé simple duration / state shift & unambiguous background fix
+  const psBounded = psPt.drills.find((d) => d.g === "ps-vs-imparfait" && d.k === "f" && /pendant deux heures|dura quatre ans/i.test(d.s));
+  assert.ok(psBounded && psBounded.k === "f", "ps-vs-imparfait needs a bounded-duration passé simple positive fix drill");
+  assert.equal(gradeWritten(psBounded, "plut").result, "right");
+  assert.equal(gradeWritten(psBounded, "pleuvait").result, "wrong");
+
+  // (2) après exceptions (après boire / après manger) & avant de + past infinitive legal
+  const infPasseRule = infPt.rules.find((r) => r.id === "inf-passe")!;
+  assert.match(infPasseRule.text, /après boire|après manger/);
+  assert.match(infPasseRule.text, /avant de/);
+  const apresExcDrill = infPt.drills.find((d) => d.g === "inf-passe" && d.k === "f" && /après manger/i.test(d.s));
+  assert.ok(apresExcDrill && apresExcDrill.k === "f", "inf-passe needs an 'après manger' fixed-exception positive fix drill");
+  assert.equal(gradeWritten(apresExcDrill, "après manger").result, "right");
+  assert.equal(gradeWritten(apresExcDrill, "après mangé").result, "wrong");
+  const avantPastDrill = infPt.drills.find((d) => d.g === "inf-passe" && d.k === "f" && /avant d'avoir/i.test(d.s));
+  assert.ok(avantPastDrill && avantPastDrill.k === "f", "inf-passe needs an 'avant de + past infinitive' positive fix drill");
+  assert.equal(gradeWritten(avantPastDrill, "avant d'avoir fini").result, "right");
+  assert.equal(gradeWritten(avantPastDrill, "avant finissant").result, "wrong");
+
+  // (3) il faut context-determined agent & il me faut + infinitif
+  const ilFautRule = infPt.rules.find((r) => r.id === "inf-il-faut")!;
+  assert.match(ilFautRule.text, /语境/);
+  assert.match(ilFautRule.text, /il me faut/i);
+  const ilFautCtxDrill = infPt.drills.find((d) => d.g === "inf-il-faut" && d.k === "f" && /Notre train quitte le quai/.test(d.s));
+  assert.ok(ilFautCtxDrill && ilFautCtxDrill.k === "f", "inf-il-faut needs a contextual-agent infinitive positive fix drill");
+  assert.equal(gradeWritten(ilFautCtxDrill, "presser").result, "right");
+  assert.equal(gradeWritten(ilFautCtxDrill, "de presser").result, "wrong");
+
+  // (4) participe-present solidified exceptions (ci-joint / ayants droit / soi-disant) + independent past participle active completion
+  const prepsRule = ppresPt.rules.find((r) => r.id === "ppres-preps-nouns")!;
+  assert.match(prepsRule.text, /ayants droit/);
+  assert.match(prepsRule.text, /soi-disant/);
+  const ciJointPostDrill = ppresPt.drills.find((d) => d.g === "ppres-preps-nouns" && d.k === "f" && /la facture ci-jointe/.test(d.s));
+  assert.ok(ciJointPostDrill && ciJointPostDrill.k === "f", "ppres-preps-nouns needs postposed agreeing ci-jointe drill");
+  assert.equal(gradeWritten(ciJointPostDrill, "ci-jointe").result, "right");
+  assert.equal(gradeWritten(ciJointPostDrill, "ci-joints").result, "wrong");
+  const ciJointPreDrill = ppresPt.drills.find((d) => d.g === "ppres-preps-nouns" && d.k === "f" && /pièces justificatives concernant/.test(d.s));
+  assert.ok(ciJointPreDrill && ciJointPreDrill.k === "f", "ppres-preps-nouns needs invariant preposition concernant drill");
+  assert.equal(gradeWritten(ciJointPreDrill, "concernant").result, "right");
+  assert.equal(gradeWritten(ciJointPreDrill, "concernantes").result, "wrong");
+  const clauseRule = ppresPt.rules.find((r) => r.id === "ppres-clause")!;
+  assert.match(clauseRule.text, /主动完成/);
+  const activeParticipleDrill = ppresPt.drills.find((d) => d.g === "ppres-clause" && d.k === "f" && /Une fois les spectateurs/.test(d.s));
+  assert.ok(activeParticipleDrill && activeParticipleDrill.k === "f");
+  assert.equal(gradeWritten(activeParticipleDrill, "sortis").result, "right");
+  assert.equal(gradeWritten(activeParticipleDrill, "sorti").result, "wrong");
+
+  // (5) Same-subject wording matches 3b standard + behavioral positive/negative checks
+  const sameSubjRule = infPt.rules.find((r) => r.id === "inf-same-subject")!;
+  assert.match(sameSubjRule.text, /常规同主语/);
+  const sameSubjFixDrill = infPt.drills.find((d) => d.id === "infinitif:cf90qi");
+  assert.ok(sameSubjFixDrill && sameSubjFixDrill.k === "f", "inf-same-subject needs migrated cf90qi fix drill");
+  assert.equal(gradeWritten(sameSubjFixDrill, "de ne pas pouvoir").result, "right");
+  assert.equal(gradeWritten(sameSubjFixDrill, "ne pas pouvoir").result, "wrong");
+  const diffSubjDrill = infPt.drills.find((d) => d.g === "inf-same-subject" && d.k === "f" && /Nous sommes ravis que votre projet/.test(d.s));
+  assert.ok(diffSubjDrill && diffSubjDrill.k === "f", "inf-same-subject needs different-subject positive fix drill");
+  assert.equal(gradeWritten(diffSubjDrill, "ait").result, "right");
+  assert.equal(gradeWritten(diffSubjDrill, "avoir").result, "wrong");
+
+  // 5. Real old skip-record migration for every 3c drill-changes entry
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as ({ from: string; to: string } | { from: string; retired: string })[];
+  const migrated3c = changes.filter(
+    (c): c is { from: string; to: string } =>
+      "to" in c && BATCH_3C.some((pid) => c.from.startsWith(pid + ":")),
+  );
+  assert.ok(migrated3c.length >= 5, `expected >= 5 migrated 3c drills in drill-changes.json, got ${migrated3c.length}`);
+  for (const { from, to } of migrated3c) {
+    const pid = from.split(":")[0];
+    const p = pointById(pid);
+    const total = countMatchingDrills(p, {}, [], { includeDetail: true });
+    const afterSkip = countMatchingDrills(p, { gramSkip: [from] }, [], { includeDetail: true });
+    assert.equal(afterSkip, total - 1, `old skip ${from} must skip migrated ${to}`);
+    const picked = pickDrills(p, { gramSkip: [from], cards: {} }, total, 1, [], { includeDetail: true });
+    assert.ok(!picked.some((d) => drillId(pid, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
+  }
+
+  // 6. Rework round-1 behavioral grading & order regressions (R8-R13, R15-R17; independent hardcoded inputs)
+  const reworkGaps: string[] = [];
+  const expectWritten = (pt: GrammarPoint, idOrPred: string | ((d: GrammarPoint["drills"][number]) => boolean), label: string, right: string[], wrong: string[]) => {
+    const d = typeof idOrPred === "string" ? pt.drills.find((x) => x.id === idOrPred) : pt.drills.find(idOrPred);
+    if (!d || (d.k !== "t" && d.k !== "f" && d.k !== "x")) {
+      reworkGaps.push(`${label}: missing written drill`);
+      return;
+    }
+    for (const inp of right) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "right") reworkGaps.push(`${label}: expected right for "${inp}", got ${got}`);
+    }
+    for (const inp of wrong) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "wrong") reworkGaps.push(`${label}: expected wrong for "${inp}", got ${got}`);
+    }
+  };
+  const expectOrder = (pt: GrammarPoint, id: string, label: string, right: string[][], wrong: string[][]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    if (!d || d.k !== "o") {
+      reworkGaps.push(`${label}: missing order drill`);
+      return;
+    }
+    for (const seq of right) {
+      if (!orderRight(d, seq)) reworkGaps.push(`${label}: expected orderRight=true for "${seq.join(" ")}"`);
+    }
+    for (const seq of wrong) {
+      if (orderRight(d, seq)) reworkGaps.push(`${label}: expected orderRight=false for "${seq.join(" ")}"`);
+    }
+  };
+
+  // R8: narrowed hints on transform drills specify connector/verb scope & fixed word order
+  const checkHintScope = (pt: GrammarPoint, id: string, label: string, patterns: RegExp[], excludedByHint: string[]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    if (!d || (d.k !== "t" && d.k !== "f" && d.k !== "x")) {
+      reworkGaps.push(`${label}: missing written drill`);
+      return;
+    }
+    for (const pat of patterns) {
+      if (!pat.test(d.h)) reworkGaps.push(`${label}: hint missing scope ${pat} (got: "${d.h}")`);
+    }
+    for (const inp of excludedByHint) {
+      const got = gradeWritten(d, inp).result;
+      if (got !== "wrong") reworkGaps.push(`${label}: hint-excluded input unexpectedly graded ${got}: "${inp}"`);
+    }
+  };
+
+  expectWritten(
+    infPt,
+    "infinitif:1fo9m13",
+    "R8 1fo9m13",
+    [
+      "J'ai laissé un double des clés à ma voisine pour qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine afin qu'elle puisse arroser les plantes.",
+    ],
+    ["J'ai laissé un double des clés à ma voisine pour qu'elle peut arroser les plantes."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1fo9m13",
+    "R8 1fo9m13 hint",
+    [/含\s*pour/, /afin/, /不定式还是从句/, /其余词序不变/],
+    [
+      // Excluded by narrowed hint restricting purpose connectors to pour/afin
+      "J'ai laissé un double des clés à ma voisine de façon à ce qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine de sorte qu'elle puisse arroser les plantes.",
+      "J'ai laissé un double des clés à ma voisine de façon qu'elle puisse arroser les plantes.",
+    ],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:pcb6n9",
+    "R8 pcb6n9",
+    [
+      "J'ai fermé la fenêtre pour ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre afin de ne pas entendre le bruit de la rue.",
+    ],
+    ["J'ai fermé la fenêtre pour ne entendre pas le bruit de la rue."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:pcb6n9",
+    "R8 pcb6n9 hint",
+    [/含\s*pour/, /afin/, /不定式还是从句/, /其余词序不变/],
+    [
+      // Excluded by narrowed hint restricting purpose connectors to pour/afin
+      "J'ai fermé la fenêtre de façon à ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre de manière à ne pas entendre le bruit de la rue.",
+      "J'ai fermé la fenêtre dans le but de ne pas entendre le bruit de la rue.",
+    ],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1loclfi",
+    "R8 1loclfi",
+    ["Après avoir vérifié les chiffres, Hélène a transmis le bilan au comptable."],
+    ["Après vérifier les chiffres, Hélène a transmis le bilan au comptable."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1loclfi",
+    "R8 1loclfi hint",
+    [/保留动词\s*vérifier/, /不改成名词/, /不用\s*que\s*从句/, /其余词序不变/],
+    [
+      // Excluded by narrowed hint requiring verb vérifier (no nominalization)
+      "Après la vérification des chiffres, Hélène a transmis le bilan au comptable.",
+      "Après vérification des chiffres, Hélène a transmis le bilan au comptable.",
+    ],
+  );
+
+  // R9: cf90qi accepts literary omitted pas (de ne pouvoir)
+  expectWritten(infPt, "infinitif:cf90qi", "R9 cf90qi", ["de ne pas pouvoir", "de ne pouvoir"], ["ne pas pouvoir"]);
+
+  // R10: 12aipv5 fixes afin + infinitive réussir in hint, excluding other purpose prepositions
+  expectWritten(infPt, "infinitif:12aipv5", "R10 12aipv5", ["afin de réussir"], ["afin réussir"]);
+  checkHintScope(
+    infPt,
+    "infinitif:12aipv5",
+    "R10 12aipv5 hint",
+    [/保留\s*afin/, /不定式\s*réussir/],
+    [
+      // Excluded by narrowed hint fixing afin + infinitive réussir
+      "en vue de réussir",
+      "dans le but de réussir",
+      "pour réussir",
+    ],
+  );
+
+  // R11: job-ad fix drills accept qui + conjugated verb
+  expectWritten(ppresPt, "participe-present:1qqlfug", "R11 1qqlfug", ["maîtrisant", "qui maîtrisent"], ["maîtrisantes"]);
+  expectWritten(ppresPt, "participe-present:pndy8h", "R11 pndy8h", ["possédant", "qui possèdent"], ["possédantes"]);
+
+  // R12: concrete-noun relative infinitive accepts lequel alongside quoi
+  expectWritten(infPt, "infinitif:2wkrft", "R12 2wkrft", ["lequel", "quoi"], ["qui"]);
+
+  // R13: qmxvo8 accepts past infinitive forms and does not leak ordered answer in hint
+  expectWritten(
+    infPt,
+    "infinitif:qmxvo8",
+    "R13 qmxvo8",
+    ["rien dire", "rien avoir dit", "avoir rien dit"],
+    ["ne rien dire", "dire rien"],
+  );
+  const qmx = infPt.drills.find((x) => x.id === "infinitif:qmxvo8");
+  if (qmx && /rien\s*\+\s*dire/i.test(qmx.h)) reworkGaps.push(`R13 qmxvo8 hint leaks answer: ${qmx.h}`);
+
+  // R15: preposed COD postées drill has visible past anchor + accurate levée translation, rejecting present les poster
+  const leveeDrill = infPt.drills.find((x) => x.g === "inf-preposed-cod" && x.k === "t" && /avant la levée/.test(x.s));
+  if (!leveeDrill || leveeDrill.k !== "t") {
+    reworkGaps.push("R15 levee drill missing");
+  } else {
+    if (!/déjà|ce matin|hier/i.test(leveeDrill.s)) reworkGaps.push(`R15 missing visible completed anchor: ${leveeDrill.s}`);
+    if (/在收信前/.test(leveeDrill.z)) reworkGaps.push(`R15 z still mistranslates levée: ${leveeDrill.z}`);
+    if (gradeWritten(leveeDrill, "les avoir postées").result !== "right") reworkGaps.push("R15 expected right for les avoir postées");
+    if (gradeWritten(leveeDrill, "les poster").result !== "wrong") reworkGaps.push("R15 expected wrong for les poster");
+  }
+
+  // R16: negative infinitive typing drills fix ne … pas in hint while still accepting ne plus / ne jamais
+  expectWritten(
+    infPt,
+    "infinitif:1o4bs84",
+    "R16 1o4bs84",
+    ["ne pas la leur transmettre", "ne plus la leur transmettre", "ne jamais la leur transmettre"],
+    ["ne pas leur la transmettre", "ne la leur pas transmettre"],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1o4bs84",
+    "R16 1o4bs84 hint",
+    [/用\s*ne\s*…\s*pas\s*否定/],
+    [
+      // Excluded by narrowed hint requiring ne … pas negation
+      "ne plus jamais la leur transmettre",
+    ],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:13c4j22",
+    "R16 13c4j22",
+    ["ne pas vous inquiéter", "ne plus vous inquiéter"],
+    ["ne pas se inquiéter", "ne vous pas inquiéter"],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:13c4j22",
+    "R16 13c4j22 hint",
+    [/用\s*ne\s*…\s*pas\s*否定/],
+    ["ne plus jamais vous inquiéter"],
+  );
+
+  // R37: infinitif transform drills with time adverbials restrict word order in hint
+  expectWritten(
+    infPt,
+    "infinitif:1wggbmo",
+    "R37 1wggbmo",
+    ["Pauline est ravie que son frère aille mieux aujourd'hui."],
+    ["Pauline est ravie que son frère va mieux aujourd'hui."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1wggbmo",
+    "R37 1wggbmo hint",
+    [/其余词序不变/],
+    ["Pauline est ravie qu'aujourd'hui son frère aille mieux."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1f7dcb5",
+    "R37 1f7dcb5",
+    ["Je préfère ne pas lui envoyer ce message tout de suite."],
+    ["Je préfère ne lui envoyer pas ce message tout de suite."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1f7dcb5",
+    "R37 1f7dcb5 hint",
+    [/其余词序不变/],
+    ["Je préfère ne pas lui envoyer tout de suite ce message."],
+  );
+  expectWritten(
+    infPt,
+    "infinitif:1qo4jid",
+    "R37 1qo4jid",
+    ["Je suis ravi de collaborer avec votre équipe cette année."],
+    ["Je suis ravi collaborer avec votre équipe cette année."],
+  );
+  checkHintScope(
+    infPt,
+    "infinitif:1qo4jid",
+    "R37 1qo4jid hint",
+    [/其余词序不变/],
+    ["Je suis ravi de collaborer cette année avec votre équipe."],
+  );
+  checkHintScope(infPt, "infinitif:1amly3l", "R37 1amly3l hint", [/其余词序不变/], [
+    "J'espère décrocher la semaine prochaine un entretien.",
+  ]);
+  checkHintScope(infPt, "infinitif:8hmdwq", "R37 8hmdwq hint", [/其余词序不变/], [
+    "Il faut que vous renouveliez avant le quinze mai cette autorisation.",
+  ]);
+
+  // R36: ppres-neg-pronoun-order-error must not say pas / personne both flank auxiliary in compound participle
+  const ppresCov = byFile.get("data/grammar/coverage/participe-present.json") as {
+    items: { id: string; claim: string }[];
+  };
+  const negItem = ppresCov.items.find((x) => x.id === "ppres-neg-pronoun-order-error")!;
+  if (/pas\s*\/\s*personne[^。]*夹在分词或助动词两侧/.test(negItem.claim)) {
+    reworkGaps.push(`R36 ppres-neg-pronoun-order-error still puts personne around auxiliary: ${negItem.claim}`);
+  }
+  const ppresNegRule = ppresPt.rules.find((r) => r.id === "ppres-neg-pronouns")!;
+  if (!/personne.*过去分词后/.test((ppresNegRule.formula ?? []).join(" "))) {
+    reworkGaps.push("R36 ppres-neg-pronouns formula must note personne follows past participle in compound participle");
+  }
+
+  // R26: explicit-agent clitic-placement drill in inf-percep-agent-patient & missing examples across 3c points
+  const infCov = byFile.get("data/grammar/coverage/infinitif.json") as {
+    items: { id: string; drills?: { s: string }[] }[];
+  };
+  const percepItem = infCov.items.find((x) => x.id === "inf-percep-agent-patient")!;
+  const hasExplicitAgentCliticDrill = (percepItem.drills ?? []).some((dr) =>
+    infPt.drills.some(
+      (d) =>
+        d.k === "c" &&
+        d.g === "inf-perception-motion" &&
+        d.s === dr.s &&
+        /le directeur la signer/i.test(d.s) &&
+        d.o.some((o) => /l'ai vu le directeur signer/i.test(o)),
+    ),
+  );
+  if (!hasExplicitAgentCliticDrill) {
+    reworkGaps.push("R26.5 inf-percep-agent-patient missing drill with explicit agent judging infinitive clitic placement");
+  }
+  const infExText = infPt.rules.flatMap((r) => r.ex.map(([fr]) => normCoverageText(fr))).join("\n");
+  for (const [label, pat] of [
+    ["R26.2 croire example", /\bcroit\b/i],
+    ["R26.3 quoique example", /\bquoiqu/i],
+    ["R26.4 interdire example", /\binterdit\b/i],
+    ["R26.7 triste example", /\btriste\b/i],
+    ["R26.7 déçu example", /\bdéçus?\b/i],
+  ] as const) {
+    if (!pat.test(infExText)) reworkGaps.push(`R26 infinitif missing ${label}`);
+  }
+  const psExText = psPt.rules.flatMap((r) => r.ex.map(([fr]) => normCoverageText(fr))).join("\n");
+  for (const [label, pat] of [
+    ["R26.7 mettre example", /\bmit\b|\bmirent\b/i],
+    ["R26.7 recevoir example", /\breçut\b|\breçurent\b/i],
+    ["R26.7 descendre example", /\bdescendit\b|\bdescendirent\b/i],
+    ["R26.7 tenir example", /\btint\b|\btinrent\b/i],
+    ["R26.7 partir example", /\bpartit\b|\bpartirent\b/i],
+    ["R26.7 lire example", /\blut\b|\blurent\b/i],
+  ] as const) {
+    if (!pat.test(psExText)) reworkGaps.push(`R26 passe-simple missing ${label}`);
+  }
+
+  // R17: order drills accept alternate natural/literary word orders while rejecting invalid orders
+  expectOrder(
+    infPt,
+    "infinitif:1yyr9ax",
+    "R17 1yyr9ax",
+    [
+      ["il", "faut", "partir", "tout", "de", "suite"],
+      ["il", "faut", "tout", "de", "suite", "partir"],
+    ],
+    [["il", "faut", "de", "tout", "suite", "partir"]],
+  );
+  expectOrder(
+    infPt,
+    "infinitif:1mr4azk",
+    "R17 1mr4azk",
+    [
+      ["après", "avoir", "mangé", ",", "il", "est", "sorti"],
+      ["il", "est", "sorti", ",", "après", "avoir", "mangé"],
+    ],
+    [["après", "mangé", "avoir", ",", "il", "est", "sorti"]],
+  );
+  expectOrder(
+    infPt,
+    "infinitif:1mi8ah0",
+    "R17 1mi8ah0",
+    [
+      ["je", "regrette", "de", "ne", "pas", "lui", "avoir", "répondu"],
+      ["je", "regrette", "de", "ne", "lui", "avoir", "pas", "répondu"],
+    ],
+    [["je", "regrette", "de", "ne", "pas", "avoir", "lui", "répondu"]],
+  );
+
+  // R41: ps-u-type example showing voulut / put / sut uses sut for a bounded learning event (得知), not ongoing state
+  const psUTypeRule = psPt.rules.find((r) => r.id === "ps-u-type")!;
+  const psUExamples = psUTypeRule.ex.map(([fr, zh]) => ({ fr: normCoverageText(fr), zh }));
+  if (psUExamples.some((e) => /ne sut pas le nom/i.test(e.fr) || /不知道/.test(e.zh))) {
+    reworkGaps.push("R41 ps-u-type still contains ongoing-state 'ne sut pas' example");
+  }
+  if (!psUExamples.some((e) => /\bsut\b/.test(e.fr) && /\bvoulut\b/.test(e.fr) && /\bput\b/.test(e.fr) && /得知/.test(e.zh))) {
+    reworkGaps.push("R41 ps-u-type must show voulut / put / sut with bounded '得知' sense");
+  }
+
+  // R42: infinitif:8hmdwq directly graded with gradeWritten accepts both numeral date (15 mai) and spelled-out date (quinze mai)
+  const inf8hmdwq = infPt.drills.find((x) => x.id === "infinitif:8hmdwq");
+  assert.ok(inf8hmdwq && inf8hmdwq.k === "x", "R42 infinitif:8hmdwq missing transform drill");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouveliez cette autorisation avant le 15 mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous ayez renouvelé cette autorisation avant le 15 mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouveliez cette autorisation avant le quinze mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous ayez renouvelé cette autorisation avant le quinze mai.").result, "right");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouvelez cette autorisation avant le 15 mai.").result, "wrong");
+  assert.equal(gradeWritten(inf8hmdwq, "Il faut que vous renouvelliez cette autorisation avant le 15 mai.").result, "wrong");
+  assert.match(inf8hmdwq.y, /15 mai/, "R42 infinitif:8hmdwq explanation should note 15 mai is accepted");
+
+  assert.deepEqual(reworkGaps, [], "3c rework R8-R42 regressions:\n" + reworkGaps.join("\n"));
+});
+
+// R26: every form a 3c claim names must be shown by that item's own examples and practised by its own drills.
+// The fixture lists one row per form; a claim word without a row fails, so new wording cannot skip the check.
+test("3c coverage claims: each named form is backed by the item's own example and drill", () => {
+  type Row = { form: string; example: string; drill: string; shows: string };
+  type Item = { id: string; claim: string; examples: string[]; drills?: { s: string }[] };
+  const table = JSON.parse(
+    readFileSync("scripts/grammar/fixtures/coverage-3c-claims.json", "utf8"),
+  ) as Record<string, Record<string, Row[]>>;
+  const words = (s: string): string[] => normCoverageText(s).toLowerCase().match(/\p{Script=Latin}+/gu) ?? [];
+  const gaps: string[] = [];
+  for (const id of ["participe-present", "infinitif", "passe-simple"]) {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, `missing point ${id}`);
+    const items = (
+      JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as { items: Item[] }
+    ).items;
+    assert.deepEqual(Object.keys(table[id]).sort(), items.map((i) => i.id).sort(), `${id}: one entry per item`);
+    for (const item of items) {
+      const rows = table[id][item.id];
+      const listed = new Set(rows.flatMap((r) => words(r.form)));
+      const unlisted = [...new Set(words(item.claim))].filter((w) => !listed.has(w));
+      if (unlisted.length) gaps.push(`${item.id}: claim names ${unlisted.join(", ")} without evidence`);
+      if (!rows.length) gaps.push(`${item.id}: no evidence rows`);
+      for (const row of rows) {
+        if (!item.examples.some((e) => normCoverageText(e).includes(normCoverageText(row.example))))
+          gaps.push(`${item.id} [${row.form}]: no example with "${row.example}"`);
+        const drill = point.drills.find((d) => d.id === row.drill);
+        const cited = drill && (item.drills ?? []).some((d) => d.s === (drill.k === "x" ? drill.q : drill.s));
+        if (!drill || !cited) {
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} is not cited`);
+          continue;
+        }
+        const shown = [
+          drill.s,
+          ...("q" in drill ? [drill.q] : []),
+          ...("o" in drill ? drill.o : []),
+          ...("r" in drill ? drill.r : []),
+          ...("a" in drill ? drill.a : []),
+        ];
+        if (!shown.some((t) => normCoverageText(t).includes(normCoverageText(row.shows))))
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} does not show "${row.shows}"`);
+        // A row headed by one exact form (« fit（faire）+ 宾语 ») needs that form in its example too, not a sibling such as « firent ».
+        const head = normCoverageText(row.form).match(/^(\p{Script=Latin}+)\s*[（+]/u)?.[1].toLowerCase();
+        if (head && words(row.shows).includes(head) && !words(row.example).includes(head))
+          gaps.push(`${item.id} [${row.form}]: example "${row.example}" shows another form than "${head}"`);
+      }
+    }
+  }
+  assert.deepEqual(gaps, [], "3c claim forms without example or drill:\n" + gaps.join("\n"));
+});
+
 test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, locked pools, cross-links, legal-variant guards, sprint sync, and drill ledger", () => {
   const BATCH_9C = ["comparatif", "comparaison-nuances"] as const;
   const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是|严禁)/u;
@@ -4383,7 +5470,7 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   assert.equal(possRule.ex[0][1], "这是我童年最美好的回忆。");
   assert.ok((compPt.pitfalls ?? []).some((pf) => pf.tag === "comp-poss-superlatif"));
 
-  // 4. Exact cross-topic signatures across all 15 topics (3 reciprocated + 1 merged + 11 new).
+  // 4. Exact cross-topic signatures across all 16 topics (3 reciprocated + 1 merged + 12 new; toniques link added once 5c was on main).
   const expectedCross9c: Record<string, [string, ...string[]]> = {
     "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
     "bon-bien-meilleur-mieux": [
@@ -4401,6 +5488,7 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
       "mots-confondus#mc-tres-beaucoup",
     ],
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
+    "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
     "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
     "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],

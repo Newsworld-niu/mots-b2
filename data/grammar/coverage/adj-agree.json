@@ -254,6 +254,52 @@
       }
     },
     {
+      "id": "adj-regular-personne-fem-vs-indef",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "固定阴性名词 une personne 的修饰形容词随名词性属配阴性（une personne gentille），与中性不定代词 + de + 阳性单数形容词的配合区分（详见 indefinis）。",
+      "cue": "注意 une personne 这类固定阴性名词即使指男性",
+      "examples": [
+        "Paul est une personne très gentill{a:e}."
+      ],
+      "drills": [
+        {
+          "s": "Julien est vraiment une personne très gentille."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "固定阴性名词的形容词配合",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "固定阴性名词的形容词配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-08"
+      ],
+      "cross": {
+        "topic": "indef-de-adj-vs-personne-fem",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-quelquun-de-adj"
+        },
+        "peers": [
+          {
+            "point": "adj-agree",
+            "rule": "adj-regular"
+          }
+        ]
+      }
+    },
+    {
       "id": "adj-mixed-masc-plural",
       "kind": "condition",
       "strength": "must",
@@ -1412,8 +1458,20 @@
       "from": ["A-03"],
       "cross": {
         "topic": "tout-adverb-agreement",
-        "owner": { "point": "adverbes", "rule": "adv-tout-agree" },
-        "peers": [{ "point": "adj-agree", "rule": "adj-agree-edge-cases" }]
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-tout-agree"
+        },
+        "peers": [
+          {
+            "point": "adj-agree",
+            "rule": "adj-agree-edge-cases"
+          },
+          {
+            "point": "indefinis",
+            "rule": "indef-tout-adverb"
+          }
+        ]
       }
     },
     {

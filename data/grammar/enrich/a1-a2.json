@@ -1728,15 +1728,7 @@
     "adj-agree": {
       "format": "tiered",
       "category": "determiner",
-      "related": [
-        "pluriel",
-        "adj-place",
-        "cest-ilest",
-        "accord-pp",
-        "comparatif",
-        "comparaison-nuances",
-        "adverbes"
-      ],
+      "related": ["pluriel","adj-place","cest-ilest","accord-pp","indefinis","comparatif","comparaison-nuances","adverbes"],
       "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu、作副词不变、debout / ensemble / bon marché 以及表语与宾语表语配合；细节层补充边缘配合情形、书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
       "motto": "先排不变再定性数；阴阳并列作阳复，元音阳单用 bel / nouvel / vieil",
       "decide": [
@@ -6793,15 +6785,15 @@
     "poss-dem": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "主有词和指示词各有两套：形容词放在名词前（{a:mon} livre、{a:ce} livre），代词代替整个名词短语（{c:le mien}、{c:celui-ci}）。核心层先掌握主有形容词的性数（跟被拥有物走）、元音前的 mon / ton / son、leur / leurs、指示形容词 ce / cet / cette / ces 和不能单用的 celui / celle；进阶层学习主有代词及其缩合、身体部位的定冠词、on 与 chacun 的主有词、-ci / -là 和中性的 ceci / cela / ça；细节层补充嘘音 h、强调归属 à moi 与书面语的「前者 / 后者」。",
-      "motto": "主有性数跟物不跟人；元音前阴单用 mon、阳单用 cet；celui 后接 de / qui / -ci",
+      "intro": "主有词和指示词各有两套：形容词放在名词前（{a:mon} livre、{a:ce} livre），代词代替整个名词短语（{c:le mien}、{c:celui-ci}）。核心层掌握主有形容词性数跟物走、元音前紧邻词换形 mon / ton / son、leur / leurs、指示形容词 ce / cet / cette / ces 及 celui / celle 的常见补足构式；进阶层学习主有代词与缩合、身体部位定冠词三分边界、on / chacun 对应主有词、-ci / -là 对比与时间锚、中性 ceci / cela / ça；细节层补充嘘音 h 与数词阻断、强调归属 à moi、celui 书面扩展用法及主有词书面习惯表达。",
+      "motto": "主有性数跟物走；元音前阴单 mon 阳单 cet；celui 常接 de/qui/-ci",
       "decide": [
-        "修饰后面的名词，还是代替整个名词短语？ → 修饰名词用形容词（mon / ce）；代替名词用代词（le mien / celui）",
-        "是归属已经清楚、又没有描绘性形容词的身体部位（avoir mal à、lever la main）吗？ → 用定冠词；身体部位带描绘性形容词或自己作主语时才用主有形容词",
-        "主有形容词：先按拥有者定人称（on 泛指或 chacun → son / sa / ses，on = 我们 → notre / nos），再按名词性数选形；阴性单数且紧跟的词以元音或哑音 h 开头 → mon / ton / son，以嘘音 h 开头 → 仍用 ma / ta / sa；leur 接单数名词不加 s",
-        "主有代词：按被代替名词的性数选 le / la / les + mien / tien / sien / nôtre / vôtre / leur，nôtre、vôtre 带长音符；前面有 à / de 时 le / les 缩合（au mien、des leurs），la 不缩合",
-        "指示形容词：复数用 ces；阴性单数用 cette；阳性单数紧跟元音或哑音 h 开头的词用 cet，辅音或嘘音 h 开头用 ce；讲过去或将来的那段时间加 -là（ce jour-là）",
-        "指示代词：按被代替名词的性数选 celui / celle / ceux / celles，后面接 de + 名词、关系从句或 -ci / -là，不单独使用"
+        "修饰后面的名词，还是代替整个名词短语？ → 修饰名词用形容词（mon / ce，不与冠词或指示词并用）；代替名词用代词（le mien / celui）",
+        "身体部位归属由主语、代动词或间宾代词明示（含作主语但句中有 me / lui 等间接代词标明归属时：La tête me fait mal），或是 avoir 描述外貌 / 状态（avoir les yeux bleus，不定冠词 des yeux verts 也可见）、左右分类修饰（la main droite）与姿态状语（les mains dans les poches）？ → 常用定冠词；身体部位作主语且句中无间接代词、特指强调或其他带描绘性修饰时用主有形容词更自然",
+        "主有形容词：按拥有者定人称（泛指 on / 主语 chacun → son / sa / ses，on = 我们 → notre / nos），按被拥有物定性数；阴单紧邻元音或哑音 h 开头词 → mon / ton / son，嘘音 h 或 onze / huit 阻断换形；leur 接单数不加 s（分配义单复均可见）",
+        "主有代词：按所指名词性数选 le / la / les + mien / tien / sien / nôtre / vôtre / leur（nôtre / vôtre 带长音符），注意区分双宾语代词 le leur；遇 à / de 时 le / les 缩合（au mien、des leurs），la 不缩合",
+        "指示形容词：复数 ces（区分 ses / c'est），阴单 cette，阳单看紧邻词选 ce / cet；表过去或将来某时段常加 -là（ce jour-là），回指清晰时省略 -là 也可成立；en ce moment 表眼下，à ce moment-là 表那时",
+        "指示代词：celui / celle / ceux / celles 代替具体名词，常见构式后接 de + 名词（缩合 celui du / des）、关系从句（按空位选 qui / que / dont）或 -ci / -là；指抽象整件事用中性 ce / ceci / cela / ça"
       ],
       "walk": {
         "s": "Ma sœur a perdu son écharpe, alors je lui prête la mienne.",
@@ -6831,26 +6823,36 @@
           "tier": "core",
           "group": "主有形容词",
           "h": "主有形容词：人称看拥有者，性数看被拥有物",
-          "text": "主有形容词放在名词前。拥有者决定用哪个人称（我的 mon、你的 ton、他 / 她的 son、我们的 notre、你们 / 您的 votre、他们 / 她们的 leur），被拥有的东西决定性数，和拥有者是男是女无关：sa sœur 可以是「他的姐姐」，也可以是「她的姐姐」，因为 sœur 是阴性。复数名词前用 mes、tes、ses、nos、vos、leurs，不分阴阳。",
+          "text": "主有形容词放在名词前。拥有者决定人称（我的 mon、你的 ton、他 / 她的 son、我们的 notre、你们 / 您的 votre、他们 / 她们的 leur），被拥有的中心名词决定性数，和拥有者性别无关：sa sœur 可指「他的姐姐」或「她的姐姐」。主有形容词本身已是限定词，不能与冠词或指示形容词并用于同一名词前（表达「我的一个朋友」用 un de mes amis）。并列名词性数不同或分指不同对象时须重复主有形容词（mon frère et ma sœur）。复数名词前用 mes、tes、ses、nos、vos、leurs，不分阴阳；当 son / sa / ses 出现男女拥有者歧义时，更自然地通过上下文、à lui / à elle 或名词复指消歧。",
           "formula": [
-            "拥有者 → 人称：mon / ton / son / notre / votre / leur",
-            "被拥有物 → 性数：阳单 {a:mon}、阴单 {a:ma}、复数 {a:mes}"
+            "拥有者 → 人称；被拥有物 → 性数：阳单 {a:mon}、阴单 {a:ma}、复数 {a:mes}",
+            "不与冠词 / 指示词并用；「我的一个……」→ un(e) {p:de} {a:mes} + 复数名词；并列名词重复主有词"
           ],
           "ex": [
             [
               "Paul aime {a:sa} sœur.",
               "保罗爱他的妹妹。",
-              "sœur 阴性 → sa，虽然拥有者 Paul 是男性"
+              "sœur 阴性 → sa，与拥有者 Paul 为男性无关"
             ],
             [
               "Marie adore {a:son} père.",
               "玛丽很爱她的父亲。",
-              "père 阳性 → son，虽然拥有者 Marie 是女性"
+              "père 阳性 → son，与拥有者 Marie 为女性无关"
             ],
             [
               "Nous invitons {a:nos} voisins samedi.",
               "我们星期六请邻居们来。",
               "voisins 复数 → nos"
+            ],
+            [
+              "C'est un {p:de} {a:mes} amis qui a aidé {a:mon} frère et {a:ma} sœur.",
+              "是我的一个朋友帮了我的哥哥和妹妹。",
+              "un de mes amis 表「我的一个……」；并列名词重复 mon / ma"
+            ],
+            [
+              "Devant la maison de Claire et Paul, on admire {a:sa} voiture à lui.",
+              "在克莱尔和保罗家门前，人们赞叹着他（保罗）的那辆车。",
+              "第三方视角中出现 son / sa 男女歧义时，用 à lui 消歧更自然"
             ]
           ]
         },
@@ -6859,10 +6861,10 @@
           "tier": "core",
           "group": "主有形容词",
           "h": "元音或哑音 h 前，阴性单数也用 mon / ton / son",
-          "text": "紧跟在主有形容词后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 换成 mon、ton、son，避免两个元音碰撞：mon amie、ton idée、son histoire。看的是紧跟的那个词：中间插了辅音开头的形容词，就恢复 ma / ta / sa（ma meilleure amie、ma nouvelle école）；插的是元音开头的形容词，仍用 mon（mon ancienne école）。",
+          "text": "紧跟在主有形容词后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 换成 mon、ton、son，避免两个元音碰撞：mon amie、ton idée、son histoire（名词本身的阴性不变，见「名词阴阳性」）。是否换形只看紧邻的词：中间插了辅音开头的形容词就恢复 ma / ta / sa（ma meilleure amie、ma nouvelle école）；插的是元音开头的形容词仍用 mon（mon ancienne école）。",
           "formula": [
-            "阴单 + 元音 / 哑音 h 开头的词：ma / ta / sa → {a:mon} / {a:ton} / {a:son}",
-            "中间隔着辅音开头的形容词 → 恢复 {a:ma} / {a:ta} / {a:sa}"
+            "阴单 + 紧邻元音 / 哑音 h 开头词：ma / ta / sa → {a:mon} / {a:ton} / {a:son}",
+            "中间隔着辅音开头形容词 → 恢复 {a:ma} / {a:ta} / {a:sa}"
           ],
           "ex": [
             [
@@ -6891,10 +6893,11 @@
           "id": "poss-adj-leur",
           "tier": "core",
           "group": "主有形容词",
-          "h": "leur + 单数，leurs + 复数",
-          "text": "「他们的 / 她们的」按被拥有物分单复两种形式：后接单数名词用 leur，后接复数名词用 leurs。它不分阴阳，没有 *leure、*leures。选 leur 还是 leurs 只看名词的单复数，不看拥有者有几个人：两个孩子合住一间卧室，就是 leur chambre。",
+          "h": "leur + 单数，leurs + 复数（对比间宾代词 leur）",
+          "text": "「他们的 / 她们的」按被拥有物分单复两种形式：后接单数名词用 leur，后接复数名词用 leurs。它不分阴阳，没有 *leure、*leures。选 leur 还是 leurs 看名词单复数，不看拥有者人数（两个孩子合住一间房 → leur chambre）；注意区分名词前可变复数加 -s 的主有形容词 leur(s) 与动词前不加 -s 的间接宾语代词 leur（Je leur parle，见「宾语代词」）。多人各自拥有一件同类物品的分配义（如每人一顶帽子、一份护照）时，单数 leur 与复数 leurs 常均合法：侧重每人各有一件更自然用单数 leur（Ils mettent leur manteau），侧重多件实物分开更自然用复数 leurs（Ils présentent leurs passeports）。",
           "formula": [
-            "{a:leur} + 单数名词；{a:leurs} + 复数名词（阴阳同形）"
+            "主有形容词：{a:leur} + 单数名词；{a:leurs} + 复数名词（对比动词前间宾代词 {c:leur} 不加 s）",
+            "分配义（每人一件）：{a:leur} manteau / {a:leurs} passeports 依侧重均合法"
           ],
           "ex": [
             [
@@ -6906,6 +6909,16 @@
               "Mes voisins promènent {a:leur} chien tous les soirs.",
               "我的邻居们每天晚上遛他们的狗。",
               "一只狗 → leur，拥有者是复数也不加 s"
+            ],
+            [
+              "Je {c:leur} rends {a:leurs} clés avant le départ.",
+              "出发前我把他们的钥匙还给他们。",
+              "动词前间宾代词 leur 不加 s，复数名词前主有词用 leurs"
+            ],
+            [
+              "Avant d'entrer, les invités enlèvent {a:leur} manteau et sortent {a:leurs} passeports.",
+              "进门前，客人们脱下各自的外套并拿出各自的护照。",
+              "分配义每人一件时，单数 leur 与复数 leurs 按语境侧重均可成立"
             ]
           ]
         },
@@ -6914,16 +6927,16 @@
           "tier": "core",
           "group": "指示词",
           "h": "指示形容词 ce / cet / cette / ces",
-          "text": "指示形容词「这 / 那」有四个形式：阳性单数辅音前用 ce（ce livre）；阳性单数名词或紧跟的前置形容词以元音或哑音 h 开头时用 cet，避免元音碰撞（cet ami、cet hôtel、cet autre livre）；阴性单数用 cette，元音开头也不变（cette école、cette idée）；复数不分阴阳用 ces（ces livres、ces amies）。",
+          "text": "指示形容词「这 / 那」有四个形式，选 ce 还是 cet 看紧跟的词：阳性单数紧跟辅音开头词用 ce（ce livre）；阳性单数紧跟元音或哑音 h 开头的名词或前置形容词用 cet（cet ami、cet hôtel、cet autre livre）；阴性单数用 cette，元音开头也不变（cette école、cette idée）；复数不分阴阳用 ces（ces livres、ces amies）。书写时注意区分同音的指示形容词 {a:ces}（这些）、主有形容词 {a:ses}（他 / 她的）与呈现结构 {c:c'est}（这是）。议论与书面衔接中，推荐用「ce / cette + 概括名词」（ce phénomène、cette mesure）回指前文整段事实，比重复原句更自然紧凑。",
           "formula": [
-            "{a:ce} + 阳单辅音开头；{a:cet} + 阳单元音 / 哑音 h 开头",
-            "{a:cette} + 阴单；{a:ces} + 复数（阴阳同形）"
+            "{a:ce} + 阳单辅音开头；{a:cet} + 阳单紧邻元音 / 哑音 h 开头词（含 cet autre livre）",
+            "{a:cette} + 阴单；{a:ces} + 复数（区分 {a:ces} / {a:ses} / {c:c'est}）；书面回指：ce + 概括名词"
           ],
           "ex": [
             [
-              "{a:Cet} hôtel est cher.",
-              "这家酒店很贵。",
-              "hôtel 阳性、哑音 h → cet"
+              "{a:Cet} hôtel est cher, mais {a:cet} autre logement est calme.",
+              "这家酒店很贵，但这另一处住处很安静。",
+              "hôtel 哑音 h、autre 元音开头且为阳单 → cet"
             ],
             [
               "{a:Cette} idée me plaît.",
@@ -6934,6 +6947,16 @@
               "{a:Ces} étudiantes viennent du Japon.",
               "这些女学生来自日本。",
               "复数不分阴阳 → ces"
+            ],
+            [
+              "Paul regarde {a:ces} photos et {a:ses} notes : {c:c'est} un bon dossier.",
+              "保罗看着这些照片和他的笔记：这是一份好材料。",
+              "区分指示形容词 ces、主有形容词 ses 与呈现结构 c'est"
+            ],
+            [
+              "Les loyers augmentent vite : {a:ce} phénomène inquiète les étudiants.",
+              "房租涨得很快：这一现象让学生们担忧。",
+              "ce + 概括名词回指前文整件事，书面衔接更自然"
             ]
           ]
         },
@@ -6941,17 +6964,22 @@
           "id": "dem-pron-celui",
           "tier": "core",
           "group": "指示词",
-          "h": "指示代词 celui / celle / ceux / celles 不单独使用",
-          "text": "指示代词 celui（阳单）、celle（阴单）、ceux（阳复）、celles（阴复）代替前面说过的名词，性数跟着被代替的名词走。它不能单独使用，后面要接 de + 名词（……的那个）、关系从句（qui / que / dont …）或 -ci / -là。ceux qui、celles qui 还可以泛指「……的人」。",
+          "h": "指示代词 celui / celle / ceux / celles 的常见构式",
+          "text": "指示代词 celui（阳单）、celle（阴单）、ceux（阳复）、celles（阴复）代替前面说过的具体名词，性随被代替名词、数随实际所指变化（比较多个对象的各自情况时也可用复数）。常见构式里不作裸代词单用，后面通常带补足成分：de + 名词（遇定冠词照常缩合：celui {p:du} voisin、celle {p:des} voisins）、关系从句（按从句内空位选 {c:qui} / {c:que} / {c:dont}，见「简单关系代词」）或 -ci / -là（书面也可见直接接分词或非 de 介词，见细节层）。ceux qui / celles qui 还可直接泛指「……的人」。另须分清替代具体人或物的 {c:celui qui} / {c:ceux qui} 与指代抽象整件事的中性 {c:ce qui} / {c:ce que}。",
           "formula": [
-            "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + de + 名词",
-            "… + qui / que / dont + 从句；或 + -ci / -là"
+            "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + de / du / des + 名词",
+            "… + {c:qui} / {c:que} / {c:dont} + 从句；或 + -ci / -là（对比中性 {c:ce qui} / {c:ce que}）"
           ],
           "ex": [
             [
-              "Ma voiture est en panne, je prends {c:celle} de mon frère.",
-              "我的车坏了，我开我哥哥的。",
-              "celle = la voiture，后接 de + 名词"
+              "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
+              "我的车坏了，我开我哥哥的车；我的自行车坏了，但邻居的那辆还能骑。",
+              "celle de 回指阴性 voiture；celui du 回指阳性 vélo 且 de + le 缩合为 du"
+            ],
+            [
+              "Nos jardins sont petits, mais {c:ceux} {p:des} voisins sont fleuris ; notre terrasse ressemble à {c:celle} {p:des} propriétaires.",
+              "我们的花园很小，但邻居们的花园花木繁茂；我们的露台像房东家的那座。",
+              "ceux des 回指阳性复数 jardins；celle des 回指阴性单数 terrasse，de + les 缩合为 des"
             ],
             [
               "{c:Ceux} qui ont fini peuvent sortir.",
@@ -6961,7 +6989,17 @@
             [
               "Ces chaussures sont jolies, mais {c:celles} que j'ai vues hier étaient moins chères.",
               "这双鞋很漂亮，但我昨天看到的那双更便宜。",
-              "celles + que 从句"
+              "celles + que 关系从句（直宾空位）"
+            ],
+            [
+              "Voici le roman {c:dont} je t'ai parlé : {c:celui} {c:dont} l'auteur vit à Lyon.",
+              "这就是我跟你提过的小说：作者住在里昂的那一本。",
+              "从句含 de 补语空位 → celui dont"
+            ],
+            [
+              "Je préfère {c:ceux} qui arrivent tôt, mais {c:ce} qui compte le plus, c'est la ponctualité.",
+              "我更喜欢早到的人，但最重要的是守时。",
+              "ceux qui 指具体人；中性 ce qui 指抽象事情"
             ]
           ]
         },
@@ -6969,11 +7007,11 @@
           "id": "poss-pron-basic",
           "tier": "advanced",
           "group": "主有代词",
-          "h": "主有代词 le mien / la nôtre",
-          "text": "主有代词代替「主有形容词 + 名词」，避免重复：mon vélo → le mien。它前面带定冠词，性数跟着被代替的名词走：le mien、la mienne、les miens、les miennes（tien、sien 同理）。nous、vous 的形式是 le / la nôtre、le / la vôtre，复数 les nôtres、les vôtres，带长音符、读闭口 [o]；形容词 notre、votre 不带长音符、读开口 [ɔ]。leur 的形式是 le leur、la leur、les leurs。",
+          "h": "主有代词 le mien / la nôtre（对比双代词 le leur）",
+          "text": "主有代词代替「主有形容词 + 名词」，避免重复：mon vélo → le mien。它前面必须带定冠词，性数按所指的被代替名词定：le mien、la mienne、les miens、les miennes（tien、sien 同理）。nous、vous 的形式是 le / la nôtre、le / la vôtre，复数 les nôtres、les vôtres，带长音符、读闭口 [o]；形容词 notre、votre 不带长音符、读开口 [ɔ]。leur 的主有代词是 le leur、la leur、les leurs，须与动词前的双宾语代词 le leur / les leur（leur 不加 s，见「双宾语代词」）区分。",
           "formula": [
             "le / la / les + {c:mien} / {c:mienne} / {c:miens} / {c:miennes}（tien、sien 同理）",
-            "le / la {c:nôtre}、le / la {c:vôtre}、le / la {c:leur}；复数 les {c:nôtres} / {c:vôtres} / {c:leurs}"
+            "le / la {c:nôtre} / {c:vôtre} / {c:leur}；复数 les {c:nôtres} / {c:vôtres} / {c:leurs}（区分动词前双代词 le leur）"
           ],
           "ex": [
             [
@@ -6990,6 +7028,11 @@
               "Notre maison est petite, {c:la vôtre} est immense.",
               "我们的房子很小，你们的大得很。",
               "形容词 notre 无长音符；代词 la vôtre 有"
+            ],
+            [
+              "Mes collègues cherchent ce dossier : il n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier.",
+              "我的同事们在找这份文件：它不是他们的，不过我昨天借给他们了。",
+              "前一个 le leur 是主有代词，后一个 le leur 是动词前双宾语代词"
             ]
           ]
         },
@@ -7025,11 +7068,11 @@
           "id": "poss-body-def",
           "tier": "advanced",
           "group": "主有形容词的用法边界",
-          "h": "身体部位一般用定冠词",
-          "text": "身体部位的归属已经由主语或代词说清楚时，法语一般用定冠词，不用主有形容词：J'ai mal à la tête、Il lève la main、Elle ferme les yeux。身体部位带描绘性形容词（Elle baisse ses grands yeux）或本身作主语（Ma tête me fait mal）时，改用主有形容词（详见「冠词的细节」）。代词式动词 + 身体部位见「代词式动词」。",
+          "h": "身体部位定冠词与主有形容词的三分边界",
+          "text": "身体部位选定冠词还是主有形容词按三类情形判断：归属已由主语、代词式动词或间接宾语代词说清时用定冠词（J'ai mal à la tête、Il lève la main、Il lui tient la main），即使身体部位作主语，只要句中有 me / lui 等间接代词标明归属，也可用定冠词（La tête me tourne、La tête me fait mal）；带左右等分类性修饰（la main droite、le bras gauche）时用定冠词，用 avoir 描述外貌与状态时常规用定冠词（avoir les yeux bleus、avoir les cheveux longs），不定冠词 des yeux verts 也可见（单处未特指受伤亦可用不定冠词 avoir un doigt cassé）；独立姿态状语短语中，用定冠词比主有形容词更自然（les mains dans les poches、la tête haute）；身体部位作句子主语且句中无间接代词标明归属时（Ses mains tremblent）、脱离归属标记特指强调，或带描绘性修饰且非 avoir 外貌构式时（Elle baisse ses grands yeux、Il montre sa main blessée），用主有形容词更自然（口径与「冠词的细节」「代词式动词」一致）。",
           "formula": [
-            "归属已清楚的身体部位 → 定冠词：avoir mal {p:à la} tête、lever {a:la} main",
-            "带描绘性形容词或作主语 → 主有形容词：{a:sa} main blessée、{a:Ma} tête me fait mal"
+            "归属清楚（主语 / 代动词 / 间宾，含作主语但有 me / lui 标明归属）、左右分类、avoir 外貌常规、姿态状语 → 定冠词（{p:à la} tête、{a:La} tête me tourne、{a:les} yeux bleus、{a:la} main droite）",
+            "作主语且句无间接代词、特指强调或其他描绘性修饰 → 主有形容词更自然（{a:Ses} mains tremblent、{a:sa} main blessée）"
           ],
           "ex": [
             [
@@ -7043,9 +7086,29 @@
               "lever la main：归属清楚 → 定冠词"
             ],
             [
+              "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
+              "他牵着她的右手，而且她有一双蓝眼睛。",
+              "间宾代词 lui、分类修饰 droite 与 avoir 描述外貌常规用定冠词"
+            ],
+            [
+              "En tombant à vélo, Paul a {a:un} doigt cassé.",
+              "保罗骑自行车摔倒，折断了一根手指。",
+              "单处未特指受伤可用不定冠词 avoir un doigt cassé"
+            ],
+            [
+              "Il marche {a:les} mains dans les poches, {a:la} tête haute.",
+              "他双手插兜、昂着头走路。",
+              "姿态状语用定冠词更自然"
+            ],
+            [
               "Il montre {a:sa} main blessée au médecin.",
               "他把受伤的手给医生看。",
-              "带描绘性形容词 blessée → 主有形容词"
+              "非 avoir 外貌构式且带描绘性修饰 → 主有形容词更自然"
+            ],
+            [
+              "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà.",
+              "发言前克莱尔缓缓呼吸：她的手有些发抖；至于我，我已经头晕了。",
+              "作主语且句无间宾代词用主有词 ses mains；句中有 me 标明归属时可用定冠词 la tête me tourne"
             ]
           ]
         },
@@ -7054,9 +7117,9 @@
           "tier": "advanced",
           "group": "主有形容词的用法边界",
           "h": "on 与 chacun 对应的主有形容词",
-          "text": "on 泛指「人们、大家」时，对应的主有形容词是 son / sa / ses（On doit respecter ses voisins）；口语里 on 指「我们」时，用 notre / nos（On a pris notre voiture）。chacun（每个人）作主语时也对应 son / sa / ses（Chacun a son avis）。",
+          "text": "on 泛指「人们、大家」时，对应的主有形容词是 son / sa / ses（On doit respecter ses voisins）；口语里 on 指具体的「我们」（= nous）时，用 notre / nos（On a pris notre voiture）。chacun(e) 单独作主语时对应单数主有形容词 son / sa / ses（Chacun a son avis；作复数主语同位语时 son / leur 皆可见，见细节层）。",
           "formula": [
-            "on 泛指 / chacun → {a:son} / {a:sa} / {a:ses}",
+            "on 泛指 / 作主语的 chacun → {a:son} / {a:sa} / {a:ses}",
             "on = nous → {a:notre} / {a:nos}"
           ],
           "ex": [
@@ -7073,7 +7136,7 @@
             [
               "Chacun a {a:son} avis.",
               "每个人都有自己的看法。",
-              "chacun → son"
+              "chacun 作主语 → son"
             ]
           ]
         },
@@ -7081,21 +7144,26 @@
           "id": "dem-ci-la-contrast",
           "tier": "advanced",
           "group": "指示词的用法",
-          "h": "名词后加 -ci / -là 区分远近",
-          "text": "指示形容词本身不分远近：ce livre 可以是「这本书」，也可以是「那本书」。需要对比或强调时，在名词后用连字符加 -ci（这，近）或 -là（那，远）：ce livre-ci / ce livre-là。口语里单用 -là 也很常见，这时不一定表示远，只是加强指示（Cette fille-là, je la connais）。",
+          "h": "名词后加 -ci / -là 区分远近与加强指示",
+          "text": "指示形容词本身不分远近：ce livre 可以是「这本书」，也可以是「那本书」。需要对比远近或口语强调时，更自然地在名词后用连字符加 -ci（近）或 -là（远）：ce pull-ci / ce pull-là。日常口语里单用 -là 也很常见，常用于加强语气或指明话题（Cette fille-là, je la connais）。",
           "formula": [
-            "ce / cette / ces + 名词 + -ci（这）/ -là（那）"
+            "ce / cette / ces + 名词 + -ci（近）/ -là（远或加强指示）"
           ],
           "ex": [
             [
               "Tu préfères ce pull-ci ou ce pull-là ?",
               "你更喜欢这件毛衣还是那件？",
-              "-ci / -là 区分远近"
+              "-ci / -là 对比远近更自然"
             ],
             [
               "Je préfère cette robe-ci.",
               "我更喜欢这条裙子。",
               "-ci 指近处的这条"
+            ],
+            [
+              "Cette actrice-là, je l'ai déjà vue au théâtre.",
+              "那位女演员，我以前在剧院见过她。",
+              "口语单用 -là 加强指示"
             ]
           ]
         },
@@ -7103,22 +7171,32 @@
           "id": "dem-time-ci-la",
           "tier": "advanced",
           "group": "指示词的用法",
-          "h": "ce matin（现在这段）与 ce jour-là（过去或将来那段）",
-          "text": "ce matin、cet après-midi、ce soir、cette semaine、ce mois-ci 指现在所在的这一段时间；叙述过去或将来的某一段时间时，在名词后加 -là：ce jour-là（那一天）、cette année-là（那一年）、à ce moment-là（那时）。",
+          "h": "当前时段、近期 ces jours-ci 与过去 / 将来 -là",
+          "text": "ce matin、cet après-midi、ce soir、cette semaine、ce mois-ci 指当前所在时段；指延续到当下的近期更自然地用 ces jours-ci、ces temps-ci。叙述过去或将来的特定时段（句中带明确时间锚）时，更稳妥地在名词后加 -là：ce jour-là、cette année-là；但在清晰回指前文时间点时，省略 -là（如 ce jour）也可成立，不当错项。另须区分指眼下「目前」的 {p:en} {a:ce} moment 与指过去或将来「那时」的 {p:à} {a:ce} moment-là。",
           "formula": [
-            "现在这一段：{a:ce} matin、{a:cette} semaine、{a:ce} mois-ci",
-            "过去或将来的那一段：{a:ce} jour-là、{a:cette} année-là"
+            "当前 / 近期：{a:ce} matin、{a:ce} mois-ci、{a:ces} jours-ci、{p:en} {a:ce} moment",
+            "过去 / 将来那段：{a:ce} jour-là、{a:cette} année-là、{p:à} {a:ce} moment-là（清晰回指亦可省 -là）"
           ],
           "ex": [
             [
-              "Je suis libre {a:ce} soir.",
-              "我今晚有空。",
-              "ce soir = 今天晚上"
+              "Je suis libre {a:ce} soir, et {a:ces} jours-ci il fait très doux.",
+              "我今晚有空，而且近来天气很暖和。",
+              "ce soir 指今晚；ces jours-ci 指近几天"
             ],
             [
               "Il est arrivé le 3 mai ; {a:ce} jour-là, il pleuvait.",
               "他是 5 月 3 日到的；那天在下雨。",
-              "讲过去的那一天 → ce jour-là"
+              "带过去时间锚 le 3 mai → ce jour-là 更清晰稳妥"
+            ],
+            [
+              "{p:En} {a:ce} moment je travaille à Lyon, mais {p:à} {a:ce} moment-là j'étudiais encore.",
+              "我目前在里昂工作，但那时候我还在念书。",
+              "en ce moment（目前）vs à ce moment-là（那时）"
+            ],
+            [
+              "Le 14 juillet, le village organise un bal ; {a:ce} jour, les rues restent piétonnes.",
+              "7 月 14 日村里办舞会；这一天街道保持步行通行。",
+              "回指已明确的时间点时省略 -là 亦可成立"
             ]
           ]
         },
@@ -7126,10 +7204,11 @@
           "id": "dem-neutral-ceci-cela-ca",
           "tier": "advanced",
           "group": "指示词的用法",
-          "h": "中性指示代词 ceci / cela / ça",
-          "text": "中性指示代词不代替具体名词，指一件事、一句话或一种情况：ceci 引出下文（Retenez bien ceci : …），cela 回指上文、偏书面（Cela m'étonne），ça 是 cela 的口语形式，日常最常用（Ça va ? Ça me plaît）。",
+          "h": "中性指示代词 ce / ceci / cela / ça",
+          "text": "中性指示代词指代一件事、一句话或一种情况：ceci 引出下文（Retenez bien ceci : …），cela 回指上文且正式书面语推荐用 cela，ça 是 cela 的口语形式、日常更自然（两者仅语体不同，均合法）。作主语时，{c:ce} 主要搭配系动词 être（c'est / ce sont / ce sera）或关系代词（ce qui / ce que），其他实义动词主语用 {c:ça} / {c:cela}（Ça marche、Cela dépend）。议论转折衔接中，书面推荐用 {c:cela} dit（话虽如此）。高频口语固定搭配 comme {c:ça}（就这样 / 顺便）、{c:ça} y est（好了 / 搞定了）读到能认。",
           "formula": [
-            "{c:ceci} → 引出下文；{c:cela} → 回指上文（书面）；{c:ça} → 口语"
+            "{c:ceci}（引下文）· {c:cela}（书面回指）· {c:ça}（口语）；转折：{c:cela} dit",
+            "主语分工：{c:ce} + être / qui / que ↔ {c:ça} / {c:cela} + 实义动词"
           ],
           "ex": [
             [
@@ -7140,12 +7219,22 @@
             [
               "Il est parti sans dire au revoir ; {c:cela} m'a surpris.",
               "他不辞而别，这让我很意外。",
-              "cela 回指前面整件事（书面）"
+              "正式书面回指上文推荐 cela"
             ],
             [
-              "{c:Ça} me plaît beaucoup.",
-              "我很喜欢这个。",
-              "口语用 ça"
+              "{c:Ça} me plaît beaucoup, et {c:cela} dépend du temps.",
+              "我很喜欢这个，而且这取决于天气。",
+              "实义动词 plaire / dépendre 的中性主语用 ça / cela，不用 ce"
+            ],
+            [
+              "Le plan est ambitieux ; {c:cela} dit, le budget reste limité.",
+              "计划很有雄心；话虽如此，预算依然有限。",
+              "cela dit 引出议论转折更自然"
+            ],
+            [
+              "{c:Ça} y est, j'ai fini ! On peut laisser la table comme {c:ça}.",
+              "好了，我完成了！桌子就这样放着就行。",
+              "口语固定搭配 ça y est 与 comme ça，读到能认"
             ]
           ]
         },
@@ -7153,27 +7242,32 @@
           "id": "poss-dem-h-aspire",
           "tier": "detail",
           "group": "细节",
-          "h": "嘘音 h 前不换形：ma honte、ce héros",
-          "text": "嘘音 h 开头的词（honte、hasard、héros、hausse 等）不连诵、不省音，所以阴性单数照常用 ma / ta / sa（ma honte、sa hausse），阳性单数照常用 ce（ce héros、ce hasard），不换成 mon / cet。哑音 h 开头的词则和元音开头的词一样处理（son histoire、cet homme）。",
+          "h": "嘘音 h 与数词阻断：ma honte、ce héros、ce onze",
+          "text": "嘘音 h 开头的词（honte、hasard、héros、hausse 等）以及部分以元音读音起首的数词（onze、onzième、huit）阻断连诵和换形，读到能认：阴性单数保持 ma / ta / sa（ma honte、sa hausse、sa onzième année，注意单数主有词不直接配复数基数词），阳性单数保持 ce（ce héros、ce hasard、ce onze novembre）。哑音 h 开头的词则照常换形（son histoire、cet homme）。",
           "formula": [
-            "嘘音 h：{a:ma} honte、{a:sa} hausse、{a:ce} héros",
-            "哑音 h：{a:son} histoire、{a:cet} homme"
+            "嘘音 h：{a:ma} honte、{a:sa} hausse、{a:ce} héros（不连诵不换形）",
+            "数词阻断：{a:ce} onze novembre、{a:sa} onzième année（对比哑音 h：{a:son} histoire、{a:cet} homme）"
           ],
           "ex": [
             [
               "Il cache {a:sa} honte.",
               "他掩饰着自己的羞愧。",
-              "honte 是嘘音 h → sa 不变"
+              "honte 是嘘音 h → sa 不变，读到能认"
             ],
             [
               "{a:Ce} héros est très célèbre.",
               "这位英雄很有名。",
-              "héros 是嘘音 h → ce，不用 cet"
+              "héros 是嘘音 h → ce，不用 cet，读到能认"
             ],
             [
               "{a:Cet} homme est mon voisin.",
               "这个男人是我的邻居。",
               "homme 是哑音 h → cet"
+            ],
+            [
+              "{a:Ce} onze novembre marque {a:sa} onzième année au lycée.",
+              "这个 11 月 11 日标志着她在中学的第十一年。",
+              "onze / onzième 阻断换形，读到能认"
             ]
           ]
         },
@@ -7181,22 +7275,27 @@
           "id": "poss-emphatic-a-moi",
           "tier": "detail",
           "group": "细节",
-          "h": "强调归属：C'est à moi、un ami à moi",
-          "text": "要强调「是我的、属于我」时，用 être à + 重读代词（C'est à moi、Ce livre est à elle）；「我的一个朋友」口语里可以说 un ami à moi，意思接近 un de mes amis。être à 表归属的用法另见「重读人称代词」。",
+          "h": "强调归属：C'est à moi 与 un ami à moi",
+          "text": "强调物品属于谁时，回答「这是谁的」更自然用 être à + 重读代词（C'est {p:à} {c:moi}、Ce sac est {p:à} {c:elle}）；从同类物品中区分「哪一个是我的」更自然用主有代词（C'est {c:le mien}）。口语中表示「我的一个朋友 / 她的一个想法」常出现名词 + à + 重读代词构式（un ami {p:à} {c:moi}，意思接近 un de mes amis），读到能认。être à 的完整对比另见「重读人称代词」。",
           "formula": [
-            "être {p:à} + 重读代词：C'est {p:à} {c:moi}",
-            "名词 + {p:à} + 重读代词：un ami {p:à} {c:moi}"
+            "归属：C'est {p:à} {c:moi}（谁的）↔ 区分同类：C'est {c:le mien}（我的那个）",
+            "口语构式：un ami {p:à} {c:moi}（读到能认）"
           ],
           "ex": [
             [
               "Ce sac n'est pas {p:à} {c:moi}, il est {p:à} {c:elle}.",
               "这个包不是我的，是她的。",
-              "être à + 重读代词表归属"
+              "être à + 重读代词强调归属"
+            ],
+            [
+              "Entre ces deux carnets, celui-ci est {c:le mien}.",
+              "在这两本笔记本里，这本是我的。",
+              "从同类中区分「我的那个」用主有代词更自然"
             ],
             [
               "C'est un ami {p:à} {c:moi} qui m'a aidé.",
               "是我的一个朋友帮了我。",
-              "un ami à moi = 我的一个朋友"
+              "口语构式 un ami à moi，读到能认"
             ]
           ]
         },
@@ -7204,21 +7303,70 @@
           "id": "dem-celui-ci-la-literary",
           "tier": "detail",
           "group": "细节",
-          "h": "书面语：celui-ci「后者」，celui-là「前者」",
-          "text": "书面语里，前面先后提到两个人或物时，celui-ci / celle-ci 指离得近的「后者」（最后提到的那个），celui-là / celle-là 指离得远的「前者」。",
+          "h": "书面语：celui-ci / ce dernier、celui + 分词与 sur ce",
+          "text": "以下书面与报刊指示用法读到能认：先后提到两个人或物时，{c:celui-ci} / {c:celle-ci} 与 {c:ce dernier} / {c:cette dernière} 指后提到的「后者」，{c:celui-là} / {c:celle-là} 指先提到的「前者」；书面与新闻中 celui / celle 后可直接接分词、形容词或非 de 介词短语（ceux présents、celui écrit en 1920、celle sans manche），不作错项；固定书面或公文短语包括 sur {c:ce}（言毕 / 于是）、{c:ce} faisant（这样做时）、ledit / ladite（上述的）。",
           "formula": [
-            "{c:celui-ci} / {c:celle-ci} = 后者；{c:celui-là} / {c:celle-là} = 前者"
+            "{c:celui-ci} / {c:ce dernier} = 后者；{c:celui-là} = 前者",
+            "{c:celui} + 分词 / 形容词 / 非 de 介词；固定公文：sur {c:ce} · {c:ce} faisant · ledit"
           ],
           "ex": [
             [
-              "Paul et Marc sont venus ; {c:celui-ci} était fatigué.",
-              "保罗和马克来了；后者很累。",
-              "celui-ci = 后提到的 Marc"
+              "Paul et Marc sont venus ; {c:celui-là} est parti tôt, tandis que {c:celui-ci} est resté. En fin de séance, {c:ce dernier} a tout expliqué.",
+              "保罗和马克来了；前者早早离开，而后者留了下来。散会时，这位后者把一切解释清楚了。",
+              "celui-là = 前者（保罗）；celui-ci 与 ce dernier = 后者（马克），读到能认"
             ],
             [
               "J'ai lu le roman et vu le film : {c:celui-ci} m'a déçu, {c:celui-là} m'a ému.",
               "我读了小说，也看了电影：后者让我失望，前者让我感动。",
-              "celui-ci = le film（后者）；celui-là = le roman（前者）"
+              "celui-ci = 后者；celui-là = 前者，读到能认"
+            ],
+            [
+              "Parmi ces lettres, {c:celle} écrite en 1920 et {c:celle} sans signature intriguent les chercheurs ; parmi les invités, {c:ceux} présents dans la salle applaudissent.",
+              "在这些信中，1920 年写的那封和未署名的那封令研究者好奇；在来宾中，在场的人报以掌声。",
+              "celui / celle / ceux 直接接分词、非 de 介词短语或形容词，读到能认"
+            ],
+            [
+              "Sur {c:ce}, le maire a signé ledit contrat ainsi que ladite convention ; {c:ce} faisant, il a clos le débat.",
+              "说完，市长签署了上述合同及上述协议；这样做时，他结束了争论。",
+              "sur ce、ledit / ladite、ce faisant 属书面公文固定表达，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "poss-literary-idioms",
+          "tier": "detail",
+          "group": "细节",
+          "h": "主有词书面与习惯用法：同位 chacun、en、les miens",
+          "text": "以下主有词书面与固定习惯用法读到能认：chacun 作复数主语同位语时（Ils ont chacun son / leur avis），后接单数 son 或复数 leur 均合法；书面语表达无生命事物的领属时，常用代词 {c:en} 配定冠词替代 son / sa（Cette ville est belle, j'{c:en} admire les ponts）；主有代词习惯表达包括 {c:les miens} / {c:les siens}（亲友家人）、y mettre {p:du} {c:sien}（尽一份力）；军衔或传统称呼中保留 mon（{a:mon} général、{a:mon} colonel）。",
+          "formula": [
+            "复数主语 + 同位 chacun → {a:son} / {a:leur} 均可；无生命领属：… j'{c:en} admire {a:les} ponts",
+            "固定表达：{c:les miens}（家人）· y mettre {p:du} {c:sien} · 称呼 {a:mon} général"
+          ],
+          "ex": [
+            [
+              "Les candidats ont chacun présenté {a:son} projet devant le jury.",
+              "候选人们各自向评委展示了自己的方案。",
+              "同位语 chacun 后接单数主有词 son 合法，读到能认"
+            ],
+            [
+              "Les membres du jury ont chacun rédigé {a:leur} rapport séparé.",
+              "评审团成员各自撰写了自己的独立报告。",
+              "同位语 chacun 后接复数主有词 leur 同样合法，读到能认"
+            ],
+            [
+              "Cette région est superbe : j'{c:en} apprécie les paysages et la cuisine.",
+              "这个地区美极了：我欣赏它的风景和美食。",
+              "无生命领属用 en + 定冠词替代 ses paysages，读到能认"
+            ],
+            [
+              "Pour réussir ce projet avec {c:les miens}, chacun y met {p:du} {c:sien}.",
+              "为了和家人们做成这件事，每个人都尽自己一份力。",
+              "les miens（家人）与 y mettre du sien（尽一份力），读到能认"
+            ],
+            [
+              "Dans ce film historique, le soldat salue en disant : « Bien reçu, {a:mon} général ! »",
+              "在这部历史片里，士兵敬礼说道：「收到，将军！」",
+              "军衔称呼 mon général 保留历史用法，读到能认"
             ]
           ]
         }
@@ -7557,7 +7705,7 @@
         {
           "wrong": "Ta voiture est rouge, celle est bleue.",
           "right": "Ta voiture est rouge, {c:celle-ci} est bleue.",
-          "why": "想说「这辆是蓝的」，把 celle 当成 elle 单独用了。指示代词后面要接 -ci / -là、de + 名词或关系从句。",
+          "why": "想说「这辆是蓝的」，把 celle 当成 elle 裸用了。指示代词通常需带补足成分（常见为 -ci / -là、de + 名词或关系从句，书面亦可见直接接分词、形容词或非 de 介词短语）。",
           "tag": "dem-pron-celui"
         },
         {
@@ -7606,90 +7754,527 @@
         }
       ],
       "drillPatches": [
-        { "match": "Marie cherche son écharpe.", "g": "poss-adj-vowel-mon" },
-        { "match": "Mon amie Claire habite à Lille.", "g": "poss-adj-vowel-mon" },
-        { "match": "Tu peux me donner ton adresse ?", "g": "poss-adj-vowel-mon" },
-        { "match": "J'ai beaucoup aimé ton histoire.", "g": "poss-adj-vowel-mon" },
-        { "match": "Vous n'avez pas oublié vos billets de train ?", "g": "poss-adj-basic" },
-        { "match": "Nous avons invité tous notre amis à dîner.", "g": "poss-adj-basic" },
-        { "match": "J'adore mon école de musique.", "g": "poss-adj-vowel-mon" },
-        { "match": "Ton sac est lourd, le mien est léger.", "g": "poss-pron-basic" },
-        { "match": "Notre appartement est plus grand que le vôtre.", "g": "poss-pron-basic" },
-        { "match": "J'ai pris mes lunettes ; est-ce que tu as pris les tiennes ?", "g": "poss-pron-basic" },
-        { "match": "Ma valise est rouge, et la sienne est bleue.", "g": "poss-pron-basic" },
-        { "match": "Nos enfants dorment déjà, mais leurs jouent encore dans le salon.", "g": "poss-pron-basic" },
-        { "match": "Tes parents habitent à Nice, mais les miens vivent à Bordeaux.", "g": "poss-pron-basic" },
-        { "match": "Notre voiture est plus petite que leur voiture.", "g": "poss-pron-basic" },
-        { "match": "Cet homme est mon voisin.", "g": "dem-adj-forms" },
-        { "match": "Ces chaussures sont trop petites.", "g": "dem-adj-forms" },
-        { "match": "Je n'arrive pas à faire cet exercice.", "g": "dem-adj-forms" },
-        { "match": "Je trouve cette idée excellente.", "g": "dem-adj-forms" },
-        { "match": "Regarde cet arbre au milieu du parc, il est immense !", "g": "dem-adj-forms" },
-        { "match": "Tu as déjà visité cet église ?", "g": "dem-adj-forms" },
-        { "match": "Asseyons-nous à cette table-là, près de la fenêtre.", "g": "dem-ci-la-contrast" },
-        { "match": "Je n'aime pas cette chemise, je préfère celle qui est en vitrine.", "g": "dem-pron-celui" },
-        { "match": "Ce ne sont pas mes clés, ce sont celles de Julien.", "g": "dem-pron-celui" },
-        { "match": "Quels gants préférez-vous : ceux-ci ou ceux-là ?", "g": "dem-pron-celui" },
-        { "match": "Le film que j'ai vu hier est moins drôle que celui que tu m'as conseillé.", "g": "dem-pron-celui" },
-        { "match": "Tu préfères ce modèle-ci ou celui ?", "g": "dem-pron-celui" },
-        { "match": "À la fin du cours, ceux qui ont des questions peuvent rester.", "g": "dem-pron-celui" },
-        { "match": "Mon vélo est plus ancien que le vélo de mon frère.", "g": "dem-pron-celui" },
-        { "match": "J'ai lu tous les articles, sauf les articles qui parlent de sport.", "g": "dem-pron-celui" },
-        { "match": "Paul téléphone à sa mère tous les dimanches.", "g": "poss-adj-basic" },
-        { "match": "Nadia part en vacances avec son frère.", "g": "poss-adj-basic" },
-        { "match": "Lucas a prêté sa guitare à un ami.", "g": "poss-adj-basic" },
-        { "match": "Chloé cherche partout sa passeport.", "g": "poss-adj-basic" },
-        { "match": "Antoine attend sa fille devant le lycée.", "g": "poss-adj-basic" },
-        { "match": "Mes parents ont vendu leur maison.", "g": "poss-adj-leur" },
-        { "match": "Les voisins emmènent leurs enfants à la piscine.", "g": "poss-adj-leur" },
-        { "match": "Marc et Léa adorent leur nouveau quartier.", "g": "poss-adj-leur" },
-        { "match": "Mes grands-parents passent tout l'été dans leurs village.", "g": "poss-adj-leur" },
-        { "match": "Mes cousins ont invité toute la famille dans leur chalet à la montagne.", "g": "poss-adj-leur" },
-        { "match": "Tu penses à tes examens, et moi je pense aux miens.", "g": "poss-pron-contract" },
-        { "match": "Je connais ton projet, mais elle ne parle jamais du sien.", "g": "poss-pron-contract" },
-        { "match": "Nous sommes contents de nos résultats ; ils sont fiers des leurs.", "g": "poss-pron-contract" },
-        { "match": "Ma sœur s'occupe de son chat, et je m'occupe du mien.", "g": "poss-pron-contract" },
-        { "match": "Sophie a téléphoné à son médecin, et Thomas a écrit à le sien.", "g": "poss-pron-contract" },
-        { "match": "J'ai parlé de ma ville, et elle a parlé de la sienne.", "g": "poss-pron-contract" },
-        { "match": "Elle préfère parler de son voyage plutôt que de notre voyage.", "g": "poss-pron-contract" },
-        { "match": "Tu tiens à ton travail et je tiens à mon travail.", "g": "poss-pron-contract" },
-        { "match": "Votre jardin est très fleuri, mais le nôtre est plus calme.", "g": "poss-pron-basic" },
-        { "match": "Merci beaucoup pour votre aide !", "g": "poss-pron-basic" },
-        { "match": "Nos valises sont arrivées, mais les vôtres sont encore dans l'avion.", "g": "poss-pron-basic" },
-        { "match": "C'est nôtre dernière chance de prendre ce train.", "g": "poss-pron-basic", "z": "这是我们赶上这趟火车的最后机会。" },
-        { "match": "Leurs idées sont intéressantes, mais je préfère les nôtres.", "g": "poss-pron-basic" },
-        { "match": "Je suis resté trop longtemps devant l'écran : j'ai mal aux yeux.", "g": "poss-body-def" },
-        { "match": "Avant de dormir, les enfants se brossent toujours les dents.", "g": "poss-body-def" },
-        { "match": "Lave-toi les mains avant de passer à table !", "g": "poss-body-def" },
-        { "match": "Si tu as une question, lève ta main.", "g": "poss-body-def" },
-        { "match": "J'ai mangé trop vite et j'ai mal au ventre.", "g": "poss-body-def" },
-        { "match": "Nous nous sommes rencontrés le 12 avril 2019 : ce jour-là, il neigeait encore.", "g": "dem-time-ci-la" },
-        { "match": "Je suis épuisé aujourd'hui : je me suis réveillé à cinq heures ce matin.", "g": "dem-time-ci-la" },
-        { "match": "Nous partons en vacances la première semaine d'août : cette semaine-là, la boutique sera donc fermée.", "g": "dem-time-ci-la" },
-        { "match": "En 2020, le festival a été annulé ; cette année-là, les hôtels sont restés vides.", "g": "dem-time-ci-la" },
-        { "match": "J'ai beaucoup de réunions cette semaine-là, mais la semaine prochaine je serai libre.", "g": "dem-time-ci-la" },
-        { "match": "Les prix ont légèrement baissé ce mois-ci.", "g": "dem-time-ci-la" },
-        { "match": "Quand on est étudiant, on appelle souvent sa famille.", "g": "poss-on-chacun" },
-        { "match": "Nous sommes prêts : on a déjà préparé nos bagages.", "g": "poss-on-chacun" },
-        { "match": "Quand on voyage seul, on garde toujours son portefeuille sur soi.", "g": "poss-on-chacun" },
-        { "match": "Nous sommes très heureux : on vient d'acheter sa première maison.", "g": "poss-on-chacun" },
-        { "match": "Quand on entre dans une bibliothèque, on éteint son téléphone.", "g": "poss-on-chacun" },
-        { "match": "Je te présente mon amie Claire.", "g": "poss-adj-vowel-mon" },
-        { "match": "Elle ne cache pas sa honte.", "g": "poss-dem-h-aspire" }
+        {
+          "match": "Marie cherche son écharpe.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Mon amie Claire habite à Lille.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Tu peux me donner ton adresse ?",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "J'ai beaucoup aimé ton histoire.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Vous n'avez pas oublié vos billets de train ?",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Nous avons invité tous notre amis à dîner.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "J'adore mon école de musique.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Ton sac est lourd, le mien est léger.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Notre appartement est plus grand que le vôtre.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "J'ai pris mes lunettes ; est-ce que tu as pris les tiennes ?",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Ma valise est rouge, et la sienne est bleue.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Nos enfants dorment déjà, mais leurs jouent encore dans le salon.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Tes parents habitent à Nice, mais les miens vivent à Bordeaux.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Notre voiture est plus petite que leur voiture.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Cet homme est mon voisin.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Ces chaussures sont trop petites.",
+          "g": "dem-adj-forms",
+          "y": "chaussures 是复数名词，复数指示形容词用 ces，不分阴阳"
+        },
+        {
+          "match": "Je n'arrive pas à faire cet exercice.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Je trouve cette idée excellente.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Regarde cet arbre au milieu du parc, il est immense !",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Tu as déjà visité cet église ?",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Asseyons-nous à cette table-là, près de la fenêtre.",
+          "g": "dem-ci-la-contrast"
+        },
+        {
+          "match": "Je n'aime pas cette chemise, je préfère celle qui est en vitrine.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Ce ne sont pas mes clés, ce sont celles de Julien.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Quels gants préférez-vous : ceux-ci ou ceux-là ?",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Le film que j'ai vu hier est moins drôle que celui que tu m'as conseillé.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Tu préfères ce modèle-ci ou celui ?",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "À la fin du cours, ceux qui ont des questions peuvent rester.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Mon vélo est plus ancien que le vélo de mon frère.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "J'ai lu tous les articles, sauf les articles qui parlent de sport.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Paul téléphone à sa mère tous les dimanches.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Nadia part en vacances avec son frère.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Lucas a prêté sa guitare à un ami.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Chloé cherche partout sa passeport.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Antoine attend sa fille devant le lycée.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Mes parents ont vendu leur maison.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Les voisins emmènent leurs enfants à la piscine.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Marc et Léa adorent leur nouveau quartier.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Mes grands-parents passent tout l'été dans leurs village.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Mes cousins ont invité toute la famille dans leur chalet à la montagne.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Tu penses à tes examens, et moi je pense aux miens.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Je connais ton projet, mais elle ne parle jamais du sien.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Nous sommes contents de nos résultats ; ils sont fiers des leurs.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Ma sœur s'occupe de son chat, et je m'occupe du mien.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Sophie a téléphoné à son médecin, et Thomas a écrit à le sien.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "J'ai parlé de ma ville, et elle a parlé de la sienne.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Elle préfère parler de son voyage plutôt que de notre voyage.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Tu tiens à ton travail et je tiens à mon travail.",
+          "g": "poss-pron-contract"
+        },
+        {
+          "match": "Votre jardin est très fleuri, mais le nôtre est plus calme.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Merci beaucoup pour votre aide !",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Nos valises sont arrivées, mais les vôtres sont encore dans l'avion.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "C'est nôtre dernière chance de prendre ce train.",
+          "g": "poss-pron-basic",
+          "z": "这是我们赶上这趟火车的最后机会。"
+        },
+        {
+          "match": "Leurs idées sont intéressantes, mais je préfère les nôtres.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Je suis resté trop longtemps devant l'écran : j'ai mal aux yeux.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Avant de dormir, les enfants se brossent toujours les dents.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Lave-toi les mains avant de passer à table !",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Si tu as une question, lève ta main.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "J'ai mangé trop vite et j'ai mal au ventre.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Nous nous sommes rencontrés le 12 avril 2019 : ce jour-là, il neigeait encore.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Je suis épuisé aujourd'hui : je me suis réveillé à cinq heures ce matin.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Nous partons en vacances la première semaine d'août : cette semaine-là, la boutique sera donc fermée.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "En 2020, le festival a été annulé ; cette année-là, les hôtels sont restés vides.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "J'ai beaucoup de réunions cette semaine-là, mais la semaine prochaine je serai libre.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Les prix ont légèrement baissé ce mois-ci.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Quand on est étudiant, on appelle souvent sa famille.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Nous sommes prêts : on a déjà préparé nos bagages.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Quand on voyage seul, on garde toujours son portefeuille sur soi.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Nous sommes très heureux : on vient d'acheter sa première maison.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Quand on entre dans une bibliothèque, on éteint son téléphone.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Je te présente mon amie Claire.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Elle ne cache pas sa honte.",
+          "g": "poss-dem-h-aspire"
+        },
+        {
+          "match": "Je te présente Paul : c'est mon ami d'enfance.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Ce week-end, je pars à la montagne avec un de mes amis.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Dimanche, nous invitons mon frère et sœur à déjeuner à la maison.",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "En voyant Paul et Claire devant le garage, le voisin précise : « C'est sa voiture à lui. »",
+          "g": "poss-adj-basic"
+        },
+        {
+          "match": "Claire est venue avec moi : c'est ma meilleure amie depuis le lycée.",
+          "g": "poss-adj-vowel-mon"
+        },
+        {
+          "match": "Mes étudiants m'ont posé des questions : je leur ai rendu leurs copies corrigées.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "En entrant dans la salle chauffée, tous les spectateurs ont enlevé leur manteau.",
+          "g": "poss-adj-leur"
+        },
+        {
+          "match": "Ce premier chapitre était long, mais cet autre chapitre se lit très vite.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Regarde ces tableaux accrochés au mur : leurs couleurs sont éclatantes.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "De nombreux jeunes quittent la campagne pour la ville ; ce phénomène transforme les villages.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Mon chien est très calme, mais celui du voisin aboie toute la nuit.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Tu as vu ce livre sur la table ? C'est celui dont le professeur a parlé ce matin.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Parmi tous ces candidats, je soutiens ceux qui proposent des solutions concrètes.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "Notre jardin est petit, mais nos voisins adorent le leur.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "Le petit garçon a peur de traverser : sa mère lui tient la main.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Sur le passeport, on note qu'elle a les yeux verts et les cheveux bouclés.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Pour prêter serment devant le juge, le témoin lève sa main droite.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Avant de monter sur scène, la violoniste respire lentement : ses mains tremblent encore un peu.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Malgré le froid, le promeneur avance tranquillement, les mains dans les poches.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Lors du vote en assemblée, chacun exprime librement son opinion personnelle.",
+          "g": "poss-on-chacun"
+        },
+        {
+          "match": "Les deux vestes sont à ta taille : tu préfères cette veste-ci ou celle-là ?",
+          "g": "dem-ci-la-contrast"
+        },
+        {
+          "match": "À l'oral, pour insister sur une personne précise : « Cette actrice-là, je ne l'oublierai jamais ! »",
+          "g": "dem-ci-la-contrast"
+        },
+        {
+          "match": "Je vis à Bordeaux maintenant, donc en ce moment je cherche un appartement près du tramway.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Depuis lundi il pleut sans arrêt : ces jours-ci, tout le monde sort avec un parapluie.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Le 14 juillet, le village organise un grand feu d'artifice ; ce jour, la place reste réservée aux piétons.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Avant de commencer l'examen, retenez bien ceci : les téléphones doivent rester éteints.",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Le projet a pris deux mois de retard, et cela a surpris toute la direction.",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Tu as essayé de redémarrer ? Ce marche presque à chaque fois !",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Tu as encore mal au dos ? À l'oral, on dit simplement : « Ça dépend des jours. »",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Cette réforme réduit les coûts ; cela dit, elle demande plusieurs mois de formation.",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Dans l'échange « Ça y est, j'ai trouvé mes clés ! », l'expression « Ça y est » signifie c'est fait.",
+          "g": "dem-neutral-ceci-cela-ca"
+        },
+        {
+          "match": "Dans ce récit d'aventure, ce héros traverse la mer sans jamais renoncer.",
+          "g": "poss-dem-h-aspire"
+        },
+        {
+          "match": "Pour la commémoration de ce onze novembre, la chorale fête sa onzième année d'existence.",
+          "g": "poss-dem-h-aspire"
+        },
+        {
+          "match": "Deux valises noires se ressemblent sur le tapis : celle avec l'étiquette verte, c'est la mienne.",
+          "g": "poss-emphatic-a-moi"
+        },
+        {
+          "match": "Quelqu'un a oublié ce parapluie rouge : il n'est pas à toi, il est à moi.",
+          "g": "poss-emphatic-a-moi"
+        },
+        {
+          "match": "À l'oral, dans « C'est un collègue à moi qui m'a recommandé ce restaurant », « un collègue à moi » équivaut à un de mes collègues.",
+          "g": "poss-emphatic-a-moi"
+        },
+        {
+          "match": "Dans « J'ai comparé le train et l'avion : celui-ci est plus rapide, mais celui-là pollue moins », « celui-ci » désigne l'avion.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans « Claire a appelé son frère et sa sœur ; cette dernière arrivera ce soir », « cette dernière » désigne sa sœur.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans un article de presse : « Parmi ces archives, celle publiée en 1936 a été numérisée en priorité. »",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans « Sur ce, la présidente a levé la séance ; ce faisant, elle a clos le débat », « ce faisant » signifie en faisant cela.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans un compte rendu : « Les membres du jury ont chacun rédigé leur rapport séparé. »",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Dans « Cette ville ancienne me fascine : j'en admire les ponts », le pronom « en » remplace de cette ville.",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Dans « Pour que l'association avance, chacun doit y mettre du sien », « y mettre du sien » signifie faire un effort personnel.",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Dans « Bien reçu, mon général ! », le mot « mon » devant le grade exprime une formule de respect militaire.",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Avant la réunion, Paul relit attentivement ses propres notes de travail.",
+          "g": "dem-adj-forms"
+        },
+        {
+          "match": "Nos voisins attendaient ce dossier : je le leur ai remis dès huit heures.",
+          "g": "poss-pron-basic"
+        },
+        {
+          "match": "En tombant sur le verglas, le cycliste s'est blessé et il a un doigt cassé.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "En entrant aux urgences, le menuisier montre sa main blessée au médecin.",
+          "g": "poss-body-def"
+        },
+        {
+          "match": "Nos équipes travaillent différemment : notre organisation est plus souple que celle des autres équipes.",
+          "g": "dem-pron-celui"
+        },
+        {
+          "match": "En 2018, j'habitais encore à Lyon : à ce moment-là, je préparais mon mémoire de master.",
+          "g": "dem-time-ci-la"
+        },
+        {
+          "match": "Dans un communiqué officiel : « Parmi les candidats, ceux présents en salle et celui sans dossier ont signé », ces tournures sans « qui » sont admises dans la presse et les textes soutenus.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans un acte notarié : « Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause », les termes « ledit / ladite » signifient mentionné(e) précédemment.",
+          "g": "dem-celui-ci-la-literary"
+        },
+        {
+          "match": "Dans « Après trois ans à l'étranger, je suis heureux de retrouver les miens pour les fêtes », l'expression « les miens » désigne ma famille et mes proches.",
+          "g": "poss-literary-idioms"
+        },
+        {
+          "match": "Dans l'échange « Tu veux changer la place du canapé ? — Non, laisse-le comme ça », l'expression « comme ça » signifie de cette manière, tel quel.",
+          "g": "dem-neutral-ceci-cela-ca"
+        }
+      ],
+      "related": [
+        "toniques",
+        "pronoms-objet",
+        "double-pronoms",
+        "pronominaux",
+        "articles-nuances",
+        "relatifs",
+        "indefinis"
       ]
     },
     "toniques": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "主语代词 je、tu、il、ils 只能紧贴动词作主语；离开动词单独出现的位置都要改用重读人称代词：{c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}，以及泛指的 {c:soi}。核心层先掌握介词后、eux / elles 的性别分工、强调与简短回答、c'est 后和比较句 que 后；进阶层学习附和与反驳四分法、être à 表归属、penser à 类动词、c'est … qui 动词配合与泛指 soi；细节层补充 -même(s) 加强语气和重读 lui 与间宾 lui 的区别。",
-      "motto": "离开动词用重读：介词、强调、c'est、que 后；男女混合用 eux，泛指配 soi",
+      "intro": "主语代词 je、tu、il、ils 只能紧贴动词作主语；离开动词单独出现的位置改用重读人称代词：{c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles} 与泛指 {c:soi}。核心层掌握介词后、eux / elles 性别分工、脱位复指与第三人称对比主语、c'est 后及比较 / 限制结构；进阶层涵盖附和反驳四分法、être à 归属与 c'est à … de 轮到、penser à 类动词、c'est … qui 配合与并列主语、泛指 soi 与 chacun 边界、-même(s)、lui 双重身份与肯定命令式 -moi / -toi；细节层补充口语构式与含 soi 的书面固定短语。",
+      "motto": "介词、强调、c'est、que 后用重读；男女混合 eux，泛指 soi",
       "decide": [
-        "代词跟在介词（avec / chez / pour / sans…）或比较句 que 后面，还是独立回答 / 句首强调 / c'est 后面？ → 用重读人称代词 moi / toi / lui / elle / nous / vous / eux / elles，不用 je / tu / il / ils",
-        "指代复数第三人称：全是阴性 → elles；全是阳性或男女混合 → eux",
-        "做附和或反驳：对方肯定且同意 → moi aussi，不同意 → pas moi；对方否定且同意 → moi non plus，不同意 → moi si",
-        "动词带 à + 人：属于 être à 表归属，或 penser / songer / tenir / s'intéresser / faire attention / s'habituer / se fier / s'adresser / avoir affaire à → 放在动词后写 à + 重读代词（不用 lui / leur）",
-        "c'est … qui 强调主语 → qui 后动词按重读代词的人称变位（C'est moi qui suis）；并列主语含 moi 用 nous 总结，含 toi 无 moi 用 vous 总结",
-        "主语是泛指的 on / chacun / tout le monde / personne 或泛指不定式 → 介词后用 soi；但口语里 on = nous 指具体「我们」时用 nous（chez nous），具体某人用 lui / elle"
+        "代词在介词（avec / chez / pour / sans / selon / malgré / quant à…）、比较 que、comme / sauf / ni / ne … que 后，或在独立回答 / c'est / c'était 后？ → 用重读代词 moi / toi / lui / elle / nous / vous / eux / elles（肯定命令式动词后用 -moi / -toi，遇 en 省音为 -m'en / -t'en）",
+        "指代复数第三人称：全阴性 → elles；全阳性或男女混合 → eux；句首脱位强调保留主语代词（Moi, je…；Lui, il…），第三人称对比主语 lui / eux 可直接接动词，moi / toi 不带 seul 等限定时不单独作主语",
+        "做附和或反驳：肯定同意 → moi aussi，肯定反驳 → pas moi；否定同意 → moi non plus，否定反驳 → moi si",
+        "动词带 à / de + 人：être à 表归属、c'est à + 重读 + de 表轮到、penser / tenir / s'intéresser à 类、双代词禁配改写、代动词 + à / de + 人及形容词 + de + 人 → 介词 + 重读代词；parler / téléphoner à 等常规间宾动词及 fidèle à 等形容词常规前置 lui / leur（强调、对比、并列或 -même 才用 à + 重读）",
+        "c'est … qui 强调主语 → 从句动词按重读代词人称变位；并列主语含 moi 用 nous 总结，含 toi 无 moi 用 vous 总结；-même(s) 尊称单人用 vous-même、多人用 vous-mêmes",
+        "泛指主语（on / tout le monde / personne）或泛指不定式 → 介词后用 soi；chacun 回指已确定群体时按泛指或消歧选 soi / lui / elle；on = nous 指具体「我们」用 nous"
       ],
       "walk": {
         "s": "Ma sœur et moi, nous pensons souvent à eux, et c'est moi qui organise le dîner chez nous.",
@@ -7719,9 +8304,10 @@
           "tier": "core",
           "group": "基本用法",
           "h": "介词后面用重读人称代词",
-          "text": "介词（avec、chez、pour、sans、à côté de、derrière、devant、entre、quant à 等）后面接人称代词时，要用重读人称代词 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}。主语代词 je、tu、il、ils 只能紧贴变位动词，不能放在介词后（不说 *avec je、*pour il、*avec ils）。",
+          "text": "介词（avec、chez、pour、sans、à côté de、derrière、devant、entre、d'entre、selon、malgré、quant à 等）后面接人称代词或并列人称时，用重读人称代词 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}；主语代词 je、tu、il、ils 只能紧贴变位动词，不能放在介词后（不说 *avec je、*pour il、*avec ils）。接具体人时，parler de 等带 de 的动词、双宾语代词禁用组合改写（à + 重读）、代词式动词接 à / de + 人（se méfier de lui、s'adresser à eux）以及形容词带 de 接人（fier de lui、content d'elle）同样在介词后用重读代词；其中指具体确定的人时规范表达推荐用 de + 重读代词（口语中也可见 en 回指，不作硬错）。形容词带 à 接人时（fidèle à、utile à），常规用法是在动词前用间接宾语代词 lui / leur（Il lui reste fidèle），仅在强调、对比、并列或搭配 -même 时才在形容词后用 à + 重读代词（fidèle à elle-même、fidèle à elle et à ses proches）。fier de lui 出现指向主语或第三者的歧义时，更自然地补充上下文或用 lui-même 消歧；介词后指代无生命事物时更自然地改用副词（avec、dedans）或 y / en 而少用重读代词；议论或正式讨论中推荐用 quant à moi 引出立场，selon moi、malgré elle 等也更自然。",
           "formula": [
-            "介词（avec / chez / pour / sans / derrière / quant à…）+ {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous} / {c:eux} / {c:elles}"
+            "介词（avec / chez / pour / sans / entre / d'entre / selon / malgré / quant à…）+ {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous} / {c:eux} / {c:elles}",
+            "de + 具体人 / 双代词禁配改写 / 代动词 + à / de + 人 / 形容词 + de + 人 → 介词 + 重读代词（形容词 + à + 人常规前置 lui / leur，强调 / 对比 / 并列 / -même 用 à + 重读）"
           ],
           "ex": [
             [
@@ -7730,14 +8316,39 @@
               "介词 avec 后用重读代词 nous"
             ],
             [
-              "Ce cadeau est pour {c:lui}, pas pour {c:elle}.",
-              "这份礼物是给他的，不是给她的。",
-              "介词 pour 后用 lui / elle，不用 il"
+              "Ce cadeau est pour {c:lui} et {c:moi}, pas pour {c:elle}.",
+              "这份礼物是给他和我的，不是给她的。",
+              "介词 pour 后接重读代词或并列人称 lui et moi，不用 il / je"
             ],
             [
-              "Je dîne chez {c:eux} ce soir.",
-              "我今晚在他们家吃晚饭。",
-              "介词 chez 后用 eux，不用 ils"
+              "Paul parle souvent {p:de} {c:lui} ; il {c:lui} reste fidèle, mais elle reste fidèle {p:à} {c:elle-même}.",
+              "保罗常提起他；他一直忠于他，而她则忠于自己。",
+              "parler de + 具体人用 de lui；fidèle à 常规前置 lui，搭配 -même 用 à elle-même"
+            ],
+            [
+              "Marc a félicité Paul : il est fier {p:de} {c:lui}, mais Paul est surtout fier {p:de} {c:lui-même}.",
+              "马克祝贺了保罗：他为保罗（或自己）感到骄傲，但保罗最引以为傲的是他自己。",
+              "两位男性同句时 fier de lui 有指代歧义，用 de lui-même 消歧更自然"
+            ],
+            [
+              "Il m'a présenté {p:à} {c:elle} ; nous nous adressons {p:à} {c:eux}, mais nous nous méfions {p:de} {c:lui}.",
+              "他把我介绍给了她；我们向他们求助，但对那个人心存防备。",
+              "双代词禁配改写为 à elle；代动词 s'adresser à 与 se méfier de 后接重读代词"
+            ],
+            [
+              "Parmi les jurés, trois d'entre {c:eux} ont discuté de la décision entre {c:eux} avant le vote.",
+              "在陪审员中，有三人投票前私下商量过这项决定。",
+              "d'entre 与 entre 后接复数重读代词 eux"
+            ],
+            [
+              "Cette valise est lourde, mais je pars quand même avec ; quant {p:à} {c:moi}, je préfère voyager léger.",
+              "这只箱子很重，但我还是带着走了；至于我，我更喜欢轻装出行。",
+              "指物用副词 avec 收尾；quant à moi 引出个人立场"
+            ],
+            [
+              "Face aux opposants, selon {c:moi}, Clara a réussi malgré {c:eux}.",
+              "面对反对者，在我看来，克拉拉还是克服他们的阻挠成功了。",
+              "观点介词 selon 与让步介词 malgré 后用重读代词"
             ]
           ]
         },
@@ -7768,17 +8379,18 @@
           "id": "ton-emphasis-standalone",
           "tier": "core",
           "group": "基本用法",
-          "h": "句首强调与独立简短回答",
-          "text": "想把主语拎出来对比强调，或离开动词单独回答、追问时，用重读人称代词。句首强调时，后面的主语代词仍要保留（{c:Moi}, je préfère le thé）；不带动词的简短回答（— Qui veut du café ? — {c:Moi} !）和追问（Et {c:toi} ?）也用重读代词。",
+          "h": "脱位强调、对比主语与独立简答",
+          "text": "左脱位或句末复指强调主语时，重读代词放在句首或句末并保留主语代词（{c:Moi}, je préfère le thé；{c:Lui}, il mange de tout；Je viens, {c:moi}）。这是与「第三人称直接对比主语」不同的两种结构：在并列或鲜明对比中，第三人称重读代词 {c:lui} / {c:eux}（及对比中的 elle / elles）可直接作动词主语而不加 il / ils（{c:Lui} travaille, {c:eux} se reposent），但第一、二人称 moi / toi 不带 seul 等限定成分时不能单独作变位动词主语。不带动词的简短回答（— Qui … ? — {c:Moi} !）和追问（Et {c:toi} ?）用重读代词。口语中也会把重读代词放句首或句末复指强调宾语（{c:Moi}, il ne m'a rien dit），正式书面语更自然地用强调句；加限定成分 moi seul / lui seul、nous deux / eux tous 以及 à lui seul / à elle seule 在突出排他或集体时更自然。",
           "formula": [
-            "句首强调：{c:Moi}, je … / {c:Lui}, il …（主语代词不能省）",
-            "独立回答与追问：— Qui … ? — {c:Moi} ! / Et {c:toi} ?"
+            "脱位复指：{c:Moi}, je … / {c:Lui}, il … / Je viens, {c:moi}（保留主语代词）",
+            "第三人称对比主语：{c:Lui} travaille, {c:eux} se reposent；独立简答：— {c:Moi} ! / Et {c:toi} ?",
+            "限定强调：{c:lui} seul / {c:nous} deux / {c:eux} tous / {p:à} {c:elle} seule"
           ],
           "ex": [
             [
               "{c:Moi}, je préfère le thé au café.",
               "我嘛，比起咖啡更喜欢茶。",
-              "句首重读代词 Moi 强调对比，保留 je"
+              "左脱位复指主语 je，不带 seul 时 moi 不单独作主语"
             ],
             [
               "— Qui veut le dernier croissant ? — {c:Moi} !",
@@ -7789,6 +8401,31 @@
               "Je rentre en métro. Et {c:toi} ?",
               "我坐地铁回去。你呢？",
               "Et + 重读代词 toi 追问"
+            ],
+            [
+              "{c:Lui} travaille le dimanche, {c:eux} se reposent.",
+              "他周日工作，他们休息。",
+              "第三人称重读代词对比中直接作主语，不加 il / ils"
+            ],
+            [
+              "{c:Moi}, il ne m'a pas prévenu, mais je viens, {c:moi}.",
+              "我这边他没通知，不过我还是会去的。",
+              "句首复指宾语 m'，句末复指主语 je"
+            ],
+            [
+              "{c:Lui} seul connaît le code de l'immeuble.",
+              "唯独他一人知道这栋楼的密码。",
+              "lui seul 突出排他性「唯独他」"
+            ],
+            [
+              "Mes amis logent au centre-ville : nous sommes partis {c:nous} deux, tandis qu'{c:eux} tous restaient à l'hôtel.",
+              "我的朋友们住在市中心：我们俩出发了，而他们全都留在了酒店。",
+              "nous deux / eux tous 限定人数与全体"
+            ],
+            [
+              "{p:À} {c:elle} seule, cette chercheuse a traduit tout le recueil.",
+              "单凭她一己之力，这位研究员就译完了整本文集。",
+              "à elle seule 表示「仅凭一己之力」"
             ]
           ]
         },
@@ -7797,10 +8434,10 @@
           "tier": "core",
           "group": "基本用法",
           "h": "c'est / ce sont 后接重读代词",
-          "text": "介绍或指认某人时，c'est 后面接重读代词：C'est {c:moi}、C'est {c:toi}、C'est {c:lui}、C'est {c:elle}。nous 和 vous 前面只用单数 C'est（C'est nous、C'est vous，不说 *Ce sont nous）。复数 eux 和 elles 前面，书面语多用 Ce sont（Ce sont eux、Ce sont elles），口语里也常见 C'est eux、C'est elles。",
+          "text": "介绍或指认某人时，c'est 及其他时态、否定形式（c'était、ce sera、ce n'est pas）后面均接重读代词：C'est {c:moi}、C'était {c:toi}、Ce n'est pas {c:lui}。nous 和 vous 前面只用单数 C'est（C'est nous、C'est vous，不说 *Ce sont nous）。复数 eux 和 elles 前面，书面语推荐用 Ce sont（Ce sont eux、Ce sont elles），日常口语里也常见 C'est eux、C'est elles，两者均合法。",
           "formula": [
-            "{c:C'est} {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous}",
-            "书面多用 {c:Ce sont} {c:eux} / {c:elles}；口语亦常见 {c:C'est} {c:eux} / {c:elles}"
+            "{c:C'est} / {c:C'était} / {c:Ce sera} / {c:Ce n'est pas} + {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous}",
+            "书面推荐 {c:Ce sont} {c:eux} / {c:elles}；口语亦常见 {c:C'est} {c:eux} / {c:elles}"
           ],
           "ex": [
             [
@@ -7811,12 +8448,17 @@
             [
               "N'aie pas peur, {c:c'est} {c:nous} !",
               "别怕，是我们！",
-              "nous 前用单数 c'est"
+              "nous 前用单数 c'est，不用 *Ce sont nous"
             ],
             [
               "{c:Ce sont} {c:elles} qui dirigent le laboratoire.",
               "负责管理实验室的是她们。",
-              "书面语复数 elles 前多用 ce sont"
+              "书面语复数 elles 前推荐用 ce sont"
+            ],
+            [
+              "Non, ce n'est pas {c:lui} qui a appelé hier : c'était {c:moi}, et demain ce sera {c:toi}.",
+              "不，昨天打电话的不是他：是我，明天就该是你了。",
+              "否定 ce n'est pas 与过去 c'était、将来 ce sera 后同样接重读代词"
             ]
           ]
         },
@@ -7824,10 +8466,11 @@
           "id": "ton-comparative",
           "tier": "core",
           "group": "基本用法",
-          "h": "比较句 que 后用重读代词",
-          "text": "在 plus / moins / aussi … {k:que} 的比较结构里，被比较的人称代词放在 que 后面时，用重读代词（plus grand que {c:toi}、mieux que {c:lui}）；遇到元音开头的 eux 或 elles 时，que 省音成 qu'（moins âgé qu'{c:eux}）。",
+          "h": "比较 que 及 comme / sauf / ni / ne … que 后",
+          "text": "在 plus / moins / aussi … {k:que} 的比较结构里，被比较的人称代词放在 que 后面时用重读代词（plus grand que {c:toi}、mieux que {c:lui}），遇元音开头的 eux / elles 时 que 省音成 qu'（moins âgé qu'{c:eux}）。在 comme、sauf、ni … ni 以及 ne … que 限制宾语或并列宾语结构中，离开动词前弱式槽位的人称代词同样用重读代词（comme {c:toi}、sauf {c:lui}、ni {c:lui} ni {c:elle}、Je n'ai vu que {c:toi}）。",
           "formula": [
-            "plus / moins / aussi … {k:que} + 重读代词（eux / elles 前写 {k:qu'}）"
+            "plus / moins / aussi … {k:que} + 重读代词（eux / elles 前写 {k:qu'}）",
+            "comme / sauf / ni … ni / {k:ne} … {k:que} + 重读代词"
           ],
           "ex": [
             [
@@ -7839,6 +8482,21 @@
               "Il travaille aussi sérieusement {k:qu'}{c:eux}.",
               "他工作得和他们一样认真。",
               "eux 以元音开头，que 省音成 qu'"
+            ],
+            [
+              "Tout le monde est venu sauf {c:lui}, et personne ne chante comme {c:elle}.",
+              "除了他大家都来了，而且没人唱得像她一样好。",
+              "sauf 与 comme 后用重读代词"
+            ],
+            [
+              "Dans la foule, je {k:n'}ai reconnu {k:que} {c:toi}, ni {c:lui} ni {c:elle} n'étaient là.",
+              "人群里我只认出了你，他和她都不在场。",
+              "ne … que 限制宾语与 ni … ni 并列用重读代词"
+            ],
+            [
+              "Le directeur a convoqué Paul et {c:moi} après la réunion.",
+              "会后主任叫了保罗和我。",
+              "并列宾语离开动词前槽位，使用重读代词 moi"
             ]
           ]
         },
@@ -7879,10 +8537,11 @@
           "id": "ton-etre-a",
           "tier": "advanced",
           "group": "附和、归属与搭配",
-          "h": "être à + 重读代词表示归属",
-          "text": "说明某件东西属于谁，用 {v:être} {p:à} + 重读人称代词（Ce stylo est à lui、Cette veste est à toi ?），不用主语代词或主有形容词。强调归属的完整比较另见「主有和指示」。",
+          "h": "être à 表归属与 c'est à … de 表轮到",
+          "text": "说明某件东西属于谁，用 {v:être} {p:à} + 重读人称代词（Ce stylo est à lui、Cette veste est à toi ?），不用主语代词或主有形容词。另须区分 {c:c'est} {p:à} + 重读代词 + {p:de} + 不定式，表示「轮到 / 该由某人做某事」（C'est à moi de jouer、C'est à toi de décider），后面接 de + 不定式而不是 que 分裂句。强调归属的完整比较另见「主有和指示」。",
           "formula": [
-            "主语 + {v:être} {p:à} + {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous} / {c:eux} / {c:elles}"
+            "归属：主语 + {v:être} {p:à} + 重读代词（Ce stylo est {p:à} {c:lui}）",
+            "轮到：{c:C'est} {p:à} + 重读代词 + {p:de} + 不定式（C'est {p:à} {c:toi} {p:de} jouer）"
           ],
           "ex": [
             [
@@ -7893,7 +8552,12 @@
             [
               "Excuse-moi, ce parapluie est {p:à} {c:toi} ?",
               "不好意思，这把伞是你的吗？",
-              "être à + toi"
+              "être à + toi 表物品归属"
+            ],
+            [
+              "J'ai déjà joué : maintenant, {c:c'est} {p:à} {c:toi} {p:de} décider.",
+              "我已经出过招了：现在轮到你决定了。",
+              "c'est à + 重读 + de + 不定式表「轮到某人做」"
             ]
           ]
         },
@@ -7902,16 +8566,16 @@
           "tier": "advanced",
           "group": "附和、归属与搭配",
           "h": "penser à 类动词接人用 à + 重读代词",
-          "text": "一批带介词 à 的动词后面接人时，不能提到动词前变成 lui / leur，要留在动词后面用 {p:à} + 重读代词：penser à、songer à、tenir à、faire attention à、s'intéresser à、s'habituer à、se fier à、s'adresser à、avoir affaire à（完整动词主清单与对比见「宾语代词」）。如果后面接的是事物，则改用代词 y（J'y pense）。",
+          "text": "一批带介词 à 的动词后面接人时，不能提到动词前变成 lui / leur，要留在动词后面用 {p:à} + 重读代词：penser à、songer à、tenir à、faire attention à、s'intéresser à、s'habituer à、se fier à、s'adresser à、avoir affaire à（完整动词主清单与对比见「宾语代词」）。相反，parler à、répondre à、téléphoner à、donner à 等常规间接宾语动词接人时仍前置 lui / leur（Je lui téléphone、Je leur réponds），两者由动词本身决定。penser à 类接事物时改用代词 y（J'y pense）。",
           "formula": [
             "penser / tenir / s'intéresser / faire attention {p:à} + 重读代词（人）",
-            "对比：接事物用 {c:y}（J'{c:y} pense）；parler / répondre à + 人用 {c:lui} / {c:leur}"
+            "对比：parler / répondre / téléphoner {p:à} + 人 → 动词前 {c:lui} / {c:leur}；接事物用 {c:y}"
           ],
           "ex": [
             [
               "Mes grands-parents habitent loin, mais je pense souvent {p:à} {c:eux}.",
               "我的祖父母住得很远，但我常常想起他们。",
-              "penser à + 人 → 留在动词后写 à eux，不说 *je leur pense"
+              "penser à + 人留在动词后写 à eux"
             ],
             [
               "C'est mon meilleur ami : je tiens beaucoup {p:à} {c:lui}.",
@@ -7921,7 +8585,17 @@
             [
               "Les journalistes s'intéressent beaucoup {p:à} {c:elle}.",
               "记者们对她非常感兴趣。",
-              "代词式动词 s'intéresser à + 人 → à elle"
+              "s'intéresser à + 人 → à elle"
+            ],
+            [
+              "Nadia attend ma réponse : je {c:lui} téléphone dès midi.",
+              "纳迪娅在等我回复：我一到中午就给她打电话。",
+              "常规间宾动词 téléphoner à + 人仍前置 lui"
+            ],
+            [
+              "Mes collègues attendent mon avis : je {c:leur} parle ce matin et je {c:leur} réponds par écrit.",
+              "同事们在等我的意见：我今早跟他们谈，并书面回复他们。",
+              "常规间宾动词 parler à / répondre à 接复数人前置 leur"
             ]
           ]
         },
@@ -7930,10 +8604,10 @@
           "tier": "advanced",
           "group": "附和、归属与搭配",
           "h": "c'est … qui 的动词人称配合与并列主语",
-          "text": "用 {c:c'est} … {c:qui} 强调主语时，qui 后面的动词要按重读代词的人称变位，不随前面的 c'est 用第三人称（C'est moi qui {v:suis} responsable、C'est toi qui {v:as} raison、C'est nous qui {v:avons} gagné）。重读代词和名词或其他代词并列作主语时，常用复数主语代词总结：含 moi 用 nous（Paul et moi, nous partons），含 toi 但没有 moi 用 vous（Toi et lui, vous restez）。",
+          "text": "用 {c:c'est} … {c:qui} 强调主语时，qui 后面的动词要按重读代词的人称变位，不随前面的 c'est 用第三人称（C'est moi qui {v:suis} responsable、C'est toi qui {v:as} raison、C'est nous qui {v:avons} gagné）。重读代词和名词或其他代词并列作主语时，按人称优先级用复数主语代词总结：含第一人称 moi 用 nous（Paul et moi, nous partons），含第二人称 toi 但没有 moi 用 vous（Toi et lui, vous restez）。并列人称时出于礼貌更自然地把 moi 放在最后（Paul et moi、toi et moi）。",
           "formula": [
             "{c:C'est} {c:moi} {c:qui} {v:suis} / {c:C'est} {c:toi} {c:qui} {v:as} / {c:C'est} {c:nous} {c:qui} {v:avons}",
-            "并列主语：有 {c:moi} → {c:nous}；有 {c:toi} 无 moi → {c:vous}"
+            "并列优先级：有 {c:moi} → {c:nous}；有 {c:toi} 无 moi → {c:vous}（礼貌把 moi 放最后）"
           ],
           "ex": [
             [
@@ -7944,7 +8618,7 @@
             [
               "Paul et {c:moi}, {c:nous} partons demain matin.",
               "保罗和我明天早上出发。",
-              "有 moi → 用 nous 总结并按 nous 变位"
+              "有 moi → 用 nous 总结，礼貌将 moi 放最后"
             ],
             [
               "Toi et {c:lui}, {c:vous} restez ici.",
@@ -7957,39 +8631,56 @@
           "id": "ton-soi-generic",
           "tier": "advanced",
           "group": "泛指与特殊形式",
-          "h": "泛指主语配 soi（on、chacun、tout le monde、personne）",
-          "text": "主语是泛指的 on、chacun、tout le monde、personne，或句子是泛指任何人的不定式结构时，回指主语本身的介词宾语用 {c:soi}（chacun chez {c:soi}、avoir confiance en {c:soi}）。指具体某个人时用 lui / elle（Paul a confiance en lui）。注意：口语里 on 指具体的「我们」（= nous）时，用 nous 而不用 soi（On rentre chez nous）。",
+          "h": "泛指主语配 soi 与 chacun / on = nous 边界",
+          "text": "主语是泛指的 on、tout le monde、personne，或句子是泛指任何人的不定式结构时，回指主语本身的介词宾语用 {c:soi}（需要强调「自身」时 {c:soi} 与 {c:soi-même} 均可，如 avoir confiance en {c:soi} / compter sur {c:soi-même}，不能误用特指的 lui-même；On reste chez {c:soi}）。当 chacun 回指前文已确定的具体群体时，偏泛指或避免歧义推荐用 {c:soi}，偏指群体中具体个体且语境明晰时也可用 lui / elle（按所指与歧义选择，并非固定只能用 soi）。指具体某个人时用 lui / elle（Paul a confiance en lui）；口语里 on 指具体的「我们」（= nous）时，回指自身用 {c:nous} 而不用 soi（On dîne chez nous）。",
           "formula": [
-            "泛指 on / chacun / tout le monde / personne / 不定式 → 介词 + {c:soi}",
+            "泛指 on / tout le monde / personne / 不定式 → 介词 + {c:soi}（强调自身：{c:soi} / {c:soi-même} 均可）",
+            "已确定群体 chacun → 消歧 / 泛指推荐 {c:soi}，具体个体明晰时可用 {c:lui} / {c:elle}",
             "具体某人 → {c:lui} / {c:elle}；口语 on = nous → {c:nous}"
           ],
           "ex": [
             [
               "Après le travail, chacun rentre chez {c:soi}.",
               "下班后大家各自回家。",
-              "泛指主语 chacun → soi"
+              "泛指 chacun → chez soi"
             ],
             [
               "Il faut avoir confiance en {c:soi}.",
               "人要有自信。",
-              "泛指不定式结构 → soi"
+              "泛指不定式结构 → en soi"
+            ],
+            [
+              "Pour bien travailler, il faut savoir compter sur {c:soi-même}.",
+              "要做好工作，人要懂得依靠自己。",
+              "泛指不定式结构强调「自身」时 soi 与 soi-même 均可（不能误用 lui-même）"
             ],
             [
               "Paul a confiance en {c:lui}, et ce soir on dîne chez {c:nous}.",
               "保罗很自信，而且今晚我们在自己家吃晚饭。",
               "具体人 Paul → lui；口语 on = nous → chez nous"
+            ],
+            [
+              "Après le concert, chacun des musiciens est rentré chez {c:soi}.",
+              "音乐会结束后，每位乐手各自回了家。",
+              "chacun 回指已确定群体时偏泛指或消歧推荐用 soi"
+            ],
+            [
+              "Dans cette équipe, chacun des joueurs a emporté le trophée chez {c:lui}.",
+              "在这支球队里，每位球员都把奖杯带回了各自家里。",
+              "chacun 回指已确定阳性群体且偏指具体个体时亦可用 lui"
             ]
           ]
         },
         {
           "id": "ton-meme-emphatic",
-          "tier": "detail",
-          "group": "细节",
-          "h": "-même(s) 加强语气「自己、亲自」",
-          "text": "在重读代词后加连字符和 -même（单数）或 -mêmes（复数），可以加强语气表示「亲自、自己」：moi-même、toi-même、lui-même、elle-même、soi-même、nous-mêmes、eux-mêmes、elles-mêmes。注意 vous 尊称一个人时写 {c:vous-même}（不加 s），指多个人时写 {c:vous-mêmes}。",
+          "tier": "advanced",
+          "group": "泛指与特殊形式",
+          "h": "-même(s) 加强语气与 même moi 辨析",
+          "text": "在重读代词后加连字符和 -même（单数）或 -mêmes（复数），可以加强语气表示「亲自、本人」：moi-même、toi-même、lui-même、elle-même、soi-même、nous-mêmes、eux-mêmes、elles-mêmes。注意 vous 尊称一个人时写 {c:vous-même}（不加 s），指多个人时写 {c:vous-mêmes}。另须分清位置不同意思不同：后置 {c:moi-même} 表示「我亲自 / 本人」，前置副词 {k:même} {c:moi} 表示「甚至连我也」。",
           "formula": [
-            "单数：moi-même / lui-même / 尊称 {c:vous-même}",
-            "复数：nous-mêmes / 复数 {c:vous-mêmes} / eux-mêmes / elles-mêmes"
+            "单数：moi-même / lui-même / 尊称单人 {c:vous-même}",
+            "复数：nous-mêmes / 多人 {c:vous-mêmes} / eux-mêmes",
+            "对比：{c:moi-même}（我亲自）↔ {k:même} {c:moi}（甚至连我也）"
           ],
           "ex": [
             [
@@ -8000,14 +8691,19 @@
             [
               "Vous pouvez vérifier {c:vous-même}, monsieur, ou le faire {c:vous-mêmes}, les enfants.",
               "先生，您可以亲自核对；孩子们，你们也可以自己来做。",
-              "尊称单数 vous-même 不加 s；复数 vous-mêmes 加 s"
+              "尊称单人 vous-même 不加 s；多人 vous-mêmes 加 s"
+            ],
+            [
+              "{k:Même} {c:moi}, je n'ai pas compris cette énigme.",
+              "甚至连我也没解开这道谜题。",
+              "前置 même + 重读代词表「甚至连……也」"
             ]
           ]
         },
         {
           "id": "ton-lui-two-roles",
-          "tier": "detail",
-          "group": "细节",
+          "tier": "advanced",
+          "group": "泛指与特殊形式",
           "h": "分清重读代词 lui 与间接宾语代词 lui",
           "text": "同一个词形 lui 有两种身份：放在介词后或 c'est 后的重读代词 {c:lui} 只指阳性单数（avec lui = 和他，指女性要用 avec elle）；放在动词前代替「à + 单数人」的间接宾语代词 {c:lui} 不分男女（Je lui parle 既可以是「跟他说」，也可以是「跟她说」）。",
           "formula": [
@@ -8024,6 +8720,89 @@
               "Je {c:lui} parle souvent, à Paul, et je pars en vacances avec {c:lui}.",
               "我常和保罗说话，也和他一起去度假。",
               "前一个 lui 是间宾代词，后一个 lui 是阳性重读代词"
+            ]
+          ]
+        },
+        {
+          "id": "ton-imperative-moi",
+          "tier": "advanced",
+          "group": "泛指与特殊形式",
+          "h": "肯定命令式中的 -moi / -toi 与 -m'en / -t'en",
+          "text": "肯定命令式里，置于动词后带连字符的第一、二人称单数宾语或自反代词不用弱式 me / te，须改用重读形式 {c:-moi} / {c:-toi}（Attends-{c:moi} ! Lève-{c:toi} !；否定命令式回到动词前恢复 me / te：Ne m'attends pas !）。但肯定命令式后紧接代词 {c:en} 时，-moi / -toi 发生省音回到 {c:-m'en} / {c:-t'en}（Donne-{c:m'en} ! Va-{c:t'en} !，不能写 moi-en 或 toi-en）。",
+          "formula": [
+            "肯定命令式：动词 + {c:-moi} / {c:-toi}（Attends-moi ! Lève-toi !）",
+            "肯定命令式遇 en：动词 + {c:-m'en} / {c:-t'en}（Donne-m'en ! Va-t'en !）"
+          ],
+          "ex": [
+            [
+              "Attends-{c:moi} devant la gare et repose-{c:toi} un peu !",
+              "在车站前等我，顺便歇一会儿！",
+              "肯定命令式动词后 me / te 改用 -moi / -toi"
+            ],
+            [
+              "Donne-{c:m'en} une part et va-{c:t'en} sans tarder !",
+              "给我分一份，然后赶紧走吧！",
+              "肯定命令式遇 en 时省音为 -m'en / -t'en"
+            ]
+          ]
+        },
+        {
+          "id": "ton-literary-spoken-uses",
+          "tier": "detail",
+          "group": "细节",
+          "h": "口语与书面常见构式：moi pas、moi qui、nous autres",
+          "text": "以下带重读代词的口语与书面构式读到能认即可，不作规范产出要求：随意口语中反驳肯定句常见 {c:moi} pas / {c:moi} non（相当于 pas moi），并列主语常以 on 总结（{c:Toi} et {c:moi}, on va voir）；第一、二人称重读代词带 seul / même 限定时在较正式语体中可直接作动词主语（{c:Moi} seul sais）；{c:nous} autres / {c:vous} autres 表示特定圈子「我们这些人」；感叹关系句 {c:moi} qui croyais … 表达委屈或意外反差；重读代词加不定式的独立感叹句（{c:Lui}, mentir ?）表示强烈反问或难以置信。",
+          "formula": [
+            "口语：{c:Moi} pas / {c:Moi} non · {c:Toi} et {c:moi}, on … · {c:nous} autres",
+            "书面 / 感叹：{c:Moi} seul sais · {c:Moi} qui croyais … ! · {c:Lui}, mentir ?"
+          ],
+          "ex": [
+            [
+              "— Tu veux du gâteau ? — {c:Moi} pas, merci ; {c:moi} non, je n'ai plus faim.",
+              "——你想吃蛋糕吗？——我不要，谢谢；我也不要，我不饿了。",
+              "口语变体 moi pas / moi non，读到能认"
+            ],
+            [
+              "{c:Toi} et {c:moi}, on part tôt demain matin.",
+              "你和我明早一早就出发。",
+              "口语并列主语用 on 总结，读到能认"
+            ],
+            [
+              "{c:Moi} seul sais où se trouve la clé, et {c:toi}-même reconnais la prudence de ce choix.",
+              "仅我一人知道钥匙在哪儿，连你自己也承认这个选择很稳妥。",
+              "带 seul 或 -même 限定时可直接作主语，读到能认"
+            ],
+            [
+              "{c:Nous} autres, les habitants du quartier, tenons à ce parc ; et {c:vous} autres, qu'en pensez-vous ?",
+              "我们这些街区居民很珍视这座公园；至于你们这些人，怎么看呢？",
+              "nous autres / vous autres 圈定特定群体，读到能认"
+            ],
+            [
+              "{c:Moi} qui croyais qu'il viendrait ! {c:Lui}, mentir ? Impossible !",
+              "我还以为他会来呢！他会撒谎？不可能！",
+              "感叹关系句 moi qui… 与独立不定式反问 Lui, mentir ?，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "ton-soi-idioms",
+          "tier": "detail",
+          "group": "细节",
+          "h": "含 soi 的固定书面短语：en soi、cela va de soi",
+          "text": "在部分固定书面短语与名词化表达里，{c:soi} 不依赖泛指主语而固定出现，读到能认：en {c:soi}（本身、就其自身而言）、cela va de {c:soi}（不言而喻、理所当然）、de {c:soi}-même（自动地、自主地）以及名词 un chez-{c:soi}（自己的家）。",
+          "formula": [
+            "en {c:soi}（本身）· cela va de {c:soi}（不言而喻）· de {c:soi}-même · un chez-{c:soi}"
+          ],
+          "ex": [
+            [
+              "Cette proposition n'est pas mauvaise en {c:soi}, et cela va de {c:soi} qu'il faut la discuter.",
+              "这项提议本身并不坏，而且不言而喻需要讨论。",
+              "en soi 与 cela va de soi 属固定书面短语，读到能认"
+            ],
+            [
+              "Après des années d'hôtel, elle apprécie son chez-{c:soi}, et en général il est utile d'agir de {c:soi}-même.",
+              "住了多年旅馆后，她很珍惜自己的家；一般来说，能够自主行动也很有益。",
+              "un chez-soi 与 agir de soi-même，读到能认"
             ]
           ]
         }
@@ -8223,7 +9002,7 @@
         {
           "wrong": "Il faut avoir confiance en lui-même.",
           "right": "Il faut avoir confiance en {c:soi}.",
-          "why": "泛指「人要自信」时按「他自己」写成了 lui-même。没有具体指某人时，回指自身的重读代词用 soi。",
+          "why": "泛指「人要自信」时按「他自己」写成了 lui-même。没有具体指某人时，回指自身的重读代词用 soi 或 soi-même。",
           "tag": "ton-soi-generic"
         }
       ],
@@ -8254,75 +9033,555 @@
         }
       ],
       "drillPatches": [
-        { "match": "Tu viens au cinéma avec nous ?", "g": "ton-after-prep" },
-        { "match": "Mes voisins sont sympas, je dîne souvent chez eux.", "g": "ton-after-prep" },
-        { "match": "Ma mère adore le chocolat, alors j'ai préparé ce gâteau pour elle.", "g": "ton-after-prep" },
-        { "match": "Tu as une place libre à côté de toi ?", "g": "ton-after-prep" },
-        { "match": "Vous venez déjeuner samedi ? Je vais préparer un plat spécial pour vous.", "g": "ton-after-prep" },
-        { "match": "Mon grand-père est seul ce week-end, alors je vais passer la journée chez lui.", "g": "ton-after-prep" },
-        { "match": "Je vais au concert avec mon oncle.", "g": "ton-after-prep" },
-        { "match": "Moi, je préfère le thé.", "g": "ton-emphasis-standalone" },
-        { "match": "— Qui a cassé le vase ? — C'est elle !", "g": "ton-cest" },
-        { "match": "Ma sœur et moi, nous habitons ensemble.", "g": "ton-cest-qui-coord" },
-        { "match": "— Je rentre en métro. Et toi ?", "g": "ton-emphasis-standalone" },
-        { "match": "— Qui veut le dernier croissant ? — Moi !", "g": "ton-emphasis-standalone" },
-        { "match": "— Qui a oublié son parapluie ? — C'est moi, je l'ai laissé près de la porte.", "g": "ton-cest" },
-        { "match": "— Qui a préparé ce repas ? — C'est il !", "g": "ton-cest" },
-        { "match": "Toi, tu arrives toujours à l'heure !", "g": "ton-emphasis-standalone" },
-        { "match": "Tu habites à Marseille.", "g": "ton-emphasis-standalone" },
-        { "match": "— Je n'aime pas le poisson. — Moi non plus.", "g": "ton-aussi-non-plus" },
-        { "match": "Elle est plus grande que toi.", "g": "ton-comparative" },
-        { "match": "— J'adore ce film. — Moi aussi !", "g": "ton-aussi-non-plus" },
-        { "match": "— Ils ne regardent jamais la télé. — Nous non plus.", "g": "ton-aussi-non-plus" },
-        { "match": "Tu parles français mieux que lui.", "g": "ton-comparative" },
-        { "match": "Je suis né en 1998 et mon cousin en 2002 : je suis plus âgé que lui.", "g": "ton-comparative" },
-        { "match": "— Je n'ai pas reçu le message. — Moi aussi, je n'ai rien reçu.", "g": "ton-aussi-non-plus" },
-        { "match": "Elle travaille aussi sérieusement que lui.", "g": "ton-comparative" },
-        { "match": "Ce stylo est à lui.", "g": "ton-etre-a" },
-        { "match": "Mes grands-parents habitent loin, mais je pense souvent à eux.", "g": "ton-penser-a" },
-        { "match": "C'est mon meilleur ami : je tiens beaucoup à lui.", "g": "ton-penser-a" },
-        { "match": "Chloé vient de gagner la compétition : les journalistes s'intéressent à elle.", "g": "ton-penser-a" },
-        { "match": "Tu reconnais cette veste bleue ? Elle est à toi ?", "g": "ton-etre-a" },
-        { "match": "Mon frère vit au Canada maintenant, mais je lui pense tous les jours.", "g": "ton-penser-a" },
-        { "match": "Tes parents ont déménagé à Nantes ; je pense souvent à eux.", "g": "ton-penser-a" },
-        { "match": "C'est le sac de Julien.", "g": "ton-etre-a" },
-        { "match": "Je pense souvent à ma grand-mère.", "g": "ton-penser-a" },
-        { "match": "Ils sont partis sans moi.", "g": "ton-after-prep" },
-        { "match": "C'est un petit cadeau pour lui.", "g": "ton-after-prep" },
-        { "match": "J'adore voyager avec toi, on ne s'ennuie jamais.", "g": "ton-after-prep" },
-        { "match": "Nicolas marche devant, je suis juste derrière lui.", "g": "ton-after-prep" },
-        { "match": "Tu veux venir au marché avec je ce matin ?", "g": "ton-after-prep" },
-        { "match": "Le facteur a laissé ce colis pour il.", "g": "ton-after-prep" },
-        { "match": "Ne pars pas sans moi, j'arrive dans deux minutes !", "g": "ton-after-prep", "z": "别丢下我走，我两分钟就到！" },
-        { "match": "Claire et Thomas sont en retard : nous allons commencer sans eux.", "g": "ton-eux-elles" },
-        { "match": "Mes deux tantes habitent à Bordeaux : je passe Noël chez elles.", "g": "ton-eux-elles" },
-        { "match": "Sophie, Emma et leur frère adorent le sport : j'ai acheté trois billets pour eux.", "g": "ton-eux-elles" },
-        { "match": "Sarah et Inès arrivent dans cinq minutes : je garde deux places pour elles.", "g": "ton-eux-elles", "z": "萨拉和伊内丝五分钟后到：我给她们留着两个座位。" },
-        { "match": "Mes sœurs viennent ce week-end, je vais au musée avec eux.", "g": "ton-eux-elles" },
-        { "match": "Marie et son mari tiennent une boulangerie : tout le quartier achète du pain chez eux.", "g": "ton-eux-elles", "z": "玛丽和她丈夫经营一家面包店：整个街区都在他们家买面包。" },
-        { "match": "Je pars en vacances avec Lucie et Marc.", "g": "ton-eux-elles" },
-        { "match": "Après le travail, chacun rentre chez soi.", "g": "ton-soi-generic" },
-        { "match": "Dans le train, on garde toujours son sac près de soi.", "g": "ton-soi-generic" },
-        { "match": "Personne ne doit penser uniquement à soi.", "g": "ton-soi-generic" },
-        { "match": "Quand on travaille à la maison, on reste chez soi toute la journée.", "g": "ton-soi-generic" },
-        { "match": "Quand on part en voyage, on garde son passeport sur on.", "g": "ton-soi-generic" },
-        { "match": "On a parfois besoin d'un peu de temps pour soi.", "g": "ton-soi-generic" },
-        { "match": "Tu viens au cinéma avec nous ce soir ?", "g": "ton-after-prep" },
-        { "match": "Lui, il mange de tout, mais sa femme est végétarienne.", "g": "ton-emphasis-standalone" },
-        { "match": "Mes cousins arrivent demain : je vais dormir chez eux.", "g": "ton-eux-elles" },
-        { "match": "— Je n'aime pas les huîtres. — Moi non plus.", "g": "ton-aussi-non-plus" },
-        { "match": "Excuse-moi, ce parapluie est à toi ?", "g": "ton-etre-a" },
-        { "match": "Quand on est malade, on préfère rester chez soi.", "g": "ton-soi-generic" },
-        { "match": "Mes grands-parents me manquent ; je pense souvent à eux.", "g": "ton-penser-a" },
-        { "match": "Ma sœur est beaucoup plus grande que moi.", "g": "ton-comparative" },
-        { "match": "C'est elles qui ont organisé toute la soirée.", "g": "ton-eux-elles" },
-        { "match": "Après le concert, chacun est rentré chez soi.", "g": "ton-soi-generic" },
-        { "match": "Je suis allé au restaurant avec ils.", "g": "ton-after-prep" },
-        { "match": "Moi, je préfère le thé au café.", "g": "ton-emphasis-standalone" },
-        { "match": "Je tiens beaucoup à lui, c'est mon meilleur ami.", "g": "ton-penser-a" },
-        { "match": "Je pars en vacances avec Marc et Sophie.", "g": "ton-eux-elles" },
-        { "match": "— Je n'aime pas le jazz. — Moi si, j'adore !", "g": "ton-aussi-non-plus" },
-        { "match": "Dans ce métier, chacun doit avoir confiance en soi.", "g": "ton-soi-generic" }
+        {
+          "match": "Tu viens au cinéma avec nous ?",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Mes voisins sont sympas, je dîne souvent chez eux.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Ma mère adore le chocolat, alors j'ai préparé ce gâteau pour elle.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Tu as une place libre à côté de toi ?",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Vous venez déjeuner samedi ? Je vais préparer un plat spécial pour vous.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Mon grand-père est seul ce week-end, alors je vais passer la journée chez lui.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Je vais au concert avec mon oncle.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Moi, je préfère le thé.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "— Qui a cassé le vase ? — C'est elle !",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Ma sœur et moi, nous habitons ensemble.",
+          "g": "ton-cest-qui-coord"
+        },
+        {
+          "match": "— Je rentre en métro. Et toi ?",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "— Qui veut le dernier croissant ? — Moi !",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "— Qui a oublié son parapluie ? — C'est moi, je l'ai laissé près de la porte.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "— Qui a préparé ce repas ? — C'est il !",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Toi, tu arrives toujours à l'heure !",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Tu habites à Marseille.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "— Je n'aime pas le poisson. — Moi non plus.",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "Elle est plus grande que toi.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "— J'adore ce film. — Moi aussi !",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "— Ils ne regardent jamais la télé. — Nous non plus.",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "Tu parles français mieux que lui.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Je suis né en 1998 et mon cousin en 2002 : je suis plus âgé que lui.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "— Je n'ai pas reçu le message. — Moi aussi, je n'ai rien reçu.",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "Elle travaille aussi sérieusement que lui.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Ce stylo est à lui.",
+          "g": "ton-etre-a"
+        },
+        {
+          "match": "Mes grands-parents habitent loin, mais je pense souvent à eux.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "C'est mon meilleur ami : je tiens beaucoup à lui.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Chloé vient de gagner la compétition : les journalistes s'intéressent à elle.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Tu reconnais cette veste bleue ? Elle est à toi ?",
+          "g": "ton-etre-a"
+        },
+        {
+          "match": "Mon frère vit au Canada maintenant, mais je lui pense tous les jours.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Tes parents ont déménagé à Nantes ; je pense souvent à eux.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "C'est le sac de Julien.",
+          "g": "ton-etre-a"
+        },
+        {
+          "match": "Je pense souvent à ma grand-mère.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Ils sont partis sans moi.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "C'est un petit cadeau pour lui.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "J'adore voyager avec toi, on ne s'ennuie jamais.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Nicolas marche devant, je suis juste derrière lui.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Tu veux venir au marché avec je ce matin ?",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Le facteur a laissé ce colis pour il.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Ne pars pas sans moi, j'arrive dans deux minutes !",
+          "g": "ton-after-prep",
+          "z": "别丢下我走，我两分钟就到！"
+        },
+        {
+          "match": "Claire et Thomas sont en retard : nous allons commencer sans eux.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Mes deux tantes habitent à Bordeaux : je passe Noël chez elles.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Sophie, Emma et leur frère adorent le sport : j'ai acheté trois billets pour eux.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Sarah et Inès arrivent dans cinq minutes : je garde deux places pour elles.",
+          "g": "ton-eux-elles",
+          "z": "萨拉和伊内丝五分钟后到：我给她们留着两个座位。"
+        },
+        {
+          "match": "Mes sœurs viennent ce week-end, je vais au musée avec eux.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Marie et son mari tiennent une boulangerie : tout le quartier achète du pain chez eux.",
+          "g": "ton-eux-elles",
+          "z": "玛丽和她丈夫经营一家面包店：整个街区都在他们家买面包。"
+        },
+        {
+          "match": "Je pars en vacances avec Lucie et Marc.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Après le travail, chacun rentre chez soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Dans le train, on garde toujours son sac près de soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Personne ne doit penser uniquement à soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Quand on travaille à la maison, on reste chez soi toute la journée.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Quand on part en voyage, on garde son passeport sur on.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "On a parfois besoin d'un peu de temps pour soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Tu viens au cinéma avec nous ce soir ?",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Lui, il mange de tout, mais sa femme est végétarienne.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Mes cousins arrivent demain : je vais dormir chez eux.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "— Je n'aime pas les huîtres. — Moi non plus.",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "Excuse-moi, ce parapluie est à toi ?",
+          "g": "ton-etre-a"
+        },
+        {
+          "match": "Quand on est malade, on préfère rester chez soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Mes grands-parents me manquent ; je pense souvent à eux.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Ma sœur est beaucoup plus grande que moi.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "C'est elles qui ont organisé toute la soirée.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "Après le concert, chacun est rentré chez soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Je suis allé au restaurant avec ils.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Moi, je préfère le thé au café.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Je tiens beaucoup à lui, c'est mon meilleur ami.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Je pars en vacances avec Marc et Sophie.",
+          "g": "ton-eux-elles"
+        },
+        {
+          "match": "— Je n'aime pas le jazz. — Moi si, j'adore !",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "Dans ce métier, chacun doit avoir confiance en soi.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "C'est un collègue remarquable : toute l'équipe parle souvent de lui.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "En évoquant sa professeure de piano, Claire dit qu'elle parle souvent d'elle avec gratitude.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Mon directeur ne connaissait pas encore Julie : il m'a présenté à elle ce matin.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Cet interlocuteur a déjà trahi ses promesses : nos partenaires se méfient beaucoup de lui.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Sophie a remporté le premier prix : ses parents sont très fiers d'elle.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Malgré les pressions, cette musicienne reste fidèle à elle-même et à ses convictions.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Marc a félicité son frère Paul, mais il précise que Paul est surtout fier de lui-même.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Parmi ces dix candidats, trois d'entre eux ont déjà travaillé à l'étranger.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Les deux voisins ont réglé ce désaccord entre eux.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Cette valise est un peu lourde, mais je pars quand même avec.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Mes collègues préfèrent le télétravail ; quant à moi, je travaille mieux au bureau.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Ce chercheur a convaincu le jury : selon lui, l'expérience reste fiable malgré les délais.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Claire avait déconseillé ce départ, mais la décision a été prise malgré elle.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Dans cet atelier, lui dessine les plans et sa sœur réalise les maquettes.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "À l'oral, pour insister sur le destinataire : « Moi, le directeur ne m'a rien annoncé. »",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Parmi tous les techniciens, lui seul connaît le mot de passe du serveur.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Nos amis ont choisi le train, mais nous deux, nous partons à vélo dès demain.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "À elle seule, cette bénévole a organisé toute la collecte du quartier.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "Ne cherche pas ailleurs : ce n'était pas Paul au téléphone, c'était moi.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Ce sont nous qui avons réservé cette salle pour la réunion.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Marc et Paul sont montés sur le podium : dans l'article officiel, on lit que ce sont eux qui ont remporté le prix.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Tout le monde a accepté l'invitation, sauf lui, qui voyageait ce soir-là.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Dans cette grande salle pleine d'invités, je n'ai reconnu que toi.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "— Je vais courir sous la pluie ce soir. — Pas moi, je reste au chaud !",
+          "g": "ton-aussi-non-plus"
+        },
+        {
+          "match": "J'ai déjà fait la vaisselle hier soir : ce soir, c'est à toi de la faire !",
+          "g": "ton-etre-a"
+        },
+        {
+          "match": "Nadia attend notre confirmation : je vais lui téléphoner dès midi.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Ne t'inquiète pas : c'est moi qui suis chargé d'accueillir les invités ce soir.",
+          "g": "ton-cest-qui-coord"
+        },
+        {
+          "match": "C'est toi qui a trouvé la bonne clé dès le premier essai.",
+          "g": "ton-cest-qui-coord"
+        },
+        {
+          "match": "Toi et lui, vous présenterez la deuxième partie de l'exposé demain.",
+          "g": "ton-cest-qui-coord"
+        },
+        {
+          "match": "Pour respecter la règle de politesse en français lors de cette présentation, on dit : « Claire et moi, nous avons trié toutes les archives. »",
+          "g": "ton-cest-qui-coord"
+        },
+        {
+          "match": "Pour réussir un examen oral, il faut avant tout avoir confiance en lui-même.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Ce soir, Léa et moi, on n'a pas envie de sortir : on dîne tranquillement chez nous.",
+          "g": "ton-soi-generic"
+        },
+        {
+          "match": "Monsieur le directeur, vous pouvez vérifier ce dossier vous-même avant la signature.",
+          "g": "ton-meme-emphatic"
+        },
+        {
+          "match": "Les enfants, vous êtes assez grands pour ranger votre chambre vous-mêmes.",
+          "g": "ton-meme-emphatic"
+        },
+        {
+          "match": "Dans cette salle bruyante, personne n'entendait l'orateur, pas même moi, pourtant assis au premier rang.",
+          "g": "ton-meme-emphatic"
+        },
+        {
+          "match": "Personne ne m'a aidé : j'ai réparé cette vieille horloge moi-même.",
+          "g": "ton-meme-emphatic"
+        },
+        {
+          "match": "Ma sœur habite à Lyon : je lui écris chaque semaine et je passe l'été chez elle.",
+          "g": "ton-lui-two-roles"
+        },
+        {
+          "match": "J'ai téléphoné à Claire ce matin, puis je suis allé déjeuner avec elle.",
+          "g": "ton-lui-two-roles"
+        },
+        {
+          "match": "Mon amie Nadia arrive demain : je vais lui prêter mes clés et aller au musée avec elle.",
+          "g": "ton-lui-two-roles"
+        },
+        {
+          "match": "Tu pars déjà ? Attends-moi deux minutes, je prends mon manteau !",
+          "g": "ton-imperative-moi"
+        },
+        {
+          "match": "Ces cerises sont délicieuses : donne-m'en une poignée, s'il te plaît !",
+          "g": "ton-imperative-moi"
+        },
+        {
+          "match": "Il est déjà huit heures : lève-toi vite pour ne pas rater le bus !",
+          "g": "ton-imperative-moi"
+        },
+        {
+          "match": "À l'oral familier, dans « — Tu prends un dessert ? — Moi pas. », la réplique « Moi pas » équivaut à Pas moi.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "À l'oral courant : « Toi et moi, on va prendre le premier train demain matin. »",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans un registre soutenu : « Moi seul connais l'emplacement exact de ce manuscrit. »",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans « Nous autres, les habitants du quartier, nous tenons à ce parc », « Nous autres » sert à délimiter un groupe.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans l'exclamation « Moi qui croyais qu'il viendrait tôt ! », la tournure « Moi qui… » exprime la surprise déçue.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans l'exclamation « Lui, mentir ? Je ne le croirai jamais ! », la tournure « Lui, mentir ? » exprime l'incrédulité.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans « Cette idée n'est pas mauvaise en soi, mais elle coûte trop cher », « en soi » signifie en elle-même.",
+          "g": "ton-soi-idioms"
+        },
+        {
+          "match": "Dans « Vous êtes invité à la cérémonie, cela va de soi », l'expression « cela va de soi » signifie c'est évident.",
+          "g": "ton-soi-idioms"
+        },
+        {
+          "match": "Après des années d'hôtel, il est précieux d'avoir un vrai chez-soi et d'apprendre à agir de soi-même.",
+          "g": "ton-soi-idioms"
+        },
+        {
+          "match": "L'artisan travaille avec sérieux : ses anciens clients lui restent fidèles depuis vingt ans.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Paul organise le pique-nique avec toi et moi samedi midi.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Ces conseillers connaissent le dossier : pour toute question, les candidats s'adressent à eux.",
+          "g": "ton-after-prep"
+        },
+        {
+          "match": "Claire a beaucoup de talent : personne dans l'atelier ne peint comme elle.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Dans la salle vide, je n'ai vu ni lui ni elle après le spectacle.",
+          "g": "ton-comparative"
+        },
+        {
+          "match": "Non, tu confonds avec Paul : ce n'est pas lui sur cette photo.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Aujourd'hui j'ai ouvert le débat ; demain matin, ce sera toi qui accueilleras les invités.",
+          "g": "ton-cest"
+        },
+        {
+          "match": "Il se fait tard et la porte va fermer : va-t'en tout de suite !",
+          "g": "ton-imperative-moi"
+        },
+        {
+          "match": "Tes parents attendent un appel : tu peux leur parler ce soir et leur répondre demain.",
+          "g": "ton-penser-a"
+        },
+        {
+          "match": "Mes cousins ont un programme chargé : eux tous partent visiter la citadelle dès huit heures.",
+          "g": "ton-emphasis-standalone"
+        },
+        {
+          "match": "À l'oral familier, dans « — Tu veux encore du café ? — Moi non, merci. », la réplique « Moi non » équivaut à Pas moi.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans un registre soutenu, dans « Toi-même sais combien ce travail demande de soin », le groupe « Toi-même » remplit la fonction de sujet direct du verbe.",
+          "g": "ton-literary-spoken-uses"
+        },
+        {
+          "match": "Dans « Vous autres, les musiciens, vous entendez chaque nuance », « Vous autres » sert à délimiter un groupe.",
+          "g": "ton-literary-spoken-uses"
+        }
+      ],
+      "related": [
+        "pronoms-objet",
+        "y-en",
+        "double-pronoms",
+        "pronominaux",
+        "poss-dem",
+        "indefinis",
+        "passif-autres",
+        "lieu",
+        "verbes-prep",
+        "cest-ilest",
+        "comparatif",
+        "mise-en-relief"
       ]
     },
     "cest-ilest": {
@@ -12167,7 +13426,8 @@
         "conditionnel",
         "discours-indirect",
         "comparaison-nuances",
-        "modaux"
+        "modaux",
+        "passe-simple"
       ]
     },
     "futur": {
@@ -15059,16 +16319,7 @@
           "tag": "y-aller-fut-cond"
         }
       ],
-      "related": [
-        "imperatif",
-        "double-pronoms",
-        "verbes-prep",
-        "lieu",
-        "negation",
-        "futur",
-        "accord-pp",
-        "passe-compose"
-      ],
+      "related": ["imperatif","double-pronoms","verbes-prep","lieu","negation","futur","accord-pp","passe-compose","indefinis"],
       "drillPatches": [
         { "match": "Tu vas à la bibliothèque ? — Oui, j'y vais cet après-midi.", "g": "y-place-and-a-thing" },
         { "match": "Je pense souvent à mon avenir. J'y pense tous les jours.", "g": "y-place-and-a-thing" },
@@ -16308,6 +17559,8 @@
         "accord-pp",
         "poss-dem",
         "passif-autres",
+        "toniques",
+        "infinitif",
         "double-pronoms",
         "articles-nuances",
         "causatif",

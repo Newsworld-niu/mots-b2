@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "point": "poss-dem",
-      "text": "Nos enfants dorment déjà, mais les leurs jouent encore dans le salon.",
-      "rule": "PAS_DE_VERBE_APRES_POSSESSIF_DEMONSTRATIF",
-      "match": "jouent"
-    },
-    {
       "point": "nombres-temps",
       "text": "Mon grand-père a quatre-vingts ans et habite au numéro deux cent.",
       "rule": "CENT",
@@ -49,18 +43,6 @@
       "match": "bio"
     },
     {
-      "point": "indefinis",
-      "text": "Elle est restée toute seule, mais elle semble tout heureuse.",
-      "rule": "TOUS_TOUT",
-      "match": "tout heureuse"
-    },
-    {
-      "point": "indefinis",
-      "text": "Elle est tout heureuse.",
-      "rule": "TOUS_TOUT",
-      "match": "tout heureuse"
-    },
-    {
       "point": "opposition-concession",
       "text": "Que vous acceptiez ou que vous refusiez, la réunion a lieu demain.",
       "rule": "A_A_ACCENT2",
@@ -77,18 +59,6 @@
       "text": "Quoiqu'il pleuve, nous sortirons.",
       "rule": "QUOIQUE_QUOI_QUE",
       "match": "Quoiqu'"
-    },
-    {
-      "point": "infinitif",
-      "text": "Je te prête ma voiture à condition que tu me la rendes demain.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
-    },
-    {
-      "point": "hypothese-systeme",
-      "text": "Je te prête ma voiture à condition que tu me la rendes demain.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
     },
     {
       "point": "negation-nuances",

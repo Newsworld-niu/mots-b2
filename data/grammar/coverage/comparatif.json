@@ -117,7 +117,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较对象与从句类型", "status": "unchecked" }
       ],
-      "from": ["F-C02", "A-C02", "O-C01"]
+      "from": ["F-C02", "A-C02", "O-C01"],
+      "cross": {
+        "topic": "comparative-que-tonic",
+        "owner": { "point": "toniques", "rule": "ton-comparative" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-adj-adv" }
+        ]
+      }
     },
     {
       "id": "comp-adj-adv-parallel",

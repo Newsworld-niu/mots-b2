@@ -725,7 +725,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "entre / parmi 后接复数重读人称代词", "status": "unchecked" }
       ],
-      "from": ["O-L03"]
+      "from": ["O-L03"],
+      "cross": {
+        "topic": "entre-parmi-tonic",
+        "owner": { "point": "toniques", "rule": "ton-after-prep" },
+        "peers": [
+          { "point": "lieu", "rule": "lieu-entre-parmi" }
+        ]
+      }
     },
     {
       "id": "lieu-parmi-two-err",
@@ -977,7 +984,8 @@
         "topic": "chez-person-as-place",
         "owner": { "point": "lieu", "rule": "lieu-maison-chez" },
         "peers": [
-          { "point": "y-en", "rule": "y-place-and-a-thing" }
+          { "point": "y-en", "rule": "y-place-and-a-thing" },
+          { "point": "toniques", "rule": "ton-after-prep" }
         ]
       },
       "refs": [

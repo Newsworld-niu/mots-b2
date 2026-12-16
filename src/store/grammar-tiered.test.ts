@@ -1093,12 +1093,16 @@ test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-compos
   assert.equal(matchesFilter(mappedRc, addedRc, { tag: "t0" }), true);
   assert.equal(matchesFilter(mappedRc, addedRc, { tag: "rc-prep-phrase-duquel" }), true);
 
-  // poss-dem (A1 point): 1 detail drill (poss-dem-h-aspire) excluded by default + dual-alias r0+t0 convergence
+  // poss-dem (A1 point): 17 detail drills (4 detail rules) excluded by default + dual-alias r0+t0 convergence
   const pd = grammar.points.find((p) => p.id === "poss-dem")!;
   const pdDetail = pd.drills.filter((d) => drillTier(pd, d) === "detail");
-  assert.equal(pdDetail.length, 1);
+  assert.equal(pdDetail.length, 17);
   assert.equal(pdDetail[0].g, "poss-dem-h-aspire");
-  assert.equal(countMatchingDrills(pd, {}, []), pd.drills.length - 1);
+  assert.deepEqual(
+    [...new Set(pdDetail.map((d) => d.g))],
+    ["poss-dem-h-aspire", "poss-emphatic-a-moi", "dem-celui-ci-la-literary", "poss-literary-idioms"],
+  );
+  assert.equal(countMatchingDrills(pd, {}, []), pd.drills.length - 17);
   assert.equal(countMatchingDrills(pd, {}, [], { includeDetail: true }), pd.drills.length);
   const legacy = {
     [tagKey("poss-dem", "r0")]: { n: 10, w: 6 },

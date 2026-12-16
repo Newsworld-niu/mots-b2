@@ -556,7 +556,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "certain 前后位置义差", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "certain 前后位置义差", "status": "unchecked" }
       ],
-      "from": ["F-21", "O-06"]
+      "from": ["F-21", "O-06"],
+      "cross": {
+        "topic": "certain-position-meaning",
+        "owner": {
+          "point": "adj-place",
+          "rule": "adj-meaning-shift"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-certains"
+          }
+        ]
+      }
     },
     {
       "id": "adj-shift-meme",
@@ -575,7 +588,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "même 前后位置义差", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "même 前后位置义差", "status": "unchecked" }
       ],
-      "from": ["F-21", "A-01"]
+      "from": ["F-21", "A-01"],
+      "cross": {
+        "topic": "meme-position-meaning",
+        "owner": {
+          "point": "adj-place",
+          "rule": "adj-meaning-shift"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-meme-quelconque"
+          }
+        ]
+      }
     },
     {
       "id": "adj-shift-pauvre-cher-seul-curieux",

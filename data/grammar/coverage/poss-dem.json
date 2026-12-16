@@ -1,0 +1,2277 @@
+{
+  "point": "poss-dem",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "主有词性数随被拥有物"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "主有词人称随拥有者"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "元音前阴单换 mon"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "嘘音 h 与数词阻断"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "leur / leurs 单复数"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "间宾代词 leur 与主有 leurs"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "分配义 leur / leurs"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "并列名词重复主有词"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "son / sa 歧义消解"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "on、chacun 对应主有词"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "同位 chacun 后 son / leur"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "无生命领属用 en"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "主有代词带定冠词"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "nôtre 与 notre 长音符"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "主有代词与 à / de 缩合"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "le leur 的两种身份"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "les miens、y mettre du sien"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "c'est à moi 与 c'est le mien"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "un ami à moi 口语构式"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "身体部位用定冠词"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "间宾代词 + 定冠词"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "描绘性与分类性修饰"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "作主语或特指用主有词"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "ce / cet / cette / ces"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "ces / ses / c'est 混写"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "-ci / -là 远近对比"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "时间 -ci / -là 表达"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "en ce moment 与 à ce moment-là"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "celui 常见补足构式"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "celui + 分词或非 de 介词"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "ceux qui 泛指人"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "celui + qui / que / dont"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "celui-ci / celui-là 后者前者"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "ce dernier 后者指代"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "ceci / cela / ça 分工"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "cela dit 书面转折"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "ce 与 ça 作主语分工"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "ce + 概括名词回指"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "sur ce、ce faisant、ledit"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "mon général 军衔称呼"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "拥有者人称与中心词性数"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "紧邻词决定换形"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "数词阻断连诵换形"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "分配义 leur / leurs 均合法"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "chacun 主语与同位语之别"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "归属标记与描绘修饰边界"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "avoir 外貌与受伤非特指"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "无生命领属 en + 定冠词"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "缩合与双宾 le leur 辨别"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "实指替代与中性指代"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "celui 后接分词或介词短语"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "按从句空位选关系词"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "时点回指与省略 -là"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "前后项书面指代"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "ce / ça / cela 语体"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "主有词不与冠词指示词并用"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "un de mes amis 结构"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "主有代词的数看所指名词"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "ce / cet 看紧跟词读音"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "celui qui 与 ce qui 辨析"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "celui du / des 缩合"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "ces jours-ci 近期时段"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "avoir les yeux 外貌定冠词"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "身体姿态状语用定冠词"
+    },
+    {
+      "id": "O-10",
+      "by": "opus",
+      "text": "comme ça、ça y est 口语搭配"
+    }
+  ],
+  "items": [
+    {
+      "id": "poss-adj-agrees-with-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-adj-basic",
+      "claim": "主有形容词人称随拥有者定，性数随被拥有中心名词定，与拥有者性别无关。",
+      "cue": "拥有者决定人称",
+      "examples": [
+        "Paul aime {a:sa} sœur.",
+        "Marie adore {a:son} père.",
+        "Nous invitons {a:nos} voisins samedi."
+      ],
+      "drills": [
+        {
+          "s": "Paul téléphone à sa mère tous les dimanches."
+        },
+        {
+          "s": "Nadia part en vacances avec son frère."
+        },
+        {
+          "s": "Vous n'avez pas oublié vos billets de train ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "主有形容词人称与性数配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01",
+        "F-02",
+        "A-01"
+      ]
+    },
+    {
+      "id": "poss-adj-owner-gender-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-adj-basic",
+      "claim": "按拥有者性别误选主有形容词（Marie adore sa père.）是错误的，须随被拥有名词用 son。",
+      "cue": "主有形容词的性数看被拥有的 père",
+      "examples": [
+        "Marie adore {a:son} père."
+      ],
+      "wrong": [
+        "Marie adore sa père."
+      ],
+      "drills": [
+        {
+          "s": "Chloé cherche partout sa passeport."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "主有形容词常见负迁移错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "poss-adj-no-double-det",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "poss-adj-basic",
+      "claim": "主有形容词本身已是限定词，不能与冠词或指示形容词并用于同一名词前。",
+      "cue": "不能与冠词或指示形容词并用于同一名词前",
+      "examples": [
+        "C'est un {p:de} {a:mes} amis qui a aidé {a:mon} frère et {a:ma} sœur."
+      ],
+      "drills": [
+        {
+          "s": "Je te présente Paul : c'est mon ami d'enfance."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "限定词互斥规则",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "poss-adj-un-de-mes",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-adj-basic",
+      "claim": "表达「我的一个……」用 un / une de mes + 复数名词（un de mes amis）。",
+      "cue": "表达「我的一个朋友」用 un de mes amis",
+      "examples": [
+        "C'est un {p:de} {a:mes} amis qui a aidé {a:mon} frère et {a:ma} sœur."
+      ],
+      "drills": [
+        {
+          "s": "Ce week-end, je pars à la montagne avec un de mes amis."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "un de mes + 复数名词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "poss-adj-repeat-coord",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-adj-basic",
+      "claim": "并列名词性数不同或分指不同对象时，主有形容词须分别重复（mon frère et ma sœur）。",
+      "cue": "并列名词性数不同或分指不同对象时须重复",
+      "examples": [
+        "C'est un {p:de} {a:mes} amis qui a aidé {a:mon} frère et {a:ma} sœur."
+      ],
+      "drills": [
+        {
+          "s": "Dimanche, nous invitons mon frère et sœur à déjeuner à la maison."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "并列名词前重复主有形容词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "poss-adj-son-ambiguity",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "poss-adj-basic",
+      "claim": "son / sa / ses 出现男女拥有者歧义时，更自然地借助上下文或 à lui / à elle 消歧。",
+      "cue": "当 son / sa / ses 出现男女拥有者歧义时",
+      "examples": [
+        "Devant la maison de Claire et Paul, on admire {a:sa} voiture à lui."
+      ],
+      "drills": [
+        {
+          "s": "En voyant Paul et Claire devant le garage, le voisin précise : « C'est sa voiture à lui. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "第三人称主有词消歧",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "poss-adj-vowel-mon-next-word",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-adj-vowel-mon",
+      "claim": "阴性单数名词短语中，紧邻词（名词或前置形容词）以元音或哑音 h 开头时改用 mon / ton / son；紧邻词以辅音开头时恢复 ma / ta / sa。",
+      "cue": "是否换形只看紧邻的词",
+      "examples": [
+        "{a:Mon} amie habite à Lille.",
+        "{a:Ton} idée est excellente.",
+        "Je suis retourné dans {a:mon} ancienne école.",
+        "C'est {a:ma} meilleure amie."
+      ],
+      "drills": [
+        {
+          "s": "Marie cherche son écharpe."
+        },
+        {
+          "s": "J'ai beaucoup aimé ton histoire."
+        },
+        {
+          "s": "Claire est venue avec moi : c'est ma meilleure amie depuis le lycée."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "元音与哑音 h 前 mon / ton / son 换形",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03",
+        "A-02"
+      ],
+      "cross": {
+        "topic": "mon-amie-hidden-gender",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-adj-vowel-mon"
+        },
+        "peers": [
+          {
+            "point": "art-gender",
+            "rule": "hidden-gender-l"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poss-adj-ma-amie-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-adj-vowel-mon",
+      "claim": "元音开头阴性单数名词前仍用 ma（Ma amie arrive demain.）是错误的，须改用 mon。",
+      "cue": "阴性单数名词以元音开头时",
+      "examples": [
+        "{a:Mon} amie habite à Lille."
+      ],
+      "wrong": [
+        "Ma amie arrive demain."
+      ],
+      "drills": [
+        {
+          "s": "Mon amie Claire habite à Lille."
+        },
+        {
+          "s": "Je te présente mon amie Claire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "mon amie 防元音碰撞",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "poss-adj-leur-number",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-adj-leur",
+      "claim": "主有形容词 leur 接单数名词不加 -s，leurs 接复数名词加 -s，阴阳同形。",
+      "cue": "后接单数名词用 leur，后接复数名词用 leurs",
+      "examples": [
+        "Les enfants rangent {a:leur} chambre et {a:leurs} jouets.",
+        "Mes voisins promènent {a:leur} chien tous les soirs."
+      ],
+      "drills": [
+        {
+          "s": "Mes parents ont vendu leur maison."
+        },
+        {
+          "s": "Les voisins emmènent leurs enfants à la piscine."
+        },
+        {
+          "s": "Marc et Léa adorent leur nouveau quartier."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "leur 与 leurs 的数配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "poss-adj-leur-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-adj-leur",
+      "claim": "接单数名词误写 leurs 或造出阴性形式（*leure、*leures、Les voisins ont vendu leurs maison.）是错误的。",
+      "cue": "leur / leurs 看的是被拥有物",
+      "examples": [
+        "Mes voisins promènent {a:leur} chien tous les soirs."
+      ],
+      "wrong": [
+        "leure",
+        "leures",
+        "Les voisins ont vendu leurs maison."
+      ],
+      "drills": [
+        {
+          "s": "Mes grands-parents passent tout l'été dans leurs village."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "leur 常见拼写错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "poss-adj-leur-vs-coi",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "poss-adj-leur",
+      "claim": "区分名词前随复数加 -s 的主有形容词 leur(s) 与动词前不加 -s 的间接宾语代词 leur。",
+      "cue": "区分名词前可变复数加 -s 的主有形容词",
+      "examples": [
+        "Je {c:leur} rends {a:leurs} clés avant le départ."
+      ],
+      "drills": [
+        {
+          "s": "Mes étudiants m'ont posé des questions : je leur ai rendu leurs copies corrigées."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间宾代词 leur 与主有形容词 leurs 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-06"
+      ],
+      "cross": {
+        "topic": "pronoun-leur-vs-possessive-leurs",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-coi-basic"
+        },
+        "peers": [
+          {
+            "point": "poss-dem",
+            "rule": "poss-adj-leur"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poss-adj-leur-distributive",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "poss-adj-leur",
+      "claim": "多人各有一件同类物品的分配义中，侧重每人一件更自然用单数 leur，侧重多件分开更自然用复数 leurs，均合法。",
+      "cue": "多人各自拥有一件同类物品的分配义",
+      "examples": [
+        "Avant d'entrer, les invités enlèvent {a:leur} manteau et sortent {a:leurs} passeports."
+      ],
+      "drills": [
+        {
+          "s": "En entrant dans la salle chauffée, tous les spectateurs ont enlevé leur manteau."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "分配义 leur / leurs 单复并存",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-07",
+        "A-04"
+      ]
+    },
+    {
+      "id": "dem-adj-four-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-adj-forms",
+      "claim": "指示形容词按紧邻词选 ce / cet / cette / ces：阳单辅音前 ce，阳单紧邻元音或哑音 h 开头词（含前置形容词）用 cet，阴单 cette，复数 ces。",
+      "cue": "选 ce 还是 cet 看紧跟的词",
+      "examples": [
+        "{a:Cet} hôtel est cher, mais {a:cet} autre logement est calme.",
+        "{a:Cette} idée me plaît.",
+        "{a:Ces} étudiantes viennent du Japon."
+      ],
+      "drills": [
+        {
+          "s": "Cet homme est mon voisin."
+        },
+        {
+          "s": "Ces chaussures sont trop petites."
+        },
+        {
+          "s": "Je trouve cette idée excellente."
+        },
+        {
+          "s": "Ce premier chapitre était long, mais cet autre chapitre se lit très vite."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "指示形容词四形及紧邻词规则",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24",
+        "O-04"
+      ]
+    },
+    {
+      "id": "dem-adj-ce-cet-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "dem-adj-forms",
+      "claim": "阳单哑音 h 前误用 ce（Ce hôtel est très calme.）或阴单元音前误用 cet（Cet église est très ancienne.）均是错误的。",
+      "cue": "阴性单数元音开头仍用 cette",
+      "examples": [
+        "{a:Cet} hôtel est cher, mais {a:cet} autre logement est calme.",
+        "{a:Cette} idée me plaît."
+      ],
+      "wrong": [
+        "Ce hôtel est très calme.",
+        "Cet église est très ancienne."
+      ],
+      "drills": [
+        {
+          "s": "Tu as déjà visité cet église ?"
+        },
+        {
+          "s": "Je n'arrive pas à faire cet exercice."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "ce / cet / cette 常见误用",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "dem-adj-ces-ses-cest",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "dem-adj-forms",
+      "claim": "区分同音近形的指示形容词 ces、主有形容词 ses 与呈现结构 c'est。",
+      "cue": "区分同音的指示形容词",
+      "examples": [
+        "Paul regarde {a:ces} photos et {a:ses} notes : {c:c'est} un bon dossier."
+      ],
+      "drills": [
+        {
+          "s": "Regarde ces tableaux accrochés au mur : leurs couleurs sont éclatantes."
+        },
+        {
+          "s": "Avant la réunion, Paul relit attentivement ses propres notes de travail."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "同音词 ces / ses / c'est 辨析",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-25"
+      ]
+    },
+    {
+      "id": "dem-adj-summary-noun",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "dem-adj-forms",
+      "claim": "议论与书面衔接中，推荐用「ce / cette + 概括名词」（ce phénomène）回指前文整段事实。",
+      "cue": "推荐用「ce / cette + 概括名词」",
+      "examples": [
+        "Les loyers augmentent vite : {a:ce} phénomène inquiète les étudiants."
+      ],
+      "drills": [
+        {
+          "s": "De nombreux jeunes quittent la campagne pour la ville ; ce phénomène transforme les villages."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "概念回指指示名词短语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "dem-pron-celui-complements",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "指示代词 celui / celle / ceux / celles 替代具体名词并配合性数，常见构式后接 de + 名词、关系从句或 -ci / -là。",
+      "cue": "常见构式里不作裸代词单用",
+      "examples": [
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
+        "Ces chaussures sont jolies, mais {c:celles} que j'ai vues hier étaient moins chères."
+      ],
+      "drills": [
+        {
+          "s": "Ce ne sont pas mes clés, ce sont celles de Julien."
+        },
+        {
+          "s": "Quels gants préférez-vous : ceux-ci ou ceux-là ?"
+        },
+        {
+          "s": "Mon vélo est plus ancien que le vélo de mon frère."
+        }
+      ],
+      "refs": [
+        {
+          "source": "other",
+          "title": "Larousse — Emploi du pronom démonstratif celui",
+          "topic": "celui 的常见补足构式",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-29",
+        "A-10"
+      ]
+    },
+    {
+      "id": "dem-pron-celui-bare-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "指示代词不带任何补足成分直接作裸主语或裸宾语（Ta voiture est rouge, celle est bleue.）是错误的。",
+      "cue": "指示代词通常需带补足成分",
+      "examples": [
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne."
+      ],
+      "wrong": [
+        "Ta voiture est rouge, celle est bleue."
+      ],
+      "drills": [
+        {
+          "s": "Tu préfères ce modèle-ci ou celui ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "other",
+          "title": "Larousse — Emploi du pronom démonstratif celui",
+          "topic": "celui 不单独作裸代词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "dem-pron-celui-de-contract",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "celui / celle / ceux / celles 后接 de + 定冠词时照常缩合（celui du、celle des）。",
+      "cue": "遇定冠词照常缩合",
+      "examples": [
+        "Ma voiture est en panne : je prends {c:celle} de mon frère ; mon vélo est cassé, mais {c:celui} {p:du} voisin fonctionne.",
+        "Nos jardins sont petits, mais {c:ceux} {p:des} voisins sont fleuris ; notre terrasse ressemble à {c:celle} {p:des} propriétaires."
+      ],
+      "drills": [
+        {
+          "s": "Mon chien est très calme, mais celui du voisin aboie toute la nuit."
+        },
+        {
+          "s": "Nos équipes travaillent différemment : notre organisation est plus souple que celle des autres équipes."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "celui du / des 缩合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "dem-pron-ceux-qui-generic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "ceux qui / celles qui 可直接泛指「……的人」，不依赖前文具体名词。",
+      "cue": "ceux qui / celles qui 还可直接泛指",
+      "examples": [
+        "{c:Ceux} qui ont fini peuvent sortir."
+      ],
+      "drills": [
+        {
+          "s": "À la fin du cours, ceux qui ont des questions peuvent rester."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "ceux qui 泛指人",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "dem-pron-celui-relatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "celui / celle / ceux / celles 接关系从句时，按从句内空位选 qui、que 或 dont。",
+      "cue": "按从句内空位选",
+      "examples": [
+        "Ces chaussures sont jolies, mais {c:celles} que j'ai vues hier étaient moins chères.",
+        "Voici le roman {c:dont} je t'ai parlé : {c:celui} {c:dont} l'auteur vit à Lyon."
+      ],
+      "drills": [
+        {
+          "s": "Je n'aime pas cette chemise, je préfère celle qui est en vitrine."
+        },
+        {
+          "s": "Le film que j'ai vu hier est moins drôle que celui que tu m'as conseillé."
+        },
+        {
+          "s": "Tu as vu ce livre sur la table ? C'est celui dont le professeur a parlé ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "celui 作关系从句先行词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-32",
+        "A-12"
+      ],
+      "cross": {
+        "topic": "celui-relative-antecedent",
+        "owner": {
+          "point": "relatifs",
+          "rule": "rel-celui-antecedent"
+        },
+        "peers": [
+          {
+            "point": "poss-dem",
+            "rule": "dem-pron-celui"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dem-pron-celui-qui-vs-ce-qui",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "dem-pron-celui",
+      "claim": "区分替代具体人或物的 celui qui / ceux qui 与指代抽象整件事的中性 ce qui / ce que。",
+      "cue": "分清替代具体人或物的",
+      "examples": [
+        "Je préfère {c:ceux} qui arrivent tôt, mais {c:ce} qui compte le plus, c'est la ponctualité."
+      ],
+      "drills": [
+        {
+          "s": "Parmi tous ces candidats, je soutiens ceux qui proposent des solutions concrètes."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "实指 celui qui 与中性 ce qui 对立",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-05",
+        "A-10"
+      ]
+    },
+    {
+      "id": "poss-pron-article-number",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-pron-basic",
+      "claim": "主有代词前必须带定冠词，性数按被替代的所指名词定（le mien / la mienne / les miens / les miennes）。",
+      "cue": "前面必须带定冠词，性数按所指的被代替名词定",
+      "examples": [
+        "Ton vélo est neuf, {c:le mien} est vieux.",
+        "Ce ne sont pas mes clés, ce sont {c:les tiennes}."
+      ],
+      "drills": [
+        {
+          "s": "Ton sac est lourd, le mien est léger."
+        },
+        {
+          "s": "J'ai pris mes lunettes ; est-ce que tu as pris les tiennes ?"
+        },
+        {
+          "s": "Nos enfants dorment déjà, mais leurs jouent encore dans le salon."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "主有代词构成与性数配合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13",
+        "O-03"
+      ]
+    },
+    {
+      "id": "poss-pron-notre-votre-circumflex",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-pron-basic",
+      "claim": "区分不带长音符的主有形容词 notre / votre 与带长音符 ô 的主有代词 le / la nôtre、le / la vôtre。",
+      "cue": "带长音符、读闭口",
+      "examples": [
+        "Notre maison est petite, {c:la vôtre} est immense."
+      ],
+      "drills": [
+        {
+          "s": "Votre jardin est très fleuri, mais le nôtre est plus calme."
+        },
+        {
+          "s": "Merci beaucoup pour votre aide !"
+        },
+        {
+          "s": "C'est nôtre dernière chance de prendre ce train."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "notre / nôtre 与 votre / vôtre 辨析",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "poss-pron-notre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-pron-basic",
+      "claim": "主有代词漏写长音符（Votre jardin est plus grand que le notre.）是错误的，须写 le nôtre。",
+      "cue": "代词 le nôtre / le vôtre 要加长音符 ô",
+      "examples": [
+        "Notre maison est petite, {c:la vôtre} est immense."
+      ],
+      "wrong": [
+        "Votre jardin est plus grand que le notre."
+      ],
+      "drills": [
+        {
+          "s": "Nos valises sont arrivées, mais les vôtres sont encore dans l'avion."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主有代词长音符拼写",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "poss-pron-le-leur-two-roles",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "poss-pron-basic",
+      "claim": "区分带冠词、复数加 -s 的主有代词 le leur / les leurs 与动词前双宾语代词 le leur（leur 不加 s）。",
+      "cue": "须与动词前的双宾语代词 le leur",
+      "examples": [
+        "Mes collègues cherchent ce dossier : il n'est pas {c:le leur}, mais je {c:le leur} ai prêté hier."
+      ],
+      "drills": [
+        {
+          "s": "Notre jardin est petit, mais nos voisins adorent le leur."
+        },
+        {
+          "s": "Nos voisins attendaient ce dossier : je le leur ai remis dès huit heures."
+        },
+        {
+          "s": "Notre voiture est plus petite que leur voiture."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "主有代词 le leur 与双宾语代词 le leur 区分",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-16",
+        "A-09"
+      ],
+      "cross": {
+        "topic": "le-leur-double-pron-vs-possessive",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-pron-basic"
+        },
+        "peers": [
+          {
+            "point": "double-pronoms",
+            "rule": "dp-before-3-and-3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poss-pron-a-de-contract",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-pron-contract",
+      "claim": "介词 à / de 后接带 le / les 的主有代词时照常缩合（au mien、aux leurs、du sien、des nôtres），阴单 la 不缩合。",
+      "cue": "定冠词 le、les 遇到介词 à、de 照常缩合",
+      "examples": [
+        "Tu penses à tes parents ? Moi, je pense souvent {p:aux} miens.",
+        "Elle parle de ses enfants, et moi {p:des} miens.",
+        "Mon frère s'occupe de sa voiture, et moi {p:de la} mienne."
+      ],
+      "drills": [
+        {
+          "s": "Tu penses à tes examens, et moi je pense aux miens."
+        },
+        {
+          "s": "Je connais ton projet, mais elle ne parle jamais du sien."
+        },
+        {
+          "s": "Nous sommes contents de nos résultats ; ils sont fiers des leurs."
+        },
+        {
+          "s": "J'ai parlé de ma ville, et elle a parlé de la sienne."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "主有代词与 à / de 缩合",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15",
+        "A-09"
+      ]
+    },
+    {
+      "id": "poss-pron-no-contract-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-pron-contract",
+      "claim": "介词 à / de + le mien / le sien 未缩合（Tu parles de ton projet, et je parle de le mien.）是错误的。",
+      "cue": "主有代词里的 le 是定冠词，遇 de 照常缩合成 du",
+      "examples": [
+        "Elle parle de ses enfants, et moi {p:des} miens."
+      ],
+      "wrong": [
+        "Tu parles de ton projet, et je parle de le mien."
+      ],
+      "drills": [
+        {
+          "s": "Sophie a téléphoné à son médecin, et Thomas a écrit à le sien."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "主有代词缩合错误",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "poss-body-def-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-body-def",
+      "claim": "归属已由主语或代词式动词说清的身体部位用定冠词（avoir mal à la tête、lever la main、se laver les mains）。",
+      "cue": "归属已由主语、代词式动词或间接宾语代词说清时用定冠词",
+      "examples": [
+        "J'ai mal {p:à la} tête.",
+        "Si tu connais la réponse, lève {a:la} main."
+      ],
+      "drills": [
+        {
+          "s": "Je suis resté trop longtemps devant l'écran : j'ai mal aux yeux."
+        },
+        {
+          "s": "Avant de dormir, les enfants se brossent toujours les dents."
+        },
+        {
+          "s": "Lave-toi les mains avant de passer à table !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "身体部位定冠词替代主有词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-20"
+      ],
+      "cross": {
+        "topic": "pronominal-body-part-article",
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-body-def"
+        },
+        "peers": [
+          {
+            "point": "articles-nuances",
+            "rule": "art-body-and-price"
+          },
+          {
+            "point": "poss-dem",
+            "rule": "poss-body-def"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poss-body-mal-a-ma-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "poss-body-def",
+      "claim": "归属明确的身体部位直译误用主有形容词（J'ai mal à ma tête.）是错误的，须用定冠词。",
+      "cue": "身体部位的归属已经由主语 je 说清楚，法语用定冠词",
+      "examples": [
+        "J'ai mal {p:à la} tête."
+      ],
+      "wrong": [
+        "J'ai mal à ma tête."
+      ],
+      "drills": [
+        {
+          "s": "Si tu as une question, lève ta main."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "身体部位误用主有词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "poss-body-coi-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-body-def",
+      "claim": "借助间接宾语代词标明身体归属时（Il lui tient la main），身体部位同样用定冠词；身体部位作主语但句中有 me / lui 等间接代词标明归属时（La tête me tourne），也可用定冠词。",
+      "cue": "句中有 me / lui 等间接代词标明归属，也可用定冠词",
+      "examples": [
+        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
+        "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà."
+      ],
+      "drills": [
+        {
+          "s": "Le petit garçon a peur de traverser : sa mère lui tient la main."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "与格间宾代词配身体部位定冠词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "poss-body-avoir-eyes-classif",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "poss-body-def",
+      "claim": "avoir 描述外貌或状态时常规用定冠词（avoir les yeux bleus，不定冠词 des yeux verts 也可见）；带左右等分类性修饰（la main droite）时仍用定冠词；单处未特指受伤亦可用不定冠词（avoir un doigt cassé）。",
+      "cue": "用 avoir 描述外貌与状态时常规用定冠词",
+      "examples": [
+        "Il {c:lui} tient {a:la} main droite et elle a {a:les} yeux bleus.",
+        "En tombant à vélo, Paul a {a:un} doigt cassé."
+      ],
+      "drills": [
+        {
+          "s": "Sur le passeport, on note qu'elle a les yeux verts et les cheveux bouclés."
+        },
+        {
+          "s": "Pour prêter serment devant le juge, le témoin lève sa main droite."
+        },
+        {
+          "s": "En tombant sur le verglas, le cycliste s'est blessé et il a un doigt cassé."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "avoir 外貌构式与分类修饰用定冠词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22",
+        "A-07",
+        "O-08"
+      ]
+    },
+    {
+      "id": "poss-body-desc-or-subj",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "poss-body-def",
+      "claim": "身体部位作句子主语且句中无间接代词标明归属时（Ses mains tremblent）、脱离归属标记特指强调，或非 avoir 外貌构式且带描绘性修饰时（Il montre sa main blessée），用主有形容词更自然；句中有 me / lui 等间接代词标明归属时也可用定冠词。",
+      "cue": "身体部位作句子主语且句中无间接代词标明归属时",
+      "examples": [
+        "Il montre {a:sa} main blessée au médecin.",
+        "Avant son discours, Claire respire lentement : {a:ses} mains tremblent un peu ; moi, {a:la} tête me tourne déjà."
+      ],
+      "drills": [
+        {
+          "s": "Avant de monter sur scène, la violoniste respire lentement : ses mains tremblent encore un peu."
+        },
+        {
+          "s": "En entrant aux urgences, le menuisier montre sa main blessée au médecin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "身体部位使用主有形容词的条件",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23",
+        "A-06"
+      ]
+    },
+    {
+      "id": "poss-body-posture-def",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "poss-body-def",
+      "claim": "独立姿态状语短语（les mains dans les poches、la tête haute）中用定冠词更自然。",
+      "cue": "独立姿态状语短语中，用定冠词比主有形容词更自然",
+      "examples": [
+        "Il marche {a:les} mains dans les poches, {a:la} tête haute."
+      ],
+      "drills": [
+        {
+          "s": "Malgré le froid, le promeneur avance tranquillement, les mains dans les poches."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "身体姿态绝对短语用定冠词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-09"
+      ]
+    },
+    {
+      "id": "poss-on-chacun-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "poss-on-chacun",
+      "claim": "泛指 on 或作主语的 chacun 对应 son / sa / ses；口语中指具体「我们」的 on（= nous）对应 notre / nos。",
+      "cue": "on 泛指「人们、大家」时",
+      "examples": [
+        "On doit respecter {a:ses} voisins.",
+        "Ce matin, on a pris {a:notre} voiture.",
+        "Chacun a {a:son} avis."
+      ],
+      "drills": [
+        {
+          "s": "Quand on est étudiant, on appelle souvent sa famille."
+        },
+        {
+          "s": "Nous sommes prêts : on a déjà préparé nos bagages."
+        },
+        {
+          "s": "Lors du vote en assemblée, chacun exprime librement son opinion personnelle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Accord du déterminant possessif avec chacun",
+          "topic": "on 与 chacun 对应的主有形容词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "chacun-possessive-agreement",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-on-chacun"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-chaque-chacun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dem-ci-la-space-contrast",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "dem-ci-la-contrast",
+      "claim": "需要近远对比或口语加强指示时，更自然地在名词后加 -ci / -là（ce pull-ci / ce pull-là、cette actrice-là）。",
+      "cue": "需要对比远近或口语强调时，更自然地在名词后",
+      "examples": [
+        "Tu préfères ce pull-ci ou ce pull-là ?",
+        "Cette actrice-là, je l'ai déjà vue au théâtre."
+      ],
+      "drills": [
+        {
+          "s": "Asseyons-nous à cette table-là, près de la fenêtre."
+        },
+        {
+          "s": "Les deux vestes sont à ta taille : tu préfères cette veste-ci ou celle-là ?"
+        },
+        {
+          "s": "À l'oral, pour insister sur une personne précise : « Cette actrice-là, je ne l'oublierai jamais ! »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "-ci / -là 远近对比与加强指示",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-26"
+      ]
+    },
+    {
+      "id": "dem-time-now-vs-past-future",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-time-ci-la",
+      "claim": "ce matin / cette semaine / ce mois-ci 指当前时段；叙述带明确时间锚的过去或将来特定时段用 ce jour-là / cette année-là。",
+      "cue": "叙述过去或将来的特定时段",
+      "examples": [
+        "Je suis libre {a:ce} soir, et {a:ces} jours-ci il fait très doux.",
+        "Il est arrivé le 3 mai ; {a:ce} jour-là, il pleuvait."
+      ],
+      "drills": [
+        {
+          "s": "Nous nous sommes rencontrés le 12 avril 2019 : ce jour-là, il neigeait encore."
+        },
+        {
+          "s": "Je suis épuisé aujourd'hui : je me suis réveillé à cinq heures ce matin."
+        },
+        {
+          "s": "Nous partons en vacances la première semaine d'août : cette semaine-là, la boutique sera donc fermée."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "时间表达中的 -ci 与 -là",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "dem-time-en-ce-moment",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "dem-time-ci-la",
+      "claim": "区分指眼下「目前」的 en ce moment 与指过去或将来「那时」的 à ce moment-là。",
+      "cue": "区分指眼下「目前」的",
+      "examples": [
+        "{p:En} {a:ce} moment je travaille à Lyon, mais {p:à} {a:ce} moment-là j'étudiais encore."
+      ],
+      "drills": [
+        {
+          "s": "Je vis à Bordeaux maintenant, donc en ce moment je cherche un appartement près du tramway."
+        },
+        {
+          "s": "En 2018, j'habitais encore à Lyon : à ce moment-là, je préparais mon mémoire de master."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "en ce moment 与 à ce moment-là 对立",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "dem-time-ces-jours-ci",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "dem-time-ci-la",
+      "claim": "指延续到当下的近期时段，更自然地用 ces jours-ci / ces temps-ci。",
+      "cue": "指延续到当下的近期更自然地用 ces jours-ci",
+      "examples": [
+        "Je suis libre {a:ce} soir, et {a:ces} jours-ci il fait très doux."
+      ],
+      "drills": [
+        {
+          "s": "Depuis lundi il pleut sans arrêt : ces jours-ci, tout le monde sort avec un parapluie."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "ces jours-ci 近期时段表达",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-07"
+      ]
+    },
+    {
+      "id": "dem-time-anaphoric-omit-la",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "dem-time-ci-la",
+      "claim": "回指前文已明确点出的时间点时，加 -là（ce jour-là）更稳妥清晰，但省略 -là（ce jour）也可成立，不当错项。",
+      "cue": "清晰回指前文时间点时，省略 -là",
+      "examples": [
+        "Le 14 juillet, le village organise un bal ; {a:ce} jour, les rues restent piétonnes."
+      ],
+      "drills": [
+        {
+          "s": "Le 14 juillet, le village organise un grand feu d'artifice ; ce jour, la place reste réservée aux piétons."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "时间回指中 -là 的可选性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-13"
+      ]
+    },
+    {
+      "id": "dem-neutral-ceci-cela-ca-use",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dem-neutral-ceci-cela-ca",
+      "claim": "中性指示代词 ceci 引出下文，cela 回指上文，ça 为口语中性指代。",
+      "cue": "ceci 引出下文",
+      "examples": [
+        "Retenez bien {c:ceci} : on ne touche à rien.",
+        "Il est parti sans dire au revoir ; {c:cela} m'a surpris."
+      ],
+      "drills": [
+        {
+          "s": "Avant de commencer l'examen, retenez bien ceci : les téléphones doivent rester éteints."
+        },
+        {
+          "s": "Le projet a pris deux mois de retard, et cela a surpris toute la direction."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "Bescherelle La Grammaire pour tous",
+          "topic": "中性指示代词 ceci / cela / ça",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "dem-neutral-ce-vs-ca-subject",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "dem-neutral-ceci-cela-ca",
+      "claim": "作主语时 ce 主要配系动词 être 或关系代词，其他实义动词主语须用 ça / cela。",
+      "cue": "主要搭配系动词 être",
+      "examples": [
+        "{c:Ça} me plaît beaucoup, et {c:cela} dépend du temps."
+      ],
+      "drills": [
+        {
+          "s": "Tu as essayé de redémarrer ? Ce marche presque à chaque fois !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "中性主语 ce 与 ça / cela 的句法分布",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-37"
+      ]
+    },
+    {
+      "id": "dem-neutral-ce-ca-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "dem-neutral-ceci-cela-ca",
+      "claim": "正式书面语推荐用 cela，日常口语更自然用 ça，两者仅语体差异、语法均合法。",
+      "cue": "正式书面语推荐用 cela，ça 是 cela 的口语形式、日常更自然",
+      "examples": [
+        "Il est parti sans dire au revoir ; {c:cela} m'a surpris.",
+        "{c:Ça} me plaît beaucoup, et {c:cela} dépend du temps."
+      ],
+      "drills": [
+        {
+          "s": "Tu as encore mal au dos ? À l'oral, on dit simplement : « Ça dépend des jours. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "cela 与 ça 的语体差异",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-15"
+      ]
+    },
+    {
+      "id": "dem-neutral-cela-dit",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "dem-neutral-ceci-cela-ca",
+      "claim": "议论转折衔接中，书面推荐用 cela dit（话虽如此）。",
+      "cue": "书面推荐用 {c:cela} dit",
+      "examples": [
+        "Le plan est ambitieux ; {c:cela} dit, le budget reste limité."
+      ],
+      "drills": [
+        {
+          "s": "Cette réforme réduit les coûts ; cela dit, elle demande plusieurs mois de formation."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "转折短语 cela dit",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "dem-neutral-ca-idioms-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "dem-neutral-ceci-cela-ca",
+      "claim": "高频口语固定搭配 comme ça 与 ça y est，读到能认。",
+      "cue": "高频口语固定搭配",
+      "examples": [
+        "{c:Ça} y est, j'ai fini ! On peut laisser la table comme {c:ça}."
+      ],
+      "drills": [
+        {
+          "s": "Dans l'échange « Ça y est, j'ai trouvé mes clés ! », l'expression « Ça y est » signifie c'est fait."
+        },
+        {
+          "s": "Dans l'échange « Tu veux changer la place du canapé ? — Non, laisse-le comme ça », l'expression « comme ça » signifie de cette manière, tel quel."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "口语短语 ça y est 与 comme ça",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-10"
+      ]
+    },
+    {
+      "id": "poss-dem-h-aspire-numeral-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "poss-dem-h-aspire",
+      "claim": "嘘音 h 开头词（honte、héros）与数词 onze / onzième / huit 阻断连诵换形（ma honte、ce héros、ce onze novembre、sa onzième année），读到能认。",
+      "cue": "阻断连诵和换形，读到能认",
+      "examples": [
+        "Il cache {a:sa} honte.",
+        "{a:Ce} héros est très célèbre.",
+        "{a:Ce} onze novembre marque {a:sa} onzième année au lycée."
+      ],
+      "drills": [
+        {
+          "s": "Elle ne cache pas sa honte."
+        },
+        {
+          "s": "Dans ce récit d'aventure, ce héros traverse la mer sans jamais renoncer."
+        },
+        {
+          "s": "Pour la commémoration de ce onze novembre, la chorale fête sa onzième année d'existence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "嘘音 h 与数词 onze / huit 阻断换形",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-04",
+        "A-03"
+      ]
+    },
+    {
+      "id": "poss-cest-a-moi-vs-le-mien",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "poss-emphatic-a-moi",
+      "claim": "回答「属于谁」更自然用 C'est à moi，从同类物品中区分「哪一个是我的」更自然用 C'est le mien。",
+      "cue": "回答「这是谁的」更自然用 être à",
+      "examples": [
+        "Ce sac n'est pas {p:à} {c:moi}, il est {p:à} {c:elle}.",
+        "Entre ces deux carnets, celui-ci est {c:le mien}."
+      ],
+      "drills": [
+        {
+          "s": "Deux valises noires se ressemblent sur le tapis : celle avec l'étiquette verte, c'est la mienne."
+        },
+        {
+          "s": "Quelqu'un a oublié ce parapluie rouge : il n'est pas à toi, il est à moi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "être à 与主有代词表归属之别",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-18"
+      ],
+      "cross": {
+        "topic": "etre-a-possession",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-etre-a"
+        },
+        "peers": [
+          {
+            "point": "poss-dem",
+            "rule": "poss-emphatic-a-moi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poss-un-ami-a-moi-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "poss-emphatic-a-moi",
+      "claim": "口语构式 un ami à moi（意思接近 un de mes amis），读到能认。",
+      "cue": "口语中表示「我的一个朋友 / 她的一个想法」",
+      "examples": [
+        "C'est un ami {p:à} {c:moi} qui m'a aidé."
+      ],
+      "drills": [
+        {
+          "s": "À l'oral, dans « C'est un collègue à moi qui m'a recommandé ce restaurant », « un collègue à moi » équivaut à un de mes collègues."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "un ami à moi 口语归属结构",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "dem-celui-ci-la-former-latter-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "dem-celui-ci-la-literary",
+      "claim": "书面语前后项指代中 celui-ci 与 ce dernier 指后者、celui-là 指前者，读到能认。",
+      "cue": "指后提到的「后者」",
+      "examples": [
+        "Paul et Marc sont venus ; {c:celui-là} est parti tôt, tandis que {c:celui-ci} est resté. En fin de séance, {c:ce dernier} a tout expliqué.",
+        "J'ai lu le roman et vu le film : {c:celui-ci} m'a déçu, {c:celui-là} m'a ému."
+      ],
+      "drills": [
+        {
+          "s": "Dans « J'ai comparé le train et l'avion : celui-ci est plus rapide, mais celui-là pollue moins », « celui-ci » désigne l'avion."
+        },
+        {
+          "s": "Dans « Claire a appelé son frère et sa sœur ; cette dernière arrivera ce soir », « cette dernière » désigne sa sœur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "celui-ci / celui-là 与 ce dernier 前后项指代",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33",
+        "F-34",
+        "A-14"
+      ]
+    },
+    {
+      "id": "dem-celui-participle-prep-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "dem-celui-ci-la-literary",
+      "claim": "书面与报刊中 celui / celle 后直接接分词、形容词或非 de 介词短语，读到能认，不作错项。",
+      "cue": "后可直接接分词、形容词或非 de 介词短语",
+      "examples": [
+        "Parmi ces lettres, {c:celle} écrite en 1920 et {c:celle} sans signature intriguent les chercheurs ; parmi les invités, {c:ceux} présents dans la salle applaudissent."
+      ],
+      "drills": [
+        {
+          "s": "Dans un article de presse : « Parmi ces archives, celle publiée en 1936 a été numérisée en priorité. »"
+        },
+        {
+          "s": "Dans un communiqué officiel : « Parmi les candidats, ceux présents en salle et celui sans dossier ont signé », ces tournures sans « qui » sont admises dans la presse et les textes soutenus."
+        }
+      ],
+      "refs": [
+        {
+          "source": "other",
+          "title": "Larousse — Celui suivi d'un participe ou d'un adjectif",
+          "topic": "celui + 分词 / 形容词书面用法",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30",
+        "A-11"
+      ]
+    },
+    {
+      "id": "dem-literary-ce-fixed-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "dem-celui-ci-la-literary",
+      "claim": "固定书面与公文指示短语 sur ce、ce faisant、ledit / ladite，读到能认。",
+      "cue": "固定书面或公文短语",
+      "examples": [
+        "Sur {c:ce}, le maire a signé ledit contrat ainsi que ladite convention ; {c:ce} faisant, il a clos le débat."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Sur ce, la présidente a levé la séance ; ce faisant, elle a clos le débat », « ce faisant » signifie en faisant cela."
+        },
+        {
+          "s": "Dans un acte notarié : « Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause », les termes « ledit / ladite » signifient mentionné(e) précédemment."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "sur ce、ce faisant、ledit 公文短语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-39"
+      ]
+    },
+    {
+      "id": "poss-appositive-chacun-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "poss-literary-idioms",
+      "claim": "chacun 作复数主语同位语时（Ils ont chacun son / leur avis），后接 son 或 leur 均合法，读到能认。",
+      "cue": "chacun 作复数主语同位语时",
+      "examples": [
+        "Les candidats ont chacun présenté {a:son} projet devant le jury.",
+        "Les membres du jury ont chacun rédigé {a:leur} rapport séparé."
+      ],
+      "drills": [
+        {
+          "s": "Dans un compte rendu : « Les membres du jury ont chacun rédigé leur rapport séparé. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique — Accord du déterminant possessif avec chacun",
+          "topic": "同位语 chacun 后 son 与 leur 并存",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "poss-inanimate-en-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "poss-literary-idioms",
+      "claim": "书面语表达无生命事物领属时用 en 配定冠词替代 son / sa（j'en admire les ponts），读到能认。",
+      "cue": "书面语表达无生命事物的领属时",
+      "examples": [
+        "Cette région est superbe : j'{c:en} apprécie les paysages et la cuisine."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Cette ville ancienne me fascine : j'en admire les ponts », le pronom « en » remplace de cette ville."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "无生命领属用 en + 定冠词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-12",
+        "A-08"
+      ]
+    },
+    {
+      "id": "poss-les-miens-idioms-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "poss-literary-idioms",
+      "claim": "主有代词习惯表达 les miens（亲友家人）与 y mettre du sien（尽一份力），读到能认。",
+      "cue": "主有代词习惯表达",
+      "examples": [
+        "Pour réussir ce projet avec {c:les miens}, chacun y met {p:du} {c:sien}."
+      ],
+      "drills": [
+        {
+          "s": "Dans « Pour que l'association avance, chacun doit y mettre du sien », « y mettre du sien » signifie faire un effort personnel."
+        },
+        {
+          "s": "Dans « Après trois ans à l'étranger, je suis heureux de retrouver les miens pour les fêtes », l'expression « les miens » désigne ma famille et mes proches."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "les miens 与 y mettre du sien 习语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "poss-mon-general-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "poss-literary-idioms",
+      "claim": "军衔或传统称呼中保留 mon（mon général、mon colonel），读到能认。",
+      "cue": "军衔或传统称呼中保留 mon",
+      "examples": [
+        "Dans ce film historique, le soldat salue en disant : « Bien reçu, {a:mon} général ! »"
+      ],
+      "drills": [
+        {
+          "s": "Dans « Bien reçu, mon général ! », le mot « mon » devant le grade exprime une formule de respect militaire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Dictionnaire de l'Académie française — Mon",
+          "topic": "军衔称呼 mon général",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "身体部位限定词的三分边界与 articles-nuances / pronominaux 口径对齐",
+      "positions": {
+        "fable": "初稿沿用旧讲义将身体部位简单二分「无修饰用定冠词，带描绘性形容词用主有」。",
+        "astra": "指出与 articles-nuances:sduji1（avoir les yeux bleus 用定冠词）冲突，应区分分类性修饰（左右）、avoir 外貌状态与单处受伤不定冠词。",
+        "opus": "赞同 Astra，主张补充姿态状语（les mains dans les poches）并将 poss-body-def 并入既有 topic pronominal-body-part-article。"
+      },
+      "ruling": "采纳 Astra 与 Opus：改写 poss-body-def 为三分边界（分类修饰 / avoir 外貌状态用定冠词；姿态状语用定冠词；作主语、特指或其他描绘修饰用主有更自然），并扩端 pronominal-body-part-article 同步三方。",
+      "reason": "彻底消除 poss-dem 与 articles-nuances 的讲义冲突，与现代法语真实用法一致。",
+      "items": [
+        "poss-body-def-basic",
+        "poss-body-avoir-eyes-classif",
+        "poss-body-desc-or-subj",
+        "poss-body-posture-def"
+      ],
+      "candidates": [
+        "F-20",
+        "F-22",
+        "F-23",
+        "A-06",
+        "A-07",
+        "O-08",
+        "O-09"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "紧邻词读音换形与嘘音 h / 数词阻断的分层裁决",
+      "positions": {
+        "fable": "将元音换形与嘘音 h、数词阻断并列讨论，未明确数词搭配边界。",
+        "astra": "主张将「看紧邻词读音」定 must 放 core，嘘音 h 词表与 onze / huit 数词阻断定 recognize 放 detail，并警示不得把单数主有词直接配复数基数词。",
+        "opus": "赞同 Astra，补充 ce / cet 同样看紧跟词（cet autre livre）。"
+      },
+      "ruling": "采纳 Astra 与 Opus：紧邻词规则在 core（must），嘘音 h 与 onze / onzième 阻断在 detail（recognize），例句采用 ce onze novembre 与 sa onzième année。",
+      "reason": "确保高频规则进入默认层，同时避免单数主有词配复数基数词的语法错例。",
+      "items": [
+        "poss-adj-vowel-mon-next-word",
+        "dem-adj-four-forms",
+        "poss-dem-h-aspire-numeral-rec"
+      ],
+      "candidates": [
+        "F-03",
+        "F-04",
+        "A-02",
+        "A-03",
+        "O-04"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "celui 补足构式的表述边界与 celui + 分词的识读处理",
+      "positions": {
+        "fable": "旧讲义写「celui 不能单独使用，后面只能接 de / 关系从句 / -ci / -là」。",
+        "astra": "指出报刊与书面语广泛存在 celui + 过去分词 / 形容词 / 非 de 介词短语（celle publiée en 1936、ceux présents），不得当作错项。",
+        "opus": "赞同 Astra，建议 core 规则只概括常见构式，扩展用法放 detail 定 recognize 并登记进 choice-guards.json。"
+      },
+      "ruling": "采纳 Astra 与 Opus：core 改写为「常见构式不作裸代词单用」，celui + 分词 / 形容词 / 非 de 介词归入 dem-celui-ci-la-literary（recognize），并在 choice-guards.json 守护。",
+      "reason": "避免把当代报刊常见合法构式误判为错误，保持初阶实用性与高阶准确性的平衡。",
+      "items": [
+        "dem-pron-celui-complements",
+        "dem-celui-participle-prep-rec"
+      ],
+      "candidates": [
+        "F-29",
+        "F-30",
+        "A-11"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "时间指示 -là 的时间锚要求与回指省 -là 的合法性",
+      "positions": {
+        "fable": "旧题 1cb2rar 与 16j8emj 把不带 -là 的 ce jour / cette semaine 设为错项。",
+        "astra": "指出前文已点明日期或周次时，回指省略 -là（ce jour）在法语中同样合法，不应作干扰项；题目须有清晰时间锚。",
+        "opus": "赞同 Astra，要求替换两道旧题中无 -là 的干扰项并新增 preferred 条目说明回指省 -là。"
+      },
+      "ruling": "采纳 Astra 与 Opus：替换 poss-dem:1cb2rar 与 poss-dem:16j8emj 的无 -là 错项，增设 dem-time-anaphoric-omit-la（preferred）并配原句正确题。",
+      "reason": "杜绝把合法的回指指示词当作错项判罚，使时间指示题具备唯一排除依据。",
+      "items": [
+        "dem-time-now-vs-past-future",
+        "dem-time-anaphoric-omit-la"
+      ],
+      "candidates": [
+        "F-27",
+        "A-13"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "分配义 leur / leurs 与同位 chacun 后 son / leur 的双轨合法性",
+      "positions": {
+        "fable": "初稿按单一被拥有物单复数讲授 leur / leurs 与 chacun 配 son。",
+        "astra": "指出多人各有一物（leur manteau / leurs passeports）以及复数主语同位语 chacun 后（son / leur）均存在合法单复两套写法，须避免硬性判罚。",
+        "opus": "赞同 Astra，并要求将两类合法变体登记进 choice-guards.json。"
+      },
+      "ruling": "采纳 Astra 与 Opus：分配义 leur / leurs 定 preferred，同位 chacun 后 son / leur 放 detail（poss-literary-idioms）定 recognize，均纳入 choice-guards.json。",
+      "reason": "避免在存在合法双轨写法的语境下误判正确回答。",
+      "items": [
+        "poss-adj-leur-distributive",
+        "poss-appositive-chacun-rec"
+      ],
+      "candidates": [
+        "F-07",
+        "F-11",
+        "A-04",
+        "A-05"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "poss-dem:1v8qoh1 等既有证据冻结项的样本化清零",
+      "positions": {
+        "fable": "沿用 frozen.json 对 1y057x、s0teqb、1v8qoh1 三条多答案题的存量冻结。",
+        "astra": "主张逐条核实三道题的多重可接受答案（省略逗号与 cette semaine-ci），补录独立正反例样本至 samples.json 并清除 frozen.json 条目。",
+        "opus": "赞同 Astra，使本批在 frozen.json 存量清零。"
+      },
+      "ruling": "三方一致：将 poss-dem:1y057x、poss-dem:s0teqb、poss-dem:1v8qoh1 登记进 samples.json，清除三项冻结存量。",
+      "reason": "落实 PR #67 数据门禁「frozen.json 只减不增、本批存量清零」要求。",
+      "items": [
+        "dem-pron-celui-complements",
+        "poss-pron-a-de-contract",
+        "dem-time-now-vs-past-future"
+      ],
+      "candidates": [
+        "F-15",
+        "F-27",
+        "F-29"
+      ]
+    }
+  ]
+}

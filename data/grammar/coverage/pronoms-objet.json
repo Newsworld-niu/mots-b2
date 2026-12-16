@@ -1067,7 +1067,20 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "限制、强调与并列阻断弱式宾语代词前置", "status": "unchecked" }
       ],
-      "from": ["O-05"]
+      "from": ["O-05"],
+      "cross": {
+        "topic": "ne-que-coord-tonic-blocker",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-special-constructions"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-comparative"
+          }
+        ]
+      }
     },
     {
       "id": "two-infinitives-governing-verb",

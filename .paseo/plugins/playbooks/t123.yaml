@@ -1,5 +1,5 @@
 title: 软件开发三层流水线 (T1 三方确认 / T2 四线分流 / T3)
-description: Tier 1 三方确认定案（Fable High 草拟 → Astra Persistent（后端可行性）∥ Opus 5.5 High（前端与交互）并行独立评估 → Fable 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.5 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）→ 由 Opus 5.5 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。三条线各自自动返工合计最多 4 轮，其中 Fable 升级最多 2 轮；complex 线由 Fable 返工最多 3 轮，再打回打开 loop-limit 人工闸门。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，由收尾者追加到 docs/deferred.md。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责出方案、complex 编码返工和升级条目，后备是 Opus 5.5 XHigh。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
+description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.5 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.5 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）→ 由 Opus 5.5 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.5 XHigh。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
 
 inputs:
   request:
@@ -18,6 +18,12 @@ inputs:
 # 只有本次 lane 一行有值，其余步骤渲染为 (none)。两种末轮返工可能同时有值，都要读。
 # 「本轮未改动：」表示空跑。完整清单取 git diff --name-only $(git merge-base HEAD origin/main)。
 outputs:
+  t1_decision:
+    type: string
+    value: |-
+      【三方等级】Astra={{ steps.t1_draft.outputs.draft_divergence }}，Neon={{ steps.t1_critique_neon.outputs.neon_divergence }}，Opus={{ steps.t1_critique_opus.outputs.opus_divergence }}
+      【T1 裁决原文】{{ steps.t1_arbitration.outputs.ruling }}
+      【采纳记录】{{ steps.t1_finalize_plan.outputs.adoption }}
   review_gate:
     type: string
     value: "{{ steps.t2_review_gate.outputs.gate_status }}"
@@ -33,23 +39,23 @@ outputs:
   summary:
     type: string
     value: |-
-      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.summary }}
-      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.summary }}
-      routine｜首次实现：{{ steps.t2_impl_routine.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.summary }}
+      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.summary }}｜升级撤回：{{ steps.t2_fix_frontend_fable_withdraw.outputs.summary }}
+      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.summary }}｜升级撤回：{{ steps.t2_fix_backend_fable_withdraw.outputs.summary }}
+      routine｜首次实现：{{ steps.t2_impl_routine.outputs.summary }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.summary }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.summary }}｜升级撤回：{{ steps.t2_fix_routine_fable_withdraw.outputs.summary }}
       complex｜首次实现：{{ steps.t2_impl_complex.outputs.summary }}｜末轮返工（Fable）：{{ steps.t2_fix_complex.outputs.summary }}
   changed_files:
     type: string
     value: |-
-      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.changed_files }}
-      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.changed_files }}
-      routine｜首次实现：{{ steps.t2_impl_routine.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.changed_files }}
+      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.changed_files }}｜升级撤回：{{ steps.t2_fix_frontend_fable_withdraw.outputs.changed_files }}
+      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.changed_files }}｜升级撤回：{{ steps.t2_fix_backend_fable_withdraw.outputs.changed_files }}
+      routine｜首次实现：{{ steps.t2_impl_routine.outputs.changed_files }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.changed_files }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.changed_files }}｜升级撤回：{{ steps.t2_fix_routine_fable_withdraw.outputs.changed_files }}
       complex｜首次实现：{{ steps.t2_impl_complex.outputs.changed_files }}｜末轮返工（Fable）：{{ steps.t2_fix_complex.outputs.changed_files }}
   test_report:
     type: string
     value: |-
-      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.test_report }}
-      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.test_report }}
-      routine｜首次实现：{{ steps.t2_impl_routine.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.test_report }}
+      frontend_hard｜首次实现：{{ steps.t2_impl_frontend.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_frontend.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_frontend_fable.outputs.test_report }}｜升级撤回：{{ steps.t2_fix_frontend_fable_withdraw.outputs.test_report }}
+      backend_hard｜首次实现：{{ steps.t2_impl_backend.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_backend.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_backend_fable.outputs.test_report }}｜升级撤回：{{ steps.t2_fix_backend_fable_withdraw.outputs.test_report }}
+      routine｜首次实现：{{ steps.t2_impl_routine.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.test_report }}｜升级撤回：{{ steps.t2_fix_routine_fable_withdraw.outputs.test_report }}
       complex｜首次实现：{{ steps.t2_impl_complex.outputs.test_report }}｜末轮返工（Fable）：{{ steps.t2_fix_complex.outputs.test_report }}
 
   deferred_issues:
@@ -70,9 +76,9 @@ outputs:
 steps:
   # ------------------------------------------------------------------ Tier 1
   - id: t1_draft
-    title: Tier 1a · Fable 草拟方案
+    title: Tier 1a · Astra Persistent 草拟方案
     role:
-      name: planner_fable
+      name: planner_codex
       prompt: |
         【任务目标】
         {{ inputs.request }}
@@ -88,17 +94,21 @@ steps:
         - 复现方式：能稳定触发问题的命令或步骤（新功能类需求写「不适用」，并说明需求真正要解决的问题是什么）；
         - 同一根因在仓库里还影响哪些位置。
         方案必须针对根因。若只能治标（根因在外部依赖、根治风险过大等），在方案中明确写「治标」及原因，并写出真正的根治方案。改动范围由根因决定：不做无关重构，但不能为了缩小 diff 而省略根因需要的改动。
-        若下方有「Feedback to address」，说明上一轮被退回重规划：以其中的证据为起点重新做根因分析，不要沿用已被推翻的结论。
+        若下方有「Feedback to address」，说明上一轮被退回重规划：以其中的证据为起点重新做根因分析，将退回理由、被推翻的结论及证据写进 draft_root_cause，勿沿用旧结论。
+        major 仅限认定的根因与初稿根本不同、必须更换核心技术路线才能保证正确或达成目标（无论是否改变对外接口）、或架构级疑难决策（至少两条实质不同的路线，选错代价高，仓库证据不足以定论）。改动量大、任务难或归 complex 线本身不构成 major。报 major 须写清争议点、双方证据、可选路线及各自后果。
+        草拟时针对初稿中尚需裁定的问题分级，重大争议写进 draft_plan，其余报 none。遵守下列禁止捷径要求。
+        禁止捷径：不得吞掉异常；不得为了让测试通过而修改、删除、跳过测试或放宽断言；不得针对特定输入写死结果；不得使用 `@ts-ignore` / `as any` / `# type: ignore` / 关闭 lint；不得用 sleep / retry 掩盖竞态；不得加判空掩盖本不该出现的空值；确需使用时须在汇报中逐条说明理由。
     inputs: [request, constraints]
     outputs:
       draft_plan: { type: string, description: 初版技术方案与验证计划 }
       draft_root_cause: { type: string, description: 根因分析：因果链与证据、复现方式、同一根因的其他影响位置 }
+      draft_divergence: { type: enum, values: [none, major], description: 初稿中是否有重大争议或架构级疑难决策 }
 
-  - id: t1_critique_codex
-    title: Tier 1b · Astra 独立评估（后端可行性）
+  - id: t1_critique_neon
+    title: Tier 1b · Neon XHigh 独立评估（技术可行性）
     needs: [t1_draft]
     role:
-      name: planner_codex
+      name: planner_neon
       prompt: |
         【任务目标】
         {{ inputs.request }}
@@ -106,20 +116,28 @@ steps:
         【补充约束】
         {{ inputs.constraints }}
 
-        【Fable 初版方案】
+        【Astra 初版方案】
         {{ inputs.draft_plan }}
 
-        【Fable 根因分析】
+        【Astra 根因分析】
         {{ inputs.draft_root_cause }}
 
         请对照仓库真实代码独立评估（严禁改文件）：
-        1. 先独立核验根因：沿因果链逐环找证据，判断 Fable 找到的是根因，还是中间环节或症状；不同意时给出你认定的根因和证据；
+        1. 先独立核验根因：沿因果链逐环找证据，判断 Astra 找到的是根因，还是中间环节或症状；不同意时给出你认定的根因和证据；
         2. 判断方案是治本还是治标；治标而没有说明理由的，明确指出并给出根治方案；
         3. 重点评估后端可行性：服务端逻辑是否正确完整；数据与契约（API 形状、类型、存储格式与迁移、向后兼容）；并发、异步与竞态；性能与资源消耗。指出遗漏边界、契约兼容问题或更简洁的替代设计。「更简洁」不能以放弃根治为代价。
-        4. 只列出涉及对外接口、数据格式或不能碰之处但尚未确定的决定，给出建议取值。
+        4. 同时逐项检查脚本、配置、流程和内容规则是否可执行，给出验证依据。
+        5. 只列出涉及对外接口、数据格式或不能碰之处但尚未确定的决定，给出建议取值。
     inputs: [request, constraints, draft_plan, draft_root_cause]
     outputs:
-      critique_codex: { type: string, description: Astra 独立评估意见（侧重后端可行性）与替代建议 }
+      critique_neon: { type: string, description: Neon 技术可行性评估、依据与替代建议 }
+      neon_divergence: &review_scale
+        type: enum
+        values: [none, minor, major]
+        description: >-
+          major 仅限认定的根因与初稿根本不同、必须更换核心技术路线才能保证正确或达成目标（无论是否改变对外接口）、或架构级疑难决策（至少两条实质不同的路线，选错代价高，仓库证据不足以定论）。改动量大、任务难或归 complex 线本身不构成 major。报 major 须写清争议点、双方证据、可选路线及各自后果。
+          有具体反证指向不同根因或路线时报 major。只有怀疑而无证据时报 minor 并注明待核实点。
+          遗漏边界、补测试、措辞、命名、可直接采纳的局部纠错、同一路线内的取舍报 minor。无异议报 none。将依据写入评估意见。
 
   - id: t1_critique_opus
     title: Tier 1b · Opus 5.5 独立评估（前端与交互）
@@ -133,26 +151,33 @@ steps:
         【补充约束】
         {{ inputs.constraints }}
 
-        【Fable 初版方案】
+        【Astra 初版方案】
         {{ inputs.draft_plan }}
 
-        【Fable 根因分析】
+        【Astra 根因分析】
         {{ inputs.draft_root_cause }}
 
         请对照仓库真实代码独立评估（严禁改文件）：
-        1. 先独立核验根因：沿因果链逐环找证据，判断 Fable 找到的是根因，还是中间环节或症状；不同意时给出你认定的根因和证据；
+        1. 先独立核验根因：沿因果链逐环找证据，判断 Astra 找到的是根因，还是中间环节或症状；不同意时给出你认定的根因和证据；
         2. 判断方案是治本还是治标；治标而没有说明理由的，明确指出并给出根治方案；
         3. 重点评估前端与交互：组件架构与职责划分、状态管理与数据流、交互细节（加载/空/错误态、键盘与触屏操作、过渡与动效）、视觉与体验是否贴近用户直觉并与现有界面一致、响应式布局与可访问性；
         4. 评估既有代码惯例与耦合面、隐蔽破坏半径及测试覆盖方案（测试要能在修复前失败、修复后通过）。
+        不涉及界面也必须执行，写明「未涉及界面」，照常完成第 1、2、4 项并逐项附证据，不得只回「不适用」。
     inputs: [request, constraints, draft_plan, draft_root_cause]
     outputs:
       critique_opus: { type: string, description: Opus 5.5 独立评估意见（侧重前端与交互）与落地建议 }
+      opus_divergence: *review_scale
+
+  - id: t1_arbitration
+    title: Tier 1c · 引擎路由与重大分歧裁决
+    needs: [t1_critique_neon, t1_critique_opus]
+    playbook: { name: t1_arbitration }
 
   - id: t1_finalize_plan
-    title: Tier 1c · Fable 三方共识融合定稿与分线
-    needs: [t1_draft, t1_critique_codex, t1_critique_opus]
+    title: Tier 1d · Astra Persistent 融合定稿与分线
+    needs: [t1_arbitration]
     role:
-      name: planner_fable
+      name: planner_codex
       prompt: |
         【任务目标】
         {{ inputs.request }}
@@ -160,19 +185,23 @@ steps:
         【补充约束】
         {{ inputs.constraints }}
 
-        【Fable 初版方案】
+        【Astra 初版方案】
         {{ inputs.draft_plan }}
 
-        【Fable 根因分析】
+        【Astra 根因分析】
         {{ inputs.draft_root_cause }}
 
-        【Astra 独立评估意见（侧重后端可行性）】
-        {{ inputs.critique_codex }}
+        【Neon 独立评估意见（技术可行性）】
+        {{ inputs.critique_neon }}
 
         【Opus 5.5 独立评估意见（侧重前端与交互）】
         {{ inputs.critique_opus }}
 
-        请综合 Fable、Astra、Opus 三方意见，逐条吸收有效建议、消解分歧，输出可直接交给 Tier 2 执行的三方确认最终实施方案与精确验证命令（严禁改文件）。
+        【三方等级】Astra={{ inputs.draft_divergence }}，Neon={{ inputs.neon_divergence }}，Opus={{ inputs.opus_divergence }}
+        【T1 裁决原文】（无 major 时为 (none)）
+        {{ inputs.ruling }}
+
+        请综合 Astra、Neon、Opus 三方意见，逐条吸收有效建议、落实 T1 裁决，输出可直接交给 Tier 2 执行的三方确认最终实施方案与精确验证命令（严禁改文件）。
 
         四条线的 final_plan 任务书统一为目标式，只写目标、根因、硬约束（对外接口、数据格式、不能碰的部分）、验收标准和必要上下文，照录禁止捷径要求。命名、结构和具体写法由实现模型决定。
         - final_plan ≤12000 字符，root_cause ≤4000 字符，verification_commands ≤3000 字符。超出时细节交给实现者决定，不得挪到其他字段。
@@ -181,7 +210,10 @@ steps:
         - 仓库根 .paseo/checks.json 声明 gate 时，verification_commands 必须包含 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。
         - 禁止捷径：照录以下要求——不得吞掉异常；不得为了让测试通过而修改、删除、跳过测试或放宽断言；不得针对特定输入写死结果；不得使用 `@ts-ignore` / `as any` / `# type: ignore` / 关闭 lint；不得用 sleep / retry 掩盖竞态；不得加判空掩盖本不该出现的空值；确需使用时须在汇报中逐条说明理由。
 
-        根因以三方核验后的结论为准，写进 `root_cause`（因果链与证据、复现方式、同一根因的其他影响位置）；三方对根因有分歧时，以证据更完整的一方为准，并写明另一方的观点。
+        根因以三方核验后的结论为准，写进 `root_cause`（因果链与证据、复现方式、同一根因的其他影响位置）。根因分歧属于 major，以 T1 裁决为准。仅 minor 分歧可按证据取舍，写明另一方观点。
+        - 有裁决必须采纳，逐项把裁定和硬性要求落实到 final_plan。新证据证明裁决不可执行时，报 failure 并附证据，不得自行改判。
+        - adoption ≤1500 字符，列全触发来源、裁决要点与落实位置。没有 major 时以「未触发」开头，写明 minor 意见处理结果或无异议。不得借此转移任务书内容。
+        - 发现评估将确实推翻根因或核心路线的异议误标为 minor，采纳记录和失败摘要开头写「疑似漏报 major」并附证据，报 failure 交人，不得自裁。
         同时给出 `fix_type`：
         - `root_fix`：方案直接消除根因；
         - `workaround`：只治标。必须在 `final_plan` 开头写明为什么不根治、根治方案是什么、遗留什么风险。没有充分理由时不得选 workaround。
@@ -196,8 +228,9 @@ steps:
         任务书（任务目标或补充约束）若已预设 lane，按预设执行；只有预设明显不合理时才改，并在方案开头写明为什么改。
         只能选一个值；无论是否预设，`final_plan` 开头第一句必须写明 lane 判定理由（主要难点是什么、为什么归这条线）。
         frontend_hard / backend_hard / routine 三条线打回时，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。审查组合不变。四条线的审查结果都由 Opus 5.5 分诊。
-    inputs: [request, constraints, draft_plan, draft_root_cause, critique_codex, critique_opus]
+    inputs: [request, constraints, draft_plan, draft_root_cause, critique_neon, critique_opus, draft_divergence, neon_divergence, opus_divergence, ruling]
     outputs:
+      adoption: { type: string, description: T1 裁决触发来源、要点与落实位置，或「未触发」及轻微意见处理结果（≤1500 字符） }
       final_plan: { type: string, description: 四线统一目标式任务书（≤12000 字符，首句写 lane 判定理由），写目标、根因、硬约束、验收标准、必要上下文与禁止捷径 }
       verification_commands: { type: string, description: 必须执行的测试与检查命令（含修复前失败、修复后通过的复现测试） }
       root_cause: { type: string, description: 三方核验后的根因：因果链与证据、复现方式、同一根因的其他影响位置 }
@@ -210,13 +243,17 @@ steps:
     when: { approve_plan: true }
     gate:
       question: |
-        Tier 1 三方（Fable + Astra + Opus 5.5）方案已定稿，判定 lane = {{ steps.t1_finalize_plan.outputs.lane }}（判定理由见方案开头；分线看主要难点，不看文件类型）。
+        Tier 1 三方（Astra + Neon + Opus 5.5）方案已定稿，判定 lane = {{ steps.t1_finalize_plan.outputs.lane }}（判定理由见方案开头；分线看主要难点，不看文件类型）。
         任务书四条线统一为目标式，命名、结构和具体写法由实现者决定。
         确认后按 lane 交由 Tier 2 动工：frontend_hard → Opus 5.5 High；backend_hard → Astra Persistent；routine → Neon XHigh；complex → Fable High。
         Tier 3 审查避开编码模型（Fable 不参与审查）：frontend_hard → Astra + Neon；backend_hard → Opus + Neon；routine → Opus + Astra；complex → Astra + Opus；审查结果由 Opus 5.5 分诊。
         前三条线打回时，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。审查组合不变。若 lane 判得不对，选「退回重规划」并在意见里写明应走哪条线。
 
         修复性质 fix_type = {{ steps.t1_finalize_plan.outputs.fix_type }}（root_fix 根治 / workaround 治标）。
+
+        【三方等级】Astra={{ steps.t1_draft.outputs.draft_divergence }}，Neon={{ steps.t1_critique_neon.outputs.neon_divergence }}，Opus={{ steps.t1_critique_opus.outputs.opus_divergence }}
+        【T1 裁决原文】{{ steps.t1_arbitration.outputs.ruling }}
+        【采纳记录】{{ steps.t1_finalize_plan.outputs.adoption }}
 
         【根因】
         {{ steps.t1_finalize_plan.outputs.root_cause }}
@@ -233,7 +270,7 @@ steps:
   # 会改文件的步骤必须用 needs 串成一条链（插件的并发规则不看 when），所以全部 T2 步骤依次串联：
   # impl_frontend → impl_backend → impl_routine → impl_complex
   #   → fix_frontend → fix_backend → fix_routine → fix_complex
-  #   → fix_frontend_fable → fix_backend_fable → fix_routine_fable → shortcut_scan → review_gate → 本线双审。
+  #   → 各线互斥的 Fable 升级修复或撤回 → shortcut_scan → review_gate → 本线双审。
   # 不属于本次 lane 的步骤会被 when 跳过，跳过即视为完成，不会拖慢流程。
   - id: t2_impl_frontend
     title: Tier 2 · 前端难点线 · Opus 5.5 编码与自测
@@ -351,7 +388,7 @@ steps:
 
   # 两种打回共用 goto 计数与 Feedback；升级步骤由 handoff 触发。
   - id: t2_fix_frontend
-    title: Tier 2 · 前端难点线 · Opus 5.5 定点返工（本线原模型）
+    title: Tier 2 · 前端难点线 · Opus 5.5 定点返工或撤回
     needs: [t2_impl_complex]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard, loop: ">=1" }
     role:
@@ -371,10 +408,11 @@ steps:
         【三方核验的根因】
         {{ inputs.root_cause }}
 
-        执行 cat "$REWORK_DIR/dispatch.json"。能解析、kind=rework 且 lane={{ inputs.lane }} 为有效派单。
-        本线全部返工由你执行，升级条目交给 Fable，不打开其清单。有效派单以 native-<seq>.md 为准，正文为「无本线条目」时只写空回执，不动仓库；Feedback to address 用于核对、读取人工评语；条目不一致在 summary 说明。没有有效派单但 Feedback 含【本线条目】时按其中条目执行，summary 开头写「派单文件缺失：」，不写回执。没有文件清单且 Feedback 只有重试/重启通知或重规划后无清单时空跑。有有效派单时重试仍执行文件清单。
+        本线只处理 native-<seq>.md。无本线条目也须确认模式并写空回执。
+        LANE="{{ inputs.lane }}" PART=native EXPECTED=""
+        {{ inputs.protocol }}
         未改动时 summary 以「本轮未改动：」开头，注明无返工清单、无本线条目（升级条目已交 Fable）或派单文件损坏；changed_files 填「无」，test_report 填「未执行（无返工）」。
-        有效派单结束前（包括无本线条目）用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped）的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
+        有效派单结束前（包括无本线条目）用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped/withdrawn（仅收窄实际撤回且已登记））的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
         python3 - "$REWORK_DIR" "$BEFORE" "$(git rev-parse HEAD)" "$ITEMS" "$PASSED" <<'PY'
         import json
         import os
@@ -384,9 +422,24 @@ steps:
         directory = Path(directory)
         d = json.loads((directory / "dispatch.json").read_text())
         items = json.loads(results)
-        assert set(items) == set(d["native_ids"])
-        assert all(v in ("fixed", "partial", "not_fixed", "skipped") for v in items.values())
-        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="native",
+        if set(items) != set(d["native_ids"]):
+            sys.exit("native receipt mismatch")
+        marker = directory / f"active-{d['lane']}-{d['triage_loop']}.json"
+        # 即使标记损坏也要能报告全员跳过。任何实际操作均须核验生效凭据。
+        active = {}
+        if d["route"] != "direct" and any(result != "skipped" for result in items.values()):
+            active = json.loads(marker.read_text())
+        row = json.loads((directory / "history.json").read_text())["rounds"][-1]
+        for item, result in items.items():
+            allowed = ("fixed", "partial", "not_fixed", "skipped")
+            if d["route"] != "direct":
+                if active.get("digest") != row["digest"] or active["mode"] not in ("repair", "withdraw"):
+                    allowed = ("skipped",)
+                elif active["mode"] == "withdraw":
+                    allowed = ("withdrawn", "skipped") if active["actions"][item]["action"] == "withdraw" else ("skipped",)
+            if result not in allowed:
+                sys.exit("invalid receipt: " + item)
+        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="native", digest=row["digest"],
                       head_before=before, head_after=after, items=items, verification_passed=json.loads(passed))
         path = directory / f"receipt-{d['seq']}-native.json"
         temp = path.with_suffix(".json.tmp")
@@ -394,14 +447,10 @@ steps:
         os.replace(temp, path)
         print(path)
         PY
-        仅三条可升级线填写 handoff，complex 不填。使用以下命令的输出，解析失败填 none 并报告「本轮未改动：派单文件损坏」：
-        python3 -c 'import json,os,sys
-        p=sys.argv[1]
-        d=json.load(open(p)) if os.path.exists(p) else dict()
-        print("fable" if d.get("kind")=="rework" and d.get("lane")==sys.argv[2] and d.get("fable_ids") else "none")' "$REWORK_DIR/dispatch.json" "{{ inputs.lane }}"
+        仅三条可升级线照抄 MODE 到 work_mode、HANDOFF 到 handoff。没有派单填 skip 和 none。仅升级也交接，不得漏项。
 
         硬性要求：
-        - 仓库根 .paseo/checks.json 声明 gate 时，提交前运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，修到退出码为 0。审查前流水线还会再跑一次，失败按阻塞 (b) 打回。
+        - 提交前按仓库声明运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。仅收窄且还有 Fable 待撤时可保留中间失败证据，照常提交并交接。最后一步必须全量通过，不得硬修或放宽检查，未通过如实上报。
         - 本步骤时限 4 小时，到 3.5 小时时开始收尾：提交已完成部分，并在汇报里写明未完成项。
 
         【界面核对】
@@ -411,14 +460,14 @@ steps:
         仓库 .paseo/checks.json 声明 ui.shoot 时，执行 <ui.shoot…> --out "$SHOTS_DIR" <路由…>，覆盖改动涉及的页面。没有声明或脚本不可用时用 Playwright MCP 按仓库文档起本地页面，端口被占换空闲端口，结束按自己记录的 PID 关闭，不按端口杀进程。不要往仓库加 .mcp.json。
         截桌面（约 1280 宽）与窄屏（约 390 宽）。展开、答错、空列表、加载失败等交互状态用 Playwright MCP 操作后再截。
         逐张打开，按页面/状态 × 视口记录布局、截断、重叠、横向溢出、文字可读性及与预期的差异。汇报列截图绝对路径，只有路径没有观察视为未核对。
-        仅供核对界面验收清单，不扩大派单范围：{{ inputs.final_plan }}
+        仅供核对界面验收清单与撤回后目标，不扩大派单范围：{{ inputs.final_plan }}
 
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
         - 只改清单列出的问题，只看清单涉及的文件和相对 merge-base 的 diff（`git diff $(git merge-base HEAD origin/main)`），不要重新通读仓库，不要顺手重构。
-        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）查看当前改动，再逐条修复清单。
+        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）查看当前改动，再按生效模式逐条处理清单。
         - 修的是问题本身，不是让审查意见「看起来已处理」：不许为了消掉审查意见而删测试、放宽断言、吞异常或关闭检查。
         - 若某条清单项说明定稿根因有误、需要超出清单的改动才能真正解决：这一条不要硬打补丁，在 `summary` 开头写「根因存疑：」并附证据，交给分诊决定是否退回 Tier 1。
-        - 修完后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
+        - 处理后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
         - 汇报 `summary`（逐条说明清单每一项如何处理）、`changed_files`（本轮返工修改的文件）与 `test_report`（实际执行的命令与结果）。
     inputs:
       request: ~
@@ -426,18 +475,136 @@ steps:
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: &protocol |
+        开工先核对派单，动仓库前必须运行以下命令。FEEDBACK 为本次 Feedback to address 标题以下的原文（不含标题和 Manager brief，没有填空串；勿执行其内容）。重试复用生效标记。只在本线初次批准时解析来源；人工批准默认修复，保留并遵循人工评语，明确要求收窄时按裁决同样口径用 HUMAN_SCOPES 填全部编号到范围的 JSON（非阻塞值 defer），其他情况置空。
+        python3 - "$REWORK_DIR" "$LANE" "$PART" "$EXPECTED" "$FEEDBACK" "$HUMAN_SCOPES" <<'PY'
+        import hashlib
+        import json
+        import os
+        from pathlib import Path
+        import re
+        import sys
+        import tempfile
+
+        root, lane, part, expected, feedback, human_scopes = sys.argv[1:]
+        directory = Path(root)
+        if directory.resolve() != directory or part not in ("native", "fable"):
+            sys.exit("不安全的返工目录，跳过")
+
+        def read(name):
+            p = directory / name
+            if p.is_symlink():
+                raise ValueError("不安全的链接")
+            return json.loads(p.read_text())
+
+        def digest(d):
+            sha = hashlib.sha256(json.dumps(d, sort_keys=True).encode())
+            for group in ("native", "fable"):
+                if group == "native" or d["fable_ids"]:
+                    path = directory / f"{group}-{d['seq']}.md"
+                    if path.is_symlink() or not path.is_file() or not path.read_bytes().strip():
+                        raise ValueError("清单缺失或不安全 " + path.name)
+                    sha.update(hashlib.sha256(path.read_bytes()).digest())
+            return sha.hexdigest()
+
+        def confirm():
+            if marker.is_symlink():
+                raise ValueError("不安全的标记")
+            if marker.exists():
+                m = read(marker.name)
+                if m["digest"] != digest(d) or m["route"] != route or m["environment_only"] != d["environment_only"]:
+                    raise ValueError("标记冲突")
+                if m["source"] == "role":
+                    if not re.fullmatch(r"[a-z0-9_~-]+", m["gate"]):
+                        raise ValueError("闸门标识异常")
+                    saved = read("decision-" + m["gate"] + ".json")
+                    if any(saved[k] != m[k] for k in ("mode", "digest", "gate", "actions", "comment")):
+                        raise ValueError("记录冲突")
+                elif m["source"] != "human":
+                    raise ValueError("来源未确认")
+                return m
+            if part != "native" or not feedback or feedback.startswith(("Previous attempt failed:", "Restarted from this step")):
+                raise ValueError("缺生效凭据")
+            message = feedback.strip()
+            if route == "loop":
+                first = f"REWORK_DIR={directory} lane={lane} triage_loop={d['triage_loop']} seq={d['seq']}"
+                if message.splitlines()[0] != first:
+                    raise ValueError("派单定位不符")
+                message = message.partition("\n\nOn the loop limit, ")[2]
+                prefix = 'the role "arbiter" said: '
+            else:
+                prefix = 'the role "arbiter" decided: '
+            if message.startswith(prefix):
+                comment = message[len(prefix):]
+                match = re.match(r"ARB ((?:ask|loop)-[a-z0-9_~-]+) ([0-9a-f]{24}) ", comment)
+                if not match or not match[1].startswith(route + "-"):
+                    raise ValueError("裁决来源不符")
+                saved = read("decision-" + match[1] + ".json")
+                binding = json.dumps([saved["mode"], saved["actions"], saved["digest"]], sort_keys=True)
+                if (hashlib.sha256(binding.encode()).hexdigest()[:24] != match[2]
+                        or saved["gate"] != match[1] or saved["comment"] != comment or saved["digest"] != digest(d)
+                        or saved["mode"] not in ("repair", "withdraw")
+                        or any(saved[k] != d[k] for k in ("run_id", "playbook", "lane", "seq", "triage_loop"))):
+                    raise ValueError("未确认的裁决")
+                return dict(saved, source="role", route=route, environment_only=d["environment_only"])
+            if message.startswith(("the role ", "the manager ", "ARB ")) or (route == "loop" and message and not message.startswith("the human said: ")):
+                raise ValueError("来源不明")
+            scopes = json.loads(human_scopes) if human_scopes else {}
+            actions = {k: dict(action="defer") if v == "defer" else dict(action="withdraw", scope=v) for k,v in scopes.items()}
+            return dict(source="human", route=route, comment=message or "人工批准（无评语）", digest=digest(d),
+                        mode="withdraw" if actions else "repair", actions=actions, environment_only=d["environment_only"])
+
+        d = read("dispatch.json")
+        if d["kind"] != "rework" or d["lane"] != lane or d["run_id"] != directory.name:
+            print("MODE skip HANDOFF none 无本线派单，空跑")
+            sys.exit(0)
+        marker = directory / f"active-{lane}-{d['triage_loop']}.json"
+        route = d["route"]
+        try:
+            row = read("history.json")["rounds"][-1]
+            if (row["digest"] != digest(d) or route not in ("direct", "ask", "loop")
+                    or row["environment_only"] != d["environment_only"]):
+                raise ValueError("派单不符")
+            m = confirm() if route != "direct" else dict(mode="repair", actions={}, comment="")
+            if m["mode"] == "withdraw":
+                if set(m["actions"]) != set(d["native_ids"] + d["fable_ids"]):
+                    raise ValueError("撤回范围不全")
+                for item, action in m["actions"].items():
+                    if item in d["blocking_ids"]:
+                        if action["action"] != "withdraw" or not action["scope"].strip():
+                            raise ValueError("缺撤回范围")
+                    elif action["action"] != "defer":
+                        raise ValueError("仅登记")
+            if m["mode"] not in ("repair", "withdraw") or (part == "fable" and expected != m["mode"]):
+                raise ValueError("交接模式冲突")
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
+            m = dict(source="unknown", route=route, mode="skip", actions={}, digest=None, comment=str(error))
+        if route != "direct" and part == "native" and not marker.exists():
+            with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as tmp:
+                json.dump(m, tmp, ensure_ascii=False)
+            try:
+                os.link(tmp.name, marker)
+            finally:
+                os.unlink(tmp.name)
+        print("MODE", m["mode"], "HANDOFF", "fable" if d["fable_ids"] else "none")
+        print(m["comment"], json.dumps(m["actions"], ensure_ascii=False))
+        PY
+        若开工命令异常，无 MODE 则填 skip，有效派单按 fable_ids 是否非空保持交接。环境故障与其他问题一起派单时，在权限内恢复依赖或服务并重跑门禁。
+        MODE 优先于原清单和下文修复要求。repair 只修本步清单。skip 或校验失败、记录缺失冲突均不得动仓库，能辨认派单则回执全记 skipped，说明原因并要求后续交人，不得根据摘要猜测。重规划无本线派单空跑。
+        withdraw 即收窄撤回，只处理自己名下的编号，严格按生效标记的 scope 恢复任务开始前状态或整项拿掉，其余保留，不硬修、不放宽检查。defer 仅登记不改内容，回执 skipped。两组撤后目标必须仍成立，否则不撤、记 skipped 并说明。随撤功能新增的测试可同撤，逐条说明。按仓库 AGENTS.md，同一提交在 docs/deferred.md 登记 open（ID 为 <run_id>-R<n>，写建议流程、位置、问题、来源 run 与 PR 待回填、日期、处理记录）；原为清理既有遗留则原行恢复 open，不重复新增。汇报实际 ID。
       final_plan: ~
       ui_rules: *ui_impl_required
     outputs: &fix_outputs
       summary: { type: string, description: 本轮改动摘要 }
       changed_files: { type: string, description: 修改或新增的文件列表 }
       test_report: { type: string, description: 实际执行的测试命令与结果 }
+      work_mode: { type: enum, values: [repair, withdraw, skip], description: 开工命令的生效模式（修复、收窄撤回或跳过） }
       handoff: { type: enum, values: [none, fable], description: 按提示命令填写本轮是否有分诊升级的条目 }
     retries: 1
     timeout: 4h
 
   - id: t2_fix_backend
-    title: Tier 2 · 后端/数据/并发难点线 · Astra 定点返工（本线原模型）
+    title: Tier 2 · 后端/数据/并发难点线 · Astra 定点返工或撤回
     needs: [t2_fix_frontend]
     when: { steps.t1_finalize_plan.outputs.lane: backend_hard, loop: ">=1" }
     role:
@@ -449,6 +616,7 @@ steps:
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: *protocol
       final_plan: ~
       ui_rules: *ui_impl_optional
     outputs: *fix_outputs
@@ -456,7 +624,7 @@ steps:
     timeout: 4h
 
   - id: t2_fix_routine
-    title: Tier 2 · 常规线 · Neon 定点返工（本线原模型）
+    title: Tier 2 · 常规线 · Neon 定点返工或撤回
     needs: [t2_fix_backend]
     when: { steps.t1_finalize_plan.outputs.lane: routine, loop: ">=1" }
     role:
@@ -468,6 +636,7 @@ steps:
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: *protocol
       final_plan: ~
       ui_rules: *ui_impl_optional
     outputs: *fix_outputs
@@ -475,7 +644,7 @@ steps:
     timeout: 4h
 
   - id: t2_fix_complex
-    title: Tier 2 · 复杂线 · Fable 定点返工
+    title: Tier 2 · 复杂线 · Fable 定点返工或撤回
     needs: [t2_fix_routine]
     when: { steps.t1_finalize_plan.outputs.lane: complex, loop: ">=1" }
     role:
@@ -487,6 +656,7 @@ steps:
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: *protocol
       final_plan: ~
       ui_rules: *ui_impl_optional
     outputs: *impl_outputs
@@ -496,7 +666,7 @@ steps:
   - id: t2_fix_frontend_fable
     title: Tier 2 · 前端难点线 · Fable 升级返工（只处理分诊升级的条目）
     needs: [t2_fix_complex]
-    when: { steps.t1_finalize_plan.outputs.lane: frontend_hard, steps.t2_fix_frontend.outputs.handoff: fable }
+    when: { steps.t1_finalize_plan.outputs.lane: frontend_hard, steps.t2_fix_frontend.outputs.handoff: fable, steps.t2_fix_frontend.outputs.work_mode: [repair, skip] }
     role:
       name: implementer_complex
       prompt: &fix_fable_prompt |
@@ -514,9 +684,10 @@ steps:
         【三方核验的根因】
         {{ inputs.root_cause }}
 
-        执行 cat "$REWORK_DIR/dispatch.json"。能解析、kind=rework 且 lane={{ inputs.lane }} 为有效派单。
-        这是升级返工：清单条目经本线原模型返工两次仍未修好。本线已先处理其余条目。你不是 goto 目标；只读派单和 fable-<seq>.md，不读 history.json、本线清单或其他回执。仅在有效派单且 fable_ids 非空时按升级清单工作，结束写回执并逐条说明之前没修好的原因。其他发现记入 summary 的「另见」。否则不动仓库，也不写回执，报「本轮未改动：无升级条目」、changed_files「无」、test_report「未执行（无返工）」。
-        实际收到升级条目时，结束前用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped）的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
+        【本轮模式】{{ inputs.action }}。这是升级返工，只处理 fable-<seq>.md。
+        LANE="{{ inputs.lane }}" PART=fable EXPECTED="{{ inputs.expected }}"
+        {{ inputs.protocol }}
+        实际收到升级条目时，结束前用以下模板写自己的回执。开工记下 BEFORE=$(git rev-parse HEAD)，准备 ITEMS 为本步各派单编号及实测结果（fixed/partial/not_fixed/skipped/withdrawn（仅收窄实际撤回且已登记））的 JSON 对象，空清单用 {}。PASSED 按实际验证填 true/false，未执行填 false。重试覆盖同名回执。
         python3 - "$REWORK_DIR" "$BEFORE" "$(git rev-parse HEAD)" "$ITEMS" "$PASSED" <<'PY'
         import json
         import os
@@ -526,9 +697,24 @@ steps:
         directory = Path(directory)
         d = json.loads((directory / "dispatch.json").read_text())
         items = json.loads(results)
-        assert set(items) == set(d["fable_ids"])
-        assert all(v in ("fixed", "partial", "not_fixed", "skipped") for v in items.values())
-        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="fable",
+        if set(items) != set(d["fable_ids"]):
+            sys.exit("fable receipt mismatch")
+        marker = directory / f"active-{d['lane']}-{d['triage_loop']}.json"
+        # 即使标记损坏也要能报告全员跳过。任何实际操作均须核验生效凭据。
+        active = {}
+        if d["route"] != "direct" and any(result != "skipped" for result in items.values()):
+            active = json.loads(marker.read_text())
+        row = json.loads((directory / "history.json").read_text())["rounds"][-1]
+        for item, result in items.items():
+            allowed = ("fixed", "partial", "not_fixed", "skipped")
+            if d["route"] != "direct":
+                if active.get("digest") != row["digest"] or active["mode"] not in ("repair", "withdraw"):
+                    allowed = ("skipped",)
+                elif active["mode"] == "withdraw":
+                    allowed = ("withdrawn", "skipped") if active["actions"][item]["action"] == "withdraw" else ("skipped",)
+            if result not in allowed:
+                sys.exit("invalid receipt: " + item)
+        record = dict(schema="paseo-rework-receipt/1", seq=d["seq"], role="fable", digest=row["digest"],
                       head_before=before, head_after=after, items=items, verification_passed=json.loads(passed))
         path = directory / f"receipt-{d['seq']}-fable.json"
         temp = path.with_suffix(".json.tmp")
@@ -538,7 +724,7 @@ steps:
         PY
 
         硬性要求：
-        - 仓库根 .paseo/checks.json 声明 gate 时，提交前运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，修到退出码为 0。审查前流水线还会再跑一次，失败按阻塞 (b) 打回。
+        - 提交前按仓库声明运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。最后一步必须全量通过，不得硬修或放宽检查，未通过如实上报。
         - 本步骤时限 4 小时，到 3.5 小时时开始收尾：提交已完成部分，并在汇报里写明未完成项。
 
         【界面核对】
@@ -552,19 +738,22 @@ steps:
 
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
         - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）读懂当前全部改动，再逐条处理清单。
-        - 对前几轮反复没修好的问题，先找出没修好的原因（漏看了调用路径？测试没覆盖到？根因判断有误？），再动手；不要在旧补丁上再叠补丁。
+        - 仅修复模式下，对前几轮反复没修好的问题，先找出没修好的原因（漏看了调用路径？测试没覆盖到？根因判断有误？），再动手；不要在旧补丁上再叠补丁。
         - 只改清单列出的问题及其根因需要的改动，不要重新通读仓库，不要顺手重构。
         - 修的是问题本身，不是让审查意见「看起来已处理」：不许为了消掉审查意见而删测试、放宽断言、吞异常或关闭检查。
         - 若某条清单项说明定稿根因有误、需要超出清单的改动才能真正解决：这一条不要硬打补丁，在 `summary` 开头写「根因存疑：」并附证据，交给分诊决定是否退回 Tier 1。
-        - 修完后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
+        - 处理后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
         - 汇报 `summary`（逐条说明清单每一项如何处理，以及前几轮没修好的原因）、`changed_files`（本轮返工修改的文件）与 `test_report`（实际执行的命令与结果）。
         - Fable 不参与 Tier 3 审查：本轮之后仍由本线两位审查模型审查你的改动，Opus 5.5 分诊。
     inputs:
+      action: 按生效标记修复或跳过，禁止自行撤回
+      expected: repair
       request: ~
       constraints: ~
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: *protocol
       final_plan: ~
       ui_rules: *ui_impl_required
     outputs: *impl_outputs
@@ -574,16 +763,19 @@ steps:
   - id: t2_fix_backend_fable
     title: Tier 2 · 后端/数据/并发难点线 · Fable 升级返工（只处理分诊升级的条目）
     needs: [t2_fix_frontend_fable]
-    when: { steps.t1_finalize_plan.outputs.lane: backend_hard, steps.t2_fix_backend.outputs.handoff: fable }
+    when: { steps.t1_finalize_plan.outputs.lane: backend_hard, steps.t2_fix_backend.outputs.handoff: fable, steps.t2_fix_backend.outputs.work_mode: [repair, skip] }
     role:
       name: implementer_complex
       prompt: *fix_fable_prompt
     inputs:
+      action: 按生效标记修复或跳过，禁止自行撤回
+      expected: repair
       request: ~
       constraints: ~
       root_cause: ~
       verification_commands: ~
       lane: ~
+      protocol: *protocol
       final_plan: ~
       ui_rules: *ui_impl_optional
     outputs: *impl_outputs
@@ -593,10 +785,31 @@ steps:
   - id: t2_fix_routine_fable
     title: Tier 2 · 常规线 · Fable 升级返工（只处理分诊升级的条目）
     needs: [t2_fix_backend_fable]
-    when: { steps.t1_finalize_plan.outputs.lane: routine, steps.t2_fix_routine.outputs.handoff: fable }
+    when: { steps.t1_finalize_plan.outputs.lane: routine, steps.t2_fix_routine.outputs.handoff: fable, steps.t2_fix_routine.outputs.work_mode: [repair, skip] }
     role:
       name: implementer_complex
       prompt: *fix_fable_prompt
+    inputs:
+      action: 按生效标记修复或跳过，禁止自行撤回
+      expected: repair
+      request: ~
+      constraints: ~
+      root_cause: ~
+      verification_commands: ~
+      lane: ~
+      protocol: *protocol
+      final_plan: ~
+      ui_rules: *ui_impl_optional
+    outputs: *impl_outputs
+    retries: 1
+    timeout: 4h
+
+  # 加载器要求直接引用输出的两个步骤 when 相同。以互斥 when 将本线模式传入升级提示，无交接仍跳过。
+  - id: t2_fix_frontend_fable_withdraw
+    title: Tier 2 · 前端难点线 · Fable 收窄撤回升级条目
+    needs: [t2_fix_routine_fable]
+    when: { steps.t2_fix_frontend.outputs.handoff: fable, steps.t2_fix_frontend.outputs.work_mode: withdraw }
+    role: { name: implementer_complex, prompt: *fix_fable_prompt }
     inputs:
       request: ~
       constraints: ~
@@ -604,14 +817,47 @@ steps:
       verification_commands: ~
       lane: ~
       final_plan: ~
+      protocol: *protocol
+      ui_rules: *ui_impl_required
+      action: 收窄撤回，只撤升级条目，不得硬修
+      expected: withdraw
+    outputs: *impl_outputs
+    retries: 1
+    timeout: 4h
+
+  - id: t2_fix_backend_fable_withdraw
+    title: Tier 2 · 后端/数据/并发难点线 · Fable 收窄撤回升级条目
+    needs: [t2_fix_frontend_fable_withdraw]
+    when: { steps.t2_fix_backend.outputs.handoff: fable, steps.t2_fix_backend.outputs.work_mode: withdraw }
+    role: { name: implementer_complex, prompt: *fix_fable_prompt }
+    inputs: &withdraw_optional
+      request: ~
+      constraints: ~
+      root_cause: ~
+      verification_commands: ~
+      lane: ~
+      final_plan: ~
+      protocol: *protocol
       ui_rules: *ui_impl_optional
+      action: 收窄撤回，只撤升级条目，不得硬修
+      expected: withdraw
+    outputs: *impl_outputs
+    retries: 1
+    timeout: 4h
+
+  - id: t2_fix_routine_fable_withdraw
+    title: Tier 2 · 常规线 · Fable 收窄撤回升级条目
+    needs: [t2_fix_backend_fable_withdraw]
+    when: { steps.t2_fix_routine.outputs.handoff: fable, steps.t2_fix_routine.outputs.work_mode: withdraw }
+    role: { name: implementer_complex, prompt: *fix_fable_prompt }
+    inputs: *withdraw_optional
     outputs: *impl_outputs
     retries: 1
     timeout: 4h
 
   - id: t2_shortcut_scan
     title: 捷径扫描 · 机械检查 diff 中的绕过式写法
-    needs: [t2_fix_routine_fable]
+    needs: [t2_fix_routine_fable_withdraw]
     script: { run: scan_shortcuts.py }
     outputs:
       scan_report: { type: string, description: 新增代码中的疑似绕过式写法与被删除的测试断言 }
@@ -661,7 +907,7 @@ steps:
 
         【审查前门禁结果（脚本自动生成）】{{ inputs.gate_status }}
         {{ inputs.gate_report }}
-        fail 直接按阻塞 (b) 处理，附报告尾部。error 先按报告恢复，再亲自运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，写明重跑结果并以此为准。仍为 error 也按 (b) 处理。fail 或未解决的 error 不得 approved。pass 或 skipped 不影响结论。
+        fail 直接按阻塞 (b) 处理，附报告尾部。error 先在只读边界内按报告恢复依赖、服务或超时环境，再亲自运行 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，写明重跑结果并以此为准。仍为 error 也按 (b) 处理。fail 或未解决的 error 不得 approved。pass 或 skipped 不影响结论。
         门禁只覆盖仓库声明的机械检查，通过不代表内容正确。语义、教学与内容正确性仍由审查负责。
 
         【界面核对】
@@ -679,12 +925,13 @@ steps:
         (c) 违反硬约束：任务书写明的约束，或根因优先与禁止捷径规则（包括 fix_type 为 root_fix 而改动实际只治标、捷径扫描命中且确属掩盖问题）。要指出具体约束和违反位置。
         其余一律是非阻塞：存在可争议的备选做法、边缘情形、覆盖或说明还可以更全、断言可以更严、措辞、可读性与风格。拿不准或证据不足的按非阻塞处理，举证责任在提出问题的一方。
         首次审查按角色重点全面检查 git diff $(git merge-base HEAD origin/main)，每条标阻塞或非阻塞，分节【审查模式】【问题】【根因检查】【反例检查】。
+        核对 active-<lane>-<triage_loop>.json 的派单摘要值、动作和回执。收窄优先于原修复要求、目标和根因检查：对照任务起点确认问题改动已撤、随撤测试合理、docs/deferred.md 已登记 open（记录实际 ID），defer 项仅登记。仅属实者退出本次目标，逐项标「已撤回」或「已登记」，其余照常审查，回归仍对照本轮 baseline_head，验证必须全通过。未撤、无凭据或目标落空仍阻塞。
         收口只做三件事：
-        1. 读本次派单的 native-<seq>.md 与存在的 fable-<seq>.md，回执供参考。逐条写「Rn：已修好 / 未修好（证据）」，按原修复要求判断。
+        1. 读本次派单的 native-<seq>.md 与存在的 fable-<seq>.md，回执供参考。逐条写「Rn：已修好 / 未修好（证据）」，收窄按上述撤回口径。
         2. 用 git diff <派单的 baseline_head> 和 git status --porcelain 检查返工回归及未提交的任务改动。
         3. 新问题（含回归）只有阻塞才要求返工，其他写遗留。history.json 已 deferred 的条目必须有新证据才能重新判为阻塞。
         收口 findings 分节【审查模式】【上一轮清单核对】【回归】【新问题（阻塞）】【遗留（非阻塞）】【根因检查】【反例检查】。
-        收口 verdict：旧清单仍未修好或有阻塞回归、新问题则 changes_requested，否则 approved。
+        收口 verdict：旧清单仍未修好且未合法撤回或有阻塞回归、新问题则 changes_requested，否则 approved。
         评判以是否达到定稿方案（任务书）的目标和验收标准为准：做法和任务书设想不同不算错；达不到目标或违反硬约束才算问题。
         除角色重点外，每位审查官都必须做以下检查，并在 `findings` 中单列「根因检查」一节写出结论：
         1. 改动是否真的消除了上面的根因：顺着因果链确认根因那一环被改掉了，而不只是现象消失、测试变绿；
@@ -844,7 +1091,7 @@ steps:
         【审查前门禁】{{ inputs.gate_status }}
         {{ inputs.gate_report }}
         fail 或 error 经审查重跑仍未通过（含缺少重跑通过的证据），即使双审都漏报也必须按阻塞 (b) 进本线清单，不得 approved。沿用已有编号，验证命令写 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local，后续按原升级规则处理。
-        仍是 error 时在首段追加一行「【注意】审查前门禁无法运行（原因见门禁报告），请 Manager 先请示用户」。
+        error 核对审查的恢复重跑证据，缺证据在只读边界内补跑一次 --local。仅剩环境 error 交裁决转人，与其他阻塞并存时一并派单恢复环境，满额度按裁决。
 
         【三方核验的根因】
         {{ inputs.root_cause }}
@@ -869,12 +1116,22 @@ steps:
         previous = directory / "history.prev.json"
         quarantine = directory / f"history.corrupt-{loop}.json"
         state = "none"
-        if history.exists():
+        if history.exists() or (directory / "dispatch.json").exists() or previous.exists():
             try:
                 data = json.loads(history.read_text())
+                if (data["run_id"] != run_id or data["playbook"] != playbook or not isinstance(data["items"], dict)
+                        or not isinstance(data["epoch"], int) or not isinstance(data["next_item"], int)
+                        or any(not {"title", "status", "blocking", "seen"} <= v.keys() for v in data["items"].values())
+                        or [r["seq"] for r in data["rounds"]] != list(range(1, len(data["rounds"])+1))
+                        or any(not {"triage_loop", "lane", "outcome", "native_ids", "fable_ids", "epoch"} <= r.keys() for r in data["rounds"])):
+                    raise ValueError("invalid history")
                 state = "ok"
-            except (json.JSONDecodeError, UnicodeDecodeError):
-                os.replace(history, quarantine)
+            except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError) as error:
+                print("历史损坏", error)
+                if history.exists():
+                    os.replace(history, quarantine)
+                else:
+                    quarantine.touch()
                 # Sequence numbers restart at one. Isolate old receipts before reusing them.
                 archive = Path(tempfile.mkdtemp(prefix="corrupt-state-", dir=directory))
                 for pattern in ("receipt-*.json", "native-*.md", "fable-*.md", "history.prev.json", "dispatch.json"):
@@ -898,6 +1155,7 @@ steps:
         rounds = data["rounds"]
         last = rounds[-1] if rounds else {}
         active = last.get("outcome") in ("changes_requested", "escalate") and last["epoch"] == data["epoch"]
+        print("REBUILT=", int(any(directory.glob("history.corrupt-*.json"))))
         print("STATE=" + state, "MODE=" + ("converge" if active else "full"))
         print("EPOCH=", data["epoch"], " NEXT_SEQ=", len(rounds)+1, " NEXT_ITEM=", data["next_item"], sep="")
         print("LAST", json.dumps(last, ensure_ascii=False))
@@ -936,12 +1194,13 @@ steps:
         (b) 验证失败：任务书或返工清单列出的构建、测试、lint、类型检查等命令失败（附命令与输出），或与本任务相关的改动没有提交。
         (c) 违反硬约束：任务书写明的约束，或根因优先与禁止捷径规则（包括 fix_type 为 root_fix 而改动实际只治标、捷径扫描命中且确属掩盖问题）。要指出具体约束和违反位置。
         其余一律是非阻塞：存在可争议的备选做法、边缘情形、覆盖或说明还可以更全、断言可以更严、措辞、可读性与风格。拿不准或证据不足的按非阻塞处理，举证责任在提出问题的一方。
-        先判根因。根因存疑且证据成立或审查证明根因有误则 replan：epoch 加一、open 全改 superseded，fix_list 与 summary 写新证据及重新规划之处。未根治属阻塞 (c)；反例检查成立（附语境或独立来源）视为阻塞 (a)，不得剔除或降为遗留。
+        核对 active-<lane>-<triage_loop>.json 的派单摘要值、动作和回执。收窄优先于原修复要求、目标和根因检查：对照任务起点确认问题改动已撤、随撤测试合理、docs/deferred.md 已登记 open（记录实际 ID），defer 项仅登记。仅属实者退出本次目标，逐项标「已撤回」或「已登记」，其余照常审查，回归仍对照本轮 baseline_head，验证必须全通过。未撤、无凭据或目标落空仍阻塞。
+        未收窄先判根因。根因存疑且证据成立或审查证明根因有误则 replan：epoch 加一、open 全改 superseded，fix_list 与 summary 写新证据及重新规划之处。未根治属阻塞 (c)；反例检查成立（附语境或独立来源）视为阻塞 (a)，不得剔除或降为遗留。
         首次审查发现的真实缺陷都记录 blocking 并返工。误报剔除；纯风格或可选改进只在值得留档时记遗留。
-        收口逐条核验旧清单，已修好记 fixed，未修好继续返工；非阻塞旧条目本线已执行两次则记 deferred，note 写「本线两次未修好，非阻塞，转遗留」。新证据推翻原判记 rejected 并说明。新问题只有阻塞才进清单，其余记 deferred 和 new_deferred_ids。遗留没有新证据不得重开。
+        生效收窄且回执 withdrawn、实际撤回并登记 open 才将原阻塞记 deferred，note 和 deferred 输出附实际 ID；收窄后仍有阻塞一律派单交裁决，不得用 replan 转出。其他情况收口逐条核验旧清单，已修好记 fixed，未修好继续返工；非阻塞旧条目本线已执行两次则记 deferred，note 写「本线两次未修好，非阻塞，转遗留」。新证据推翻原判记 rejected 并说明。新问题只有阻塞才进清单，其余记 deferred 和 new_deferred_ids。遗留没有新证据不得重开。
         同一实体或场景违反同一要求沿用 Rn，即使行号移动；同轮去重后 seen 加一。用 next_item 递增分配新号，永不复用。
         按 MODE 选择首次或收口。三条可升级线只把 blocking=true 且 native_done≥2 的未修好条目派入 fable_ids，其余待修项派入 native_ids；complex 全归本线。升级回执缺失且仍未修好则继续升级，写「升级未执行」。所有缺失回执标记「回执缺失：seq N native/fable，未计入返工次数」。
-        优先次序 replan、escalate（有升级）、changes_requested（有本线条目）、approved。双审都 approved 且均无未修好旧项或阻塞问题，只能 approved 并汇总遗留，不自行加项。唯一例外是上述门禁未通过。
+        派单优先次序 replan（未收窄）、escalate（有升级）、changes_requested（有本线条目）、approved。双审都 approved 且均无未修好旧项或阻塞问题，只能 approved 并汇总遗留，不自行加项。唯一例外是上述门禁未通过。
         以恢复后的 history.json 为前态。无历史时初始化如下（run_id 与 playbook 填实际值）：
         {
           "schema": "paseo-rework-history/1",
@@ -956,7 +1215,9 @@ steps:
         每次决定（包括批准或转出）都追加一条 rounds。写 seq=NEXT_SEQ、epoch、lane、triage_loop（整数）、mode（full/converge）、outcome、baseline_head（git rev-parse HEAD）、native_ids、fable_ids、new_deferred_ids。非返工两份派单编号都为空。
         写 history.next.json；dispatch.next.json 使用 schema=paseo-rework-dispatch/1，含 playbook、run_id、最后一条记录的 seq、epoch、lane、triage_loop、outcome、baseline_head、native_ids、fable_ids，kind 仅在返工时为 rework，否则 none。
         返工写 native-<seq>.md，逐条写编号、位置、问题、修复要求、验证命令，无本线条目时正文写「无本线条目」。仅有升级时写 fable-<seq>.md，只列升级条目和相应验证命令；重算时清理本序号已失效的清单。执行者只写自己的回执。
-        python3 - "$REWORK_DIR" t123 "{{ inputs.lane }}" "{{ loop }}" <<'PY'
+        以下提交脚本自动补 route、blocking_ids、门禁与摘要值。GATE_ITEM 填未通过的门禁阻塞编号，RERUN 仅原 error 时填重跑后的实际状态，EVIDENCE 填重跑命令、结果和证据位置，均无则空串。保留旧 items 和曾阻塞事实。只按 COMMIT OK 后打印的 OUTCOME 上报，勿把 limit_review 写进派单。
+        python3 - "$REWORK_DIR" t123 "{{ inputs.lane }}" "{{ loop }}" "{{ inputs.gate_status }}" "$GATE_ITEM" "$RERUN" "$EVIDENCE" <<'PY'
+        import hashlib
         import json
         import os
         import re
@@ -965,7 +1226,7 @@ steps:
         from collections import Counter
         from pathlib import Path
 
-        directory, playbook, lane, loop = sys.argv[1:]
+        directory, playbook, lane, loop, original, gate_item, rerun, evidence = sys.argv[1:]
         directory = Path(directory)
 
         def receipt(row, role):
@@ -985,6 +1246,16 @@ steps:
         def require(condition, reason):
             if not condition:
                 raise ValueError(reason)
+
+        def digest(d):
+            sha = hashlib.sha256(json.dumps(d, sort_keys=True).encode())
+            for group in ("native", "fable"):
+                if group == "native" or d["fable_ids"]:
+                    path = directory / f"{group}-{d['seq']}.md"
+                    if path.is_symlink() or not path.is_file() or not path.read_bytes().strip():
+                        raise ValueError("清单缺失或不安全 " + path.name)
+                    sha.update(hashlib.sha256(path.read_bytes()).digest())
+            return sha.hexdigest()
 
         def validate():
             h = json.loads((directory / "history.next.json").read_text())
@@ -1026,6 +1297,90 @@ steps:
                     require(counts[item] < 2, "exhausted native attempts: " + item)
             else:
                 require(not fable, "lane cannot escalate")
+            previous_items = old.get("items", {})
+            require(previous_items.keys() <= h["items"].keys(), "missing items")
+            blocking = []
+            markers = set(directory.glob("active-*.json"))
+            gated = False
+            no_exit = False
+            withdrawn = set()
+            for r in rounds[:-1]:
+                withdrawn.difference_update(r["native_ids"] + r["fable_ids"])
+                if r.get("route") not in ("loop", "ask"):
+                    continue
+                marker = directory / f"active-{r['lane']}-{r['triage_loop']}.json"
+                try:
+                    m = json.loads(marker.read_text())
+                    require(m["digest"] == r["digest"] and m["route"] == r["route"]
+                            and m["environment_only"] is r["environment_only"]
+                            and m["mode"] in ("repair", "withdraw"), "unconfirmed")
+                    if r["environment_only"]:
+                        require(r["route"] == "ask" and r["gate_status"] == "error" and len(r["blocking_ids"]) == 1
+                                and m["source"] == "human" and m["comment"].strip()
+                                and (m["mode"] == "withdraw" or m["actions"] == {}), "environment approval")
+                    if m["source"] == "role":
+                        require(re.fullmatch(r"[a-z0-9_~-]+", m["gate"]), "gate id")
+                        decision = json.loads((directory / f"decision-{m['gate']}.json").read_text())
+                        require(all(m[k] == decision[k] for k in ("gate", "digest", "mode", "actions", "comment")), "decision")
+                    else:
+                        require(m["source"] == "human", "source")
+                except (ValueError, TypeError, KeyError, OSError, AttributeError) as error:
+                    print("生效凭据异常，交裁决", marker.name, str(error))
+                    no_exit = True
+                    continue
+                markers.discard(marker)
+                gated |= not r["environment_only"] or m["mode"] == "withdraw"
+                if m["mode"] == "withdraw":
+                    no_exit = True
+                    for role in ("native", "fable"):
+                        rec = receipt(r, role)
+                        if rec and rec.get("digest") == m["digest"]:
+                            for item in r[role + "_ids"]:
+                                if m["actions"][item]["action"] == "withdraw" and rec["items"][item] == "withdrawn":
+                                    withdrawn.add(item)
+            require(not (no_exit or markers) or rework or outcome == "approved", "route to arbiter after withdrawal or lost history")
+            for item, info in h["items"].items():
+                prior = previous_items.get(item, {})
+                require(info["status"] in ("open", "fixed", "deferred", "rejected", "superseded"), "invalid status")
+                require(type(info["blocking"]) is bool, "blocking must be boolean")
+                info["was_blocking"] = prior.get("was_blocking", False) or prior.get("blocking", False) or info["blocking"]
+                if info["status"] == "deferred" and prior.get("status") != "deferred" and info["was_blocking"]:
+                    require(item in withdrawn, "missing withdrawal: " + item)
+                if info["status"] == "open" and info["was_blocking"]:
+                    require(info["blocking"], "cannot downgrade: " + item)
+                    blocking.append(item)
+            require(outcome != "approved" or not blocking, "open blockers")
+            require(not rework or set(blocking) <= set(ids), "unassigned blockers")
+            require(not rerun or (original == "error" and evidence.strip()), "missing rerun evidence")
+            gate = rerun or original
+            require(gate in ("pass", "fail", "error", "skipped"), "gate result")
+            if gate in ("fail", "error"):
+                require(outcome != "approved" and (not rework or gate_item in blocking), "unresolved gate")
+            prior = [r for r in rounds[:-1] if r["outcome"] in ("changes_requested", "escalate")]
+            k = sum(r["lane"] == lane for r in prior)
+            b = sum(bool(r["fable_ids"]) and receipt(r, "fable") is not None for r in prior)
+            limit = {"quick": 2, "complex": 3}.get(lane, 4)
+            rebuilt = any(directory.glob("history.corrupt-*.json"))
+            # After a rebuild the step loop is an upper bound on the lost edge count.
+            gated |= bool(markers) or no_exit or (rebuilt and int(loop) >= limit)
+            route = "direct"
+            environment_only = False
+            if rework:
+                if k >= limit or (playbook == "quick" and gated):
+                    route = "loop"
+                elif playbook == "t123":
+                    if gated or (limit == 4 and (len(prior) >= 4 or (fable and b >= 2))):
+                        route = "ask"
+                    elif gate == "error" and blocking == [gate_item]:
+                        route = "ask"
+                        environment_only = not rebuilt
+            routing = dict(route=route, environment_only=environment_only, blocking_ids=blocking, gate_status=gate)
+            d.update(routing)
+            row.update(routing, gate_evidence=evidence)
+            if rework:
+                row["digest"] = digest(d)
+            (directory / "history.next.json").write_text(json.dumps(h, ensure_ascii=False, indent=2))
+            (directory / "dispatch.next.json").write_text(json.dumps(d, ensure_ascii=False, indent=2))
             return d
 
         history = directory / "history.json"
@@ -1041,17 +1396,31 @@ steps:
         os.replace(directory / "history.next.json", history)
         os.replace(directory / "dispatch.next.json", directory / "dispatch.json")
         print("COMMIT OK seq={seq} kind={kind} native={native_ids} fable={fable_ids}".format(**dispatch))
+        print("OUTCOME", "limit_review" if dispatch["route"] == "ask" else dispatch["outcome"])
+        print(f"REWORK_DIR={directory} lane={lane} triage_loop={loop} seq={dispatch['seq']}")
+        for path in sorted(directory.glob("decision-*.json")):
+            try:
+                decision = json.loads(path.read_text())
+                print("裁决", decision["gate"], decision["comment"].split(" ", 3)[-1])
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                print("裁决记录不可读", path.name, str(error))
+        for path in sorted(directory.glob("active-*.json")):
+            try:
+                active = json.loads(path.read_text())
+                print("生效", path.stem, active["mode"], active["source"], active["comment"])
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                print("生效记录不可读", path.name, str(error))
         PY
         看到 COMMIT OK 才能报告。COMMIT FAILED 按原因纠正后重新执行。
-        打回时 summary 与 fix_list 原文相同，以下三行置顶：
+        打回时 summary 与 fix_list 原文相同，首行原样照抄脚本打印的 REWORK_DIR 定位行，随后写：
         【本轮路由】handoff=none 或 handoff=fable（升级条目 Rx、Ry 已另行交给 Fable）；complex 固定 none
-        【预算】本线已派返工 k 轮（引擎上限 4，本次为第 k+1 轮）；Fable 升级已执行 b 轮（上限 2）；本 run 跨线累计返工 a 轮、重规划 r 次。complex 写引擎上限 3。
+        【预算】本线已派返工 k 轮（引擎基础额度 4，本次为第 k+1 轮）；Fable 升级已执行 b 轮（基础 2）；本 run 跨线累计返工 a 轮、重规划 r 次。complex 写引擎基础额度 3。
         【遗留】n 条（见 deferred 输出）
-        k/b/a/r 分别取 LANE_ROUNDS/FABLE_ROUNDS/RUN_ROUNDS/REPLANS。三条可升级线上，若 k<4 且（a≥4 或此次有升级且 b≥2），追加「【注意】本 run 累计已达自动返工上限，但本线引擎计数未到，不会自动打开 loop-limit 闸门，请 Manager 先请示用户」。
+        k/b/a/r 分别取 LANE_ROUNDS/FABLE_ROUNDS/RUN_ROUNDS/REPLANS。满额、此前已有闸门返工或仅余环境 error 时由脚本和引擎路由裁决。
         【本线条目】逐条写 Rn｜位置｜问题｜修复要求，没有填「无」
         【升级条目（仅编号；本线不要处理）】只列编号，没有填「无」
         【验证命令】列出可执行命令。
-        approved 的 fix_list 填「无」，summary 写理由与遗留条数。各 outcome 都填 deferred：历史中当前 deferred 按编号排序，每条 Rn｜位置｜问题｜首次提出于第 s 次分诊｜出现 n 次，无则「无」。rework_stats 汇总自动返工轮数、其中 Fable 已执行轮数、重规划次数、各升级条目本线/Fable 次数及是否修好、历次缺失回执。没有返工填「无返工」。
+        approved 的 fix_list 填「无」，summary 写理由与遗留条数。各 outcome 都填 deferred：历史中当前 deferred 按编号排序，每条 Rn｜位置｜问题｜首次提出于第 s 次分诊｜出现 n 次，无则「无」。rework_stats 按提交脚本打印的裁决与生效信息，每个完整闸门一行中文写规则号、轮次、理由、实际来源和模式（人工抢先或未生效须区分，含转人工决定），不贴 JSON。另汇总返工轮数、其中 Fable 已执行轮数、重规划次数、各升级条目本线/Fable 次数及是否修好、历次缺失回执。没有返工填「无返工」。
     inputs:
       gate_status: "{{ steps.t2_review_gate.outputs.gate_status }}"
       gate_report: "{{ steps.t2_review_gate.outputs.gate_report }}"
@@ -1059,7 +1428,7 @@ steps:
       verification_commands: ~
       root_cause: ~
       lane: ~
-      lane_note: "frontend_hard：首次实现与返工由 Opus 5.5 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。自动返工合计最多 4 轮，含最多 2 轮升级。再打回由 loop-limit 人工闸门决定。你是本线编码模型，核实审查意见只看证据。"
+      lane_note: "frontend_hard：首次实现与返工由 Opus 5.5 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。你是本线编码模型，核实审查意见只看证据。"
       reviewer_a: "Astra（reviewer_codex）"
       reviewer_b: "Neon（reviewer_neon）"
       verdict_a: "{{ steps.t3_review_frontend_codex.outputs.verdict }}"
@@ -1067,13 +1436,14 @@ steps:
       verdict_b: "{{ steps.t3_review_frontend_neon.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_frontend_neon.outputs.findings }}"
     outputs: &triage_outputs
-      fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；replan 时写新的根因证据与需要重新规划之处；approved 时填「无」；返工时首段为【本轮路由】【预算】【遗留】三行 }
+      fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；replan 时写新的根因证据与需要重新规划之处；approved 时填「无」；返工首行为定位行，随后列【本轮路由】【预算】【遗留】 }
       deferred: { type: string, description: 本 run 跨轮去重的遗留清单（编号、位置、问题、首次分诊序号、出现次数）；没有填「无」 }
-      rework_stats: { type: string, description: 自动返工、升级、重规划次数及升级条目结果与回执缺失；没有返工填「无返工」 }
-    outcomes: [approved, changes_requested, escalate, replan]
+      rework_stats: { type: string, description: 裁决规则、轮次、理由与生效情况，返工、升级、重规划次数及升级条目结果与回执缺失；没有返工填「无返工」 }
+    outcomes: [approved, changes_requested, escalate, limit_review, replan]
     on:
-      changes_requested: { goto: t2_fix_frontend, max_loops: 4 }
-      escalate: { goto: t2_fix_frontend, max_loops: 4 }
+      changes_requested: { goto: t2_fix_frontend, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
+      escalate: { goto: t2_fix_frontend, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
+      limit_review: { ask: "返工需裁决。回答即再跑一轮，没有停止选项。{{ report.summary }}", goto: t2_fix_frontend, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_backend
@@ -1090,7 +1460,7 @@ steps:
       verification_commands: ~
       root_cause: ~
       lane: ~
-      lane_note: "backend_hard：首次实现与返工由 Astra 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。自动返工合计最多 4 轮，含最多 2 轮升级。再打回由 loop-limit 人工闸门决定。"
+      lane_note: "backend_hard：首次实现与返工由 Astra 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。"
       reviewer_a: "Opus 5.5（reviewer_opus）"
       reviewer_b: "Neon（reviewer_neon）"
       verdict_a: "{{ steps.t3_review_backend_opus.outputs.verdict }}"
@@ -1098,10 +1468,11 @@ steps:
       verdict_b: "{{ steps.t3_review_backend_neon.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_backend_neon.outputs.findings }}"
     outputs: *triage_outputs
-    outcomes: [approved, changes_requested, escalate, replan]
+    outcomes: [approved, changes_requested, escalate, limit_review, replan]
     on:
-      changes_requested: { goto: t2_fix_backend, max_loops: 4 }
-      escalate: { goto: t2_fix_backend, max_loops: 4 }
+      changes_requested: { goto: t2_fix_backend, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: neon_xhigh } } }
+      escalate: { goto: t2_fix_backend, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: neon_xhigh } } }
+      limit_review: { ask: "返工需裁决。回答即再跑一轮，没有停止选项。{{ report.summary }}", goto: t2_fix_backend, decider: { by: role, role: arbiter, agent: { tier: neon_xhigh } } }
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_routine
@@ -1118,7 +1489,7 @@ steps:
       verification_commands: ~
       root_cause: ~
       lane: ~
-      lane_note: "routine：首次实现与返工由 Neon 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。自动返工合计最多 4 轮，含最多 2 轮升级。再打回由 loop-limit 人工闸门决定。"
+      lane_note: "routine：首次实现与返工由 Neon 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。"
       reviewer_a: "Astra（reviewer_codex）"
       reviewer_b: "Opus 5.5（reviewer_opus）"
       verdict_a: "{{ steps.t3_review_routine_codex.outputs.verdict }}"
@@ -1126,10 +1497,11 @@ steps:
       verdict_b: "{{ steps.t3_review_routine_opus.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_routine_opus.outputs.findings }}"
     outputs: *triage_outputs
-    outcomes: [approved, changes_requested, escalate, replan]
+    outcomes: [approved, changes_requested, escalate, limit_review, replan]
     on:
-      changes_requested: { goto: t2_fix_routine, max_loops: 4 }
-      escalate: { goto: t2_fix_routine, max_loops: 4 }
+      changes_requested: { goto: t2_fix_routine, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
+      escalate: { goto: t2_fix_routine, max_loops: 4, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
+      limit_review: { ask: "返工需裁决。回答即再跑一轮，没有停止选项。{{ report.summary }}", goto: t2_fix_routine, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_complex
@@ -1146,7 +1518,7 @@ steps:
       verification_commands: ~
       root_cause: ~
       lane: ~
-      lane_note: "complex：Tier 2 首次实现与全部返工都由 Fable 编码，没有升级；自动返工最多 3 轮，再打回由 loop-limit 人工闸门决定。"
+      lane_note: "complex：Tier 2 首次实现与全部返工都由 Fable 编码，没有升级；基础 3 轮，满额由 Astra 裁决加轮、撤回或转人。"
       reviewer_a: "Astra（reviewer_codex）"
       reviewer_b: "Opus 5.5（reviewer_opus）"
       verdict_a: "{{ steps.t3_review_complex_codex.outputs.verdict }}"
@@ -1154,7 +1526,8 @@ steps:
       verdict_b: "{{ steps.t3_review_complex_opus.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_complex_opus.outputs.findings }}"
     outputs: *triage_outputs
-    outcomes: [approved, changes_requested, replan]
+    outcomes: [approved, changes_requested, limit_review, replan]
     on:
-      changes_requested: { goto: t2_fix_complex, max_loops: 3 }
+      changes_requested: { goto: t2_fix_complex, max_loops: 3, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
+      limit_review: { ask: "返工需裁决。回答即再跑一轮，没有停止选项。{{ report.summary }}", goto: t2_fix_complex, decider: { by: role, role: arbiter, agent: { tier: codex_persistent } } }
       replan: { goto: t1_draft, max_loops: 2 }
