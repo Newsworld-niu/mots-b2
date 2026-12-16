@@ -173,6 +173,76 @@
     "starts": "tout",
     "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
   },
+  "cest-ilest:8r07v5": {
+    "cue": "书面复数",
+    "starts": "ce",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ce-sont-plural-register"
+  },
+  "cest-ilest:1sejtmr": {
+    "cue": "书面复数",
+    "starts": "Ce sont",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ce-sont-plural-register"
+  },
+  "cest-ilest:1yhah73": {
+    "cue": "人称代词 + être",
+    "starts": "elle",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-adj-job-zero-article"
+  },
+  "cest-ilest:1cybiyf": {
+    "cue": "某处「有」",
+    "starts": "il y",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-il-y-a-existence-and-voici-voila"
+  },
+  "cest-ilest:1rny08f": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-un-job-err"
+  },
+  "cest-ilest:17dvtm7": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:6wencb": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:vtiakw": {
+    "cue": "Cette place, c'est",
+    "starts": "Cette place, c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-general-masc-sg-err"
+  },
+  "cest-ilest:eodr1r": {
+    "cue": "只调整原句主谓结构",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-tonic-pronoun"
+  },
+  "cest-ilest:3zoayc": {
+    "cue": "人称代词 + être",
+    "starts": "ils",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-adj-job-zero-article"
+  },
+  "cest-ilest:1syxig3": {
+    "cue": "保留原词 froid",
+    "starts": "j'ai",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-weather-il-fait-and-contrast-err"
+  },
+  "cest-ilest:8hbiy1": {
+    "cue": "用中性主语 + être",
+    "starts": "c'est",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-adv-prep-location-time"
+  },
   "cest-ilest:kazgse": {
     "cue": "以 Qui 开头",
     "starts": "Qui",
@@ -203,14 +273,175 @@
     "starts": "c'est",
     "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
   },
+  "passif:idp13y": {
+    "cue": "未完成过去时",
+    "tense": "imp",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:1d4ua0o": {
+    "cue": "Les demandes…",
+    "starts": "Les demandes",
+    "tense": "fut",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:kzr0rn": {
+    "cue": "Ce jardin…",
+    "starts": "Ce jardin",
+    "tense": "imp",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:179c4qy": {
+    "cue": "用代词式动词",
+    "starts": "se",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:10lehcu": {
+    "cue": "改用 on 开头",
+    "starts": "On",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-alt-on-and-se-faire-boundary"
+  },
+  "passif:1e52f1s": {
+    "cue": "Cette expression…",
+    "starts": "Cette expression s'utilise",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:u0m6gj": {
+    "cue": "日常口语回顾今早已结束的一次会面，不用 venir de",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:1jimw64": {
+    "cue": "Les nouvelles consignes…",
+    "starts": "Les nouvelles consignes",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:9gpb8t": {
+    "cue": "日常口语述说入场时已完成的一次动作，不用 venir de",
+    "starts": "on",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-no-coi-person-blocker-err"
+  },
+  "passif:td3cf4": {
+    "cue": "Un jour de congé…",
+    "starts": "Un jour de congé",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-no-coi-person-blocker-err"
+  },
+  "passif:142maiw": {
+    "cue": "日常口语承接前句完成动作，不用 venir de",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "passif:1fhpri5": {
+    "cue": "日常口语叙述",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "passif:k3dtb9": {
+    "cue": "用 c'est nous qui",
+    "starts": "c'est nous qui",
+    "source": "data/grammar/coverage/passif.json#passif-agent-pronoun-register"
+  },
+  "passif:1y1d3sz": {
+    "cue": "Les contrats…",
+    "starts": "Les contrats",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-modal-inf-core-err"
+  },
+  "passif:1af32kj": {
+    "cue": "日常口语回顾今早已结束的一次行动，不用 venir de",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:1nry175": {
+    "cue": "当前要求",
+    "starts": "doit",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-modal-inf-core-err"
+  },
+  "passif:aikhp2": {
+    "cue": "日常口语叙述昨晚已完成的一次表决",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:16uwkdr": {
+    "cue": "改写为被动语态",
+    "starts": "Deux suspects",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:ggqdzq": {
+    "cue": "不出现施动者",
+    "starts": "Mon vélo",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-alt-on-and-se-faire-boundary"
+  },
   "passif:8535hj": {
     "cue": "以 Votre proposition 开头",
     "starts": "Votre proposition",
     "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
   },
+  "passif:cmpb60": {
+    "cue": "日常口语表刚才已完成",
+    "starts": "a",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-adverb-postposed-neg"
+  },
+  "passif:v7ngys": {
+    "cue": "保留动词 fabriquer",
+    "starts": "est fabriqué",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:vqmi2r": {
+    "cue": "日常对话语体",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
   "passif:1qb4yr3": {
-    "cue": "以 Nous 开头",
+    "cue": "以 Nous 直接作主语",
     "starts": "Nous",
+    "tense": "pres",
+    "compound": true,
     "source": "data/grammar/coverage/passif.json#passif-agent-pronoun-register"
+  },
+  "passif:1qxum9y": {
+    "cue": "用 avoir 作助动词的被动形式",
+    "starts": "avait",
+    "tense": "imp",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pqp-recent-cond-subj"
+  },
+  "passif:sgx0rx": {
+    "cue": "保留动词 comporter",
+    "starts": "comporte",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-measure-and-restricted-verbs"
   }
 }

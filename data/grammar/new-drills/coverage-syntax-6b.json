@@ -49,9 +49,9 @@
         "k": "f",
         "s": "— Qui sonne à la porte ? — {Ce sont nous}, ouvrez-nous !",
         "r": ["C'est nous"],
-        "h": "如有错，保留完整主谓结构（不省略动词）修改划线部分",
+        "h": "如有错，只调整原句主谓结构（不省略动词、不扩写成强调句）修改划线部分",
         "z": "——谁在按门铃？——是我们，快给我们开门！",
-        "y": "重读代词 nous（及 vous）前须保持单数 C'est，不能写作 Ce sont nous → C'est nous（按提示保留完整主谓结构）",
+        "y": "重读代词 nous（及 vous）前须保持单数 C'est，不能写作 Ce sont nous → C'est nous（按提示只调整原句主谓结构、不省略动词且不扩写成强调句）",
         "g": "ci-cest-det-noun"
       },
       {
@@ -63,14 +63,14 @@
         "g": "ci-cest-det-noun"
       },
       {
-        "s": "— Combien coûte ce manteau en laine ? — [C'est] quatre-vingts euros.",
-        "z": "——这件羊毛大衣多少钱？——八十欧元。",
+        "s": "— Combien coûte ce billet de TGV pour Lyon, et quelle est la durée du trajet ? — [C'est quatre-vingts euros et c'est deux heures] de voyage.",
+        "z": "——这张去里昂的高铁票多少钱，车程多久？——八十欧元，车程两小时。",
         "x": [
-          ["Il est", "回答 Combien coûte 报整体价格用中性 C'est + 金额，不用人称代词 Il est"],
-          ["Il a", "回答 Combien coûte 报商品价格 quatre-vingts euros 用中性 C'est，不用表领属的 Il a"],
-          ["Il y a", "回答 Combien coûte 报商品价格用 C'est，不用表示存在的 il y a"]
+          ["Il est quatre-vingts euros et il est deux heures", "回答 Combien coûte 与 quelle est la durée 报整体金额与整体时长用中性 C'est，不用人称代词或报钟点的 Il est"],
+          ["Il a quatre-vingts euros et il a deux heures", "回答价格 quatre-vingts euros 与行程时长 deux heures de voyage 用中性 C'est，不用表领属的 Il a"],
+          ["Il y a quatre-vingts euros et il y a deux heures", "回答 Combien coûte 与 durée du trajet 报价格和车程时长用 C'est，不用表示某处存在的 il y a"]
         ],
-        "y": "金额或时长作为一个整体看待时常用单数 C'est + 数量短语",
+        "y": "金额（quatre-vingts euros）与时长（deux heures de voyage）视作整体看待时均常用单数 c'est（逐个强调多个单位时书面才用 ce sont）",
         "g": "ci-cest-det-noun"
       },
       {
@@ -240,14 +240,14 @@
         "g": "ci-time-date"
       },
       {
-        "s": "Dîner à vingt-trois heures en semaine, [c'est trop tard] pour les enfants.",
-        "z": "工作日晚上十一点吃晚饭，对孩子们来说太晚了。",
+        "s": "Dépêche-toi, [il est déjà tard, et dîner à vingt-trois heures, c'est trop tard] pour les enfants.",
+        "z": "快点，现在已经很晚了，而且晚上十一点吃晚饭对孩子们来说太晚了。",
         "x": [
-          ["il est trop tard", "空前有不定式话题 Dîner à vingt-trois heures，评价这个用餐时机太晚而非报当前钟点，须用 c'est"],
-          ["il fait trop tard", "il fait 用于说天气，评价前文 Dîner à vingt-trois heures 的时机早晚不用 il fait"],
-          ["c'est trop tarde", "评价前文 Dîner 的时机用副词 tard（不变形），没有阴性形式 *tarde"]
+          ["c'est déjà tard, et dîner à vingt-trois heures, il est trop tard", "前句报当前时间已晚用无人称 il est déjà tard，后句评价不定式安排 dîner à vingt-trois heures 用 c'est trop tard，此处主语颠倒"],
+          ["il fait déjà tard, et dîner à vingt-trois heures, il fait trop tard", "承接 Dépêche-toi 与 dîner，il fait 用于说天气，报当前时间早晚（il est tard）与评价安排时机（c'est trop tard）均不用 il fait"],
+          ["il est déjà tarde, et dîner à vingt-trois heures, c'est trop tarde", "前文 Dépêche-toi 与 dîner à vingt-trois heures 后的 tard 是不变副词，没有阴性形式 *tarde"]
         ],
-        "y": "报当前时间早晚用 il est tard / tôt；评价某个具体时刻或安排的时机时用 c'est（如 C'est trop tard pour dîner）",
+        "y": "报当前时间早晚用无人称 il est tard / tôt；评价某个具体安排的时机时用 c'est（如 dîner à vingt-trois heures, c'est trop tard）",
         "g": "ci-time-date"
       },
       {
@@ -525,12 +525,12 @@
         "g": "ci-adj-de-vs-a"
       },
       {
-        "s": "Ne cherche plus l'entrée du musée : [c'est ici], juste après le feu rouge.",
-        "z": "别再找博物馆入口了：就在这儿，过了红绿灯就是。",
+        "s": "Ne cherche plus l'entrée de la gare : [c'est ici], juste après le feu rouge.",
+        "z": "别再找火车站入口了：就在这儿，过了红绿灯就是。",
         "x": [
-          ["il est ici", "后接地点副词 ici 且空前 l'entrée 为阴性名词，泛指指认地点用中性 c'est ici，不能用阳性 il est"],
-          ["il y a ici", "回答 l'entrée du musée 的位置，il y a 后须接名词说明某处「有」什么，不能直接接地点副词 ici"],
-          ["c'est à ici", "回答 l'entrée du musée 的位置，ici 本身是地点副词，前面不能再加介词 à"]
+          ["il est ici", "后接地点副词 ici 且空前 l'entrée de la gare 全为阴性名词，泛指指认地点用中性 c'est ici，不能用阳性 il est"],
+          ["il y a ici", "回答 l'entrée de la gare 的位置，il y a 后须接名词说明某处「有」什么，不能直接接地点副词 ici"],
+          ["c'est à ici", "回答 l'entrée de la gare 的位置，ici 本身是地点副词，前面不能再加介词 à"]
         ],
         "y": "c'est 可直接接地点副词（ici、là-bas、en face）交代位置",
         "g": "ci-cest-adv-prep"
@@ -540,7 +540,7 @@
         "z": "拿着，把桌上的东西都拿去吧：都是给你的！",
         "x": [
           ["il est pour toi", "空前 tout ce qui est sur la table 为泛指整体而非具体阳性单数名词，不能用 il est"],
-          ["elle est pour toi", "空前并非特指单个阴性名词（table 仅作地点），指认整批物品须用中性 c'est"],
+          ["ça est pour toi", "承接前文 tout ce qui est sur la table，中性主语在系动词 être 前缩合写作 c'est，不能写作 *ça est"],
           ["il y a pour toi", "承接前文 sur la table 交代受益对象，il y a 后须接名词表示存在，不能直接接介词短语"]
         ],
         "y": "c'est + pour + 重读代词/名词用来交代受益对象",
@@ -559,11 +559,11 @@
       },
       {
         "k": "t",
-        "s": "La réunion de rentrée, [c'est] demain matin à neuf heures.",
-        "a": ["ce sera", "ça sera", "cela sera"],
-        "h": "话题前置后交代时间安排（中性主语 + 单个 être 变位，不加 aller）",
-        "z": "开学例会安排在明天上午九点。",
-        "y": "话题前置后直接引出时间副词短语 demain matin 用中性主语 + être，现在用 c'est、将来用 ce sera / ça sera / cela sera 均合法",
+        "s": "Chaque semaine, la réunion d'équipe, [c'est à] neuf heures précises.",
+        "a": [],
+        "h": "话题前置后交代固定时间安排（用中性主语 + être + 介词 à）",
+        "z": "每周的团队例会都安排在整整九点。",
+        "y": "话题前置后直接引出介词时间短语（à neuf heures précises）用中性主语 + être，且 Chaque semaine 表固定惯例，作 c'est à",
         "g": "ci-cest-adv-prep"
       },
       {
@@ -587,7 +587,7 @@
         "s": "Voici notre nouvelle collègue de Lyon : [c'est une Française] très dynamique.",
         "z": "这位是我们从里昂来的新同事：她是一位很有活力的法国人。",
         "x": [
-          ["elle est une Française", "前文 Voici notre nouvelle collègue 为初次介绍指认语境，带不定冠词 une 的国籍名词短语用 c'est；规范教学不推荐介绍语境用 elle est une + 国籍名词"],
+          ["ça est une Française", "前文 Voici notre nouvelle collègue 为介绍指认语境，中性主语在系动词 être 前须缩合写作 c'est，不能写作 *ça est"],
           ["c'est française", "前文 Voici notre nouvelle collègue 指具体的人，c'est 后不能直接接无冠词国籍形容词"],
           ["elle est la française", "前文 Voici notre nouvelle collègue 初次介绍「一位」法国女性而非特指，且带冠词指人名词须大写（la Française）"]
         ],
@@ -683,14 +683,14 @@
         "g": "ci-tense-neg-neutral"
       },
       {
-        "s": "— Tu as passé ton examen oral hier ? — Oui, et finalement [ça a été] plus facile que prévu !",
-        "z": "——你昨天考完口试了吗？——考完了，结果比预想的要容易！",
+        "s": "— Vous avez réussi à tout organiser hier ? — Oui, et finalement [ça a été] plus facile que prévu !",
+        "z": "——你们昨天顺利把一切都安排好了吗？——是的，结果比预想的要容易！",
         "x": [
-          ["c'est été", "承接前句 examen oral hier，être 的复合过去时以 avoir 作助动词（a été），不能写作 *c'est été"],
-          ["ce a été", "承接前句 examen oral hier，日常复合过去时用 ça a été（书面偶见带软音符的 ç'a été），不能不省音直写 *ce a été"],
-          ["il a été", "承接前句 Tu as passé ton examen oral hier 评价整场口试经历，中性评价用 ça a été，不用 il a été"]
+          ["c'est été", "承接前句 Vous avez réussi à tout organiser hier，être 的复合过去时以 avoir 作助动词（a été），不能写作 *c'est été"],
+          ["ce a été", "承接前句 Vous avez réussi à tout organiser hier，日常复合过去时用 ça a été（书面偶见带软音符的 ç'a été），不能不省音直写 *ce a été"],
+          ["il a été", "前句 Vous avez réussi à tout organiser hier 是整件事而非阳性单数名词，且后无 de + 不定式或 que 从句，不能用 il a été，中性事件回顾用 ça a été"]
         ],
-        "y": "c'est 的复合过去时在日常法语中常用 ça a été（书面偶见变体 ç'a été）",
+        "y": "c'est 的复合过去时在日常法语中常用 ça a été（书面偶见变体 ç'a été），用于回顾整件事而非指代具体阳性名词",
         "g": "ci-tense-neg-neutral"
       },
       {
@@ -954,9 +954,9 @@
         "k": "f",
         "s": "Dans cette région, le fromage de chèvre {se fabrique par les bergers} au printemps.",
         "r": ["est fabriqué par les bergers"],
-        "h": "如有错，保留施动者与原动词时态修改划线部分",
+        "h": "如有错，保留动词 fabriquer、原动词时态（当下常规）与原施动者修改划线部分",
         "z": "在这个地区，山羊奶酪在春季由牧羊人制作。",
-        "y": "代动式被动 se fabrique 不能带 par 引出施动者；按提示保留施动者须改回标准被动 est fabriqué par les bergers（若不交代施动者，才可删去 par 短语作 se fabrique 或 est fabriqué）",
+        "y": "代动式被动 se fabrique 不能带 par 引出施动者；按提示保留动词 fabriquer、当下常规时态与原施动者，须改回标准被动 est fabriqué par les bergers（若不交代施动者，才可删去 par 短语作 se fabrique 或 est fabriqué）",
         "g": "passif-alternatives"
       },
       {
@@ -1092,8 +1092,8 @@
         "s": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises [ont été montées] directement dans la chambre par le bagagiste.",
         "z": "昨晚我们一到酒店，行李就被行李员直接送进了房间。",
         "x": [
-          ["sont montées", "前有过去事件 Quand nous sommes arrivés … hier soir 与施动者 par le bagagiste，monter 此处作及物动词「搬上去」，过去被动须用 ont été montées"],
-          ["ont montées", "主语 nos valises 是被搬上去的对象，缺少 été 会错成主动形式"],
+          ["sont été montées", "主语 nos valises 搭配 par le bagagiste 构成复合过去时被动，助动词须用 avoir（ont été），不能写作 *sont été"],
+          ["ont montées", "主语 nos valises 是被搬上去的对象且后有施动者 par le bagagiste，缺少 été 会错成主动形式"],
           ["ont été montés", "主语 nos valises 为阴性复数名词，过去分词须配合阴性复数 montées"]
         ],
         "y": "monter、descendre、sortir、rentrer、passer 作及物动词时可以变被动（带施动者或物主语），复合过去时被动用 avoir + été + 过去分词",
@@ -1103,33 +1103,33 @@
         "s": "Après la fête d'hier soir, les tables du jardin [ont été rentrées et les cartons ont été sortis] par les bénévoles.",
         "z": "昨晚聚会结束后，花园里的桌子被志愿者搬回室内，纸箱也被搬了出来。",
         "x": [
-          ["sont rentrées et les cartons sont sortis", "前有 Après la fête d'hier soir 与施动者 par les bénévoles，此处 rentrer（搬入）和 sortir（搬出）均为及物过去被动，须用 ont été + 过去分词"],
-          ["ont rentrées et les cartons ont sortis", "主语 les tables 与 les cartons 为动作承受者，缺少 été 会错成主动形式"],
+          ["sont été rentrées et les cartons sont été sortis", "主语 les tables 与 les cartons 搭配 par les bénévoles 构成复合过去时被动，助动词须用 avoir（ont été），不能写作 *sont été"],
+          ["ont rentrées et les cartons ont sortis", "主语 les tables 与 les cartons 为动作承受者且后有施动者 par les bénévoles，缺少 été 会错成主动形式"],
           ["ont été rentrés et les cartons ont été sorties", "les tables 为阴性复数配 rentrées，les cartons 为阳性复数配 sortis，此处阴阳性配合颠倒"]
         ],
-        "y": "rentrer（搬回室内）与 sortir（搬到室外）作及物动词时可构成被动，过去事件用 ont été + 配合过去分词",
+        "y": "rentrer（搬回室内）与 sortir（搬到室外）作及物动词时可构成被动，日常叙述过去事件常用 ont été + 配合过去分词",
         "g": "passif-vs-etre-pc"
       },
       {
         "s": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main [a été passé] au scanner par l'agent de sécurité.",
         "z": "昨天在机场安检时，每件手提行李都由安检员送过了扫描仪。",
         "x": [
-          ["est passé", "前有过去事件 Lors du contrôle d'hier 与施动者 par l'agent de sécurité，此处 passer 作及物动词「送过安检」，过去被动须用 a été passé"],
-          ["a passé", "主语 chaque bagage à main 是被送过扫描仪的受事，缺少 été 会错成主动形式"],
+          ["est été passé", "主语 chaque bagage à main 搭配 par l'agent de sécurité 构成复合过去时被动，助动词须用 avoir（a été），不能写作 *est été"],
+          ["a passé", "主语 chaque bagage à main 是被送过扫描仪的受事且后有 par l'agent de sécurité，缺少 été 会错成主动形式"],
           ["a été passée", "主语 chaque bagage（un bagage）为阳性单数，过去分词须用阳性单数 passé，不加阴性 -e"]
         ],
         "y": "passer 作及物动词（「送过、递过、通过处理」）时可正常变被动（a été passé au scanner），区别于不及物主动过去 est passé",
         "g": "passif-vs-etre-pc"
       },
       {
-        "s": "À l'arrivée du train en gare, les passagers [sont descendus] sur le quai avec leurs sacs.",
-        "z": "火车进站停稳后，乘客们拎着包走下了站台。",
+        "s": "À l'arrivée du train en gare, les passagers [sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues] par le bagagiste.",
+        "z": "火车进站停稳后，乘客们独自走下站台，而沉重的行李箱由行李员搬了下来。",
         "x": [
-          ["ont été descendus", "主语 les passagers 拎包自行下车且无施动者，descendre 作不及物动词表自行移动，用 être 构成主动复合过去时"],
-          ["sont descendu", "être 助动词主动复合过去时中，过去分词须与复数主语 les passagers 配合加 -s"],
-          ["ont descendus", "主语 les passagers 自行下车为不及物用法，助动词用 être 而非 avoir"]
+          ["ont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues", "前句 les passagers 自行下车（sans aide sur le quai）无直接宾语，descendre 作不及物移动动词须以 être 作助动词（sont descendus），不用 avoir"],
+          ["sont descendu sans aide sur le quai, tandis que les lourdes malles ont été descendus", "前句主语 les passagers 为阳性复数须作 descendus，后句主语 les lourdes malles 为阴性复数须作 descendues"],
+          ["sont descendus sans aide sur le quai, tandis que les lourdes malles ont descendues", "后句 les lourdes malles 为受事且后有施动者 par le bagagiste，及物被动复合过去时须保留 été（ont été descendues），缺少 été 会错成主动形式"]
         ],
-        "y": "descendre 无直接宾语表自身移动时为不及物主动复合过去时（sont descendus），区别于及物被动（ont été descendues）",
+        "y": "descendre 无直接宾语表自行移动时为不及物主动复合过去时（sont descendus），带直接宾语作及物动词（搬下）时可正常变被动（ont été descendues）",
         "g": "passif-vs-etre-pc"
       },
       {
@@ -1193,10 +1193,10 @@
       {
         "k": "x",
         "q": "Cette maquette a été dessinée par nous.",
-        "h": "改用更自然的日常主动句（以 Nous 开头，保持同一完成事件）：Nous…",
+        "h": "改用更自然的日常主动句（以 Nous 直接作主语，宾语名词组紧跟分词后、不作逗号复指，保持同一完成事件）：Nous…",
         "a": ["Nous avons dessiné cette maquette."],
         "z": "这个模型是我们画的。",
-        "y": "施动者为人称代词 nous 时，par nous 虽合语法但偏生硬，改为主动句 Nous avons dessiné cette maquette 更自然",
+        "y": "施动者为人称代词 nous 时，par nous 虽合语法但偏生硬；按提示以 Nous 直接作主语且宾语紧跟分词后不作复指，改为主动句 Nous avons dessiné cette maquette. 更自然",
         "g": "passif-agent-pronoun"
       },
       {
@@ -1291,14 +1291,14 @@
         "g": "passif-exceptions"
       },
       {
-        "s": "Avant l'expédition, tous les colis [sont pesés et mesurés] au comptoir de la poste.",
-        "z": "寄出之前，每个包裹都在邮局柜台称重并测量尺寸。",
+        "s": "À l'atelier, la planche [est mesurée par l'artisan et mesure deux mètres, tandis que le colis est pesé et pèse] trois kilos.",
+        "z": "在工坊里，木板由工匠测量且长两米，而包裹正在称重且重三公斤。",
         "x": [
-          ["sont coûtés et valus", "主语 tous les colis 配 coûtés / valus 不成立：coûter（值多少钱）与 valoir（价值）表度量义，不能构成标准被动语态"],
-          ["sont pesé et mesuré", "此处 peser 与 mesurer 表具体的称重、测量及物动作，被动过去分词须与复数主语 tous les colis 配合为 pesés et mesurés"],
-          ["ont pesés et mesurés", "主语 tous les colis 是被称重测量的受事，缺少 être 会错成主动形式"]
+          ["est mesurée par l'artisan et est mesurée deux mètres, tandis que le colis est pesé et est pesé", "后两处接度量数量 deux mètres 与 trois kilos，mesurer / peser 表「长几米、重几公斤」的度量义时无被动语态，须用主动式 mesure / pèse"],
+          ["mesure par l'artisan et mesure deux mètres, tandis que le colis pèse et pèse", "主语 la planche 与 le colis 在 À l'atelier 处作被测量、被称重的受事，搭配施动者 par l'artisan 须用被动语态 est mesurée / est pesé，不能只用主动式"],
+          ["est mesuré par l'artisan et mesure deux mètres, tandis que le colis est pesée et pèse", "主语 la planche 为阴性单数配 mesurée，主语 le colis（un colis）为阳性单数配 pesé，此处阴阳性配合颠倒"]
         ],
-        "y": "peser 与 mesurer 表具体「称重/测量」及物动作时可正常变被动，区别于无被动的度量义（coûter、valoir 及「重几公斤/长几米」）",
+        "y": "peser 与 mesurer 表具体「称重/测量」及物动作时可正常变被动（est mesurée par / est pesé），表「重几公斤/长几米」的度量义时无标准被动，须用主动式（mesure deux mètres / pèse trois kilos）",
         "g": "passif-exceptions"
       },
       {
@@ -1313,23 +1313,34 @@
         "g": "passif-exceptions"
       },
       {
-        "s": "Bien que « avoir » (possession) et « comporter » n'aient pas de passif, « vouloir » au sens transitif de décider/souhaiter l'accepte : « Cette réforme [a été voulue] par le gouvernement. »",
-        "z": "虽然表领属的 avoir 和 comporter 无被动，但及物动词 vouloir 表「有意促成」时可构成被动：「这项改革是政府有意推动的。」",
+        "s": "Au sens transitif de décider ou souhaiter un projet, « vouloir » admet le passif : « Cette réforme [a été voulue] par le gouvernement. »",
+        "z": "在表示「有意促成、期望」的及物义下，vouloir 可以构成被动：「这项改革是政府有意推动的。」",
         "x": [
-          ["a été eue", "表领属的 avoir 不能构成标准被动语态（不说 *a été eue）"],
-          ["a été comportée", "comporter（包含）不能构成标准被动语态"],
-          ["a été voulu", "主语 Cette réforme 为阴性单数，过去分词须配合为 voulue"]
+          ["est été voulue", "主语 Cette réforme 搭配 par le gouvernement 构成复合过去时被动，助动词须用 avoir（a été），不能写作 *est été"],
+          ["a voulue", "主语 Cette réforme 是被推动的受事且后有 par le gouvernement，缺少 été 会错成主动形式"],
+          ["a été voulu", "主语 Cette réforme 为阴性单数，过去分词须配合阴性单数 voulue"]
         ],
-        "y": "avoir（领属）、pouvoir（情态）、comporter 无被动；但 vouloir qqch 表「期望、有意促成」可作 être voulu(e) par（区别于情态 vouloir + 不定式）",
+        "y": "vouloir 须按义项区分：情态 vouloir + 不定式无被动，但及物 vouloir qqch 表「有意促成、期望」可作 être voulu(e) par",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Pour décrire un studio qui possède une grande terrasse sans enfreindre les limites du passif, on écrit : « [Ce studio a une grande terrasse ensoleillée]. »",
+        "z": "在遵守被动语态配价限制的前提下，描述「这间单身公寓带有一个向阳大露台」应写作：「Ce studio a une grande terrasse ensoleillée.」",
+        "x": [
+          ["Une grande terrasse ensoleillée est eue par ce studio", "题干考查 limites du passif，表领属的 avoir 无标准被动语态，不能写作 *est eue par"],
+          ["Une grande terrasse ensoleillée a été eue par ce studio", "题干考查 limites du passif，表领属的 avoir 不能构成复合过去时被动 *a été eue par"],
+          ["Ce studio est comporté d'une grande terrasse ensoleillée", "题干考查 limites du passif，comporter（包含）同样无标准被动语态，不能写作 *est comporté de"]
+        ],
+        "y": "表领属的 avoir（以及 comporter）虽可带宾语，但不能构成标准被动语态，须保持主动式",
         "g": "passif-exceptions"
       },
       {
         "k": "f",
-        "s": "L'appartement que nous visitons {est comporté de} trois chambres lumineuses.",
-        "r": ["comporte"],
-        "h": "如有错，保留动词 comporter 改用主动语态修改划线部分",
+        "s": "L'appartement que nous visitons {est comporté de trois chambres} lumineuses.",
+        "r": ["comporte trois chambres"],
+        "h": "如有错，保留动词 comporter 与原宾语改用主动语态修改划线部分",
         "z": "我们正在参观的这套公寓包含三间采光充足的卧室。",
-        "y": "comporter（包含）不能构成标准被动语态，按提示保留动词 comporter 改为主动式 comporte（直接及物，不加 de）",
+        "y": "comporter（包含）不能构成标准被动语态，按提示保留动词 comporter 与原宾语改为主动式 comporte trois chambres（直接及物，不加 de）",
         "g": "passif-exceptions"
       },
       {

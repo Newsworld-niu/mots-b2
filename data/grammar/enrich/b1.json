@@ -6686,6 +6686,11 @@
               "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent.",
               "昨天安检时，每件手提行李都由安检员送过了扫描仪。",
               "passer 作及物动词（送过、处理）时可正常变被动，区别于不及物主动过去 est passé"
+            ],
+            [
+              "À l'arrivée du train, les passagers {v:sont} descendu{a:s} seuls sur le quai, et les lourdes malles {v:ont été} descendu{a:es} par le bagagiste.",
+              "火车进站后，乘客们独自走下了站台，沉重的行李箱则由行李员搬了下来。",
+              "同一动词 descendre 既可作不及物主动过去（sont descendus），也可作及物被动（ont été descendues）"
             ]
           ]
         },
@@ -6719,6 +6724,16 @@
               "Tous les candidats {v:ont été} inform{a:és} hier, les habitants {v:ont été} prévenu{a:s} dès l'aube, et une pièce d'identité {v:est} demand{a:ée} en ligne.",
               "全体考生昨天已获通知，居民清晨就收到了提醒，网上注册需要提供身份证件。",
               "informer / prévenir qqn 直宾接人可被动；demander qqch 的直宾物亦可作被动主语"
+            ],
+            [
+              "À la fin du stage, {c:on} nous a donné un certificat, et à l'accueil, {c:on} m'a demandé mon invitation.",
+              "实习结束时大家发给了我们一张证书，在前台也有人请我出示邀请函。",
+              "donner qqch à qqn 与 demander qqch à qqn 中「人」是间宾，不用被动，改用 on + 间宾代词 + 主动式"
+            ],
+            [
+              "Claire attend encore des nouvelles : {c:on} ne lui a pas encore répondu.",
+              "克莱尔还在等消息：还没人回复她呢。",
+              "répondre à qqn 的「人」是间接宾语，改用 on + lui + 主动式"
             ]
           ]
         },
@@ -6823,6 +6838,11 @@
               "Cette réforme {v:a été} voulu{a:e} par le gouvernement, alors que cet appartement comporte trois chambres et que nul ne peut tout prévoir.",
               "这项改革是政府有意推动的，而这套公寓包含三间卧室、谁也无法预见一切。",
               "及物 vouloir qqch 可被动；comporter、领属 avoir 与情态 pouvoir 无标准被动"
+            ],
+            [
+              "Ce studio {v:a} deux grandes fenêtres sur cour et {v:comporte} une cuisine ouverte.",
+              "这间单身公寓有两扇朝院子的大窗，并带有一间开放式厨房。",
+              "领属 avoir 与 comporter 虽带宾语但不能变为标准被动语态"
             ]
           ]
         },
@@ -7040,11 +7060,11 @@
         { "match": "À la fin du stage, nous avons été donné un certificat officiel.", "g": "passif-no-coi" },
         { "match": "Les habitants du quartier ont été prévenus dès l'aube par les pompiers.", "g": "passif-no-coi" },
         { "match": "La direction a accordé un jour de congé aux employés.", "g": "passif-no-coi", "y": "accorder qqch à qqn 中，由直接宾语 un jour de congé 作被动主语，间接宾语 aux employés 保留在后面（与 par la direction 两种先后语序皆可）" },
-        { "match": "Hier soir, Sophie a été invitée au dîner de l'ambassade.", "g": "passif-vs-etre-pc" },
+        { "match": "Hier soir, Sophie a été invitée au dîner de l'ambassade.", "g": "passif-vs-etre-pc", "y": "不要把 est invitée 当成过去时（那是现在时被动）；搭配 hier soir 日常叙述过去被动事件常用复合过去时被动 a été invitée（书面叙事可用简单过去时 fut invitée，历史现在时另论）", "e": { "est invitée": "est invitée 是被动现在时，不是复合过去时；搭配 hier soir 日常叙述过去被动事件常用复合过去时被动 a été invitée（书面叙事可用简单过去时 fut invitée，历史现在时另论）", "est été invitée": "主语 Sophie 搭配 hier soir 构成被动复合过去时，être 的助动词是 avoir（a été），不是 être" } },
         { "match": "Malgré la tempête, l'équipe de secours est arrivée avant la nuit.", "g": "passif-vs-etre-pc" },
         { "match": "L'an dernier, ma cousine est partie au Québec ; aujourd'hui, elle y est très appréciée de ses collègues.", "g": "passif-vs-etre-pc" },
-        { "match": "La délégation est arrivée ce matin et a été accueillie à l'aéroport par le maire.", "g": "passif-vs-etre-pc", "h": "accueillir（被动，承接前句完成动作）" },
-        { "match": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat.", "g": "passif-vs-etre-pc" },
+        { "match": "La délégation est arrivée ce matin et a été accueillie à l'aéroport par le maire.", "g": "passif-vs-etre-pc", "h": "accueillir（被动，日常口语承接前句完成动作，不用 venir de）" },
+        { "match": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat.", "g": "passif-vs-etre-pc", "h": "如有错，按日常口语叙述修改划线部分", "y": "est récompensée 是被动现在时，不是复合过去时；搭配过去时间 la semaine dernière 时，日常叙述常用复合过去时被动 a été récompensée（书面叙事可用简单过去时 fut récompensée，历史现在时另论）" },
         { "match": "Hier après-midi, Clara est rentrée plus tôt que prévu à cause de la grève.", "g": "passif-vs-etre-pc" },
         { "match": "Ce gâteau te plaît ? C'est moi qui l'ai préparé ce matin.", "drop": true },
         { "match": "Ne cherche plus qui a préparé la fête : c'est nous qui avons tout organisé.", "drop": true },
@@ -7119,7 +7139,7 @@
         { "match": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste.", "g": "passif-vs-etre-pc" },
         { "match": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles.", "g": "passif-vs-etre-pc" },
         { "match": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité.", "g": "passif-vs-etre-pc" },
-        { "match": "À l'arrivée du train en gare, les passagers sont descendus sur le quai avec leurs sacs.", "g": "passif-vs-etre-pc" },
+        { "match": "À l'arrivée du train en gare, les passagers sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues par le bagagiste.", "g": "passif-vs-etre-pc" },
         { "match": "Regarde l'horaire : la librairie est ouverte depuis neuf heures ce matin.", "g": "passif-vs-etre-pc" },
         { "match": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée sont ouvertes par le gardien, puis nous sommes entrés.", "g": "passif-vs-etre-pc" },
         { "match": "Tous les candidats ont été informés de la nouvelle date par courriel dès hier.", "g": "passif-no-coi" },
@@ -7136,9 +7156,10 @@
         { "match": "Sur l'affiche du quai, on lit : « Les voyageurs sont priés de ne pas franchir la ligne jaune. »", "g": "passif-exceptions" },
         { "match": "Dans un texte soutenu, deux verbes à complément indirect admettent le passif par héritage historique : « Ses ordres ont été obéis, mais ce règlement a été désobéi. »", "g": "passif-exceptions" },
         { "match": "Dans un récit soutenu : « Après ses excuses sincères, elle a été pardonnée par toute sa famille. »", "g": "passif-exceptions" },
-        { "match": "Avant l'expédition, tous les colis sont pesés et mesurés au comptoir de la poste.", "g": "passif-exceptions" },
+        { "match": "À l'atelier, la planche est mesurée par l'artisan et mesure deux mètres, tandis que le colis est pesé et pèse trois kilos.", "g": "passif-exceptions" },
         { "match": "Pourquoi les verbes « coûter » et « valoir » (sens de mesure) ainsi que le modal « pouvoir » n'admettent-ils pas le passif ? — Parce que coûter, valoir (mesure) et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif.", "g": "passif-exceptions" },
-        { "match": "Bien que « avoir » (possession) et « comporter » n'aient pas de passif, « vouloir » au sens transitif de décider/souhaiter l'accepte : « Cette réforme a été voulue par le gouvernement. »", "g": "passif-exceptions" },
+        { "match": "Au sens transitif de décider ou souhaiter un projet, « vouloir » admet le passif : « Cette réforme a été voulue par le gouvernement. »", "g": "passif-exceptions" },
+        { "match": "Pour décrire un studio qui possède une grande terrasse sans enfreindre les limites du passif, on écrit : « Ce studio a une grande terrasse ensoleillée. »", "g": "passif-exceptions" },
         { "match": "L'appartement que nous visitons est comporté de trois chambres lumineuses.", "g": "passif-exceptions" },
         { "match": "Dans un manuel d'histoire : « Le traité fut signé en 1783 et les annexes furent ratifiées la même année. »", "g": "passif-literary-impersonal" },
         { "match": "Dans un avis administratif : « D'ici demain midi, chaque dossier aura été vérifié et toutes les demandes auront été traitées. »", "g": "passif-literary-impersonal" },

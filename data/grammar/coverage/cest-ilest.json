@@ -139,7 +139,7 @@
       "cue": "规范书面语推荐用",
       "examples": [
         "{c:Ce sont} mes collègues. / À l'oral : « {c:C'est} mes amis ! »",
-        "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros."
+        "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros ; de Paris à Lyon en TGV, {c:c'est} deux heures de trajet."
       ],
       "drills": [
         { "s": "Ce sont mes collègues." },
@@ -194,11 +194,11 @@
       "claim": "金额、时长视作整体及单数集合名词配单数 c'est，逐个强调多个单位或复数数量短语书面推荐 ce sont。",
       "cue": "金额和时长视作整体",
       "examples": [
-        "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros.",
+        "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros ; de Paris à Lyon en TGV, {c:c'est} deux heures de trajet.",
         "{c:Ce sont} trois années décisives qui ont orienté ses travaux ; devant la mairie, {c:c'est} une foule immense et {c:ce sont} des centaines de spectateurs."
       ],
       "drills": [
-        { "s": "— Combien coûte ce manteau en laine ? — C'est quatre-vingts euros." },
+        { "s": "— Combien coûte ce billet de TGV pour Lyon, et quelle est la durée du trajet ? — C'est quatre-vingts euros et c'est deux heures de voyage." },
         { "s": "Dans la carrière de cette chercheuse, ce sont trois années décisives qui ont orienté ses travaux." },
         { "s": "Regarde devant la mairie : c'est une foule immense et ce sont des centaines de spectateurs qui attendent les résultats." }
       ],
@@ -220,11 +220,13 @@
         "Regarde cette maison : {c:elle} est très ancienne.",
         "Mes cousines ? {c:Elles} sont étudiantes à Bordeaux.",
         "Après dix ans de recherche, ma sœur est devenue professeure et son grand-père est bouddhiste.",
-        "Malgré les promotions, son frère {v:est resté} technicien dans le même atelier."
+        "Malgré les promotions, son frère {v:est resté} technicien dans le même atelier.",
+        "Nadia vit à Milan, mais {c:elle} est française."
       ],
       "drills": [
         { "s": "Mon frère ? Il est ingénieur." },
         { "s": "Regarde cette maison : elle est très ancienne." },
+        { "s": "Elle habite à Rome mais elle est française." },
         { "s": "Après dix ans dans ce laboratoire, ma sœur est devenue professeure et son frère est resté technicien à l'université de Lille." },
         { "s": "Son grand-père va souvent au temple : il est bouddhiste." },
         { "s": "Mes parents travaillent dans le même hôpital : ils sont médecins." }
@@ -303,7 +305,8 @@
       "cue": "日常口语中 c'est 也常回指具体物件",
       "examples": [
         "Cette nouvelle exposition ? {c:C'est} quelque chose d'inoubliable !",
-        "Tu aimes cette veste verte ? — Oui, {c:c'est} très joli !"
+        "Tu aimes cette veste verte ? — Oui, {c:c'est} très joli !",
+        "{c:Elle} est chère, cette robe, mais la qualité est excellente."
       ],
       "drills": [
         { "s": "Cette nouvelle exposition au musée ? C'est quelque chose d'inoubliable !" },
@@ -363,7 +366,7 @@
         { "s": "Allons dormir, c'est déjà minuit." },
         { "s": "Dépêche-toi, il est temps de partir si nous voulons attraper le dernier train." },
         { "s": "Regarde ta montre : il est temps que nous partions avant la fermeture du guichet." },
-        { "s": "Dîner à vingt-trois heures en semaine, c'est trop tard pour les enfants." }
+        { "s": "Dépêche-toi, il est déjà tard, et dîner à vingt-trois heures, c'est trop tard pour les enfants." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称 il est 报时与 il est temps", "status": "unchecked" }
@@ -385,6 +388,7 @@
         "Il est lundi aujourd'hui."
       ],
       "drills": [
+        { "s": "Aujourd'hui, c'est le 14 juillet." },
         { "s": "On a cours aujourd'hui ? — Oui, aujourd'hui il est mardi." },
         { "s": "Les fleurs s'ouvrent partout dans le parc : c'est le printemps !" },
         { "s": "En quelle saison sommes-nous ? — Il est en hiver maintenant." }
@@ -518,6 +522,8 @@
       ],
       "drills": [
         { "s": "Damien travaille dans un cabinet médical : il est médecin généraliste." },
+        { "s": "Tu connais Karim ? Il est chauffeur de taxi à Marseille." },
+        { "s": "Mon père enseigne au collège : il est professeur d'histoire." },
         { "s": "Mon oncle voyage beaucoup : il est un pilote de ligne." },
         { "s": "Ma cousine adore les animaux : après ses études, elle est vétérinaire de campagne." }
       ],
@@ -691,8 +697,8 @@
         "Maintenant, {c:c'est} {p:à} toi {p:de} jouer ; la poste, {c:c'est} en face."
       ],
       "drills": [
-        { "s": "Ne cherche plus l'entrée du musée : c'est ici, juste après le feu rouge." },
-        { "s": "La réunion de rentrée, c'est demain matin à neuf heures." },
+        { "s": "Ne cherche plus l'entrée de la gare : c'est ici, juste après le feu rouge." },
+        { "s": "Chaque semaine, la réunion d'équipe, c'est à neuf heures précises." },
         { "s": "Où se trouve la poste ? — La poste, il est juste en face de la boulangerie." }
       ],
       "refs": [
@@ -766,7 +772,7 @@
         { "s": "Hier soir, dîner sur la terrasse face au port, c'était vraiment inoubliable !" },
         { "s": "N'oublie pas la conférence de demain : ce sera une belle occasion de rencontrer les auteurs." },
         { "s": "Si nous réservions dès aujourd'hui, ce serait beaucoup plus simple pour tout le groupe." },
-        { "s": "— Tu as passé ton examen oral hier ? — Oui, et finalement ça a été plus facile que prévu !" },
+        { "s": "— Vous avez réussi à tout organiser hier ? — Oui, et finalement ça a été plus facile que prévu !" },
         { "s": "Compare ces deux phrases : « Paul, c'est mon voisin » et « C'est Paul qui a réparé la porte ». La seconde met en relief le sujet." }
       ],
       "refs": [

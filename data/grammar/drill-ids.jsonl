@@ -8604,7 +8604,7 @@
 {"id":"cest-ilest:s5zkmm","key":["Dans une conversation familière entre amis on entend couramment le singulier Tu vois les musiciens et leurs sœurs","C'est eux c'est elles c'est mes voisins",""]}
 {"id":"cest-ilest:eodr1r","key":["Qui sonne à la porte","Ce sont nous","ouvrez-nous"]}
 {"id":"cest-ilest:1g72tgh","key":["Allô bonjour","C'est Claire","à l'appareil"]}
-{"id":"cest-ilest:47vu9l","key":["Combien coûte ce manteau en laine","C'est","quatre-vingts euros"]}
+{"id":"cest-ilest:sxt0k9","key":["Combien coûte ce billet de TGV pour Lyon et quelle est la durée du trajet","C'est quatre-vingts euros et c'est deux heures","de voyage"]}
 {"id":"cest-ilest:1xgg8gx","key":["Dans la carrière de cette chercheuse","ce sont","trois années décisives qui ont orienté ses travaux"]}
 {"id":"cest-ilest:1uauoj1","key":["Ce carnet bleu sur le bureau c'est à Paul Non","c'est le mien",""]}
 {"id":"cest-ilest:tqs5gs","key":["Ce sont tes clés et ton dossier Non la clé","c'est celle de Claire et le dossier c'est celui de","Luc"]}
@@ -8621,7 +8621,7 @@
 {"id":"cest-ilest:o6a21c","key":["Tu aimes cette veste verte Oui en conversation courante on entend","C'est très joli",""]}
 {"id":"cest-ilest:1sr9ju","key":["Dépêche-toi","il est temps de","partir si nous voulons attraper le dernier train"]}
 {"id":"cest-ilest:ig6drw","key":["Regarde ta montre","il est temps que","nous partions avant la fermeture du guichet"]}
-{"id":"cest-ilest:1t06fav","key":["Dîner à vingt-trois heures en semaine","c'est trop tard","pour les enfants"]}
+{"id":"cest-ilest:1fg1a6z","key":["Dépêche-toi","il est déjà tard et dîner à vingt-trois heures c'est trop tard","pour les enfants"]}
 {"id":"cest-ilest:1mhrp89","key":["Les fleurs s'ouvrent partout dans le parc","c'est le printemps",""]}
 {"id":"cest-ilest:pl4g0t","key":["En quelle saison sommes-nous","Il est","en hiver maintenant"]}
 {"id":"cest-ilest:pkomkp","key":["","Il y a trois ans que","nous habitons dans ce quartier et nous nous y plaisons beaucoup"]}
@@ -8649,10 +8649,10 @@
 {"id":"cest-ilest:1cxhj2u","key":["Ma directrice est très ouverte","elle est facile à","convaincre dès qu'on lui présente des chiffres précis"]}
 {"id":"cest-ilest:1bfnn0y","key":["Ce roman policier c'est vraiment passionnant","à le lire",""]}
 {"id":"cest-ilest:y4wcov","key":["Ce manuel technique est très simple","à traduire en chinois",""]}
-{"id":"cest-ilest:gm6ntv","key":["Ne cherche plus l'entrée du musée","c'est ici","juste après le feu rouge"]}
+{"id":"cest-ilest:4bhy70","key":["Ne cherche plus l'entrée de la gare","c'est ici","juste après le feu rouge"]}
 {"id":"cest-ilest:17ws252","key":["Tiens prends tout ce qui est sur la table","c'est pour toi",""]}
 {"id":"cest-ilest:dv3c37","key":["Tu as déjà lancé les dés maintenant","c'est à toi de","jouer"]}
-{"id":"cest-ilest:1v24b6c","key":["La réunion de rentrée","c'est","demain matin à neuf heures"]}
+{"id":"cest-ilest:8hbiy1","key":["Chaque semaine la réunion d'équipe","c'est à","neuf heures précises"]}
 {"id":"cest-ilest:wwyogt","key":["Ce parapluie oublié dans l'entrée il est à qui","C'est à moi","merci"]}
 {"id":"cest-ilest:zj1ero","key":["Où se trouve la poste","La poste il est","juste en face de la boulangerie"]}
 {"id":"cest-ilest:hnw7zv","key":["Voici notre nouvelle collègue de Lyon","c'est une Française","très dynamique"]}
@@ -8664,7 +8664,7 @@
 {"id":"cest-ilest:1l2wpl9","key":["Hier soir dîner sur la terrasse face au port","c'était","vraiment inoubliable"]}
 {"id":"cest-ilest:1slywce","key":["N'oublie pas la conférence de demain","ce sera","une belle occasion de rencontrer les auteurs"]}
 {"id":"cest-ilest:12s0c6f","key":["Si nous réservions dès aujourd'hui","ce serait","beaucoup plus simple pour tout le groupe"]}
-{"id":"cest-ilest:xmedtr","key":["Tu as passé ton examen oral hier Oui et finalement","ça a été","plus facile que prévu"]}
+{"id":"cest-ilest:e436v7","key":["Vous avez réussi à tout organiser hier Oui et finalement","ça a été","plus facile que prévu"]}
 {"id":"cest-ilest:1egbhzv","key":["Tu as redémarré l'ordinateur Parfait maintenant","ça marche","sans problème"]}
 {"id":"cest-ilest:w1wxs6","key":["Peut-on finir vite ou faut-il plus de temps","Ce dépend","surtout de la taille du groupe"]}
 {"id":"cest-ilest:4kg1vy","key":["Compare ces deux phrases Paul c'est mon voisin et","C'est Paul qui","a réparé la porte La seconde met en relief le sujet"]}
@@ -8706,7 +8706,7 @@
 {"id":"passif:1yupq6y","key":["Quand nous sommes arrivés à l'hôtel hier soir nos valises","ont été montées","directement dans la chambre par le bagagiste"]}
 {"id":"passif:16yvov1","key":["Après la fête d'hier soir les tables du jardin","ont été rentrées et les cartons ont été sortis","par les bénévoles"]}
 {"id":"passif:9kip0c","key":["Lors du contrôle d'hier à l'aéroport chaque bagage à main","a été passé","au scanner par l'agent de sécurité"]}
-{"id":"passif:5mnsp6","key":["À l'arrivée du train en gare les passagers","sont descendus","sur le quai avec leurs sacs"]}
+{"id":"passif:2hwdc","key":["À l'arrivée du train en gare les passagers","sont descendus sans aide sur le quai tandis que les lourdes malles ont été descendues","par le bagagiste"]}
 {"id":"passif:wmzdgt","key":["Regarde l'horaire la librairie","est ouverte","depuis neuf heures ce matin"]}
 {"id":"passif:vqmi2r","key":["Tu as pu entrer tôt hier Oui à huit heures précises les grilles du musée","sont ouvertes","par le gardien puis nous sommes entrés"]}
 {"id":"passif:1jluaha","key":["Tous les candidats","ont été informés","de la nouvelle date par courriel dès hier"]}
@@ -8723,10 +8723,11 @@
 {"id":"passif:1tph2c0","key":["Sur l'affiche du quai on lit Les voyageurs","sont priés","de ne pas franchir la ligne jaune"]}
 {"id":"passif:2osf0c","key":["Dans un texte soutenu deux verbes à complément indirect admettent le passif par héritage historique Ses ordres","ont été obéis mais ce règlement a été désobéi",""]}
 {"id":"passif:1movpjw","key":["Dans un récit soutenu Après ses excuses sincères elle","a été pardonnée","par toute sa famille"]}
-{"id":"passif:1qmiyce","key":["Avant l'expédition tous les colis","sont pesés et mesurés","au comptoir de la poste"]}
+{"id":"passif:8gewe7","key":["À l'atelier la planche","est mesurée par l'artisan et mesure deux mètres tandis que le colis est pesé et pèse","trois kilos"]}
 {"id":"passif:qjngy0","key":["Pourquoi les verbes coûter et valoir sens de mesure ainsi que le modal pouvoir n'admettent-ils pas le passif Parce que","coûter valoir mesure et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif",""]}
-{"id":"passif:1w162cq","key":["Bien que avoir possession et comporter n'aient pas de passif vouloir au sens transitif de décider souhaiter l'accepte Cette réforme","a été voulue","par le gouvernement"]}
-{"id":"passif:1m5hze8","key":["L'appartement que nous visitons","est comporté de","trois chambres lumineuses"]}
+{"id":"passif:mivdiw","key":["Au sens transitif de décider ou souhaiter un projet vouloir admet le passif Cette réforme","a été voulue","par le gouvernement"]}
+{"id":"passif:1faa3qu","key":["Pour décrire un studio qui possède une grande terrasse sans enfreindre les limites du passif on écrit","Ce studio a une grande terrasse ensoleillée",""]}
+{"id":"passif:sgx0rx","key":["L'appartement que nous visitons","est comporté de trois chambres","lumineuses"]}
 {"id":"passif:1tko0v4","key":["Dans un manuel d'histoire Le traité","fut signé en 1783 et les annexes furent ratifiées","la même année"]}
 {"id":"passif:7t83ti","key":["Dans un avis administratif D'ici demain midi chaque dossier","aura été vérifié et toutes les demandes auront été traitées",""]}
 {"id":"passif:1ophn9c","key":["Dans un récit littéraire Dès que la lettre","eut été lue et que les portes eurent été fermées","le messager repartit"]}

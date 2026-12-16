@@ -454,13 +454,14 @@
       "examples": [
         "Les passagers {v:sont} descendu{a:s} sur le quai, et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
         "Après la fête, les tables {v:ont été} rentr{a:ées} au garage et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
-        "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent."
+        "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent.",
+        "À l'arrivée du train, les passagers {v:sont} descendu{a:s} seuls sur le quai, et les lourdes malles {v:ont été} descendu{a:es} par le bagagiste."
       ],
       "drills": [
         { "s": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste." },
         { "s": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles." },
         { "s": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité." },
-        { "s": "À l'arrivée du train en gare, les passagers sont descendus sur le quai avec leurs sacs." }
+        { "s": "À l'arrivée du train en gare, les passagers sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues par le bagagiste." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "双向配价移动动词 monter/descendre 的助动词与被动", "status": "unchecked" }
@@ -477,7 +478,9 @@
       "examples": [
         "{c:On} m'a dit que la réunion était annulée.",
         "Pour sa retraite, {c:on} lui a offert une belle montre, et {c:on} ne leur a rien promis.",
-        "Un jour de congé {v:a été} accordé aux employés par la direction."
+        "Un jour de congé {v:a été} accordé aux employés par la direction.",
+        "À la fin du stage, {c:on} nous a donné un certificat, et à l'accueil, {c:on} m'a demandé mon invitation.",
+        "Claire attend encore des nouvelles : {c:on} ne lui a pas encore répondu."
       ],
       "wrong": [
         "J'ai été dit que la réunion était annulée.",
@@ -488,6 +491,9 @@
       "drills": [
         { "s": "J'ai été dit que la réunion était annulée." },
         { "s": "À la fin du stage, nous avons été donné un certificat officiel." },
+        { "s": "Pour le départ à la retraite de ma tante, on lui a offert une belle montre." },
+        { "s": "Claire attend toujours une réponse : on ne lui a pas encore répondu." },
+        { "s": "À l'entrée du salon, on m'a demandé mon invitation." },
         { "s": "La direction a accordé un jour de congé aux employés.", "answer": "Un jour de congé a été accordé aux employés par la direction." },
         { "s": "Les salariés s'inquiètent car on ne leur a rien promis lors de la réunion d'hier." }
       ],
@@ -603,12 +609,14 @@
       "examples": [
         "Les colis {v:sont} pes{a:és} et chaque pièce {v:est} mesur{a:ée} ; en revanche, ce colis pèse trois kilos et cette table mesure deux mètres.",
         "Ce tableau coûte cher et cette bague vaut une fortune : ces verbes de mesure n'ont pas de passif.",
-        "Cette réforme {v:a été} voulu{a:e} par le gouvernement, alors que cet appartement comporte trois chambres et que nul ne peut tout prévoir."
+        "Cette réforme {v:a été} voulu{a:e} par le gouvernement, alors que cet appartement comporte trois chambres et que nul ne peut tout prévoir.",
+        "Ce studio {v:a} deux grandes fenêtres sur cour et {v:comporte} une cuisine ouverte."
       ],
       "drills": [
-        { "s": "Avant l'expédition, tous les colis sont pesés et mesurés au comptoir de la poste." },
+        { "s": "À l'atelier, la planche est mesurée par l'artisan et mesure deux mètres, tandis que le colis est pesé et pèse trois kilos." },
         { "s": "Pourquoi les verbes « coûter » et « valoir » (sens de mesure) ainsi que le modal « pouvoir » n'admettent-ils pas le passif ? — Parce que coûter, valoir (mesure) et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif." },
-        { "s": "Bien que « avoir » (possession) et « comporter » n'aient pas de passif, « vouloir » au sens transitif de décider/souhaiter l'accepte : « Cette réforme a été voulue par le gouvernement. »" },
+        { "s": "Au sens transitif de décider ou souhaiter un projet, « vouloir » admet le passif : « Cette réforme a été voulue par le gouvernement. »" },
+        { "s": "Pour décrire un studio qui possède une grande terrasse sans enfreindre les limites du passif, on écrit : « Ce studio a une grande terrasse ensoleillée. »" },
         { "s": "L'appartement que nous visitons est comporté de trois chambres lumineuses." }
       ],
       "refs": [

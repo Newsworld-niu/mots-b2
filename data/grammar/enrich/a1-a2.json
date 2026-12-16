@@ -9664,9 +9664,9 @@
               "nous / vous 前须保持单数 C'est，不能用 Ce sont"
             ],
             [
-              "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros.",
-              "这张照片里是保罗和玛丽。／——这件大衣多少钱？——八十欧元。",
-              "并列人名可用 ce sont / c'est；金额视作整体常用单数 c'est"
+              "Sur cette photo, {c:ce sont} Paul et Marie. / — Combien coûte ce manteau ? — {c:C'est} quatre-vingts euros ; de Paris à Lyon en TGV, {c:c'est} deux heures de trajet.",
+              "这张照片里是保罗和玛丽。／——这件大衣多少钱？——八十欧元；乘高铁从巴黎到里昂全程两小时。",
+              "并列人名可用 ce sont / c'est；金额与时长视作整体均常用单数 c'est"
             ],
             [
               "{c:Ce sont} trois années décisives qui ont orienté ses travaux ; devant la mairie, {c:c'est} une foule immense et {c:ce sont} des centaines de spectateurs.",
@@ -9725,6 +9725,11 @@
               "Malgré les promotions, son frère {v:est resté} technicien dans le même atelier.",
               "尽管获得晋升机会，他弟弟仍留在同一车间当技术员。",
               "系动词 rester 后接无修饰职业名词同样零冠词"
+            ],
+            [
+              "Nadia vit à Milan, mais {c:elle} est française.",
+              "纳迪亚住在米兰，但她是法国人。",
+              "无冠词国籍表语同样配人称代词 + être"
             ]
           ]
         },
@@ -9773,6 +9778,11 @@
               "Après une longue marche dans le froid, un bain chaud, {c:c'est} vraiment bon !",
               "在寒风里走了很久之后，洗个热水澡真是太舒服了！",
               "评价温暖、舒畅等身体感受同样用 C'est bon"
+            ],
+            [
+              "{c:Elle} est chère, cette robe, mais la qualité est excellente.",
+              "这条裙子很贵，但质量非常好。",
+              "精确描写具体阴性名词 cette robe 时用 elle est + 阴性配合形容词 chère"
             ]
           ]
         },
@@ -10428,7 +10438,7 @@
         { "match": "Regarde cette photo : ce sont mes grands-parents.", "g": "ci-cest-det-noun", "h": "指认照片人物（书面复数）" },
         { "match": "Voici Lucas et Maxime : ils sont mes meilleurs amis.", "drop": true },
         { "match": "Tu cherches le directeur ? C'est lui, près de la fenêtre.", "g": "ci-cest-det-noun" },
-        { "match": "C'est mon nouveau voisin.", "g": "ci-cest-det-noun" },
+        { "match": "C'est mon nouveau voisin.", "g": "ci-cest-det-noun", "h": "改成书面复数（voisins）" },
         { "match": "Mon frère ? Il est ingénieur.", "g": "ci-ilest-adj-job" },
         { "match": "Regarde cette maison : elle est très ancienne.", "g": "ci-ilest-adj-job" },
         { "match": "Elle habite à Rome mais elle est française.", "g": "ci-ilest-adj-job" },
@@ -10457,21 +10467,21 @@
         { "match": "Dans ce musée, il y a plus de trois cents tableaux.", "g": "ci-il-y-a-voila" },
         { "match": "Dans mon immeuble, ce sont quinze appartements.", "g": "ci-il-y-a-voila", "y": "表示某处「有」多少东西要用 il y a（后接复数仍保持单数），不能用 ce sont" },
         { "match": "— Qu'est-ce que c'est ? — Ce sont des gâteaux aux amandes.", "g": "ci-questions-singular", "y": "现代法语中，即使回答是复数，问句 Qu'est-ce que c'est ? 常规仍保持单数，原句正确" },
-        { "match": "Tu connais Paul ? Il est pharmacien dans le centre-ville.", "g": "ci-ilest-adj-job" },
-        { "match": "Voici Nadia : c'est une dentiste qui travaille près de la gare.", "g": "ci-job-modified" },
-        { "match": "Mon cousin travaille au tribunal : il est avocat.", "g": "ci-ilest-adj-job" },
+        { "match": "Tu connais Paul ? Il est pharmacien dans le centre-ville.", "g": "ci-ilest-adj-job", "y": "无修饰职业表语 pharmacien 直接配 Il est（不加冠词；指认、介绍用 c'est，规范教学不推荐无修饰时写作 il est un + 职业）", "e": { "Il est un": "指认、介绍用 c'est；规范教学不推荐 il est un + 职业，此处无修饰语通常不说 Il est un pharmacien", "C'est": "c'est 后面不能直接接不带冠词的职业名词 pharmacien（指认时须说 C'est un pharmacien）", "Il a": "介绍职业 pharmacien 用系动词 être（Il est），不用 avoir（Il a）" } },
+        { "match": "Voici Nadia : c'est une dentiste qui travaille près de la gare.", "g": "ci-job-modified", "y": "介绍带冠词和关系从句修饰的职业用 c'est une（指认、介绍用 c'est；规范教学不推荐日常用 elle est une + 职业，书面人物刻画中带修饰语的用法读到能认）", "e": { "elle est une": "前文 Voici Nadia 为介绍指认语境，指认、介绍带冠词 une 和关系从句修饰的职业用 c'est une，日常指认一般不用 elle est une", "elle est": "后面有关系从句 qui travaille… 限定职业，日常介绍通常带冠词并用 c'est une", "c'est": "c'est 后面接单数可数职业名词 dentiste 时须保留冠词 une" } },
+        { "match": "Mon cousin travaille au tribunal : il est avocat.", "g": "ci-ilest-adj-job", "y": "前面是 il est 且职业无评价修饰，不加冠词 → avocat（指认、介绍用 c'est；规范教学不推荐无修饰时写作 il est un avocat）" },
         { "match": "Tu vois cet homme ? Il est un architecte.", "g": "ci-ilest-adj-job", "y": "前文 Tu vois cet homme ? 为指认介绍语境，且无修饰职业通常不说 Il est un architecte，保留冠词指认用 C'est un architecte" },
         { "match": "Qui a peint ce tableau ? — C'est un artiste de Lyon.", "g": "ci-job-modified" },
         { "match": "C'est un boulanger.", "g": "ci-ilest-adj-job" },
-        { "match": "Elle est journaliste.", "g": "ci-ilest-adj-job" },
+        { "match": "Elle est journaliste.", "g": "ci-ilest-adj-job", "h": "加上不定冠词 une，改用中性指认句式作必要改动", "y": "职业前加上不定冠词 une 后按提示改用中性指认句式 → C'est une journaliste.（指认、介绍用 c'est；规范教学不推荐 elle est une + 职业，无修饰时通常不说）" },
         { "match": "C'est un excellent professeur.", "g": "ci-job-modified", "h": "日常口头介绍人物", "y": "日常介绍带评价形容词 excellent 的职业短语用 C'est un；规范教学不推荐 il est un + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "Il est un": "提示为日常口头介绍语境，指认介绍带评价形容词 excellent 的职业用 C'est un，此语境一般不用 il est un + 职业", "C'est": "c'est 后接单数可数职业名词 professeur 时须保留冠词 un，不能省略" } },
         { "match": "Tu connais Léo ? C'est un bon médecin.", "g": "ci-job-modified", "y": "日常对话介绍带评价形容词的职业短语用 C'est un；规范教学不推荐 il est un + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "Il est un": "前文 Tu connais Léo ? 为日常介绍指认对话，指认带冠词和评价修饰 bon médecin 用 C'est un，此语境一般不用 il est un", "C'est": "前文 Tu connais Léo ? 介绍人物，c'est 后接单数可数名词 bon médecin 时须保留冠词 un" } },
         { "match": "Les patients adorent Sophie : c'est une infirmière très patiente.", "g": "ci-job-modified", "h": "日常口头指认介绍人物", "y": "日常介绍带后置评价形容词 très patiente 的职业短语用 c'est une；规范教学不推荐日常用 elle est une + 职业（书面人物刻画中带修饰语的用法读到能认）", "e": { "elle est une": "提示为日常指认介绍语境，介绍带评价修饰语 très patiente 的职业用 c'est une，日常指认一般不用 elle est une", "elle est": "infirmière 后带后置评价形容词 très patiente，日常介绍须加冠词 une 并用 c'est une，不作无冠词 *elle est infirmière très patiente", "c'est": "c'est 后接单数职业名词短语 infirmière très patiente 时须保留冠词 une" } },
         { "match": "Tout le monde aime les plats de Clara : c'est une cuisinière très créative.", "g": "ci-job-modified", "h": "用中性指认句式介绍带评价修饰语的职业（含冠词）", "y": "按提示用中性指认句式介绍带评价形容词 très créative 的职业，加冠词 une 并用 c'est → c'est une（规范教学不推荐日常用 elle est une + 职业）" },
         { "match": "Hugo joue dans un orchestre : il est musicien très doué.", "g": "ci-job-modified", "h": "如有错，改用中性指认句式修改划线部分", "y": "musicien 后带后置评价形容词 très doué，按提示改用中性指认句式加冠词 un 并改作 c'est un musicien（规范教学不推荐日常用 il est un + 职业）" },
         { "match": "Tu as vu son dernier film ? C'est une réalisatrice très talentueuse.", "g": "ci-job-modified" },
-        { "match": "Il est photographe.", "g": "ci-job-modified" },
-        { "match": "Elle est chanteuse.", "g": "ci-job-modified" },
+        { "match": "Il est photographe.", "g": "ci-job-modified", "h": "在 photographe 后加上 très connu，改用中性指认句式作必要改动", "y": "职业加上评价形容词 très connu 后按提示改用中性指认句式，加冠词 un 并改作 c'est → C'est un photographe très connu.（指认、介绍用 c'est；规范教学不推荐日常用 il est un + 职业，书面人物刻画中带修饰语的用法读到能认）" },
+        { "match": "Elle est chanteuse.", "g": "ci-job-modified", "h": "在 chanteuse 后加上 très populaire，改用中性指认句式作必要改动", "y": "职业加上评价形容词 très populaire 后按提示改用中性指认句式，加冠词 une 并改作 c'est → C'est une chanteuse très populaire.（指认、介绍用 c'est；规范教学不推荐日常用 elle est une + 职业，书面人物刻画中带修饰语的用法读到能认）" },
         { "match": "La montagne en hiver, c'est merveilleux !", "g": "ci-cest-comment", "y": "c'est 后面的形容词保持阳性单数 → merveilleux", "e": { "merveilleuse": "前有 c'est 泛评 la montagne en hiver，形容词保持阳性单数，不随阴性名词 la montagne 变为阴性", "merveilleuses": "c'est 后形容词保持阳性单数，不变成阴性复数" } },
         { "match": "Les vacances à la campagne, c'est reposant.", "g": "ci-cest-comment", "y": "c'est 后面的形容词保持阳性单数，不随 les vacances 变化 → reposant", "e": { "reposantes": "前有 c'est 泛评 les vacances，形容词保持阳性单数，不随阴性复数配合", "reposants": "前有 c'est 泛评 les vacances，形容词保持阳性单数，不随复数变化" } },
         { "match": "Elle est chère, cette robe, mais la qualité est excellente.", "g": "ci-cest-comment", "y": "用 elle est 指具体的阴性名词 cette robe，形容词要配合 → chère（改用 c'est 泛评才用阳性单数 cher）" },
@@ -10479,9 +10489,9 @@
         { "match": "Cette plage, c'est vraiment belle le soir.", "g": "ci-cest-comment", "y": "c'est 后面的形容词不随阴性名词 plage 变化，保持阳性单数 → beau" },
         { "match": "Les longues marches en forêt, c'est bon pour le moral.", "g": "ci-cest-comment" },
         { "match": "Elle est très jolie, cette place.", "g": "ci-cest-comment" },
-        { "match": "Damien travaille dans un cabinet médical : il est médecin généraliste.", "g": "ci-job-category" },
-        { "match": "Tu connais Karim ? Il est chauffeur de taxi à Marseille.", "g": "ci-job-category" },
-        { "match": "Mon père enseigne au collège : il est professeur d'histoire.", "g": "ci-job-category" },
+        { "match": "Damien travaille dans un cabinet médical : il est médecin généraliste.", "g": "ci-job-category", "y": "généraliste 只说明医生细分类别，仍按无冠词职业表语配 il est（指认、介绍用 c'est；规范教学不推荐无修饰评价时写作 il est un + 职业）", "e": { "il est un": "généraliste 仅说明医生细分类别，无评价修饰时通常不说 il est un + 职业（指认、介绍用 c'est；规范教学不推荐 il est un）", "c'est": "后面是不带冠词的职业短语 médecin généraliste，不能直接用 c'est", "il a": "介绍职业 médecin généraliste 用系动词 être（il est），不用 avoir（il a）" } },
+        { "match": "Tu connais Karim ? Il est chauffeur de taxi à Marseille.", "g": "ci-job-category", "y": "de taxi 只说明职业细分类别，仍按无冠词职业表语配 Il est（指认、介绍用 c'est；规范教学不推荐无修饰评价时写作 il est un + 职业）", "e": { "Il est un": "de taxi 仅说明司机细分类别，无评价修饰时通常不说 Il est un + 职业（指认、介绍用 c'est；规范教学不推荐 il est un）", "C'est": "后面是不带冠词的职业短语 chauffeur de taxi，不能直接用 C'est", "Il a": "介绍职业 chauffeur de taxi 用系动词 être（Il est），不用 avoir（Il a）" } },
+        { "match": "Mon père enseigne au collège : il est professeur d'histoire.", "g": "ci-job-category", "y": "d'histoire 只说明教学科目类别，仍按无冠词职业表语配 il est（指认、介绍用 c'est；规范教学不推荐无修饰评价时写作 il est un + 职业）", "e": { "il est un": "d'histoire 仅说明学科细分类别，无评价修饰时通常不说 il est un + 职业（指认、介绍用 c'est；规范教学不推荐 il est un）", "c'est": "后面是不带冠词的职业短语 professeur d'histoire，不能直接用 c'est", "il a": "介绍职业 professeur d'histoire 用系动词 être（il est），不用 avoir（il a）" } },
         { "match": "Depuis deux ans, Julien habite à Nantes : il est agent immobilier.", "g": "ci-job-category" },
         { "match": "Mon oncle voyage beaucoup : il est un pilote de ligne.", "g": "ci-job-category" },
         { "match": "Ta sœur travaille dans l'éducation ? — Oui, elle est directrice d'école.", "g": "ci-job-category" },
@@ -10500,7 +10510,7 @@
         { "match": "Dans une conversation familière entre amis, on entend couramment le singulier : « Tu vois les musiciens et leurs sœurs ? C'est eux, c'est elles, c'est mes voisins ! »", "g": "ci-cest-det-noun" },
         { "match": "— Qui sonne à la porte ? — Ce sont nous, ouvrez-nous !", "g": "ci-cest-det-noun" },
         { "match": "— Allô, bonjour ! C'est Claire à l'appareil.", "g": "ci-cest-det-noun" },
-        { "match": "— Combien coûte ce manteau en laine ? — C'est quatre-vingts euros.", "g": "ci-cest-det-noun" },
+        { "match": "— Combien coûte ce billet de TGV pour Lyon, et quelle est la durée du trajet ? — C'est quatre-vingts euros et c'est deux heures de voyage.", "g": "ci-cest-det-noun" },
         { "match": "Dans la carrière de cette chercheuse, ce sont trois années décisives qui ont orienté ses travaux.", "g": "ci-cest-det-noun" },
         { "match": "— Ce carnet bleu sur le bureau, c'est à Paul ? — Non, c'est le mien.", "g": "ci-cest-det-noun" },
         { "match": "— Ce sont tes clés et ton dossier ? — Non, la clé, c'est celle de Claire, et le dossier, c'est celui de Luc.", "g": "ci-cest-det-noun" },
@@ -10517,7 +10527,7 @@
         { "match": "Tu aimes cette veste verte ? — Oui, en conversation courante on entend : « C'est très joli ! »", "g": "ci-cest-comment" },
         { "match": "Dépêche-toi, il est temps de partir si nous voulons attraper le dernier train.", "g": "ci-time-date" },
         { "match": "Regarde ta montre : il est temps que nous partions avant la fermeture du guichet.", "g": "ci-time-date" },
-        { "match": "Dîner à vingt-trois heures en semaine, c'est trop tard pour les enfants.", "g": "ci-time-date" },
+        { "match": "Dépêche-toi, il est déjà tard, et dîner à vingt-trois heures, c'est trop tard pour les enfants.", "g": "ci-time-date" },
         { "match": "Les fleurs s'ouvrent partout dans le parc : c'est le printemps !", "g": "ci-time-date" },
         { "match": "En quelle saison sommes-nous ? — Il est en hiver maintenant.", "g": "ci-time-date" },
         { "match": "Il y a trois ans que nous habitons dans ce quartier et nous nous y plaisons beaucoup.", "g": "ci-il-y-a-voila" },
@@ -10545,10 +10555,10 @@
         { "match": "Ma directrice est très ouverte : elle est facile à convaincre dès qu'on lui présente des chiffres précis.", "g": "ci-adj-de-vs-a" },
         { "match": "Ce roman policier, c'est vraiment passionnant à le lire.", "g": "ci-adj-de-vs-a" },
         { "match": "Ce manuel technique est très simple à traduire en chinois.", "g": "ci-adj-de-vs-a" },
-        { "match": "Ne cherche plus l'entrée du musée : c'est ici, juste après le feu rouge.", "g": "ci-cest-adv-prep" },
+        { "match": "Ne cherche plus l'entrée de la gare : c'est ici, juste après le feu rouge.", "g": "ci-cest-adv-prep" },
         { "match": "Tiens, prends tout ce qui est sur la table : c'est pour toi !", "g": "ci-cest-adv-prep" },
         { "match": "Tu as déjà lancé les dés : maintenant, c'est à toi de jouer.", "g": "ci-cest-adv-prep" },
-        { "match": "La réunion de rentrée, c'est demain matin à neuf heures.", "g": "ci-cest-adv-prep" },
+        { "match": "Chaque semaine, la réunion d'équipe, c'est à neuf heures précises.", "g": "ci-cest-adv-prep" },
         { "match": "— Ce parapluie oublié dans l'entrée, il est à qui ? — C'est à moi, merci !", "g": "ci-cest-adv-prep" },
         { "match": "Où se trouve la poste ? — La poste, il est juste en face de la boulangerie.", "g": "ci-cest-adv-prep" },
         { "match": "Voici notre nouvelle collègue de Lyon : c'est une Française très dynamique.", "g": "ci-nationality-cap" },
@@ -10560,7 +10570,7 @@
         { "match": "Hier soir, dîner sur la terrasse face au port, c'était vraiment inoubliable !", "g": "ci-tense-neg-neutral" },
         { "match": "N'oublie pas la conférence de demain : ce sera une belle occasion de rencontrer les auteurs.", "g": "ci-tense-neg-neutral" },
         { "match": "Si nous réservions dès aujourd'hui, ce serait beaucoup plus simple pour tout le groupe.", "g": "ci-tense-neg-neutral" },
-        { "match": "— Tu as passé ton examen oral hier ? — Oui, et finalement ça a été plus facile que prévu !", "g": "ci-tense-neg-neutral" },
+        { "match": "— Vous avez réussi à tout organiser hier ? — Oui, et finalement ça a été plus facile que prévu !", "g": "ci-tense-neg-neutral" },
         { "match": "Tu as redémarré l'ordinateur ? Parfait, maintenant ça marche sans problème !", "g": "ci-tense-neg-neutral" },
         { "match": "Peut-on finir vite ou faut-il plus de temps ? Ce dépend surtout de la taille du groupe.", "g": "ci-tense-neg-neutral" },
         { "match": "Compare ces deux phrases : « Paul, c'est mon voisin » et « C'est Paul qui a réparé la porte ». La seconde met en relief le sujet.", "g": "ci-tense-neg-neutral" },
