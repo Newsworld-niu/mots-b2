@@ -331,6 +331,32 @@
       }
     },
     {
+      "id": "adv-irreg-bon-bien-comparatif",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-irregular-common",
+      "claim": "原级用 bon / bien，比较级见 comparatif。",
+      "cue": "高频形容词对应的副词形式要单独记",
+      "examples": [
+        "Il chante {a:bien}, mais son frère joue encore un peu {a:mal} du violon."
+      ],
+      "drills": [
+        { "s": "Malgré le trac, Claire a bien chanté pendant tout le récital." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon/bien 原级与比较级分工", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-11", "O-09"],
+      "cross": {
+        "topic": "bon-bien-meilleur-mieux",
+        "owner": { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-irregular-common" },
+          { "point": "mots-confondus", "rule": "mc-bon-bien-adj-adv" }
+        ]
+      }
+    },
+    {
       "id": "adv-irreg-vitement-archaic",
       "kind": "register",
       "strength": "recognize",
@@ -1085,7 +1111,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级前的程度加强", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较级程度副词", "status": "unchecked" }
       ],
-      "from": ["F-33", "A-29", "O-42"]
+      "from": ["F-33", "A-29", "O-42"],
+      "cross": {
+        "topic": "comparatif-gap-modifiers",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-gap-modifiers" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-degree-intensifiers" },
+          { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+          { "point": "mots-confondus", "rule": "mc-tres-beaucoup" }
+        ]
+      }
     },
     {
       "id": "adv-degree-bien-fort-register",
@@ -1305,7 +1340,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "quelquefois、bientôt 与 davantage", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同音副词拼写", "status": "unchecked" }
       ],
-      "from": ["F-41", "A-36", "O-52"]
+      "from": ["F-41", "A-36", "O-52"],
+      "cross": {
+        "topic": "davantage-comparatif",
+        "owner": { "point": "adverbes", "rule": "adv-plutot-quelquefois" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-lexical-davantage" }
+        ]
+      }
     },
     {
       "id": "adv-rare-gai-fou-nouveau",

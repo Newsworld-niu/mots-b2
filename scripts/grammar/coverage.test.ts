@@ -5,6 +5,7 @@ import test from "node:test";
 import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
+import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
@@ -72,6 +73,8 @@ const REQUIRED_ALL = [
   "participe-present",
   "infinitif",
   "passe-simple",
+  "comparatif",
+  "comparaison-nuances",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1185,6 +1188,15 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
     "indef-de-adj-vs-personne-fem": ["indefinis#indef-quelquun-de-adj", "adj-agree#adj-regular"],
     "quelque-approx-number": ["proportion#prop-approx-words", "indefinis#indef-literary-variants"],
+    "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
+    "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
+    "plus-de-number": [
+      "comparatif#comp-plus-de-num",
+      "comparaison-nuances#cn-plus-de-num",
+      "proportion#prop-approx-words",
+    ],
+    "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
+    "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -4486,6 +4498,7 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     "cest-qui-coordinated-subject": ["mise-en-relief#mr-cest-qui", "toniques#ton-cest-qui-coord"],
     "chacun-possessive-agreement": ["poss-dem#poss-on-chacun", "indefinis#indef-chaque-chacun"],
     "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
+    "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
     "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
     "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
@@ -5279,4 +5292,609 @@ test("3c coverage claims: each named form is backed by the item's own example an
     }
   }
   assert.deepEqual(gaps, [], "3c claim forms without example or drill:\n" + gaps.join("\n"));
+});
+
+test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, locked pools, cross-links, legal-variant guards, sprint sync, and drill ledger", () => {
+  const BATCH_9C = ["comparatif", "comparaison-nuances"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是|严禁)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const assertPaired = (text: string, open: string, close: string, label: string) => {
+    let depth = 0;
+    for (const ch of text) {
+      if (ch === open) depth++;
+      else if (ch === close) depth--;
+      assert.ok(depth >= 0, `${label}: unmatched ${close} in ${text}`);
+    }
+    assert.equal(depth, 0, `${label}: unclosed ${open} in ${text}`);
+  };
+  const idSeq = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  // 1. Both points are required and pass full coverage contract validation.
+  assert.ok(COVERAGE_REQUIRED.includes("comparatif"), "comparatif must be in COVERAGE_REQUIRED");
+  assert.ok(COVERAGE_REQUIRED.includes("comparaison-nuances"), "comparaison-nuances must be in COVERAGE_REQUIRED");
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 2. Hardcoded three-party candidate nomination pools from Section 8.
+  const expectedCandidates9c: Record<(typeof BATCH_9C)[number], readonly string[]> = {
+    comparatif: [...idSeq("F-C", 18), ...idSeq("A-C", 16), ...idSeq("O-C", 30)],
+    "comparaison-nuances": [...idSeq("F-N", 17), ...idSeq("A-N", 15), ...idSeq("O-N", 34)],
+  };
+
+  type CrossDef = {
+    topic: string;
+    owner: { point: string; rule: string };
+    peers: { point: string; rule: string }[];
+  };
+  type Contract9c = {
+    candidates: { id: string; by: string; text: string }[];
+    items: {
+      id: string;
+      kind: string;
+      rule: string;
+      strength: string;
+      examples: string[];
+      drills?: unknown[];
+      from: string[];
+      cross?: CrossDef;
+    }[];
+    decisions: { id: string }[];
+  };
+
+  const actualCross9c: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-clause-9c.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; e?: unknown; r?: string[] }[]>;
+  };
+  const totalNew =
+    (newDrillsFile.drills.comparatif?.length ?? 0) +
+    (newDrillsFile.drills["comparaison-nuances"]?.length ?? 0);
+  assert.ok(totalNew >= 100 && totalNew <= 150, `9c new drills ${totalNew} outside 100-150`);
+
+  for (const id of BATCH_9C) {
+    const srcList = newDrillsFile.drills[id] ?? [];
+    for (const raw of srcList) {
+      const kind = raw.k ?? "c";
+      if (kind === "c") {
+        assert.ok(Array.isArray(raw.x) && raw.x.length >= 2 && raw.x.length <= 3, `${id}: choice x length`);
+        assert.equal("e" in raw, false, `${id}: choice must not have top-level e`);
+        for (const entry of raw.x) {
+          assert.ok(
+            Array.isArray(entry) &&
+              entry.length === 2 &&
+              typeof entry[0] === "string" &&
+              entry[0].trim().length > 0 &&
+              typeof entry[1] === "string" &&
+              entry[1].trim().length > 0,
+            `${id}: choice distractor must be [form, why]`,
+          );
+        }
+      }
+    }
+    const newFixes = srcList.filter((d) => d.k === "f");
+    if (newFixes.length > 0) {
+      const okRatio = newFixes.filter((d) => (d.r?.length ?? 0) === 0).length / newFixes.length;
+      assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
+    }
+
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract9c;
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...expectedCandidates9c[id]].sort(),
+      `${id}: locked candidate nomination pool`,
+    );
+    const cited = new Set(contract.items.flatMap((it) => it.from));
+    for (const cid of expectedCandidates9c[id]) {
+      assert.ok(cited.has(cid), `${id}: candidate ${cid} not claimed in any item.from`);
+    }
+    const mustCount = contract.items.filter((i) => i.strength === "must").length;
+    assert.ok(mustCount > contract.items.length / 2, `${id}: must ${mustCount}/${contract.items.length} must be majority`);
+    const kinds = new Set(contract.items.map((i) => i.kind));
+    for (const k of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(kinds.has(k), `${id}: missing item kind ${k}`);
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.examples) && item.examples.length > 0, `${id}/${item.id}: missing examples`);
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills (including recognize)`);
+      if (item.cross) {
+        const sig: [string, ...string[]] = [
+          `${item.cross.owner.point}#${item.cross.owner.rule}`,
+          ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross9c[item.cross.topic]) {
+          assert.deepEqual(actualCross9c[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+        } else {
+          actualCross9c[item.cross.topic] = sig;
+        }
+        const eps = [item.cross.owner, ...item.cross.peers];
+        for (const a of eps) {
+          for (const b of eps) {
+            if (a.point !== b.point) allCrossEndpoints.add(`${a.point}->${b.point}`);
+          }
+        }
+      }
+    }
+
+    const pt = pointById(id);
+    assert.ok((pt.related?.length ?? 0) <= 12, `${id}: related exceeds 12`);
+    for (const tier of ["core", "advanced", "detail"] as const) {
+      assert.ok(pt.rules.some((r) => r.tier === tier), `${id}: empty tier ${tier}`);
+    }
+    const groups = pt.rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of pt.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: h > 30 (${rule.h})`);
+      assertPaired(rule.h, "「", "」", `${id}/${rule.id}`);
+      assertPaired(rule.h, "（", "）", `${id}/${rule.id}`);
+      assert.ok(rule.ex.length >= 2 && rule.ex.length <= 8, `${id}/${rule.id}: ex count ${rule.ex.length} out of [2, 8]`);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${rule.id}: Han in fr example ${fr}`);
+        assert.ok(!fr.includes("↔"), `${id}/${rule.id}: ↔ in fr example ${fr}`);
+        assert.doesNotMatch(fr, /[（）]/u, `${id}/${rule.id}: fullwidth parens in fr example ${fr}`);
+      }
+      const count = pt.drills.filter((d) => d.g === rule.id).length;
+      assert.ok(count >= 3, `${id}/${rule.id}: expected >= 3 retained drills, got ${count}`);
+      assert.doesNotMatch(rule.text, ABS_RE, `${id}/${rule.id}: ABS_RE in rule.text`);
+    }
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.y ?? "", ABS_RE, `${id} drill y has ABS_RE: ${d.s}`);
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt];
+          assert.ok(typeof why === "string" && why.trim().length > 0, `${id}: empty distractor why for ${d.s} / ${opt}`);
+          assert.doesNotMatch(why, ABS_RE, `${id}: ABS_RE in distractor why for ${d.s} / ${opt}`);
+          assert.equal(personLeak(ans, opt), null, `${id}: personLeak for ${d.s}: ${ans} vs ${opt}`);
+        }
+      }
+    }
+  }
+
+  // 3. comp-poss-superlatif promoted from detail to advanced with its pitfall & ex[0] preserved.
+  const compPt = pointById("comparatif");
+  const cnPt = pointById("comparaison-nuances");
+  const possRule = compPt.rules.find((r) => r.id === "comp-poss-superlatif");
+  assert.ok(possRule, "missing comp-poss-superlatif");
+  assert.equal(possRule.tier, "advanced", "comp-poss-superlatif must be in advanced tier");
+  assert.equal(possRule.ex[0][0], "C'est mon {k:plus} beau souvenir d'enfance.");
+  assert.equal(possRule.ex[0][1], "这是我童年最美好的回忆。");
+  assert.ok((compPt.pitfalls ?? []).some((pf) => pf.tag === "comp-poss-superlatif"));
+
+  // 4. Exact cross-topic signatures across all 16 topics (3 reciprocated + 1 merged + 12 new; toniques link added once 5c was on main).
+  const expectedCross9c: Record<string, [string, ...string[]]> = {
+    "avoir-lair-agreement": ["adj-agree#adj-agree-edge-cases", "comparaison-nuances#cn-appear-on-dirait"],
+    "bon-bien-meilleur-mieux": [
+      "comparatif#comp-meilleur-mieux",
+      "adverbes#adv-irregular-common",
+      "mots-confondus#mc-bon-bien-adj-adv",
+    ],
+    "comme-si-anterior": ["comparaison-nuances#cn-comme-si", "imparfait#comme-si", "plus-que-parfait#pqp-comme-si"],
+    "comme-si-imparfait": ["comparaison-nuances#cn-comme-si", "imparfait#comme-si"],
+    "comme-si-no-conditionnel": ["comparaison-nuances#cn-comme-si", "cond-passe#cp-concessive-comme-si"],
+    "comparatif-gap-modifiers": [
+      "comparaison-nuances#cn-gap-modifiers",
+      "adverbes#adv-degree-intensifiers",
+      "comparatif#comp-meilleur-mieux",
+      "mots-confondus#mc-tres-beaucoup",
+    ],
+    "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
+    "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
+    "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
+    "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
+    "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
+    "plus-de-number": ["comparatif#comp-plus-de-num", "comparaison-nuances#cn-plus-de-num", "proportion#prop-approx-words"],
+    "relative-subjonctif": [
+      "subj-indicatif#mood-relative-subj",
+      "comparatif#comp-superlatif-nuances",
+      "subjonctif#subj-relative-superlative",
+    ],
+    "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
+    "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
+    "vaut-mieux-advice": ["comparatif#comp-vaut-mieux", "conditionnel#cond-advice-expect"],
+  };
+  assert.deepEqual(actualCross9c, expectedCross9c);
+  for (const [pid, added] of [
+    ["comparatif", ["proportion", "conditionnel", "subj-indicatif", "subjonctif"]],
+    ["comparaison-nuances", ["adverbes", "mots-confondus", "subj-indicatif", "cond-passe"]],
+    ["adverbes", ["comparaison-nuances"]],
+    ["mots-confondus", ["comparaison-nuances"]],
+    ["adj-agree", ["comparatif", "comparaison-nuances"]],
+    ["subj-indicatif", ["comparatif", "comparaison-nuances"]],
+    ["subjonctif", ["comparatif"]],
+    ["conditionnel", ["comparatif"]],
+    ["cond-passe", ["comparaison-nuances"]],
+  ] as const) {
+    const rel = pointById(pid).related ?? [];
+    assert.ok(rel.length <= 12, `${pid}: related exceeds 12`);
+    for (const target of added) {
+      assert.ok(rel.includes(target), `${pid}: missing related ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused related ${target}`);
+    }
+  }
+
+  // 5. Frozen hits & LT baseline entries for both points reduced to 0.
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  const batchFrozen = frozen.filter(
+    (f) => f.id.startsWith("comparatif:") || f.id.startsWith("comparaison-nuances:"),
+  );
+  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9c, got ${batchFrozen.length}`);
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  assert.ok(Array.isArray(ltBase.entries), "lt-baseline.json must contain an entries array");
+  const batchLt = ltBase.entries.filter((e) => e.point === "comparatif" || e.point === "comparaison-nuances");
+  assert.equal(batchLt.length, 0, `expected 0 lt-baseline hits for 9c, got ${batchLt.length}`);
+
+  // 6. Sprint sync: gs-70 aligns with cn-plus-plus (does not mark et plus wrong); gs-28 & gs-77 avoid absolute wording.
+  const gs70 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-70")!;
+  assert.equal(gs70.point, "comparaison-nuances");
+  assert.equal(gs70.tag, "cn-plus-plus");
+  assert.equal(gs70.category, "error");
+  assert.equal(gs70.difficulty, 5);
+  assert.doesNotMatch(gs70.prompt, /\bet plus\b/iu, "gs-70 must not penalize legal et plus");
+  assert.doesNotMatch(gs70.why, ABS_RE);
+  const gs28 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-28")!;
+  assert.doesNotMatch(gs28.why, /严禁|绝不/u);
+  const gs77 = GRAMMAR_SPRINT_BANK.find((it) => it.id === "gs-77")!;
+  assert.doesNotMatch(gs77.why, /铁律|绝不/u);
+
+  // 7. Section 4.4 legal variants never rejected & independent accept/reject checks via real gradeWritten.
+  const drillById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit, `missing drill ${did}`);
+    return hit;
+  };
+  const writtenDrillById = (pt: GrammarPoint, did: string) => {
+    const hit = drillById(pt, did);
+    if (hit.k !== "t" && hit.k !== "f" && hit.k !== "x") {
+      assert.fail(`expected written drill (t/f/x) for ${did}, got ${hit.k}`);
+    }
+    return hit;
+  };
+  // bz6g0h retired in drill-changes.json
+  assert.equal(compPt.drills.some((d) => d.id === "comparatif:bz6g0h"), false, "bz6g0h must be removed");
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const bzRec = changes.find((c) => c.from === "comparatif:bz6g0h");
+  assert.ok(bzRec && "retired" in bzRec && bzRec.retired.trim().length > 0, "bz6g0h must be retired in drill-changes.json");
+
+  // No drill rejects beaucoup meilleur, et plus, plutôt que + inf, pas aussi vs pas si, plus mauvais vs pire, plus petit vs moindre
+  for (const pt of [compPt, cnPt]) {
+    for (const d of pt.drills) {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const dist = d.o.filter((o) => o !== ans);
+        if (/\bmeilleur/iu.test(d.s) && /\bbien\b/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /\bbeaucoup\b/iu.test(o)), `${pt.id} rejects beaucoup before meilleur: ${d.s}`);
+        }
+        if (/,\s*plus\b/iu.test(d.s) && /^plus$/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /^et\s+plus$/iu.test(o)), `${pt.id} rejects et plus: ${d.s}`);
+        }
+        if (/plutôt\s+que\s+de\b/iu.test(ans)) {
+          assert.ok(!dist.some((o) => /^plutôt\s+que$/iu.test(o)), `${pt.id} rejects plutôt que + inf: ${d.s}`);
+        }
+        if (/^pas\s+si$/iu.test(ans)) {
+          assert.ok(!dist.includes("pas aussi"), `${pt.id} rejects pas aussi: ${d.s}`);
+        }
+        if (/^pas\s+aussi$/iu.test(ans)) {
+          assert.ok(!dist.includes("pas si"), `${pt.id} rejects pas si: ${d.s}`);
+        }
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s) && /^possible$/iu.test(ans)) {
+          assert.ok(!dist.includes("possibles"), `${pt.id} rejects possibles after plural superlative adj: ${d.s}`);
+        }
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s) && /^possibles$/iu.test(ans)) {
+          assert.ok(!dist.includes("possible"), `${pt.id} rejects possible after plural superlative adj: ${d.s}`);
+        }
+        if (/\ble\s+(?:plus|moins)\s+de\s+\S+/iu.test(d.s) && /^possible$/iu.test(ans)) {
+          assert.ok(!dist.includes("possibles"), `${pt.id} rejects possibles after le plus de + noun: ${d.s}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        assert.doesNotMatch(span, /\bbeaucoup\s+meilleur/iu, `${pt.id} fix marks beaucoup meilleur wrong: ${d.s}`);
+        assert.doesNotMatch(span, /^et\s+plus$/iu, `${pt.id} fix marks et plus wrong: ${d.s}`);
+        if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s)) {
+          assert.doesNotMatch(span, /^possibles?$/iu, `${pt.id} fix requires changing possible(s) after plural superlative adj: ${d.s}`);
+        }
+      }
+    }
+  }
+
+  // Specific Section 4.4 drill fixes & independent grading samples (positive + negative)
+  const namylh = writtenDrillById(cnPt, "comparaison-nuances:namylh");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête, et plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Plus on avance dans l'enquête et plus on découvre de nouvelles pistes.").result, "right");
+  assert.equal(gradeWritten(namylh, "Le plus on avance dans l'enquête, le plus on découvre de nouvelles pistes.").result, "wrong");
+
+  const qu84 = writtenDrillById(cnPt, "comparaison-nuances:1qu84xg");
+  assert.equal(gradeWritten(qu84, "Plus il travaille, plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Plus il travaille, et plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Plus il travaille et plus il gagne d'argent.").result, "right");
+  assert.equal(gradeWritten(qu84, "Le plus il travaille, le plus il gagne d'argent.").result, "wrong");
+
+  const kgln = writtenDrillById(cnPt, "comparaison-nuances:162kgln");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt que de sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt que sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison, plutôt que de sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison, plutôt que sortir sous la pluie.").result, "right");
+  assert.equal(gradeWritten(kgln, "Nous restons à la maison plutôt comme de sortir sous la pluie.").result, "wrong");
+
+  const p072 = writtenDrillById(compPt, "comparatif:19p072a");
+  assert.equal(gradeWritten(p072, "possibles").result, "right");
+
+  const uyov = writtenDrillById(compPt, "comparatif:uyovx6");
+  for (const ok of ["il vaut mieux", "il vaudrait mieux", "mieux vaut", "mieux vaudrait"]) {
+    assert.equal(gradeWritten(uyov, ok).result, "right", `uyovx6 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(uyov, "il faut mieux").result, "wrong");
+
+  const osl = writtenDrillById(compPt, "comparatif:1osl8o4");
+  assert.match(
+    osl.h ?? "",
+    /valoir.*直接接不定式.*avant de partir.*句末.*不加逗号/u,
+    "1osl8o4 hint must require direct infinitive and trailing avant de partir without comma",
+  );
+  assert.doesNotMatch(osl.h ?? "", /il vaut mieux/iu, "1osl8o4 hint must not spell out il vaut mieux");
+  for (const ok of [
+    "Il vaut mieux vérifier l'horaire du train avant de partir.",
+    "Il vaudrait mieux vérifier l'horaire du train avant de partir.",
+    "Mieux vaut vérifier l'horaire du train avant de partir.",
+    "Mieux vaudrait vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux vérifier l'horaire du train, avant de partir.",
+    "Il vaudrait mieux vérifier l'horaire du train, avant de partir.",
+    "Mieux vaut vérifier l'horaire du train, avant de partir.",
+    "Mieux vaudrait vérifier l'horaire du train, avant de partir.",
+    "Avant de partir, il vaut mieux vérifier l'horaire du train.",
+    "Avant de partir, il vaudrait mieux vérifier l'horaire du train.",
+    "Avant de partir, mieux vaut vérifier l'horaire du train.",
+    "Avant de partir, mieux vaudrait vérifier l'horaire du train.",
+    "Il vaut mieux, avant de partir, vérifier l'horaire du train.",
+    "Il vaudrait mieux, avant de partir, vérifier l'horaire du train.",
+    "Mieux vaut, avant de partir, vérifier l'horaire du train.",
+    "Mieux vaudrait, avant de partir, vérifier l'horaire du train.",
+    "Il vaut mieux vérifier, avant de partir, l'horaire du train.",
+    "Il vaudrait mieux vérifier, avant de partir, l'horaire du train.",
+    "Mieux vaut vérifier, avant de partir, l'horaire du train.",
+    "Mieux vaudrait vérifier, avant de partir, l'horaire du train.",
+  ]) {
+    assert.equal(gradeWritten(osl, ok).result, "right", `1osl8o4 must accept ${ok}`);
+  }
+  for (const bad of [
+    "Il faut mieux vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux de vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux qu'on vérifie l'horaire du train avant de partir.",
+    "Avant de partir il vaut mieux vérifier l'horaire du train.",
+    "Il vaut mieux vérifier avant de partir l'horaire du train.",
+  ]) {
+    assert.equal(gradeWritten(osl, bad).result, "wrong", `1osl8o4 must reject ${bad}`);
+  }
+
+  const bci = writtenDrillById(compPt, "comparatif:6bci70");
+  assert.match(bci.h ?? "", /只写\s*Marc.*不补从句动词/u, "6bci70 hint must exclude full comparison clauses");
+  for (const ok of [
+    "Paul est plus grand de cinq centimètres que Marc.",
+    "Paul est plus grand que Marc de cinq centimètres.",
+    "Paul est de cinq centimètres plus grand que Marc.",
+    "Paul est cinq centimètres plus grand que Marc.",
+  ]) {
+    assert.equal(gradeWritten(bci, ok).result, "right", `6bci70 must accept ${ok}`);
+  }
+  for (const bad of [
+    "Paul est plus grand par cinq centimètres que Marc.",
+    "Paul est de cinq centimètres plus grand que Marc ne l'est.",
+    "Paul est plus grand de cinq centimètres que ne l'est Marc.",
+    "Paul est plus grand de cinq centimètres que Marc ne l'est.",
+  ]) {
+    assert.equal(gradeWritten(bci, bad).result, "wrong", `6bci70 must reject ${bad}`);
+  }
+
+  // R24: comme fix drill uses non-gradable predicate + single-conjunction hint, excluding comparative/multi-word substitutes
+  assert.equal(compPt.drills.some((d) => d.id === "comparatif:br1y9f"), false, "ambiguous br1y9f must be replaced");
+  const commeFix = writtenDrillById(compPt, "comparatif:fublkk");
+  assert.match(commeFix.h ?? "", /单个连词/u, "fublkk hint must require a single conjunction");
+  assert.equal(gradeWritten(commeFix, "comme").result, "right");
+  for (const bad of [
+    "que",
+    "mieux que",
+    "autant que",
+    "plus vite que",
+    "aussi bien que",
+    "moins bien que",
+    "tout comme",
+    "exactement comme",
+  ]) {
+    assert.equal(gradeWritten(commeFix, bad).result, "wrong", `fublkk must reject ${bad}`);
+  }
+
+  // R25: Arabic numerals accepted in multiples fill-in drills
+  const sesh = writtenDrillById(cnPt, "comparaison-nuances:seshov");
+  assert.equal(gradeWritten(sesh, "trois fois plus de").result, "right");
+  assert.equal(gradeWritten(sesh, "3 fois plus de").result, "right");
+  assert.equal(gradeWritten(sesh, "trois fois plus des").result, "wrong");
+  const mult2 = writtenDrillById(cnPt, "comparaison-nuances:17xkq8b");
+  assert.equal(gradeWritten(mult2, "deux fois plus").result, "right");
+  assert.equal(gradeWritten(mult2, "2 fois plus").result, "right");
+  assert.equal(gradeWritten(mult2, "deux fois plus de").result, "wrong");
+
+  // R26: gradual progression drills constrain structure in visible hints while preserving toujours + comparative
+  const gradualHintRe = /de … en ….*比较副词重复式.*toujours \+ 比较级/u;
+  const tpl = writtenDrillById(cnPt, "comparaison-nuances:1tpl84d");
+  assert.match(tpl.h ?? "", gradualHintRe, "1tpl84d hint must constrain gradual progression structure");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute de plus en plus de jeunes ingénieurs.").result, "right");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours plus de jeunes ingénieurs.").result, "right");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours davantage de jeunes ingénieurs.").result, "right");
+  for (const bad of [
+    "Ce secteur innovant recrute de plus en plus des jeunes ingénieurs.",
+    "Ce secteur innovant recrute un nombre croissant de jeunes ingénieurs.",
+    "Ce secteur innovant recrute chaque jour plus de jeunes ingénieurs.",
+    "Ce secteur innovant recrute sans cesse plus de jeunes ingénieurs.",
+    "Ce secteur innovant recrute plus de jeunes ingénieurs de jour en jour.",
+  ]) {
+    assert.equal(gradeWritten(tpl, bad).result, "wrong", `1tpl84d must reject ${bad}`);
+  }
+
+  const dil = writtenDrillById(cnPt, "comparaison-nuances:14dilmd");
+  assert.match(dil.h ?? "", gradualHintRe, "14dilmd hint must constrain gradual progression structure");
+  assert.equal(gradeWritten(dil, "de mieux en mieux").result, "right");
+  assert.equal(gradeWritten(dil, "toujours mieux").result, "right");
+  for (const bad of [
+    "de plus en plus bien",
+    "mieux de jour en jour",
+    "mieux chaque jour",
+    "mieux sans cesse",
+  ]) {
+    assert.equal(gradeWritten(dil, bad).result, "wrong", `14dilmd must reject ${bad}`);
+  }
+
+  const rsy = writtenDrillById(cnPt, "comparaison-nuances:1rsy1bj");
+  assert.match(rsy.h ?? "", gradualHintRe, "1rsy1bj hint must constrain gradual progression structure");
+  assert.equal(gradeWritten(rsy, "de plus en plus mal").result, "right");
+  assert.equal(gradeWritten(rsy, "toujours plus mal").result, "right");
+  for (const bad of [
+    "de plus en plus mauvais",
+    "plus mal de jour en jour",
+    "plus mal chaque jour",
+    "plus mal sans cesse",
+  ]) {
+    assert.equal(gradeWritten(rsy, bad).result, "wrong", `1rsy1bj must reject ${bad}`);
+  }
+
+  const g53 = writtenDrillById(cnPt, "comparaison-nuances:53gh7m");
+  assert.match(g53.h ?? "", /有错则改/u, "53gh7m hint must stay neutral for a fix drill");
+  assert.match(g53.h ?? "", gradualHintRe, "53gh7m hint must constrain gradual progression structure");
+  assert.doesNotMatch(g53.h ?? "", /\b(?:mieux|bien)\b/iu, "53gh7m hint must not leak bien/mieux");
+  assert.equal(gradeWritten(g53, "de mieux en mieux").result, "right");
+  assert.equal(gradeWritten(g53, "toujours mieux").result, "right");
+  for (const bad of [
+    "de plus en plus bien",
+    "mieux de jour en jour",
+    "mieux chaque jour",
+    "mieux sans cesse",
+  ]) {
+    assert.equal(gradeWritten(g53, bad).result, "wrong", `53gh7m must reject ${bad}`);
+  }
+
+  const nm8 = writtenDrillById(cnPt, "comparaison-nuances:nm8du9");
+  assert.match(nm8.h ?? "", /有错则改/u, "nm8du9 hint must stay neutral for a fix drill");
+  assert.match(nm8.h ?? "", gradualHintRe, "nm8du9 hint must constrain gradual progression structure");
+  assert.doesNotMatch(nm8.h ?? "", /\b(?:moins|des)\b/iu, "nm8du9 hint must not leak moins/des");
+  assert.equal(gradeWritten(nm8, "de moins en moins de").result, "right");
+  assert.equal(gradeWritten(nm8, "toujours moins de").result, "right");
+  for (const bad of [
+    "de moins en moins des",
+    "un nombre décroissant de",
+    "chaque jour moins de",
+    "sans cesse moins de",
+    "de jour en jour moins de",
+  ]) {
+    assert.equal(gradeWritten(nm8, bad).result, "wrong", `nm8du9 must reject ${bad}`);
+  }
+
+  // R27: every sub-form in comp-superlatif-possible-des-plus, comp-vaut-mieux-inf-cond, and comp-diff-amount-de has examples & drills
+  const supExtRule = compPt.rules.find((r) => r.id === "comp-superlatif-ext")!;
+  assert.ok(supExtRule.ex.length <= 8, "comp-superlatif-ext must not exceed 8 examples");
+  assert.ok(supExtRule.ex.some(([fr]) => /le plus de\}?\s+\S+\s+\{?a?:?possible/iu.test(fr)), "comp-superlatif-ext must show intervening-noun possible example");
+  const possTight = drillById(compPt, "comparatif:1n5b8on");
+  assert.equal(possTight.k, "c");
+  assert.equal(possTight.s.slice(possTight.b[0], possTight.b[1]), "possible");
+  assert.ok(possTight.o.includes("possibles"), "tight le plus possible must contrast invariable possible vs possibles");
+  const possNoun = drillById(compPt, "comparatif:1ocnxls");
+  assert.equal(possNoun.k, "c");
+  assert.equal(possNoun.s.slice(possNoun.b[0], possNoun.b[1]), "possible");
+  assert.ok(!possNoun.o.includes("possibles"), "intervening-noun possible must not reject possibles");
+
+  const vautRule = compPt.rules.find((r) => r.id === "comp-vaut-mieux")!;
+  assert.ok(vautRule.ex.length <= 8, "comp-vaut-mieux must not exceed 8 examples");
+  assert.ok(vautRule.ex.some(([fr]) => /mieux vaut/iu.test(fr)), "comp-vaut-mieux must include mieux vaut example");
+  assert.ok(vautRule.ex.some(([fr]) => /mieux vaudrait/iu.test(fr)), "comp-vaut-mieux must include mieux vaudrait example");
+  const mv1 = drillById(compPt, "comparatif:x73xc0");
+  assert.equal(mv1.k, "c");
+  assert.equal(mv1.s.slice(mv1.b[0], mv1.b[1]), "mieux vaut");
+  const mv2 = drillById(compPt, "comparatif:siika3");
+  assert.equal(mv2.k, "c");
+  assert.equal(mv2.s.slice(mv2.b[0], mv2.b[1]), "mieux vaudrait");
+
+  const diffRule = compPt.rules.find((r) => r.id === "comp-diff-amount")!;
+  assert.ok(diffRule.ex.some(([fr]) => /trois mètres\s+\{k:plus\}\s+large/iu.test(fr)), "comp-diff-amount must include bare preposed difference example");
+
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uvx8gj"), "tout aussi").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uhqj7e"), "tout autant de").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:zjrl9p"), "Léa a tout autant de frères que Tom.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:zjrl9p"), "Léa a autant de frères que Tom en a.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1kzosfr"), "La robe est tout aussi chère que le manteau.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:u0azuh"), "Ta voiture est plus rapide que ne l'est mon vélo.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:7868t6"), "Ce gâteau est meilleur que ne l'est cette tarte.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uejtgb"), "Ce film n'est pas aussi long que le roman l'est.").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uejtgb"), "Ce film n'est pas si long que le roman l'est.").result, "right");
+
+  const izq = writtenDrillById(cnPt, "comparaison-nuances:izqlku");
+  assert.equal(gradeWritten(izq, "tout aussi").result, "right");
+  assert.equal(gradeWritten(izq, "aussi").result, "right");
+  assert.equal(gradeWritten(izq, "tout autant").result, "wrong");
+
+  const parRap = writtenDrillById(cnPt, "comparaison-nuances:10y81i0");
+  assert.equal(gradeWritten(parRap, "à").result, "right");
+  assert.equal(gradeWritten(parRap, "de").result, "wrong");
+
+  const wte9 = writtenDrillById(cnPt, "comparaison-nuances:46wte9");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'avait écrit.").result, "right");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'eût écrit.").result, "right");
+  assert.equal(gradeWritten(wte9, "Il commente ce rapport comme s'il l'aurait écrit.").result, "wrong");
+
+  const v9uq = writtenDrillById(cnPt, "comparaison-nuances:v9uqmm");
+  assert.equal(gradeWritten(v9uq, "avait oublié").result, "right");
+  assert.equal(gradeWritten(v9uq, "eût oublié").result, "right");
+  assert.equal(gradeWritten(v9uq, "aurait oublié").result, "wrong");
+
+  const ond = writtenDrillById(cnPt, "comparaison-nuances:1ond22s");
+  assert.doesNotMatch(ond.h ?? "", /以\s*n\s*开头/u, "1ond22s hint must not leave notablement ambiguous");
+  assert.equal(gradeWritten(ond, "nettement").result, "right");
+  assert.equal(gradeWritten(ond, "très").result, "wrong");
+
+  const a03 = writtenDrillById(cnPt, "comparaison-nuances:1a0320v");
+  assert.equal(gradeWritten(a03, "identique").result, "right");
+  assert.equal(gradeWritten(a03, "pareille").result, "right");
+  assert.equal(gradeWritten(a03, "semblable").result, "wrong");
+  assert.equal(gradeWritten(a03, "pareil").result, "wrong");
+
+  const muk = drillById(cnPt, "comparaison-nuances:1mukl7s");
+  assert.doesNotMatch(muk.h ?? "", /\bne\b/iu, "1mukl7s hint must not leak answer ne");
+
+  const ow82 = drillById(cnPt, "comparaison-nuances:ow82gj");
+  assert.equal(ow82.k, "c");
+  assert.ok(!ow82.o.includes("en comparaison à"), "ow82gj must not use disputed en comparaison à as distractor");
+
+  const xg = drillById(compPt, "comparatif:1xgghn5");
+  assert.equal(xg.k, "c");
+  assert.ok(!xg.o.includes("dans"), "1xgghn5 must not use locative-ambiguous dans as distractor");
+
+  const jnp = drillById(compPt, "comparatif:jnphec");
+  assert.equal(jnp.k, "c");
+  assert.ok(!jnp.o.includes("dans le"), "jnphec must not use locative-ambiguous dans le as distractor");
+
+  const bgm = writtenDrillById(compPt, "comparatif:bgmsx");
+  assert.equal(gradeWritten(bgm, "du").result, "right");
+  assert.equal(gradeWritten(bgm, "au").result, "right");
+  assert.equal(gradeWritten(bgm, "dans le").result, "wrong");
+  assert.equal(gradeWritten(bgm, "de le").result, "wrong");
+
+  const ou0 = writtenDrillById(cnPt, "comparaison-nuances:ou0e97");
+  for (const ok of ["ne le prévoyais", "le prévoyais", "ne prévoyais", "prévoyais"]) {
+    assert.equal(gradeWritten(ou0, ok).result, "right", `ou0e97 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
+  assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
 });

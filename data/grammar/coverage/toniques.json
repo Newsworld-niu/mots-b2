@@ -1248,7 +1248,20 @@
       ],
       "from": [
         "F-11"
-      ]
+      ],
+      "cross": {
+        "topic": "comparative-que-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-comparative"
+        },
+        "peers": [
+          {
+            "point": "comparatif",
+            "rule": "comp-adj-adv"
+          }
+        ]
+      }
     },
     {
       "id": "ton-comme-ni-sauf-ne-que",

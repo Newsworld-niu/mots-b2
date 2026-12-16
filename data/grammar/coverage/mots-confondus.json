@@ -525,6 +525,32 @@
       }
     },
     {
+      "id": "mc-bon-bien-comparatif-bridge",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mc-bon-bien-adj-adv",
+      "claim": "原级用 bon / bien，比较级见 comparatif。",
+      "cue": "bon、mauvais、rapide 是形容词，修饰名词或作表语",
+      "examples": [
+        "C'est un {a:bon} film et les acteurs jouent {a:bien}."
+      ],
+      "drills": [
+        { "s": "Elle chante très bien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon/bien 原级与比较级分工", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-19", "O-31"],
+      "cross": {
+        "topic": "bon-bien-meilleur-mieux",
+        "owner": { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-irregular-common" },
+          { "point": "mots-confondus", "rule": "mc-bon-bien-adj-adv" }
+        ]
+      }
+    },
+    {
       "id": "mc-bon-bien-err-rapide",
       "kind": "error",
       "strength": "must",
@@ -652,7 +678,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级与 trop 的程度加强", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较结构程度词", "status": "unchecked" }
       ],
-      "from": ["F-30", "A-24", "O-39", "O-41"]
+      "from": ["F-30", "A-24", "O-39", "O-41"],
+      "cross": {
+        "topic": "comparatif-gap-modifiers",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-gap-modifiers" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-degree-intensifiers" },
+          { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+          { "point": "mots-confondus", "rule": "mc-tres-beaucoup" }
+        ]
+      }
     },
     {
       "id": "mc-tres-adj-participle",
