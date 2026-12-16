@@ -255,14 +255,15 @@
         "g": "oc-avoir-beau"
       },
       {
-        "s": "[Quel que puisse être] le résultat du scrutin, la participation aura été forte.",
+        "s": "Quel que [puisse] être le résultat du scrutin, la participation aura été forte.",
         "z": "无论投票结果可能如何，参与度都很高。",
         "x": [
-          ["Quelque puisse être", "后接名词主语 le résultat 表示「无论……可能是什么」须分写 quel que，不能连写成 quelque"],
-          ["Quelle que puisse être", "后置名词主语 le résultat 为阳性单数，不能用阴性 quelle"],
-          ["Quoi que puisse être", "后接具体名词 le résultat 作表语时用 quel que，不能用 quoi que"]
+          ["peut", "直陈式现在时；句首 Quel que 引导让步从句须接虚拟式，不能用直陈式 peut"],
+          ["pourra", "简单将来时；句首 Quel que 引导让步从句须接虚拟式，不能用将来时 pourra"],
+          ["pouvoir", "不定式；句首 Quel que 引导的让步从句有后置主语 le résultat，须用变位动词而非不定式 pouvoir"]
         ],
-        "y": "quel que 除直接配 soit / soient 外，书面也可配 pouvoir / devoir 的虚拟式 + être（puisse être），quel 仍随 le résultat 配合",
+        "h": "pouvoir",
+        "y": "quel que 除直接配 soit / soient 外，书面也可配 pouvoir / devoir 的虚拟式 + être（puisse être），动词须用虚拟式且随单数主语 le résultat 配合 → puisse",
         "g": "oc-quel-que-soit"
       },
       {
