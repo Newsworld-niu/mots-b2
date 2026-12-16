@@ -527,13 +527,17 @@
       "cue": "表达「最好做某事」用无人称 il vaut mieux + 不定式",
       "examples": [
         "Il {v:vaut} mieux réserver les billets à l'avance.",
-        "Il {v:vaudrait} mieux partir tôt {k:que de} rester bloqué dans les bouchons."
+        "Il {v:vaudrait} mieux partir tôt {k:que de} rester bloqué dans les bouchons.",
+        "Avant une longue route, {k:mieux vaut} vérifier les pneus.",
+        "Face à ce risque, {k:mieux vaudrait} prévenir le responsable dès ce soir."
       ],
       "drills": [
         { "s": "Il vaut mieux réserver à l'avance." },
         { "s": "Le magasin ferme à 19 h : il vaut mieux y aller maintenant." },
         { "s": "La salle est déjà presque pleine : il vaudrait mieux arriver dix minutes plus tôt." },
-        { "s": "Tu dois vérifier l'horaire du train avant de partir." }
+        { "s": "Tu dois vérifier l'horaire du train avant de partir." },
+        { "s": "Avant un long trajet en montagne, mieux vaut contrôler l'état des pneus." },
+        { "s": "Dans ce contexte incertain, mieux vaudrait consulter un juriste avant de signer." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "il vaut mieux / il vaudrait mieux + 不定式", "status": "unchecked" }
@@ -738,7 +742,7 @@
         { "s": "J'ai essayé les deux vestes : la bleue est nettement plus légère." },
         { "s": "Elle est rousse comme sa grand-mère." },
         { "s": "Ma petite sœur est gauchère comme notre oncle." },
-        { "s": "Dans cette piscine, cet enfant nage que son grand frère." }
+        { "s": "Dans ce club de tennis, Lucas est droitier que son père." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "比较对象省略与 comme 表「像」", "status": "unchecked" }
@@ -846,7 +850,8 @@
       "examples": [
         "Cette table est {k:plus} longue {p:de} vingt centimètres {k:que} l'ancienne.",
         "Paul est {k:plus} grand {k:que} Marc {p:de} cinq centimètres.",
-        "Paul est {p:de} cinq centimètres {k:plus} grand {k:que} Marc."
+        "Paul est {p:de} cinq centimètres {k:plus} grand {k:que} Marc.",
+        "Cette rue est trois mètres {k:plus} large {k:que} la ruelle voisine."
       ],
       "drills": [
         { "s": "Cette table en chêne est plus longue de vingt centimètres que l'ancienne." },
@@ -886,8 +891,7 @@
       "claim": "名词最高级用中性 le plus de / le moins de + 裸名词，动词最高级用中性 le plus / le moins；「最……之一」用 un(e) des plus + 复数形/名。",
       "cue": "名词最高级用中性 le plus de",
       "examples": [
-        "C'est notre équipe qui a recueilli {a:le} {k:plus de} réponses.",
-        "C'est cette salle qui consomme {a:le} {k:moins d'}électricité.",
+        "C'est notre équipe qui a recueilli {a:le} {k:plus de} réponses et commis {a:le} {k:moins d'}erreurs.",
         "C'est ce roman qui m'a {a:le} {k:plus} marqué.",
         "Parmi ces trois sports, c'est la natation qui me fatigue {a:le} {k:moins}.",
         "Le Louvre est l'{k:un des plus} grands musées d'Europe."
@@ -913,10 +917,13 @@
       "cue": "最高级配 possible 分三种情形",
       "examples": [
         "Évitez {k:le plus} {a:possible} les retards.",
+        "Apportez {k:le plus de} documents {a:possible} à l'entretien.",
         "Rédigez les réponses les {k:plus} claires {a:possible}.",
         "Les résultats de cette étude sont {k:des plus} encourageants."
       ],
       "drills": [
+        { "s": "Pour respecter l'horaire, réduisez le plus possible les pauses inutiles." },
+        { "s": "Avant la séance de demain, préparez le plus de questions possible." },
         { "s": "Pour respecter le délai, rédigez les réponses les plus claires possible." },
         { "s": "L'architecte souhaite utiliser les matériaux les moins coûteux possibles." },
         { "s": "Les résultats de cette étude se révèlent des plus encourageants." }

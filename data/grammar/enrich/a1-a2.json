@@ -15532,6 +15532,16 @@
               "La tempête approche : il {v:vaut} mieux {k:que} tu {v:fasses} demi-tour.",
               "暴风雨要来：你最好掉头回去。",
               "指明执行主语 tu 时用 que + 虚拟式 fasses"
+            ],
+            [
+              "Avant une longue route, {k:mieux vaut} vérifier les pneus.",
+              "长途开车前，最好检查一下轮胎。",
+              "精炼书面建议可用倒置式 mieux vaut 直接接不定式（不加 de）"
+            ],
+            [
+              "Face à ce risque, {k:mieux vaudrait} prévenir le responsable dès ce soir.",
+              "面对这一风险，最好今晚就通知负责人。",
+              "委婉书面建议可用倒置条件式 mieux vaudrait 直接接不定式"
             ]
           ]
         },
@@ -15701,7 +15711,12 @@
             [
               "Paul est {p:de} cinq centimètres {k:plus} grand {k:que} Marc.",
               "保罗比马克高五厘米。",
-              "差值也可前置在比较级前（口语或日常也见省去 de 的 cinq centimètres plus grand）"
+              "差值也可前置在比较级前（带 de）"
+            ],
+            [
+              "Cette rue est trois mètres {k:plus} large {k:que} la ruelle voisine.",
+              "这条街比旁边的小巷宽三米。",
+              "前置具体差值也可省略介词 de，直接置于比较级前"
             ],
             [
               "Ma sœur aînée a trois ans {k:de plus} {k:que} moi.",
@@ -15727,14 +15742,9 @@
           ],
           "ex": [
             [
-              "C'est notre équipe qui a recueilli {a:le} {k:plus de} réponses.",
-              "是我们队收集到的回复最多。",
-              "名词最高级固定用中性 le plus de"
-            ],
-            [
-              "C'est cette salle qui consomme {a:le} {k:moins d'}électricité.",
-              "是这间教室耗电最少。",
-              "名词最高级表「最少」用中性 le moins de（元音前 d'）"
+              "C'est notre équipe qui a recueilli {a:le} {k:plus de} réponses et commis {a:le} {k:moins d'}erreurs.",
+              "是我们队收集到的回复最多、犯的错误最少。",
+              "名词最高级表「最多 / 最少」固定用中性 le plus de / le moins de（元音前 d'）"
             ],
             [
               "C'est ce roman qui m'a {a:le} {k:plus} marqué.",
@@ -15755,6 +15765,11 @@
               "Évitez {k:le plus} {a:possible} les retards.",
               "请尽可能避免迟到。",
               "possible 紧跟 le plus / le moins / le mieux 时保持不变"
+            ],
+            [
+              "Apportez {k:le plus de} documents {a:possible} à l'entretien.",
+              "面试时请尽可能多带些材料。",
+              "中间隔名词时 possible 不变为佳，随名词配合写 possibles 亦可"
             ],
             [
               "Rédigez les réponses les {k:plus} claires {a:possible}.",
@@ -16231,6 +16246,8 @@
         { "match": "Le verglas rend la route dangereuse : il vaut mieux que tu feras demi-tour maintenant.", "g": "comp-vaut-mieux" },
         { "match": "Les deux solutions coûtent aussi cher : il ne vaut pas mieux choisir la première que la seconde.", "g": "comp-vaut-mieux" },
         { "match": "Face à ce doute, il vaut mieux vérifier les chiffres que répondre au hasard.", "g": "comp-vaut-mieux" },
+        { "match": "Avant un long trajet en montagne, mieux vaut contrôler l'état des pneus.", "g": "comp-vaut-mieux" },
+        { "match": "Dans ce contexte incertain, mieux vaudrait consulter un juriste avant de signer.", "g": "comp-vaut-mieux" },
         { "match": "La réparation de cette montre prendra moins de vingt minutes.", "g": "comp-plus-de-num" },
         { "match": "Ce grand four consomme plus que deux petits appareils réunis.", "g": "comp-plus-de-num" },
         { "match": "Dépêche-toi : il ne reste plus que trois places pour la séance de 20 h.", "g": "comp-plus-de-num" },
@@ -16241,7 +16258,7 @@
         { "match": "Cette année, l'hiver n'est pas aussi rigoureux que l'an dernier.", "g": "comp-neg-omit" },
         { "match": "J'ai essayé les deux vestes : la bleue est nettement plus légère.", "g": "comp-neg-omit" },
         { "match": "Ce film est moins long que le roman.", "g": "comp-neg-omit" },
-        { "match": "Dans cette piscine, cet enfant nage que son grand frère.", "g": "comp-neg-omit" },
+        { "match": "Dans ce club de tennis, Lucas est droitier que son père.", "g": "comp-neg-omit" },
         { "match": "Dans « Elle marche plus lentement après sa blessure », le mot « plus » se prononce /ply/.", "g": "comp-plus-pron" },
         { "match": "Dans « Trois plus cinq font huit », le mot « plus » se prononce /plys/.", "g": "comp-plus-pron" },
         { "match": "Dans « Elle lit plus de dix romans et voyage plus que son frère », le mot « plus » se prononce /plys/ ou /ply/.", "g": "comp-plus-pron" },
@@ -16263,6 +16280,8 @@
         { "match": "Les résultats de cette étude se révèlent des plus encourageants.", "g": "comp-superlatif-ext" },
         { "match": "Parmi les quatre candidats, c'est lui qui a commis le moins de fautes.", "g": "comp-superlatif-ext" },
         { "match": "De toutes ces tâches ménagères, c'est le repassage que j'aime le moins.", "g": "comp-superlatif-ext" },
+        { "match": "Pour respecter l'horaire, réduisez le plus possible les pauses inutiles.", "g": "comp-superlatif-ext" },
+        { "match": "Avant la séance de demain, préparez le plus de questions possible.", "g": "comp-superlatif-ext" },
         { "match": "Depuis sa promotion, elle voyage davantage pour son travail.", "g": "comp-lexical-davantage" },
         { "match": "Le débit de cette fibre est nettement supérieur à celui de notre ancienne connexion.", "g": "comp-lexical-davantage" },
         { "match": "En hiver, mon frère préfère le thé chaud au café glacé.", "g": "comp-lexical-davantage" },

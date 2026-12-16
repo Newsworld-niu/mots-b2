@@ -4509,6 +4509,9 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
         if (/\bles\s+(?:plus|moins|meilleurs?|pires?|moindres?)\b/iu.test(d.s) && /^possibles$/iu.test(ans)) {
           assert.ok(!dist.includes("possible"), `${pt.id} rejects possible after plural superlative adj: ${d.s}`);
         }
+        if (/\ble\s+(?:plus|moins)\s+de\s+\S+/iu.test(d.s) && /^possible$/iu.test(ans)) {
+          assert.ok(!dist.includes("possibles"), `${pt.id} rejects possibles after le plus de + noun: ${d.s}`);
+        }
       }
       if (d.k === "f" && d.r.length > 0) {
         const span = d.s.slice(d.b[0], d.b[1]);
@@ -4553,15 +4556,28 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   const osl = writtenDrillById(compPt, "comparatif:1osl8o4");
   for (const ok of [
     "Il vaut mieux vérifier l'horaire du train avant de partir.",
+    "Il vaudrait mieux vérifier l'horaire du train avant de partir.",
+    "Mieux vaut vérifier l'horaire du train avant de partir.",
     "Mieux vaudrait vérifier l'horaire du train avant de partir.",
+    "Il vaut mieux vérifier l'horaire du train, avant de partir.",
+    "Il vaudrait mieux vérifier l'horaire du train, avant de partir.",
+    "Mieux vaut vérifier l'horaire du train, avant de partir.",
+    "Mieux vaudrait vérifier l'horaire du train, avant de partir.",
     "Avant de partir, il vaut mieux vérifier l'horaire du train.",
+    "Avant de partir, il vaudrait mieux vérifier l'horaire du train.",
+    "Avant de partir, mieux vaut vérifier l'horaire du train.",
     "Avant de partir, mieux vaudrait vérifier l'horaire du train.",
+    "Il vaut mieux, avant de partir, vérifier l'horaire du train.",
+    "Il vaudrait mieux, avant de partir, vérifier l'horaire du train.",
+    "Mieux vaut, avant de partir, vérifier l'horaire du train.",
+    "Mieux vaudrait, avant de partir, vérifier l'horaire du train.",
   ]) {
     assert.equal(gradeWritten(osl, ok).result, "right", `1osl8o4 must accept ${ok}`);
   }
   assert.equal(gradeWritten(osl, "Il faut mieux vérifier l'horaire du train avant de partir.").result, "wrong");
 
   const bci = writtenDrillById(compPt, "comparatif:6bci70");
+  assert.match(bci.h ?? "", /只写\s*Marc.*不补从句动词/u, "6bci70 hint must exclude full comparison clauses");
   for (const ok of [
     "Paul est plus grand de cinq centimètres que Marc.",
     "Paul est plus grand que Marc de cinq centimètres.",
@@ -4570,7 +4586,96 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   ]) {
     assert.equal(gradeWritten(bci, ok).result, "right", `6bci70 must accept ${ok}`);
   }
-  assert.equal(gradeWritten(bci, "Paul est plus grand par cinq centimètres que Marc.").result, "wrong");
+  for (const bad of [
+    "Paul est plus grand par cinq centimètres que Marc.",
+    "Paul est de cinq centimètres plus grand que Marc ne l'est.",
+    "Paul est plus grand de cinq centimètres que ne l'est Marc.",
+    "Paul est plus grand de cinq centimètres que Marc ne l'est.",
+  ]) {
+    assert.equal(gradeWritten(bci, bad).result, "wrong", `6bci70 must reject ${bad}`);
+  }
+
+  // R24: comme fix drill uses non-gradable predicate + single-conjunction hint, excluding comparative/multi-word substitutes
+  assert.equal(compPt.drills.some((d) => d.id === "comparatif:br1y9f"), false, "ambiguous br1y9f must be replaced");
+  const commeFix = writtenDrillById(compPt, "comparatif:fublkk");
+  assert.match(commeFix.h ?? "", /单个连词/u, "fublkk hint must require a single conjunction");
+  assert.equal(gradeWritten(commeFix, "comme").result, "right");
+  for (const bad of [
+    "que",
+    "mieux que",
+    "autant que",
+    "plus vite que",
+    "aussi bien que",
+    "moins bien que",
+    "tout comme",
+    "exactement comme",
+  ]) {
+    assert.equal(gradeWritten(commeFix, bad).result, "wrong", `fublkk must reject ${bad}`);
+  }
+
+  // R25: Arabic numerals accepted in multiples fill-in drills
+  const sesh = writtenDrillById(cnPt, "comparaison-nuances:seshov");
+  assert.equal(gradeWritten(sesh, "trois fois plus de").result, "right");
+  assert.equal(gradeWritten(sesh, "3 fois plus de").result, "right");
+  assert.equal(gradeWritten(sesh, "trois fois plus des").result, "wrong");
+  const mult2 = writtenDrillById(cnPt, "comparaison-nuances:17xkq8b");
+  assert.equal(gradeWritten(mult2, "deux fois plus").result, "right");
+  assert.equal(gradeWritten(mult2, "2 fois plus").result, "right");
+  assert.equal(gradeWritten(mult2, "deux fois plus de").result, "wrong");
+
+  // R26: toujours + comparative accepted in gradual progression drills
+  const tpl = writtenDrillById(cnPt, "comparaison-nuances:1tpl84d");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute de plus en plus de jeunes ingénieurs.").result, "right");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours plus de jeunes ingénieurs.").result, "right");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute toujours davantage de jeunes ingénieurs.").result, "right");
+  assert.equal(gradeWritten(tpl, "Ce secteur innovant recrute de plus en plus des jeunes ingénieurs.").result, "wrong");
+
+  const dil = writtenDrillById(cnPt, "comparaison-nuances:14dilmd");
+  assert.equal(gradeWritten(dil, "de mieux en mieux").result, "right");
+  assert.equal(gradeWritten(dil, "toujours mieux").result, "right");
+  assert.equal(gradeWritten(dil, "de plus en plus bien").result, "wrong");
+
+  const rsy = writtenDrillById(cnPt, "comparaison-nuances:1rsy1bj");
+  assert.equal(gradeWritten(rsy, "de plus en plus mal").result, "right");
+  assert.equal(gradeWritten(rsy, "toujours plus mal").result, "right");
+  assert.equal(gradeWritten(rsy, "de plus en plus mauvais").result, "wrong");
+
+  const g53 = writtenDrillById(cnPt, "comparaison-nuances:53gh7m");
+  assert.equal(gradeWritten(g53, "de mieux en mieux").result, "right");
+  assert.equal(gradeWritten(g53, "toujours mieux").result, "right");
+  assert.equal(gradeWritten(g53, "de plus en plus bien").result, "wrong");
+
+  const nm8 = writtenDrillById(cnPt, "comparaison-nuances:nm8du9");
+  assert.equal(gradeWritten(nm8, "de moins en moins de").result, "right");
+  assert.equal(gradeWritten(nm8, "toujours moins de").result, "right");
+  assert.equal(gradeWritten(nm8, "de moins en moins des").result, "wrong");
+
+  // R27: every sub-form in comp-superlatif-possible-des-plus, comp-vaut-mieux-inf-cond, and comp-diff-amount-de has examples & drills
+  const supExtRule = compPt.rules.find((r) => r.id === "comp-superlatif-ext")!;
+  assert.ok(supExtRule.ex.length <= 8, "comp-superlatif-ext must not exceed 8 examples");
+  assert.ok(supExtRule.ex.some(([fr]) => /le plus de\}?\s+\S+\s+\{?a?:?possible/iu.test(fr)), "comp-superlatif-ext must show intervening-noun possible example");
+  const possTight = drillById(compPt, "comparatif:1n5b8on");
+  assert.equal(possTight.k, "c");
+  assert.equal(possTight.s.slice(possTight.b[0], possTight.b[1]), "possible");
+  assert.ok(possTight.o.includes("possibles"), "tight le plus possible must contrast invariable possible vs possibles");
+  const possNoun = drillById(compPt, "comparatif:1ocnxls");
+  assert.equal(possNoun.k, "c");
+  assert.equal(possNoun.s.slice(possNoun.b[0], possNoun.b[1]), "possible");
+  assert.ok(!possNoun.o.includes("possibles"), "intervening-noun possible must not reject possibles");
+
+  const vautRule = compPt.rules.find((r) => r.id === "comp-vaut-mieux")!;
+  assert.ok(vautRule.ex.length <= 8, "comp-vaut-mieux must not exceed 8 examples");
+  assert.ok(vautRule.ex.some(([fr]) => /mieux vaut/iu.test(fr)), "comp-vaut-mieux must include mieux vaut example");
+  assert.ok(vautRule.ex.some(([fr]) => /mieux vaudrait/iu.test(fr)), "comp-vaut-mieux must include mieux vaudrait example");
+  const mv1 = drillById(compPt, "comparatif:x73xc0");
+  assert.equal(mv1.k, "c");
+  assert.equal(mv1.s.slice(mv1.b[0], mv1.b[1]), "mieux vaut");
+  const mv2 = drillById(compPt, "comparatif:siika3");
+  assert.equal(mv2.k, "c");
+  assert.equal(mv2.s.slice(mv2.b[0], mv2.b[1]), "mieux vaudrait");
+
+  const diffRule = compPt.rules.find((r) => r.id === "comp-diff-amount")!;
+  assert.ok(diffRule.ex.some(([fr]) => /trois mètres\s+\{k:plus\}\s+large/iu.test(fr)), "comp-diff-amount must include bare preposed difference example");
 
   assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uvx8gj"), "tout aussi").result, "right");
   assert.equal(gradeWritten(writtenDrillById(compPt, "comparatif:1uhqj7e"), "tout autant de").result, "right");

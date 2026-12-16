@@ -28,7 +28,7 @@
   {"file":"coverage-3a.json","point":"anteriorite","min":50,"max":50,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-3b.json","point":"subj-indicatif","min":120,"max":120,"minCorrect":0.3333333333333333,"maxCorrect":0.9375,"reason":"按 PR #61 已发布量锁定，保留 run_5d5b36-R18 供另行复核。"},
   {"file":"coverage-3b.json","point":"subj-passe","min":65,"max":65,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"按 PR #61 已发布量锁定，保留 run_5d5b36-R18 供另行复核。"},
-  {"file":"coverage-clause-9c.json","point":"comparatif","min":79,"max":79,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9c R1/R15 补齐 comparatif 弱挂并列形式、辨义与可变读音缺口后共新增 79 题，改错题原句正确 13/20（65.0%），在三分之一到三分之二区间内。"},
+  {"file":"coverage-clause-9c.json","point":"comparatif","min":83,"max":83,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9c R1/R15/R27 补齐 comparatif 弱挂并列形式、possible 三情形及 mieux vaut/vaudrait 倒置式后共新增 83 题（两点合计 150 题 ≤ 150），改错题原句正确 13/20（65.0%），在三分之一到三分之二区间内。"},
   {"file":"coverage-clause-9c.json","point":"comparaison-nuances","min":67,"max":67,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9c R15 补齐 comparaison-nuances 弱挂并列形式、小幅差距副词与语体辨义缺口后共新增 67 题，改错题原句正确 9/16（56.25%），在三分之一到三分之二区间内。"},
   {"file":"coverage-determiner.json","point":"accord-pp","min":42,"max":42,"minCorrect":0.3125,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"coverage-determiner.json","point":"partitif","min":39,"max":39,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},

@@ -328,6 +328,28 @@
         "g": "comp-vaut-mieux"
       },
       {
+        "s": "Avant un long trajet en montagne, [mieux vaut] contrôler l'état des pneus.",
+        "z": "长途山路行车前，最好检查一下轮胎状况。",
+        "x": [
+          ["mieux faut", "在不定式 contrôler 前表示「最好……」的倒置结构来自 valoir（mieux vaut），不能混用 falloir 写成 mieux faut"],
+          ["mieux vaut de", "在不定式 contrôler 前，mieux vaut 直接接不定式，中间不加介词 de"],
+          ["meilleur vaut", "在不定式 contrôler 前，该倒置结构固定用副词 mieux 与 valoir 构成 mieux vaut，不用形容词 meilleur"]
+        ],
+        "y": "精炼书面建议可用倒置式 mieux vaut 直接接不定式 contrôler（来自 valoir，不加 de，不说 mieux faut）",
+        "g": "comp-vaut-mieux"
+      },
+      {
+        "s": "Dans ce contexte incertain, [mieux vaudrait] consulter un juriste avant de signer.",
+        "z": "在这种不确定的情况下，签约前最好先咨询一位法律顾问。",
+        "x": [
+          ["mieux faudrait", "在不定式 consulter 前表示委婉建议的倒置结构来自 valoir 的条件式（mieux vaudrait），不能混用 falloir 写成 mieux faudrait"],
+          ["mieux vaudrait de", "在不定式 consulter 前，mieux vaudrait 直接接不定式，中间不加介词 de"],
+          ["meilleur vaudrait", "在不定式 consulter 前，该倒置结构固定用副词 mieux 与 valoir 构成 mieux vaudrait，不用形容词 meilleur"]
+        ],
+        "y": "委婉书面建议可用倒置条件式 mieux vaudrait 直接接不定式 consulter（来自 valoir，不加 de）",
+        "g": "comp-vaut-mieux"
+      },
+      {
         "s": "La réparation de cette montre prendra [moins de] vingt minutes.",
         "z": "修这块手表用不到二十分钟。",
         "x": [
@@ -433,10 +455,11 @@
       },
       {
         "k": "f",
-        "s": "Dans cette piscine, cet enfant nage {que} son grand frère.",
+        "s": "Dans ce club de tennis, Lucas est droitier {que} son père.",
         "r": ["comme"],
-        "z": "在这个泳池里，这孩子游得像他哥哥一样。",
-        "y": "句中没有比较级，单纯表示「像……一样」用 comme，不用 que → comme",
+        "h": "表示两者同样如此，有错则改填单个连词",
+        "z": "在这个网球俱乐部里，卢卡像他父亲一样是右撇子。",
+        "y": "句中没有比较级，单纯表示「像……一样」用单个连词 comme，不用 que → comme",
         "g": "comp-neg-omit"
       },
       {
@@ -563,7 +586,7 @@
       {
         "k": "x",
         "q": "Paul mesure 1,80 m. Marc mesure 1,75 m.",
-        "h": "用 plus grand 与差值 cinq centimètres 合并成一句，以 Paul 开头",
+        "h": "用 plus grand 与差值 cinq centimètres 合并成一句，以 Paul 开头（比较对象只写 Marc，不补从句动词）",
         "a": [
           "Paul est plus grand de cinq centimètres que Marc.",
           "Paul est plus grand que Marc de cinq centimètres.",
@@ -571,7 +594,7 @@
           "Paul est cinq centimètres plus grand que Marc."
         ],
         "z": "保罗比马克高五厘米。",
-        "y": "具体差值常用介词 de 引出，可放在 plus grand 后、句末，也可置于比较级前（de cinq centimètres plus grand 或省略 de 写 cinq centimètres plus grand）",
+        "y": "具体差值常用介词 de 引出，可放在 plus grand 后、句末，也可置于比较级前（de cinq centimètres plus grand 或省略 de 写 cinq centimètres plus grand）；本题按提示比较对象只写 Marc、不补从句动词",
         "g": "comp-diff-amount"
       },
       {
@@ -654,6 +677,28 @@
           ["les moins", "动词最高级固定用单数 le moins，不随复数 tâches 变 les"]
         ],
         "y": "动词最高级表「最不」固定置于动词后，用中性单数 le moins",
+        "g": "comp-superlatif-ext"
+      },
+      {
+        "s": "Pour respecter l'horaire, réduisez le plus [possible] les pauses inutiles.",
+        "z": "为了遵守时间表，请尽可能减少不必要的停顿。",
+        "x": [
+          ["possibles", "possible 紧跟在 le plus 后面，不随后面的复数名词 les pauses 配合，保持单数不变"],
+          ["de possible", "在 le plus 后面直接接 possible，中间不加介词 de"],
+          ["possiblement", "在 le plus 后面表示「尽可能……」用固定搭配 le plus possible，不用副词 possiblement"]
+        ],
+        "y": "possible 紧跟在 le plus / le moins / le mieux 后时保持不变（不随后文复数名词 les pauses 配合）→ le plus possible",
+        "g": "comp-superlatif-ext"
+      },
+      {
+        "s": "Avant la séance de demain, préparez le plus de questions [possible].",
+        "z": "明天会议前，请尽可能多准备些问题。",
+        "x": [
+          ["de possible", "在 le plus de questions 后直接接 possible（或 possibles），中间不再加介词 de"],
+          ["possiblement", "在 le plus de questions 后表示「尽可能多」用 possible（或 possibles），不用副词 possiblement"],
+          ["en possible", "在 le plus de questions 后直接接 possible（或 possibles），中间不加介词 en"]
+        ],
+        "y": "中间隔复数名词 questions（le plus de questions）时，possible 不变为佳、配合写 possibles 亦可（两式均不判错）；此处直接接 possible，不加介词也不用副词 possiblement",
         "g": "comp-superlatif-ext"
       },
       {
@@ -843,18 +888,18 @@
       {
         "k": "t",
         "s": "À cause du bruit incessant, les riverains dorment [de plus en plus mal].",
-        "a": [],
+        "a": ["toujours plus mal"],
         "h": "越来越差（修饰动词 dormir，用 mal）",
         "z": "由于噪音不断，附近居民睡得越来越差。",
-        "y": "修饰动词表示「越来越差」用 de plus en plus mal",
+        "y": "修饰动词表示「越来越差」常用 de plus en plus mal，也可用 toujours plus mal",
         "g": "cn-de-plus-en-plus"
       },
       {
         "k": "f",
         "s": "Après six mois de pratique quotidienne, il parle français {de plus en plus bien}.",
-        "r": ["de mieux en mieux"],
+        "r": ["de mieux en mieux", "toujours mieux"],
         "z": "经过六个月的每日练习，他的法语说得越来越好。",
-        "y": "副词 bien 的渐变不说 de plus en plus bien，改用 de mieux en mieux",
+        "y": "副词 bien 的渐变不说 de plus en plus bien，改用 de mieux en mieux（也可用 toujours mieux）",
         "g": "cn-de-plus-en-plus"
       },
       {
@@ -1007,10 +1052,10 @@
       {
         "k": "t",
         "s": "Cette année, la bibliothèque a reçu [trois fois plus de] visiteurs que l'an dernier.",
-        "a": [],
+        "a": ["3 fois plus de"],
         "h": "三倍（用 fois plus 构成，后接名词 visiteurs）",
         "z": "今年图书馆接待的访客数量是去年的三倍。",
-        "y": "倍数修饰复数名词 visiteurs 时加裸 de → trois fois plus de",
+        "y": "倍数修饰复数名词 visiteurs 时加裸 de → trois fois plus de（阿拉伯数字 3 fois plus de 亦成立）",
         "g": "cn-multiples"
       },
       {

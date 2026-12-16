@@ -16376,7 +16376,7 @@
           "tier": "core",
           "group": "核心渐进与比例比较",
           "h": "渐变：de plus en plus 等结构",
-          "text": "表示程度逐渐增减用 {k:de plus en plus} / {k:de moins en moins}：放形容词或副词前，放动词后（复合时态常置于过去分词后）；接裸名词须加 {p:de}（de plus en plus de + 无冠词名词，不用 des）。bon 与 bien 分开：副词 bien / aller bien 用 {k:de mieux en mieux}；形容词 bon 描写品质可用 de plus en plus bon 或 toujours meilleur；mauvais / mal 用 de pire en pire 或 de plus en plus mal。",
+          "text": "表示程度逐渐增减用 {k:de plus en plus} / {k:de moins en moins}：放形容词或副词前，放动词后（复合时态常置于过去分词后）；接裸名词须加 {p:de}（de plus en plus de + 无冠词名词，不用 des）。bon 与 bien 分开：副词 bien / aller bien 用 {k:de mieux en mieux}；形容词 bon 描写品质可用 de plus en plus bon 或 toujours meilleur；mauvais / mal 用 de pire en pire 或 de plus en plus mal。各类渐变也可用 {k:toujours} + 比较级（toujours plus de、toujours mieux、toujours plus mal）。",
           "formula": [
             "{k:de plus en plus} / {k:de moins en moins} + 形容词 / 副词 · 动词 + … · + {p:de} 裸名词",
             "bien（副词）→ {k:de mieux en mieux} · bon（形容词）→ de plus en plus bon / toujours meilleur · {k:de pire en pire}"

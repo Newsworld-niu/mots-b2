@@ -109,7 +109,7 @@
     "source": "data/grammar/coverage/comparatif.json#comp-poss-superlatif-pre-post"
   },
   "comparatif:6bci70": {
-    "cue": "以 Paul 开头",
+    "cue": "以 Paul 开头（比较对象只写 Marc，不补从句动词）",
     "starts": "Paul",
     "source": "data/grammar/coverage/comparatif.json#comp-diff-amount-de"
   },
