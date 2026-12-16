@@ -114,7 +114,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "具体主语 + 形容词 + à + 不定式", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词补语 de 与 à 的分工", "status": "unchecked" }
       ],
-      "from": ["F-02"]
+      "from": ["F-02"],
+      "cross": {
+        "topic": "il-est-adj-de-vs-a",
+        "owner": { "point": "impersonnel", "rule": "imp-il-est-adj-de" },
+        "peers": [{ "point": "infinitif", "rule": "inf-a-passive" }]
+      }
     },
     {
       "id": "subject-de-error",

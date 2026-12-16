@@ -135,7 +135,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "invariabilité de mille numéral vs mille marin", "status": "unchecked" }
       ],
-      "from": ["F-N02", "A-N03"]
+      "from": ["F-N02", "A-N03"],
+      "cross": {
+        "topic": "number-forms-invariable",
+        "owner": { "point": "nombres-temps", "rule": "nt-vingt-cent-mille" },
+        "peers": [{ "point": "pluriel", "rule": "pl-regular-sxz" }]
+      }
     },
     {
       "id": "nt-mille-plural-s-error",

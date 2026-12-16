@@ -1093,12 +1093,16 @@ test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-compos
   assert.equal(matchesFilter(mappedRc, addedRc, { tag: "t0" }), true);
   assert.equal(matchesFilter(mappedRc, addedRc, { tag: "rc-prep-phrase-duquel" }), true);
 
-  // poss-dem (A1 point): 1 detail drill (poss-dem-h-aspire) excluded by default + dual-alias r0+t0 convergence
+  // poss-dem (A1 point): 17 detail drills (4 detail rules) excluded by default + dual-alias r0+t0 convergence
   const pd = grammar.points.find((p) => p.id === "poss-dem")!;
   const pdDetail = pd.drills.filter((d) => drillTier(pd, d) === "detail");
-  assert.equal(pdDetail.length, 1);
+  assert.equal(pdDetail.length, 17);
   assert.equal(pdDetail[0].g, "poss-dem-h-aspire");
-  assert.equal(countMatchingDrills(pd, {}, []), pd.drills.length - 1);
+  assert.deepEqual(
+    [...new Set(pdDetail.map((d) => d.g))],
+    ["poss-dem-h-aspire", "poss-emphatic-a-moi", "dem-celui-ci-la-literary", "poss-literary-idioms"],
+  );
+  assert.equal(countMatchingDrills(pd, {}, []), pd.drills.length - 17);
   assert.equal(countMatchingDrills(pd, {}, [], { includeDetail: true }), pd.drills.length);
   const legacy = {
     [tagKey("poss-dem", "r0")]: { n: 10, w: 6 },
@@ -1916,14 +1920,14 @@ test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, ta
 
 test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
-    comparatif: 1,
+    comparatif: 10,
     anteriorite: 14,
     "cause-consequence": 5,
     "opposition-concession": 7,
     but: 4,
     "discours-indirect": 5,
     connecteurs: 3,
-    "comparaison-nuances": 5,
+    "comparaison-nuances": 13,
     "hypothese-systeme": 6,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {

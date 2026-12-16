@@ -8096,6 +8096,508 @@
 {"id":"lieu:5fnf47","key":["En hiver un filet d'air froid passe","par-dessous","la porte d'entrée"]}
 {"id":"lieu:1ypehhs","key":["Il a retiré une vieille boîte","de dessous","l'armoire du couloir"]}
 {"id":"lieu:56wpmz","key":["La façade paraît austère mais l'édifice est richement décoré","au-dedans",""]}
+{"id":"poss-dem:y145mx","key":["Je te présente Paul c'est","mon ami","d'enfance"]}
+{"id":"poss-dem:1i339k3","key":["Ce week-end je pars à la montagne avec","un de mes amis",""]}
+{"id":"poss-dem:1bche1r","key":["Dimanche nous invitons","mon frère et sœur","à déjeuner à la maison"]}
+{"id":"poss-dem:t98nev","key":["En voyant Paul et Claire devant le garage le voisin précise C'est","sa voiture à lui",""]}
+{"id":"poss-dem:1ktbog","key":["Claire est venue avec moi c'est","ma meilleure amie","depuis le lycée"]}
+{"id":"poss-dem:gwt2o6","key":["Mes étudiants m'ont posé des questions je","leur","ai rendu leurs copies corrigées"]}
+{"id":"poss-dem:1u0ljoh","key":["En entrant dans la salle chauffée tous les spectateurs ont enlevé","leur manteau",""]}
+{"id":"poss-dem:1b2ieov","key":["Ce premier chapitre était long mais","cet autre chapitre","se lit très vite"]}
+{"id":"poss-dem:10vx6l4","key":["Regarde","ces","tableaux accrochés au mur leurs couleurs sont éclatantes"]}
+{"id":"poss-dem:wpy8fi","key":["De nombreux jeunes quittent la campagne pour la ville","ce phénomène","transforme les villages"]}
+{"id":"poss-dem:yaf0ui","key":["Mon chien est très calme mais","celui du","voisin aboie toute la nuit"]}
+{"id":"poss-dem:w128mo","key":["Tu as vu ce livre sur la table C'est","celui dont","le professeur a parlé ce matin"]}
+{"id":"poss-dem:tfrhzo","key":["Parmi tous ces candidats je soutiens","ceux qui","proposent des solutions concrètes"]}
+{"id":"poss-dem:z4mxc2","key":["Notre jardin est petit mais nos voisins adorent","le leur",""]}
+{"id":"poss-dem:1okk32a","key":["Le petit garçon a peur de traverser sa mère lui tient","la","main"]}
+{"id":"poss-dem:1q7d3e8","key":["Sur le passeport on note qu'elle a","les","yeux verts et les cheveux bouclés"]}
+{"id":"poss-dem:1osb155","key":["Pour prêter serment devant le juge le témoin lève","sa main droite",""]}
+{"id":"poss-dem:jsi9or","key":["Avant de monter sur scène la violoniste respire lentement","ses","mains tremblent encore un peu"]}
+{"id":"poss-dem:1eq5wuu","key":["Malgré le froid le promeneur avance tranquillement","les","mains dans les poches"]}
+{"id":"poss-dem:1jkavze","key":["Lors du vote en assemblée chacun exprime librement","son","opinion personnelle"]}
+{"id":"poss-dem:1jxclv3","key":["Les deux vestes sont à ta taille tu préfères","cette veste-ci","ou celle-là"]}
+{"id":"poss-dem:1vzr52t","key":["À l'oral pour insister sur une personne précise","Cette actrice-là","je ne l'oublierai jamais"]}
+{"id":"poss-dem:zgx4zp","key":["Je vis à Bordeaux maintenant donc","en ce moment","je cherche un appartement près du tramway"]}
+{"id":"poss-dem:jlanin","key":["Depuis lundi il pleut sans arrêt","ces jours-ci","tout le monde sort avec un parapluie"]}
+{"id":"poss-dem:1759uoc","key":["Le 14 juillet le village organise un grand feu d'artifice","ce jour","la place reste réservée aux piétons"]}
+{"id":"poss-dem:152l4wi","key":["Avant de commencer l'examen retenez bien","ceci","les téléphones doivent rester éteints"]}
+{"id":"poss-dem:1g0a8ye","key":["Le projet a pris deux mois de retard et","cela","a surpris toute la direction"]}
+{"id":"poss-dem:1dv0q0k","key":["Tu as essayé de redémarrer","Ce","marche presque à chaque fois"]}
+{"id":"poss-dem:n5yqya","key":["Tu as encore mal au dos À l'oral on dit simplement","Ça","dépend des jours"]}
+{"id":"poss-dem:1119g2d","key":["Cette réforme réduit les coûts","cela dit","elle demande plusieurs mois de formation"]}
+{"id":"poss-dem:gxet8e","key":["Dans l'échange Ça y est j'ai trouvé mes clés l'expression Ça y est signifie","c'est fait",""]}
+{"id":"poss-dem:8nfr32","key":["Dans ce récit d'aventure","ce héros","traverse la mer sans jamais renoncer"]}
+{"id":"poss-dem:qs5q71","key":["Pour la commémoration de ce onze novembre la chorale fête","sa onzième année","d'existence"]}
+{"id":"poss-dem:1w2atku","key":["Deux valises noires se ressemblent sur le tapis celle avec l'étiquette verte c'est","la mienne",""]}
+{"id":"poss-dem:je6ehm","key":["Quelqu'un a oublié ce parapluie rouge il n'est pas à toi il est","à moi",""]}
+{"id":"poss-dem:1nd7jcn","key":["À l'oral dans C'est un collègue à moi qui m'a recommandé ce restaurant un collègue à moi équivaut à","un de mes collègues",""]}
+{"id":"poss-dem:1alteat","key":["Dans J'ai comparé le train et l'avion celui-ci est plus rapide mais celui-là pollue moins celui-ci désigne","l'avion",""]}
+{"id":"poss-dem:k2buv2","key":["Dans Claire a appelé son frère et sa sœur cette dernière arrivera ce soir cette dernière désigne","sa sœur",""]}
+{"id":"poss-dem:1m8ba69","key":["Dans un article de presse Parmi ces archives","celle publiée en 1936","a été numérisée en priorité"]}
+{"id":"poss-dem:1hj9icp","key":["Dans Sur ce la présidente a levé la séance ce faisant elle a clos le débat ce faisant signifie","en faisant cela",""]}
+{"id":"poss-dem:jzajd3","key":["Dans un compte rendu Les membres du jury ont chacun rédigé","leur","rapport séparé"]}
+{"id":"poss-dem:1q5jyva","key":["Dans Cette ville ancienne me fascine j'en admire les ponts le pronom en remplace","de cette ville",""]}
+{"id":"poss-dem:1n0xtmb","key":["Dans Pour que l'association avance chacun doit y mettre du sien y mettre du sien signifie","faire un effort personnel",""]}
+{"id":"poss-dem:12wf6xh","key":["Dans Bien reçu mon général le mot mon devant le grade exprime","une formule de respect militaire",""]}
+{"id":"poss-dem:1e8a4pk","key":["Avant la réunion Paul relit attentivement","ses","propres notes de travail"]}
+{"id":"poss-dem:j6m9xo","key":["Nos voisins attendaient ce dossier je","le leur","ai remis dès huit heures"]}
+{"id":"poss-dem:1m0tr1","key":["En tombant sur le verglas le cycliste s'est blessé et il a","un","doigt cassé"]}
+{"id":"poss-dem:xdnxok","key":["En entrant aux urgences le menuisier montre","sa","main blessée au médecin"]}
+{"id":"poss-dem:1arnout","key":["Nos équipes travaillent différemment notre organisation est plus souple que","celle des","autres équipes"]}
+{"id":"poss-dem:14gon2r","key":["En 2018 j'habitais encore à Lyon","à ce moment-là","je préparais mon mémoire de master"]}
+{"id":"poss-dem:1ub4zu1","key":["Dans un communiqué officiel Parmi les candidats ceux présents en salle et celui sans dossier ont signé ces tournures sans qui sont","admises dans la presse et les textes soutenus",""]}
+{"id":"poss-dem:1vby8l5","key":["Dans un acte notarié Le bailleur s'engage à respecter ledit contrat ainsi que ladite clause les termes ledit ladite signifient","mentionné e précédemment",""]}
+{"id":"poss-dem:hn5hjr","key":["Dans Après trois ans à l'étranger je suis heureux de retrouver les miens pour les fêtes l'expression les miens désigne","ma famille et mes proches",""]}
+{"id":"poss-dem:14wq4rm","key":["Dans l'échange Tu veux changer la place du canapé Non laisse-le comme ça l'expression comme ça signifie","de cette manière tel quel",""]}
+{"id":"toniques:1sngc3a","key":["C'est un collègue remarquable toute l'équipe parle souvent","de lui",""]}
+{"id":"toniques:11bs4xx","key":["En évoquant sa professeure de piano Claire dit qu'elle parle souvent","d'elle","avec gratitude"]}
+{"id":"toniques:dc0pfk","key":["Mon directeur ne connaissait pas encore Julie il m'a présenté","à elle","ce matin"]}
+{"id":"toniques:mc1nex","key":["Cet interlocuteur a déjà trahi ses promesses nos partenaires se méfient beaucoup","de lui",""]}
+{"id":"toniques:4k8bjm","key":["Sophie a remporté le premier prix ses parents sont très fiers","d'elle",""]}
+{"id":"toniques:cgmodg","key":["Malgré les pressions cette musicienne reste fidèle","à elle-même","et à ses convictions"]}
+{"id":"toniques:qm7v5d","key":["Marc a félicité son frère Paul mais il précise que Paul est surtout fier","de lui-même",""]}
+{"id":"toniques:1d30yk6","key":["Parmi ces dix candidats trois","d'entre eux","ont déjà travaillé à l'étranger"]}
+{"id":"toniques:1qb6iw5","key":["Les deux voisins ont réglé ce désaccord entre","eux",""]}
+{"id":"toniques:1a5hxij","key":["Cette valise est un peu lourde mais je pars quand même","avec",""]}
+{"id":"toniques:mxxbr2","key":["Mes collègues préfèrent le télétravail","quant à moi","je travaille mieux au bureau"]}
+{"id":"toniques:1vmm7vz","key":["Ce chercheur a convaincu le jury selon","lui","l'expérience reste fiable malgré les délais"]}
+{"id":"toniques:1vhbpbw","key":["Claire avait déconseillé ce départ mais la décision a été prise malgré","elle",""]}
+{"id":"toniques:1nsqx5w","key":["Dans cet atelier","lui","dessine les plans et sa sœur réalise les maquettes"]}
+{"id":"toniques:z2cm9u","key":["À l'oral pour insister sur le destinataire","Moi","le directeur ne m'a rien annoncé"]}
+{"id":"toniques:kuhy9u","key":["Parmi tous les techniciens","lui seul","connaît le mot de passe du serveur"]}
+{"id":"toniques:1qdwq2o","key":["Nos amis ont choisi le train mais","nous deux","nous partons à vélo dès demain"]}
+{"id":"toniques:2mo48x","key":["","À elle seule","cette bénévole a organisé toute la collecte du quartier"]}
+{"id":"toniques:v2ax85","key":["Ne cherche pas ailleurs ce n'était pas Paul au téléphone c'était","moi",""]}
+{"id":"toniques:7n0pxs","key":["","Ce sont","nous qui avons réservé cette salle pour la réunion"]}
+{"id":"toniques:1wwl87h","key":["Marc et Paul sont montés sur le podium dans l'article officiel on lit que","ce sont eux","qui ont remporté le prix"]}
+{"id":"toniques:1cht0j7","key":["Tout le monde a accepté l'invitation sauf","lui","qui voyageait ce soir-là"]}
+{"id":"toniques:1ekchni","key":["Dans cette grande salle pleine d'invités je n'ai reconnu que","toi",""]}
+{"id":"toniques:1llfvf4","key":["Je vais courir sous la pluie ce soir","Pas moi","je reste au chaud"]}
+{"id":"toniques:tobipi","key":["J'ai déjà fait la vaisselle hier soir ce soir c'est","à toi","de la faire"]}
+{"id":"toniques:dyzflg","key":["Nadia attend notre confirmation je vais","lui téléphoner","dès midi"]}
+{"id":"toniques:1ej4jyp","key":["Ne t'inquiète pas c'est moi qui","suis","chargé d'accueillir les invités ce soir"]}
+{"id":"toniques:14owzdj","key":["C'est toi qui","a","trouvé la bonne clé dès le premier essai"]}
+{"id":"toniques:i9pxdz","key":["Toi et lui","vous","présenterez la deuxième partie de l'exposé demain"]}
+{"id":"toniques:8wroyn","key":["Pour respecter la règle de politesse en français lors de cette présentation on dit","Claire et moi","nous avons trié toutes les archives"]}
+{"id":"toniques:174k2mn","key":["Pour réussir un examen oral il faut avant tout avoir confiance en","lui-même",""]}
+{"id":"toniques:zq1zs7","key":["Ce soir Léa et moi on n'a pas envie de sortir on dîne tranquillement chez","nous",""]}
+{"id":"toniques:1qvohje","key":["Monsieur le directeur vous pouvez vérifier ce dossier","vous-même","avant la signature"]}
+{"id":"toniques:1njaxuy","key":["Les enfants vous êtes assez grands pour ranger votre chambre","vous-mêmes",""]}
+{"id":"toniques:1lyt02u","key":["Dans cette salle bruyante personne n'entendait l'orateur pas","même moi","pourtant assis au premier rang"]}
+{"id":"toniques:1v48ctn","key":["Personne ne m'a aidé j'ai réparé cette vieille horloge","moi-même",""]}
+{"id":"toniques:1j7nki8","key":["Ma sœur habite à Lyon je","lui","écris chaque semaine et je passe l'été chez elle"]}
+{"id":"toniques:ge2tyn","key":["J'ai téléphoné à Claire ce matin puis je suis allé déjeuner avec","elle",""]}
+{"id":"toniques:1usk6kx","key":["Mon amie Nadia arrive demain je vais","lui","prêter mes clés et aller au musée avec elle"]}
+{"id":"toniques:6l0n9u","key":["Tu pars déjà Attends-","moi","deux minutes je prends mon manteau"]}
+{"id":"toniques:udq6iz","key":["Ces cerises sont délicieuses donne-","m'en","une poignée s'il te plaît"]}
+{"id":"toniques:adjr31","key":["Il est déjà huit heures lève-","toi","vite pour ne pas rater le bus"]}
+{"id":"toniques:5by9nm","key":["À l'oral familier dans Tu prends un dessert Moi pas la réplique Moi pas équivaut à","Pas moi",""]}
+{"id":"toniques:snnfoh","key":["À l'oral courant","Toi et moi on","va prendre le premier train demain matin"]}
+{"id":"toniques:14q8jbq","key":["Dans un registre soutenu","Moi seul","connais l'emplacement exact de ce manuscrit"]}
+{"id":"toniques:tzd0uz","key":["Dans Nous autres les habitants du quartier nous tenons à ce parc Nous autres sert à","délimiter un groupe",""]}
+{"id":"toniques:bks75t","key":["Dans l'exclamation Moi qui croyais qu'il viendrait tôt la tournure Moi qui exprime","la surprise déçue",""]}
+{"id":"toniques:t9x7ft","key":["Dans l'exclamation Lui mentir Je ne le croirai jamais la tournure Lui mentir exprime","l'incrédulité",""]}
+{"id":"toniques:109lf1v","key":["Dans Cette idée n'est pas mauvaise en soi mais elle coûte trop cher en soi signifie","en elle-même",""]}
+{"id":"toniques:9j13t1","key":["Dans Vous êtes invité à la cérémonie cela va de soi l'expression cela va de soi signifie","c'est évident",""]}
+{"id":"toniques:1igxptl","key":["Après des années d'hôtel il est précieux d'avoir un vrai","chez-soi","et d'apprendre à agir de soi-même"]}
+{"id":"toniques:tq9p55","key":["L'artisan travaille avec sérieux ses anciens clients","lui","restent fidèles depuis vingt ans"]}
+{"id":"toniques:9j5zl","key":["Paul organise le pique-nique avec","toi et moi","samedi midi"]}
+{"id":"toniques:5g59ke","key":["Ces conseillers connaissent le dossier pour toute question les candidats","s'adressent à eux",""]}
+{"id":"toniques:kr9nan","key":["Claire a beaucoup de talent personne dans l'atelier ne peint comme","elle",""]}
+{"id":"toniques:aw25ys","key":["Dans la salle vide je n'ai vu","ni lui ni elle","après le spectacle"]}
+{"id":"toniques:1r7fjr7","key":["Non tu confonds avec Paul ce n'est pas","lui","sur cette photo"]}
+{"id":"toniques:132gd1g","key":["Aujourd'hui j'ai ouvert le débat demain matin ce sera","toi","qui accueilleras les invités"]}
+{"id":"toniques:19ph14x","key":["Il se fait tard et la porte va fermer va-","t'en","tout de suite"]}
+{"id":"toniques:nc0eiy","key":["Tes parents attendent un appel tu peux","leur parler","ce soir et leur répondre demain"]}
+{"id":"toniques:18rwmr5","key":["Mes cousins ont un programme chargé","eux tous","partent visiter la citadelle dès huit heures"]}
+{"id":"toniques:1jt0uqq","key":["À l'oral familier dans Tu veux encore du café Moi non merci la réplique Moi non équivaut à","Pas moi",""]}
+{"id":"toniques:j1kyf8","key":["Dans un registre soutenu dans Toi-même sais combien ce travail demande de soin le groupe Toi-même remplit la fonction de","sujet direct du verbe",""]}
+{"id":"toniques:n1gb1s","key":["Dans Vous autres les musiciens vous entendez chaque nuance Vous autres sert à","délimiter un groupe",""]}
+{"id":"indefinis:17i3pp2","key":["Dans ce village de montagne la navette passe","tous les deux jours",""]}
+{"id":"indefinis:uql24o","key":["Dans ce récit soutenu les deux sœurs sont parties","toutes deux","dès l'aube"]}
+{"id":"indefinis:mpbm2a","key":["Dans ce récit soutenu les deux frères ont","tous deux","choisi de rester au village"]}
+{"id":"indefinis:147l67c","key":["Ce dossier est complexe mais avant de signer je veux","tout comprendre",""]}
+{"id":"indefinis:1vrbh0a","key":["Ne t'inquiète pas","tout ce qui","figure sur cette liste est déjà prêt"]}
+{"id":"indefinis:5idfrs","key":["Pour ce projet collectif les trois ingénieurs ont","chacun","rédigé un chapitre"]}
+{"id":"indefinis:1o9wqpi","key":["Parmi les étudiants inscrits à l'atelier","plusieurs d'entre eux","viennent déjà de Lyon"]}
+{"id":"indefinis:f40q5e","key":["J'ai relu ces vingt propositions seules","quelques-unes","méritent un vote immédiat tandis que plusieurs demandent encore un examen"]}
+{"id":"indefinis:psgem0","key":["Au cours de son enquête la journaliste a consulté","divers","dossiers et rencontré différents témoins"]}
+{"id":"indefinis:xnktp1","key":["Dans ce bureau","personne n'est","absent et Paul reste une personne très ponctuelle"]}
+{"id":"indefinis:gwog5c","key":["Ce poste reste libre l'équipe doit recruter","quelqu'un d'autre","avant la fin du mois"]}
+{"id":"indefinis:j6kzwx","key":["Ce matin quelque chose d'inattendu est","arrivée","pendant la conférence"]}
+{"id":"indefinis:1o945m2","key":["Je cherche","quelqu'un qui","sache réparer cette machine à écrire ancienne"]}
+{"id":"indefinis:17pt87t","key":["Parmi tous ces souvenirs il y a quelque chose","à quoi","je repense souvent"]}
+{"id":"indefinis:k4nfa","key":["Julien est une personne très","sérieuse","et il m'a confié quelque chose de sérieux"]}
+{"id":"indefinis:anvlo3","key":["Dans cette commune","un certain nombre","d'habitants demandent davantage de pistes cyclables"]}
+{"id":"indefinis:1astn59","key":["Dans cette région","des certains","producteurs vendent directement au marché"]}
+{"id":"indefinis:17o7k1y","key":["Depuis dix ans ces deux chercheurs s'écrivent","l'un à l'autre","chaque mois"]}
+{"id":"indefinis:1qfw0js","key":["Paul et Marc sont arrivés ensemble à la cérémonie","l'un et l'autre","ont pris la parole"]}
+{"id":"indefinis:bag6kn","key":["Dans cet essai philosophique le respect","d'autrui","passe avant l'intérêt personnel"]}
+{"id":"indefinis:mjcku4","key":["Pour obtenir un renseignement fiable ne pose pas cette question","n'importe à qui",""]}
+{"id":"indefinis:1x2z8zm","key":["Ce document est confidentiel je ne peux pas le confier à","n'importe qui","il me faut quelqu'un de fiable"]}
+{"id":"indefinis:1sxh0ex","key":["Ne modifiez rien au texte original nous publions cette lettre","telle quelle",""]}
+{"id":"indefinis:10crssa","key":["Nous avons reçu la réponse le soir","même","et même les organisateurs ont été surpris"]}
+{"id":"indefinis:jdnzsc","key":["Ma collègue prend tous les matins","le même bus que","moi pour aller à la gare"]}
+{"id":"indefinis:1pxeeo0","key":["Dans la critique Malgré un budget énorme le scénario reste assez quelconque l'adjectif quelconque signifie","médiocre",""]}
+{"id":"indefinis:khzcf","key":["Après la chute de neige elle est rentrée","toute","rouge de froid dans la cuisine"]}
+{"id":"indefinis:1q6ftt5","key":["Devant la surprise préparée par ses amis Claire est restée","tout","étonnée"]}
+{"id":"indefinis:1n7f74","key":["Ces jeunes voyageurs se sentent","tout","seuls dans cette grande gare la nuit"]}
+{"id":"indefinis:11c9la2","key":["Dans Ils sont tout contents de leur voyage le mot tout signifie","tout à fait",""]}
+{"id":"indefinis:zsq34v","key":["Dans On a sonné à l'interphone pendant que je cuisinais le pronom On correspond à","quelqu'un",""]}
+{"id":"indefinis:gnvagq","key":["Mes amis et moi on","part","tôt demain matin pour éviter les embouteillages"]}
+{"id":"indefinis:1vrih3l","key":["Paul et moi on est","très contents","d'avoir terminé ce travail avant l'orage"]}
+{"id":"indefinis:1hi7acm","key":["Dépêchez-vous","on a pas","encore réservé les billets pour le spectacle de samedi"]}
+{"id":"indefinis:152cmui","key":["Hier soir au musée nous","n'avons rien vu","dans la galerie fermée"]}
+{"id":"indefinis:1qf55fx","key":["Malgré son appel répété Julie n'a","personne trouvé","dans l'atelier fermé"]}
+{"id":"indefinis:96q0o1","key":["Pour rester discret pendant la séance il a choisi de","ne rien dire","et de ne déranger personne"]}
+{"id":"indefinis:l6h2ja","key":["Elle a accepté la mission","sans aucun","doute et personne n'a rien objecté"]}
+{"id":"indefinis:11fb09w","key":["Qui est resté après la réunion","Personne","et aucun d'entre eux n'a rien à ajouter"]}
+{"id":"indefinis:xcm9xg","key":["Avec ce billet flexible vous pouvez modifier votre date sans","aucuns frais",""]}
+{"id":"indefinis:1souwu0","key":["Dans ce vieux bâtiment les historiens n'ont découvert","aucunes archives","antérieures à 1850"]}
+{"id":"indefinis:1w38pv5","key":["Épuisé par la saison touristique le boulanger n'a pris","aucunes vacances","depuis deux ans"]}
+{"id":"indefinis:1ggv1af","key":["Sur l'avis affiché à l'entrée","Tout candidat","doit présenter une pièce d'identité en cours de validité"]}
+{"id":"indefinis:1u8oo1r","key":["Conformément au règlement","toute demande","incomplète sera renvoyée à son auteur"]}
+{"id":"indefinis:3dcudd","key":["Grâce à ce service en ligne les abonnés peuvent consulter leurs factures","à tout moment",""]}
+{"id":"indefinis:1rd37ev","key":["Dans C'est une tout autre histoire le mot tout signifie","complètement",""]}
+{"id":"indefinis:p7b3b2","key":["Dans une édition suivant la tolérance grammaticale de 1976 À cette nouvelle elle est","toute heureuse",""]}
+{"id":"indefinis:xa5mqk","key":["Dans l'expression figée À tous égards ce bilan est positif la liaison fait prononcer tous","tuz",""]}
+{"id":"indefinis:16ie3y0","key":["Dans Tout Paris parlait de cette première au théâtre Tout Paris désigne","l'ensemble des habitants de Paris",""]}
+{"id":"indefinis:dtvj3d","key":["Dans un article de revue Si","l'on","compare les chiffres sur dix ans le progrès paraît évident"]}
+{"id":"indefinis:odhczw","key":["Sur une étiquette de marché Ces melons coûtent quatre euros chaque la forme normée correspondante est","chacun",""]}
+{"id":"indefinis:1jd1pkm","key":["Dans Ce bâtiment a été inauguré il y a quelque trente ans le mot invariable quelque signifie","environ",""]}
+{"id":"indefinis:1i4l168","key":["Dans la maxime juridique Nul n'est censé ignorer la loi le pronom littéraire Nul équivaut à","Personne",""]}
+{"id":"indefinis:1m8m9f4","key":["Dans Quiconque franchit cette ligne doit présenter son badge le pronom Quiconque signifie","toute personne qui",""]}
+{"id":"indefinis:rk3pz7","key":["Pendant ce dimanche pluvieux je n'ai","rien à faire","avant le dîner"]}
+{"id":"indefinis:7mtnf3","key":["Dans Les quelques témoins gardaient encore quelque espoir quelque espoir signifie","un peu d'espoir",""]}
+{"id":"indefinis:17gmlig","key":["Pendant les vacances Nadia a lu","tout le","roman en deux jours"]}
+{"id":"indefinis:16y2owf","key":["Rassure-toi","tout ce que","vous avez proposé pendant la réunion est déjà noté"]}
+{"id":"indefinis:12zxcsy","key":["Dans la distinction entre quelques plusieurs et certains devant un nom pluriel plusieurs présente","un nombre indéterminé au pluriel sans souligner qu'il est faible",""]}
+{"id":"indefinis:1ylleai","key":["Après cette longue enquête il n'y a","rien que","la commission ait laissé de côté"]}
+{"id":"indefinis:1uqkl5w","key":["Dans tout le service je ne vois","personne qui","puisse remplacer Claire demain"]}
+{"id":"indefinis:1iuit15","key":["Devant le jury les deux candidates étaient","toutes","honteuses d'avoir oublié leurs notes"]}
+{"id":"indefinis:1th6z2t","key":["Dans Ils sont tous contents de leur voyage le mot tous signifie","chacun d'entre eux sans exception",""]}
+{"id":"indefinis:1uspznj","key":["Dans la maxime En hiver on s'habille chaudement dans cette région le pronom on désigne","les gens en général",""]}
+{"id":"indefinis:bub793","key":["En voyage quand on traverse une grande gare on garde son billet près de","soi",""]}
+{"id":"indefinis:1ivkn5u","key":["Après la dispute il est sorti de la salle","sans rien","dire"]}
+{"id":"indefinis:w5nokz","key":["Qu'est-ce que tu as oublié dans le train","Rien","j'ai toutes mes affaires"]}
+{"id":"indefinis:1k6ncub","key":["Après cette longue marche au soleil veux-tu","quelque chose à boire",""]}
+{"id":"indefinis:1tz3mw7","key":["Tout le monde est déjà au courant de l'horaire je n'ai","personne à prévenir","ce soir"]}
+{"id":"indefinis:gswktr","key":["Pour ouvrir ce fichier tu n'as besoin que d'un seul outil","l'un ou l'autre","de ces deux logiciels suffit"]}
+{"id":"indefinis:52ban5","key":["Nous avons déjà réglé ce dossier passons maintenant à","autre chose",""]}
+{"id":"indefinis:mg1igr","key":["Des écrivains","tels que","Victor Hugo et Émile Zola ont marqué le XIXe siècle"]}
+{"id":"indefinis:19kb25y","key":["Paul a rédigé ce discours","lui-même","mais il défend la même thèse que sa collègue"]}
+{"id":"indefinis:2lv07y","key":["Dans Toute autre solution reste envisageable si ce plan échoue l'expression Toute autre signifie","n'importe quelle autre",""]}
+{"id":"indefinis:gzugo7","key":["Dans Pas un n'a osé interrompre l'orateur pendant son discours l'expression littéraire Pas un équivaut à","Personne",""]}
+{"id":"indefinis:ltr24r","key":["Dans D'aucuns estiment que cette réforme arrive trop tard le pronom littéraire affirmatif D'aucuns signifie","certaines personnes",""]}
+{"id":"indefinis:4k61th","key":["Dans Ce règlement s'applique sans exception à qui que ce soit la locution qui que ce soit signifie","n'importe quelle personne",""]}
+{"id":"indefinis:4pgouh","key":["Dans Les quelques témoins encore présents ont signé le registre l'expression Les quelques témoins désigne","le petit nombre de témoins présents",""]}
+{"id":"indefinis:1udhaie","key":["Les résultats officiels sont publiés et vérifiés cette victoire est désormais","un fait certain",""]}
+{"id":"participe-present:mefzyo","key":["La mairie aide les familles","rencontrantes","des difficultés de logement"]}
+{"id":"participe-present:gia0h7","key":["Les touristes","mangeant","en terrasse profitent du soleil d'automne"]}
+{"id":"participe-present:18bfgie","key":["Dans Les critiques pleuvant sur le projet ont poussé le maire à le retirer la forme pleuvant vient du verbe","pleuvoir",""]}
+{"id":"participe-present:1lh53lg","key":["En grammaire française le verbe impersonnel","falloir","n'a pas de participe présent usuel"]}
+{"id":"participe-present:v1g0ac","key":["Les candidats","ayant","déjà validé le niveau B1 sont dispensés du test préliminaire"]}
+{"id":"participe-present:e66yy9","key":["Les délégués","ayant","tous signé la charte ont rejoint la salle plénière"]}
+{"id":"participe-present:1uk8ucw","key":["","Avançant","prudemment dans le brouillard le capitaine a réduit la vitesse du navire"]}
+{"id":"participe-present:18q22ib","key":["","Disposant","d'un budget plus large ce laboratoire pourrait recruter trois ingénieurs"]}
+{"id":"participe-present:1nrgxsn","key":["Les habitants","connaissant","bien les sentiers de la vallée ont guidé les secours"]}
+{"id":"participe-present:9ouk3u","key":["Les chiens","obéissant","immédiatement au sifflet du berger ont rassemblé le troupeau"]}
+{"id":"participe-present:1bo5d8d","key":["Ce sont des chiots particulièrement","obéissants","et faciles à dresser"]}
+{"id":"participe-present:19tz0iv","key":["Cette auberge reste très","accueillante","dans ce quartier calme"]}
+{"id":"participe-present:11de1i2","key":["","Ayant été","avertie tardivement la cheffe de projet a dû réorganiser la séance"]}
+{"id":"participe-present:zlr36f","key":["","Étant retenues","par une panne de train les deux conférencières arriveront à quinze heures"]}
+{"id":"participe-present:66lzar","key":["Ces directives étaient complexes les","ayant relues","avec attention Paul les a appliquées"]}
+{"id":"participe-present:t93ijt","key":["","Sortant","de la bibliothèque Claire a immédiatement reconnu son ancien professeur"]}
+{"id":"participe-present:ggreuv","key":["Arrivant sur le quai à huit heures","elle a appris","que le train était déjà parti"]}
+{"id":"participe-present:16ujmyw","key":["Entre Nous avons vu Paul sortir du bureau et Nous avons vu Paul sortant du bureau la phrase avec sortant met l'accent sur","une action saisie en cours de déroulement",""]}
+{"id":"participe-present:v9fl7l","key":["Dans Cette panne est rare n'en connaissant pas l'origine le technicien a appelé le constructeur le mot en est","un pronom remplaçant de cette panne",""]}
+{"id":"participe-present:154mj0t","key":["Comme le brouillard s'épaississait les coureurs ont ralenti","Le brouillard s'épaississant les coureurs ont ralenti"]}
+{"id":"participe-present:1y4k52c","key":["C'est un historien","savant","dont les ouvrages font autorité dans toute l'Europe"]}
+{"id":"participe-present:5bmu42","key":["Cet observatoire dispose d'un télescope très","puissant","pour scruter le ciel austral"]}
+{"id":"participe-present:733vji","key":["Dans ce récit historique un marin","vaillant","dirige un navire valant une fortune"]}
+{"id":"participe-present:i0a2v5","key":["Cette entraîneuse très","exigeante","prépare ses athlètes avec une grande rigueur"]}
+{"id":"participe-present:6yfj8f","key":["Ce","fabricant","alsacien exporte ses instruments de précision dans trente pays"]}
+{"id":"participe-present:1jawb06","key":["Les","adhérents","de cette association ont voté le nouveau règlement à l'unanimité"]}
+{"id":"participe-present:428uw0","key":["Ces professeures très","exigentes","relisent chaque devoir avec beaucoup de soin"]}
+{"id":"participe-present:1sijcbr","key":["En","vérifiant","chaque facture avant paiement le comptable a évité une double facturation"]}
+{"id":"participe-present:6zn84n","key":["","Voulant","apaiser la tension la médiatrice a proposé une pause de dix minutes"]}
+{"id":"participe-present:ot2a3i","key":["Depuis la rénovation du quartier la fréquentation de cette librairie va","en augmentant",""]}
+{"id":"participe-present:1fglzps","key":["La nuit","tombée","les bergers ont allumé un grand feu devant la cabane"]}
+{"id":"participe-present:16vevg","key":["Une fois les délégations","arrivées","la conférence d'ouverture a commencé"]}
+{"id":"participe-present:5i8we0","key":["Une fois les spectateurs","sorti","les techniciens ont démonté la scène"]}
+{"id":"participe-present:kaay1t","key":["","Ne connaissant pas","le code d'accès le livreur a appelé le secrétariat"]}
+{"id":"participe-present:1lwbn2l","key":["Le dossier restait confidentiel","ne le sachant pas","Marc en a parlé devant tous"]}
+{"id":"participe-present:te2njk","key":["","Ne pas ayant","reçu la convocation à temps Nadia n'a pas pu voter"]}
+{"id":"participe-present:ikbeh4","key":["Dans une lettre officielle","Ne pouvant","assister à la séance de jeudi je donne procuration à mon adjoint"]}
+{"id":"participe-present:1nmq1k3","key":["À l'oral entre amis on dit plutôt Comme je ne","trouve","pas de place j'arrive dans dix minutes"]}
+{"id":"participe-present:1qqlfug","key":["Annonce bureau d'études recherche techniciennes","maîtrisantes","les logiciels de cartographie"]}
+{"id":"participe-present:14dvgio","key":["","Étant donné","les circonstances exceptionnelles le délai d'inscription a été prolongé"]}
+{"id":"participe-present:16gnjmu","key":["Après le décès du peintre ses","ayants droit","ont créé une fondation pour préserver ses toiles"]}
+{"id":"participe-present:5g4oyc","key":["Ces","soi-disant","spécialistes n'ont fourni aucune preuve chiffrée"]}
+{"id":"participe-present:1aq6076","key":["Veuillez trouver la facture","ci-jointe","relative à votre commande du mois de mars"]}
+{"id":"participe-present:lkstn9","key":["Cette boulangerie est située dans une rue très","passante","près du marché"]}
+{"id":"participe-present:19ge415","key":["L'association organise une soirée","dansante","au profit de l'école du quartier"]}
+{"id":"participe-present:1xzknrq","key":["Les randonneurs portent des vestes aux couleurs très","voyantes","par temps de brouillard"]}
+{"id":"infinitif:cf90qi","key":["Je regrette","ne pas pouvoir","assister à la remise des prix vendredi"]}
+{"id":"infinitif:12aipv5","key":["Tu te prépares depuis des mois","afin réussir","ce concours"]}
+{"id":"infinitif:1rgnjut","key":["La chercheuse poursuivra ses essais jusqu'à ce qu'","elle obtienne","un résultat reproductible"]}
+{"id":"infinitif:14tl66o","key":["Pour réussir ce concours exigeant","vous devez planifier vos révisions dès l'automne",""]}
+{"id":"infinitif:1837xmo","key":["Pour","obtenir","cette bourse municipale il faut déposer le dossier avant le premier juin"]}
+{"id":"infinitif:1ixp8wp","key":["Notre train quitte le quai dans trois minutes il faut","presser","le pas"]}
+{"id":"infinitif:vhs5du","key":["La conservatrice a permis aux étudiants","d'accéder","aux manuscrits originaux"]}
+{"id":"infinitif:1bxb2p5","key":["Dans cette lettre formelle","Il me faut","achever ce rapport avant la séance indique que le rédacteur doit terminer le rapport"]}
+{"id":"infinitif:1dacqc8","key":["D'ici vendredi soir j'espère","avoir bouclé","la relecture complète de ce manuscrit"]}
+{"id":"infinitif:k6j1w8","key":["Cet automobiliste a reçu une amende pour","avoir stationné","sur une piste cyclable"]}
+{"id":"infinitif:ugp910","key":["La réunion vient de se terminer merci à tous","d'avoir participé","activement au débat"]}
+{"id":"infinitif:p4vd4t","key":["Veuillez patienter à l'accueil merci","de préparer","votre pièce d'identité avant le contrôle"]}
+{"id":"infinitif:14kax1m","key":["Le conférencier s'est tu","avant d'avoir fini","sa démonstration faute de temps"]}
+{"id":"infinitif:3wskj","key":["Chaque dimanche mon grand-père lit le journal au jardin","après manger",""]}
+{"id":"infinitif:yobqhd","key":["Épuisée par cette semaine Claire préfère","ne voir personne","ce week-end"]}
+{"id":"infinitif:qmxvo8","key":["Le visiteur a quitté l'atelier sans","rien dire","à personne"]}
+{"id":"infinitif:1dploxm","key":["Le médecin m'interdit formellement toute sortie jusqu'à lundi autrement dit","il m'a dit de ne pas sortir","avant lundi"]}
+{"id":"infinitif:1o4bs84","key":["L'avocat nous recommande de","ne pas la leur transmettre","avant vérification"]}
+{"id":"infinitif:7qxc6n","key":["Prends quelques minutes pour","mieux relire","les chiffres du tableau avant l'envoi"]}
+{"id":"infinitif:m4h1lt","key":["Cette charte officielle","j'ai vu le directeur la signer","devant les délégués"]}
+{"id":"infinitif:qdhue2","key":["Ces candidates refusent d'","être jugé","uniquement sur leur ancienneté"]}
+{"id":"infinitif:9sibch","key":["Le directeur déplore","d'avoir été tenu","à l'écart des discussions préalables"]}
+{"id":"infinitif:mo05rg","key":["Au lieu de","protester","en silence les riverains ont écrit au maire"]}
+{"id":"infinitif:16777d0","key":["Il a résolu le litige en","dialoguant","calmement sans hausser le ton"]}
+{"id":"infinitif:nubx42","key":["Le suspect dit","avoir quitté","la ville la veille mais la caméra prouve le contraire"]}
+{"id":"infinitif:1v9zb7","key":["Avant de fermer le bureau pense bien","à éteindre","les imprimantes"]}
+{"id":"infinitif:72xze7","key":["Lors de la cérémonie la doyenne a été la première et le benjamin le dernier","à signer","le livre d'or"]}
+{"id":"infinitif:1ylo8bw","key":["Le kinésithérapeute lui a conseillé","de marcher","trente minutes chaque matin"]}
+{"id":"infinitif:1r5l0vs","key":["La tempête a empêché les ferries","de quitter","le port avant l'aube"]}
+{"id":"infinitif:xr2ibm","key":["Le règlement interdit aux visiteurs","à photographier","les manuscrits anciens"]}
+{"id":"infinitif:3id1gt","key":["Dans Paul a promis à Léa de revenir dimanche la personne qui reviendra dimanche est","Paul",""]}
+{"id":"infinitif:1il5zj1","key":["Dans la cour du conservatoire nous avons entendu","jouer","une sonate de Debussy"]}
+{"id":"infinitif:1dpa3xv","key":["Tes voisins répétaient au piano je","les ai entendus jouer","toute l'après-midi"]}
+{"id":"infinitif:j0mhcn","key":["La chaudière est toujours en panne le technicien entre à peine dans la cave il","vient réparer","l'appareil"]}
+{"id":"infinitif:1w7hvui","key":["Entre J'ai regardé l'avion décoller et J'ai regardé l'avion décollant dans le brouillard la phrase avec l'infinitif décoller met l'accent sur","le déroulement complet de l'action",""]}
+{"id":"infinitif:1gjrx16","key":["Avant de signer ce bail vous devez","se renseigner","sur le montant des charges"]}
+{"id":"infinitif:1a6ecx2","key":["En haute montagne il faut toujours","se méfier","des changements brusques de météo"]}
+{"id":"infinitif:13c4j22","key":["Je vous prie de","ne pas vous inquiéter","pour ce léger retard"]}
+{"id":"infinitif:1hsk3si","key":["Après","s'être lavé","les mains les élèves ont rejoint la cantine"]}
+{"id":"infinitif:15qjh8m","key":["Ces lettres sont déjà parties ce matin Merci beaucoup de","les avoir postées","avant la levée"]}
+{"id":"infinitif:1p8p3p3","key":["Des brochures Merci de m'en","avoir envoyé","dès ce matin"]}
+{"id":"infinitif:1axnirm","key":["Votre collègue est encore là je regrette de l'","avoir faite","attendre"]}
+{"id":"infinitif:11oimlq","key":["Cette symphonie de Berlioz je suis ravi de l'","avoir entendu","diriger à Lyon l'an dernier"]}
+{"id":"infinitif:gcqybp","key":["Les randonneurs cherchent un abri","où passer","la nuit avant l'orage"]}
+{"id":"infinitif:bh5utp","key":["Pendant son déménagement Maxime avait heureusement un voisin","sur qui compter",""]}
+{"id":"infinitif:2wkrft","key":["Je cherche un outil avec","qui","réparer la serrure du portail"]}
+{"id":"infinitif:1et0cip","key":["Grâce à ses économies l'artisan a désormais","de quoi rénover","son atelier"]}
+{"id":"infinitif:ym0jxi","key":["Le notaire garde sur son bureau trois actes urgents","à signer","avant midi"]}
+{"id":"infinitif:pmqqic","key":["Les propriétaires ont remplacé la vieille machine","à laver","de la buanderie"]}
+{"id":"infinitif:lsf9m3","key":["Parmi tous les témoins Claire est la seule","à connaître","le code du coffre"]}
+{"id":"infinitif:4w077y","key":["Il est parfois difficile","de résumer","une décision de justice en quelques lignes"]}
+{"id":"infinitif:1kbpxym","key":["Tu hésites sur cette règle C'est pourtant très facile","à retenir","avec un exemple concret"]}
+{"id":"infinitif:9qh0gq","key":["Cet essai philosophique est difficile","de résumer","en un seul paragraphe"]}
+{"id":"infinitif:3wp0i","key":["Sur la porte du laboratoire un panneau rouge indique","Ne pas entrer","sans blouse"]}
+{"id":"infinitif:uk6167","key":["Notre correspondance vient d'être annulée","que faire","maintenant jusqu'à demain matin"]}
+{"id":"infinitif:ny0epv","key":["Face à ces deux offres d'emploi Lucas ne sait vraiment pas","quoi choisir",""]}
+{"id":"infinitif:44uynu","key":["Elle regrette de","ne pas avoir pu","assister à la cérémonie de remise des diplômes"]}
+{"id":"infinitif:ooy17p","key":["Le comité déplore de","n'avoir pas obtenu","les pièces justificatives avant le vote"]}
+{"id":"infinitif:kmwyua","key":["Dans une lettre officielle Je regrette de","ne pouvoir","donner suite à votre requête emploie un infinitif négatif sans pas"]}
+{"id":"infinitif:1lnwhqb","key":["Dans Moi","trahir","un ami d'enfance Jamais l'infinitif exprime une vive indignation"]}
+{"id":"infinitif:1chfhmb","key":["Dans un récit littéraire La cloche sonna et tous les écoliers","de courir","vers la sortie emploie l'infinitif de narration"]}
+{"id":"infinitif:tzmo1a","key":["Dans Au","lever","du jour les pêcheurs gagnent déjà le large l'infinitif précédé d'un article fonctionne comme un nom masculin"]}
+{"id":"passe-simple:1hdhz6z","key":["Les musiciens","jouaient","une valse depuis dix minutes quand tout à coup un inconnu entra dans la salle de bal"]}
+{"id":"passe-simple:1tjoz8i","key":["Il faisait presque nuit et la forêt","fut","plongée dans le silence depuis des heures quand un cri retentit derrière les arbres"]}
+{"id":"passe-simple:1l6er5a","key":["À la nouvelle du naufrage il","fallut","mobiliser tous les bateaux du port"]}
+{"id":"passe-simple:1khnebp","key":["Bien que son participe passé soit mort le verbe mourir fait à la troisième personne du singulier du passé simple il","mourut",""]}
+{"id":"passe-simple:1sz0u8y","key":["Après le salut le musicien","s'assit","devant le clavier et commença son récital"]}
+{"id":"passe-simple:nt59uz","key":["Le détective","suivit","discrètement le suspect jusqu'au quai et nota le numéro du bateau"]}
+{"id":"passe-simple:zdnwx8","key":["Après une longue délibération le jury","conclut","à l'innocence de l'accusé et leva la séance"]}
+{"id":"passe-simple:98nnfd","key":["En une seule nuit la mathématicienne","résolut","l'équation et envoya son mémoire à l'Académie"]}
+{"id":"passe-simple:605v7a","key":["À cette réplique inattendue le public","rit","de bon cœur puis éclata en applaudissements"]}
+{"id":"passe-simple:1tp5445","key":["Malgré le siège prolongé la cité","vainquit","ses assaillants et acquit une renommée durable"]}
+{"id":"passe-simple:nswbdz","key":["Parmi ces verbes lequel est défectif et n'a pas de passé simple usuel en français moderne","clore",""]}
+{"id":"passe-simple:15eh9j3","key":["À la fin du discours l'orchestre","commenca","l'hymne national et le public se leva"]}
+{"id":"passe-simple:pl1ach","key":["Dès le signal du départ la nageuse","plongea","dans le bassin et prit la tête de la course"]}
+{"id":"passe-simple:1ux8c5u","key":["Pendant deux heures il","plut","sans relâche puis le ciel s'éclaircit"]}
+{"id":"passe-simple:60kk6y","key":["La guerre","dura","quatre ans puis la paix revint peu à peu sur toute la province"]}
+{"id":"passe-simple:1g9z57c","key":["Ce soir-là le visiteur","frappait","trois fois à la porte puis il disparut dans la ruelle"]}
+{"id":"passe-simple:1pt5h7i","key":["Chaque soir le gardien","allumait","la lanterne du phare mais ce soir-là un orage l'en empêcha"]}
+{"id":"passe-simple:1achloc","key":["Dans En ouvrant le télégramme la comtesse sut la vérité et quitta le bal la forme sut au passé simple signifie qu'elle","a appris la vérité à cet instant",""]}
+{"id":"passe-simple:1d7rl8x","key":["Dans À la vue de l'ombre derrière le rideau l'enfant eut peur et recula vers la porte la forme eut peur exprime","une frayeur soudaine qui le saisit à cet instant",""]}
+{"id":"passe-simple:mtdth","key":["Dans À Florence le sculpteur connut son mécène et ouvrit son propre atelier la forme connut signifie qu'il","fit la connaissance du mécène",""]}
+{"id":"passe-simple:ykb4ab","key":["Dans Devant cette injustice le témoin voulut protester mais le président lui coupa la parole la forme voulut indique qu'il","tenta aussitôt de protester",""]}
+{"id":"passe-simple:11l2foy","key":["Dans Après trois essais le serrurier put enfin ouvrir la porte blindée la forme put signifie qu'il","réussit à l'ouvrir",""]}
+{"id":"passe-simple:17b9jfk","key":["Le 14 juillet 1789 la foule","prenait","la Bastille une nouvelle ère commençait"]}
+{"id":"passe-simple:uv0mq","key":["Dans En 1830 Hugo publie Hernani et déclenche la bataille romantique l'auteur remplace le passé simple par le","présent historique",""]}
+{"id":"passe-simple:516qdj","key":["Dans un courriel familier adressé à un ami pour raconter son week-end on emploie le","passé composé","plutôt que le passé simple"]}
+{"id":"passe-simple:1pjeo0e","key":["J'ai enfin terminé le dossier","annonça-t-il","en refermant le classeur"]}
+{"id":"passe-simple:13052x9","key":["Nous partirons à l'aube","répondit-elle","en refermant son carnet"]}
+{"id":"passe-simple:104k9fp","key":["Partons aussitôt","s'écria-t'il","en saisissant sa valise"]}
+{"id":"passe-simple:yf46ih","key":["Qui va là","demanda-t-elle","en approchant sa lampe de la grille"]}
+{"id":"passe-simple:oq2mcu","key":["Dans un discours officiel ou un conte raconté à haute voix Ce","fut","un tournant décisif pour la République reste naturel au passé simple"]}
+{"id":"passe-simple:wszjez","key":["Dans la formule courante","Il fut","un temps où ce village comptait trois écoles le verbe être est au passé simple"]}
+{"id":"passe-simple:1e0g76s","key":["Au détour de la route le cavalier","vint","enfin le clocher du village et accéléra le pas"]}
+{"id":"passe-simple:18t2z81","key":["L'explorateur","suivit","la piste tracée dans la neige et découvrit le campement avant la nuit"]}
+{"id":"passe-simple:1oqpfku","key":["Dans Le fleuve","crût","brusquement après l'orage et les digues cédèrent l'accent circonflexe distingue croître de croire"]}
+{"id":"passe-simple:i2taaa","key":["Dans Par prudence le témoin","tut","ce qu'il avait entendu et quitta la salle la forme vient du verbe taire"]}
+{"id":"passe-simple:1mz4x54","key":["Dans Cette pièce de théâtre plut immédiatement au public qui l'applaudit la forme plut vient du verbe","plaire",""]}
+{"id":"passe-simple:1q4m7r4","key":["Ce matin-là tandis que je marchais sur le quai j'aperçus son visage et je l'","appelai","aussitôt"]}
+{"id":"passe-simple:18iqbhx","key":["Dans Alors que je lisais au salon j'entendis un cri et je me levai la forme levai est au","passé simple",""]}
+{"id":"passe-simple:2d3b60","key":["D'un geste sec le diplomate","rompit","le silence et prit la parole devant l'assemblée"]}
+{"id":"passe-simple:23nkc3","key":["Dans un récit à la deuxième personne du pluriel Vous","comprîtes","alors le sens de ce message porte un accent circonflexe sur la voyelle i"]}
+{"id":"passe-simple:16q3x5g","key":["Dans des mémoires à la première personne Je","pris","mon chapeau et sortis sans répondre porte un s final"]}
+{"id":"passe-simple:1vup397","key":["Dans Le juge exigea que le témoin","fût","convoqué sur-le-champ l'accent circonflexe signale le subjonctif imparfait"]}
+{"id":"passe-simple:e5bl2r","key":["Le roi ordonna qu'il","parlât","devant toute la cour avant le jugement"]}
+{"id":"passe-simple:1bxjgwv","key":["À peine","eut-il franchi","le seuil que l'orage éclata sur le vallon"]}
+{"id":"passe-simple:1agfto0","key":["En un instant le voyageur","eut vidé","son verre et reprit son manteau"]}
+{"id":"passe-simple:1jvspnf","key":["Dans La lettre fut envoyée à midi puis l'estafette fut arrivée avant le soir fut envoyée est un","passé simple passif",""]}
+{"id":"passe-simple:1n026yd","key":["Dans L'hiver avait gelé les routes depuis des semaines dès que le soleil eut fondu la neige les chars partirent la forme avait gelé exprime une antériorité d'arrière-plan au","plus-que-parfait",""]}
+{"id":"comparatif:fk96p8","key":["Le climat de Lyon est plus doux que","celui","de Strasbourg en hiver"]}
+{"id":"comparatif:1temo19","key":["Depuis les travaux la scène paraît plus grande qu'","elle","était autrefois"]}
+{"id":"comparatif:1oamnty","key":["Les résultats de ce trimestre sont meilleurs","que","ce que la direction annonçait en janvier"]}
+{"id":"comparatif:wt7nq3","key":["À la course de vendredi mon frère a couru plus vite que","moi",""]}
+{"id":"comparatif:1wgq5wz","key":["La population de Bordeaux augmente plus vite que","la","de ce petit bourg"]}
+{"id":"comparatif:3bahi2","key":["Julie a déjà lu dix romans cette année son frère","en","a lu moins qu'elle"]}
+{"id":"comparatif:1w3xxjw","key":["Ce mois-ci notre équipe a","plus","travaillé que le mois dernier"]}
+{"id":"comparatif:1mivqm8","key":["Pour ce concours elle a déjà relu plus","de ces","ouvrages spécialisés que son collègue"]}
+{"id":"comparatif:27e3ze","key":["Tu as préparé vingt dossiers ce trimestre mais Claire","en","a traité plus que toi"]}
+{"id":"comparatif:1buiebh","key":["Au cours de ce semestre les étudiants ont","autant","progressé à l'oral qu'à l'écrit"]}
+{"id":"comparatif:1wusvd0","key":["Pour rentrer sous cette pluie prendre le métro c'est","mieux","que de marcher une heure"]}
+{"id":"comparatif:fb9sdz","key":["Goûte cette tarte aux fraises faite maison c'est","meilleur","que le gâteau industriel"]}
+{"id":"comparatif:6k34bo","key":["Au bord de la mer il fait","meilleur","en juin qu'en plein mois d'août"]}
+{"id":"comparatif:1fpzj05","key":["Cette deuxième version du texte est","aussi bonne","que la première"]}
+{"id":"comparatif:1ru9mbh","key":["Après la rénovation l'acoustique de cette salle est","bien","meilleure qu'avant"]}
+{"id":"comparatif:indjqt","key":["Dans ce portrait littéraire l'auteur écrit que ce personnage est","plus bon qu'habile","en affaires"]}
+{"id":"comparatif:b69gqt","key":["Après trois jours de repos mon grand-père va","mieux","ce matin"]}
+{"id":"comparatif:1qo8rt7","key":["Dans cette salle bruyante j'entends","moins bien","qu'au premier rang"]}
+{"id":"comparatif:1im6dpf","key":["Le mont Blanc est","le plus haut","sommet des Alpes occidentales"]}
+{"id":"comparatif:1aipoin","key":["Selon cet article le safran reste l'épice la plus chère","au monde",""]}
+{"id":"comparatif:14eh4r4","key":["Cette bibliothèque figure","parmi","les bâtiments les plus anciens de la ville"]}
+{"id":"comparatif:18ar45","key":["Ce violoncelle ancien passe pour l'instrument le plus précieux","au monde",""]}
+{"id":"comparatif:1ysannn","key":["Le bus est parti sans nous","tant pis","nous prendrons le suivant"]}
+{"id":"comparatif:1e6fj8e","key":["Les conditions météo d'hier étaient encore","plus mauvaises","que celles d'aujourd'hui"]}
+{"id":"comparatif:fotai7","key":["Sans entretien régulier l'état de cette vieille route va","de mal en pis",""]}
+{"id":"comparatif:usjlhp","key":["Avant ce long trajet sur autoroute il vaut mieux que tu","fasses","vérifier tes freins"]}
+{"id":"comparatif:1ql59nt","key":["Pour éviter les erreurs il vaut mieux relire lentement","que de","copier à toute vitesse"]}
+{"id":"comparatif:1db94hv","key":["Ce sentier est verglacé il vaut mieux","ne pas sortir","sans chaussures adaptées"]}
+{"id":"comparatif:aecsoz","key":["La salle est déjà presque pleine il","vaudrait","mieux arriver dix minutes plus tôt"]}
+{"id":"comparatif:y2jz5d","key":["Le verglas rend la route dangereuse il vaut mieux que tu","feras","demi-tour maintenant"]}
+{"id":"comparatif:vea65p","key":["Les deux solutions coûtent aussi cher","il ne vaut pas mieux","choisir la première que la seconde"]}
+{"id":"comparatif:c56ho2","key":["Face à ce doute il vaut mieux vérifier les chiffres","que répondre","au hasard"]}
+{"id":"comparatif:x73xc0","key":["Avant un long trajet en montagne","mieux vaut","contrôler l'état des pneus"]}
+{"id":"comparatif:siika3","key":["Dans ce contexte incertain","mieux vaudrait","consulter un juriste avant de signer"]}
+{"id":"comparatif:1ni03if","key":["La réparation de cette montre prendra","moins de","vingt minutes"]}
+{"id":"comparatif:eljjdg","key":["Ce grand four consomme","plus que","deux petits appareils réunis"]}
+{"id":"comparatif:2hs8cw","key":["Dépêche-toi il ne reste","plus que","trois places pour la séance de 20 h"]}
+{"id":"comparatif:dfupvv","key":["Chaque hiver plus d'un voyageur","choisit","ce train de nuit pour rejoindre les Alpes"]}
+{"id":"comparatif:13dixhf","key":["Chaque année plus d'un visiteur","oublient","de réserver son billet à l'avance"]}
+{"id":"comparatif:w2a396","key":["Avec cette nouvelle ligne moins de deux heures","suffisent","pour relier Lyon à Paris"]}
+{"id":"comparatif:1l12kuu","key":["Ce problème de géométrie n'est","pas si","compliqué que tu le craignais"]}
+{"id":"comparatif:ga0wqy","key":["Cette année l'hiver n'est","pas aussi","rigoureux que l'an dernier"]}
+{"id":"comparatif:10pzs8b","key":["J'ai essayé les deux vestes la bleue est nettement","plus légère",""]}
+{"id":"comparatif:1uejtgb","key":["Ce film est moins long que le roman","Ce film n'est pas aussi long que le roman"]}
+{"id":"comparatif:fublkk","key":["Dans ce club de tennis Lucas est droitier","que","son père"]}
+{"id":"comparatif:7b1rz3","key":["Dans Elle marche plus lentement après sa blessure le mot plus se prononce","ply",""]}
+{"id":"comparatif:1lknmy6","key":["Dans Trois plus cinq font huit le mot plus se prononce","plys",""]}
+{"id":"comparatif:lpzyug","key":["Dans Elle lit plus de dix romans et voyage plus que son frère le mot plus se prononce","plys ou ply",""]}
+{"id":"comparatif:1m6faal","key":["Pour moi Paris reste ma","plus belle","découverte de ce voyage"]}
+{"id":"comparatif:tjhz1t","key":["J'ai encadré ma photo","la plus","ancienne dans le salon"]}
+{"id":"comparatif:ar6ly9","key":["Claire est ma","meilleure","amie depuis l'école primaire"]}
+{"id":"comparatif:12wee7j","key":["À l'université Nadia est devenue ma","la meilleure","amie"]}
+{"id":"comparatif:1ctx574","key":["Ce roman est très précieux pour moi","C'est mon roman le plus précieux"]}
+{"id":"comparatif:9zlxst","key":["Cette table en chêne est plus longue","de","vingt centimètres que l'ancienne"]}
+{"id":"comparatif:1lo6x6e","key":["Ma sœur aînée a trois ans","de plus","que moi"]}
+{"id":"comparatif:ansi95","key":["Ce billet de train coûte dix euros","de moins","que celui de la semaine dernière"]}
+{"id":"comparatif:p58sli","key":["Le nouveau pont est plus haut","par","quinze mètres que l'ancien ouvrage"]}
+{"id":"comparatif:6bci70","key":["Paul mesure 1 80 m Marc mesure 1 75 m","Paul est plus grand de cinq centimètres que Marc"]}
+{"id":"comparatif:1kzfxaf","key":["Parmi les trois équipes c'est la nôtre qui a recueilli","le plus de","réponses"]}
+{"id":"comparatif:ws3o97","key":["De tous les romans de cet auteur c'est celui-ci qui m'a","le plus","marqué"]}
+{"id":"comparatif:bpu5zs","key":["Le Louvre reste l'un des","plus grands musées","d'Europe"]}
+{"id":"comparatif:yptx9k","key":["Pour respecter le délai rédigez les réponses les plus claires","possible",""]}
+{"id":"comparatif:19p072a","key":["L'architecte souhaite utiliser les matériaux les moins coûteux","possibles",""]}
+{"id":"comparatif:frbcve","key":["Les résultats de cette étude se révèlent","des plus encourageants",""]}
+{"id":"comparatif:8pv3z7","key":["Parmi les quatre candidats c'est lui qui a commis","le moins de","fautes"]}
+{"id":"comparatif:kfk6as","key":["De toutes ces tâches ménagères c'est le repassage que j'aime","le moins",""]}
+{"id":"comparatif:1n5b8on","key":["Pour respecter l'horaire réduisez le plus","possible","les pauses inutiles"]}
+{"id":"comparatif:1ocnxls","key":["Avant la séance de demain préparez le plus de questions","possible",""]}
+{"id":"comparatif:1t37jr5","key":["Depuis sa promotion elle voyage","davantage","pour son travail"]}
+{"id":"comparatif:1sj8pg","key":["Le débit de cette fibre est nettement supérieur","à","celui de notre ancienne connexion"]}
+{"id":"comparatif:p2rj1r","key":["En hiver mon frère préfère le thé chaud","au","café glacé"]}
+{"id":"comparatif:sypakw","key":["La qualité de ce tissu est","plus supérieure","à celle du modèle standard"]}
+{"id":"comparatif:1yxaduf","key":["Ce nouveau service offre","davantage de","souplesse aux usagers"]}
+{"id":"comparatif:8qp25b","key":["Grâce aux économies d'énergie la facture de janvier est","inférieure à","celle de décembre"]}
+{"id":"comparatif:19liw1w","key":["Cette chambre d'amis est","plus petite","que notre salon"]}
+{"id":"comparatif:176zoae","key":["Grâce au recyclage l'atelier fabrique ces pièces","à moindre","coût"]}
+{"id":"comparatif:j83yh8","key":["Si vous avez","le moindre doute","sur ce calcul vérifiez le tableau"]}
+{"id":"comparatif:os6ng7","key":["Dans ce dossier le risque financier reste","moindre","que prévu"]}
+{"id":"comparatif:eqwiwx","key":["Dans le bilan annuel ce retard technique reste un point","de moindre importance",""]}
+{"id":"comparatif:q6si0a","key":["À mon avis c'est le meilleur film que j'","aie vu","jusqu'à présent"]}
+{"id":"comparatif:2j92kr","key":["Le Nil reste l'un des plus longs fleuves qui","traversent","le continent africain"]}
+{"id":"comparatif:1on4444","key":["C'est à l'aube que la mer est","le plus calme","dans cette baie"]}
+{"id":"comparatif:gcwpfx","key":["C'est en automne que cette forêt est","le plus belle","selon les photographes"]}
+{"id":"comparaison-nuances:7uihxb","key":["Cette année nos élèves ont participé","de plus en plus","aux ateliers de théâtre"]}
+{"id":"comparaison-nuances:q2js2x","key":["Depuis le changement de chef les plats de cette cantine sont","de plus en plus bons",""]}
+{"id":"comparaison-nuances:1xupi2v","key":["Sans travaux rapides la circulation sur ce boulevard va","de pire en pire",""]}
+{"id":"comparaison-nuances:1rsy1bj","key":["À cause du bruit incessant les riverains dorment","de plus en plus mal",""]}
+{"id":"comparaison-nuances:53gh7m","key":["Après six mois de pratique quotidienne il parle français","de plus en plus bien",""]}
+{"id":"comparaison-nuances:sv0b6u","key":["D'une saison à l'autre ce jeune pâtissier réussit des tartes","toujours meilleures",""]}
+{"id":"comparaison-nuances:pvvyjv","key":["Plus un étudiant lit","de romans","plus son vocabulaire s'enrichit"]}
+{"id":"comparaison-nuances:8230iz","key":["","Mieux","une équipe prépare son dossier plus vite elle obtient l'accord"]}
+{"id":"comparaison-nuances:7n9gba","key":["Moins on ajoute","de sucre","dans ce dessert plus on sent le goût du fruit"]}
+{"id":"comparaison-nuances:1vsxpjb","key":["Plus les trains sont fréquents","et plus","les habitants laissent leur voiture au garage"]}
+{"id":"comparaison-nuances:enmbeh","key":["Cette nouvelle méthode s'avère","largement","plus efficace que l'ancienne procédure"]}
+{"id":"comparaison-nuances:1rm6ky9","key":["Depuis qu'il suit ce cours Léo s'exprime","beaucoup","mieux devant un public"]}
+{"id":"comparaison-nuances:drndef","key":["Parmi les projets présentés cette proposition est","de loin","la plus réaliste"]}
+{"id":"comparaison-nuances:1ld6d7v","key":["Des deux offres la seconde est","de beaucoup","plus avantageuse que la première"]}
+{"id":"comparaison-nuances:fwp3m0","key":["Malgré un léger retard ce train reste","un peu","plus rapide que le car régional"]}
+{"id":"comparaison-nuances:kmepgw","key":["Selon plusieurs critiques ce second album est","beaucoup meilleur","que le premier"]}
+{"id":"comparaison-nuances:rrg8ba","key":["Ce nouvel entrepôt peut accueillir","deux fois plus de","marchandises que l'ancien"]}
+{"id":"comparaison-nuances:emgv3s","key":["Grâce à l'isolation ce logement est","trois fois moins","énergivore que l'ancien"]}
+{"id":"comparaison-nuances:18gojle","key":["Ce vélo électrique à mille euros est","deux fois plus","cher que le vélo classique à cinq cents euros"]}
+{"id":"comparaison-nuances:seshov","key":["Cette année la bibliothèque a reçu","trois fois plus de","visiteurs que l'an dernier"]}
+{"id":"comparaison-nuances:19g4cx1","key":["Cette usine produit","deux fois plus des","panneaux solaires que son concurrent"]}
+{"id":"comparaison-nuances:smcv1q","key":["Hier encore elle décrivait ce village comme si elle y","avait passé","toute son enfance"]}
+{"id":"comparaison-nuances:1yi8dz8","key":["Dans un récit classique Il parlait comme s'il","eût","tout prévu marque l'antériorité en style soutenu"]}
+{"id":"comparaison-nuances:v9uqmm","key":["Ce matin il a répondu comme s'il","aurait oublié","notre accord d'hier"]}
+{"id":"comparaison-nuances:1sogo88","key":["Dans ce roman du XIXe siècle le voyageur s'avançait","comme s'il fût revenu","d'un long exil"]}
+{"id":"comparaison-nuances:1kxwqj3","key":["Ce bénévole a","d'autant plus de","mérite qu'il travaille aussi à temps plein"]}
+{"id":"comparaison-nuances:sxbz4v","key":["Nous devons réserver dès aujourd'hui","d'autant que","les tarifs augmentent lundi"]}
+{"id":"comparaison-nuances:1r9u589","key":["Elle comprend ce secteur","d'autant mieux","qu'elle y a travaillé pendant dix ans"]}
+{"id":"comparaison-nuances:14j8vhy","key":["Cette victoire a","autant plus","valeur que l'équipe jouait sans son capitaine"]}
+{"id":"comparaison-nuances:jihqag","key":["Ces deux tableaux se ressemblent par les couleurs mais leurs formats diffèrent ils sont","semblables","non identiques"]}
+{"id":"comparaison-nuances:11s9u81","key":["Dans un rapport officiel cette clause est","pareille à","celle du contrat précédent"]}
+{"id":"comparaison-nuances:pfpket","key":["Cette rumeur n'a rien à voir","avec","la réalité des chiffres"]}
+{"id":"comparaison-nuances:9w5t0r","key":["À l'oral familier Ce manteau est","pareil que","le tien s'entend souvent alors que l'écrit privilégie pareil à"]}
+{"id":"comparaison-nuances:jbqtst","key":["Pour boucler ce dossier l'équipe a consacré","moins de","quarante-huit heures"]}
+{"id":"comparaison-nuances:12p2mwo","key":["Les archives anciennes ont été conservées","telles quelles","sans aucune retouche"]}
+{"id":"comparaison-nuances:1vbis5z","key":["Le manuscrit d'origine sera publié","tel quel","par l'éditeur"]}
+{"id":"comparaison-nuances:1wee01e","key":["Dans cet essai économique l'auteur cite des capitales","telles que","Vienne et Prague"]}
+{"id":"comparaison-nuances:sfs5jf","key":["Dans On cultive des fruits comme la pêche comme introduit un exemple en registre","courant","alors que tels que relève plutôt du style soutenu"]}
+{"id":"comparaison-nuances:175ndep","key":["Nous avons laissé la vieille maison","telle quelle","après l'achat"]}
+{"id":"comparaison-nuances:b8wtr3","key":["Les contrats signés en janvier restent valables","tel quel","jusqu'en décembre"]}
+{"id":"comparaison-nuances:16cpsa5","key":["Par ce temps orageux il vaut mieux reporter la sortie","plutôt que de","risquer un accident"]}
+{"id":"comparaison-nuances:1l8axc","key":["Cet atelier privilégie le dialogue","plutôt que","la confrontation"]}
+{"id":"comparaison-nuances:1wuwdq4","key":["Pour gagner du temps elle préfère marcher","plutôt que","prendre un bus bloqué dans les bouchons"]}
+{"id":"comparaison-nuances:10y81i0","key":["Le niveau de la rivière a baissé de deux mètres par rapport","de","l'an dernier"]}
+{"id":"comparaison-nuances:ilomjq","key":["","En comparaison avec","la région voisine notre département investit davantage dans le rail"]}
+{"id":"comparaison-nuances:162kgln","key":["Nous restons à la maison Nous ne sortons pas sous la pluie","Nous restons à la maison plutôt que de sortir sous la pluie"]}
+{"id":"comparaison-nuances:c0r6fu","key":["Cette réforme suscite","tout autant de","débats que le projet précédent"]}
+{"id":"comparaison-nuances:r51zoj","key":["Le train régional offre","autant de","confort que la ligne à grande vitesse"]}
+{"id":"comparaison-nuances:1ajfdee","key":["Ce second témoignage compte","tout autant","que le premier pour les juges"]}
+{"id":"comparaison-nuances:izqlku","key":["Cette clause annexe est","tout autant","contraignante que l'article principal"]}
+{"id":"comparaison-nuances:13ziquf","key":["À son sourire elle a l'air","de","préparer une bonne nouvelle"]}
+{"id":"comparaison-nuances:1y6lkzm","key":["Avec ce grand manteau ce garçon a l'air","d'un","explorateur"]}
+{"id":"comparaison-nuances:27vano","key":["Après cette longue répétition les deux musiciennes ont l'air","épuisées",""]}
+{"id":"comparaison-nuances:40gmjd","key":["Écoute ce grincement dans le couloir","on dirait","un vieux plancher en bois"]}
+{"id":"comparaison-nuances:1ylyu2g","key":["Dans un récit classique cette comédienne a l'air","sérieux","avant d'entrer en scène"]}
+{"id":"comparaison-nuances:1qihkrj","key":["Dans la langue courante Ce trajet est plus court que je","le","pensais omet le ne sans changer le sens"]}
+{"id":"comparaison-nuances:1qtn7qs","key":["Ce deuxième exercice est aussi difficile que je","l'","avais imaginé"]}
+{"id":"comparaison-nuances:1ogeie6","key":["Elle n'est pas plus riche que son frère","l'","est contrairement à ce que disent les rumeurs"]}
+{"id":"comparaison-nuances:1ffm8ur","key":["Le débat s'est révélé moins tendu que certains","ne craignaient",""]}
+{"id":"comparaison-nuances:174k6jm","key":["Votre explication est parfaitement limpide elle est claire comme","de l'eau de roche",""]}
+{"id":"comparaison-nuances:1tkwupr","key":["Dans Ce témoin est","blanc comme neige","l'expression figée signifie qu'il est tout à fait innocent"]}
+{"id":"comparaison-nuances:nzi98m","key":["","Plus vive","est la concurrence plus rapide est l'innovation dans ce secteur"]}
+{"id":"comparaison-nuances:e6s6c2","key":["Plus longues sont les démarches","plus grands","sont les retards administratifs"]}
+{"id":"comparaison-nuances:uvg8v2","key":["Moins nombreux","sont les témoins","plus délicate est l'enquête menée par la police"]}
+{"id":"comparaison-nuances:4tv1e8","key":["","Autant","le premier acte captive le public autant le dénouement laisse une impression mitigée"]}
+{"id":"comparaison-nuances:4onwob","key":["Autant ce logiciel paraît complexe au début","autant","il se révèle pratique au quotidien"]}
+{"id":"comparaison-nuances:8xs3l7","key":["","Autant","l'architecture extérieure séduit les visiteurs autant l'aménagement intérieur déçoit"]}
 {"id":"nombres-temps:1j900cf","key":["Ce chantier d'autoroute coûte deux","cents","millions d'euros"]}
 {"id":"nombres-temps:1nq3exd","key":["Le budget annuel atteint","quatre-vingts","milliards d'euros"]}
 {"id":"nombres-temps:1qtpocf","key":["Pour cette sortie scolaire chaque famille verse","cent","euros"]}

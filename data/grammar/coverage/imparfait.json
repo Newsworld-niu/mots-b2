@@ -2109,6 +2109,10 @@
           {
             "point": "imparfait",
             "rule": "imp-stylistic-uses"
+          },
+          {
+            "point": "passe-simple",
+            "rule": "ps-vs-imparfait"
           }
         ]
       }

@@ -1031,7 +1031,10 @@
       "cross": {
         "topic": "relative-subjonctif",
         "owner": { "point": "subj-indicatif", "rule": "mood-relative-subj" },
-        "peers": [{ "point": "subjonctif", "rule": "subj-relative-superlative" }]
+        "peers": [
+          { "point": "comparatif", "rule": "comp-superlatif-nuances" },
+          { "point": "subjonctif", "rule": "subj-relative-superlative" }
+        ]
       }
     },
     {
@@ -1259,7 +1262,14 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Ne explétif", "topic": "赘词 ne 与真否定 ne … pas 的语义对比", "status": "unchecked" }
       ],
-      "from": ["F-73", "A-13"]
+      "from": ["F-73", "A-13"],
+      "cross": {
+        "topic": "ne-expletif-comparatif",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" }
+        ]
+      }
     },
     {
       "id": "si-ne-expletif-neg-fear-sans-que",

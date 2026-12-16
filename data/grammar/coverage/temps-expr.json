@@ -278,7 +278,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pendant + durée bornée", "status": "unchecked" }
       ],
-      "from": ["F-T07", "A-T13"]
+      "from": ["F-T07", "A-T13"],
+      "cross": {
+        "topic": "bounded-duration-pc",
+        "owner": { "point": "pc-imparfait", "rule": "bounded-duration" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-uses" },
+          { "point": "temps-expr", "rule": "te-pendant-duree" }
+        ]
+      }
     },
     {
       "id": "te-pendant-optional-after-verb",
@@ -739,6 +747,29 @@
       }
     },
     {
+      "id": "te-depuis-imp-neg-pqp-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-depuis-imparfait",
+      "claim": "到过去参照点为止已有多久没做某事，用否定的愈过去时（否定愈过去时 + depuis 的写法主讲见 plus-que-parfait）。",
+      "cue": "否定表「到当时为止已多久没做」",
+      "examples": [
+        "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement."
+      ],
+      "drills": [
+        { "s": "Lorsque je l'ai croisé en 2021, cela faisait cinq ans que je ne l'avais pas vu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ça faisait / il y avait … que + imparfait ou plus-que-parfait", "status": "unchecked" }
+      ],
+      "from": ["F-T19", "A-T07"],
+      "cross": {
+        "topic": "negative-duration-past",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-before-past" },
+        "peers": [{ "point": "temps-expr", "rule": "te-depuis-imparfait" }]
+      }
+    },
+    {
       "id": "te-ref-after-plus-tard-au-bout",
       "kind": "condition",
       "strength": "must",
@@ -890,6 +921,30 @@
         "topic": "start-end-space-time",
         "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
         "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      }
+    },
+    {
+      "id": "te-jusqua-noun-endpoint-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-a-partir-durant",
+      "claim": "jusqu'à 后直接接钟点、日期或事件等名词性终点（后接从句的写法主讲见 anteriorite）。",
+      "cue": "终点「直到……」用 {p:jusqu'à}",
+      "examples": [
+        "{p:À partir de} lundi prochain, le magasin restera ouvert {p:jusqu'à} vingt heures.",
+        "Les inscriptions ouvrent {p:à partir des} vacances de printemps et courent {p:jusqu'aux} examens de juin."
+      ],
+      "drills": [
+        { "s": "L'exposition consacrée aux impressionnistes reste ouverte jusqu'au 30 novembre." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bornes temporelles à partir de / dès / jusqu'à / jusqu'en", "status": "unchecked" }
+      ],
+      "from": ["F-T20", "A-T20"],
+      "cross": {
+        "topic": "jusqua-noun-vs-clause",
+        "owner": { "point": "anteriorite", "rule": "ant-jusqua-depuis" },
+        "peers": [{ "point": "temps-expr", "rule": "te-a-partir-durant" }]
       }
     },
     {

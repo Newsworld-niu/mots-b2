@@ -1,0 +1,1035 @@
+{
+  "point": "comparaison-nuances",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-N01", "by": "fable", "text": "渐变的位置" },
+    { "id": "F-N02", "by": "fable", "text": "同向与反向成比例" },
+    { "id": "F-N03", "by": "fable", "text": "分句间可加 et" },
+    { "id": "F-N04", "by": "fable", "text": "书面倒装" },
+    { "id": "F-N05", "by": "fable", "text": "差距副词为开放集合" },
+    { "id": "F-N06", "by": "fable", "text": "倍数" },
+    { "id": "F-N07", "by": "fable", "text": "comme si 时态" },
+    { "id": "F-N08", "by": "fable", "text": "d'autant 各式" },
+    { "id": "F-N09", "by": "fable", "text": "异同搭配" },
+    { "id": "F-N10", "by": "fable", "text": "comme / tel que / tel quel" },
+    { "id": "F-N11", "by": "fable", "text": "plutôt que (de)" },
+    { "id": "F-N12", "by": "fable", "text": "en comparaison 的介词" },
+    { "id": "F-N13", "by": "fable", "text": "tout aussi / tout autant" },
+    { "id": "F-N14", "by": "fable", "text": "avoir l'air 与 on dirait" },
+    { "id": "F-N15", "by": "fable", "text": "赘词 ne 与中性 le" },
+    { "id": "F-N16", "by": "fable", "text": "autant 对照" },
+    { "id": "F-N17", "by": "fable", "text": "固定比喻" },
+    { "id": "A-N01", "by": "astra", "text": "bon 与 bien 的渐变分开" },
+    { "id": "A-N02", "by": "astra", "text": "相关分句方向与可选 et" },
+    { "id": "A-N03", "by": "astra", "text": "倒装与对照 autant" },
+    { "id": "A-N04", "by": "astra", "text": "倍数与绝对差" },
+    { "id": "A-N05", "by": "astra", "text": "修饰语开放集合" },
+    { "id": "A-N06", "by": "astra", "text": "ne 与 le 各自功能" },
+    { "id": "A-N07", "by": "astra", "text": "真否定与否定主句" },
+    { "id": "A-N08", "by": "astra", "text": "comme si 相对时间与书面变体" },
+    { "id": "A-N09", "by": "astra", "text": "on dirait 的证据与推测" },
+    { "id": "A-N10", "by": "astra", "text": "avoir l'air 两种分析" },
+    { "id": "A-N11", "by": "astra", "text": "d'autant 的原因与程度" },
+    { "id": "A-N12", "by": "astra", "text": "相同与近似" },
+    { "id": "A-N13", "by": "astra", "text": "举例与原样的配合" },
+    { "id": "A-N14", "by": "astra", "text": "取舍结构平行" },
+    { "id": "A-N15", "by": "astra", "text": "固定比喻与自由搭配" },
+    { "id": "O-N01", "by": "opus", "text": "渐变修饰动词" },
+    { "id": "O-N02", "by": "opus", "text": "渐变接裸名词" },
+    { "id": "O-N03", "by": "opus", "text": "de mieux en mieux / de pire en pire" },
+    { "id": "O-N04", "by": "opus", "text": "Plus 句首不加 le" },
+    { "id": "O-N05", "by": "opus", "text": "de 与名词后移" },
+    { "id": "O-N06", "by": "opus", "text": "反向组合" },
+    { "id": "O-N07", "by": "opus", "text": "书面倒装" },
+    { "id": "O-N08", "by": "opus", "text": "meilleur 前的副词" },
+    { "id": "O-N09", "by": "opus", "text": "mieux、plus 前的副词" },
+    { "id": "O-N10", "by": "opus", "text": "de loin、de beaucoup" },
+    { "id": "O-N11", "by": "opus", "text": "倍数接名词" },
+    { "id": "O-N12", "by": "opus", "text": "comme si 同时" },
+    { "id": "O-N13", "by": "opus", "text": "comme si 先前" },
+    { "id": "O-N14", "by": "opus", "text": "不接条件式" },
+    { "id": "O-N15", "by": "opus", "text": "comme s'il eût" },
+    { "id": "O-N16", "by": "opus", "text": "d'autant plus 接形容词" },
+    { "id": "O-N17", "by": "opus", "text": "d'autant plus de" },
+    { "id": "O-N18", "by": "opus", "text": "d'autant que" },
+    { "id": "O-N19", "by": "opus", "text": "le même … que" },
+    { "id": "O-N20", "by": "opus", "text": "pareil que / à" },
+    { "id": "O-N21", "by": "opus", "text": "tel que 配合" },
+    { "id": "O-N22", "by": "opus", "text": "tel quel" },
+    { "id": "O-N23", "by": "opus", "text": "举例的语体" },
+    { "id": "O-N24", "by": "opus", "text": "plutôt que (de)" },
+    { "id": "O-N25", "by": "opus", "text": "par rapport à / en comparaison" },
+    { "id": "O-N26", "by": "opus", "text": "tout aussi / tout autant" },
+    { "id": "O-N27", "by": "opus", "text": "avoir l'air 配合" },
+    { "id": "O-N28", "by": "opus", "text": "avoir l'air de" },
+    { "id": "O-N29", "by": "opus", "text": "on dirait" },
+    { "id": "O-N30", "by": "opus", "text": "ne 可省" },
+    { "id": "O-N31", "by": "opus", "text": "le 可省" },
+    { "id": "O-N32", "by": "opus", "text": "同级后的 ne" },
+    { "id": "O-N33", "by": "opus", "text": "autant 对照" },
+    { "id": "O-N34", "by": "opus", "text": "固定比喻" }
+  ],
+  "items": [
+    {
+      "id": "cn-gradual-positions",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-de-plus-en-plus",
+      "claim": "de plus en plus / de moins en moins 置于形容词或副词前、动词（及复合时态过去分词）后，接裸名词须加 de 且不用 des。",
+      "cue": "放形容词或副词前，放动词后（复合时态常置于过去分词后）；接裸名词须加 de",
+      "examples": [
+        "Les loyers sont {k:de plus en plus} chers dans cette ville.",
+        "Il y a {k:de plus en plus de} touristes chaque été.",
+        "Après la panne, la machine tourne {k:de moins en moins} vite.",
+        "Cette année, nos élèves ont participé {k:de plus en plus} aux ateliers."
+      ],
+      "drills": [
+        { "s": "Les loyers sont de plus en plus chers dans cette ville." },
+        { "s": "Dans ce quartier historique, il y a de plus en plus de touristes étrangers chaque été." },
+        { "s": "Depuis la fermeture de la ligne ferroviaire, ce village compte de moins en moins des commerces de proximité." },
+        { "s": "Cette année, nos élèves ont participé de plus en plus aux ateliers de théâtre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de plus en plus 的语法位置与名词前加 de", "status": "unchecked" }
+      ],
+      "from": ["F-N01", "O-N01", "O-N02"]
+    },
+    {
+      "id": "cn-gradual-bon-bien-pire",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "cn-de-plus-en-plus",
+      "claim": "bon 与 bien 的渐变分开：副词 bien 用 de mieux en mieux，形容词 bon 描写具体品质用 de plus en plus bon / toujours meilleur；mauvais / mal 用 de pire en pire / de plus en plus mal。",
+      "cue": "bon 与 bien 分开：副词 bien / aller bien",
+      "examples": [
+        "Elle parle français {k:de mieux en mieux}.",
+        "Depuis le changement de chef, les plats de la cantine sont {k:de plus en plus} bons.",
+        "Avec l'expérience, ce jeune boulanger prépare un pain {k:toujours} {a:meilleur}.",
+        "Sans travaux, la circulation sur ce boulevard va {k:de pire en pire}."
+      ],
+      "drills": [
+        { "s": "Depuis qu'elle suit ces séances de kinésithérapie, elle marche de mieux en mieux." },
+        { "s": "Depuis le changement de chef, les plats de cette cantine sont de plus en plus bons." },
+        { "s": "D'une saison à l'autre, ce jeune pâtissier réussit des tartes toujours meilleures." },
+        { "s": "Sans travaux rapides, la circulation sur ce boulevard va de pire en pire." },
+        { "s": "À cause du bruit incessant, les riverains dorment de plus en plus mal." },
+        { "s": "Après six mois de pratique quotidienne, il parle français de plus en plus bien." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : De mieux en mieux", "topic": "de mieux en mieux、de plus en plus bon 与 de pire en pire", "status": "unchecked" }
+      ],
+      "from": ["A-N01", "O-N03"]
+    },
+    {
+      "id": "cn-plus-plus-directions-et",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-plus-plus",
+      "claim": "成比例句式支持同向、反向与 mieux 等变体，两分句保持正常语序；第二分句前直接逗号衔接更简洁，加连词 et 同样合法。",
+      "cue": "表示两件事同向或反向成比例变化用 Plus / Moins + 分句",
+      "examples": [
+        "{k:Plus} je le connais, {k:plus} je l'apprécie.",
+        "{k:Moins} on dort, {k:plus} on est fatigué.",
+        "{k:Plus} les trains sont fréquents, {k:et plus} les habitants laissent leur voiture.",
+        "{k:Mieux} une équipe prépare son dossier, {k:plus} vite elle avance."
+      ],
+      "drills": [
+        { "s": "Plus l'hiver approche, moins les journées sont longues." },
+        { "s": "Moins on consomme d'énergie fossile, moins on émet de gaz à effet de serre." },
+        { "s": "Mieux une équipe prépare son dossier, plus vite elle obtient l'accord." },
+        { "s": "Plus les trains sont fréquents, et plus les habitants laissent leur voiture au garage." },
+        { "s": "On avance dans l'enquête. On découvre de nouvelles pistes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "成比例句式 Plus …, (et) plus …", "status": "unchecked" }
+      ],
+      "from": ["F-N02", "F-N03", "A-N02", "O-N06"]
+    },
+    {
+      "id": "cn-plus-plus-noun-de-shift",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-plus-plus",
+      "claim": "成比例句式比较名词数量时，plus / moins 留句首，介词 de 与无冠词名词留在动词之后（Plus il lit de romans，区别于 plus 修饰动词的 lit des romans）。",
+      "cue": "比较名词数量时，plus / moins 留句首，de + 裸名词移至动词后",
+      "examples": [
+        "{k:Plus} un étudiant lit {p:de} romans, {k:plus} son vocabulaire s'enrichit."
+      ],
+      "drills": [
+        { "s": "Plus un étudiant lit de romans, plus son vocabulaire s'enrichit." },
+        { "s": "Moins on ajoute de sucre dans ce dessert, plus on sent le goût du fruit." },
+        { "s": "Il travaille beaucoup, et en même temps il gagne beaucoup d'argent : les deux augmentent ensemble." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "成比例句中名词补语 de 的位置", "status": "unchecked" }
+      ],
+      "from": ["O-N05"]
+    },
+    {
+      "id": "cn-plus-plus-no-le-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cn-plus-plus",
+      "claim": "成比例句式两个分句前都不能受英语影响加定冠词 le（*Le plus je lis…、Le plus je lis, le plus j'apprends.）。",
+      "cue": "前面不加定冠词 le（不说 *Le plus je lis…）",
+      "wrong": [
+        "Le plus je lis…",
+        "Le plus je lis, le plus j'apprends."
+      ],
+      "examples": [
+        "{k:Plus} je le connais, {k:plus} je l'apprécie."
+      ],
+      "drills": [
+        { "s": "Plus je le connais, plus je l'apprécie." },
+        { "s": "Le plus elle travaille le violoncelle, plus son jeu gagne en finesse." },
+        { "s": "Le plus je travaille, plus je progresse." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "Plus …, plus … 句首不加 le", "status": "unchecked" }
+      ],
+      "from": ["O-N04"]
+    },
+    {
+      "id": "cn-gap-open-set",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-gap-modifiers",
+      "claim": "修饰 plus / moins / mieux 等比较级的程度副词是开放集合（如 bien、beaucoup、nettement、largement、un peu 等，涵盖大幅与小幅差距副词），均不用 très；与 comparatif、adverbes、mots-confondus 四方互链。",
+      "cue": "说明比较级差距大小的修饰副词是开放集合",
+      "examples": [
+        "Ce modèle est {k:bien} {a:meilleur} que le précédent.",
+        "Ce train est {k:nettement} plus rapide {k:que} le bus.",
+        "Cette méthode s'avère {k:largement} plus efficace {k:que} l'ancienne.",
+        "Léo s'exprime {k:beaucoup} {a:mieux} devant un public.",
+        "Il fait {k:encore} plus frais ce matin.",
+        "La salle du haut est {k:un peu} moins bruyante que celle du rez-de-chaussée."
+      ],
+      "drills": [
+        { "s": "Le réseau ferroviaire de cette région est nettement moins développé que celui de la capitale." },
+        { "s": "Cette nouvelle méthode s'avère largement plus efficace que l'ancienne procédure." },
+        { "s": "Depuis qu'il suit ce cours, Léo s'exprime beaucoup mieux devant un public." },
+        { "s": "Le second candidat s'exprime bien mieux à l'oral que son adversaire." },
+        { "s": "Malgré un léger retard, ce train reste un peu plus rapide que le car régional." },
+        { "s": "Ce film est nettement moins bon que le premier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级前的程度副词开放集合", "status": "unchecked" }
+      ],
+      "from": ["F-N05", "A-N05", "O-N09"],
+      "cross": {
+        "topic": "comparatif-gap-modifiers",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-gap-modifiers" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-degree-intensifiers" },
+          { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+          { "point": "mots-confondus", "rule": "mc-tres-beaucoup" }
+        ]
+      }
+    },
+    {
+      "id": "cn-gap-meilleur-pref",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "cn-gap-modifiers",
+      "claim": "meilleur 前用 bien 更自然、更常见，beaucoup meilleur 在现代法语中也常见且可接受，不作错项；mieux 前两者皆常用。",
+      "cue": "meilleur 前用 bien 更自然、更常见",
+      "examples": [
+        "Ce modèle est {k:bien} {a:meilleur} que le précédent.",
+        "Léo s'exprime {k:beaucoup} {a:mieux} devant un public."
+      ],
+      "drills": [
+        { "s": "Ce modèle est bien meilleur que le précédent." },
+        { "s": "Selon plusieurs critiques, ce second album est beaucoup meilleur que le premier." },
+        { "s": "Le second candidat s'exprime bien mieux à l'oral que son adversaire." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Beaucoup meilleur", "topic": "bien meilleur 与 beaucoup meilleur", "status": "unchecked" }
+      ],
+      "from": ["O-N08", "O-N09"]
+    },
+    {
+      "id": "cn-gap-de-loin-beaucoup",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-gap-modifiers",
+      "claim": "加强比较级或最高级差距时，也常用固定短语 de loin 与 de beaucoup（表「远远、远胜」）。",
+      "cue": "加强比较级或最高级也常用 de loin、de beaucoup",
+      "examples": [
+        "Cette proposition est {k:de loin} la plus réaliste.",
+        "Ce second devis est {k:de beaucoup} plus avantageux que le premier."
+      ],
+      "drills": [
+        { "s": "Parmi les projets présentés, cette proposition est de loin la plus réaliste." },
+        { "s": "Des deux offres, la seconde est de beaucoup plus avantageuse que la première." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de loin 与 de beaucoup 加强比较与最高级", "status": "unchecked" }
+      ],
+      "from": ["O-N10"]
+    },
+    {
+      "id": "cn-comme-si-simultaneous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-comme-si",
+      "claim": "comme si 表达仿佛与主句同时如此的假设比拟时，用未完成过去时；与 imparfait 互链。",
+      "cue": "表示仿佛与主句同时如此，用未完成过去时",
+      "examples": [
+        "Il parle {k:comme s'}il {v:savait} tout."
+      ],
+      "drills": [
+        { "s": "Il parle comme s'il savait tout." },
+        { "s": "Certains responsables réagissent comme si cette mesure pouvait tout régler du jour au lendemain." },
+        { "s": "Il nous a salués froidement, comme s'il ne nous connaissait pas." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme si + 未完成过去时", "status": "unchecked" }
+      ],
+      "from": ["F-N07", "A-N08", "O-N12"],
+      "cross": {
+        "topic": "comme-si-imparfait",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-comme-si" },
+        "peers": [
+          { "point": "imparfait", "rule": "comme-si" }
+        ]
+      }
+    },
+    {
+      "id": "cn-comme-si-anterior",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-comme-si",
+      "claim": "comme si 表达仿佛先于主句已经发生的假设比拟时，用愈过去时；与 imparfait、plus-que-parfait 三方互链。",
+      "cue": "表示仿佛先于主句已经发生，用愈过去时",
+      "examples": [
+        "Il m'a regardé {k:comme si} j'{v:avais commis} un crime."
+      ],
+      "drills": [
+        { "s": "Tu te comportes comme si rien ne s'était passé hier soir." },
+        { "s": "Hier encore, elle décrivait ce village comme si elle y avait passé toute son enfance." },
+        { "s": "Il commente ce rapport. On dirait qu'il l'a écrit." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme si + 愈过去时", "status": "unchecked" }
+      ],
+      "from": ["F-N07", "A-N08", "O-N13"],
+      "cross": {
+        "topic": "comme-si-anterior",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-comme-si" },
+        "peers": [
+          { "point": "imparfait", "rule": "comme-si" },
+          { "point": "plus-que-parfait", "rule": "pqp-comme-si" }
+        ]
+      }
+    },
+    {
+      "id": "cn-comme-si-no-cond-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cn-comme-si",
+      "claim": "现代法语中 comme si 后不接现在时或条件式（*comme s'il est、*comme s'il serait、Il agit comme s'il est le patron.），与 cond-passe 互链。",
+      "cue": "现代法语中 comme si 后不接现在时，也不接条件式",
+      "wrong": [
+        "comme s'il est",
+        "comme s'il serait",
+        "Il agit comme s'il est le patron."
+      ],
+      "examples": [
+        "Tu dépenses cet argent {k:comme si} tu {v:gagnais} au loto chaque semaine."
+      ],
+      "drills": [
+        { "s": "Tu dépenses cet argent comme si tu gagnerais au loto chaque semaine." },
+        { "s": "Ce matin, il a répondu comme s'il aurait oublié notre accord d'hier." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Comme si", "topic": "comme si 不接现在时与条件式", "status": "unchecked" }
+      ],
+      "from": ["F-N07", "O-N14"],
+      "cross": {
+        "topic": "comme-si-no-conditionnel",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-comme-si" },
+        "peers": [
+          { "point": "cond-passe", "rule": "cp-concessive-comme-si" }
+        ]
+      }
+    },
+    {
+      "id": "cn-comme-si-literary-eut",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cn-comme-si",
+      "claim": "文学书面语中 comme si 后偶见虚拟式愈过去时（eût / fût + 过去分词）替代愈过去时表示先于主句，读到能认。",
+      "cue": "文学书面语偶见虚拟式愈过去时（eût / fût + 过去分词",
+      "examples": [
+        "Dans ce récit, il avançait {k:comme s'}il {v:eût} déjà tout prévu.",
+        "Il évoquait ce village {k:comme s'}il y {v:fût} né."
+      ],
+      "drills": [
+        { "s": "Dans un récit classique, « Il parlait comme s'il eût tout prévu » marque l'antériorité en style soutenu." },
+        { "s": "Dans ce roman du XIXe siècle, le voyageur s'avançait comme s'il fût revenu d'un long exil." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme si + 文学虚拟式愈过去时", "status": "unchecked" }
+      ],
+      "from": ["A-N08", "O-N15"]
+    },
+    {
+      "id": "cn-multiples-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-multiples",
+      "claim": "倍数比较用「数词 + fois plus / moins … que」，修饰名词须加裸 de（不加 des），并与绝对差值区分；倍数总体系主讲见 proportion。",
+      "cue": "表达倍数比较用「数词 + fois plus / fois moins",
+      "examples": [
+        "Il gagne {k:deux fois plus} {k:que} son frère.",
+        "Cette batterie dure {k:deux fois plus} longtemps {k:que} l'ancienne.",
+        "Ce logement est {k:trois fois moins} énergivore {k:que} l'ancien.",
+        "Cet entrepôt accueille {k:deux fois plus de} marchandises {k:que} l'ancien."
+      ],
+      "drills": [
+        { "s": "Il gagne deux fois plus que son frère." },
+        { "s": "Cette nouvelle batterie dure deux fois plus longtemps que l'ancienne." },
+        { "s": "Cette imprimante consomme trois fois plus papier que l'ancien modèle." },
+        { "s": "Ce nouvel entrepôt peut accueillir deux fois plus de marchandises que l'ancien." },
+        { "s": "Grâce à l'isolation, ce logement est trois fois moins énergivore que l'ancien." },
+        { "s": "Ce vélo électrique à mille euros est deux fois plus cher que le vélo classique à cinq cents euros." },
+        { "s": "Cette usine produit deux fois plus des panneaux solaires que son concurrent." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倍数比较 fois plus / moins (de) … que", "status": "unchecked" }
+      ],
+      "from": ["F-N06", "A-N04", "O-N11"],
+      "cross": {
+        "topic": "comparatif-multiples",
+        "owner": { "point": "proportion", "rule": "prop-multiples" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-multiples" }
+        ]
+      }
+    },
+    {
+      "id": "cn-dautant-plus-adj-noun-mieux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-dautant-plus",
+      "claim": "d'autant plus / moins（以及 d'autant mieux）+ 形/副/动词（接名词加裸 de）+ que + 直陈式原因从句，表达因故程度更甚，不漏 d' 且不换 parce que。",
+      "cue": "表示程度因后文原因而显得格外突出，由 que 引出直陈式原因从句",
+      "examples": [
+        "Je suis {k:d'autant plus} déçu {k:que} j'avais beaucoup travaillé.",
+        "Ce résultat est {k:d'autant moins} surprenant {k:que} les sondages l'avaient annoncé.",
+        "Ce bénévole a {k:d'autant plus de} mérite {k:que} son emploi du temps reste chargé.",
+        "Elle connaît {k:d'autant mieux} ce dossier {k:que} c'est elle qui l'a rédigé."
+      ],
+      "drills": [
+        { "s": "Je suis d'autant plus déçu que j'avais beaucoup travaillé." },
+        { "s": "Cette panne est d'autant plus gênante que la conférence commence dans dix minutes." },
+        { "s": "Ce résultat est d'autant moins surprenant que les sondages l'avaient annoncé." },
+        { "s": "Ce bénévole a d'autant plus de mérite qu'il travaille aussi à temps plein." },
+        { "s": "Elle comprend ce secteur d'autant mieux qu'elle y a travaillé pendant dix ans." },
+        { "s": "Cette victoire a autant plus valeur que l'équipe jouait sans son capitaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'autant plus / moins (de) … que", "status": "unchecked" }
+      ],
+      "from": ["F-N08", "A-N11", "O-N16", "O-N17"]
+    },
+    {
+      "id": "cn-dautant-que-clause",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cn-dautant-plus",
+      "claim": "不带 plus / moins 的 d'autant que（「尤其因为、更何况」）直接引出直陈式补充原因从句。",
+      "cue": "另有不带 plus / moins 的 d'autant que",
+      "examples": [
+        "Réservons dès aujourd'hui, {k:d'autant que} les tarifs augmentent lundi."
+      ],
+      "drills": [
+        { "s": "Nous devons réserver dès aujourd'hui, d'autant que les tarifs augmentent lundi." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : D'autant que", "topic": "d'autant que 的独立原因用法", "status": "unchecked" }
+      ],
+      "from": ["F-N08", "A-N11", "O-N18"]
+    },
+    {
+      "id": "cn-same-different-preps-nuance",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cn-same-different",
+      "claim": "区分完全相同（le même … que、identique à）与相似（semblable / ressembler à 等），以及不同（différent de）与毫不相干（n'avoir rien à voir avec）。",
+      "cue": "和 identique à 强调完全相同",
+      "examples": [
+        "Son avis est {k:différent} {p:du} mien, mais {k:semblable} {p:au} tien.",
+        "Ces deux tableaux sont {k:semblables}, non {k:identiques}.",
+        "Cela {k:n'a rien à voir avec} ce que tu racontes."
+      ],
+      "drills": [
+        { "s": "Mon opinion est très différente de la tienne." },
+        { "s": "Les symptômes de cette allergie sont très semblables à ceux d'un rhume ordinaire." },
+        { "s": "Ces deux tableaux se ressemblent par les couleurs, mais leurs formats diffèrent : ils sont semblables, non identiques." },
+        { "s": "Ta valise est identique à la mienne." },
+        { "s": "Cette rumeur n'a rien à voir avec la réalité des chiffres." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "异同形容词与介词搭配", "status": "unchecked" }
+      ],
+      "from": ["F-N09", "A-N12", "O-N19"]
+    },
+    {
+      "id": "cn-same-pareil-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cn-same-different",
+      "claim": "pareil 既可表相似也可表相同，书面语推荐配介词 à（pareil à），日常口语中亦常见 pareil que，须区分语体且读到能认。",
+      "cue": "书面推荐 pareil à（日常口语也常听见 pareil que",
+      "examples": [
+        "Dans un rapport, cette clause reste {k:pareille} {p:à} la précédente."
+      ],
+      "drills": [
+        { "s": "Dans un rapport officiel, cette clause est pareille à celle du contrat précédent." },
+        { "s": "Ses réactions sont pareilles à celles de sa sœur aînée." },
+        { "s": "À l'oral familier, « Ce manteau est pareil que le tien » s'entend souvent, alors que l'écrit privilégie « pareil à »." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Pareil à ou pareil que", "topic": "pareil à 与口语 pareil que", "status": "unchecked" }
+      ],
+      "from": ["F-N09", "O-N20"]
+    },
+    {
+      "id": "cn-same-meme-comme-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cn-same-different",
+      "claim": "le / la / les même(s) 固定用 que 引出比较对象，不能按中文直译写成 *le même … comme（J'ai le même téléphone comme toi.）。",
+      "cue": "不说 *le même … comme",
+      "wrong": [
+        "le même … comme",
+        "J'ai le même téléphone comme toi."
+      ],
+      "examples": [
+        "Elle a {k:la même} voiture {k:que} moi."
+      ],
+      "drills": [
+        { "s": "Elle a la même voiture que moi." },
+        { "s": "Mon collègue a eu exactement la même réaction comme la directrice." },
+        { "s": "J'ai le même avis comme toi sur cette question." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "le même … que 搭配", "status": "unchecked" }
+      ],
+      "from": ["F-N09", "O-N19"]
+    },
+    {
+      "id": "cn-plus-de-num-boundary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-plus-de-num",
+      "claim": "数字前表「超过 / 不到」用 plus de / moins de + 数字，接两方比较对象用 plus que / moins que；主讲见 comparatif，与 proportion 三方互链。",
+      "cue": "表示数量超过或不足某个具体数字用 plus de / moins de + 数字",
+      "examples": [
+        "Cette commune investit {k:plus de} deux millions d'euros par an.",
+        "Cette voiture hybride consomme {k:moins que} l'ancienne berline.",
+        "L'équipe consacre {k:moins de} quarante-huit heures à ce dossier."
+      ],
+      "drills": [
+        { "s": "Il y avait plus de cent personnes à la réunion." },
+        { "s": "Cette voiture hybride consomme moins que l'ancienne berline sur autoroute." },
+        { "s": "Pour boucler ce dossier, l'équipe a consacré moins de quarante-huit heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数字界线 plus de 与比较对象 plus que", "status": "unchecked" }
+      ],
+      "from": ["A-N04"],
+      "cross": {
+        "topic": "plus-de-number",
+        "owner": { "point": "comparatif", "rule": "comp-plus-de-num" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-plus-de-num" },
+          { "point": "proportion", "rule": "prop-approx-words" }
+        ]
+      }
+    },
+    {
+      "id": "cn-plus-de-num-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cn-plus-de-num",
+      "claim": "数字前表示「超过」不能写成 plus que（Plus que cent personnes ont assisté au concert.）。",
+      "cue": "「超过 + 具体数字」用 plus de",
+      "wrong": ["Plus que cent personnes ont assisté au concert."],
+      "examples": [
+        "Cette commune investit {k:plus de} deux millions d'euros par an."
+      ],
+      "drills": [
+        { "s": "Les travaux de rénovation du musée ont coûté plus que quatre millions d'euros." },
+        { "s": "Il y avait plus de trois cents personnes au concert." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Plus de et plus que", "topic": "数字前不用 plus que", "status": "unchecked" }
+      ],
+      "from": ["A-N04"]
+    },
+    {
+      "id": "cn-comme-tel-que-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-comme-tel-que",
+      "claim": "comme 接名词或从句表「正如 / 像」；tel(le)(s) que 既表「正如原本那样」又用于举例，其中的 tel 与先行词性数配合。",
+      "cue": "其中 tel 随先行词性数配合",
+      "examples": [
+        "Tout s'est passé {k:comme} je {c:l'}avais prévu.",
+        "Je l'ai retrouvée {a:telle} {k:que} je l'avais quittée.",
+        "Des métropoles {a:telles} {k:que} Lyon et Lille développent le tramway."
+      ],
+      "drills": [
+        { "s": "Je l'ai retrouvée telle que je l'avais quittée." },
+        { "s": "Tout s'est passé comme je l'avais prévu." },
+        { "s": "Des métropoles telles que Lyon, Marseille et Lille investissent massivement dans le tramway." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme 与 tel que 的配合", "status": "unchecked" }
+      ],
+      "from": ["F-N10", "A-N13", "O-N21"]
+    },
+    {
+      "id": "cn-tel-que-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cn-comme-tel-que",
+      "claim": "正式书面举例推荐用 tel(le)(s) que，中性及日常举例亦常用 comme。",
+      "cue": "正式书面举例推荐用 tel(le)(s) que",
+      "examples": [
+        "Des métropoles {a:telles} {k:que} Lyon et Lille développent le tramway.",
+        "Dans cette région, on cultive des fruits {k:comme} la pêche et l'abricot."
+      ],
+      "drills": [
+        { "s": "Dans cet essai économique, l'auteur cite des capitales telles que Vienne et Prague." },
+        { "s": "Dans « On cultive des fruits comme la pêche », « comme » introduit un exemple en registre courant, alors que « tels que » relève plutôt du style soutenu." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "举例连词 tel que 与 comme 的语体差异", "status": "unchecked" }
+      ],
+      "from": ["O-N23"]
+    },
+    {
+      "id": "cn-tel-quel-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-comme-tel-que",
+      "claim": "表示「保持原样、原封不动」用 tel(le)(s) quel(le)(s)，后不接 que，且 tel 与 quel 两词均随所指名词性数配合。",
+      "cue": "表示「保持原样、原封不动」用 tel(le)(s) quel(le)(s)",
+      "examples": [
+        "Les archives ont été conservées {a:telles quelles}, sans retouche.",
+        "Le manuscrit d'origine paraît {a:tel quel} chez cet éditeur."
+      ],
+      "drills": [
+        { "s": "Les archives anciennes ont été conservées telles quelles, sans aucune retouche." },
+        { "s": "Le manuscrit d'origine sera publié tel quel par l'éditeur." },
+        { "s": "Nous avons laissé la vieille maison telle quelle après l'achat." },
+        { "s": "Les contrats signés en janvier restent valables tel quel jusqu'en décembre." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Tel quel", "topic": "tel quel 两词均须配合", "status": "unchecked" }
+      ],
+      "from": ["F-N10", "A-N13", "O-N22"]
+    },
+    {
+      "id": "cn-compare-par-rapport-autrement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-compare-choice",
+      "claim": "表「与……相比」用 par rapport à 或 en comparaison de（亦见 en comparaison avec）；表「以不同方式」用 autrement que。",
+      "cue": "表「与……相比」用 par rapport à",
+      "examples": [
+        "Les ventes progressent {p:par rapport à} l'an dernier.",
+        "{p:En comparaison de} l'année précédente, les exportations augmentent.",
+        "{p:En comparaison avec} le trimestre dernier, les délais diminuent.",
+        "Les événements se déroulent tout {k:autrement que} prévu."
+      ],
+      "drills": [
+        { "s": "Les statistiques de cette année sont nettement en hausse par rapport à celles de l'an dernier." },
+        { "s": "Le niveau de la rivière a baissé de deux mètres par rapport de l'an dernier." },
+        { "s": "En comparaison de l'année précédente, les exportations ont progressé de 8 %." },
+        { "s": "En comparaison avec la région voisine, notre département investit davantage dans le rail." },
+        { "s": "Les événements se sont déroulés tout autrement que nous ne l'avions imaginé." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : En comparaison de", "topic": "par rapport à、en comparaison de 与 autrement que", "status": "unchecked" }
+      ],
+      "from": ["F-N12", "O-N25"]
+    },
+    {
+      "id": "cn-choice-plutot-parallel",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-compare-choice",
+      "claim": "取舍结构 plutôt que 前后保持词类平行，比较两个名词时直接用 plutôt que（不加 de）。",
+      "cue": "取舍结构前后保持词类平行：接名词或介词短语用 plutôt que",
+      "examples": [
+        "Nous prenons le train {k:plutôt que} l'avion pour ce trajet."
+      ],
+      "drills": [
+        { "s": "Pour ce déplacement professionnel, nous prendrons le train plutôt que l'avion." },
+        { "s": "Cet atelier privilégie le dialogue plutôt que la confrontation." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "plutôt que 的平行结构", "status": "unchecked" }
+      ],
+      "from": ["F-N11", "A-N14", "O-N24"]
+    },
+    {
+      "id": "cn-choice-plutot-que-de-inf",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "cn-compare-choice",
+      "claim": "后接不定式表取舍时，推荐用 plutôt que de + 不定式，省去 de 写 plutôt que + 不定式同样成立，均予接受。",
+      "cue": "接不定式推荐用 plutôt que de",
+      "examples": [
+        "Lis ce roman {k:plutôt que de} regarder la télévision.",
+        "Pour éviter les bouchons, elle préfère marcher {k:plutôt que} prendre le bus."
+      ],
+      "drills": [
+        { "s": "Par ce temps orageux, il vaut mieux reporter la sortie plutôt que de risquer un accident." },
+        { "s": "Pour gagner du temps, elle préfère marcher plutôt que prendre un bus bloqué dans les bouchons." },
+        { "s": "Nous restons à la maison. Nous ne sortons pas sous la pluie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "plutôt que (de) + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-N11", "O-N24"]
+    },
+    {
+      "id": "cn-tout-aussi-autant-split",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-tout-aussi-autant",
+      "claim": "强调对等与普通对等同样按词类分工：形/副用 tout aussi（tout 在元音前不变），动词用 (tout) autant，裸名词用 (tout) autant de。",
+      "cue": "形容词或副词前用 tout aussi（tout 在元音 aussi 前不变形）",
+      "examples": [
+        "Cette approche est {k:tout aussi} efficace {k:que} la méthode classique.",
+        "Ce nouveau moteur répond {k:tout aussi} rapidement {k:que} le précédent.",
+        "Les petits commerces souffrent {k:tout autant} de cette hausse {k:que} les grands.",
+        "Ce dossier demande {k:tout autant de} rigueur {k:que} le précédent.",
+        "Ce train régional offre {k:autant de} confort {k:que} la ligne rapide."
+      ],
+      "drills": [
+        { "s": "Cette approche est tout aussi efficace que la méthode traditionnelle." },
+        { "s": "Les petits commerçants souffrent tout aussi de cette inflation que les grandes enseignes." },
+        { "s": "Cette réforme suscite tout autant de débats que le projet précédent." },
+        { "s": "Le train régional offre autant de confort que la ligne à grande vitesse." },
+        { "s": "Ce second témoignage compte tout autant que le premier pour les juges." },
+        { "s": "Cette clause annexe est tout autant contraignante que l'article principal." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout aussi 与 (tout) autant (de) 的分工", "status": "unchecked" }
+      ],
+      "from": ["F-N13", "O-N26"]
+    },
+    {
+      "id": "cn-avoir-lair-adj-agree",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "cn-appear-on-dirait",
+      "claim": "avoir l'air 直接接形容词（不加 de 或 comme），现代法语更自然随主语配合，传统与阳性 air 配合的写法读到能认；配合细则主讲见 adj-agree。",
+      "cue": "现代法语更自然让形容词直接随主语配合",
+      "examples": [
+        "Malgré son calme, l'entraîneur {v:a l'air} soucieux.",
+        "Après la répétition, ces musiciennes {v:ont l'air} épuisées.",
+        "Dans un texte classique, cette dame {v:a l'air} {a:sérieux}."
+      ],
+      "drills": [
+        { "s": "Malgré son calme apparent, l'entraîneur a l'air soucieux." },
+        { "s": "Après cette longue répétition, les deux musiciennes ont l'air épuisées." },
+        { "s": "Dans un récit classique, cette comédienne a l'air sérieux avant d'entrer en scène." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Avoir l'air", "topic": "avoir l'air + 形容词的两种配合分析", "status": "unchecked" }
+      ],
+      "from": ["F-N14", "A-N10", "O-N27"],
+      "cross": {
+        "topic": "avoir-lair-agreement",
+        "owner": { "point": "adj-agree", "rule": "adj-agree-edge-cases" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-appear-on-dirait" }
+        ]
+      }
+    },
+    {
+      "id": "cn-avoir-lair-de-noun-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-appear-on-dirait",
+      "claim": "avoir l'air 后接名词或不定式时须加介词 de（avoir l'air d'un explorateur / avoir l'air de préparer）。",
+      "cue": "后接名词或不定式须加 de",
+      "examples": [
+        "À son sourire, elle {v:a l'air} {p:de} préparer une bonne nouvelle.",
+        "Avec ce manteau, cet enfant {v:a l'air} {p:d'}un explorateur."
+      ],
+      "drills": [
+        { "s": "À son sourire, elle a l'air de préparer une bonne nouvelle." },
+        { "s": "Avec ce grand manteau, ce garçon a l'air d'un explorateur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir l'air de + 名词 / 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-N14", "O-N28"]
+    },
+    {
+      "id": "cn-on-dirait-evidence",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-appear-on-dirait",
+      "claim": "凭眼前感官迹象作直觉推测用 on dirait + 名词或 on dirait que + 直陈式；与 conditionnel 互链。",
+      "cue": "凭眼前感官迹象作直觉推测用 on dirait",
+      "examples": [
+        "Regarde ces gros nuages gris : {k:on dirait qu'}il {v:va} pleuvoir.",
+        "Écoute ce grincement sous nos pas : {k:on dirait} un vieux plancher."
+      ],
+      "drills": [
+        { "s": "Regarde ces nuages noirs : on dirait que l'orage va éclater." },
+        { "s": "Écoute ce grincement dans le couloir : on dirait un vieux plancher en bois." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "on dirait (que) 的推测用法", "status": "unchecked" }
+      ],
+      "from": ["F-N14", "A-N09", "O-N29"],
+      "cross": {
+        "topic": "on-dirait",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-appear-on-dirait" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-on-dirait" }
+        ]
+      }
+    },
+    {
+      "id": "cn-ne-expletif-le-optional",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cn-ne-expletif-le",
+      "claim": "肯定不等比较从句（直陈式）中的赘词 ne 与不变中性代词 le 各自独立可选；与虚拟式触发的赘词 ne 语式不同，与 subj-indicatif 各自说明边界并互链。",
+      "cue": "书面语常带无否定意义的赘词 ne 与不变中性代词 le",
+      "examples": [
+        "Le film est plus long {k:que} je {k:ne} {c:le} pensais.",
+        "Ce trajet est plus court {k:que} je {c:le} pensais.",
+        "Le débat s'est révélé moins tendu {k:que} certains {k:ne} craignaient."
+      ],
+      "drills": [
+        { "s": "Le film est plus long que je ne le pensais." },
+        { "s": "La négociation s'est révélée plus complexe que nous ne le craignions." },
+        { "s": "Dans la langue courante, « Ce trajet est plus court que je le pensais » omet le « ne » sans changer le sens." },
+        { "s": "Le débat s'est révélé moins tendu que certains ne craignaient." },
+        { "s": "L'entretien a été plus détendu que je pensais." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不等比较从句中的赘词 ne 与中性 le", "status": "unchecked" }
+      ],
+      "from": ["F-N15", "A-N06", "O-N30", "O-N31"],
+      "cross": {
+        "topic": "ne-expletif-comparatif",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" }
+        ]
+      }
+    },
+    {
+      "id": "cn-ne-expletif-equality-and-neg-main",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "cn-ne-expletif-le",
+      "claim": "同级比较（aussi … que）后不加赘词 ne；否定主句后通常省去 ne（但并非一概排除），中性代词 l' 保持不变。",
+      "cue": "同级比较（aussi … que）后不加 ne；否定主句后通常不加 ne",
+      "examples": [
+        "Cet exercice est aussi difficile {k:que} je {c:l'}avais imaginé.",
+        "Elle n'est pas plus riche {k:que} son frère {c:l'}est."
+      ],
+      "drills": [
+        { "s": "Ce deuxième exercice est aussi difficile que je l'avais imaginé." },
+        { "s": "Elle n'est pas plus riche que son frère l'est, contrairement à ce que disent les rumeurs." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Ne explétif", "topic": "同级比较与否定主句后的赘词 ne 限制", "status": "unchecked" }
+      ],
+      "from": ["A-N07", "O-N32"]
+    },
+    {
+      "id": "cn-ne-expletif-pas-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cn-ne-expletif-le",
+      "claim": "不等比较从句里的赘词 ne 不表否定，补加 pas 会反转成真否定（Les démarches ont été plus longues que je ne le prévoyais pas.）。",
+      "cue": "加上 pas 则变为真否定、意义反转",
+      "wrong": ["Les démarches ont été plus longues que je ne le prévoyais pas."],
+      "examples": [
+        "Le film est plus long {k:que} je {k:ne} {c:le} pensais."
+      ],
+      "drills": [
+        { "s": "Les démarches administratives ont été plus longues que je ne le prévoyais pas." },
+        { "s": "La situation est plus grave qu'on ne le pense." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "区分赘词 ne 与真否定 ne … pas", "status": "unchecked" }
+      ],
+      "from": ["F-N15", "A-N07"]
+    },
+    {
+      "id": "cn-idioms-fixed-collocations",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "cn-idioms-similes",
+      "claim": "表达法语常见形象比喻时更自然地整块使用约定俗成的固定意象搭配（une faim de loup、têtu comme une mule、rouge comme une tomate、clair comme de l'eau de roche）。",
+      "cue": "表达这类形象色彩时更自然地整块使用惯用意象名词",
+      "examples": [
+        "Impossible de le convaincre : il est {k:têtu comme une mule}.",
+        "Après cette longue marche, j'ai {k:une faim de loup}.",
+        "Votre explication est {k:claire comme de l'eau de roche}.",
+        "Devant tout le public, il est devenu {k:rouge comme une tomate}."
+      ],
+      "drills": [
+        { "s": "Après cette longue marche en montagne, j'ai une faim de loup." },
+        { "s": "Impossible de le convaincre de changer d'avis : il est têtu comme une mule." },
+        { "s": "En se rendant compte de son erreur devant tout le jury, il est devenu rouge comme une tomate." },
+        { "s": "Votre explication est parfaitement limpide : elle est claire comme de l'eau de roche." }
+      ],
+      "refs": [
+        { "source": "other", "title": "Dictionnaire des expressions et locutions", "topic": "法语高频固定比喻词组", "status": "unchecked" }
+      ],
+      "from": ["F-N17", "O-N34"]
+    },
+    {
+      "id": "cn-idioms-vs-free-simile",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "cn-idioms-similes",
+      "claim": "区分整块固定比喻（如 muet comme une carpe、blanc comme neige 的引申义）与按字面自由组合的比较，读到能认。",
+      "cue": "读到能认其引申义，并与按句意自由组合的字面比较区分",
+      "examples": [
+        "Face aux questions, le témoin reste {k:muet comme une carpe}.",
+        "Ce témoin est {k:blanc comme neige} dans cette affaire."
+      ],
+      "drills": [
+        { "s": "Face aux questions insistantes des journalistes, le ministre est resté muet comme une carpe." },
+        { "s": "Dans « Ce témoin est blanc comme neige », l'expression figée signifie qu'il est tout à fait innocent." }
+      ],
+      "refs": [
+        { "source": "other", "title": "Dictionnaire des expressions et locutions", "topic": "固定比喻引申义与自由搭配区分", "status": "unchecked" }
+      ],
+      "from": ["A-N15", "O-N34"]
+    },
+    {
+      "id": "cn-plus-plus-inversion-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cn-plus-plus-inversion",
+      "claim": "正式议论与文学语体中的成比例倒装（Plus + 表语形容词 + est/sont + 名词主语）仅作读到能认。",
+      "cue": "并使系动词 être 与名词主语倒装，形成凝练的对仗，读到能认即可",
+      "examples": [
+        "{k:Plus} grande {v:est} la difficulté, {k:plus} grand {v:est} le mérite.",
+        "{k:Moins} nombreux {v:sont} les témoins, {k:plus} délicate {v:est} l'enquête.",
+        "{k:Plus} vive {v:est} la concurrence, {k:plus} rapide {v:est} l'innovation."
+      ],
+      "drills": [
+        { "s": "Plus vive est la concurrence, plus rapide est l'innovation dans ce secteur." },
+        { "s": "Plus longues sont les démarches, plus grands sont les retards administratifs." },
+        { "s": "Moins nombreux sont les témoins, plus délicate est l'enquête menée par la police." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "成比例句式表语前置倒装", "status": "unchecked" }
+      ],
+      "from": ["F-N04", "A-N03", "O-N07"]
+    },
+    {
+      "id": "cn-autant-autant-contrast-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "cn-autant-autant",
+      "claim": "平行对比句型 Autant + 分句 1, autant + 分句 2 把相反或并行的两面并置对照，区别于表递进因果的 Plus …, plus …，读到能认。",
+      "cue": "区别于表递进因果的 Plus …, plus …，读到能认即可",
+      "examples": [
+        "{k:Autant} j'aime la mer, {k:autant} je déteste la montagne.",
+        "{k:Autant} le début du roman captive, {k:autant} la fin déçoit.",
+        "{k:Autant} ce logiciel paraît complexe au début, {k:autant} il est pratique au quotidien."
+      ],
+      "drills": [
+        { "s": "Autant le premier acte captive le public, autant le dénouement laisse une impression mitigée." },
+        { "s": "Autant ce logiciel paraît complexe au début, autant il se révèle pratique au quotidien." },
+        { "s": "Autant l'architecture extérieure séduit les visiteurs, autant l'aménagement intérieur déçoit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "平行对照句型 Autant …, autant …", "status": "unchecked" }
+      ],
+      "from": ["F-N16", "A-N03", "O-N33"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-cn-ne-expletif-split",
+      "topic": "比较从句赘词 ne 不并入 ne-expletif-subj",
+      "positions": {
+        "fable": "提名 F-N15（赘词 ne 与中性 le），对照任务书核查是否并入 subj-indicatif 的 ne-expletif-subj，定稿确认因触发条件与从句语式不同而分立互链。",
+        "astra": "提名 A-N06（ne 与 le 各自功能）与 A-N07（真否定与否定主句），指出比较从句接直陈式，与 craindre que / avant que 等虚拟式触发条件和语式均不同，不宜并入同一 topic。",
+        "opus": "提名 O-N30（ne 可省）、O-N31（le 可省）与 O-N32（同级后的 ne），赞成分立 topic 并在两边说明边界。"
+      },
+      "ruling": "新建独立 topic ne-expletif-comparatif，由 comparaison-nuances#cn-ne-expletif-le 主讲并与 subj-indicatif#mood-ne-expletif 互链说明边界。",
+      "reason": "三方一致确认比较从句赘词 ne 接直陈式而 ne-expletif-subj 接虚拟式，分立可防止学习者误在比较从句套用虚拟式。",
+      "items": ["cn-ne-expletif-le-optional", "cn-ne-expletif-pas-err"],
+      "candidates": ["F-N15", "A-N06", "A-N07", "O-N30", "O-N31", "O-N32"]
+    },
+    {
+      "id": "dec-cn-et-plus-and-beaucoup-meilleur",
+      "topic": "成比例句可选 et 与 beaucoup meilleur 均不作错项的共识",
+      "positions": {
+        "fable": "提名 F-N03（分句间可加 et）与 F-N05（差距副词为开放集合），主张修正旧题对 et plus 的误判并把 meilleur 与 mieux 分开讲解。",
+        "astra": "提名 A-N02（相关分句方向与可选 et）与 A-N05（修饰语开放集合），赞成双收带 et 的成比例写法并保持差距副词开放集合。",
+        "opus": "提名 O-N08（meilleur 前的副词）与 O-N09（mieux、plus 前的副词），建议明确 meilleur 前 bien 更常见、beaucoup 亦成立且不作错项。"
+      },
+      "ruling": "在 cn-plus-plus 明确说明逗号后可选加 et，改写题 namylh、1qu84xg 双收，同步重写 gs-70；在 cn-gap-modifiers 写明 bien meilleur 更自然、beaucoup meilleur 亦成立。",
+      "reason": "旧讲义与冲刺题 gs-70 将合法的 et plus 判错，namylh、1qu84xg 漏收带 et 写法，且旧文对 meilleur 前程度副词表述过满；三方一致按 Larousse / Le Bon Usage / OQLF 口径修正。",
+      "items": ["cn-plus-plus-directions-et", "cn-gap-meilleur-pref"],
+      "candidates": ["F-N03", "F-N05", "A-N02", "A-N05", "O-N08", "O-N09"]
+    },
+    {
+      "id": "dec-cn-multiples-split-and-plutot",
+      "topic": "倍数独立成规则 cn-multiples 与 plutôt que (de) + 不定式双收的共识",
+      "positions": {
+        "fable": "提名 F-N06（倍数）与 F-N11（plutôt que (de)），定稿将倍数独立成规则，并在公式、速查表与程度表同步双收 plutôt que (de) + 不定式。",
+        "astra": "提名 A-N04（倍数与绝对差）与 A-N14（取舍结构平行），强调倍数需与绝对差值区分，取舍需保持词类平行。",
+        "opus": "提名 O-N11（倍数接名词）与 O-N24（plutôt que (de)），赞成拆出独立规则 cn-multiples 以便与 proportion#prop-multiples 互链，并放开无 de 写法。"
+      },
+      "ruling": "在核心层末尾拆出独立规则 cn-multiples 并与 proportion#prop-multiples 互链；在 cn-compare-choice、公式与表格同步标明 plutôt que (de) + 不定式均成立。",
+      "reason": "旧讲义把倍数并入 cn-gap-modifiers 且对不定式前只写 plutôt que de；三方达成共识消除一规则多主题与过度单一化的旧口径。",
+      "items": ["cn-multiples-core", "cn-choice-plutot-que-de-inf"],
+      "candidates": ["F-N06", "F-N11", "A-N04", "A-N14", "O-N11", "O-N24"]
+    },
+    {
+      "id": "dec-cn-bon-bien-gradual-split",
+      "topic": "渐变结构中形容词 bon 与副词 bien 分开讲解的共识",
+      "positions": {
+        "fable": "提名 F-N01（渐变的位置），定稿采纳将形容词 bon 与副词 bien 的渐变分开讲解。",
+        "astra": "提名 A-N01（bon 与 bien 的渐变分开），指出 de mieux en mieux 对应副词 bien / aller bien，形容词 bon 需另用 de plus en plus bon / toujours meilleur。",
+        "opus": "提名 O-N03（de mieux en mieux / de pire en pire），赞成按词性区分并补齐练习。"
+      },
+      "ruling": "在 cn-de-plus-en-plus 明确区分副词 bien（de mieux en mieux）与形容词 bon（de plus en plus bon / toujours meilleur），并补充相应练习。",
+      "reason": "旧讲义把形容词 bon 与副词 bien 的渐变统归 de mieux en mieux，表述过满；三方一致同意按词性拆清。",
+      "items": ["cn-gradual-bon-bien-pire"],
+      "candidates": ["F-N01", "A-N01", "O-N03"]
+    },
+    {
+      "id": "dec-cn-plus-de-num-cross-owner",
+      "topic": "cn-plus-de-num 的主讲归属与候选来源说明",
+      "positions": {
+        "fable": "定稿 §5 明确数字界线 plus de 主讲归 comparatif#comp-plus-de-num（对应 comparatif 提名 F-C13、A-C06、O-C04），comparaison-nuances 既有规则 cn-plus-de-num 仅保留为跨点桥接，本点第 8 节无单独提名。",
+        "astra": "提名 A-N04（倍数与绝对差）涵盖数量比较边界，赞同不重复主讲、由 cn-plus-de-num 与 comparatif 及 proportion 三方互链。"
+      },
+      "ruling": "cn-plus-de-num 保留既有规则并通过 topic plus-de-number 指向主讲 comparatif#comp-plus-de-num；因清单校验要求本点 from 非空，两条目挂靠最相近的数量边界候选 A-N04，并在此与 PR 草稿中如实注明实际提名在 comparatif（F-C13 / A-C06 / O-C04）、本点无对应独立提名。",
+      "reason": "避免把无关的 F-N06（倍数）张冠李戴为数字界线来源，同时在不改检查器、不另造候选的前提下如实记录实际来源。",
+      "items": ["cn-plus-de-num-boundary", "cn-plus-de-num-err"],
+      "candidates": ["A-N04"]
+    }
+  ]
+}

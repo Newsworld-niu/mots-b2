@@ -435,7 +435,20 @@
       "examples": ["{c:C'est} {p:à} toi {p:de} décider maintenant."],
       "drills": [{ "s": "J'ai présenté mes arguments ; maintenant, c'est à toi de trancher." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est à qqn de + 不定式", "status": "unchecked" }],
-      "from": ["O-03"]
+      "from": ["O-03"],
+      "cross": {
+        "topic": "cest-a-tonic-de-inf",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-etre-a"
+        },
+        "peers": [
+          {
+            "point": "mise-en-relief",
+            "rule": "mr-prep-fronted"
+          }
+        ]
+      }
     },
     {
       "id": "ce-qui-ce-que-choice",
@@ -644,7 +657,20 @@
       "examples": ["{c:Moi}, {c:je} {v:préfère} partir tôt."],
       "drills": [{ "s": "Moi, je préfère prendre le train de huit heures." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "重读代词左脱位加强主语", "status": "unchecked" }],
-      "from": ["O-04"]
+      "from": ["O-04"],
+      "cross": {
+        "topic": "tonic-left-dislocation",
+        "owner": {
+          "point": "mise-en-relief",
+          "rule": "mr-dislocation"
+        },
+        "peers": [
+          {
+            "point": "toniques",
+            "rule": "ton-emphasis-standalone"
+          }
+        ]
+      }
     },
     {
       "id": "duree-que-present",

@@ -952,7 +952,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "mon / ton / son 用于阴性元音开头名词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "mon / ton / son 用于阴性元音开头名词", "status": "unchecked" }
       ],
-      "from": ["F-43", "A-03"]
+      "from": ["F-43", "A-03"],
+      "cross": {
+        "topic": "mon-amie-hidden-gender",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "poss-adj-vowel-mon"
+        },
+        "peers": [
+          {
+            "point": "art-gender",
+            "rule": "hidden-gender-l"
+          }
+        ]
+      }
     },
     {
       "id": "hidden-gender-l-heure-err",

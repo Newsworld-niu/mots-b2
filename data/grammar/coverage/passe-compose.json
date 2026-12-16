@@ -305,6 +305,10 @@
           {
             "point": "passe-compose",
             "rule": "pc-uses"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-pendant-duree"
           }
         ]
       }

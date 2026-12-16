@@ -1171,8 +1171,20 @@
       "from": ["F-47"],
       "cross": {
         "topic": "pronominal-body-part-article",
-        "owner": { "point": "pronominaux", "rule": "pron-body-def" },
-        "peers": [{ "point": "articles-nuances", "rule": "art-body-and-price" }]
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-body-def"
+        },
+        "peers": [
+          {
+            "point": "articles-nuances",
+            "rule": "art-body-and-price"
+          },
+          {
+            "point": "poss-dem",
+            "rule": "poss-body-def"
+          }
+        ]
       }
     },
     {

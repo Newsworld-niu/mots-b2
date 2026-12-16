@@ -324,7 +324,15 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
       ],
-      "from": ["F-11"]
+      "from": ["F-11"],
+      "cross": {
+        "topic": "plus-de-number",
+        "owner": { "point": "comparatif", "rule": "comp-plus-de-num" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-plus-de-num" },
+          { "point": "proportion", "rule": "prop-approx-words" }
+        ]
+      }
     },
     {
       "id": "prop-approx-collective-nouns",
@@ -381,7 +389,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
       ],
-      "from": ["F-14"]
+      "from": ["F-14"],
+      "cross": {
+        "topic": "quelque-approx-number",
+        "owner": {
+          "point": "proportion",
+          "rule": "prop-approx-words"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-literary-variants"
+          }
+        ]
+      }
     },
     {
       "id": "prop-approx-plus-de-la-moitie",
@@ -1334,7 +1355,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" }
       ],
-      "from": ["F-35"]
+      "from": ["F-35"],
+      "cross": {
+        "topic": "comparatif-multiples",
+        "owner": { "point": "proportion", "rule": "prop-multiples" },
+        "peers": [
+          { "point": "comparaison-nuances", "rule": "cn-multiples" }
+        ]
+      }
     },
     {
       "id": "prop-multiples-double-multiplier-par",

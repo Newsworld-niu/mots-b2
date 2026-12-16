@@ -489,7 +489,12 @@
       "examples": ["J'entends les oiseaux {v:chanter} dès l'aube."],
       "drills": [{ "s": "J'entends chanter les oiseaux dans le parc." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "感官动词与 laisser 的名词施事语序", "status": "unchecked" }],
-      "from": ["F-24"]
+      "from": ["F-24"],
+      "cross": {
+        "topic": "perception-infinitive-syntax",
+        "owner": { "point": "causatif", "rule": "caus-laisser-percep-order" },
+        "peers": [{ "point": "infinitif", "rule": "inf-perception-motion" }]
+      }
     },
     {
       "id": "agent-before-when-object",
