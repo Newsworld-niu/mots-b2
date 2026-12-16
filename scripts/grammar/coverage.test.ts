@@ -4829,7 +4829,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   assert.equal(gradeWritten(dBww, "Même si").result, "wrong");
   assert.ok(dBww.h.includes("规范书面语") && dBww.h.includes("两词") && dBww.h.includes("以 B 开头"));
 
-  // 8b. R2 distractor regressions (all formerly valid distractors removed, incl. 183g5rs Quel que & 1y44ij0 d'abord)
+  // 8b. R2 distractor regressions (all formerly valid distractors removed, incl. 183g5rs Quel que & 6tzbdt d'abord)
   for (const [pt, id, forbidden] of [
     [oc, "opposition-concession:1oa29h6", "Pourtant"],
     [oc, "opposition-concession:nz8jhv", "Quand même"],
@@ -4837,8 +4837,8 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     [oc, "opposition-concession:183g5rs", "Quel que"],
     [oc, "opposition-concession:1qyu9dp", "pourtant"],
     [conn, "connecteurs:hi0g4z", "En fait"],
-    [conn, "connecteurs:1y44ij0", "notamment"],
-    [conn, "connecteurs:1y44ij0", "d'abord"],
+    [conn, "connecteurs:6tzbdt", "notamment"],
+    [conn, "connecteurs:6tzbdt", "d'abord"],
     [conn, "connecteurs:1a9kj0z", "finalement"],
     [conn, "connecteurs:1m8yz6e", "si bien"],
   ] as const) {
@@ -4966,25 +4966,38 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     [
       conn,
       "connecteurs:1qb4ri5",
-      ["à seule fin de faire", "à la seule fin de faire", "aux fins de faire", "à l'effet de faire", "de sorte à faire"],
-      ["pour que nous fassions"],
+      ["pour faire"],
+      [
+        "pour que nous fassions",
+        "afin de faire",
+        "histoire de faire",
+        "avec pour objectif de faire",
+        "à seule fin de faire",
+        "de sorte à faire",
+      ],
     ],
     [
       conn,
       "connecteurs:ljgp3e",
+      ["afin de corriger"],
       [
+        "afin que tu corriges",
+        "pour corriger",
+        "histoire de corriger",
+        "avec pour objectif de corriger",
         "à seule fin de corriger",
-        "à la seule fin de corriger",
-        "aux fins de corriger",
-        "à l'effet de corriger",
         "de sorte à corriger",
       ],
-      ["afin que tu corriges"],
     ],
     [conn, "connecteurs:1w4v2jz", ["de fait"], ["au fait"]],
     [conn, "connecteurs:1gch7ar", ["ou"], ["or", "en pratique", "dans les faits"]],
     [conn, "connecteurs:1i9tbrd", ["quant"], ["quand", "Pour ce qui concerne le"]],
-    [conn, "connecteurs:234nfz", ["grâce à", "en raison de", "du fait de"], ["à cause de"]],
+    [conn, "connecteurs:234nfz", ["grâce à"], ["à cause de", "en raison de", "du fait de", "de par"]],
+    [conn, "connecteurs:1xwd993", ["à cause de", "à la suite de"], ["grâce à", "en raison de", "suite à", "compte tenu de"]],
+    [conn, "connecteurs:25mybp", ["Comme"], ["Car", "Puisque", "Parce que", "Dans la mesure où"]],
+    [conn, "connecteurs:124ahkb", ["Comme il"], ["Car il", "Puisqu'il", "Parce qu'il", "Dans la mesure où il"]],
+    [conn, "connecteurs:11gze8n", ["car"], ["comme", "puisque", "parce que", "dans la mesure où"]],
+    [conn, "connecteurs:11cr8p3", ["si"], ["très", "tellement", "à tel point", "à un tel point"]],
     [
       conn,
       "connecteurs:scgr6k",
@@ -5028,6 +5041,11 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     [conn, "connecteurs:j4bycr", "用 si … que"],
     [conn, "connecteurs:nuzb8w", "单音节目的介词"],
     [conn, "connecteurs:bwwmns", "规范书面语"],
+    [conn, "connecteurs:1qb4ri5", "沿用划线部分的第一个词"],
+    [conn, "connecteurs:ljgp3e", "沿用划线部分的第一个词"],
+    [conn, "connecteurs:124ahkb", "以 c 开头、只有一个单词"],
+    [conn, "connecteurs:1xwd993", "以 à 开头"],
+    [conn, "connecteurs:234nfz", "以 g 开头"],
   ] as const) {
     const entry = inst[id];
     assert.ok(entry, `instructions.json missing ${id}`);
@@ -5035,6 +5053,37 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     assert.ok((d.h ?? "").includes(entry.cue), `${id}: hint does not contain declared cue "${entry.cue}"`);
     assert.ok((d.h ?? "").includes(mustContain), `${id}: hint missing narrowing phrase "${mustContain}"`);
   }
+
+  // R3: narrowed correction hints never tell whether the sentence is wrong. The purpose and the causal
+  // conjunction drills share one hint verbatim; the others carry the same frame on correct sentences too.
+  const fixHint = (id: string) => {
+    const d = drillById(conn, "connecteurs:" + id);
+    assert.equal(d.k, "f");
+    assert.ok(
+      d.h.startsWith("划线部分是否成立？（可能无误，也可能需要修改；如需修改，"),
+      `${id}: hint must leave open whether the sentence is correct`,
+    );
+    assert.doesNotMatch(d.h, /不定式|原句(?:正确|有误)|同主语/u, `${id}: hint gives the diagnosis away`);
+    return { hint: d.h, correct: d.r.length === 0 };
+  };
+  for (const ids of [
+    ["1qb4ri5", "ljgp3e", "18jzcl7", "sa73qp", "1mx6155"],
+    ["25mybp", "124ahkb", "11gze8n", "1kjcukq"],
+    ["1xwd993", "1789lgl"],
+    ["234nfz", "1reoxm8"],
+  ]) {
+    const group = ids.map(fixHint);
+    assert.equal(new Set(group.map((x) => x.hint)).size, 1, `${ids.join(", ")} must share one hint`);
+    assert.ok(group.some((x) => x.correct) && group.some((x) => !x.correct), `${ids.join(", ")}: hint gives the answer away`);
+  }
+  assert.ok(!fixHint("11cr8p3").correct && fixHint("n3t58b").correct);
+  // Answers of a single word: "starts" in instructions.json needs a following word, so the hint is checked here.
+  for (const [id, cue] of [
+    ["25mybp", "换成另一个以 c 开头、只有一个单词的原因连词"],
+    ["11gze8n", "换成另一个以 c 开头、只有一个单词的原因连词"],
+    ["11cr8p3", "换成以 s 开头的一个单词"],
+  ] as const)
+    assert.ok(fixHint(id).hint.includes(cue), `${id}: hint missing narrowing phrase "${cue}"`);
 
   // 8e. R4, R5 & R19 form-demonstration and discourse context assertions on coverage items
   type CovItem = { id: string; claim?: string; cue?: string; examples?: string[]; drills?: { s: string }[] };
@@ -5062,10 +5111,17 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   };
   checkForms(connCov, "conn-conseq-ainsi-inv", [/ainsi faut-il/i], [/ainsi faut-il/i]);
   checkForms(connCov, "conn-disc-enfin-finalement", [/finalement/i, /\benfin\b/i], [/finalement/i, /\benfin\b/i]);
-  const dFinal = drillById(conn, "connecteurs:1y44ij0");
+  const dFinal = drillById(conn, "connecteurs:6tzbdt");
   assert.equal(dFinal.k, "c");
   assert.equal(dFinal.s.slice(...dFinal.b), "finalement");
-  assert.ok(dFinal.o.includes("enfin"), "1y44ij0 must contrast finalement (answer) against enfin (distractor)");
+  assert.ok(dFinal.o.includes("enfin"), "6tzbdt must contrast finalement (answer) against enfin (distractor)");
+  // The speakers hoped for the opposite outcome and regret this one, and the verb names a state that goes on:
+  // the sentence itself excludes the awaited, relieved and impatient readings of enfin, and lists nothing.
+  for (const clue of ["Nous rêvions de nous installer à Marseille", "restés à Lille", "à notre grand regret"])
+    assert.ok(dFinal.s.includes(clue), `6tzbdt must keep the clue "${clue}" that rules out enfin`);
+  for (const clue of ["rêvions", "à notre grand regret"])
+    assert.ok(dFinal.e?.enfin?.includes(clue), `6tzbdt: the reason against enfin must cite "${clue}"`);
+  assert.ok(dFinal.y.includes("à notre grand regret"));
   assert.doesNotMatch(
     connCov.get("conn-disc-enfin-finalement")?.claim ?? "",
     /而非\s*finalement|不能收束列举/u,

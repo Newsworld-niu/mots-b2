@@ -330,9 +330,9 @@
    {"k": "t", "s": "[Bien que] le projet soit ambitieux, il reste réalisable.", "a": [], "h": "规范书面语两词让步连词（表「尽管」，以 B 开头，后接 soit）", "z": "尽管项目很宏大，但仍可实现。", "y": "规范书面语中两词让步连词接虚拟式（soit）→ Bien que（单字同义连词亦可用 Quoique）", "g": "r2"},
    {"k": "t", "s": "Le magasin était fermé ; [c'est pourquoi] nous sommes rentrés.", "a": ["c'est pour ça que", "c'est pour cela que", "c'est pour cette raison que", "c'est la raison pour laquelle"], "h": "表结果的连接短语（c'est …）", "z": "商店关门了，所以我们回家了。", "y": "c'est pourquoi（不加 que）/ c'est pour cela que / c'est pour cette raison que（因此）引出结果", "g": "r1"},
    {"k": "t", "s": "Le vol a été annulé [à cause de] la tempête.", "a": ["en raison de", "du fait de", "à la suite de", "par suite de", "suite à"], "h": "表示「由于……」的介词短语（+ 名词）", "z": "航班因暴风雨取消了。", "y": "不利或中性原因 + 名词 → à cause de（也可用 en raison de / du fait de / à la suite de / par suite de / suite à）", "g": "t2"},
-   {"k": "f", "s": "{Car il} était malade, il n'est pas venu.", "r": ["Comme il", "Puisqu'il", "Parce qu'il", "Étant donné qu'il", "Vu qu'il", "Du fait qu'il"], "z": "因为他病了，所以没来。", "y": "car 不能引导前置的原因从句（须置于结果之后或另起一句解释上文），原因前置常用 comme（或 puisque / parce que / étant donné que / vu que / du fait que）", "g": "t1"},
+   {"k": "f", "s": "{Car il} était malade, il n'est pas venu.", "r": ["Comme il"], "h": "划线部分是否成立？（可能无误，也可能需要修改；如需修改，换成另一个以 c 开头、只有一个单词的原因连词）", "z": "因为他病了，所以没来。", "y": "car 不能引导前置的原因从句（须置于结果之后或另起一句解释上文）；原因前置、按提示用 c 开头的单词 → Comme il（不限用词时，puisque / parce que / étant donné que 等也成立）", "g": "t1"},
    {"k": "f", "s": "{Malgré qu'il} pleuve, nous sortirons.", "r": [], "h": "日常口语里划线部分是否成立？（可能无误，也可能需要修改）", "z": "尽管下雨，我们还是会出去。", "y": "口语和部分文学作品中可见 malgré que + 虚拟式（pleuve），因此在日常口语语境里不判硬错（原句成立）；正式书面语与考试推荐改用 Bien qu'il / Quoiqu'il + 虚拟式。", "g": "t0"},
-   {"k": "f", "s": "Je travaille dur {pour réussir} mes examens.", "r": [], "z": "我努力学习是为了通过考试。", "y": "常规同主语用 pour + 不定式，原句正确", "g": "t3"},
+   {"k": "f", "s": "Je travaille dur {pour réussir} mes examens.", "r": [], "h": "划线部分是否成立？（可能无误，也可能需要修改；如需修改，沿用划线部分的第一个词，不换用别的动词或目的短语）", "z": "我努力学习是为了通过考试。", "y": "常规同主语用 pour + 不定式，原句正确", "g": "t3"},
    {"k": "x", "q": "Il était fatigué. Il est allé se coucher tôt.", "a": ["Comme il était fatigué, il est allé se coucher tôt."], "h": "用 comme 合并为一句", "z": "他累了，所以早早睡了。", "y": "comme 引出原因，放在句首", "g": "r0"}
   ],
   "opposition-concession": [

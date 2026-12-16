@@ -130,5 +130,30 @@
     "cue": "规范书面语两词让步连词（表「尽管」，以 B 开头，后接 soit）",
     "starts": "Bien",
     "source": "data/grammar/coverage/connecteurs.json#conn-concess-clause-mood"
+  },
+  "connecteurs:1qb4ri5": {
+    "cue": "沿用划线部分的第一个词",
+    "starts": "pour",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:ljgp3e": {
+    "cue": "沿用划线部分的第一个词",
+    "starts": "afin de",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:124ahkb": {
+    "cue": "换成另一个以 c 开头、只有一个单词的原因连词",
+    "starts": "Comme",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-car-comme-puisque"
+  },
+  "connecteurs:1xwd993": {
+    "cue": "换成以 à 开头的原因短语",
+    "starts": "à",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-noun-polarity"
+  },
+  "connecteurs:234nfz": {
+    "cue": "换成以 g 开头的原因短语",
+    "starts": "grâce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-noun-polarity"
   }
 }

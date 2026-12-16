@@ -1125,14 +1125,14 @@
         "g": "conn-discourse-markers"
       },
       {
-        "s": "Les organisateurs avaient prévu d'ouvrir le festival en plein air dès vendredi. En raison des rafales de vent, ils ont [finalement] annulé le concert d'ouverture.",
-        "z": "主办方原计划周五起露天开幕音乐节。由于大风阵阵，他们最终取消了开幕音乐会。",
+        "s": "Nous rêvions de nous installer à Marseille cet été. Faute de logement abordable, nous sommes [finalement] restés à Lille, à notre grand regret.",
+        "z": "我们一直梦想今年夏天搬到马赛去住。由于找不到负担得起的住房，我们最后还是留在了里尔，深感遗憾。",
         "x": [
-          ["enfin", "前句写明主办方原计划露天开幕（avaient prévu d'ouvrir），后句因大风被迫改变计划取消演出（annulé），既非列举末项也不是盼望已久的「终于」，不能用 enfin"],
-          ["quant à", "quant à 是话题引导介词短语，后须接名词或重读代词，不能插在助动词 ont 和过去分词 annulé 之间"],
-          ["au fait", "au fait 用于顺便切换新话题（「对了」），既不能插在助动词 ont 与过去分词 annulé 之间，也与改变原计划取消演出无关"]
+          ["enfin", "插在 sommes 与 restés 之间的 enfin 表示盼到了的「终于」，但说话人盼的是搬去 Marseille（rêvions），对留在 Lille 深感遗憾（à notre grand regret），并没有盼到；前文也没有列举，不能当末项「最后」"],
+          ["quant à", "quant à 是话题引导介词短语，后须接名词或重读代词，不能插在助动词 sommes 和过去分词 restés 之间"],
+          ["au fait", "au fait 用于顺便切换新话题（「对了」），不能插在助动词 sommes 与过去分词 restés 之间，这里也没有转换话题"]
         ],
-        "y": "finalement 强调经过波折或改变原计划后的最终结果（此处取消原定开幕演出并非期盼后的「终于」或列举末项，故不用 enfin）",
+        "y": "finalement 交代与原来打算不同的最终结果：本想搬走，最后还是留下；结果令人遗憾（à notre grand regret），与表示「终于盼到」的 enfin 矛盾",
         "g": "conn-discourse-markers"
       },
       {
