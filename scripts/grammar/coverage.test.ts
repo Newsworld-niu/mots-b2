@@ -4620,17 +4620,26 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     [
       nt,
       "nombres-temps:nv27vi",
-      ["dans les années", "pendant les années", "durant les années", "au cours des années", "dans le courant des années"],
-      ["en les années", "dès les années", "à partir des années"],
+      ["dans les années", "pendant les années", "durant les années", "au cours des années", "dans le courant des années", "lors des années"],
+      ["en les années", "dès les années", "à partir des années", "à l'époque des années"],
     ],
-    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée", "au matin"], ["dans le matin", "ce matin"]],
+    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée", "au matin"], ["dans le matin", "ce matin", "avant midi", "tôt le matin"]],
     [
       nt,
       "nombres-temps:wp4c0",
-      ["le soir", "en soirée", "dans la soirée", "au cours de la soirée", "pendant la soirée", "durant la soirée", "au soir"],
-      ["dans le soir", "chaque soir"],
+      [
+        "le soir",
+        "en soirée",
+        "dans la soirée",
+        "au cours de la soirée",
+        "dans le courant de la soirée",
+        "pendant la soirée",
+        "durant la soirée",
+        "au soir",
+      ],
+      ["dans le soir", "chaque soir", "ce soir", "le soir venu", "à la nuit tombée", "tard le soir"],
     ],
-    [nt, "nombres-temps:a4zsto", ["par mois", "le mois", "chaque mois", "tous les mois"], ["par le mois"]],
+    [nt, "nombres-temps:a4zsto", ["par mois", "le mois", "chaque mois", "tous les mois"], ["par le mois", "dans le mois"]],
     [te, "temps-expr:1t5wpfd", ["Désormais", "Dorénavant", "Maintenant"], ["Depuis maintenant"]],
     [
       te,
@@ -4644,21 +4653,35 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
         "Maintenant",
         "À présent",
       ],
-      ["Depuis maintenant", "Depuis peu"],
+      [
+        "Depuis maintenant",
+        "Depuis peu",
+        "Depuis aujourd'hui",
+        "À partir de cet instant",
+        "À compter de cet instant",
+        "Dès cet instant",
+      ],
     ],
-    [nt, "nombres-temps:xh2d79", ["midi et demi", "midi et demie", "midi trente"], ["midi et demis"]],
+    [nt, "nombres-temps:xh2d79", ["midi et demi", "midi et demie", "midi trente"], ["midi et demis", "douze heures trente", "midi 30"]],
     [
       te,
       "temps-expr:14xtnt5",
       [
         "L'année dernière, nous sommes restés deux semaines en Corse.",
-        "Nous sommes restés deux semaines en Corse l'année dernière.",
+        "L'année dernière, nous sommes restés en Corse deux semaines.",
         "L'année dernière nous sommes restés deux semaines en Corse.",
+        "L'année dernière nous sommes restés en Corse deux semaines.",
+      ],
+      // Legal French, but the hint now fixes the opening « L'année dernière, nous sommes restés »
+      [
+        "En Corse nous sommes restés deux semaines l'année dernière.",
+        "En Corse, nous sommes restés deux semaines l'année dernière.",
+        "Nous sommes restés deux semaines en Corse l'année dernière.",
         "Nous sommes restés, l'année dernière, deux semaines en Corse.",
         "Nous sommes restés deux semaines, l'année dernière, en Corse.",
         "Nous sommes restés deux semaines l'année dernière en Corse.",
+        "L'année dernière, nous sommes restés depuis deux semaines en Corse.",
       ],
-      ["L'année dernière, nous sommes restés depuis deux semaines en Corse."],
     ],
     [
       te,
@@ -4671,16 +4694,44 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
         "Depuis cinq ans je travaille dans cette entreprise.",
         "Dans cette entreprise, je travaille depuis cinq ans.",
       ],
-      ["Je travaille dans cette entreprise il y a cinq ans."],
+      ["Je travaille dans cette entreprise il y a cinq ans.", "Depuis cinq ans, dans cette entreprise, je travaille."],
     ],
-    [te, "temps-expr:190asz7", ["il y a", "voilà", "voici"], ["dans", "depuis"]],
-    [te, "temps-expr:12wwj93", ["il y a", "voilà", "voici"], ["depuis", "avant"]],
-    [nt, "nombres-temps:nlq670", ["à midi", "à douze heures"], ["à midi heures", "midi heures"]],
+    [te, "temps-expr:190asz7", ["il y a", "voilà", "voici"], ["dans", "depuis", "cela fait"]],
+    [te, "temps-expr:12wwj93", ["il y a", "voilà", "voici"], ["depuis", "avant", "cela fait"]],
+    [nt, "nombres-temps:nlq670", ["à midi", "à douze heures"], ["à midi heures", "midi heures", "le midi", "vers midi"]],
     [
       te,
       "temps-expr:9l617o",
-      ["trois semaines plus tard", "trois semaines après", "après trois semaines", "au bout de trois semaines", "au terme de trois semaines"],
-      ["dans trois semaines"],
+      [
+        "trois semaines plus tard",
+        "trois semaines après",
+        "après trois semaines",
+        "au bout de trois semaines",
+        "au terme de trois semaines",
+        "à l'issue de trois semaines",
+      ],
+      [
+        "dans trois semaines",
+        "trois semaines après les épreuves",
+        "trois semaines après cela",
+      ],
+    ],
+    [te, "temps-expr:1w3ckq8", ["Depuis que"], ["Depuis", "Depuis le moment où", "Depuis le jour où", "Maintenant que"]],
+    [te, "temps-expr:1wqdwqm", ["Depuis que"], ["Depuis", "Depuis le moment où", "Depuis le jour où", "Maintenant que"]],
+    [te, "temps-expr:1713xfe", ["plus tard", "après"], ["après sa parution", "après 2020"]],
+    [te, "temps-expr:1ul1flb", ["plus tôt", "avant", "auparavant"], ["avant sa réouverture", "avant cela"]],
+    [
+      te,
+      "temps-expr:tjpymo",
+      ["six mois plus tôt", "six mois avant", "six mois auparavant"],
+      ["six mois à l'avance", "six mois avant la réouverture"],
+    ],
+    [te, "temps-expr:8nzthq", ["Depuis combien de temps", "Depuis combien d'années"], ["Depuis combien de mois", "Depuis quand"]],
+    [
+      te,
+      "temps-expr:1158w50",
+      ["J'en ai pour dix minutes environ.", "J'en ai pour environ dix minutes."],
+      ["J'en ai pour dix minutes environ avec ce réglage."],
     ],
     [
       te,
@@ -4696,7 +4747,7 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
       nt,
       "nombres-temps:12v9bbx",
       ["tous les deux jours", "tous les 2 jours", "un jour sur deux", "1 jour sur 2"],
-      ["chaque deux jours"],
+      ["chaque deux jours", "une fois tous les deux jours", "de deux jours l'un"],
     ],
   ];
   for (const [pt, id, rights, wrongs] of r3Cases) {
@@ -4708,10 +4759,13 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     }
   }
   assert.match(drillById(te, "temps-expr:x09kf3").h ?? "", /动身之后至今/u);
-  assert.match(drillById(te, "temps-expr:k5p9tg").h ?? "", /从今以后.*现在\s*\/\s*今天/u);
+  assert.match(
+    drillById(te, "temps-expr:k5p9tg").h ?? "",
+    /从今以后.*单个副词.*现在\s*\/\s*今天.*收尾.*不再用 depuis，也不说「从此刻、这一刻起」/u,
+  );
   assert.match(drillById(nt, "nombres-temps:nv27vi").h ?? "", /八十年代期间/u);
   assert.match(drillById(te, "temps-expr:1qwece3").h ?? "", /vivre/u);
-  assert.match(drillById(te, "temps-expr:1w3ckq8").h ?? "", /自从……以来/u);
+  assert.match(drillById(te, "temps-expr:1w3ckq8").h ?? "", /自从……以来.*2 个词的连词/u);
   assert.match(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /不加表持续的介词/u);
   assert.doesNotMatch(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /2 个词/u);
   assert.match(drillById(nt, "nombres-temps:cawygr").h ?? "", /介词搭配/u);
@@ -4729,6 +4783,33 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     assert.match(drillById(te, id).h ?? "", /不用进行体短语/u, `${id} must rule out être en train de`);
     assert.doesNotMatch(drillById(te, id).h ?? "", /1 个词/u, `${id} must not spoil simple vs compound tense`);
   }
+
+  // R3 & R9 (round 3): the visible hint closes the answer form, so open synonyms no longer need to be enumerated
+  for (const [pt, id, closed] of [
+    [te, "temps-expr:14xtnt5", /以 L'année dernière 开头，紧接 nous sommes restés；时长与地点先后不限/u],
+    [te, "temps-expr:9l617o", /保留原时长.*副词、介词或介词短语；不重复考试，不加其他词/u],
+    [te, "temps-expr:1wqdwqm", /2 个词/u],
+    [te, "temps-expr:1ltsnwz", /其余词语照抄，两部分各自词序不变/u],
+    [te, "temps-expr:yoxptn", /其余词语不变.*句首、动词后或句末，动词不放句末/u],
+    [te, "temps-expr:1713xfe", /1–2 个词的副词性说法，不加名词、代词或年份/u],
+    [te, "temps-expr:1ul1flb", /1–2 个词的副词性说法，不加名词或代词/u],
+    [te, "temps-expr:tjpymo", /保留原时长.*不用 avance，不加其他名词或代词/u],
+    [te, "temps-expr:12wwj93", /不用 faire，不另加词/u],
+    [te, "temps-expr:190asz7", /不用 faire，不另加词/u],
+    [te, "temps-expr:8nzthq", /不用月、周、天作单位/u],
+    [te, "temps-expr:1158w50", /不再提 ce réglage/u],
+    [te, "temps-expr:x09kf3", /1 个介词/u],
+    [nt, "nombres-temps:wp4c0", /「今晚」.*soir 收尾时共 2 个词.*soirée 收尾时用介词引出/u],
+    [nt, "nombres-temps:nv27vi", /保留 les années.*不用「时代、时期」义的名词/u],
+    [nt, "nombres-temps:hr9y3o", /2 个词，含表示「早上」的名词/u],
+    [nt, "nombres-temps:a4zsto", /不是「当月之内一次」；保留名词 mois/u],
+    [nt, "nombres-temps:nlq670", /介词 à 不变.*不加副词/u],
+    [nt, "nombres-temps:12v9bbx", /现代通行说法/u],
+    [nt, "nombres-temps:xh2d79", /全部用字母拼写/u],
+  ] as const) {
+    assert.match(drillById(pt, id).h ?? "", closed, `${id} hint must close the answer form`);
+  }
+  assert.doesNotMatch(drillById(te, "temps-expr:1w3ckq8").y, /必须改为/u);
 
   // R4: no over-strong syntactic assertions in 1088f7a or te-pendant-duree
   const d1088f7a = drillById(nt, "nombres-temps:1088f7a");

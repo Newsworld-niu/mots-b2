@@ -16,7 +16,7 @@
         "k": "t",
         "s": "— [Depuis combien de temps] travailles-tu dans ce laboratoire ? — Depuis trois ans.",
         "a": ["Depuis combien d'années"],
-        "h": "询问从过去持续至今有多久（4 个词）",
+        "h": "询问从过去持续至今有多久（4 个词，不用月、周、天作单位）",
         "z": "——你在这家实验室工作多久了？——三年了。",
         "y": "答句给出持续至今的时长（Depuis trois ans）→ 提问常用 Depuis combien de temps（针对答句中的 ans，Depuis combien d'années 亦合乎语境）",
         "g": "te-depuis-present"
@@ -142,7 +142,7 @@
       {
         "k": "x",
         "q": "Ce réglage me prendra dix minutes environ.",
-        "h": "用固定短语 J'en ai … 改写（保留「大约十分钟」的意思与 environ）",
+        "h": "用固定短语 J'en ai … 改写（保留「大约十分钟」的意思与 environ，不再提 ce réglage）",
         "a": [
           "J'en ai pour dix minutes environ.",
           "J'en ai pour environ dix minutes.",
@@ -257,7 +257,7 @@
       {
         "k": "f",
         "s": "Je n'ai pas revu mes cousins {pendant} leur départ pour Montréal en 2022.",
-        "h": "表示「在他们 2022 年动身之后至今一直没再见过」",
+        "h": "表示「在他们 2022 年动身之后至今一直没再见过」（1 个介词）",
         "r": ["depuis", "après"],
         "z": "自从我表亲们 2022 年去蒙特利尔以后，我就没再见过他们。",
         "y": "leur départ pour Montréal en 2022 是过去时间起点而非持续时段，不能用 pendant，可改为 depuis（自该起点起至今）或 après（在该起点之后至今）",
@@ -425,7 +425,7 @@
         "k": "t",
         "s": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois [plus tôt].",
         "a": ["avant", "auparavant"],
-        "h": "从过去参照点（en mai）往前推「之前」",
+        "h": "从过去参照点（en mai）往前推「之前」（只填 1–2 个词的副词性说法，不加名词或代词）",
         "z": "这家书店在五月重新开业，此前它因装修停业了两个月。",
         "y": "以文中另一参照点（en mai）往前推两个月，用 deux mois plus tôt、deux mois avant 或 deux mois auparavant",
         "g": "te-ref-plus-tard"
@@ -433,7 +433,7 @@
       {
         "k": "f",
         "s": "Le musée a rouvert en avril après avoir lancé les travaux {plus tôt six mois}.",
-        "h": "以四月重开为参照，表示「提前六个月」",
+        "h": "以四月重开为参照，表示「比那时早六个月」（保留原时长，只配副词性说法；不用 avance，不加其他名词或代词）",
         "r": ["six mois plus tôt", "six mois avant", "six mois auparavant"],
         "z": "博物馆在六个月前启动修缮工程后，于四月重新开放。",
         "y": "plus tôt、avant 与 auparavant 表早于参照点某段时长时均置于时长之后，应改为 six mois plus tôt（或 six mois avant / six mois auparavant）",
@@ -876,16 +876,17 @@
       {
         "k": "f",
         "s": "La musique électronique s'est popularisée {en les années} quatre-vingt.",
-        "h": "表示「在八十年代期间」（不强调「贯穿整个年代」或「逐年」）",
+        "h": "表示「在八十年代期间」（保留 les années，与 de 连用时缩合；不用「时代、时期」义的名词；不强调「贯穿整个年代」或「逐年」）",
         "r": [
           "dans les années",
           "pendant les années",
           "durant les années",
           "au cours des années",
-          "dans le courant des années"
+          "dans le courant des années",
+          "lors des années"
         ],
         "z": "电子音乐在八十年代普及开来。",
-        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代期间」应改为 dans les années（亦可用 pendant / durant les années、au cours des années 或 dans le courant des années）",
+        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代期间」应改为 dans les années（亦可用 pendant / durant les années、au cours des années、dans le courant des années 或 lors des années）",
         "g": "nt-month-year-season"
       },
       {
@@ -1127,7 +1128,7 @@
         "k": "t",
         "s": "Le musée ferme ses portes à [midi et demi] le samedi.",
         "a": ["midi et demie", "midi trente"],
-        "h": "中午十二点半（用 midi，不含数字）",
+        "h": "中午十二点半（用 midi，全部用字母拼写）",
         "z": "博物馆周六中午十二点半闭馆。",
         "y": "midi 推荐按阳性写 midi et demi，阴性 midi et demie 与口语常用 midi trente 均成立并接受",
         "g": "nt-demi-agree"

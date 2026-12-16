@@ -56,6 +56,11 @@
     "starts": "devant",
     "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
   },
+  "temps-expr:14xtnt5": {
+    "cue": "以 L'année dernière 开头",
+    "starts": "L'année",
+    "source": "data/grammar/coverage/temps-expr.json#te-pendant-optional-after-verb"
+  },
   "temps-expr:195t0il": {
     "cue": "用 Voilà … que 改写",
     "starts": "Voilà",
