@@ -5,7 +5,7 @@ import { sanitizeAiTasks, sanitizeEssays, sanitizeNotes, type EssayCorrection } 
 import { sanitizeMisses, sanitizeSources } from "../lib/listening-schema";
 import { sanitizeDrillDays } from "../lib/drill-schema";
 import { migrateSkips } from "./grammar-skip";
-import { compactVocab } from "./daily";
+import { boundScores, compactVocab } from "./daily";
 import type { BookProgressEntry, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
 import { sanitizePlacement } from "../lib/placement-schema";
 import { POS_OPTIONS } from "../lib/pos";
@@ -42,6 +42,7 @@ import {
   sanitizeTombstones,
   syncFavorites,
   type ActiveSession,
+  type ArchivedScore,
   type DailyPlan,
   type WordDay,
   type WordScope,
@@ -114,6 +115,24 @@ export function sanitizePlan(v: unknown): DailyPlan | undefined {
   if (!complete(newScope) || !complete(reviewScope)) return;
   return { day: v.day, dailyNew: v.dailyNew, dailyReviewCap: v.dailyReviewCap, newScope, reviewScope,
     startLevel: v.startLevel, focusTopic: v.focusTopic, mode: v.mode };
+}
+
+function sanitizeScoreHistory(v: unknown) {
+  if (!isObj(v)) return;
+  const history: NonNullable<Progress["scoreHistory"]> = {};
+  for (const [day, row] of Object.entries(v)) {
+    if (!validDay(day) || !isObj(row)) continue;
+    const scores: Record<string, ArchivedScore> = {};
+    for (const [id, score] of Object.entries(row)) {
+      if (!WORD_ID.test(id) || id === "__proto__" || !Array.isArray(score)) continue;
+      const [attempt, n, c, t, edited] = score;
+      if (!whole(attempt) || !whole(n, 1) || !whole(c, 1) || !whole(t, 90)) continue;
+      if (score.length === 4) scores[id] = [attempt, n, c, t];
+      else if (score.length === 5 && whole(edited)) scores[id] = [attempt, n, c, t, edited];
+    }
+    if (Object.keys(scores).length) history[day] = scores;
+  }
+  return boundScores(history);
 }
 
 function sanitizeVocab(v: unknown) {
@@ -664,9 +683,10 @@ export function sanitizeProgress(v: unknown, datasetId: string, options?: { repl
   }
   // A pre-compaction journal or backup may still need its original change ids
   // to replay missing writes or resolve a competing undo before discarding them.
-  const history = sanitizeVocab(v.vocab);
-  const vocab = options?.replayHistory ? history : compactVocab(history);
-  if (vocab) out.vocab = vocab;
+  const history = { vocab: sanitizeVocab(v.vocab), scoreHistory: sanitizeScoreHistory(v.scoreHistory) };
+  const facts = options?.replayHistory ? history : compactVocab(history);
+  if (facts.vocab) out.vocab = facts.vocab;
+  if (facts.scoreHistory) out.scoreHistory = facts.scoreHistory;
   // the copy's own 交际 tombstones apply as a merge would apply them (an item deleted after its last edit is gone, a
   // link to a deleted card loses to a live one); then topics of a missing custom scenario and links to missing
   // phrases / cards go, and the link cap applies to the live links

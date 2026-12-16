@@ -73,16 +73,30 @@ function mergeDayStats<T extends { n: number; r: number; c: number; t?: number; 
   return out;
 }
 
+// Only backup reconciliation needs historical deltas. Feed them through the
+// same winner and subtraction rules as a peer that still has the full record.
+function scoreDay(p: Progress, day: string, today: string): WordDay | undefined {
+  if (day === today) return wordDay(p, day);
+  const record = p.vocab?.[day];
+  const scores = p.scoreHistory?.[day];
+  if (!scores) return record;
+  const changes = { ...record?.changes };
+  for (const [id, [attempt, n, c, t, at = attempt]] of Object.entries(scores)) {
+    if (!Object.hasOwn(changes, id)) changes[id] = { attempt, at, contribution: { n, r: 1, c, t } };
+  }
+  return { words: {}, unidentified: 0, ...record, changes };
+}
+
 /** Distinct word facts survive a sync independently of the open queue. An undo is
  * a newer decision about this word, even when its previous FSRS card was absent. */
 function mergeVocabulary(a: Progress, b: Progress, out: Progress) {
-  const days = new Set([...Object.keys(a.vocab ?? {}), ...Object.keys(b.vocab ?? {})]);
+  const days = new Set([a, b].flatMap(p => [...Object.keys(p.vocab ?? {}), ...Object.keys(p.scoreHistory ?? {})]));
   if (!days.size) return;
   const today = dayKey();
   out.vocab = {};
   for (const day of [...days].sort()) {
-    const left = day === today ? wordDay(a, day) : a.vocab?.[day];
-    const right = day === today ? wordDay(b, day) : b.vocab?.[day];
+    const left = scoreDay(a, day, today);
+    const right = scoreDay(b, day, today);
     const record: WordDay = { unidentified: 0, words: { ...left?.words, ...right?.words } };
     // An old n may also include legacy names recovered from the other copy.
     // New change records are separate scores and cannot fill these unknown slots.
@@ -148,7 +162,7 @@ function mergeVocabulary(a: Progress, b: Progress, out: Progress) {
     if (Object.keys(changes).length) record.changes = changes;
     out.vocab[day] = record;
   }
-  out.vocab = compactVocab(out.vocab, today);
+  Object.assign(out, compactVocab(out, today));
 }
 
 function mergeNumberMap(

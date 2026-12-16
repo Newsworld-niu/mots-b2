@@ -57,8 +57,8 @@ export function newerJourney(p: Progress, next: Progress) {
 
 export function protectJourney(p: Progress, newer: Progress): Progress {
   if (!newerJourney(p, newer)) return p;
-  const { cards, vocab, session, today, journey, days, mistakes } = newer;
-  return { ...p, cards, vocab, session, today, journey, days, mistakes };
+  const { cards, vocab, scoreHistory, session, today, journey, days, mistakes } = newer;
+  return { ...p, cards, vocab, scoreHistory, session, today, journey, days, mistakes };
 }
 
 /** A late flush may carry a bookmark or another unrelated edit. A queue cannot
@@ -118,7 +118,7 @@ export function restoreJourney(p: Progress, journal: Journal): Progress {
     if (Array.isArray(raw.removed)) for (const id of raw.removed) {
       if (typeof id === "string" && WORD_ID.test(id)) delete cards[id];
     }
-    return protectJourney(p, { ...head, cards, days, vocab: compactVocab(vocab) });
+    return protectJourney(p, { ...head, cards, days, ...compactVocab({ vocab, scoreHistory: p.scoreHistory }) });
   }
   // Older journals were full snapshots with an implicit list of changed cards.
   for (const day of Object.values(head.vocab ?? {})) {
@@ -127,7 +127,7 @@ export function restoreJourney(p: Progress, journal: Journal): Progress {
       else delete cards[id];
     }
   }
-  return protectJourney(p, { ...head, cards, vocab: compactVocab(head.vocab) });
+  return protectJourney(p, { ...head, cards, ...compactVocab({ vocab: head.vocab, scoreHistory: p.scoreHistory }) });
 }
 
 /** Keep today's changes for late writers. Carry earlier dates only while an
@@ -135,11 +135,15 @@ export function restoreJourney(p: Progress, journal: Journal): Progress {
 function projection(p: Progress, pending: unknown, currentDay: string) {
   const touched = new Set([currentDay]);
   const ids = new Set<string>();
+  const vocab: NonNullable<Progress["vocab"]> = {};
   if (isObj(pending) && pending.replacedAt === p.replacedAt) {
     const previous = sanitizeProgress(pending, p.datasetId, { replayHistory: true });
     const patch = Array.isArray(pending.patchDays) ? pending.patchDays :
       [...Object.keys(previous.days), ...Object.keys(previous.vocab ?? {})];
     for (const day of patch) if (typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) touched.add(day);
+    // An unmirrored patch may be the only copy of a score that has since
+    // aged out of the active window. Replay it through compaction on restore.
+    for (const day of touched) if (day !== currentDay && previous.vocab?.[day]) vocab[day] = previous.vocab[day];
     for (const id of Object.keys(previous.cards)) ids.add(id);
     if (Array.isArray(pending.removed)) for (const id of pending.removed) {
       if (typeof id === "string" && WORD_ID.test(id)) ids.add(id);
@@ -149,12 +153,11 @@ function projection(p: Progress, pending: unknown, currentDay: string) {
     }
   }
   const days: Progress["days"] = {};
-  const vocab: NonNullable<Progress["vocab"]> = {};
   for (const day of touched) {
     if (p.days[day]) days[day] = p.days[day];
     const record = p.vocab?.[day];
     if (record) {
-      vocab[day] = record;
+      vocab[day] ??= record;
       for (const id of Object.keys(record.changes ?? {})) ids.add(id);
     }
   }

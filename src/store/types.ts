@@ -170,6 +170,10 @@ export interface WordDay {
   changes?: Record<string, WordChange>;
 }
 
+/** An old score can be revoked on another device after the card has moved on.
+ * r is always one. Only corrected scores need a separate edit time. */
+export type ArchivedScore = [attempt: number, n: number, c: number, t: number, edited?: number];
+
 export interface ActiveSession {
   source?: "daily" | "selection";
   seconds?: number;
@@ -223,6 +227,7 @@ export interface Progress {
   typing: TypingRound[];
   session: ActiveSession | null;
   vocab?: Record<string, WordDay>;
+  scoreHistory?: Record<string, Record<string, ArchivedScore>>;
   /** Device-only state. The generation also survives clearing a journey. */
   today?: DailyPlan;
   journey?: { generation: number; revision: number; base?: number };

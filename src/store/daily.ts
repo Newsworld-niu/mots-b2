@@ -1,24 +1,66 @@
-import { CORE_DECK, dayKey, MAX_DAILY_NEW, type DailyPlan, type Progress, type Settings, type WordChange, type WordDay, type WordScope } from "./types";
+import { CORE_DECK, dayKey, MAX_DAILY_NEW, type ArchivedScore, type DailyPlan, type Progress, type Settings, type WordChange, type WordDay, type WordScope } from "./types";
 
 type History = Pick<Progress, "cards" | "days" | "vocab"> & Partial<Pick<Progress, "session">>;
 
-// Keep the neighbouring dates for devices on opposite sides of midnight. Past
-// totals already live in days and schedules in cards. Only a revoked attempt
-// needs a durable exception: neither its absent card nor a lower counter can
-// defeat a pre-undo backup by itself.
-export function compactVocab(vocab: Progress["vocab"], today = dayKey()) {
-  if (!vocab) return;
+// Reserve < 8% of a 5 Mi-character mirror for historical reconciliation:
+// roughly 70 days at 100 short ids/day, plus a separate budget for undos.
+// Evict oldest evidence by volume, never by offline duration. Beyond the
+// window only matching card.last can prove a score; never guess from totals.
+export const SCORE_BUDGET = 256 * 1024;
+const UNDO_BUDGET = 128 * 1024;
+
+function boundedDays<T>(rows: Record<string, T>, budget: number) {
+  const kept: Record<string, T> = {};
+  let used = 2;
+  for (const day of Object.keys(rows).sort().reverse()) {
+    const row = rows[day];
+    used += day.length + 4 + JSON.stringify(row).length;
+    if (used > budget) break;
+    kept[day] = row;
+  }
+  return Object.keys(kept).length ? kept : undefined;
+}
+
+export function boundScores(history: NonNullable<Progress["scoreHistory"]>) {
+  return boundedDays(history, SCORE_BUDGET);
+}
+
+// Keep neighbouring dates intact for devices on opposite sides of midnight.
+// Old positive scores need their identity and delta, independent of card.last.
+export function compactVocab({ vocab, scoreHistory }: Pick<Progress, "vocab" | "scoreHistory">, today = dayKey()) {
+  if (!vocab) return { vocab, scoreHistory };
   const now = Date.parse(today);
   const kept: NonNullable<Progress["vocab"]> = {};
+  const undos: NonNullable<Progress["vocab"]> = {};
+  const scores = { ...scoreHistory };
+  let changed = false;
   for (const [day, record] of Object.entries(vocab)) {
     if (Math.abs(Date.parse(day) - now) <= 86400000) {
       kept[day] = record;
       continue;
     }
-    const revoked = Object.entries(record.changes ?? {}).filter(([, change]) => change.undone);
-    if (revoked.length) kept[day] = { words: {}, unidentified: 0, changes: Object.fromEntries(revoked) };
+    const revoked: Record<string, WordChange> = {};
+    const archived: Record<string, ArchivedScore> = { ...scores[day] };
+    for (const [id, change] of Object.entries(record.changes ?? {})) {
+      const { at, attempt, contribution } = change;
+      if (change.undone) {
+        revoked[id] = change;
+        if (archived[id]?.[0] === attempt) {
+          delete archived[id];
+          changed = true;
+        }
+      } else if (contribution) {
+        const { n, c, t } = contribution;
+        archived[id] = at === attempt ? [attempt, n, c, t] : [attempt, n, c, t, at];
+        changed = true;
+      }
+    }
+    if (Object.keys(archived).length) scores[day] = archived;
+    else delete scores[day];
+    if (Object.keys(revoked).length) undos[day] = { words: {}, unidentified: 0, changes: revoked };
   }
-  return Object.keys(kept).length ? kept : undefined;
+  Object.assign(kept, boundedDays(undos, UNDO_BUDGET));
+  return { vocab: Object.keys(kept).length ? kept : undefined, scoreHistory: changed ? boundScores(scores) : scoreHistory };
 }
 
 export const scopeOf = (s: Settings, side: "newScope" | "reviewScope"): WordScope => {
@@ -85,7 +127,7 @@ export function rememberToday<P extends Progress>(p: P): P {
   if (p.vocab?.[day]) return p;
   const record = wordDay(p, day);
   return Object.keys(record.words).length || record.unidentified
-    ? { ...p, vocab: { ...compactVocab(p.vocab, day), [day]: record } }
+    ? { ...p, ...compactVocab({ ...p, vocab: { ...p.vocab, [day]: record } }, day) }
     : p;
 }
 
@@ -112,7 +154,8 @@ export function changeWord(
   else delete words[id];
   const stamp = Math.max(at, (before.changes?.[id]?.at ?? 0) + 1);
   const changes = { ...before.changes, [id]: { at: stamp, ...change } };
-  return { ...p, vocab: { ...compactVocab(p.vocab, day), [day]: { ...before, words, changes } } };
+  const vocab = { ...p.vocab, [day]: { ...before, words, changes } };
+  return { ...p, ...compactVocab({ vocab, scoreHistory: p.scoreHistory }, day) };
 }
 
 export function effectivePlan(p: History & Pick<Progress, "today">, s: Settings, day = dayKey()): DailyPlan {

@@ -327,8 +327,8 @@ function writeMirror(p: Progress, value: unknown) {
     }
     latest = restoreJourney(latest, currentJournal());
     if (latest !== p) {
-      const { cards, days, mistakes, session, vocab, today, journey } = pruneDailyQueue(purgeTombstonedCustomWords(latest));
-      value = { ...Object(value), cards, days, mistakes, session, vocab, today, journey };
+      const { cards, days, mistakes, session, vocab, scoreHistory, today, journey } = pruneDailyQueue(purgeTombstonedCustomWords(latest));
+      value = { ...Object(value), cards, days, mistakes, session, vocab, scoreHistory, today, journey };
     }
     const text = JSON.stringify(value);
     localStorage.setItem(key, text);
@@ -1254,6 +1254,7 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       let incoming = sanitizeProgress(raw, prev.datasetId);
       const stored = readRaw(prev.datasetId);
       let membership = incoming;
+      let membershipMirror = mirror;
       if (stored && stored !== mirror) {
         // Delayed notifications can predate even the existence of a selected deck.
         // Identify the current mirror before restoring or pruning its journey.
@@ -1264,8 +1265,9 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
         // while the disk still holds the unchanged local baseline.
         if (disk.replacedAt === incoming.replacedAt && (e.oldValue !== undefined || disk.journey || stored !== lastMirror)) {
           membership = disk;
+          membershipMirror = stored;
         }
-        if (newerJourney(incoming, disk)) {
+        if (newerJourney(incoming, disk) || (e.oldValue !== undefined && membership === disk)) {
           mirror = stored;
           raw = actual;
           incoming = disk;
@@ -1281,7 +1283,10 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       incoming = recover(incoming);
       if (prev.session && revision(incoming) === revision(prev) && prev.replacedAt === incoming.replacedAt &&
           canonicalJson(prev.session) === canonicalJson(incoming.session)) incoming.session = prev.session;
-      if (stored === mirror) lastMirror = stored;
+      // Baseline the disk members just observed, never the rebased result:
+      // it also contains unsaved local edits. A direct legacy notification
+      // can still supply the heavy-card payload independently of membership.
+      if (stored === membershipMirror) lastMirror = stored;
       if ((incoming.replacedAt ?? 0) > (prev.replacedAt ?? 0)) {
         cancelScheduledSave();
         progressDirty = false;
@@ -1573,7 +1578,7 @@ export async function commitJourney(
           if (legacy && !legacy.tooLarge) draft.progress = { ...draft.progress, today: legacy.plan };
         }
         const p = draft.progress === before.progress ? before.progress : withRevision(before.progress,
-          { ...draft.progress, vocab: compactVocab(draft.progress.vocab, guard.day) },
+          { ...draft.progress, ...compactVocab(draft.progress, guard.day) },
           action === "adjust" || action === "replace" || action === "start");
         const settings = draft.settings;
         const publication = publish(currentJournal(), p !== before.progress ? p : undefined, changedSettings ? settings : undefined);
@@ -1695,7 +1700,7 @@ export const store = {
       const kept = loaded.vocab?.[day];
       return !kept || (isObj(row) && isObj(row.changes) && Object.keys(row.changes).length > Object.keys(kept.changes ?? {}).length);
     })) {
-      writeMirror(loaded, { ...raw, vocab: loaded.vocab });
+      writeMirror(loaded, { ...raw, vocab: loaded.vocab, scoreHistory: loaded.scoreHistory });
     }
     const started = adoptStoredProgress(datasetId, lastMirror, recover(loaded));
     if (switching) invalidateBatches("dataset");
@@ -1802,7 +1807,7 @@ export const store = {
       let progress = fn(previous);
       if (progress.session !== previous.session && progress.vocab === previous.vocab) {
         const saved = preserveLegacyScores(previous);
-        if (saved !== previous) progress = { ...progress, vocab: saved.vocab };
+        if (saved !== previous) progress = { ...progress, vocab: saved.vocab, scoreHistory: saved.scoreHistory };
       }
       draft = { ...draft, progress };
       return;

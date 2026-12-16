@@ -15,7 +15,9 @@ import {
   sanitizeSettings,
   shallowEqual,
   store,
+  toggleBookmark,
 } from "./store";
+import { addToDeck, createDeck, deleteDeck, removeFromDeck, setHidden } from "./decks";
 import { DRAFT_PREFIX, getHeavy, putHeavy, resetVaultConnection } from "./vault";
 
 function makeMemoryStorage() {
@@ -1045,6 +1047,11 @@ test("a year's daily scores shrink on load, import and sync and leave quota to s
   store.useDataset(ds);
   const check = (p: Progress) => {
     assert.ok(JSON.stringify(p.vocab).length < 50000);
+    assert.ok(p.scoreHistory);
+    assert.ok(JSON.stringify(p.scoreHistory).length <= 256 * 1024);
+    const days = Object.keys(history.days);
+    assert.ok(p.scoreHistory[days[days.length - 11]]);
+    assert.equal(p.scoreHistory[days[0]], undefined);
     assert.equal(Object.keys(p.days).length, 366);
     assert.equal(Object.keys(p.vocab![dayKey()].words).length, 100);
   };
@@ -1150,6 +1157,7 @@ test("an unmirrored grade remains recoverable after the fact window rolls over a
   assert.equal(p.days[day].r, 1);
   assert.equal(p.today?.dailyNew, 8);
   assert.equal(p.vocab?.[day], undefined);
+  assert.deepEqual(p.scoreHistory?.[day]?.chat, [p.cards.chat.last, 1, 1, 4]);
 });
 
 test("unbookmark immediately after a rebased flush is a real deletion even before storage events arrive", async () => {
@@ -1181,3 +1189,78 @@ test("delayed native membership events before the first journey cannot bring bac
   assert.deepEqual(store.get().progress.bookmarks, []);
   assert.ok(!store.get().progress.hidden?.length);
 });
+
+for (const journey of [false, true]) {
+  async function baseline(ds: string) {
+    const data = openJourneyStore(ds);
+    if (journey) assert.equal(await commitJourney(journeyGuard(), "start", data.start), "ok");
+    else setHidden("jour", true);
+    flush();
+    return { ...data, m0: data.storage.getItem(data.key)! };
+  }
+
+  test(`unbookmark after a rebased deck write and a late event survives reopen (journey=${journey})`, async () => {
+    const ds = "late-unbookmark-" + journey;
+    const { key, storage, m0 } = await baseline(ds);
+    toggleBookmark("chien");
+    flush();
+    const m1 = storage.getItem(key)!;
+    storage.setItem(key, m0);
+    store.useDataset(ds);
+    const local = createDeck("Dialogues");
+    storage.setItem(key, m1);
+    flush();
+    const m2 = storage.getItem(key)!;
+    handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+    assert.deepEqual(store.get().progress.bookmarks, ["chien"]);
+    toggleBookmark("chien");
+    flush();
+    handleStorageEvent({ key, oldValue: m1, newValue: m2 });
+    assert.deepEqual(store.get().progress.bookmarks, []);
+    store.useDataset(ds);
+    assert.deepEqual(store.get().progress.bookmarks, []);
+    assert.ok(store.get().progress.decks?.some(d => d.id === local));
+  });
+
+  test(`deleting members first observed through a delayed event preserves unsaved edits (journey=${journey})`, async () => {
+    const ds = "late-deck-" + journey;
+    const { key, storage, m0 } = await baseline(ds);
+    const one = createDeck("one");
+    flush();
+    const m1 = storage.getItem(key)!;
+    const two = createDeck("two");
+    addToDeck(one, "chien");
+    setHidden("lundi", true);
+    store.progress(p => ({ ...p, suspendedLeeches: ["mardi"] }));
+    flush();
+    const m2 = storage.getItem(key)!;
+    storage.setItem(key, m0);
+    store.useDataset(ds);
+    toggleBookmark("local");
+    storage.setItem(key, m2);
+    handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+    assert.ok(store.get().progress.decks?.some(d => d.id === two));
+    assert.deepEqual(store.get().progress.decks?.find(d => d.id === one)?.words, ["chien"]);
+    assert.ok(store.get().progress.hidden?.includes("lundi"));
+    assert.deepEqual(store.get().progress.suspendedLeeches, ["mardi"]);
+    // A second delivery before this page flushes must not acknowledge its bookmark.
+    handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+    assert.deepEqual(store.get().progress.bookmarks, ["local"]);
+    deleteDeck(two);
+    removeFromDeck(one, "chien");
+    setHidden("lundi", false);
+    store.progress(p => ({ ...p, suspendedLeeches: [] }));
+    flush();
+    handleStorageEvent({ key, oldValue: m1, newValue: m2 });
+    const verify = (p: Progress) => {
+      assert.ok(!p.decks?.some(d => d.id === two));
+      assert.deepEqual(p.decks?.find(d => d.id === one)?.words, []);
+      assert.ok(!p.hidden?.includes("lundi"));
+      assert.ok(!p.suspendedLeeches?.length);
+      assert.deepEqual(p.bookmarks, ["local"]);
+    };
+    verify(store.get().progress);
+    store.useDataset(ds);
+    verify(store.get().progress);
+  });
+}
