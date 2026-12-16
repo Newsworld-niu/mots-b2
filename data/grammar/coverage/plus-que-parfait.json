@@ -1156,7 +1156,8 @@
         "topic": "passe-anterieur-literary",
         "owner": { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
         "peers": [
-          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" }
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" },
+          { "point": "passe-simple", "rule": "ps-passe-anterieur" }
         ]
       }
     },

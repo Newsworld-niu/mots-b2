@@ -3337,7 +3337,20 @@
       ],
       "from": [
         "F-I49"
-      ]
+      ],
+      "cross": {
+        "topic": "interrogative-infinitive",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-infinitive-q"
+        },
+        "peers": [
+          {
+            "point": "infinitif",
+            "rule": "inf-subject-notice"
+          }
+        ]
+      }
     },
     {
       "id": "pourquoi-ne-pas",

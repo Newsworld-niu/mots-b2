@@ -190,5 +190,6 @@
   {"text":"Dans l'expression figée « À tous égards, ce bilan est positif », la liaison fait prononcer « tous » /tuz/.","rule":"FR_SPELLING_RULE","match":"tuz","offset":101,"why":"双斜线中的 /tuz/ 是 tous 发生联诵时的音标转写，并非拼写错误。"},
   {"text":"Moi seul sais où se trouve la clé, et toi-même reconnais la prudence de ce choix.","rule":"ACCORD_SUJET_VERBE","match":"reconnais","offset":47,"why":"toi-même 直接作第二人称单数主语时，谓语动词按第二人称单数配合为 reconnais（Grevisse, Le Bon Usage），LanguageTool 误按第三人称校验。"},
   {"text":"Dans un registre soutenu, dans « Toi-même sais combien ce travail demande de soin », le groupe « Toi-même » remplit la fonction de sujet direct du verbe.","rule":"ACCORD_R_PERS_VERBE","match":"sais","offset":42,"why":"引语中 Toi-même 直接作第二人称单数主语，谓语动词按第二人称单数配合为 sais（Grevisse, Le Bon Usage），LanguageTool 误按第三人称校验。"},
-  {"text":"Rassure-toi : tout ce que vous avez proposé pendant la réunion est déjà noté.","rule":"ETRE_VPPA_OU_ADJ","match":"noté","offset":72,"why":"主句主语为中性短语 tout ce que vous avez proposé，过去分词 noté 按阳性单数配合，LanguageTool 误将其与临近阴性名词 la réunion 配合。"}
+  {"text":"Rassure-toi : tout ce que vous avez proposé pendant la réunion est déjà noté.","rule":"ETRE_VPPA_OU_ADJ","match":"noté","offset":72,"why":"主句主语为中性短语 tout ce que vous avez proposé，过去分词 noté 按阳性单数配合，LanguageTool 误将其与临近阴性名词 la réunion 配合。"},
+  {"text":"Je te prête ma voiture à condition que tu me la rendes demain.","rule":"PRONSUJ_NONVERBE","match":"rendes","offset":48,"why":"à condition que 后接虚拟式，tu me la rendes 中 rendes 为 rendre 的第二人称单数虚拟式变位。"}
 ]
