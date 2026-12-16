@@ -5,7 +5,8 @@ import { afterEach, test } from "node:test";
 import { compactCardHeavyForLocalStorage, extractCardHeavy, readCardHeavyIndex, setCardHeavyBackendForTest, stripCardHeavy } from "./card-heavy";
 import { createMemoryCardHeavyBackend, idbCardHeavyBackend, resetCardHeavyIdbConnection, sanitizeCardHeavyFields } from "./card-heavy-io";
 import { commitJourney, emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, journeyGuard, resetProgress, store, toggleBookmark, type CustomWord, type Progress, type WordEdit } from "./store";
-import { planExplanationBatch } from "./decks";
+import { createCustomWord, planExplanationBatch, removeFromDeck } from "./decks";
+import { dailyDefaults } from "./daily";
 import { createBatchExplainer, type BatchDeps, type BatchJob } from "../ai/batch-explain";
 import type { WordExplanation } from "../ai/tasks/lexicon";
 import type { Entry } from "../atlas/types";
@@ -2662,3 +2663,79 @@ test("a late whole copy of a page whose database failed keeps its card content b
   assert.ok(p.bookmarks.includes("chien"));
   assert.equal(p.session?.id, "learn");
 });
+
+for (const fallback of [false, true]) {
+  test(`a late write behind a newer journey cannot erase a custom word the writer never saw (fallback=${fallback})`, async () => {
+    const ds = "late-unseen-" + fallback;
+    const deck = "d-d1test";
+    const { ls, key, mem } = setup(ds, {
+      ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } },
+      decks: [{ id: deck, name: "测试", created: 1, words: ["chat", "lit"] }],
+    });
+    store.useDataset(ds);
+    assert.ok(await store.waitHydrated(ds));
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const start = () => commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+      ...p,
+      today: { ...dailyDefaults(store.get().settings), newScope: { studyDecks: [deck], studyFamilies: null, studyPos: null } },
+      session: {
+        id: "learn", source: "daily", started: Date.now(), index: 0, graded: {}, newIds: ["lit", "chat"], reviewIds: [],
+        steps: [{ id: "lit", kind: "intro" }, { id: "chat", kind: "intro" }],
+      },
+    })));
+    if (!fallback) assert.equal(await start(), "ok");
+    const original = ls.getItem(key)!;
+    const { cardHeavyIndex, ...peer } = JSON.parse(original);
+    const fields = { note: "本页笔记", ex: [{ fr: "Le hibou chasse.", zh: "猫头鹰捕猎。" }] };
+    const id = createCustomWord({ w: "hibou", pos: "n.m.", zh: "猫头鹰", ...fields });
+    flush();
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const own = ls.getItem(key)!;
+    const version = JSON.parse(own).cardHeavyIndex.c[id];
+    assert.ok(version > cardHeavyIndex.rev);
+
+    // The peer writes from the original snapshot, without receiving the custom word.
+    const tip = "另一页的新提示";
+    let newValue: string;
+    if (fallback) {
+      newValue = JSON.stringify({ ...peer, edits: { chat: { zh: "猫", tip } }, cardHeavyFallbackRev: version });
+      assert.equal(await start(), "ok");
+    } else {
+      const result = await mem.backend.commit({
+        datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip }, unset: [] }], minRev: cardHeavyIndex.rev, replacedAt: 0,
+      });
+      assert.ok(result.ok && result.rev > version);
+      newValue = JSON.stringify({ ...peer, cardHeavyIndex: { ...cardHeavyIndex, rev: result.rev, e: { chat: result.rev } } });
+      ls.setItem(key, newValue);
+      removeFromDeck(deck, "lit");
+      flush();
+    }
+    const revision = JSON.parse(ls.getItem(key)!).journey.revision;
+    assert.ok(revision > (peer.journey?.revision ?? 0));
+    handleStorageEvent({ key, oldValue: fallback ? original : own, newValue });
+    const checkWord = () => {
+      const p = store.get().progress;
+      assert.equal(p.custom?.[id]?.note, fields.note);
+      assert.deepEqual(p.custom?.[id]?.ex, fields.ex);
+      assert.equal(p.journey?.revision, revision);
+    };
+    checkWord();
+    toggleBookmark("pomme");
+    flush();
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const checkSaved = () => {
+      checkWord();
+      assert.equal(store.get().progress.edits?.chat?.tip, tip);
+      const index = JSON.parse(ls.getItem(key)!).cardHeavyIndex;
+      const custom = mem.cards.get(`${ds}:c:${id}`);
+      const chat = mem.cards.get(`${ds}:e:chat`);
+      assert.deepEqual(custom?.fields, fields);
+      assert.equal(chat?.fields.tip, tip);
+      assert.equal(index.c[id], custom?.hv);
+      assert.equal(index.e.chat, chat?.hv);
+    };
+    checkSaved();
+    assert.ok(await reopen(ds));
+    checkSaved();
+  });
+}

@@ -1279,6 +1279,9 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       let mirror = e.newValue;
       let raw = JSON.parse(mirror) as unknown;
       let incoming = sanitizeProgress(raw, prev.datasetId);
+      // Only the words in the snapshot carrying the index or fallback revision
+      // were visible to its writer. Replaying a late write can add disk words.
+      let rawCustom = incoming.custom;
       const stored = readRaw(prev.datasetId);
       let membership = incoming;
       let membershipMirror = mirror;
@@ -1301,6 +1304,7 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
             mirror = stored;
             raw = actual;
             incoming = disk;
+            rawCustom = disk.custom;
           }
         }
       }
@@ -1380,8 +1384,9 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           hc.fallbackRev = fallback;
         } else if (!incomingIndex && hc.mode === "synced") hc.legacyResave = true;
       }
+      const unseenCustom = () => new Set(Object.keys(merged.custom ?? {}).filter(id => !rawCustom?.[id]));
       if (!incomingIndex && status === "ready" && hc.hydrated && ioLoaded) {
-        const unseen = new Set(Object.keys(merged.custom ?? {}).filter(id => !incoming.custom?.[id]));
+        const unseen = unseenCustom();
         withCards = ioLoaded.reattachCards(prev, merged, hc.index, hc.index, hc.base, unseen, { fallbackRev: fallback, pending: hc.pendingFetch });
         hc.seen = null;
         if (fallback !== null) {
@@ -1402,7 +1407,7 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           hc.index = { ...hc.index, rev: Math.max(hc.index.rev, hc.fallbackRev ?? 0, fallback) };
           hc.fallbackRev = fallback;
         }
-      } else if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
+      } else if (incomingIndex && status === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, unseenCustom());
       else if (incomingIndex && !hc.hydrated && hc.fallbackRev === null && incomingIndex.rev >= hc.index.rev) {
         // still reading back: the newer index is the one to read with
         hc.mode = "synced";
@@ -1438,11 +1443,9 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
  * card-heavy-io.ts; loaded by then, as this runs only once the word list was read back). The next save compares
  * every card again (this tab may hold changes not written yet); cards changed there are read in.
  */
-function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyIndex, incoming: Progress): { progress: Progress; resave: boolean } {
+function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyIndex, unseen: Set<string>): { progress: Progress; resave: boolean } {
   if (!ioLoaded) return { progress: merged, resave: false };
   const c = hc;
-  // own words the other tab's copy lacks (this tab's, carried back by the merge)
-  const unseen = new Set(Object.keys(merged.custom ?? {}).filter((id) => !incoming.custom?.[id]));
   if (index.rev >= c.index.rev) c.unseenCustom = unseen;
   const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
   c.index = out.index;
