@@ -444,7 +444,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "半助动词与介词后代动词不定式的人称一致", "status": "unchecked" }
       ],
-      "from": ["F-15", "O-12"]
+      "from": ["F-15", "O-12"],
+      "cross": {
+        "topic": "pronominal-infinitive",
+        "owner": { "point": "pronominaux", "rule": "pron-infinitive-match" },
+        "peers": [{ "point": "infinitif", "rule": "inf-pronominal" }]
+      }
     },
     {
       "id": "pron-inf-distinct-logical-subj",
@@ -500,7 +505,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定代动不定式与过去不定式语序", "status": "unchecked" }
       ],
-      "from": ["A-07", "O-13", "O-14"]
+      "from": ["A-07", "O-13", "O-14"],
+      "cross": {
+        "topic": "pronominal-infinitive",
+        "owner": { "point": "pronominaux", "rule": "pron-infinitive-match" },
+        "peers": [{ "point": "infinitif", "rule": "inf-pronominal" }]
+      }
     },
     {
       "id": "pron-gerund-participle-person",

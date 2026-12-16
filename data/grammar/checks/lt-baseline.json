@@ -103,18 +103,6 @@
       "match": "Quoiqu'"
     },
     {
-      "point": "infinitif",
-      "text": "Je te prête ma voiture à condition que tu me la rendes demain.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
-    },
-    {
-      "point": "hypothese-systeme",
-      "text": "Je te prête ma voiture à condition que tu me la rendes demain.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
-    },
-    {
       "point": "negation-nuances",
       "text": "Je ne saurais vous dire à quelle heure il arrivera.",
       "rule": "COND_VS_FUTUR",

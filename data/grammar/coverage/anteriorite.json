@@ -259,7 +259,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "après + 不定式过去时", "status": "unchecked" }
       ],
-      "from": ["F-10", "A-05", "O-06"]
+      "from": ["F-10", "A-05", "O-06"],
+      "cross": {
+        "topic": "apres-inf-passe",
+        "owner": { "point": "infinitif", "rule": "inf-passe" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-apres-inf-passe" }]
+      }
     },
     {
       "id": "ant-apres-inf-pres-error",
@@ -1014,7 +1019,10 @@
       "cross": {
         "topic": "passe-anterieur-literary",
         "owner": { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
-        "peers": [{ "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" }]
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" },
+          { "point": "passe-simple", "rule": "ps-passe-anterieur" }
+        ]
       }
     },
     {

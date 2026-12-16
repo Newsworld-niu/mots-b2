@@ -13426,7 +13426,8 @@
         "conditionnel",
         "discours-indirect",
         "comparaison-nuances",
-        "modaux"
+        "modaux",
+        "passe-simple"
       ]
     },
     "futur": {
@@ -17109,7 +17110,19 @@
     "pronominaux": {
       "format": "tiered",
       "category": "pronoun",
-      "related": ["pronoms-objet","imperatif","accord-pp","poss-dem","passif-autres","toniques","double-pronoms","articles-nuances","causatif","impersonnel"],
+      "related": [
+        "pronoms-objet",
+        "imperatif",
+        "accord-pp",
+        "poss-dem",
+        "passif-autres",
+        "toniques",
+        "infinitif",
+        "double-pronoms",
+        "articles-nuances",
+        "causatif",
+        "impersonnel"
+      ],
       "intro": "代动词带一个和主语同人称的自反代词：je {c:me} lève、tu {c:te} lèves、il / elle / on {c:se} lève、nous {c:nous} levons、vous {c:vous} levez、ils / elles {c:se} lèvent。核心层掌握六人称自反代词与省音、四类代动意义及非代动边界、复合时态用 être 与否定倒装、不定式与分词结构的代词位置，以及命令式用法；进阶层攻克过去分词配合细则、身体部位冠词、中性变化与代动被动辨义、s'en aller 语序、代动词介词搭配与无人称代动、se faire / se laisser + 不定式；细节层补充书面少见例外 se rire de / s'arroger 与书面 se faire + 形容词。",
       "motto": "代动词复合时态用 être，不定式代词随人称变；分词配合先看 se 是不是直宾",
       "decide": [

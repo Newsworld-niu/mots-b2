@@ -2434,7 +2434,17 @@
     "relatifs": {
       "format": "tiered",
       "category": "pronoun",
-      "related": ["relatifs-composes","accord-pp","mise-en-relief","verbes-prep","interrogation","registre-inversion","poss-dem","indefinis"],
+      "related": [
+        "relatifs-composes",
+        "accord-pp",
+        "mise-en-relief",
+        "verbes-prep",
+        "interrogation",
+        "registre-inversion",
+        "infinitif",
+        "poss-dem",
+        "indefinis"
+      ],
       "intro": "关系代词把两个句子连成一句，修饰前面的名词（先行词）。选哪个简单关系代词，看它在从句里充当什么成分，和先行词是人还是物无关。核心层先掌握四大关系代词 {c:qui}（主语、配合与不省音）、{c:que}（直接宾语、省音与同形辨析）、{c:dont}（简单 de 补语与配价）和 {c:où}（地点、抽象情境、où + 不定式与时间状语）；进阶层攻克 que 前置直宾的过去分词配合边界、dont 表所属与正序、la façon dont、dont 表「其中」、名词主语倒装、时间连词边界，以及限定/解释性、并列从句切换与指示代词 celui 先行词；细节层衔接含 de 介词短语的 duquel、d'où / par où、无先行词 ce 结构，以及文学时间 que、口语简化、que 非直宾、谚语无先行词 qui 与语式边界辨认。",
       "motto": "看从句缺什么：主语 qui，直宾 que，简单 de 用 dont，地点时间用 où",
       "decide": [
@@ -3658,6 +3668,7 @@
         "conditionnel",
         "comparaison-nuances",
         "anteriorite",
+        "passe-simple",
         "adverbes"
       ],
       "motto": "过去回看更早用愈过去；助动词变未完成，配合同复合过去；条件 si 后不用条件式",
@@ -6193,7 +6204,15 @@
           "tag": "dp-imperatif-aff"
         }
       ],
-      "related": ["pronominaux","accord-pp","negation","verbes-prep","causatif","poss-dem"],
+      "related": [
+        "pronominaux",
+        "accord-pp",
+        "negation",
+        "verbes-prep",
+        "causatif",
+        "infinitif",
+        "poss-dem"
+      ],
       "drillPatches": [
         { "match": "Ce livre, je te le prête jusqu'à lundi.", "g": "dp-before-12-and-3" },
         { "match": "Les photos ? Je vous les envoie ce soir.", "g": "dp-before-12-and-3" },
@@ -8422,6 +8441,15 @@
     "anteriorite": {
       "format": "tiered",
       "category": "clause",
+      "related": [
+        "futur-anterieur",
+        "subj-indicatif",
+        "infinitif",
+        "temps-expr",
+        "gerondif",
+        "negation-nuances",
+        "passe-simple"
+      ],
       "intro": "表达两件事的先后与同时，先看接名词还是接动作，再看两个动作的主语是否相同：核心层掌握 avant、après + 不定式过去时、同时连词以及 jusqu'à / depuis que；进阶层攻克代动词不定式过去时、après que 规范直陈式、先完成时态配对、其他直陈连词、avant que 赘词 ne 与 après manger / dîner 固定说法；细节层补充 une fois / aussitôt 过去分词压缩、à peine 倒装、d'ici (à ce) que、文学先过去时与超复合过去时。",
       "motto": "同主语 avant de / après + 不定式过去时；avant que 虚拟，après que 直陈",
       "decide": [
@@ -10712,7 +10740,8 @@
         "accord-pp",
         "hypothese-systeme",
         "cest-ilest",
-        "modaux"
+        "modaux",
+        "infinitif"
       ]
     },
     "restriction": {
@@ -18430,6 +18459,7 @@
         "interrogation",
         "pc-imparfait",
         "discours-indirect",
+        "infinitif",
         "adverbes"
       ],
       "motto": "devoir 兼义务推测，savoir 靠学；il ne faut pas 是不许；刚正将差用短语，时态看首动",
