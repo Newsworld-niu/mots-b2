@@ -10911,6 +10911,11 @@
               "Le témoin {k:n'}a {k:pas} reconnu l'homme {k:ni} sa voiture.",
               "目击者既没认出那名男子，也没认出他的车。",
               "ne … pas 后以单个 ni 续接第二项同样合法（读到能认）"
+            ],
+            [
+              "Je {k:n'}aime {k:ni} le thé {k:ni} le café.",
+              "我既不喜欢茶，也不喜欢咖啡。",
+              "ni … ni 并列否定两个直接宾语（定冠词 le 保留），不加 pas"
             ]
           ]
         },
@@ -11003,6 +11008,16 @@
               "Dans ce bâtiment, {k:il n'y a que} vous {k:qui} connaissez le code d'accès.",
               "在这栋大楼里，仅您知道门禁密码。",
               "先行词为重读代词 vous 时，qui 后动词配合为第二人称复数 connaissez"
+            ],
+            [
+              "Parmi tous mes collègues, {k:il n'y a que} toi {k:qui} connais ce dossier par cœur.",
+              "在全体同事里，仅你对这份材料烂熟于心。",
+              "先行词为重读代词 toi 时，qui 后动词配合为第二人称单数 connais"
+            ],
+            [
+              "Dans notre service, {k:il n'y a que} nous {k:qui} avons accès aux archives anciennes.",
+              "在我们部门里，仅我们有权限查阅旧档案。",
+              "先行词为重读代词 nous 时，qui 后动词配合为第一人称复数 avons"
             ]
           ]
         },
@@ -11080,6 +11095,11 @@
               "Cet artisan {k:n'}a {k:jamais} travaillé {k:que} le bois massif.",
               "这位工匠向来只加工实木。",
               "ne … jamais que 表「向来只」（读到能认）"
+            ],
+            [
+              "Ce billet {k:ne} donne {k:plus seulement} accès au musée, il inclut aussi le jardin.",
+              "这张门票不再只是进入博物馆的凭证，它还包含花园。",
+              "ne … plus seulement 意为「不再只是……」（合语法，区别于表「只剩」的 ne … plus que）"
             ]
           ]
         },

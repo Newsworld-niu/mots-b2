@@ -97,12 +97,14 @@
       "examples": [
         "Ce n'est pas mon manteau.",
         "En août, il n'y a pas de permanence le samedi.",
-        "Nos voisins ne vont pas partir demain."
+        "Nos voisins ne vont pas partir demain.",
+        "On ne devrait jamais mépriser le travail des autres."
       ],
       "drills": [
         { "s": "Non, ce n'est pas mon manteau, le mien est bleu." },
         { "s": "En août, il n'y a pas de permanence le samedi après-midi." },
-        { "s": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève." }
+        { "s": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève." },
+        { "s": "On ne devrait jamais mépriser le travail des autres." }
       ],
       "from": ["A-01", "N-02"],
       "refs": [

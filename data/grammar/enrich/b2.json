@@ -20928,7 +20928,7 @@
         "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de，但动词自带介词 de 如 parler de 须保留）；若前项已用 pas de X，后项对称接 ni de Y 更稳妥（pas de X ni de Y），不要混成 *pas ni 或直接宾语无 pas 的 *ni de",
         "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que、ne pas douter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也成立；从句要表达真否定须加上 pas；否定担心主句（je ne crains pas que）一般不加赘词 ne 但仍触发虚拟式",
         "书面语里 pouvoir、savoir、oser、cesser（后接不定式或 savoir 接间接问句，以及表委婉能力否定的条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词（如 comprendre）及 savoir 接具体名词宾语不能省 pas；正式书面语不可按口语省去 ne",
-        "区分 plus 的读音（勿单凭 s 发不发音判肯否）：否定句末与辅音前、以及比较级辅音形副前均稳定读 [ply]；比较级元音或哑音 h 前稳定联诵读 [plyz]；句末肯定「更多」、算术「加」及 en plus / de plus 稳定读 [plys]；plus de + 名词、动词后 plus que 及否定元音前存在合法读音浮动"
+        "区分 plus 的读音（勿单凭 s 发不发音判肯否）：否定句末与辅音前、以及比较级辅音形副前均稳定读 [ply]；比较级元音或哑音 h 前稳定联诵读 [plyz]；句末肯定「更多」与算术「加」稳定读 [plys]；en plus / de plus、plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定元音前存在 [plyz] 与 [ply] 两读"
       ],
       "walk": {
         "s": "Bien que le directeur n'ait toujours pas répondu, je crains qu'il ne prenne cette décision sans consulter personne, et je n'ose le déranger.",
@@ -21207,7 +21207,7 @@
           "tier": "advanced",
           "group": "并列否定与语体",
           "h": "口语省略 ne、正式书面保留 ne 与书面否定词约束",
-          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas de place），属于自然口语语体特征（读到能认），并非口语错误。但在公文、报告、求职信和正式写作中推荐并按规范保留 ne / n'，包括含 aucun、rien、plus 等否定词的句子（对齐「语体与倒装」与 A1「否定句」引桥）。特别注意 {k:on} + 元音开头动词（如 {k:on n'a pas}、{k:on n'entend rien}）因联诵与口语 on a pas 同音，书面最易漏写 n'；口语常省 ne 的 il y a pas、c'est pas 在正式书面同样须还原为 {k:il n'y a pas}、{k:ce n'est pas}。此外，guère、point、aucunement、nullement 等偏书面否定词在实际用法中极少省略 ne（读到能认）。",
+          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas de place），属于自然口语语体特征（读到能认），并非口语错误。但在公文、报告、求职信和正式写作中推荐并按规范保留 ne / n'，包括含 aucun、rien、plus 等否定词的句子（对齐「语体与倒装」与 A1「否定句」引桥）。特别注意 {k:on} + 元音开头动词因联诵与省 ne 的口语形式同音（如 {k:on n'a pas} 与口语 on a pas 同音，{k:on n'entend rien} 与口语 on entend rien 同音），书面最易漏写 n'；口语常省 ne 的 il y a pas、c'est pas 在正式书面同样须还原为 {k:il n'y a pas}、{k:ce n'est pas}。此外，guère、point、aucunement、nullement 等偏书面否定词在实际用法中极少省略 ne（读到能认）。",
           "formula": [
             "口语常省 ne（读到能认）；正式书面保留：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas}",
             "偏书面否定词（guère / point / aucunement / nullement）极少省略 {k:ne}"
@@ -21240,11 +21240,11 @@
           "tier": "advanced",
           "group": "读音辨义",
           "h": "plus 的稳定读音与可变语境：[ply]、[plyz] 与 [plys]",
-          "text": "不能单凭 plus 末尾 s 发不发音机械判断肯否，须区分稳定语境与浮动语境（与「比较级与最高级」完全对齐）：一、稳定读 [ply]（s 不发音）：否定句末或辅音前（Je n'en veux plus、moi non plus），以及比较级辅音开头形容词/副词前（Cette veste est plus légère）；二、稳定联诵读 [plyz]：比较级元音或哑音 h 开头形容词/副词前（Ce roman est plus utile）；三、稳定读 [plys]：句末肯定表「更多」（J'en veux plus !）、算术加号（Quatre plus deux font six），以及短语 en plus / de plus；四、可变浮动语境（当代法语两读并存，不可判错）：plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定 ne … plus 后接元音开头词（如 plus aucun）则存在联诵 [plyz] 与不联诵 [ply] 两读（读到能认）。",
+          "text": "不能单凭 plus 末尾 s 发不发音机械判断肯否，须区分稳定语境与浮动语境（与「比较级与最高级」完全对齐）：一、稳定读 [ply]（s 不发音）：否定句末或辅音前（Je n'en veux plus、moi non plus），以及比较级辅音开头形容词/副词前（Cette veste est plus légère）；二、稳定联诵读 [plyz]：比较级元音或哑音 h 开头形容词/副词前（Ce roman est plus utile）；三、稳定读 [plys]：句末肯定表「更多」（J'en veux plus !）与算术加号（Quatre plus deux font six）；四、可变浮动语境（当代法语两读并存，不可判错）：en plus / de plus、plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定 ne … plus 后接元音开头词（如 plus aucun）则存在联诵 [plyz] 与不联诵 [ply] 两读（读到能认）。",
           "formula": [
             "稳定 [ply]：否定句末/辅音前 · 比较级辅音形副前；稳定 [plyz]：比较级元音/哑音 h 前",
-            "稳定 [plys]：句末肯定「更多」· 算术「加」· en plus / de plus",
-            "浮动（两读皆合法）：plus de + 名词 / 动词后 plus que（[plys] 或 [ply]）· 否定元音前（[plyz] 或 [ply]）"
+            "稳定 [plys]：句末肯定「更多」· 算术「加」",
+            "浮动（两读皆合法）：en plus / de plus · plus de + 名词/数字 · 动词后 plus que · 辅音前 plus … plus（[plys] 或 [ply]）· 否定元音前（[plyz] 或 [ply]）"
           ],
           "ex": [
             [
@@ -21268,19 +21268,19 @@
               "肯定句末表「更多」→ plus 稳定读 [plys]"
             ],
             [
-              "Quatre {k:plus} deux font six ; {k:de plus}, il a ajouté deux exercices {k:en plus}.",
-              "四加二等于六；此外，他还多加了两道练习题。",
-              "算术加号、de plus 与 en plus 均稳定读 [plys]"
+              "Quatre {k:plus} deux font six.",
+              "四加二等于六。",
+              "算术加号 plus 稳定读 [plys]"
             ],
             [
-              "Il a {k:plus} de temps libre et il lit {k:plus} que son frère.",
-              "他空闲时间更多，读的书也比他哥哥多。",
-              "plus de + 名词与动词后 plus que 存在 [plys] 与 [ply] 两读（读到能认）"
+              "Il a {k:plus} de temps libre et il lit {k:plus} que son frère ; {k:en plus}, il prend des notes.",
+              "他空闲时间更多，读的书也比他哥哥多；而且他还做笔记。",
+              "plus de + 名词、动词后 plus que 与 en plus 均存在 [plys] 与 [ply] 两读（读到能认）"
             ],
             [
-              "Il y a {k:plus} de dix inscrits ; {k:plus} tu lis, {k:plus} tu progresses.",
-              "有十多位报名者；你读得越多，进步越快。",
-              "plus de + 数字与辅音前 plus … plus 存在 [plys] 与 [ply] 两读（读到能认）"
+              "{k:De plus}, il y a {k:plus} de dix inscrits ; {k:plus} tu lis, {k:plus} tu progresses.",
+              "此外，还有十多位报名者；你读得越多，进步越快。",
+              "de plus、plus de + 数字与辅音前 plus … plus 均存在 [plys] 与 [ply] 两读（读到能认）"
             ],
             [
               "Depuis ce déménagement, je {k:n'}ai {k:plus} aucun doute.",
@@ -21795,7 +21795,7 @@
         { "match": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Il ne travaille plus dans cette banque », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Tu ne viens pas ? Moi non plus », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
-        { "match": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « En plus, la réunion a été reportée à lundi ; de plus, la salle change », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "À cause de ses allergies, elle ne met pas de lait ni de beurre dans cette pâte.", "g": "nn-pas-de-ni-de" },
         { "match": "Ce studio est très simple : il n'a ni balcon ni ascenseur.", "g": "nn-pas-de-ni-de" },
         { "match": "Pendant la panne de courant, il n'y avait pas de chauffage ni d'eau chaude dans l'immeuble.", "g": "nn-pas-de-ni-de" },
@@ -21843,7 +21843,7 @@
         { "match": "Dans un essai soutenu contenant « guère », on écrit : « Cette hypothèse ne convainc guère les spécialistes. »", "g": "nn-register-ne" },
         { "match": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
-        { "match": "Dans « Quatre plus deux font six ; de plus, le calcul est simple », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Il y a plus de dix inscrits : plus tu lis, plus tu progresses », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Depuis ce déménagement, je n'ai plus aucun doute », la prononciation de « plus » devant « aucun » est /plyz/ ou /ply/.", "g": "nn-plus-pronunciation" },

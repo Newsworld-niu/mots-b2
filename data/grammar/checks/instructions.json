@@ -194,7 +194,7 @@
     "source": "data/grammar/coverage/restriction.json#rest-ni-ni-omit-indef-partitif"
   },
   "restriction:176e6g8": {
-    "cue": "用 il n'y a que … qui 改写",
+    "cue": "用 il n'y a que … qui 改写（其余成分保持原位）",
     "starts": "Il n'y a que",
     "source": "data/grammar/coverage/restriction.json#rest-subject-il-ny-a-que-person"
   },
@@ -212,5 +212,66 @@
     "cue": "用 plus 构成限制",
     "starts": "plus",
     "source": "data/grammar/coverage/restriction.json#rest-sans-ni-and-plus-que"
+  },
+  "restriction:1xfxpag": {
+    "cue": "直接陈述当前常规流程，不用设想、往事或后续安排口吻",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-verb-ne-faire-que-avoir-qua"
+  },
+  "restriction:3ivikr": {
+    "cue": "其余成分保持原位",
+    "starts": "Ce train ne s'arrête",
+    "source": "data/grammar/coverage/restriction.json#rest-ne-que-focus-compound"
+  },
+  "negation:19bp1lp": {
+    "cue": "其余成分保持原位",
+    "starts": "Je n'ai rencontré",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:76logu": {
+    "cue": "其余成分保持原位",
+    "starts": "Elle n'a rien",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:p7jejk": {
+    "cue": "其余成分保持原位",
+    "starts": "Je ne l'ai pas",
+    "source": "data/grammar/coverage/negation.json#neg-pronoun-clitic-frame"
+  },
+  "negation:1aqv1wm": {
+    "cue": "其余成分保持原位",
+    "starts": "Je préfère ne pas",
+    "source": "data/grammar/coverage/negation.json#neg-inf-preposed-core"
+  },
+  "negation-nuances:1gczmig": {
+    "cue": "其余成分保持原位",
+    "starts": "Elle ne travaille plus",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:z4pc6c": {
+    "cue": "其余成分保持原位",
+    "starts": "Nous n'allons nulle part",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:1umoct6": {
+    "cue": "用 pas de … ni de … 改写",
+    "starts": "L'entreprise ne verse pas",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-pas-de-ni-de-symmetry"
+  },
+  "negation-nuances:n703p1": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ppct1n": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ykf03o": {
+    "cue": "句中多了一个否定词，只删不换（不增改其余词）",
+    "starts": "trouvé",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-chain-redundant-pas-error"
   }
 }

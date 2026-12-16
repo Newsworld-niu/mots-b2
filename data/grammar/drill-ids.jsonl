@@ -8690,6 +8690,8 @@
 {"id":"restriction:1ha30zp","key":["Ni toi ni moi","ne savons","où le dossier a été rangé"]}
 {"id":"restriction:ju8rez","key":["Ni toi ni ton frère","ne pourrez","entrer sans badge d'accès"]}
 {"id":"restriction:aq8pv3","key":["Ni l'un ni l'autre","ne sont parvenus","à résoudre cette énigme"]}
+{"id":"negation-nuances:n703p1","key":["Depuis le mois dernier les négociations n'ont","pas guère avancé",""]}
+{"id":"negation-nuances:23h4mo","key":["Dans En plus la réunion a été reportée à lundi de plus la salle change la prononciation de plus est","plys ou ply",""]}
 {"id":"negation-nuances:gt0ln0","key":["Tous les invités sont venus Non","pas tous","deux collègues étaient en déplacement"]}
 {"id":"negation-nuances:hyz1qw","key":["Il se souvient des règles principales mais il n'a","pas tout","retenu"]}
 {"id":"negation-nuances:1p3yqsg","key":["Tu vas souvent à la piscine Non je n'y vais","pas toujours","seulement quand j'ai le temps"]}
@@ -8699,7 +8701,7 @@
 {"id":"negation-nuances:12wn302","key":["Il arrive parfois en retard mais il n'est","pas toujours","en retard ce matin il était là à l'heure"]}
 {"id":"negation-nuances:1p76u6n","key":["Vingt ans de travail acharné pour bâtir ce laboratoire ce","n'est pas rien",""]}
 {"id":"negation-nuances:19jfo3m","key":["Elle a accepté cette mission délicate","non sans","hésitation"]}
-{"id":"negation-nuances:r3atii","key":["Je ne prends","pas guère","de café après seize heures"]}
+{"id":"negation-nuances:ppct1n","key":["Je ne prends","pas guère de","café après seize heures"]}
 {"id":"negation-nuances:ykf03o","key":["Elle a tout vérifié mais elle n'a","pas trouvé aucun","défaut sur la pièce"]}
 {"id":"negation-nuances:kl5dnm","key":["Dans cet arrêt la cour n'a","nulle part","mentionné la demande déposée par l'association en mars"]}
 {"id":"negation-nuances:1eh4u5p","key":["Malgré les assurances données cette réforme","n'est pas sans","conséquence pour les communes"]}
@@ -8716,7 +8718,7 @@
 {"id":"negation-nuances:1216cc0","key":["Dans un essai soutenu contenant guère on écrit Cette hypothèse","ne convainc guère","les spécialistes"]}
 {"id":"negation-nuances:frm68x","key":["Dans Ce roman est plus utile que ce manuel le mot plus se prononce","plyz",""]}
 {"id":"negation-nuances:tc9p4b","key":["Dans Cette veste est plus légère que ce manteau le mot plus se prononce","ply",""]}
-{"id":"negation-nuances:17ek2g8","key":["Dans Quatre plus deux font six de plus le calcul est simple le mot plus se prononce","plys",""]}
+{"id":"negation-nuances:1au7kvw","key":["Dans Quatre plus deux font six le mot plus se prononce","plys",""]}
 {"id":"negation-nuances:rzo2zu","key":["Dans Il a plus de temps libre et il lit plus que son frère la prononciation de plus est","plys ou ply",""]}
 {"id":"negation-nuances:dxpyh","key":["Dans Il y a plus de dix inscrits plus tu lis plus tu progresses la prononciation de plus est","plys ou ply",""]}
 {"id":"negation-nuances:1q782uk","key":["Dans Depuis ce déménagement je n'ai plus aucun doute la prononciation de plus devant aucun est","plyz ou ply",""]}

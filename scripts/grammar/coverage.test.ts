@@ -2,9 +2,10 @@ import { indicativeDistractors } from "./compounds.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
+import { drillId, drillTier, normAnswer, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
+import { skipped } from "../../src/store/grammar-skip.ts";
 import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
@@ -6252,12 +6253,13 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   type Contract6a = {
     listers: { model: string; mode: string }[];
     candidates: { id: string; by: string; text: string }[];
-    decisions: { id: string; topic: string; positions: Record<string, string>; items: string[]; candidates: string[] }[];
+    decisions: { id: string; topic: string; positions: Record<string, string>; ruling: string; items: string[]; candidates: string[] }[];
     items: {
       id: string;
       kind: string;
       strength: "must" | "preferred" | "recognize";
       rule: string;
+      claim: string;
       from: string[];
       wrong?: string[];
       examples: string[];
@@ -6536,10 +6538,18 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     assert.equal(gradeWritten(cig, bad).result, "wrong", `cigty8 must reject '${bad}'`);
   }
 
-  // 8. negation-nuances:1xq1nxj aligned with comparatif#comp-plus-pron
-  const dPlus = drillById(nnPt, "negation-nuances:1xq1nxj");
+  // 8. negation-nuances:1xq1nxj migrated & aligned with OQLF/TLFi and comparatif#comp-plus-pron (en plus / de plus allow /plys/ and /ply/)
+  const changes6a = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const plusChange = changes6a.find((c) => c.from === "negation-nuances:1xq1nxj");
+  assert.ok(plusChange && "to" in plusChange, "1xq1nxj must be migrated in drill-changes.json");
+  const dPlus = drillById(nnPt, plusChange.to);
   assert.equal(dPlus.k, "c");
-  assert.equal(dPlus.s.slice(dPlus.b[0], dPlus.b[1]), "/plys/");
+  assert.equal(dPlus.s.slice(dPlus.b[0], dPlus.b[1]), "/plys/ ou /ply/");
+  assert.ok(nnPt.drillAliases?.[plusChange.to]?.includes("negation-nuances:1xq1nxj"), "1xq1nxj must be in drillAliases");
+  assert.equal(skipped(nnPt, dPlus, new Set(["negation-nuances:1xq1nxj"])), true, "old gramSkip for 1xq1nxj must skip migrated drill");
   assert.doesNotMatch(dPlus.y ?? "", /读\s*s\s*就是肯定|不读\s*s\s*就是否定/u);
 
   // 9. Frozen hits & LT baseline entries for all 3 6a points reduced to 0
@@ -6589,9 +6599,15 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   assert.doesNotMatch(negPt.decide[1], /aucun[^？]*ni\s*…\s*ni[^？]*作主语/u);
   assert.match(negPt.decide[1], /ni\s*…\s*ni.*数与人称配合/u);
 
-  // R3: nn-register-ne homophony only for on + vowel verb, not il n'y a pas / ce n'est pas
+  // R3: nn-register-ne & neg-register-ne homophony only for on + vowel verb, paired accurately
   const nnRegRule = nnPt.rules.find((r) => r.id === "nn-register-ne")!;
-  assert.doesNotMatch(nnRegRule.text, /il n'y a pas.*同音|ce n'est pas.*同音/u);
+  const negRegRule = negPt.rules.find((r) => r.id === "neg-register-ne")!;
+  for (const r of [nnRegRule, negRegRule]) {
+    assert.doesNotMatch(r.text, /il n'y a pas.*同音|ce n'est pas.*同音/u);
+    assert.doesNotMatch(r.text, /on n'entend rien[^。；]*on a pas\s*(?:同音|相同)/u, `${r.id}: must not equate on n'entend rien with on a pas`);
+    assert.match(r.text, /on n'a pas[^。；]*on a pas[^。；]*同音/u, `${r.id}: must pair on n'a pas with on a pas`);
+    assert.match(r.text, /on n'entend rien[^。；]*on entend rien[^。；]*同音/u, `${r.id}: must pair on n'entend rien with on entend rien`);
+  }
 
   // R4: five choice drills have visible cues excluding distractors
   const dPasTout = findDrill(nnPt, "n'a pas tout retenu");
@@ -6634,15 +6650,40 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   assert.match(dStock.s, /Presque tout a été vendu/u);
   assert.doesNotMatch(dStock.e?.["plus seulement"] ?? "", /已有\s*ne，不能与\s*seulement\s*叠用/u);
 
-  // R7: written-register hints explicit for a2ofwj, 14pc7kv, 18s6jzl, cigty8; 130yzmi points to elision; 74zzko drops unanchored ne-drop
+  // R7: written-register hints explicit for all ne-requiring drills (seq 1 + seq 2)
   for (const [pt, did] of [
     [nnPt, "negation-nuances:a2ofwj"],
     [restPt, "restriction:14pc7kv"],
     [restPt, "restriction:18s6jzl"],
     [restPt, "restriction:cigty8"],
     [restPt, "restriction:o0h81c"],
+    [negPt, "negation:f8ffvy"],
+    [nnPt, "negation-nuances:kqk4yu"],
+    [restPt, "restriction:1x1nidn"],
+    [restPt, "restriction:3arxre"],
+    [negPt, "negation:lf5ejk"],
+    [negPt, "negation:1r6nxl5"],
+    [negPt, "negation:1te34b3"],
+    [nnPt, "negation-nuances:m2b7ty"],
   ] as const) {
     assert.match(drillById(pt, did).h ?? "", /规范书面语/u, `${did} must anchor 规范书面语 in h`);
+  }
+  // Every new t/f/x drill in coverage-syntax-6a.json whose accepted answer contains ne/n' must explicitly require formal written register or ne in h or s
+  const neTokenRe = /(?:^|[\s«"'(])(?:ne\s|n['’])/i;
+  const regOrNeCueRe = /规范书面语|正式书面|书面语|保留\s*ne|写出\s*ne|补上\s*ne|用\s*ne|含\s*ne/u;
+  for (const id of BATCH_6A) {
+    const pt = pointById(id);
+    for (const rawD of raw6a.drills[id] ?? []) {
+      const k = rawD.k ?? "c";
+      if (!["t", "f", "x"].includes(k)) continue;
+      const plain = (rawD.s ?? "").replace(/[[\]{}]/g, "");
+      const built = pt.drills.find((x) => (x.k === "x" ? k === "x" && x.q === rawD.q : x.k === k && x.s === plain));
+      assert.ok(built, `${id}: missing built ${k} drill for ${plain || rawD.q}`);
+      const answers = built.k === "f" ? built.r : built.k === "t" || built.k === "x" ? built.a : [];
+      if (answers.some((ans) => neTokenRe.test(ans))) {
+        assert.match(built.h ?? "", regOrNeCueRe, `${built.id}: new ${k} drill with ne/n' answer must explicitly anchor register or ne in h`);
+      }
+    }
   }
   const d130 = drillById(restPt, "restriction:130yzmi");
   assert.equal(d130.k, "c");
@@ -6665,12 +6706,59 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   ]) {
     assert.equal(gradeWritten(d1o8, ok).result, "right", `1o8aqu9 must accept '${ok}'`);
   }
-  const instr = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<string, { cue: string; starts?: string }>;
+  const instr = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<
+    string,
+    { cue: string; starts?: string; tense?: string; compound?: boolean; source?: string }
+  >;
   assert.ok(instr["negation:1o8aqu9"]?.starts === "Non, je", "1o8aqu9 must be registered in instructions.json");
   assert.equal(gradeWritten(writtenDrillById(negPt, "negation:1m7u4r3"), "n'ouvraient pas").result, "right");
   assert.equal(gradeWritten(writtenDrillById(negPt, "negation:1aencvb"), "n'avait pas").result, "right");
-  assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:1xfxpag"), "n'aurez qu'à").result, "right");
   assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:1wcm73m"), "n'ont fait que").result, "right");
+  // R8 seq 2: 1xfxpag restricts to direct present indicative (excludes future/cond/imp) via h + instructions.json
+  const d1xf = writtenDrillById(restPt, "restriction:1xfxpag");
+  assert.equal(gradeWritten(d1xf, "n'avez qu'à").result, "right");
+  for (const excluded of ["n'aurez qu'à", "n'auriez qu'à", "n'aviez qu'à"]) {
+    assert.equal(gradeWritten(d1xf, excluded).result, "wrong", `1xfxpag must exclude '${excluded}' under present instruction`);
+  }
+  const i1xf = instr["restriction:1xfxpag"];
+  assert.ok(i1xf && i1xf.tense === "pres" && i1xf.compound === false, "1xfxpag must register present tense in instructions.json");
+  assert.ok((d1xf.h ?? "").includes(i1xf.cue), "1xfxpag h must contain registered instruction cue");
+  assert.match(d1xf.h ?? "", /非委婉设想|不用设想/u, "1xfxpag h must exclude conditional suggestion");
+  assert.match(d1xf.h ?? "", /往事/u, "1xfxpag h must exclude imperfect past");
+  assert.match(d1xf.h ?? "", /后续安排/u, "1xfxpag h must exclude future");
+  // R8 seq 2: transform drills with movable adverbials lock order via h + instructions.json starts (excluding concrete fronted forms)
+  for (const [pt, did, fronted] of [
+    [negPt, "negation:19bp1lp", "Devant la gare, je n'ai rencontré personne."],
+    [negPt, "negation:76logu", "Ce matin, elle n'a rien mangé."],
+    [negPt, "negation:p7jejk", "À la bibliothèque, je ne l'ai pas vu."],
+    [negPt, "negation:1aqv1wm", "Ce soir, je préfère ne pas rester à la maison."],
+    [nnPt, "negation-nuances:1gczmig", "Dans cette agence, elle ne travaille plus."],
+    [nnPt, "negation-nuances:z4pc6c", "Ce week-end, nous n'allons nulle part."],
+    [restPt, "restriction:3ivikr", "À Dijon, ce train ne s'arrête que."],
+    [restPt, "restriction:176e6g8", "À Lyon, il n'y a que mon frère qui habite encore."],
+  ] as const) {
+    const wd = writtenDrillById(pt, did);
+    assert.equal(wd.k, "x");
+    const rule = instr[did];
+    assert.ok(rule?.starts, `${did} must register starts in instructions.json`);
+    assert.match(wd.h ?? "", /其余成分保持原位/u, `${did} h must lock element order`);
+    assert.ok((wd.h ?? "").includes(rule.cue), `${did} h must include registered instruction cue`);
+    assert.equal(gradeWritten(wd, fronted).result, "wrong", `${did} must reject fronted variant '${fronted}'`);
+    assert.ok(
+      !normAnswer(fronted).startsWith(normAnswer(rule.starts) + " "),
+      `${did} instruction starts '${rule.starts}' must exclude '${fronted}'`,
+    );
+    assert.ok(
+      normAnswer(wd.a[0]).startsWith(normAnswer(rule.starts) + " "),
+      `${did} primary answer must satisfy instruction starts '${rule.starts}'`,
+    );
+  }
+  // R8 seq 2: 1umoct6 accepts swapped order & registers pas de...ni de instruction
+  const d1um = writtenDrillById(nnPt, "negation-nuances:1umoct6");
+  assert.equal(d1um.k, "x");
+  assert.equal(gradeWritten(d1um, "L'entreprise ne verse pas de prime ni d'indemnité de transport.").result, "right");
+  assert.equal(gradeWritten(d1um, "L'entreprise ne verse pas d'indemnité de transport ni de prime.").result, "right");
+  assert.ok(instr["negation-nuances:1umoct6"]?.starts === "L'entreprise ne verse pas", "1umoct6 must register instruction in instructions.json");
 
   // R9: comma before second ni accepted on all ni...ni written/transform/fix drills
   for (const [pt, did, accepted] of [
@@ -6695,12 +6783,55 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     }
   }
 
-  // R10: fix drills accept legal alternatives (and r3atii anchors weak negation)
-  assert.equal(gradeWritten(writtenDrillById(nnPt, "negation-nuances:ykf03o"), "pas trouvé de").result, "right");
-  const dR3a = writtenDrillById(nnPt, "negation-nuances:r3atii");
-  assert.match(dR3a.h ?? "", /几乎不/u);
-  assert.equal(gradeWritten(dR3a, "guère").result, "right");
-  assert.equal(gradeWritten(dR3a, "presque pas").result, "right");
+  // R10 seq 2: r3atii, 1qbpj01 (migrated) & ykf03o use delete-only h + instructions.json starts so legal repairs are unique
+  const dGuereNew = writtenDrillById(nnPt, findDrill(nnPt, "Je ne prends pas guère de café après seize heures.").id!);
+  assert.equal(dGuereNew.k, "f");
+  assert.equal(gradeWritten(dGuereNew, "guère de").result, "right");
+  for (const excluded of ["presque pas de", "pratiquement pas de", "quasiment pas de", "pas de"]) {
+    assert.equal(gradeWritten(dGuereNew, excluded).result, "wrong", `r3atii successor must reject '${excluded}' under delete-only h`);
+  }
+  const iGuereNew = instr[dGuereNew.id!];
+  assert.ok(iGuereNew?.starts === "guère", `${dGuereNew.id} must register starts='guère' in instructions.json`);
+  assert.match(dGuereNew.h ?? "", /只删不换/u);
+  assert.match(dGuereNew.h ?? "", /几乎不/u);
+  assert.ok((dGuereNew.h ?? "").includes(iGuereNew.cue));
+  assert.doesNotMatch(dGuereNew.y ?? "", /presque pas/u, "r3atii successor y must match r");
+  for (const excluded of ["presque pas de", "pratiquement pas de", "quasiment pas de", "pas de"]) {
+    assert.ok(!normAnswer(excluded).startsWith(normAnswer(iGuereNew.starts) + " "), `instruction starts must exclude '${excluded}'`);
+  }
+
+  const guerePubChange = changes6a.find((c) => c.from === "negation-nuances:1qbpj01");
+  assert.ok(guerePubChange && "to" in guerePubChange, "1qbpj01 must be migrated in drill-changes.json");
+  const dGuerePub = writtenDrillById(nnPt, guerePubChange.to);
+  assert.equal(dGuerePub.k, "f");
+  assert.ok(nnPt.drillAliases?.[guerePubChange.to]?.includes("negation-nuances:1qbpj01"), "1qbpj01 must be in drillAliases");
+  assert.equal(skipped(nnPt, dGuerePub, new Set(["negation-nuances:1qbpj01"])), true, "old gramSkip for 1qbpj01 must skip migrated drill");
+  assert.equal(gradeWritten(dGuerePub, "guère avancé").result, "right");
+  for (const excluded of ["presque pas avancé", "pratiquement pas avancé", "quasiment pas avancé", "pas avancé"]) {
+    assert.equal(gradeWritten(dGuerePub, excluded).result, "wrong", `1qbpj01 successor must reject '${excluded}' under delete-only h`);
+  }
+  const iGuerePub = instr[dGuerePub.id!];
+  assert.ok(iGuerePub?.starts === "guère", `${dGuerePub.id} must register starts='guère' in instructions.json`);
+  assert.match(dGuerePub.h ?? "", /只删不换/u);
+  assert.match(dGuerePub.h ?? "", /几乎不/u);
+  assert.ok((dGuerePub.h ?? "").includes(iGuerePub.cue));
+  assert.doesNotMatch(dGuerePub.y ?? "", /presque pas/u, "1qbpj01 successor y must match r");
+
+  const dYkf = writtenDrillById(nnPt, "negation-nuances:ykf03o");
+  assert.equal(dYkf.k, "f");
+  assert.equal(gradeWritten(dYkf, "trouvé aucun").result, "right");
+  for (const excluded of ["pas trouvé de", "pas trouvé un seul", "pas trouvé le moindre", "pas trouvé"]) {
+    assert.equal(gradeWritten(dYkf, excluded).result, "wrong", `ykf03o must reject '${excluded}' under delete-only h`);
+  }
+  const iYkf = instr["negation-nuances:ykf03o"];
+  assert.ok(iYkf?.starts === "trouvé", "ykf03o must register starts='trouvé' in instructions.json");
+  assert.match(dYkf.h ?? "", /只删不换/u);
+  assert.ok((dYkf.h ?? "").includes(iYkf.cue));
+  assert.doesNotMatch(dYkf.y ?? "", /pas trouvé de/u, "ykf03o y must match r");
+  for (const excluded of ["pas trouvé de", "pas trouvé un seul", "pas trouvé le moindre", "pas trouvé"]) {
+    assert.ok(!normAnswer(excluded).startsWith(normAnswer(iYkf.starts) + " "), `ykf03o instruction starts must exclude '${excluded}'`);
+  }
+
   assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:t7hlci"), "ne connaît").result, "right");
   assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:3arxre"), "ouvre uniquement").result, "right");
   const d12f = writtenDrillById(restPt, "restriction:12f24ee");
@@ -6730,7 +6861,37 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   hasExAndDrill(covNn, "nn-str-toujours-pas-order", /\bpas toujours\b/i, "pas toujours contrast");
   hasExAndDrill(covNn, "nn-chain-meaningful-reversal", /\bpas sans\b/i, "pas sans");
   hasExAndDrill(covNn, "nn-sans-neg-words-inf-order", /\bsans jamais\b/i, "sans jamais");
-  hasExAndDrill(covNn, "nn-plus-pron-stable", /\bde plus\b/i, "de plus");
+  // R11 seq 2 (1): arithmetic + stays in stable [plys]; de plus / en plus move to variable [plys]/[ply]; NO drill penalizes /ply/ on de plus / en plus
+  hasExAndDrill(covNn, "nn-plus-pron-stable", /\bQuatre plus deux font six\b/i, "arithmetic plus");
+  assert.doesNotMatch(itemOf(covNn, "nn-plus-pron-stable").claim, /en plus|de plus/i, "stable plus claim must not include en plus / de plus");
+  assert.match(itemOf(covNn, "nn-plus-pron-variable").claim, /en plus.*de plus|de plus.*en plus/i, "variable plus claim must include en plus / de plus");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\bde plus\b/i, "de plus variable");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\ben plus\b/i, "en plus variable");
+  for (const d of nnPt.drills) {
+    if (d.k === "c" && /\b(?:de|en)\s+plus\b/i.test(d.s) && /prononce|prononciation/i.test(d.s)) {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      assert.notEqual(ans, "/plys/", `${d.id}: de plus / en plus must not require /plys/ only`);
+      assert.ok(!d.o.includes("/ply/"), `${d.id}: de plus / en plus must not use /ply/ as distractor`);
+    }
+  }
+  const nnPlusRule = nnPt.rules.find((r) => r.id === "nn-plus-pronunciation")!;
+  assert.doesNotMatch(nnPlusRule.text, /稳定读\s*\[plys\][^；。]*(?:en plus|de plus)/u);
+  assert.match(nnPlusRule.text, /可变浮动语境[^。]*(?:en plus|de plus)/u);
+  const basePts = JSON.parse(readFileSync("data/grammar/points.json", "utf8")) as { points: { id: string; decide?: string[] }[] };
+  const baseNn = basePts.points.find((p) => p.id === "negation-nuances")!;
+  assert.doesNotMatch((baseNn.decide ?? []).join(" "), /en plus、de plus[^。]*发清音\s*\[plys\]/u);
+  assert.doesNotMatch(covNn.decisions.find((d) => d.id === "D-NN-04")!.ruling, /en\/de plus\s*\[plys\]/u);
+  // R11 seq 2 (2): neg-simple-cest-ilya-semiaux covers non-aller semi-auxiliary (devoir) with example and drill
+  hasExAndDrill(covNeg, "neg-simple-cest-ilya-semiaux", /\bdevrait\b/i, "non-aller semi-auxiliary devoir");
+  // R11 seq 2 (3): rest-ni-ni-coord-basic has both example & drill for predicate (表语) and object (宾语)
+  hasExAndDrill(covRest, "rest-ni-ni-coord-basic", /n'est ni trop grand ni trop cher/i, "ni...ni predicate");
+  hasExAndDrill(covRest, "rest-ni-ni-coord-basic", /n'aime ni le thé ni le café/i, "ni...ni object");
+  // R11 seq 2 (4): ne...plus seulement has positive example in rest-sans-ni-and-plus-que; blocker does not make unbacked sub-claim
+  assert.ok(
+    itemOf(covRest, "rest-sans-ni-and-plus-que").examples.some((ex) => /\bne\b[^.]*\bplus seulement\b/i.test(ex)),
+    "rest-sans-ni-and-plus-que must have a positive example for ne...plus seulement",
+  );
+  assert.doesNotMatch(itemOf(covRest, "rest-ne-que-no-seulement-blocker").claim, /plus seulement/i);
   hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus de dix\b/i, "plus de + digit");
   hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus tu lis,\s*plus tu\b/i, "plus...plus before consonant");
   hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus aucun\b/i, "negative plus before vowel");
@@ -6746,7 +6907,10 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
   const dMoiQui = findDrill(restPt, "il n'y a que moi qui sais");
   assert.equal(dMoiQui.k, "c");
   assert.ok(dMoiQui.o.filter((o) => o.startsWith("qui ")).length >= 3, "moi qui drill must test person agreement across qui options");
-  hasExAndDrill(covRest, "rest-subject-il-ny-a-que-person", /il n'y a que vous qui/i, "il n'y a que vous qui");
+  // R12 seq 2: il n'y a que + moi / toi / nous / vous + qui all have both example and drill
+  for (const pron of ["moi", "toi", "nous", "vous"] as const) {
+    hasExAndDrill(covRest, "rest-subject-il-ny-a-que-person", new RegExp(`il n'y a que ${pron} qui`, "i"), `il n'y a que ${pron} qui`);
+  }
   const dVousQui = findDrill(restPt, "il n'y a que vous qui");
   assert.equal(dVousQui.k, "c");
   assert.ok(dVousQui.o.filter((o) => o.startsWith("qui ")).length >= 3, "vous qui drill must test person agreement across qui options");

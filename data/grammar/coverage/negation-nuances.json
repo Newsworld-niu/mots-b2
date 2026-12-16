@@ -518,22 +518,21 @@
       "rule": "nn-plus-pronunciation",
       "kind": "condition",
       "strength": "must",
-      "claim": "plus 稳定读音：否定句末/辅音前及比较级辅音形副前读 [ply]，比较级元音/哑音 h 前读 [plyz]，句末肯定「更多」、算术加号及 en plus / de plus 读 [plys]",
+      "claim": "plus 稳定读音：否定句末/辅音前及比较级辅音形副前读 [ply]，比较级元音/哑音 h 前读 [plyz]，句末肯定「更多」及算术加号读 [plys]",
       "cue": "不能单凭 plus 末尾 s 发不发音机械判断肯否",
       "examples": [
         "Je n'en veux plus.",
         "Cette veste est plus légère que ce manteau.",
         "Ce roman est plus utile que ce manuel.",
         "Ce gâteau est délicieux, j'en veux plus !",
-        "Quatre plus deux font six ; de plus, il a ajouté deux exercices en plus."
+        "Quatre plus deux font six."
       ],
       "drills": [
         { "s": "Dans « Je n'en veux plus », le mot « plus » se prononce /ply/." },
         { "s": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/." },
         { "s": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/." },
         { "s": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/." },
-        { "s": "Dans « Quatre plus deux font six ; de plus, le calcul est simple », le mot « plus » se prononce /plys/." },
-        { "s": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/." }
+        { "s": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/." }
       ],
       "from": ["A-08", "N-09", "O-05"],
       "cross": {
@@ -550,20 +549,22 @@
       "rule": "nn-plus-pronunciation",
       "kind": "register",
       "strength": "recognize",
-      "claim": "plus de + 名词/数字、动词后 plus que、辅音前 plus…plus（[plys] / [ply]）及否定元音前（[plyz] / [ply]）存在合法读音浮动",
+      "claim": "en plus / de plus、plus de + 名词/数字、动词后 plus que、辅音前 plus…plus（[plys] / [ply]）及否定元音前（[plyz] / [ply]）存在合法读音浮动",
       "cue": "可变浮动语境（当代法语两读并存，不可判错）",
       "examples": [
-        "Il a plus de temps libre et il lit plus que son frère.",
-        "Il y a plus de dix inscrits ; plus tu lis, plus tu progresses.",
+        "Il a plus de temps libre et il lit plus que son frère ; en plus, il prend des notes.",
+        "De plus, il y a plus de dix inscrits ; plus tu lis, plus tu progresses.",
         "Depuis ce déménagement, je n'ai plus aucun doute."
       ],
       "drills": [
+        { "s": "Dans « En plus, la réunion a été reportée à lundi ; de plus, la salle change », la prononciation de « plus » est /plys/ ou /ply/." },
         { "s": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/." },
         { "s": "Dans « Il y a plus de dix inscrits : plus tu lis, plus tu progresses », la prononciation de « plus » est /plys/ ou /ply/." },
         { "s": "Dans « Depuis ce déménagement, je n'ai plus aucun doute », la prononciation de « plus » devant « aucun » est /plyz/ ou /ply/." }
       ],
       "from": ["A-08", "N-09", "O-05"],
       "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Prononciation de plus (en plus, de plus, plus de, plus que)", "status": "unchecked" },
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "Flottement phonétique de plus devant de et que", "status": "unchecked" }
       ]
     },
@@ -921,7 +922,7 @@
         "neon": "细列 plus 稳定读音为 must，变化浮动读音（plus de / plus que / 比例 / 否定元音前）为 preferred/recognize",
         "opus": "否定与比较 plus 读音列为 must，强调不能用 s 是否发音直接推肯否（比较级辅音前肯定也读 [ply]）"
       },
-      "ruling": "稳定读音（含比较级辅音前 [ply]、元音前 [plyz]、句末肯定与算术与 en/de plus [plys]）定为 must，可变浮动语境定为 recognize，与 comparatif#comp-plus-pron 双向互链并校准 1xq1nxj",
+      "ruling": "稳定读音（含比较级辅音前 [ply]、元音前 [plyz]、句末肯定与算术加号 [plys]）定为 must，可变浮动语境（含 en plus / de plus、plus de、动词后 plus que、辅音前 plus…plus 的 [plys]/[ply] 两读及否定元音前 [plyz]/[ply] 两读）定为 recognize，与 comparatif#comp-plus-pron 双向互链并按 OQLF/TLFi 迁移校准 1xq1nxj（不再将 /ply/ 判错）",
       "reason": "消除旧讲义把 s 不发音等同于否定的过度简化，保持跨点语音口径一致",
       "items": ["nn-plus-pron-stable", "nn-plus-pron-variable"],
       "candidates": ["A-08", "N-09", "O-05"]

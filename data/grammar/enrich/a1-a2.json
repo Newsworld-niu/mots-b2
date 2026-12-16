@@ -4308,7 +4308,7 @@
           "text": "在现在时、未完成过去时、简单将来时等简单时态里，{k:ne} 放在变位动词前，{k:pas}（或 jamais、plus、rien 等）紧跟在变位动词后。动词以元音、哑音 h 或代词 y 开头时，ne 省音为 {k:n'}（Il n'aime pas、Je n'habite pas、Il n'y a pas）；以嘘音 h 开头时阻断省音（Je ne hais personne）。c'est 变否定时还原为 {k:ce n'est pas}；最近将来时（aller + 不定式）与半助动词结构夹住变位动词，不定式留在后面；修饰动词的程度副词 beaucoup 放在 pas 之后构成部分否定（ne sort pas beaucoup；详见「副词」）。",
           "formula": [
             "主语 + {k:ne} (n') + 变位动词 + {k:pas} / {k:jamais} / {k:plus} + 其余成分（嘘音 h 前不省音）",
-            "c'est → {k:ce n'est pas}；il y a → {k:il n'y a pas}；半助动词：{k:ne} + aller / pouvoir + {k:pas} + 不定式",
+            "c'est → {k:ce n'est pas}；il y a → {k:il n'y a pas}；半助动词：{k:ne} + aller / devoir / pouvoir + {k:pas} / {k:jamais} + 不定式",
             "部分否定副词辖域：{k:ne} + 动词 + {k:pas} + beaucoup / souvent / très + 形容词"
           ],
           "ex": [
@@ -4346,6 +4346,11 @@
               "En hiver, il {k:ne} sort {k:pas} beaucoup après vingt heures.",
               "冬天晚上八点以后他不常出门。",
               "pas 置于 beaucoup 前，否定「频繁」而非「完全不出门」"
+            ],
+            [
+              "On {k:ne} devrait {k:jamais} mépriser le travail des autres.",
+              "我们从来不该轻视他人的劳动。",
+              "半助动词 devoir + 不定式：ne … jamais 夹住变位半助动词 devrait，不定式 mépriser 在后"
             ]
           ]
         },
@@ -4687,7 +4692,7 @@
           "tier": "advanced",
           "group": "语体与跨点衔接",
           "h": "口语省 ne vs 书面与考试保留 ne",
-          "text": "日常口语里说话人经常省略 {k:ne}（如 Je sais pas、C'est pas grave、Il y a pas de souci），这属于自然口语语体（读到能认），并非口语错误。但在正式书面语、邮件、报告和考试写作中推荐完整写全 ne / n'（明示书面要求时须写全）。尤其要留意 {k:on n'a pas}、{k:on n'entend rien} 这类带 on 的句子：联诵时读音与 on a pas 相同，书面最容易漏写 n'（完整语体辨析见 B2「否定的细节」）。",
+          "text": "日常口语里说话人经常省略 {k:ne}（如 Je sais pas、C'est pas grave、Il y a pas de souci），这属于自然口语语体（读到能认），并非口语错误。但在正式书面语、邮件、报告和考试写作中推荐完整写全 ne / n'（明示书面要求时须写全）。尤其要留意 {k:on} + 元音开头动词的句子：因联诵，{k:on n'a pas} 与口语 on a pas 同音，{k:on n'entend rien} 与口语 on entend rien 同音，书面最容易漏写 n'（完整语体辨析见 B2「否定的细节」）。",
           "formula": [
             "日常口语常省 ne（读到能认）：C'est pas grave. / J'ai pas le temps.",
             "正式书面须写全：{k:Ce n'est pas} grave. / Je {k:n'}ai {k:pas} le temps. / On {k:n'}a {k:pas}…"

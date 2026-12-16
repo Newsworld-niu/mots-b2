@@ -148,7 +148,7 @@
         "k": "t",
         "s": "Ce dossier est confidentiel, je [ne t'en] parlerai pas devant eux.",
         "a": [],
-        "h": "否定词 + te + en（按句中动词 parlerai 填入前面成分）",
+        "h": "按规范书面语填入否定词 + te + en（紧接动词 parlerai 前）",
         "z": "这份档案是机密的，我不会当着他们的面向你提起它。",
         "y": "代词顺位 te + en 省音为 t'en，ne 放在代词群最前面（辅音 t 前不省音）→ ne t'en",
         "g": "neg-pronoun-order"
@@ -168,7 +168,7 @@
         "k": "t",
         "s": "Cette nouvelle est déjà connue : [ne me la] répète pas !",
         "a": [],
-        "h": "否定词 + me + la（否定命令式，补全动词前成分）",
+        "h": "按规范书面语填入否定词 + me + la（否定命令式动词前成分）",
         "z": "这个消息大家都知道了：别跟我重复它了！",
         "y": "否定命令式双代词回到动词前，me 保持弱式且位于 la 前，ne 居最前 → ne me la",
         "g": "neg-imperative"
@@ -249,8 +249,9 @@
         "k": "f",
         "s": "La salle est complètement vide : {personne n'est pas venu} à la conférence.",
         "r": ["personne n'est venu"],
+        "h": "按规范书面语检查，有错则改",
         "z": "大厅里空无一人：没人来参加讲座。",
-        "y": "前文 La salle est complètement vide 表明无人到场，personne 作主语不再加 pas → personne n'est venu",
+        "y": "前文 La salle est complètement vide 表明无人到场，按规范书面语 personne 作主语保留 n' 且不再加 pas → personne n'est venu",
         "g": "neg-subject-neg"
       },
       {
@@ -290,8 +291,9 @@
         "k": "f",
         "s": "Ce document est confidentiel : je {ne veux le pas} montrer au public.",
         "r": ["ne veux pas le"],
+        "h": "按规范书面语检查，有错则改",
         "z": "这份文件是机密的：我不想把它展示给公众。",
-        "y": "半助动词加不定式结构中，ne … pas 夹住变位半助动词 veux，宾语代词 le 紧贴不定式 montrer 前 → ne veux pas le",
+        "y": "半助动词加不定式结构中，按规范书面语保留 ne，ne … pas 夹住变位半助动词 veux，宾语代词 le 紧贴不定式 montrer 前 → ne veux pas le",
         "g": "neg-pronoun-order"
       },
       {
@@ -569,19 +571,20 @@
       },
       {
         "k": "f",
-        "s": "Je ne prends {pas guère} de café après seize heures.",
-        "r": ["guère", "presque pas"],
-        "h": "有错则改，保持「几乎不」的弱否定义",
+        "s": "Je ne prends {pas guère de} café après seize heures.",
+        "r": ["guère de"],
+        "h": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
         "z": "下午四点以后我几乎不喝咖啡。",
-        "y": "书面减弱否定 ne … guère 本身已含否定意义，不再加 pas → guère（改用日常弱否定 presque pas 亦成立）",
+        "y": "书面减弱否定 ne … guère de 本身已含否定意义，删去多余的 pas 即可 → guère de",
         "g": "nn-strengthen-weaken"
       },
       {
         "k": "f",
         "s": "Elle a tout vérifié, mais elle n'a {pas trouvé aucun} défaut sur la pièce.",
-        "r": ["trouvé aucun", "pas trouvé de"],
+        "r": ["trouvé aucun"],
+        "h": "句中多了一个否定词，只删不换（不增改其余词）",
         "z": "她检查了每一处，但没有在零件上发现任何瑕疵。",
-        "y": "aucun 本身已构成否定，不再与 pas 叠用 → trouvé aucun（改用普通否定 pas trouvé de 亦成立）",
+        "y": "aucun 本身已构成否定，不再与 pas 叠用，删去多余的 pas 即可 → trouvé aucun",
         "g": "nn-chain-position"
       },
       {
@@ -741,14 +744,14 @@
         "g": "nn-plus-pronunciation"
       },
       {
-        "s": "Dans « Quatre plus deux font six ; de plus, le calcul est simple », le mot « plus » se prononce [/plys/].",
-        "z": "在「Quatre plus deux font six ; de plus, le calcul est simple」里，算术加号与 de plus 中的 plus 均读作 /plys/。",
+        "s": "Dans « Quatre plus deux font six », le mot « plus » se prononce [/plys/].",
+        "z": "在「Quatre plus deux font six（四加二等于六）」里，算术加号 plus 读作 /plys/。",
         "h": "选出句中 plus 的读音（/ply/：s 不发音；/plys/：读清音 s；/plyz/：联诵读浊音 z）",
         "x": [
-          ["/ply/", "句中 Quatre plus deux 为算术加法且 de plus 为固定短语「此外」，末尾 s 稳定发清音 /plys/，不读 /ply/"],
-          ["/plyz/", "句中算术加号与逗号前的固定短语 de plus 均无联诵条件，稳定读清音 /plys/，不读 /plyz/"]
+          ["/ply/", "句中 Quatre plus deux font six 为算术加法，加号 plus 末尾 s 稳定发清音 /plys/，不读 /ply/"],
+          ["/plyz/", "句中算术加号 plus 后接辅音开头的 deux，不存在联诵条件，稳定读清音 /plys/，不读 /plyz/"]
         ],
-        "y": "算术加号 plus 与固定短语 de plus / en plus 均稳定读清音 /plys/",
+        "y": "算术加号 plus（如 quatre plus deux）稳定读清音 /plys/",
         "g": "nn-plus-pronunciation"
       },
       {
@@ -840,8 +843,9 @@
         "k": "f",
         "s": "Désolé, je {ne sais} cette adresse par cœur.",
         "r": ["ne sais pas"],
+        "h": "按规范书面语检查，有错则改",
         "z": "抱歉，我记不住这个地址。",
-        "y": "savoir 后接具体名词宾语 cette adresse 时，即使书面也须保留 pas（不能省 pas）→ ne sais pas",
+        "y": "savoir 后接具体名词宾语 cette adresse 时，规范书面语须保留 ne 并补全 pas（不能省 pas）→ ne sais pas",
         "g": "nn-ne-alone"
       },
       {
@@ -1111,8 +1115,9 @@
         "k": "f",
         "s": "Cette boutique {n'ouvre seulement} le week-end.",
         "r": ["n'ouvre que", "ouvre seulement", "ouvre uniquement"],
+        "h": "按规范书面语检查，有错则改",
         "z": "这家小店只在周末营业。",
-        "y": "简单限定中 ne … que 与 seulement 不能混用：要么用 n'ouvre que，要么去掉 n' 改用 ouvre seulement / ouvre uniquement",
+        "y": "按规范书面语，简单限定中 ne … que 与 seulement 不能混用：要么写 n'ouvre que，要么去掉 n' 改用 ouvre seulement / ouvre uniquement",
         "g": "rest-ne-que-pos"
       },
       {
@@ -1282,18 +1287,19 @@
       {
         "k": "t",
         "s": "Pour réserver une place, vous [n'avez qu'à] remplir ce formulaire en ligne.",
-        "a": ["n'aurez qu'à"],
-        "h": "avoir（按规范书面语，用固定结构表示「只需要……」，接不定式 remplir）",
+        "a": [],
+        "h": "avoir（按规范书面语，直接陈述当前常规流程，不用设想、往事或后续安排口吻，用固定结构表示「只需要……」，接不定式 remplir）",
         "z": "要预订座位，您只需要在线填写这张表格就行。",
-        "y": "n'avoir qu'à + 不定式表示「只需要……」，主语 vous → n'avez qu'à（简单将来时 n'aurez qu'à 亦成立）",
+        "y": "直接陈述当前常规流程时，n'avoir qu'à + 不定式表示「只需要……」，主语 vous → n'avez qu'à",
         "g": "rest-ne-faire-que"
       },
       {
         "k": "f",
         "s": "Si tu as besoin d'aide, tu {n'as que} téléphoner au secrétariat.",
         "r": ["n'as qu'à"],
+        "h": "按规范书面语检查，有错则改",
         "z": "如果你需要帮助，只需要给秘书处打个电话就行。",
-        "y": "固定结构「只需要做某事」须带介词 à → n'avoir qu'à + 不定式（n'as qu'à）",
+        "y": "按规范书面语，固定结构「只需要做某事」须保留 n' 并带介词 à → n'avoir qu'à + 不定式（n'as qu'à）",
         "g": "rest-ne-faire-que"
       },
       {

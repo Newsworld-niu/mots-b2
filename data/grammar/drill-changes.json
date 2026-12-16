@@ -13,5 +13,7 @@
   {
     "from": "comparatif:bz6g0h",
     "retired": "动词后 plus que 的读音据 OQLF 存在 [plys] 与 [ply] 两读，原题将 /ply/ 判错失准，撤题改以稳定对立新题替代。"
-  }
+  },
+  { "from": "negation-nuances:1qbpj01", "to": "negation-nuances:n703p1" },
+  { "from": "negation-nuances:1xq1nxj", "to": "negation-nuances:23h4mo" }
 ]

@@ -70,7 +70,7 @@
       "rule": "rest-ne-que-pos",
       "kind": "blocker",
       "strength": "must",
-      "claim": "同一焦点上不能叠用 ne … que 与 seulement（如 *n'ouvre seulement / *ne reste plus que seulement），但 ne … plus seulement 表「不再只是……」另有其义",
+      "claim": "同一焦点上不能叠用 ne … que 与 seulement（如 *n'ouvre seulement / *ne reste plus que seulement）",
       "cue": "同一焦点上不能叠用 ne … que 与 seulement",
       "examples": [
         "Ce magasin n'ouvre que le matin."
@@ -161,11 +161,14 @@
       "examples": [
         "Ce candidat ne veut ni déménager ni travailler le week-end.",
         "Cet appartement n'est ni trop grand ni trop cher.",
+        "Je n'aime ni le thé ni le café.",
         "Ni mon père ni ma mère ne parlent anglais.",
         "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille."
       ],
       "drills": [
         { "s": "Ce candidat ne veut ni déménager ni travailler le week-end." },
+        { "s": "Cet appartement n'est ni trop grand ni trop cher." },
+        { "s": "Je n'aime ni le thé ni le café." },
         { "s": "Ni mon père ni ma mère ne parlent anglais." },
         { "s": "Ce voyageur ne veut passer ni à Paris, ni à Lyon, ni à Marseille." }
       ],
@@ -354,6 +357,8 @@
       "examples": [
         "Dans cette équipe, il n'y a que Samira qui parle japonais.",
         "Dans ce groupe, il n'y a que moi qui sais ouvrir ce coffre.",
+        "Parmi tous mes collègues, il n'y a que toi qui connais ce dossier par cœur.",
+        "Dans notre service, il n'y a que nous qui avons accès aux archives anciennes.",
         "Dans ce bâtiment, il n'y a que vous qui connaissez le code d'accès."
       ],
       "drills": [
@@ -463,7 +468,8 @@
       "cue": "ne … plus que 表示「不再多于、只剩……」",
       "examples": [
         "Il est parti sans dire au revoir ni merci.",
-        "Il ne reste plus que deux places pour le concert."
+        "Il ne reste plus que deux places pour le concert.",
+        "Ce billet ne donne plus seulement accès au musée, il inclut aussi le jardin."
       ],
       "drills": [
         { "s": "Il a travaillé toute la nuit sans bruit ni lumière pour ne réveiller personne." },
