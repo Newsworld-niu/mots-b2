@@ -6854,8 +6854,8 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     [nnPt, "negation-nuances:gew641", ["pas de repas, ni de boisson"]],
     [restPt, "restriction:193fzxj", ["pas de son projet, ni de ses résultats"]],
     [restPt, "restriction:3arxre", ["ouvre exclusivement", "ouvre simplement"]],
-    [restPt, "restriction:12f24ee", ["pas exclusivement des", "pas simplement des"]],
-    [nnPt, "negation-nuances:70ivll", ["pas exclusivement", "pas simplement"]],
+    [restPt, "restriction:12f24ee", ["pas exclusivement des", "pas simplement des", "pas juste des"]],
+    [nnPt, "negation-nuances:70ivll", ["pas exclusivement", "pas simplement", "pas juste"]],
   ] as const) {
     const d = writtenDrillById(pt, id);
     for (const answer of answers) {

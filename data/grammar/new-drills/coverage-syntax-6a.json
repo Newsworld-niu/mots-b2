@@ -875,10 +875,10 @@
       {
         "k": "t",
         "s": "Ce métier ne demande [pas que] de la rigueur : il exige aussi de l'imagination.",
-        "a": ["pas seulement", "pas uniquement", "pas exclusivement", "pas simplement"],
+        "a": ["pas seulement", "pas uniquement", "pas exclusivement", "pas simplement", "pas juste"],
         "h": "不只（两词，与后文 aussi 呼应）",
         "z": "这份职业不只要求严谨，还需要想象力。",
-        "y": "后面的 aussi 表明要求不止一项。pas que、pas seulement、pas uniquement、pas exclusivement 和 pas simplement 都可以表达「不只」，后面保留 de la。",
+        "y": "后面的 aussi 表明要求不止一项。pas que、pas seulement、pas uniquement、pas exclusivement 和 pas simplement 都可以表达「不只」。偏口语的 pas juste 也可以，后面同样保留 de la。",
         "g": "nn-pas-que"
       },
       {
@@ -1380,10 +1380,10 @@
       {
         "k": "f",
         "s": "Dans ce restaurant, on ne sert {pas que de} salades : il y a aussi des plats chauds.",
-        "r": ["pas que des", "pas seulement des", "pas uniquement des", "pas exclusivement des", "pas simplement des"],
+        "r": ["pas que des", "pas seulement des", "pas uniquement des", "pas exclusivement des", "pas simplement des", "pas juste des"],
         "h": "表示「不只」，用两词，后接泛指复数的不定冠词。",
         "z": "这家餐厅不只供应沙拉：还有热菜。",
-        "y": "这里否定的是「只供应沙拉」，不定冠词 des 保留。可写 pas que des，也可把 que 换成 seulement、uniquement、exclusivement 或 simplement。",
+        "y": "这里否定的是「只供应沙拉」，不定冠词 des 保留。可写 pas que des，也可把 que 换成 seulement、uniquement、exclusivement 或 simplement。pas juste 偏口语，这里也可写 pas juste des。",
         "g": "rest-sans-ni-and-combos"
       },
       {
