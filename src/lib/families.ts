@@ -6,6 +6,9 @@ import type { Progress } from "../store/store";
 export type Family = { id: string; name: string; zh: string; words: string[]; examples: string[] };
 
 let baseFamilies: Family[] = [];
+type FamilyStatus = "idle" | "loading" | "ready" | "error";
+let status: FamilyStatus = "idle";
+export const familyStatus = () => status;
 let loadPromise: Promise<Family[]> | null = null;
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((fn) => fn());
@@ -18,6 +21,7 @@ export function getBaseFamilies(): Family[] {
 }
 
 export function setBaseFamiliesForTest(rows: Family[]): void {
+  status = "ready";
   baseFamilies = rows;
   loadPromise = Promise.resolve(rows);
   FAMILIES.splice(0, FAMILIES.length, ...rows);
@@ -27,8 +31,9 @@ export function setBaseFamiliesForTest(rows: Family[]): void {
 }
 
 export function loadFamilies(): Promise<Family[]> {
-  if (baseFamilies.length) return Promise.resolve(baseFamilies);
+  if (status === "ready") return Promise.resolve(baseFamilies);
   if (!loadPromise) {
+    status = "loading";
     const base = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : "/";
     loadPromise = fetch(`${base}atlas/families.json`)
       .then((r) => {
@@ -36,32 +41,44 @@ export function loadFamilies(): Promise<Family[]> {
         return r.json() as Promise<Family[]>;
       })
       .then((rows) => {
+        if (!Array.isArray(rows) || rows.some(row => !row || typeof row.id !== "string" || typeof row.name !== "string" ||
+          !Array.isArray(row.words) || !Array.isArray(row.examples) || [...row.words, ...row.examples].some(id => typeof id !== "string"))) {
+          throw new Error("词族数据格式不正确");
+        }
         setBaseFamiliesForTest(rows);
         return baseFamilies;
       })
       .catch((err) => {
         loadPromise = null;
+        status = "error";
+        emit();
         throw err;
       });
+    emit();
   }
   return loadPromise;
 }
 
-export function useFamilies(enabled = true): Family[] {
-  const data = useSyncExternalStore(
-    (f) => {
-      subs.add(f);
-      return () => subs.delete(f);
-    },
-    getBaseFamilies,
-    getBaseFamilies,
-  );
+const subscribe = (fn: () => void) => {
+  subs.add(fn);
+  return () => subs.delete(fn);
+};
+
+export function requestFamilies() {
+  void loadFamilies().catch((error: unknown) => console.warn("词族加载失败，可重试", error));
+}
+
+export function useFamilyStatus(enabled: boolean) {
+  const current = useSyncExternalStore(subscribe, familyStatus, familyStatus);
   useEffect(() => {
-    if (enabled && !baseFamilies.length && typeof fetch === "function") {
-      void loadFamilies().catch(() => undefined);
-    }
-  }, [enabled]);
-  return data;
+    if (enabled && current === "idle") requestFamilies();
+  }, [enabled, current]);
+  return current;
+}
+
+export function useFamilies(enabled = true): Family[] {
+  useFamilyStatus(enabled);
+  return useSyncExternalStore(subscribe, getBaseFamilies, getBaseFamilies);
 }
 
 export const familyHead = (s: string) => s.split("｜")[0].replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase().normalize("NFC");

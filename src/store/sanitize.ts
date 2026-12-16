@@ -41,6 +41,9 @@ import {
   sanitizeTombstones,
   syncFavorites,
   type ActiveSession,
+  type DailyPlan,
+  type WordDay,
+  type WordScope,
   type CardExtras,
   type CustomWord,
   type Deck,
@@ -77,15 +80,79 @@ function validCard(v: unknown): v is CardState {
   );
 }
 
+const whole = (v: unknown, max = Number.MAX_SAFE_INTEGER): v is number => num(v, 0, max) && Number.isSafeInteger(v);
+const validDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)
+  && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+const familyId = /^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,119}$/u;
+
+function readScope(v: unknown): Partial<WordScope> | undefined {
+  if (!isObj(v)) return;
+  const scope: Partial<WordScope> = {};
+  for (const field of ["studyDecks", "studyPos", "studyFamilies"] as const) {
+    const raw = v[field];
+    if (raw === null) scope[field] = null;
+    if (!Array.isArray(raw)) continue;
+    const valid = raw.filter((id): id is string => typeof id === "string" && (
+      field === "studyDecks" ? id === CORE_DECK || DECK_ID.test(id) :
+      field === "studyPos" ? POS_OPTIONS.some(([key]) => key === id) : familyId.test(id)
+    ));
+    // An explicitly restricted but invalid list must never open the entire library.
+    scope[field] = [...new Set(valid)];
+  }
+  return Object.keys(scope).length ? scope : undefined;
+}
+
+export function sanitizePlan(v: unknown): DailyPlan | undefined {
+  if (!isObj(v) || !validDay(v.day) || !whole(v.dailyNew, MAX_DAILY_NEW) ||
+      !(v.dailyReviewCap === null || whole(v.dailyReviewCap, 300)) || !whole(v.startLevel, 5) ||
+      !(v.focusTopic === null || (typeof v.focusTopic === "string" && /^[a-z0-9-]{1,40}$/.test(v.focusTopic))) ||
+      !(v.mode === "both" || v.mode === "new" || v.mode === "review" || v.mode === "stop")) return;
+  const newScope = readScope(v.newScope), reviewScope = readScope(v.reviewScope);
+  const complete = (scope?: Partial<WordScope>): scope is WordScope =>
+    scope?.studyDecks !== undefined && scope.studyPos !== undefined && scope.studyFamilies !== undefined;
+  if (!complete(newScope) || !complete(reviewScope)) return;
+  return { day: v.day, dailyNew: v.dailyNew, dailyReviewCap: v.dailyReviewCap, newScope, reviewScope,
+    startLevel: v.startLevel, focusTopic: v.focusTopic, mode: v.mode };
+}
+
+function sanitizeVocab(v: unknown) {
+  if (!isObj(v)) return;
+  const result: Record<string, WordDay> = {};
+  for (const [day, record] of Object.entries(v)) {
+    if (!validDay(day) || !isObj(record) || !isObj(record.words) || !whole(record.unidentified)) continue;
+    const words: WordDay["words"] = {};
+    for (const [id, kind] of Object.entries(record.words)) {
+      if (WORD_ID.test(id) && (kind === "new" || kind === "review")) words[id] = kind;
+    }
+    const changes: NonNullable<WordDay["changes"]> = {};
+    if (isObj(record.changes)) for (const [id, edit] of Object.entries(record.changes)) {
+      if (WORD_ID.test(id) && id !== "__proto__" && isObj(edit) && whole(edit.at)) {
+        const delta = edit.contribution;
+        const contribution = isObj(delta) && whole(delta.n, 1) && delta.r === 1 && whole(delta.c, 1) && whole(delta.t, 90)
+          ? { n: delta.n, r: delta.r, c: delta.c, t: delta.t } : undefined;
+        changes[id] = {
+          at: edit.at, attempt: whole(edit.attempt) ? edit.attempt : edit.at,
+          ...(edit.undone === true ? { undone: true } : {}), ...(contribution ? { contribution } : {}),
+        };
+      }
+    }
+    result[day] = { words, unidentified: record.unidentified, ...(Object.keys(changes).length ? { changes } : {}) };
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
 /** Strictly validate an ActiveSession loaded from localStorage or a sync/backup payload. */
 export function sanitizeSession(v: unknown): ActiveSession | null {
   if (!isObj(v)) return null;
   const id = str(v.id, 80);
-  if (!id || !num(v.started, 0) || !Array.isArray(v.steps) || !num(v.index, 0) || !Number.isInteger(v.index) || !isObj(v.graded)) {
+  if (!id || !num(v.started, 0) || !Array.isArray(v.steps) || !whole(v.index) || !isObj(v.graded)) {
     return null;
   }
   const steps: Step[] = [];
-  for (const raw of v.steps) {
+  let index = 0;
+  let currentQuiz = false;
+  for (const [i, raw] of v.steps.entries()) {
+    if (i === v.index) index = steps.length;
     if (!isObj(raw) || typeof raw.id !== "string" || !WORD_ID.test(raw.id) || typeof raw.kind !== "string") continue;
     if (raw.kind === "intro") {
       const step: Step = { id: raw.id, kind: "intro" };
@@ -97,10 +164,14 @@ export function sanitizeSession(v: unknown): ActiveSession | null {
       if (!Array.isArray(raw.ids)) continue;
       const ids = [...new Set(raw.ids.filter((x): x is string => typeof x === "string" && WORD_ID.test(x)))].slice(0, 10);
       if (ids.length < 2) continue;
-      steps.push({ id: raw.id, kind: "pairing", ids });
+      const selections = raw.matched;
+      const matched = Array.isArray(selections) ? [...new Set(selections.filter((id): id is string => ids.includes(id)))] : [];
+      steps.push({ id: raw.id, kind: "pairing", ids, ...(matched.length ? { matched } : {}),
+        ...(whole(raw.misses) ? { misses: raw.misses } : {}) });
       continue;
     }
     if ((QUIZ_KINDS as readonly string[]).includes(raw.kind)) {
+      if (i === v.index) currentQuiz = true;
       const step: Extract<Step, { kind: QuizKind }> = { id: raw.id, kind: raw.kind as QuizKind };
       if (raw.retry === true) step.retry = true;
       if (raw.pair === true) step.pair = true;
@@ -120,29 +191,34 @@ export function sanitizeSession(v: unknown): ActiveSession | null {
   }
 
   const wordList = (raw: unknown): string[] =>
-    Array.isArray(raw) ? [...new Set(raw.filter((x): x is string => typeof x === "string" && WORD_ID.test(x)))].slice(0, 500) : [];
+    Array.isArray(raw) ? [...new Set(raw.filter((x): x is string => typeof x === "string" && WORD_ID.test(x)))] : [];
 
   const session: ActiveSession = {
     id,
     started: v.started as number,
     steps,
-    index: Math.min(v.index as number, steps.length),
+    index: v.index >= v.steps.length ? steps.length : index,
     graded,
     newIds: wordList(v.newIds),
     reviewIds: wordList(v.reviewIds),
   };
 
+  if (whole(v.seconds)) session.seconds = v.seconds;
+  if (v.source === "daily" || v.source === "selection") session.source = v.source;
   if (Array.isArray(v.unknown)) {
     const unknown = wordList(v.unknown);
     if (unknown.length) session.unknown = unknown;
   }
 
-  if (isObj(v.pending) && typeof v.pending.correct === "boolean" && typeof v.pending.value === "string") {
+  // Never move pending feedback to a surviving neighbour of a rejected step.
+  if ((currentQuiz || (num(v.finished, 0) && session.index === steps.length)) &&
+      isObj(v.pending) && typeof v.pending.correct === "boolean" && typeof v.pending.value === "string") {
     const pending: NonNullable<ActiveSession["pending"]> = {
       correct: v.pending.correct,
       value: v.pending.value.slice(0, 200),
     };
     if (isValidGrade(v.pending.grade)) pending.grade = v.pending.grade;
+    if (whole(v.pending.spent, 90)) pending.spent = v.pending.spent;
     if (v.pending.accentOnly === true) pending.accentOnly = true;
     if (v.pending.articleWrong === true) pending.articleWrong = true;
     session.pending = pending;
@@ -579,6 +655,14 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
   const commCardLinks = sanitizeCommCardLinks(v.commCardLinks);
   if (commCardLinks) out.commCardLinks = commCardLinks;
   out.session = sanitizeSession(v.session);
+  const today = sanitizePlan(v.today);
+  if (today) out.today = today;
+  if (isObj(v.journey) && whole(v.journey.generation) && whole(v.journey.revision)) {
+    const { generation, revision, base } = v.journey;
+    out.journey = { generation, revision, ...(whole(base, revision) ? { base } : {}) };
+  }
+  const vocab = sanitizeVocab(v.vocab);
+  if (vocab) out.vocab = vocab;
   // the copy's own 交际 tombstones apply as a merge would apply them (an item deleted after its last edit is gone, a
   // link to a deleted card loses to a live one); then topics of a missing custom scenario and links to missing
   // phrases / cards go, and the link cap applies to the live links
@@ -596,7 +680,11 @@ export function sanitizeSettings(v: unknown): Settings {
   if (!isObj(v)) return s;
   if (v.accent === "uk" || v.accent === "us") s.accent = v.accent;
   if (typeof v.autoplay === "boolean") s.autoplay = v.autoplay;
-  if (num(v.dailyNew, 0, MAX_DAILY_NEW)) s.dailyNew = Math.round(v.dailyNew as number);
+  if (whole(v.dailyNew, MAX_DAILY_NEW)) s.dailyNew = v.dailyNew;
+  for (const side of ["newScope", "reviewScope"] as const) {
+    const scope = readScope(v[side]);
+    if (scope) s[side] = scope;
+  }
   if (num(v.retention, 0.7, 0.97)) s.retention = v.retention as number;
   if (v.theme === "system" || v.theme === "light" || v.theme === "dark") s.theme = v.theme;
   if (typeof v.sfx === "boolean") s.sfx = v.sfx;
@@ -633,7 +721,7 @@ export function sanitizeSettings(v: unknown): Settings {
   }
   if (typeof v.readColors === "boolean") s.readColors = v.readColors;
   if (typeof v.readDeck === "string" && (v.readDeck === CORE_DECK || DECK_ID.test(v.readDeck))) s.readDeck = v.readDeck;
-  if (num(v.dailyReviewCap, 10, 300)) s.dailyReviewCap = Math.round(v.dailyReviewCap as number);
+  if (v.dailyReviewCap === null || whole(v.dailyReviewCap, 300)) s.dailyReviewCap = v.dailyReviewCap;
   if (num(v.lastBackupAt, 0)) s.lastBackupAt = v.lastBackupAt as number;
   if (v.loungeMode === "chill" || v.loungeMode === "study") s.loungeMode = v.loungeMode;
   if (v.examTrack === "delf" || v.examTrack === "tcf" || v.examTrack === "tef") s.examTrack = v.examTrack;

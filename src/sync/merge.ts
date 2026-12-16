@@ -1,3 +1,5 @@
+import { wordDay } from "../store/daily";
+import { dayKey, type DayStat } from "../store/types";
 import { MAX_MOCK_RECORDS, MAX_SPEAKING_SESSIONS, type WeeklyRemediationPlan } from "../lib/exam-schema";
 import { MAX_ESSAYS, sanitizeEssays, type SavedEssay } from "../lib/essay-schema";
 import type { BookProgressEntry, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
@@ -16,6 +18,7 @@ import {
   sanitizeTombstones,
   type Deck,
   type Progress,
+  type WordDay,
   type Settings,
 } from "../store/store";
 import type { CardState } from "../store/srs";
@@ -68,6 +71,83 @@ function mergeDayStats<T extends { n: number; r: number; c: number; t?: number; 
     }
   }
   return out;
+}
+
+/** Distinct word facts survive a sync independently of the open queue. An undo is
+ * a newer decision about this word, even when its previous FSRS card was absent. */
+function mergeVocabulary(a: Progress, b: Progress, out: Progress) {
+  const days = new Set([...Object.keys(a.vocab ?? {}), ...Object.keys(b.vocab ?? {})]);
+  if (!days.size) return;
+  const today = dayKey();
+  out.vocab = {};
+  for (const day of [...days].sort()) {
+    const left = day === today ? wordDay(a, day) : a.vocab?.[day];
+    const right = day === today ? wordDay(b, day) : b.vocab?.[day];
+    const record: WordDay = { unidentified: 0, words: { ...left?.words, ...right?.words } };
+    // An old n may also include legacy names recovered from the other copy.
+    // New change records are separate scores and cannot fill these unknown slots.
+    const legacy = new Set<string>();
+    let lowerBound = 0;
+    for (const side of [left, right]) {
+      if (!side) continue;
+      let recovered = 0;
+      for (const [id, kind] of Object.entries(side.words)) {
+        if (kind !== "new") continue;
+        record.words[id] = kind;
+        if (!side.changes?.[id]) {
+          legacy.add(id);
+          recovered++;
+        }
+      }
+      lowerBound = Math.max(lowerBound, recovered + side.unidentified);
+    }
+    record.unidentified = Math.max(0, lowerBound - legacy.size);
+    const changes: NonNullable<WordDay["changes"]> = {};
+    const stats = [a.days[day], b.days[day]].map(row => row && { ...row });
+    let corrected = false;
+    for (const id of new Set([...Object.keys(left?.changes ?? {}), ...Object.keys(right?.changes ?? {})])) {
+      const l = left?.changes?.[id], r = right?.changes?.[id];
+      const useLeft = !r || !!l && (l.at > r.at || (l.at === r.at &&
+        (!!l.undone !== !!r.undone ? !!l.undone :
+          canonicalJson([l, left?.words[id]]) > canonicalJson([r, right?.words[id]]))));
+      const change = (useLeft ? l : r)!;
+      const other = useLeft ? r : l;
+      const winner = useLeft ? a : b, stale = useLeft ? b : a;
+      const kind = winner.vocab?.[day]?.words[id];
+      changes[id] = change;
+      if (kind) record.words[id] = kind;
+      else delete record.words[id];
+      // An older client may have retained the FSRS card but omitted the new fact.
+      // Only a matching original score time identifies the revoked attempt in that case.
+      const revokedLegacy = !other && !stale.vocab?.[day] && change.undone && stale.cards[id]?.last === change.attempt;
+      if (!other ? !revokedLegacy : other.at === change.at && other.undone === change.undone) continue;
+      if ((stale.cards[id]?.last ?? 0) <= change.at) {
+        if (winner.cards[id]) out.cards[id] = winner.cards[id];
+        else delete out.cards[id];
+        if (!winner.mistakes.includes(id)) out.mistakes = out.mistakes.filter(x => x !== id);
+      }
+      // Keep the existing max-per-counter contract, after subtracting exactly
+      // the obsolete contribution. Notes, other words and elapsed time survive.
+      const old = stats[useLeft ? 1 : 0];
+      const obsolete = revokedLegacy ? change.contribution :
+        other && !other.undone && other.attempt === change.attempt ? other.contribution : undefined;
+      if (!old || !obsolete) continue;
+      corrected = true;
+      for (const key of ["n", "r", "c", "t"] as const) {
+        old[key] = Math.max(0, old[key] - obsolete[key] + (change.undone ? 0 : change.contribution?.[key] ?? 0));
+      }
+    }
+    if (corrected) {
+      const combined: DayStat = { n: 0, r: 0, c: 0, t: 0 };
+      for (const stat of stats) if (stat) {
+        for (const key of ["n", "r", "c", "t"] as const) combined[key] = Math.max(combined[key], stat[key]);
+      }
+      if (Object.values(combined).some(Boolean)) out.days[day] = combined;
+      else delete out.days[day];
+    }
+    if (Object.keys(changes).length) record.changes = changes;
+    out.vocab[day] = record;
+  }
 }
 
 function mergeNumberMap(
@@ -589,6 +669,7 @@ export function mergeBackups(
 
   const lt = isoTime(rawLocal.exported);
   const rt = isoTime(rawRemote.exported);
+  mergeVocabulary(lp, rp, mergedProgress);
   const settingsRaw = rt > lt && isObj(rawRemote.settings) ? rawRemote.settings : isObj(rawLocal.settings) ? rawLocal.settings : rawRemote.settings;
   const mergedSettings = isObj(settingsRaw)
     ? ({ ...settingsRaw, onboarded: Boolean(settingsRaw.onboarded || (isObj(rawLocal.settings) && rawLocal.settings.onboarded) || (isObj(rawRemote.settings) && rawRemote.settings.onboarded)) } as Settings)

@@ -37,7 +37,7 @@ export type QuizKind = (typeof QUIZ_KINDS)[number];
 /** `sense`: the sense a deck asks for (index into the entry's senses), shown first and used as the answer's gloss. */
 export type Step =
   | { id: string; kind: "intro"; sense?: number }
-  | { id: string; kind: "pairing"; ids: string[] }
+  | { id: string; kind: "pairing"; ids: string[]; matched?: string[]; misses?: number }
   | { id: string; kind: QuizKind; retry?: boolean; options?: string[]; pair?: boolean; sense?: number };
 
 /**
@@ -134,7 +134,45 @@ export const WORD_ID = /^[\p{L}\p{N}_.'’-]{1,80}$/u;
 export const CUSTOM_ID = /^u-[a-z0-9]{4,24}$/;
 export const DECK_ID = /^d-[a-z0-9]{4,24}$/;
 
+/** Absent per-side settings inherit the original shared fields. null explicitly means all. */
+export interface WordScope {
+  studyDecks: string[] | null;
+  studyFamilies: string[] | null;
+  studyPos: string[] | null;
+}
+
+export interface DailyPlan {
+  day: string;
+  dailyNew: number;
+  dailyReviewCap: number | null;
+  newScope: WordScope;
+  reviewScope: WordScope;
+  focusTopic: string | null;
+  startLevel: number;
+  mode: "both" | "new" | "review" | "stop";
+}
+
+export interface WordChange {
+  at: number;
+  /** Original score time. A correction can supersede the same attempt in another copy. */
+  attempt: number;
+  /** The score delta, retained on undo to identify it in older backups without vocab. */
+  contribution?: DayStat;
+  undone?: boolean;
+}
+
+export interface WordDay {
+  /** Distinct first scores, independent of the number of FSRS updates. */
+  words: Record<string, "new" | "review">;
+  /** Older new-word counts whose ids could no longer be recovered. */
+  unidentified: number;
+  /** A later correction must beat an older backup, even if undo removed the card. */
+  changes?: Record<string, WordChange>;
+}
+
 export interface ActiveSession {
+  source?: "daily" | "selection";
+  seconds?: number;
   id: string;
   started: number;
   steps: Step[];
@@ -150,6 +188,8 @@ export interface ActiveSession {
     correct: boolean;
     value: string;
     grade?: Grade;
+    /** Active seconds already charged when the answer was graded. */
+    spent?: number;
     /** right letters, wrong accent: counted correct but graded Hard */
     accentOnly?: boolean;
     /** noun spelled right, article wrong or missing: counted wrong */
@@ -182,6 +222,10 @@ export interface Progress {
   days: Record<string, DayStat>;
   typing: TypingRound[];
   session: ActiveSession | null;
+  vocab?: Record<string, WordDay>;
+  /** Device-only state. The generation also survives clearing a journey. */
+  today?: DailyPlan;
+  journey?: { generation: number; revision: number; base?: number };
   /** Rolling list of recent mistakes, newest first. */
   mistakes: string[];
   /** Records moved aside by the alias migration when both ids had a record (recoverable, never merged). */
@@ -315,6 +359,8 @@ export interface Settings {
   accent: Accent;
   autoplay: boolean;
   dailyNew: number;
+  newScope?: Partial<WordScope>;
+  reviewScope?: Partial<WordScope>;
   retention: number;
   theme: "system" | "light" | "dark";
   sfx: boolean;
@@ -346,8 +392,8 @@ export interface Settings {
   readColors: boolean;
   /** 阅读: the deck new words go to; null = none chosen yet. */
   readDeck: string | null;
-  /** Daily SRS review card cap in todayPlan (10–300); null = no cap (default FSRS behavior). */
-  dailyReviewCap: number | null;
+  /** 0–300, null for explicitly unlimited, absent for the legacy default (unlimited). */
+  dailyReviewCap?: number | null;
   /** Epoch ms when the learner last exported a JSON backup; null if never exported. */
   lastBackupAt: number | null;
   /** Lounge immersion mode: "chill" (pure reading/watching) or "study" (one-tap clip & vocab aids). */
@@ -398,7 +444,6 @@ export const defaultSettings: Settings = {
   studyFamilies: null,
   readColors: true,
   readDeck: null,
-  dailyReviewCap: null,
   lastBackupAt: null,
   loungeMode: "chill",
   examTrack: "delf",
@@ -509,6 +554,7 @@ export function hasAnyProgress(
   p: Pick<
     Progress,
     | "cards"
+    | "vocab"
     | "essays"
     | "examLog"
     | "texts"
@@ -537,6 +583,7 @@ export function hasAnyProgress(
   if (!p || typeof p !== "object") return false;
   return (
     Object.keys(p.cards ?? {}).length > 0 ||
+    Object.keys(p.vocab ?? {}).length > 0 ||
     (p.essays?.length ?? 0) > 0 ||
     (p.examLog?.length ?? 0) > 0 ||
     (p.texts?.length ?? 0) > 0 ||

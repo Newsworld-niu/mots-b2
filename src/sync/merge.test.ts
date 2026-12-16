@@ -515,3 +515,23 @@ test("cross-tab merge: reconciles custom FSRS cards by recency, keeps re-added b
   handleStorageEvent({ key: "word-atlas:v2:francais-b2-lexicon", newValue: resetPayload });
   assert.equal(store.get().progress.customExpr, undefined, "sibling tab accepts wholesale reset without resurrecting custom items");
 });
+
+import { dayKey } from "../store/types.ts";
+import { review, Rating } from "../store/srs.ts";
+
+test("a current fact table merges with recovered same-day legacy scores in either order", () => {
+  const day = dayKey();
+  const now = Date.now();
+  const fresh = review(undefined, Rating.Good, now);
+  const old = review(review(undefined, Rating.Good, now - 2 * 86400000), Rating.Again, now);
+  const a = makeBackup({ cards: { a: fresh }, vocab: { [day]: { words: { a: "new" }, unidentified: 0 } } });
+  const b = makeBackup({ cards: { a: fresh, b: old, c: fresh }, days: { [day]: { n: 2, r: 7, c: 4, t: 15 } } });
+  for (const [local, remote] of [[a,b], [b,a]]) {
+    const result = mergeBackups(local, remote);
+    assert.ok(result.ok);
+    const { progress } = JSON.parse(result.json);
+    assert.deepEqual(progress.vocab[day].words, { a: "new", b: "review", c: "new" });
+    assert.equal(progress.vocab[day].unidentified, 0);
+    assert.equal(progress.days[day].r, 7);
+  }
+});

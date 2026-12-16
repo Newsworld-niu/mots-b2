@@ -527,3 +527,52 @@ test("Quiz (spell): restored give-up session shows no empty box and fills blank;
   assert.equal(document.querySelector(".prompt .blank")?.textContent, "écouter", "example blank filled with accented form");
   assert.ok(document.querySelector(".feedback-verdict")?.textContent?.includes("只是重音不对"), "accent-only verdict preserved");
 });
+
+test("the active journey always offers today's plan editor", async () => {
+  startSession([{ id: "site", kind: "intro" }]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  assert.ok(screen.queryByRole("button", { name: "调整今日计划" }));
+});
+
+test("cancel and Escape keep a spelling draft and keyboard input never grades under the editor", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([{ id: "site", kind: "spell" }]);
+  render(<Shell base={fake.atlas} />);
+  const input = await screen.findByRole("textbox");
+  fireEvent.change(input, { target: { value: "sit" } });
+  const before = store.get().progress;
+  fireEvent.click(screen.getByRole("button", { name: "调整今日计划" }));
+  const total = await screen.findByLabelText("新词今日总量");
+  fireEvent.change(total, { target: { value: "-1" } });
+  assert.equal(total.getAttribute("aria-invalid"), "true");
+  assert.equal(screen.getByText("仅应用到今天").hasAttribute("disabled"), true);
+  fireEvent.keyDown(document.body, { key: "Enter" });
+  fireEvent.keyDown(document.body, { key: "Escape" });
+  assert.equal(screen.queryByRole("dialog"), null);
+  assert.equal(store.get().progress, before);
+  assert.equal(document.querySelector<HTMLInputElement>(".spell-field")?.value, "sit");
+  assert.equal(input.isConnected, true);
+});
+
+test("in-journey stop is reversible, zero stays distinct and saving defaults is opt-in", async () => {
+  const defaults = store.get().settings;
+  startSession([{ id: "site", kind: "intro" }, { id: "site", kind: "meaning", options: ["site", "lieu"] }]);
+  render(<Shell base={fake.atlas} />);
+  fireEvent.click(screen.getByRole("button", { name: "调整今日计划" }));
+  fireEvent.click(await screen.findByText("今天到此为止"));
+  fireEvent.click(screen.getByText("仅应用到今天"));
+  await screen.findByText("今天已暂停");
+  assert.equal(store.get().progress.today?.mode, "stop");
+  assert.equal(store.get().progress.today?.dailyNew, 1);
+  assert.equal(store.get().settings.dailyNew, defaults.dailyNew);
+  fireEvent.click(screen.getByRole("button", { name: "调整今日计划" }));
+  fireEvent.click(await screen.findByText("两项都学"));
+  fireEvent.change(screen.getByLabelText("复习今日总量"), { target: { value: "5" } });
+  fireEvent.click(screen.getByLabelText(/同时保存为每日设置/));
+  fireEvent.click(screen.getByText("应用并保存每日"));
+  await screen.findByText("初次见面");
+  assert.equal(store.get().settings.dailyReviewCap, 5);
+  assert.equal(store.get().settings.dailyNew, 1);
+  assert.equal(store.get().progress.session?.newIds.length, 1);
+});

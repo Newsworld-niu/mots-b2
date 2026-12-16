@@ -4,7 +4,7 @@
  * pull the cloud's copy (when cloud sync is set up), or accept the loss. Loaded only when needed.
  */
 import { useRef, useState } from "react";
-import { importBackupAsync, store } from "../store/store";
+import { importBackupAsync, journeyGuard, replaceWhileCurrent, store } from "../store/store";
 import { useSyncState } from "../sync/state";
 import { ConfirmSheetHost, confirmAction } from "./ConfirmSheet";
 import { Logo } from "./Logo";
@@ -27,7 +27,9 @@ export function CardHeavyError() {
     setMsg(null);
     try {
       // replaces the learning data of this word list: the screen goes once it is kept
-      const r = await importBackupAsync(await f.text());
+      const guard = journeyGuard();
+      const text = await f.text();
+      const r = await replaceWhileCurrent(guard, () => importBackupAsync(text));
       if (!r.ok) setMsg(r.error);
     } catch (e) {
       setMsg((e as Error)?.message || "导入失败，请稍后再试");
@@ -37,6 +39,7 @@ export function CardHeavyError() {
   };
 
   const fromCloud = async () => {
+    const guard = journeyGuard();
     const ok = await confirmAction({
       title: "从云端恢复？",
       message: "将用云端最新的同步数据替换本机这个词库的学习数据（本机尚未同步的改动会丢失）。",
@@ -47,7 +50,7 @@ export function CardHeavyError() {
     setBusy("cloud");
     setMsg(null);
     try {
-      await (await import("../sync/engine")).restoreFromCloudForRecovery();
+      await (await import("../sync/engine")).restoreFromCloudForRecovery(guard);
     } catch (e) {
       setMsg((e as Error)?.message || "从云端恢复失败，请稍后再试");
     } finally {

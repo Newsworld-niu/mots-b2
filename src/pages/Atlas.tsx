@@ -1,3 +1,4 @@
+import { saveDefaults } from "../ui/journey";
 import { FamilyPicker } from "../ui/FamilyPicker";
 import { familyWords, familiesFor, useFamilies } from "../lib/families";
 import { ChevronDown, Check, Grid3x3, GraduationCap, Layers, List, Search, Sparkles, X } from "lucide-react";
@@ -9,7 +10,7 @@ import { morphFrom } from "../lib/motion";
 import { go, openWord, type Route } from "../lib/router";
 import { normalize } from "../lib/text";
 import { isMastered } from "../store/srs";
-import { CORE_DECK, store, useStore, useStoreShallow } from "../store/store";
+import { CORE_DECK, useStore, useStoreShallow } from "../store/store";
 import { Illustration, plateArticle } from "../ui/Illustration";
 import { searchAtlas } from "../lib/search";
 import { CORE_NAME, deckWords } from "../store/decks";
@@ -486,9 +487,9 @@ function FocusTopicButton({ topic }: { topic: string }) {
   const focus = useStore((s) => s.settings.focusTopic);
   const on = focus === topic;
   return (
-    <button className={`btn btn-ghost btn-sm focus-topic ${on ? "is-on" : ""}`} onClick={() => store.settings({ focusTopic: on ? null : topic })} aria-pressed={on} title={on ? "今日新词只来自这个主题；再点一次恢复按学习路线" : "今日新词改为只从这个主题里选"}>
+    <button className={`btn btn-ghost btn-sm focus-topic ${on ? "is-on" : ""}`} onClick={() => void saveDefaults({ focusTopic: on ? null : topic })} aria-pressed={on} title="仅修改每日初始词本的新词主题，已开始的旅程不变">
       {on ? <Check size={16} /> : <GraduationCap size={16} />}
-      {on ? "正在学这个主题" : "按这个主题学"}
+      {on ? "取消每日新词主题" : "设为每日新词主题"}
     </button>
   );
 }

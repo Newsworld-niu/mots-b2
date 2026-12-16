@@ -1,3 +1,10 @@
+import { legacyCompletion, preserveLegacyScores, pruneDailyQueue } from "./daily";
+import {
+  JOURNAL, captureJourney, exclusiveJourney, matchesJourney, newerJourney, protectJourney, publish, rebaseMembership,
+  readJournal, restoredSettings, restoreJourney, revision, withRevision,
+  type JourneyGuard, type JourneyAction, type JourneyResult,
+} from "./journey";
+import { dayKey } from "./types";
 import { useRef, useSyncExternalStore } from "react";
 import { migrateAliases as migrateAliasesPure, type AliasMap } from "./aliases";
 import { createBackupActions } from "./backup";
@@ -81,9 +88,44 @@ function write(key: string, value: unknown) {
   }
 }
 
+let journalText: string | null = null;
+let journal = readJournal(null);
+function currentJournal() {
+  if (typeof localStorage === "undefined") return journal;
+  const text = localStorage.getItem(JOURNAL);
+  if (journalText !== text) {
+    journal = readJournal(text);
+    journalText = text;
+  }
+  return journal;
+}
+
+function loadSettings() {
+  const raw = read(SETTINGS_KEY);
+  try {
+    return restoredSettings(raw, currentJournal());
+  } catch (error) {
+    console.warn("无法读取计划设置", error);
+    return sanitizeSettings(raw);
+  }
+}
+
+function recover(p: Progress) {
+  try {
+    return pruneDailyQueue(purgeTombstonedCustomWords(restoreJourney(p, currentJournal())));
+  } catch (error) {
+    console.warn("无法恢复旅程", error);
+    return p;
+  }
+}
+
+let lastMirror: string | null = null;
+let settingsPatch: Partial<Settings> = {};
+let wholeSettingsSerial: number | undefined;
+let draft: State | undefined;
 let state: State = {
   progress: emptyProgress("word-atlas-open"),
-  settings: sanitizeSettings(read(SETTINGS_KEY)),
+  settings: loadSettings(),
   saveError: false,
   cardHeavyStatus: "ready",
 };
@@ -265,6 +307,38 @@ function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
   return c.fallbackRev !== null ? { ...out, cardHeavyFallbackRev: c.fallbackRev } : out;
 }
 
+/** All paths, including asynchronous heavy-card fallback and vault compaction,
+ * rebase the journey projection. An older whole-dataset generation cannot write. */
+function writeMirror(p: Progress, value: unknown) {
+  const key = progressKey(p.datasetId);
+  try {
+    const raw = localStorage.getItem(key);
+    let latest = p;
+    if (raw && (p.datasetId !== loadedId || raw !== lastMirror)) {
+      const disk = sanitizeProgress(JSON.parse(raw), p.datasetId);
+      if ((disk.replacedAt ?? 0) > (p.replacedAt ?? 0)) return false;
+      latest = protectJourney(p, disk);
+      if (latest !== p) {
+        const base = p.datasetId === loadedId ? sanitizeProgress(parseRaw(lastMirror), p.datasetId) : undefined;
+        value = { ...Object(value), ...rebaseMembership(base, p, disk) };
+      }
+    }
+    latest = restoreJourney(latest, currentJournal());
+    if (latest !== p) {
+      const { cards, days, mistakes, session, vocab, today, journey } = purgeTombstonedCustomWords(latest);
+      value = { ...Object(value), cards, days, mistakes, session, vocab, today, journey };
+    }
+    const text = JSON.stringify(value);
+    localStorage.setItem(key, text);
+    // A rebased write is not the snapshot in memory. Read it back before the next action.
+    if (loadedId === p.datasetId && latest === p) lastMirror = text;
+    return true;
+  } catch (error) {
+    console.warn("学习进度副本写入失败", error);
+    return false;
+  }
+}
+
 function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
   // The other tab's whole copy can be the only durable copy until this tab's transaction succeeds.
   if (c.protectWhole) return true;
@@ -272,7 +346,7 @@ function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
     const disk = parseRaw(readRaw(c.ds));
     if (disk && !readCardHeavyIndex(disk)) return true;
   }
-  return write(progressKey(c.ds), lsProgressFor(c, p, stripTexts));
+  return writeMirror(p, lsProgressFor(c, p, stripTexts));
 }
 
 /** Every card with a heavy part (a migration, an import or a reset writes them all). */
@@ -301,7 +375,7 @@ function heavyPending(c: HeavyCtx, p: Progress) {
 /** Put a new progress of `c`'s word list where it lives: memory when open, else what a queued write of it writes. */
 function setCtxProgress(c: HeavyCtx, p: Progress) {
   if (isLive(c)) {
-    state = { ...state, progress: p };
+    state = { ...state, progress: protectJourney(p, state.progress) };
     emit();
   } else {
     c.latest = p;
@@ -359,7 +433,7 @@ function keepWholeAfterFailure(c: HeavyCtx) {
   // leaving the migrated format: the whole copy supersedes what fb2-card-heavy holds up to the version this tab knows
   const fallbackRev = c.mode === "synced" ? Math.max(c.index.rev, c.fallbackRev ?? 0) : c.fallbackRev;
   const lightOrWhole = vaultSynced.has(c.ds) ? compactProgressForLocalStorage(now) : now;
-  const whole = !c.pendingFetch.size && write(progressKey(c.ds), fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
+  const whole = !c.pendingFetch.size && writeMirror(now, fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
   if (whole) {
     c.protectWhole = false;
     c.canDelta ||= c.mode === "synced";
@@ -632,7 +706,7 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
       c.mode = index ? "synced" : "legacy";
       c.index = index ?? { v: 1, rev: 0 };
       c.fallbackRev = index ? null : readCardHeavyFallbackRev(raw);
-      state = { ...state, progress: { ...sanitizeProgress(raw, ds), texts: state.progress.texts, essays: state.progress.essays } };
+      state = { ...state, progress: { ...recover(sanitizeProgress(raw, ds)), texts: state.progress.texts, essays: state.progress.essays } };
       c.latest = state.progress;
     }
     void hydrateVaultForDataset(ds);
@@ -830,6 +904,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
   if (typeof indexedDB === "undefined") return;
   const existing = vaultHydrating.get(datasetId);
   if (existing) return existing;
+  // Only the mirror that supplied vault data needs compacting. Rewriting a
+  // peer's already compact copy would echo storage events and pending edits.
+  const original = readRaw(datasetId);
   const task = (async () => {
     try {
       for (const key of listSnapshots(datasetId)) {
@@ -862,7 +939,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
           };
           emit();
         }
-        if (loadedId === datasetId) {
+        const source = original && (cur.texts?.length || cur.essays?.length) ? parseRaw(original) : null;
+        if (loadedId === datasetId && source && typeof source === "object" &&
+            ("texts" in source || "essays" in source) && readRaw(datasetId) === original) {
           storageSaveError = !writeLightProgress(hc, state.progress, true);
           syncSaveError();
         }
@@ -971,7 +1050,22 @@ export function flush(opts?: { skipHeavy?: boolean }) {
       }
     }
   }
-  const settingsOk = writeSettings ? write(SETTINGS_KEY, state.settings) : true;
+  let settingsOk = true;
+  if (writeSettings) {
+    // Write only the patch made in this tab over the most recently committed defaults.
+    const latest = loadSettings();
+    const settings = wholeSettingsSerial === journal.serial
+      ? state.settings : { ...latest, ...settingsPatch };
+    settingsOk = write(SETTINGS_KEY, { ...settings, ...(journal.serial ? { dailySerial: journal.serial } : {}) });
+    if (settingsOk) {
+      settingsPatch = {};
+      wholeSettingsSerial = undefined;
+    }
+    if (!shallowEqual(settings, state.settings)) {
+      state = { ...state, settings };
+      emit();
+    }
+  }
   storageSaveError = !(progressOk && settingsOk);
   syncSaveError();
 }
@@ -1137,19 +1231,42 @@ function retainCardContent(merged: Progress, cards: ReturnType<typeof heavyAll>)
 export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
   if (!e.newValue) return;
   try {
+    if (e.key === JOURNAL) {
+      refreshJourney();
+      return;
+    }
     if (e.key === SETTINGS_KEY) {
-      state = { ...state, settings: sanitizeSettings(JSON.parse(e.newValue)) };
+      const settings = restoredSettings(read(SETTINGS_KEY) ?? JSON.parse(e.newValue), currentJournal());
+      state = { ...state, settings: { ...settings, ...settingsPatch } };
     } else if (e.key === progressKey(state.progress.datasetId)) {
       const prev = state.progress;
-      const raw = JSON.parse(e.newValue) as unknown;
-      const incoming = sanitizeProgress(raw, prev.datasetId);
+      let mirror = e.newValue;
+      let raw = JSON.parse(mirror) as unknown;
+      let incoming = sanitizeProgress(raw, prev.datasetId);
+      const stored = readRaw(prev.datasetId);
+      if (stored && stored !== mirror) {
+        // Delayed notifications can predate even the existence of a selected deck.
+        // Identify the current mirror before restoring or pruning its journey.
+        const actual = parseRaw(stored);
+        const disk = sanitizeProgress(actual, prev.datasetId);
+        if (newerJourney(incoming, disk)) {
+          mirror = stored;
+          raw = actual;
+          incoming = disk;
+        }
+      }
+      incoming = recover(incoming);
+      incoming = protectJourney(incoming, prev);
+      if (prev.session && revision(incoming) === revision(prev) && prev.replacedAt === incoming.replacedAt &&
+          canonicalJson(prev.session) === canonicalJson(incoming.session)) incoming.session = prev.session;
+      if (stored === mirror) lastMirror = stored;
       if ((incoming.replacedAt ?? 0) > (prev.replacedAt ?? 0)) {
         cancelScheduledSave();
         progressDirty = false;
         heavyDirty = false;
         // the other tab replaced everything: its card content is read back from IndexedDB (or comes whole); what
         // this tab still had to write of the old progress is dropped
-        const started = adoptStoredProgress(prev.datasetId, e.newValue, syncFavorites(incoming), { drop: true });
+        const started = adoptStoredProgress(prev.datasetId, mirror, syncFavorites(incoming), { drop: true });
         invalidateBatches("replaced");
         emit();
         if (!started && typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
@@ -1179,19 +1296,19 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
         hc.legacyResave = true;
         hc.latest = syncFavorites({ ...retainCardContent(merged, heavyAll(prev)), texts, essays });
         state = { ...state, progress: hc.latest, cardHeavyStatus: "hydrating" };
-        heavyHydration = startCardHeavyHydration(hc, e.newValue);
+        heavyHydration = startCardHeavyHydration(hc, mirror);
         emit();
         return;
       }
       if ((status === "error" && !incomingIndex && fallback !== null) || (status === "ready" && !hc.hydrated && incomingIndex)) {
         const patches = status === "ready" && ioLoaded ? ioLoaded.captureHeavyPatch(hc.base, prev) : hc.pendingLocalPatch;
-        restartCardHeavyHydration(prev.datasetId, e.newValue, syncFavorites({ ...merged, texts, essays }), undefined, patches);
+        restartCardHeavyHydration(prev.datasetId, mirror, syncFavorites({ ...merged, texts, essays }), undefined, patches);
         emit();
         return;
       }
       if (status === "hydrating") {
         hc.storageSeq++;
-        hc.rawSeen = e.newValue;
+        hc.rawSeen = mirror;
         if (incomingIndex && (hc.mode === "legacy" || hc.legacyResave)) {
           const fields = heavyAll(prev);
           withCards.progress = retainCardContent(merged, fields);
@@ -1253,8 +1370,8 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       return;
     }
     emit();
-  } catch {
-    /* ignore malformed writes */
+  } catch (error) {
+    console.warn("无法读取其他页面的学习记录", error);
   }
 }
 
@@ -1387,6 +1504,113 @@ function writeSnapshot(p: Progress): string {
   return key;
 }
 
+/** Re-read under the write lock, not from a potentially delayed storage event. */
+export function refreshJourney() {
+  if (!loadedId || typeof localStorage === "undefined") return;
+  const raw = localStorage.getItem(progressKey(loadedId));
+  if (raw && raw !== lastMirror) handleStorageEvent({ key: progressKey(loadedId), newValue: raw });
+  const progress = restoreJourney(state.progress, currentJournal());
+  const stored = localStorage.getItem(SETTINGS_KEY);
+  const settings = stored || journal.daily
+    ? { ...restoredSettings(parseRaw(stored), journal), ...settingsPatch } : state.settings;
+  if (progress === state.progress && JSON.stringify(state.settings) === JSON.stringify(settings)) return;
+  state = { ...state, progress: purgeTombstonedCustomWords(progress), settings };
+  emit();
+}
+
+export const journeyGuard = () => captureJourney(state, datasetGen, journal.serial);
+
+let onCommitted: (() => void) | undefined;
+export function afterJourney(fn: () => void) {
+  if (draft) onCommitted = fn;
+  else fn();
+}
+
+/** Stage reducers privately. The journal setItem is the commit point for progress and
+ * optional defaults together. Never navigate, expose an undo, or enqueue a flush on rejection. */
+export async function commitJourney(
+  guard: JourneyGuard, action: JourneyAction, reduce: () => void,
+): Promise<JourneyResult> {
+  let committed = false;
+  try {
+    return await exclusiveJourney<JourneyResult>(() => {
+      if (loadedId !== guard.dataset) return "conflict";
+      refreshJourney();
+      if (!matchesJourney(guard, journeyGuard(), action) || state.cardHeavyStatus !== "ready") return "conflict";
+      if (action === "resume") return "ok";
+      const before = state;
+      draft = before;
+      try {
+        reduce();
+        const changedSettings = draft.settings !== before.settings;
+        if (dayKey() !== guard.day) return "conflict";
+        if (!changedSettings && draft.progress === before.progress) return action === "start" ? "empty" : "conflict";
+        if (action === "replace" && before.progress.session !== draft.progress.session &&
+            draft.progress.today === before.progress.today) {
+          const legacy = legacyCompletion(before.progress, before.settings);
+          if (legacy && !legacy.tooLarge) draft.progress = { ...draft.progress, today: legacy.plan };
+        }
+        const p = draft.progress === before.progress ? before.progress :
+          withRevision(before.progress, draft.progress, action === "adjust" || action === "replace" || action === "start");
+        const settings = draft.settings;
+        const publication = publish(currentJournal(), p !== before.progress ? p : undefined, changedSettings ? settings : undefined);
+        journal = publication.journal;
+        journalText = publication.text;
+        committed = true;
+        state = { ...before, progress: p, settings };
+        onCommitted?.();
+        if (changedSettings) {
+          wholeSettingsSerial = journal.serial;
+          settingsPatch = {};
+          settingsDirty = true;
+        }
+        if (p !== before.progress) progressDirty = true;
+      } finally {
+        draft = undefined;
+        onCommitted = undefined;
+      }
+      emit();
+      flush();
+      return storageSaveError || hc.protectWhole ? "partial" : "ok";
+    });
+  } catch (error) {
+    console.error("提交今日旅程失败", error);
+    return committed ? "partial" : "failed";
+  }
+}
+
+/** Destructive confirmations and file reads can outlive the score they were opened on.
+ * Keep the lock through persistence. Drop the obsolete recovery copy only once the
+ * replacement is durable, without touching another dataset's journal. */
+export async function replaceWhileCurrent<T>(guard: JourneyGuard, apply: () => T | Promise<T>): Promise<T> {
+  const result = await exclusiveJourney<"conflict" | { value: T }>(async () => {
+    refreshJourney();
+    if (!matchesJourney(guard, journeyGuard(), "replace")) return "conflict";
+    const value = await apply();
+    const p = state.progress;
+    if (p.datasetId === guard.dataset && p.replacedAt !== guard.replaced && !state.saveError) {
+      const current = currentJournal();
+      const defaultsChanged = journeyGuard().defaults !== guard.defaults;
+      if (current.heads[p.datasetId] || defaultsChanged) {
+        const heads = { ...current.heads };
+        delete heads[p.datasetId];
+        const publication = publish({ ...current, heads }, undefined, defaultsChanged ? state.settings : undefined);
+        journal = publication.journal;
+        journalText = publication.text;
+        if (defaultsChanged) {
+          wholeSettingsSerial = journal.serial;
+          settingsDirty = true;
+          flush();
+        }
+      }
+    }
+    return { value };
+  });
+  if (result === "unavailable") throw new Error("当前环境不支持跨页锁，无法安全替换学习记录。");
+  if (result === "conflict") throw new Error("日期、计划或学习进度已变化，请核对后重新操作。");
+  return result.value;
+}
+
 export const store = {
   get: () => state,
   /** Move alias records onto their primary ids. Saves a snapshot first; changes nothing when already migrated. */
@@ -1394,7 +1618,7 @@ export const store = {
     const { progress, report } = migrateAliasesPure(state.progress, aliases);
     if (!report.changed) return { ...report, snapshot: null as string | null };
     const snapshot = writeSnapshot(state.progress);
-    state = { ...state, progress: syncFavorites(progress) };
+    state = { ...state, progress: syncFavorites(withRevision(state.progress, progress, true, true)) };
     markDirty("all");
     emit();
     flush();
@@ -1405,7 +1629,8 @@ export const store = {
     const raw = read<Progress>(key);
     if (!raw) return false;
     const prevReplaced = state.progress.replacedAt ?? 0;
-    const restored = sanitizeProgress(raw, state.progress.datasetId);
+    if (raw.datasetId !== state.progress.datasetId) return false;
+    const restored = sanitizeProgress({ ...raw, session: null, today: undefined, journey: undefined }, state.progress.datasetId);
     state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
     markCardHeavyReplaced();
     markDirty("all");
@@ -1414,17 +1639,20 @@ export const store = {
     return true;
   },
   async restoreSnapshotAsync(key: string): Promise<boolean> {
+    const guard = journeyGuard();
     const raw = (await getSnapshotIdb(key)) ?? read<Progress>(key);
-    if (!raw) return false;
-    const prevReplaced = state.progress.replacedAt ?? 0;
-    const restored = sanitizeProgress(raw, state.progress.datasetId);
-    state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
-    markCardHeavyReplaced();
-    markDirty("all");
-    emit();
-    flush();
-    await heavyChain;
-    return true;
+    if (!raw || raw.datasetId !== guard.dataset) return false;
+    return replaceWhileCurrent(guard, async () => {
+      const prevReplaced = state.progress.replacedAt ?? 0;
+      const restored = sanitizeProgress({ ...raw, session: null, today: undefined, journey: undefined }, guard.dataset);
+      state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
+      markCardHeavyReplaced();
+      markDirty("all");
+      emit();
+      flush();
+      await heavyChain;
+      return !state.saveError;
+    });
   },
   subscribe(l: () => void) {
     listeners.add(l);
@@ -1435,7 +1663,8 @@ export const store = {
     const switching = loadedId !== null && loadedId !== datasetId;
     const text = readRaw(datasetId);
     loadedId = datasetId;
-    const started = adoptStoredProgress(datasetId, text, sanitizeProgress(parseRaw(text), datasetId));
+    lastMirror = text;
+    const started = adoptStoredProgress(datasetId, text, recover(sanitizeProgress(parseRaw(text), datasetId)));
     if (switching) invalidateBatches("dataset");
     emit();
     if (!started) void hydrateVaultForDataset(datasetId);
@@ -1485,7 +1714,7 @@ export const store = {
     // on progress as it is now (it may have changed while the snapshot was written)
     const { progress, report } = migrateAliasesPure(state.progress, aliases);
     if (!report.changed) return { ...report, snapshot };
-    state = { ...state, progress: syncFavorites(progress) };
+    state = { ...state, progress: syncFavorites(withRevision(state.progress, progress, true, true)) };
     markDirty("all");
     emit();
     flush();
@@ -1535,8 +1764,25 @@ export const store = {
     return () => batchInvalidators.delete(fn);
   },
   progress(fn: (p: Progress) => Progress) {
+    if (draft) {
+      const previous = draft.progress;
+      let progress = fn(previous);
+      if (progress.session !== previous.session && progress.vocab === previous.vocab) {
+        const saved = preserveLegacyScores(previous);
+        if (saved !== previous) progress = { ...progress, vocab: saved.vocab };
+      }
+      draft = { ...draft, progress };
+      return;
+    }
     const prev = state.progress;
-    const next = syncFavorites(fn(prev));
+    const value = fn(prev);
+    if (value === prev) return;
+    const membershipChanged = value.decks !== prev.decks || value.hidden !== prev.hidden || value.coreMigrated !== prev.coreMigrated ||
+      value.bookmarks !== prev.bookmarks || value.suspendedLeeches !== prev.suspendedLeeches;
+    const synced = syncFavorites(value);
+    const checked = membershipChanged ? pruneDailyQueue(synced) : synced;
+    const next = checked.session !== prev.session || checked.today !== prev.today
+      ? withRevision(prev, checked, true, true) : checked;
     if (prev.texts !== next.texts || prev.essays !== next.essays) heavyDirty = true;
     if (prev.texts?.length && !next.texts?.length) {
       pendingClearTexts.add(next.datasetId);
@@ -1553,6 +1799,11 @@ export const store = {
     scheduleSave("progress");
   },
   settings(patch: Partial<Settings>) {
+    if (draft) {
+      draft = { ...draft, settings: { ...draft.settings, ...patch } };
+      return;
+    }
+    settingsPatch = { ...settingsPatch, ...patch };
     state = { ...state, settings: { ...state.settings, ...patch } };
     emit();
     scheduleSave("settings");
@@ -1616,6 +1867,8 @@ export function toggleBookmark(id: string) {
 const backupActions = createBackupActions({
   getState: () => state,
   setState: (next) => {
+    wholeSettingsSerial = journal.serial;
+    settingsPatch = {};
     state = next;
   },
   updateSettings: (patch) => store.settings(patch),

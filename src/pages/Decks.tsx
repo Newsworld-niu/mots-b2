@@ -1,3 +1,5 @@
+import { scopeOf } from "../store/daily";
+import { runJourney, saveDefaults } from "../ui/journey";
 import { Bookmark, BookmarkCheck, ArrowLeft, Check, ChevronDown, GraduationCap, Pencil, Plus, ScanText, Search, Sparkles, Star, Trash2, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ready, useAiConfig } from "../ai/config";
@@ -19,12 +21,11 @@ import {
   senseGlosses,
   setDeckNote,
   setDeckSense,
-  studyRange,
   transferDeckWords,
 } from "../store/decks";
-import { buildSession, isTaughtReady } from "../store/session";
+import { buildSession, isTaughtReady, strictRange } from "../store/session";
 import { isMastered, type CardState } from "../store/srs";
-import { FAVORITES_DECK, toggleBookmark, store, useStore, useStoreShallow, type Progress } from "../store/store";
+import { journeyGuard, FAVORITES_DECK, toggleBookmark, store, useStore, useStoreShallow, type Progress } from "../store/store";
 import { confirmAction } from "../ui/ConfirmSheet";
 import { Sheet } from "../ui/Sheet";
 import { toast } from "../ui/Toast";
@@ -72,8 +73,8 @@ function counts(cards: Record<string, CardState>, ids: string[]) {
   return { total: ids.length, learning, mastered, fresh: ids.length - learning - mastered };
 }
 
-/** Turn one deck on or off in 今日's study range; null (every deck) when all are on. At least one stays on. */
-function toggleStudy(all: string[], current: string[] | null, id: string) {
+/** Change one side of the daily defaults. Explicit selections stay restricted, even when all current decks are selected. */
+function toggleStudy(all: string[], current: string[] | null, id: string, side: "newScope" | "reviewScope") {
   const on = new Set(current ?? all);
   if (on.has(id)) on.delete(id);
   else on.add(id);
@@ -82,7 +83,7 @@ function toggleStudy(all: string[], current: string[] | null, id: string) {
     toast("至少要留一个卡组在学习范围里", "warn");
     return;
   }
-  store.settings({ studyDecks: next.length === all.length ? null : next });
+  void saveDefaults({ [side]: { ...store.get().settings[side], studyDecks: next } });
 }
 
 type DeckProgressSlice = Pick<Progress, "cards" | "decks" | "hidden" | "coreMigrated">;
@@ -102,11 +103,14 @@ export function Decks({ deckId }: { deckId?: string }) {
 }
 
 function DeckList({ atlas, progress }: { atlas: Atlas; progress: DeckProgressSlice }) {
-  const studyDecks = useStore((s) => s.settings.studyDecks);
+  const [side, setSide] = useState<"newScope" | "reviewScope">("newScope");
+  const settings = useStore(s => s.settings);
+  const scope = scopeOf(settings, side);
+  const { studyDecks } = scope;
   const [name, setName] = useState("");
   const decks = useMemo(() => progress.decks ?? [], [progress.decks]);
   const allIds = decks.map((d) => d.id);
-  const range = studyRange(progress, { studyDecks });
+  const range = strictRange(progress, scope);
   const paused = useMemo(() => pausedIds(atlas, progress), [atlas, progress]);
   const rows = useMemo(
     () => [
@@ -134,20 +138,25 @@ function DeckList({ atlas, progress }: { atlas: Atlas; progress: DeckProgressSli
 
       <section className="panel study-range">
         <div className="panel-head">
-          <h2 className="eyebrow">今日学习范围</h2>
+          <h2 className="eyebrow">每日卡组范围</h2>
           {!range.all && (
-            <button className="link" onClick={() => store.settings({ studyDecks: null })}>
+            <button className="link" onClick={() => void saveDefaults({ [side]: { ...settings[side], studyDecks: null } })}>
               全部卡组
             </button>
           )}
         </div>
-        <p className="study-range-note">新词和复习只从勾选的卡组里出。{range.all ? "现在是全部卡组。" : ""}</p>
+        <div className="segmented" role="group" aria-label="修改每日卡组范围">
+          <button className={side === "newScope" ? "is-on" : ""} aria-pressed={side === "newScope"} onClick={() => setSide("newScope")}>新词</button>
+          <button className={side === "reviewScope" ? "is-on" : ""} aria-pressed={side === "reviewScope"} onClick={() => setSide("reviewScope")}>复习</button>
+        </div>
+        <p className="study-range-note">仅修改每日{side === "newScope" ? "新词" : "复习"}，已开始或调整的今日计划不变。{range.all ? "现在是全部卡组。" : ""}</p>
+        {studyDecks && (!studyDecks.length || studyDecks.some(id => !allIds.includes(id))) && <p role="alert">选中的卡组已失效，请重选。</p>}
         <ul className="chips" role="group" aria-label="学习范围">
           {rows.map((r) => {
             const on = inRangeDeck(r.id);
             return (
               <li key={r.id}>
-                <button className={`chip-btn ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => toggleStudy(allIds, studyDecks, r.id)}>
+                <button className={`chip-btn ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => toggleStudy(allIds, studyDecks, r.id, side)}>
                   {on && <Check size={14} />} {r.name}
                 </button>
               </li>
@@ -168,7 +177,7 @@ function DeckList({ atlas, progress }: { atlas: Atlas; progress: DeckProgressSli
               <span className="deck-legend">
                 已掌握 {r.stats.mastered} · 学习中 {r.stats.learning} · 未学 {r.stats.fresh}
               </span>
-              {inRangeDeck(r.id) && <span className="deck-flag">在学习范围</span>}
+              {inRangeDeck(r.id) && <span className="deck-flag">{side === "newScope" ? "每日新词" : "每日复习"}</span>}
             </button>
           </li>
         ))}
@@ -362,23 +371,31 @@ const Back = () => (
   </button>
 );
 
-function studyOnly(id: string) {
-  store.settings({ studyDecks: [id] });
-  toast("今日学习范围已改为这个卡组", "ok");
-  go({ page: "today" });
+async function studyOnly(id: string, side: "newScope" | "reviewScope") {
+  if (await saveDefaults({ [side]: { ...store.get().settings[side], studyDecks: [id] } })) {
+    toast(`已设为每日${side === "newScope" ? "新词" : "复习"}的唯一卡组，进行中的旅程不变`, "ok");
+  }
 }
 
 /**
  * One session with every word of the deck that has not been learned yet (and the deck's words due today),
  * whatever the daily number of new words. It replaces a journey in progress only after asking.
  */
-async function studyAll(atlas: Atlas, name: string, words: WordRef[]) {
-  const { progress, settings } = store.get();
-  const now = Date.now();
-  const fresh = words.filter((w) => !progress.cards[w.id] && isTaughtReady(w)).map((w) => w.id);
-  const due = words.filter((w) => progress.cards[w.id] && progress.cards[w.id].due <= now).map((w) => w.id);
+async function studyAll(atlas: Atlas, id: string, name: string, words: WordRef[]) {
+  const guard = journeyGuard();
+  const { progress } = store.get();
+  const candidates = (p: Progress) => {
+    const now = Date.now();
+    const suspended = new Set(p.suspendedLeeches);
+    const ready = words.filter(w => isTaughtReady(w) && !suspended.has(w.id));
+    return {
+      fresh: ready.filter(w => !p.cards[w.id]).map(w => w.id),
+      due: ready.filter(w => p.cards[w.id]?.due <= now).map(w => w.id),
+    };
+  };
+  const { fresh } = candidates(progress);
   if (!fresh.length) return toast("这个卡组里没有还没学的词了", "ok");
-  const active = progress.session && !progress.session.finished;
+  const active = progress.session && !progress.session.finished && progress.session.index < progress.session.steps.length;
   if (
     active &&
     !(await confirmAction({
@@ -397,10 +414,14 @@ async function studyAll(atlas: Atlas, name: string, words: WordRef[]) {
     }))
   )
     return;
-  const session = buildSession(atlas, progress, settings, { ids: [...due, ...fresh] });
-  if (!session.steps.length) return;
-  store.progress((p) => ({ ...p, session }));
-  go({ page: "learn" });
+  await runJourney(guard, "replace", () => {
+    const { settings, progress: current } = store.get();
+    if (deckWords(atlas, current, id).join() !== words.map(w => w.id).join()) return;
+    const latest = candidates(current);
+    if (latest.fresh.join() !== fresh.join()) return;
+    const session = buildSession(atlas, current, settings, { ids: [...latest.due, ...latest.fresh], deck: id });
+    if (session.steps.length) store.progress(p => ({ ...p, session }));
+  }, () => go({ page: "learn" }));
 }
 
 function DeckDetail({ id }: { id: string }) {
@@ -527,11 +548,14 @@ function DeckDetail({ id }: { id: string }) {
           {stats.total} 个词 · 已掌握 {stats.mastered} · 学习中 {stats.learning} · 未学 {stats.fresh}
         </p>
         <div className="deck-actions">
-          <button className="btn btn-primary" onClick={() => void studyAll(atlas, deck.name, words)} disabled={!stats.fresh}>
+          <button className="btn btn-primary" onClick={() => void studyAll(atlas, id, deck.name, words)} disabled={!stats.fresh}>
             <GraduationCap size={17} /> {stats.fresh ? `现在学完未学的 ${stats.fresh} 个词` : "全部学过了"}
           </button>
-          <button className="btn btn-ghost" onClick={() => studyOnly(id)} disabled={!words.length}>
-            只学这个卡组（每天按新词数）
+          <button className="btn btn-ghost" onClick={() => void studyOnly(id, "newScope")} disabled={!words.length}>
+            每日新词只用本组
+          </button>
+          <button className="btn btn-ghost" onClick={() => void studyOnly(id, "reviewScope")} disabled={!words.length}>
+            每日复习只用本组
           </button>
           <button className="btn btn-ghost" onClick={() => go({ page: "atlas", d: id })}>
             在图鉴里浏览

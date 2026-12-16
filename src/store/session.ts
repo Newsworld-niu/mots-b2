@@ -1,12 +1,14 @@
 import { coreSet } from "../lib/core-words";
-import { familyWords, familiesFor } from "../lib/families";
+import { counts, effectivePlan, wordDay, changeWord, preserveLegacyScores } from "./daily";
+import type { DailyPlan, WordScope } from "./types";
+import { familyStatus, familyWords, familiesFor } from "../lib/families";
 import { matchesStudyPos } from "../lib/pos";
 import type { Atlas, WordRef } from "../atlas/types";
 import { MEDIA } from "../atlas/types";
 import { hashSeed, normalize, shuffle } from "../lib/text";
 import { isSpellableHeadword } from "../lib/gender";
 import { isMastered, retrievability, review, Rating, type CardState, type Grade } from "./srs";
-import { bumpDay, CORE_DECK, dayKey, store, type ActiveSession, type DayStat, type Progress, type QuizKind, type Settings, type Step } from "./store";
+import { afterJourney, bumpDay, CORE_DECK, dayKey, store, type ActiveSession, type DayStat, type Progress, type QuizKind, type Settings, type Step } from "./store";
 import { deckIndex, inRange, senseFor, studyRange, type DeckIndex, type StudyRange } from "./decks";
 
 export const LEECH_DEFAULT_THRESHOLD = 6;
@@ -95,12 +97,13 @@ export function nextNew(
   settings: Settings,
   count: number,
   ctx = rangeOf(atlas, p, settings),
+  exclude = new Set<string>(),
+  family = familyWords(settings.studyFamilies, settings.studyFamilies?.length ? familiesFor(atlas, p) : []),
 ) {
   if (count <= 0) return [];
   const { idx, range } = ctx;
-  const family = familyWords(settings.studyFamilies, settings.studyFamilies?.length ? familiesFor(atlas, p) : []);
   const out: string[] = [];
-  const taken = new Set<string>();
+  const taken = new Set(exclude);
   const userDecks = range.decks.filter((d) => d.id !== CORE_DECK);
   const coreDeck = range.decks.find((d) => d.id === CORE_DECK);
   for (const d of userDecks)
@@ -153,30 +156,74 @@ export const rangeOf = (
   s: Pick<Settings, "studyDecks">,
 ): { idx: DeckIndex; range: StudyRange } => ({ idx: deckIndex(atlas, p), range: studyRange(p, s) });
 
-/**
- * Today's reviews and new words, from the decks in range. Words in no deck (paused) are never due;
- * `otherDue` counts due words in decks outside the range, so they are not forgotten.
- */
-export function todayPlan(
-  atlas: Atlas,
-  p: Pick<Progress, "cards" | "days" | "decks" | "hidden" | "coreMigrated" | "custom" | "edits" | "suspendedLeeches">,
-  s: Settings,
-) {
-  const ctx = rangeOf(atlas, p, s);
-  const allDue: string[] = [];
-  const family = familyWords(s.studyFamilies, s.studyFamilies?.length ? familiesFor(atlas,p) : []);
+type PlanningProgress = Pick<Progress, "cards" | "days" | "decks" | "hidden" | "coreMigrated" | "custom" | "edits" | "suspendedLeeches" | "today" | "vocab">
+  & Partial<Pick<Progress, "session">>;
+
+export function strictRange(p: Pick<Progress, "decks" | "coreMigrated">, scope: Pick<WordScope, "studyDecks">) {
+  const range = studyRange(p, scope);
+  return scope.studyDecks && range.all ? { core: false, all: false, decks: [] } : range;
+}
+
+export function needsFamilies(plan: DailyPlan) {
+  return (plan.mode === "new" || plan.mode === "both") && plan.dailyNew > 0 && !!plan.newScope.studyFamilies?.length ||
+    (plan.mode === "review" || plan.mode === "both") && plan.dailyReviewCap !== 0 && !!plan.reviewScope.studyFamilies?.length;
+}
+
+/** The explicit target is used by every daily queue. Old range-only callers without a day record
+ * query eligible due cards, including same-day practice, as before. */
+export function todayPlan(atlas: Atlas, p: PlanningProgress, s: Settings, target?: DailyPlan) {
+  const plan = target ?? effectivePlan(p, s);
+  const record = wordDay(p, plan.day);
+  const { learned, reviewed } = counts(record);
+  const newOn = (plan.mode === "both" || plan.mode === "new") && plan.dailyNew > 0;
+  const reviewOn = (plan.mode === "both" || plan.mode === "review") && plan.dailyReviewCap !== 0;
+  const idx = deckIndex(atlas, p);
+  const groups = familyStatus() === "ready" && (plan.newScope.studyFamilies || plan.reviewScope.studyFamilies)
+    ? familiesFor(atlas, p) : [];
+  const byFamily = new Map(groups.map(g => [g.id, g.words]));
+  const selected = (scope: WordScope) => {
+    const range = strictRange(p, scope);
+    const decks = new Set(range.decks.map(d => d.id));
+    if (range.core) decks.add(CORE_DECK);
+    const loading = !!scope.studyFamilies?.length && familyStatus() !== "ready";
+    const invalid = Object.values(scope).some(list => list?.length === 0)
+      || !!scope.studyDecks?.some(id => !decks.has(id))
+      || (!loading && !!scope.studyFamilies?.some(id => !byFamily.get(id)?.some(word => inRange(idx, range, word))));
+    const family = familyWords(scope.studyFamilies, groups);
+    const empty = loading || Object.values(scope).some(list => list?.length === 0);
+    const includes = (id: string) => !empty && (!family || family.has(id)) && inRange(idx, range, id)
+      && matchesStudyPos(atlas.byId.get(id)?.pos, scope.studyPos);
+    return { range, family, invalid, empty, loading, includes };
+  };
+  const n = selected(plan.newScope), r = selected(plan.reviewScope);
+  const blocked = (newOn && n.loading) || (reviewOn && r.loading);
+  const allDue: string[] = [], again: string[] = [];
+  const rangeQuery = !target && !p.today && !p.days[plan.day] && !p.vocab?.[plan.day];
   let otherDue = 0;
   for (const id of dueIds(p)) {
-    if (!atlas.byId.has(id) || !ctx.idx.isActive(id)) continue;
-    if ((!family || family.has(id)) && inRange(ctx.idx, ctx.range, id) && matchesStudyPos(atlas.byId.get(id)?.pos, s.studyPos)) allDue.push(id);
-    else otherDue++;
+    const ref = atlas.byId.get(id);
+    if (!ref || !isTaughtReady(ref) || !idx.isActive(id) || r.loading) continue;
+    if (r.includes(id)) {
+      if (record.words[id]) again.push(id);
+      if (!record.words[id] || rangeQuery) allDue.push(id);
+    } else if (!record.words[id] || rangeQuery) otherDue++;
   }
-  const cap = typeof s.dailyReviewCap === "number" && s.dailyReviewCap >= 10 ? Math.round(s.dailyReviewCap) : null;
-  const due = cap !== null ? allDue.slice(0, cap) : allDue;
-  const overflowDue = cap !== null ? Math.max(0, allDue.length - cap) : 0;
-  const newLeft = Math.max(0, s.dailyNew - newToday(p));
-  const fresh = nextNew(atlas, p, s, newLeft, ctx);
-  return { due, overflowDue, fresh, otherDue, range: ctx.range, minutes: Math.max(1, Math.round(due.length * 0.25 + fresh.length * 0.9)) };
+  const reviewLeft = !reviewOn ? 0 : plan.dailyReviewCap === null ? allDue.length : Math.max(0, plan.dailyReviewCap - reviewed);
+  const due = allDue.slice(0, reviewLeft);
+  const overflowDue = allDue.length - due.length;
+  const newLeft = newOn ? Math.max(0, plan.dailyNew - learned) : 0;
+  const excluded = new Set([...Object.keys(record.words), ...p.suspendedLeeches ?? []]);
+  const invalidTopic = !!plan.focusTopic && !atlas.topics?.some(t => t[0] === plan.focusTopic);
+  const fresh = n.empty || invalidTopic ? [] : nextNew(atlas, p, {
+    ...s, ...plan.newScope, focusTopic: plan.focusTopic, startLevel: plan.startLevel,
+  }, newLeft, { idx, range: n.range }, excluded, n.family);
+  return {
+    plan, learned, reviewed, newOn, reviewOn, blocked, newRange: n, reviewRange: r, invalidTopic,
+    newShort: n.loading ? 0 : newLeft - fresh.length,
+    reviewShort: r.loading ? 0 : reviewLeft - due.length,
+    due, again, overflowDue, fresh, otherDue, range: n.range,
+    minutes: due.length + fresh.length ? Math.max(1, Math.round(due.length * 0.25 + fresh.length * 0.9)) : 0,
+  };
 }
 
 /**
@@ -244,27 +291,41 @@ export const sharesSense = (a: WordRef, b: WordRef) => {
   return ca.some((x) => gloss(b).some((g) => g.includes(x))) || cb.some((x) => gloss(a).some((g) => g.includes(x)));
 };
 
+const pools = new WeakMap<WordRef[], WordRef[]>();
+const candidateKeys = new WeakMap<WordRef, { normalized: string; part: string }>();
+function candidateKey(ref: WordRef) {
+  const prev = candidateKeys.get(ref);
+  if (prev) return prev;
+  const key = { normalized: normalize(ref.word), part: ref.zh.split(" ")[0] };
+  candidateKeys.set(ref, key);
+  return key;
+}
+
 /** Distractors that look plausible: same level, similar spelling or length, different meaning. */
 export function distractors(atlas: Atlas, ref: WordRef, kind: QuizKind, seed: number) {
-  const target = normalize(ref.word);
+  const { normalized: target, part } = candidateKey(ref);
   const scored: [number, WordRef][] = [];
-  const pool = atlas.words.filter(isTaughtReady);
+  let pool = pools.get(atlas.words);
+  if (!pool) {
+    pool = atlas.words.filter(isTaughtReady);
+    pools.set(atlas.words, pool);
+  }
   // a word the learner created has no place on the path: compare it with a stretch of the path chosen by its id
   const at = ref.order >= 0 ? ref.order : pool.length ? hashSeed(ref.id) % pool.length : 0;
   const start = Math.max(0, at - 400);
   for (let i = start; i < Math.min(pool.length, at + 400); i++) {
     const w = pool[i];
-    if (w.id === ref.id || normalize(w.word) === target) continue;
+    const key = candidateKey(w);
+    if (w.id === ref.id || key.normalized === target) continue;
     // a French option that contains the answer (être → être à jour) or sits inside it gives the answer away
-    if (kind !== "meaning" && (normalize(w.word).includes(target) || target.includes(normalize(w.word)))) continue;
-    if (sharesSense(ref, w)) continue;
+    if (kind !== "meaning" && (key.normalized.includes(target) || target.includes(key.normalized))) continue;
     let score = hashSeed(w.id + seed) % 100;
     if (kind !== "meaning") {
       if (w.word[0]?.toLowerCase() === target[0]) score += 120;
       score += Math.max(0, 60 - Math.abs(w.word.length - target.length) * 20);
     } else {
       if (w.cefr === ref.cefr) score += 40;
-      if (w.zh.split(" ")[0] === ref.zh.split(" ")[0]) score += 60; // same part of speech
+      if (key.part === part) score += 60; // same part of speech
     }
     scored.push([score, w]);
   }
@@ -272,8 +333,9 @@ export function distractors(atlas: Atlas, ref: WordRef, kind: QuizKind, seed: nu
   const seen = new Set<string>();
   const picks: string[] = [];
   for (const [, w] of scored) {
-    const key = kind === "meaning" ? w.zh : normalize(w.word);
-    if (seen.has(key)) continue;
+    // Only finalists need the expensive sense check. Scores do not depend on it.
+    const key = kind === "meaning" ? w.zh : candidateKey(w).normalized;
+    if (seen.has(key) || sharesSense(ref, w)) continue;
     seen.add(key);
     picks.push(w.id);
     if (picks.length === 3) break;
@@ -283,18 +345,20 @@ export function distractors(atlas: Atlas, ref: WordRef, kind: QuizKind, seed: nu
 
 export function buildSession(
   atlas: Atlas,
-  p: Pick<Progress, "cards" | "days" | "decks" | "hidden" | "coreMigrated" | "custom" | "edits" | "suspendedLeeches">,
+  p: PlanningProgress,
   s: Settings,
-  opts?: { ids?: string[]; reviewOnly?: boolean },
+  opts?: { ids?: string[]; reviewOnly?: boolean; plan?: ReturnType<typeof todayPlan>; deck?: string },
 ): ActiveSession {
   const seed = Date.now();
-  const plan = todayPlan(atlas, p, s);
-  const ids = opts?.ids?.filter((id) => atlas.byId.has(id));
-  const reviewIds = ids ? ids.filter((id) => p.cards[id]) : plan.due.slice(0, s.dailyReviewCap ?? 120);
-  const newIds = ids ? ids.filter((id) => !p.cards[id]) : opts?.reviewOnly ? [] : plan.fresh;
+  const ids = opts?.ids && [...new Set(opts.ids)].filter(id => atlas.byId.has(id));
+  const queue = ids ? undefined : opts?.plan ?? todayPlan(atlas, p, s, effectivePlan(p, s));
+  const reviewIds = ids ? ids.filter(id => p.cards[id]) : queue!.due;
+  const newIds = ids ? ids.filter(id => !p.cards[id]) : opts?.reviewOnly ? [] : queue!.fresh;
+  const newSet = new Set(newIds);
   const steps: Step[] = [];
-  const range = studyRange(p, s);
+  const selected = studyRange(p, opts?.deck ? { studyDecks: [opts.deck] } : s);
   const sense = (id: string) => {
+    const range = queue ? (newSet.has(id) ? queue.newRange.range : queue.reviewRange.range) : selected;
     const n = senseFor(range, id);
     return n ? { sense: n } : {};
   };
@@ -319,7 +383,63 @@ export function buildSession(
     group.forEach((id) => steps.push({ id, kind: "intro", ...sense(id) }));
     shuffle(group, seed + g).forEach((id, i) => steps.push(quiz(id, 1000 + g + i)));
   }
-  return { id: `s${seed}`, started: seed, steps: withPairing(atlas, p, steps, seed), index: 0, graded: {}, newIds, reviewIds };
+  return { id: `s${seed}-${Math.random().toString(36).slice(2)}`, source: ids ? "selection" : "daily", started: seed, steps: withPairing(atlas, p, steps, seed), index: 0, graded: {}, newIds, reviewIds };
+}
+
+/** Keep only work already performed, plus compatible practice. Every future graded
+ * step comes from the same bounded queue as the preview. Never reschedule a card. */
+export function rearrange(atlas: Atlas, p: Progress, settings: Settings, plan: DailyPlan) {
+  p = preserveLegacyScores(p);
+  const queue = todayPlan(atlas, p, settings, plan);
+  if (queue.blocked) throw new Error("词族尚未加载，请重试或更改范围");
+  const next = buildSession(atlas, p, settings, { plan: queue });
+  const old = p.session;
+  if (!old || old.source === "selection" || dayKey(new Date(old.started)) !== plan.day) {
+    return { ...p, today: plan, session: next.steps.length ? next : null };
+  }
+  const history = old.steps.slice(0, old.index);
+  const introduced = new Set(history.filter(st => st.kind === "intro").map(st => st.id));
+  const formerNew = new Set(old.newIds);
+  const topic = plan.focusTopic ? atlas.topics?.findIndex(([id]) => id === plan.focusTopic) : undefined;
+  const compatible = (id: string) => {
+    const ref = atlas.byId.get(id);
+    if (!ref || !isTaughtReady(ref) || p.suspendedLeeches?.includes(id)) return false;
+    if (!formerNew.has(id)) return queue.reviewOn && queue.due.length > 0 && queue.reviewRange.includes(id);
+    if (!queue.newOn || !queue.fresh.length || !queue.newRange.includes(id)) return false;
+    // As in nextNew, a topic restricts the initial deck only.
+    return topic === undefined || ref.topic === topic ||
+      queue.newRange.range.decks.some(d => d.id !== CORE_DECK && d.words.includes(id));
+  };
+  const tail = next.steps.filter(st => st.kind !== "intro" || !introduced.has(st.id));
+  const current = old.steps[old.index];
+  const practice = old.steps.slice(old.index + (old.pending ? 1 : 0)).filter(st =>
+    st.kind === "pairing" ? st === current && st.ids.every(compatible) : "retry" in st && st.retry && compatible(st.id));
+  for (const step of practice) {
+    const at = step === current ? 0 : Math.min(3, tail.length);
+    if (step.kind === "pairing") tail.splice(at, 0, step);
+    else {
+      const updated = { ...step };
+      const sense = senseFor((formerNew.has(step.id) ? queue.newRange : queue.reviewRange).range, step.id);
+      if (sense) updated.sense = sense;
+      else delete updated.sense;
+      tail.splice(at, 0, updated);
+    }
+  }
+  const pending = old.pending && current && tail.length ? old.pending : undefined;
+  const index = history.length;
+  if (old.pending && current) history.push(current);
+  const steps = [...history, ...tail];
+  const scored = (id: string) => id in old.graded;
+  const session: ActiveSession | null = steps.length ? {
+    ...next, steps, seconds: old.seconds, started: old.started, index: tail.length ? index : steps.length,
+    graded: old.graded,
+    newIds: [...new Set([...old.newIds.filter(scored), ...next.newIds])],
+    reviewIds: [...new Set([...old.reviewIds.filter(scored), ...next.reviewIds])],
+    ...(old.unknown ? { unknown: old.unknown } : {}),
+    ...(pending ? { pending } : {}),
+    ...(!tail.length ? { finished: old.finished ?? Date.now() } : {}),
+  } : null;
+  return { ...p, today: plan, session };
 }
 
 /** A pairing round after every this many questions (DuoCards' default "balanced" frequency is 10). */
@@ -334,13 +454,17 @@ const PAIR_SIZE = 5;
 export function withPairing(atlas: Atlas, p: Pick<Progress, "cards">, steps: Step[], seed: number): Step[] {
   const out: Step[] = [];
   const asked: string[] = [];
+  const seen = new Set<string>();
   let since = 0;
   for (const st of steps) {
     out.push(st);
     if (st.kind === "intro" || st.kind === "pairing") continue;
-    if (!asked.includes(st.id)) asked.push(st.id);
+    if (!seen.has(st.id)) {
+      seen.add(st.id);
+      asked.push(st.id);
+    }
     if (++since < PAIR_EVERY) continue;
-    const ids = pickPairing(atlas, p, asked, seed + out.length);
+    const ids = pickPairing(atlas, p, asked.slice(-100), seed + out.length);
     if (ids) {
       out.push({ id: ids[0], kind: "pairing", ids });
       since = 0;
@@ -384,6 +508,21 @@ export function recordMistake(id: string) {
   store.progress((p) => (p.mistakes[0] === id ? p : { ...p, mistakes: withMistake(p.mistakes, id) }));
 }
 
+/** A match and any mistake it creates are one guarded phase change, never a score. */
+export function matchPair(step: Extract<Step, { kind: "pairing" }>, left: string, right: string) {
+  store.progress(p => {
+    const s = p.session;
+    if (!s || s.finished || s.pending || s.steps[s.index] !== step ||
+        !step.ids.includes(left) || !step.ids.includes(right) || step.matched?.includes(left) || step.matched?.includes(right)) return p;
+    const steps = s.steps.slice();
+    const correct = left === right;
+    steps[s.index] = correct
+      ? { ...step, matched: [...step.matched ?? [], left] }
+      : { ...step, misses: (step.misses ?? 0) + 1 };
+    return { ...p, session: { ...s, steps }, mistakes: correct ? p.mistakes : withMistake(p.mistakes, left) };
+  });
+}
+
 interface UndoSnapshot {
   sessionId: string;
   wordId: string;
@@ -391,8 +530,12 @@ interface UndoSnapshot {
   kind: "quiz" | "intro";
   prevCard: CardState | undefined;
   prevMistakes: string[];
+  movedMistake: boolean;
   prevDayKey: string;
   prevDay: DayStat | undefined;
+  prevKind?: "new" | "review";
+  expected: ActiveSession;
+  contribution: DayStat;
   prevSession: ActiveSession;
   wasFirst: boolean;
   at: number;
@@ -404,12 +547,16 @@ export function resetSessionUndo() {
   lastUndo = null;
 }
 
+function validUndo(snap: UndoSnapshot | null): snap is UndoSnapshot {
+  return !!snap && snap.expected === store.get().progress.session && snap.prevDayKey === dayKey();
+}
+
 export function canUndoStep(sessionId: string): boolean {
-  return Boolean(lastUndo && lastUndo.sessionId === sessionId);
+  return validUndo(lastUndo) && lastUndo.sessionId === sessionId;
 }
 
 export function canRegradePending(sessionId: string, stepIndex: number): boolean {
-  return Boolean(lastUndo && lastUndo.sessionId === sessionId && lastUndo.stepIndex === stepIndex && lastUndo.kind === "quiz" && lastUndo.wasFirst);
+  return Boolean(validUndo(lastUndo) && lastUndo.sessionId === sessionId && lastUndo.stepIndex === stepIndex && lastUndo.kind === "quiz" && lastUndo.wasFirst);
 }
 
 export function getPendingPrevCard(sessionId: string, stepIndex: number): CardState | undefined {
@@ -436,34 +583,59 @@ function buildRetrySteps(atlas: Atlas | undefined, prevSteps: Step[], step: Step
   return steps;
 }
 
+function scored(p: Progress, id: string, now: number, correct: boolean, t = 0) {
+  const day = dayKey(new Date(now));
+  const previous = wordDay(p, day).words[id];
+  return changeWord(p, day, id, previous ?? (p.cards[id] ? "review" : "new"), now, {
+    attempt: now, contribution: { n: p.cards[id] ? 0 : 1, r: 1, c: Number(correct), t },
+  });
+}
+
+function snapshot(p: Progress, next: Progress, id: string, now: number, kind: UndoSnapshot["kind"], first: boolean) {
+  const key = dayKey(new Date(now));
+  const before = p.days[key], after = next.days[key];
+  const delta = (field: keyof DayStat) => (after?.[field] ?? 0) - (before?.[field] ?? 0);
+  const sess = p.session!;
+  const snap: UndoSnapshot = {
+    sessionId: sess.id, wordId: id, stepIndex: sess.index, kind, prevCard: p.cards[id],
+    prevDayKey: key, prevDay: before, prevMistakes: p.mistakes, movedMistake: p.mistakes !== next.mistakes, prevSession: sess,
+    prevKind: p.vocab?.[key]?.words[id] ?? (first ? wordDay(p, key).words[id] : undefined),
+    expected: next.session!, at: now, wasFirst: first,
+    contribution: { n: delta("n"), r: delta("r"), c: delta("c"), t: delta("t") },
+  };
+  afterJourney(() => { lastUndo = snap; });
+}
+
+function restoreMistake(p: Progress, snap: UndoSnapshot) {
+  if (!snap.movedMistake || p.mistakes === snap.prevMistakes) return p.mistakes;
+  const without = p.mistakes.filter(id => id !== snap.wordId);
+  const previous = snap.prevMistakes.indexOf(snap.wordId);
+  if (previous >= 0) {
+    const ahead = snap.prevMistakes.slice(previous + 1).find(id => without.includes(id));
+    without.splice(ahead ? without.indexOf(ahead) : without.length, 0, snap.wordId);
+  }
+  if (snap.prevMistakes.length === 300 && without.length < 300 && !without.includes(snap.prevMistakes[299])) {
+    without.push(snap.prevMistakes[299]);
+  }
+  return without.slice(0, 300);
+}
+
 /** Apply an answer. Only the first attempt for a word in a session updates memory and stats. */
-export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: boolean, grade: Grade, value: string, accentOnly = false, articleWrong = false) {
+export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: boolean, grade: Grade, value: string, accentOnly = false, articleWrong = false, seconds = 0) {
   const { settings } = store.get();
   const now = Date.now();
-  const dk = dayKey(new Date(now));
   store.progress((p) => {
     const sess = p.session;
-    if (!sess) return p;
+    if (!sess || sess.pending || sess.finished || sess.steps[sess.index] !== step) return p;
     const first = !(step.id in sess.graded) && !step.retry;
-    lastUndo = {
-      sessionId: sess.id,
-      wordId: step.id,
-      stepIndex: sess.index,
-      kind: "quiz",
-      prevCard: p.cards[step.id],
-      prevMistakes: p.mistakes,
-      prevDayKey: dk,
-      prevDay: p.days[dk],
-      prevSession: sess,
-      wasFirst: first,
-      at: now,
-    };
+    const t = stepSeconds(seconds);
     const effectiveGrade: Grade = first && sess.unknown?.includes(step.id) ? Rating.Again : grade;
     let next: Progress = {
-      ...p,
+      ...(first ? scored(p, step.id, now, correct, t) : p),
       session: {
         ...sess,
-        pending: { correct, value, grade: effectiveGrade, ...(accentOnly ? { accentOnly } : {}), ...(articleWrong ? { articleWrong } : {}) },
+        ...(t ? { seconds: (sess.seconds ?? 0) + t } : {}),
+        pending: { correct, value, grade: effectiveGrade, ...(t ? { spent: t } : {}), ...(accentOnly ? { accentOnly } : {}), ...(articleWrong ? { articleWrong } : {}) },
       },
     };
     if (first) {
@@ -474,8 +646,8 @@ export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: b
         session: { ...next.session!, graded: { ...sess.graded, [step.id]: effectiveGrade } },
         mistakes: correct ? next.mistakes : withMistake(next.mistakes, step.id),
       };
-      next = bumpDay(next, { r: 1, c: correct ? 1 : 0, n: sess.newIds.includes(step.id) ? 1 : 0 });
-    }
+      next = bumpDay(next, { r: 1, c: correct ? 1 : 0, n: p.cards[step.id] ? 0 : 1, t });
+    } else if (t) next = bumpDay(next, { t });
     if (!correct) {
       // Practise it again a few steps later in another format; never re-graded.
       const steps = [...next.session!.steps];
@@ -489,6 +661,7 @@ export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: b
         next = { ...next, session: { ...next.session!, steps } };
       }
     }
+    snapshot(p, next, step.id, now, "quiz", first);
     return next;
   });
 }
@@ -496,20 +669,19 @@ export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: b
 /** Override FSRS grade of the currently displayed first-attempt answer while Feedback is open. */
 export function regradePending(nextGrade: Grade, atlas?: Atlas): boolean {
   const snap = lastUndo;
-  if (!snap || snap.kind !== "quiz" || !snap.wasFirst) return false;
+  if (!validUndo(snap) || snap.kind !== "quiz" || !snap.wasFirst) return false;
   let updated = false;
   const { settings } = store.get();
   store.progress((p) => {
     const sess = p.session;
     if (!sess?.pending || sess.id !== snap.sessionId || sess.index !== snap.stepIndex) return p;
-    const prevGrade = sess.graded[snap.wordId];
     const nextCard = review(snap.prevCard, nextGrade, snap.at, settings.retention);
     const step = snap.prevSession.steps[snap.stepIndex];
     const nextSteps =
       nextGrade === Rating.Again && step && step.kind !== "intro" && step.kind !== "pairing"
         ? buildRetrySteps(atlas, snap.prevSession.steps, step, snap.stepIndex)
         : snap.prevSession.steps;
-    const prevPass = prevGrade !== undefined && prevGrade !== Rating.Again ? 1 : 0;
+    const prevPass = sess.pending.correct ? 1 : 0;
     const nextPass = nextGrade !== Rating.Again ? 1 : 0;
     const deltaC = nextPass - prevPass;
     const dayEntry = p.days[snap.prevDayKey];
@@ -519,11 +691,14 @@ export function regradePending(nextGrade: Grade, atlas?: Atlas): boolean {
         : p.days;
     const nextCorrect = nextGrade !== Rating.Again;
     updated = true;
-    return {
-      ...p,
+    const mistakes = restoreMistake(p, snap);
+    const next = {
+      ...changeWord(p, snap.prevDayKey, snap.wordId, wordDay(p, snap.prevDayKey).words[snap.wordId], Date.now(), {
+        attempt: snap.at, contribution: { ...snap.contribution, c: snap.contribution.c + deltaC },
+      }),
       cards: { ...p.cards, [snap.wordId]: nextCard },
       days: nextDays,
-      mistakes: nextGrade === Rating.Again ? withMistake(snap.prevMistakes, snap.wordId) : snap.prevMistakes,
+      mistakes: nextGrade === Rating.Again ? withMistake(mistakes, snap.wordId) : mistakes,
       session: {
         ...sess,
         steps: nextSteps,
@@ -531,6 +706,12 @@ export function regradePending(nextGrade: Grade, atlas?: Atlas): boolean {
         pending: { ...sess.pending, grade: nextGrade, correct: nextCorrect },
       },
     };
+    afterJourney(() => {
+      snap.contribution.c += deltaC;
+      snap.movedMistake = nextGrade === Rating.Again;
+      snap.expected = next.session;
+    });
+    return next;
   });
   return updated;
 }
@@ -538,7 +719,7 @@ export function regradePending(nextGrade: Grade, atlas?: Atlas): boolean {
 /** Roll back the most recent graded step (quiz or intro), restoring FSRS card, mistakes, daily count, and step index. */
 export function undoLastStep(): boolean {
   const snap = lastUndo;
-  if (!snap) return false;
+  if (!validUndo(snap)) return false;
   let restored = false;
   store.progress((p) => {
     const sess = p.session;
@@ -547,18 +728,23 @@ export function undoLastStep(): boolean {
     if (snap.prevCard) cards[snap.wordId] = snap.prevCard;
     else delete cards[snap.wordId];
     const days = { ...p.days };
-    if (snap.prevDay) days[snap.prevDayKey] = snap.prevDay;
-    else delete days[snap.prevDayKey];
+    const stat = days[snap.prevDayKey];
+    if (stat) {
+      const delta = snap.contribution;
+      const restoredDay = { n: stat.n - delta.n, r: stat.r - delta.r, c: stat.c - delta.c, t: stat.t - delta.t };
+      if (!snap.prevDay && Object.values(restoredDay).every(v => v === 0)) delete days[snap.prevDayKey];
+      else days[snap.prevDayKey] = restoredDay;
+    }
     restored = true;
     return {
-      ...p,
-      cards,
+      ...(snap.wasFirst ? changeWord(p, snap.prevDayKey, snap.wordId, snap.prevKind, Date.now(), { undone: true, attempt: snap.at, contribution: snap.contribution }) : p),
+      cards: snap.wasFirst ? cards : p.cards,
       days,
-      mistakes: snap.prevMistakes,
+      mistakes: snap.wasFirst ? restoreMistake(p, snap) : p.mistakes,
       session: { ...snap.prevSession, pending: undefined },
     };
   });
-  if (restored) lastUndo = null;
+  if (restored) afterJourney(resetSessionUndo);
   return restored;
 }
 
@@ -572,61 +758,73 @@ export type IntroVerdict = "unknown" | "known" | "mastered";
  * - mastered (完全认识): graded Easy at once, which starts it at a long interval, and its questions are dropped
  *   from the rest of the session. Pairing rounds are left alone: they never change a schedule.
  */
-export function applyIntro(p: Progress, id: string, verdict: IntroVerdict, retention: number, now = Date.now()): Progress {
+export function applyIntro(p: Progress, id: string, verdict: IntroVerdict, retention: number, now = Date.now(), seconds = 0): Progress {
   const sess = p.session;
   if (!sess || verdict === "known" || id in sess.graded) return p;
   if (verdict === "unknown") return sess.unknown?.includes(id) ? p : { ...p, session: { ...sess, unknown: [...(sess.unknown ?? []), id] } };
   const steps = sess.steps.filter((x, k) => k <= sess.index || x.kind === "pairing" || x.kind === "intro" || x.id !== id);
   const next: Progress = {
-    ...p,
+    ...scored(p, id, now, true, stepSeconds(seconds)),
     cards: { ...p.cards, [id]: review(p.cards[id], Rating.Easy, now, retention) },
     session: { ...sess, steps, graded: { ...sess.graded, [id]: Rating.Easy } },
   };
-  return bumpDay(next, { r: 1, c: 1, n: sess.newIds.includes(id) ? 1 : 0 });
+  return bumpDay(next, { r: 1, c: 1, n: p.cards[id] ? 0 : 1 });
 }
 
 /** Record the verdict on a new word's card and move on. */
 export function introduce(id: string, verdict: IntroVerdict, seconds: number) {
   const { settings } = store.get();
   const now = Date.now();
-  const dk = dayKey(new Date(now));
   store.progress((p) => {
     const sess = p.session;
-    if (!sess) return p;
-    lastUndo = {
-      sessionId: sess.id,
-      wordId: id,
-      stepIndex: sess.index,
-      kind: "intro",
-      prevCard: p.cards[id],
-      prevMistakes: p.mistakes,
-      prevDayKey: dk,
-      prevDay: p.days[dk],
-      prevSession: sess,
-      wasFirst: !(id in sess.graded),
-      at: now,
-    };
-    return applyIntro(p, id, verdict, settings.retention, now);
+    const step = sess?.steps[sess.index];
+    if (!sess || sess.finished || sess.pending || step?.kind !== "intro" || step.id !== id) return p;
+    const next = move(applyIntro(p, id, verdict, settings.retention, now, seconds), seconds);
+    snapshot(p, next, id, now, "intro", verdict === "mastered" && !(id in sess.graded));
+    return next;
   });
-  advance(seconds);
 }
 
-/** Move to the next step; `seconds` is time spent on this step, capped so idle tabs don't inflate stats. */
-export function advance(seconds: number) {
+const stepSeconds = (seconds: number) => Math.max(0, Math.min(90, Math.round(seconds)));
+
+function move(p: Progress, seconds: number): Progress {
+  const s = p.session!;
+  const index = s.index + 1;
+  const finished = index >= s.steps.length ? Date.now() : undefined;
+  const t = Math.min(90 - (s.pending?.spent ?? 0), stepSeconds(seconds));
+  return { ...(t ? bumpDay(p, { t }) : p), session: { ...s, index, pending: undefined, finished, seconds: (s.seconds ?? 0) + t } };
+}
+
+/** Move from feedback or a pairing round. An intro verdict and its move are a single write. */
+export function advance(seconds: number, expected = store.get().progress.session) {
   store.progress((p) => {
     const s = p.session;
-    if (!s) return p;
-    const index = s.index + 1;
-    const finished = index >= s.steps.length ? Date.now() : undefined;
-    const next = bumpDay(p, { t: Math.max(0, Math.min(90, Math.round(seconds))) });
-    return { ...next, session: { ...s, index, pending: undefined, finished } };
+    if (!s || s !== expected || s.finished || (!s.pending && s.steps[s.index]?.kind !== "pairing")) return p;
+    let next = move(p, seconds);
+    if (validUndo(lastUndo) && s.pending) {
+      const snap = lastUndo;
+      const time = snap.contribution.t + (next.session!.seconds ?? 0) - (s.seconds ?? 0);
+      if (snap.wasFirst && time !== snap.contribution.t) {
+        const day = snap.prevDayKey;
+        next = changeWord(next, day, snap.wordId, wordDay(p, day).words[snap.wordId], Date.now(), {
+          attempt: snap.at, contribution: { ...snap.contribution, t: time },
+        });
+      }
+      afterJourney(() => {
+        snap.expected = next.session!;
+        snap.contribution.t = time;
+      });
+    }
+    return next;
   });
 }
 
 export function sessionStats(s: ActiveSession) {
   const graded = Object.values(s.graded);
   const correct = graded.filter((g) => g !== Rating.Again).length;
-  return { total: graded.length, correct, accuracy: graded.length ? Math.round((correct / graded.length) * 100) : 0 };
+  const fresh = s.newIds.filter(id => id in s.graded).length;
+  const reviewed = s.reviewIds.filter(id => id in s.graded).length;
+  return { fresh, reviewed, total: graded.length, correct, accuracy: graded.length ? Math.round((correct / graded.length) * 100) : 0 };
 }
 
 export const masteredCount = (p: Pick<Progress, "cards">) => Object.values(p.cards).filter(isMastered).length;

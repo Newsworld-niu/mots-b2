@@ -3,7 +3,8 @@ import { useState } from "react";
 import { useAtlas } from "../atlas/context";
 import { PLACEMENT_ESTIMATE, SECTION_META, type PlacementResult } from "../lib/placement";
 import { addMonthsDate, daysUntilExam } from "../lib/study-plan";
-import { MAX_DAILY_NEW, store, type Settings } from "../store/store";
+import { runJourney } from "../ui/journey";
+import { journeyGuard, MAX_DAILY_NEW, store, type Settings } from "../store/store";
 import { CountPicker } from "../ui/CountPicker";
 import { PlacementTest } from "../ui/PlacementTest";
 
@@ -35,6 +36,7 @@ export function Onboarding() {
   const [track, setTrack] = useState<Track>(() => store.get().settings.examTrack);
   const [level, setLevel] = useState(0);
   const [goal, setGoal] = useState(10);
+  const [pendingGoal, setPendingGoal] = useState(false);
   const [examDate, setExamDate] = useState<string>("");
   const [targetScore, setTargetScore] = useState(75);
   const [dailyMinutes, setDailyMinutes] = useState<number | null>(null);
@@ -45,7 +47,8 @@ export function Onboarding() {
   const daysLeft = exam ? daysUntilExam(examDate || null) : null;
   const underSixMonths = daysLeft !== null && daysLeft < 183;
 
-  const finish = () => {
+  const guard = journeyGuard();
+  const finish = () => void runJourney(guard, "defaults", () => {
     if (placement) store.progress((p) => ({ ...p, placement }));
     store.settings({
       onboarded: true,
@@ -62,7 +65,7 @@ export function Onboarding() {
           }
         : { examDate: null }),
     });
-  };
+  });
 
   return (
     <div className="onboard" role="dialog" aria-modal="true" aria-label="欢迎">
@@ -202,14 +205,14 @@ export function Onboarding() {
 
               <fieldset>
                 <legend>每天点亮几颗新星？</legend>
-                <CountPicker label="每天的新词数" value={goal} onChange={setGoal} presets={[5, 10, 20, 50]} max={MAX_DAILY_NEW} unit=" 颗" />
+                <CountPicker label="每天的新词数" value={goal} min={0} onPendingChange={setPendingGoal} onChange={setGoal} presets={[0, 5, 10, 20, 50]} max={MAX_DAILY_NEW} unit=" 颗" />
                 <p className="muted small">
                   {underSixMonths && goal > 10
                     ? "冲刺期建议每天 5–10 颗新词，把 75% 以上时间留给听说读写与真题模考。"
                     : "推荐 10 颗；想学多少都可以，之后在「我的」里随时改。"}
                 </p>
               </fieldset>
-              <button className="btn btn-primary btn-xl" onClick={finish}>
+              <button className="btn btn-primary btn-xl" onClick={finish} disabled={pendingGoal}>
                 出发 <ArrowRight size={20} />
               </button>
               <p className="muted">不用注册。进度只留在这台设备上；学习模式在首页一键切换，其余设置随时可在「我的」里修改。</p>

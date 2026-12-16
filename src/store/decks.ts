@@ -1,3 +1,4 @@
+import { rememberToday } from "./daily";
 import { cleanWikiSources } from "../lib/wiktionary";
 /**
  * Decks are lists of word ids, including the initial deck after its one-time migration.
@@ -200,14 +201,10 @@ export function deleteDeck(id: string, dropOrphans = false) {
     const at = Math.max(Date.now(), cur.created + 1, p.tombstones?.[key] ?? 0);
     return markTombstone(withDecks(p, decksOf(p).filter((d) => d.id !== id)), key, at);
   });
-  store.settings({ studyDecks: dropStudyDeck(store.get().settings.studyDecks, id) });
+  // Leave the explicit selection unavailable until the learner chooses a replacement.
   orphans.forEach((w) => deleteCustomWord(w));
 }
 
-const dropStudyDeck = (list: string[] | null, id: string) => {
-  const next = list?.filter((x) => x !== id) ?? null;
-  return next?.length ? next : null;
-};
 
 /** Custom words that are only in this deck (asked about before the deck is deleted). */
 export function orphanCustomWords(p: Pick<Progress, "decks">, deckId: string) {
@@ -446,6 +443,7 @@ function normalizeCustomWord(old: CustomWord, input: Omit<CustomWord, "created">
 export function deleteCustomWord(id: string) {
   void setImage(id, null);
   store.progress((p) => {
+    p = rememberToday(p);
     const { [id]: _, ...cards } = p.cards;
     void _;
     const key = `custom:${id}`;
