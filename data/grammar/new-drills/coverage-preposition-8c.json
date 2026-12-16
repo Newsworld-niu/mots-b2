@@ -16,7 +16,7 @@
         "k": "t",
         "s": "— [Depuis combien de temps] travailles-tu dans ce laboratoire ? — Depuis trois ans.",
         "a": ["Depuis combien d'années"],
-        "h": "询问从过去持续至今有多久（4 个词，不用月、周、天作单位）",
+        "h": "询问从过去持续至今有多久（4 个词，泛问时长或以年计，不用月、周、天作单位）",
         "z": "——你在这家实验室工作多久了？——三年了。",
         "y": "答句给出持续至今的时长（Depuis trois ans）→ 提问常用 Depuis combien de temps（针对答句中的 ans，Depuis combien d'années 亦合乎语境）",
         "g": "te-depuis-present"
@@ -142,7 +142,7 @@
       {
         "k": "x",
         "q": "Ce réglage me prendra dix minutes environ.",
-        "h": "用固定短语 J'en ai … 改写（保留「大约十分钟」的意思与 environ，不再提 ce réglage）",
+        "h": "用固定短语 J'en ai … 改写（保留「大约十分钟」的意思，照抄 dix minutes 与 environ，不再提 ce réglage，除固定短语外不加别的词，不加逗号）",
         "a": [
           "J'en ai pour dix minutes environ.",
           "J'en ai pour environ dix minutes.",
@@ -298,7 +298,7 @@
       {
         "k": "x",
         "q": "Il a quitté Marseille il y a deux ans.",
-        "h": "用 Voilà … que 改写（保持句意不变）",
+        "h": "用 Voilà … que 改写（保持句意不变，其余词语照抄，不加逗号）",
         "a": ["Voilà deux ans qu'il a quitté Marseille."],
         "z": "他离开马赛已经两年了。",
         "y": "Voilà + 时长 + que 后接复合过去时表示某件事发生至今已过多久 → Voilà deux ans qu'il a quitté Marseille.",
@@ -399,7 +399,7 @@
       {
         "k": "x",
         "q": "Quand l'averse a commencé, nous attendions le bus depuis vingt minutes.",
-        "h": "用 Ça faisait … que 改写持续时长（把 quand l'averse a commencé 放在句末）",
+        "h": "用 Ça faisait … que 改写持续时长（其余词语照抄，把 quand l'averse a commencé 放在句末；只有 quand 前可以加逗号）",
         "a": [
           "Ça faisait vingt minutes que nous attendions le bus quand l'averse a commencé.",
           "Cela faisait vingt minutes que nous attendions le bus quand l'averse a commencé.",
@@ -425,7 +425,7 @@
         "k": "t",
         "s": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois [plus tôt].",
         "a": ["avant", "auparavant"],
-        "h": "从过去参照点（en mai）往前推「之前」（只填 1–2 个词的副词性说法，不加名词或代词）",
+        "h": "从过去参照点（en mai）往前推「之前」（只填 1–2 个词的副词性说法，不加名词或代词，不用 -ment 结尾的词）",
         "z": "这家书店在五月重新开业，此前它因装修停业了两个月。",
         "y": "以文中另一参照点（en mai）往前推两个月，用 deux mois plus tôt、deux mois avant 或 deux mois auparavant",
         "g": "te-ref-plus-tard"
@@ -433,7 +433,7 @@
       {
         "k": "f",
         "s": "Le musée a rouvert en avril après avoir lancé les travaux {plus tôt six mois}.",
-        "h": "以四月重开为参照，表示「比那时早六个月」（保留原时长，只配副词性说法；不用 avance，不加其他名词或代词）",
+        "h": "以四月重开为参照，表示「比那时早六个月」（保留原时长，只配副词性说法；不用 avance，不加其他名词或代词，不用 -ment 结尾的词）",
         "r": ["six mois plus tôt", "six mois avant", "six mois auparavant"],
         "z": "博物馆在六个月前启动修缮工程后，于四月重新开放。",
         "y": "plus tôt、avant 与 auparavant 表早于参照点某段时长时均置于时长之后，应改为 six mois plus tôt（或 six mois avant / six mois auparavant）",
@@ -464,7 +464,7 @@
       {
         "k": "x",
         "q": "Désormais, la médiathèque ouvre aussi le dimanche matin.",
-        "h": "用 À partir de maintenant 改写句首",
+        "h": "用 À partir de maintenant 改写句首（其余部分照抄，不另加逗号）",
         "a": [
           "À partir de maintenant, la médiathèque ouvre aussi le dimanche matin.",
           "À partir de maintenant la médiathèque ouvre aussi le dimanche matin."
@@ -876,17 +876,15 @@
       {
         "k": "f",
         "s": "La musique électronique s'est popularisée {en les années} quatre-vingt.",
-        "h": "表示「在八十年代期间」（保留 les années，与 de 连用时缩合；不用「时代、时期」义的名词；不强调「贯穿整个年代」或「逐年」）",
+        "h": "表示「在八十年代期间」（共 3 个词，保留 les années，与 de 连用时缩合；不用 courant，也不用「时代、时期」义的名词；不强调「贯穿整个年代」或「逐年」）",
         "r": [
           "dans les années",
           "pendant les années",
           "durant les années",
-          "au cours des années",
-          "dans le courant des années",
           "lors des années"
         ],
         "z": "电子音乐在八十年代普及开来。",
-        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代期间」应改为 dans les années（亦可用 pendant / durant les années、au cours des années、dans le courant des années 或 lors des années）",
+        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代期间」应改为 dans les années（亦可用 pendant / durant les années 或 lors des années；au cours des années、dans le cours / courant des années 也合法，只是超出本题限定的 3 个词）",
         "g": "nt-month-year-season"
       },
       {
@@ -1064,7 +1062,7 @@
       {
         "k": "x",
         "q": "Prenez la ligne 80 pour aller au port.",
-        "h": "把路线编号 80 改写成法国本土法语字母拼写（保持原句其余词序）",
+        "h": "把路线编号 80 改写成法国本土法语字母拼写（保持原句其余词序，不加逗号）",
         "a": ["Prenez la ligne quatre-vingt pour aller au port."],
         "z": "请乘八十路公交车去港口。",
         "y": "路线编号作序数，quatre-vingt 不加复数 s → Prenez la ligne quatre-vingt pour aller au port.",
@@ -1115,7 +1113,7 @@
       {
         "k": "x",
         "q": "Le dernier métro passe à 0 h 30.",
-        "h": "用 minuit 和 demi 改写钟点（不含 heures）",
+        "h": "用 minuit 和 demi 改写钟点（不含 heures；只改钟点，其余照抄，不加逗号）",
         "a": [
           "Le dernier métro passe à minuit et demi.",
           "Le dernier métro passe à minuit et demie."
