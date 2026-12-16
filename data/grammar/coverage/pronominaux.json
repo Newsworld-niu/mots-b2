@@ -609,7 +609,24 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词命令式搭配 en / y 与介词重读代词", "status": "unchecked" }
       ],
-      "from": ["A-08", "O-16", "O-17"]
+      "from": ["A-08", "O-16", "O-17"],
+      "cross": {
+        "topic": "pronominal-prep-person-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-after-prep"
+        },
+        "peers": [
+          {
+            "point": "pronominaux",
+            "rule": "pron-imperatif"
+          },
+          {
+            "point": "pronominaux",
+            "rule": "pron-prepositions-impersonal"
+          }
+        ]
+      }
     },
     {
       "id": "pron-pp-direct-se",
@@ -909,8 +926,20 @@
       ],
       "cross": {
         "topic": "pronominal-body-part-article",
-        "owner": { "point": "pronominaux", "rule": "pron-body-def" },
-        "peers": [{ "point": "articles-nuances", "rule": "art-body-and-price" }]
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-body-def"
+        },
+        "peers": [
+          {
+            "point": "articles-nuances",
+            "rule": "art-body-and-price"
+          },
+          {
+            "point": "poss-dem",
+            "rule": "poss-body-def"
+          }
+        ]
       },
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动词后身体部位名词的定冠词用法", "status": "unchecked" }
@@ -935,7 +964,24 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位带修饰语或作主语时的主有形容词边界", "status": "unchecked" }
       ],
-      "from": ["F-36", "A-13", "O-20"]
+      "from": ["F-36", "A-13", "O-20"],
+      "cross": {
+        "topic": "pronominal-body-part-article",
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-body-def"
+        },
+        "peers": [
+          {
+            "point": "articles-nuances",
+            "rule": "art-body-and-price"
+          },
+          {
+            "point": "poss-dem",
+            "rule": "poss-body-def"
+          }
+        ]
+      }
     },
     {
       "id": "pron-body-injury-article",
@@ -1258,7 +1304,24 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词介词搭配与人称重读代词及 se / lui 共现禁令", "status": "unchecked" }
       ],
-      "from": ["O-09", "O-10", "O-11", "O-23"]
+      "from": ["O-09", "O-10", "O-11", "O-23"],
+      "cross": {
+        "topic": "pronominal-prep-person-tonic",
+        "owner": {
+          "point": "toniques",
+          "rule": "ton-after-prep"
+        },
+        "peers": [
+          {
+            "point": "pronominaux",
+            "rule": "pron-imperatif"
+          },
+          {
+            "point": "pronominaux",
+            "rule": "pron-prepositions-impersonal"
+          }
+        ]
+      }
     },
     {
       "id": "pron-sagir-impersonal-err",

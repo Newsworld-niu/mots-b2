@@ -6883,6 +6883,7 @@
     "relatifs-composes": {
       "format": "tiered",
       "category": "pronoun",
+      "related": ["verbes-prep","mise-en-relief","interrogation","y-en","lieu","indefinis"],
       "intro": "当关系代词前面出现介词（avec、pour、sur、dans、à、de…），或者从句没有具体名词作先行词时，就需要复合关系代词与中性结构。核心层先掌握介词 + lequel 系列（含性数与并列先行词）、à / de 的强制缩合（auquel / duquel）、含 de 介词短语与「介词 + 名词 + de」改用 duquel，以及无先行词的 ce qui / ce que / ce dont / ce + 介词 + quoi；进阶层区分人与物的介词搭配及动物边界、parmi / entre 的复数与集合名词用法（含旧式 entre qui）、逗号后复指整句（ce qui、直接介词 + quoi 与文学 chose que）、quelque chose / rien 与 quoi（附古典名词 + quoi 辨认）、d'où / par où / jusqu'où / là où，以及 où 与介词 + lequel 的具体方位和固定搭配；细节层补充间接疑问介词 + quoi 与 ce qui 边界、chez qui / chez lequel、书面公文作主语的 lequel 与 auquel cas、复合关系从句名词主语倒装，以及否定与排他先行词的语式边界辨认。",
       "motto": "介词 + 物用 lequel，à / de 缩合阴单不变；短语 de 用 duquel，无先行词加 ce",
       "decide": [
@@ -16977,14 +16978,7 @@
     "passif-autres": {
       "format": "tiered",
       "category": "syntax",
-      "related": [
-        "accord-pp",
-        "verbes-prep",
-        "impersonnel",
-        "infinitif",
-        "indefinis",
-        "causatif"
-      ],
+      "related": ["accord-pp","verbes-prep","impersonnel","infinitif","indefinis","toniques","causatif"],
       "intro": "法语日常与书面都很少堆砌「être + 过去分词」。除了标准被动，还有四条高频替代路径：施动者不明时用 {c:on} + 主动式；事物作主语表规矩、习惯或具体事件时用代动式被动（不带 par 施动者）；人作主语表请人做、遭遇或听任时用 {c:se} {v:faire} / {c:se} {v:laisser} + 不定式；正式书面语处理间宾与遭遇则善用 {c:se} {v:voir} + 不定式、无人称被动及 {p:de} / {p:par} 介词分工。",
       "motto": "泛指 on 配三单；间宾换 on / se voir / 物主语；代动不带 par 施事；fait 不变；状态配 de",
       "decide": [
@@ -17952,16 +17946,7 @@
     "articles-nuances": {
       "format": "tiered",
       "category": "determiner",
-      "related": [
-        "proportion",
-        "restriction",
-        "adj-place",
-        "verbes-prep",
-        "prepositions",
-        "negation-nuances",
-        "pronominaux",
-        "place-prep"
-      ],
+      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","pronominaux","place-prep"],
       "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [

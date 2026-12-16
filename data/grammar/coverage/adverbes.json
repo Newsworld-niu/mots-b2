@@ -887,8 +887,20 @@
       "from": ["F-28", "A-25", "O-36"],
       "cross": {
         "topic": "tout-adverb-agreement",
-        "owner": { "point": "adverbes", "rule": "adv-tout-agree" },
-        "peers": [{ "point": "adj-agree", "rule": "adj-agree-edge-cases" }]
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-tout-agree"
+        },
+        "peers": [
+          {
+            "point": "adj-agree",
+            "rule": "adj-agree-edge-cases"
+          },
+          {
+            "point": "indefinis",
+            "rule": "indef-tout-adverb"
+          }
+        ]
       }
     },
     {
@@ -969,7 +981,20 @@
         },
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout 与 tous 词类区分", "status": "unchecked" }
       ],
-      "from": ["A-27", "O-40"]
+      "from": ["A-27", "O-40"],
+      "cross": {
+        "topic": "tout-adv-vs-tous-pron",
+        "owner": {
+          "point": "indefinis",
+          "rule": "indef-tous-pronunciation"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-tout-agree"
+          }
+        ]
+      }
     },
     {
       "id": "adv-tout-autre-vs-toute-autre",
@@ -995,7 +1020,20 @@
         },
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout autre 词类辨析", "status": "unchecked" }
       ],
-      "from": ["F-31", "A-28", "O-39"]
+      "from": ["F-31", "A-28", "O-39"],
+      "cross": {
+        "topic": "tout-autre-vs-toute-autre",
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-tout-agree"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-tout-rare"
+          }
+        ]
+      }
     },
     {
       "id": "adv-degree-tres-beaucoup-link",

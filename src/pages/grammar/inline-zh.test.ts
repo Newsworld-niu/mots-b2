@@ -390,6 +390,7 @@ const LOCKED_IPA = [
   "indefinis r7 [tus]",
   "indefinis r7 [tus]",
   "indefinis r7 [tuz]",
+  "indefinis r17 [tuz]",
   "indefinis decide4 [tu]",
   "indefinis decide4 [tus]",
   // preposition batch (tiered point): adverbes r1 adv-ant-ent, r9 adv-tout-agree, decide3

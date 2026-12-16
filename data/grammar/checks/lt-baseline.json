@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "point": "poss-dem",
-      "text": "Nos enfants dorment déjà, mais les leurs jouent encore dans le salon.",
-      "rule": "PAS_DE_VERBE_APRES_POSSESSIF_DEMONSTRATIF",
-      "match": "jouent"
-    },
-    {
       "point": "comparatif",
       "text": "Le magasin ferme à 19 h : mieux vaut y aller maintenant.",
       "rule": "IL_FAUT",
@@ -89,18 +83,6 @@
       "text": "Ce marché ne propose ni fruits ni légumes bio.",
       "rule": "AGREEMENT_ADJ",
       "match": "bio"
-    },
-    {
-      "point": "indefinis",
-      "text": "Elle est restée toute seule, mais elle semble tout heureuse.",
-      "rule": "TOUS_TOUT",
-      "match": "tout heureuse"
-    },
-    {
-      "point": "indefinis",
-      "text": "Elle est tout heureuse.",
-      "rule": "TOUS_TOUT",
-      "match": "tout heureuse"
     },
     {
       "point": "opposition-concession",

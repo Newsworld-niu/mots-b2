@@ -983,7 +983,20 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "泛指先行词 quelque chose / rien 后的中性关系代词 quoi", "status": "unchecked" }
       ],
-      "from": ["F-31"]
+      "from": ["F-31"],
+      "cross": {
+        "topic": "indefinite-prep-quoi",
+        "owner": {
+          "point": "relatifs-composes",
+          "rule": "rc-rien-quoi"
+        },
+        "peers": [
+          {
+            "point": "indefinis",
+            "rule": "indef-quelquun-de-adj"
+          }
+        ]
+      }
     },
     {
       "id": "rc-concrete-noun-lequel-modern",
