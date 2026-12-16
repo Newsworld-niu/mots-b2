@@ -5238,7 +5238,7 @@ test("3c coverage claims: each named form is backed by the item's own example an
   const table = JSON.parse(
     readFileSync("scripts/grammar/fixtures/coverage-3c-claims.json", "utf8"),
   ) as Record<string, Record<string, Row[]>>;
-  const words = (s: string) => normCoverageText(s).toLowerCase().match(/\p{Script=Latin}+/gu) ?? [];
+  const words = (s: string): string[] => normCoverageText(s).toLowerCase().match(/\p{Script=Latin}+/gu) ?? [];
   const gaps: string[] = [];
   for (const id of ["participe-present", "infinitif", "passe-simple"]) {
     const point = data.points.find((p) => p.id === id);
