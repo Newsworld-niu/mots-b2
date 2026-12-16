@@ -8119,10 +8119,10 @@
           "tier": "advanced",
           "group": "延续结构与从句",
           "h": "否定句 depuis：ne…pas 与 ne…plus",
-          "text": "在否定句里，表达「从过去某起点或某段时间以来一直没有发生某事」（ne … pas / ne … jamais）时，{p:depuis} 配复合过去时（Je ne l'ai pas vu depuis Noël；Il n'a pas pris l'avion depuis cinq ans），重点是该事件在整段期间内未再发生。但若用 {k:ne … plus} 表示戒除、停做且该状态至今持续，则仍配现在时（Il ne fume plus depuis trois ans）。",
+          "text": "在否定句里，表达「从过去某起点或某段时间以来至今一次也没发生某事」（ne … pas / ne … jamais 回顾累计记录）时，{p:depuis} 配复合过去时（Je ne l'ai pas vu depuis Noël；Il n'a pas pris l'avion depuis cinq ans）；但若表达自某起点起一直保持的否定习惯或一贯做法（如 Depuis son accident, il ne sort jamais），以及用 {k:ne … plus} 表示戒除、停做且状态至今持续（Il ne fume plus depuis trois ans），则配现在时。",
           "formula": [
-            "多久没做（中断至今）：否定复合过去时（{k:ne … pas}）+ {p:depuis} + 起点 / 时长",
-            "不再……（状态延续至今）：否定现在时（{k:ne … plus}）+ {p:depuis} + 起点 / 时长"
+            "多久没做 / 至今一次也没发生（中断或累计记录）：否定复合过去时（{k:ne … pas} / {k:ne … jamais}）+ {p:depuis} + 起点 / 时长",
+            "不再……或一直保持的否定习惯（状态延续至今）：否定现在时（{k:ne … plus} / 习惯 {k:ne … jamais}）+ {p:depuis} + 起点 / 时长"
           ],
           "ex": [
             [
@@ -8744,7 +8744,7 @@
         { "match": "À l'oral, pour donner une estimation approximative : « Cette réparation devrait prendre dans les deux heures. »", "g": "te-ilya-dans" },
         { "match": "Pendant trois jours, le vent a soufflé sans relâche sur toute la côte.", "g": "te-pendant-duree" },
         { "match": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud.", "g": "te-pendant-duree" },
-        { "match": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant toute l'année.", "g": "te-pendant-duree" },
+        { "match": "Ce chercheur a travaillé sur ces archives à Genève pendant deux ans et dix jours.", "g": "te-pendant-duree" },
         { "match": "Ne t'inquiète pas, j'en ai pendant cinq minutes pour imprimer ce dossier.", "g": "te-pour-prevu" },
         { "match": "L'agence nous loue cet appartement pour trois mois, du 1er juin au 31 août.", "g": "te-pour-prevu" },
         { "match": "Ce réglage me prendra dix minutes environ.", "g": "te-pour-prevu" },
@@ -8756,7 +8756,7 @@
         { "match": "Ce dossier complexe me prend deux heures chaque soir après le dîner.", "g": "te-en-accomplish" },
         { "match": "Il faut deux heures pour monter jusqu'au sommet du massif.", "g": "te-en-accomplish" },
         { "match": "— En combien de temps avez-vous repeint tout le salon ? — En une seule journée.", "g": "te-en-accomplish" },
-        { "match": "Depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation.", "g": "te-depuis-neg-pc" },
+        { "match": "Cette année encore, le bilan reste intact : depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation.", "g": "te-depuis-neg-pc" },
         { "match": "Depuis sa retraite en 2022, mon père ne travaille plus le week-end : il jardine maintenant.", "g": "te-depuis-neg-pc" },
         { "match": "Je n'ai pas revu mes cousins pendant leur départ pour Montréal en 2022.", "g": "te-depuis-neg-pc" },
         { "match": "Dans une lettre officielle adressée au maire : « Cela fait maintenant cinq ans que notre association entretient ce jardin partagé. »", "g": "te-ca-fait-voila-que" },

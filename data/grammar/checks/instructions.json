@@ -85,5 +85,30 @@
     "cue": "用 tout 的适当形式 + 定冠词",
     "starts": "tous les",
     "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:1xrcd60": {
+    "cue": "保持原句其余词序",
+    "starts": "Je nage à la piscine",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:yns2ec": {
+    "cue": "保持原句其余词序",
+    "starts": "Prenez la ligne",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-num-ordinal-invar-no-s"
+  },
+  "nombres-temps:19tg2ct": {
+    "cue": "保持原句其余词序",
+    "starts": "Ce festival de musique a lieu",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-month-year-decade"
+  },
+  "nombres-temps:c52y5p": {
+    "cue": "定冠词 le",
+    "starts": "le",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-date-le-premier-cardinal"
+  },
+  "nombres-temps:nppqwa": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
   }
 }

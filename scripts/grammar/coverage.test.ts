@@ -4613,16 +4613,39 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
   const refFormulaText = Array.isArray(refRule.formula) ? refRule.formula.join("\n") : (refRule.formula ?? "");
   assert.doesNotMatch(refFormulaText, /无时长副词用 auparavant/u);
 
-  // R3: all 11 written/fix/transform drills accept legal forms and reject real errors
+  // R3 & R9: all named written/fix/transform drills accept legal forms and reject real errors
   const r3Cases: readonly [typeof te, string, readonly string[], readonly string[]][] = [
-    [te, "temps-expr:x09kf3", ["depuis", "après"], ["pendant"]],
+    [te, "temps-expr:x09kf3", ["depuis", "après"], ["pendant", "avant"]],
     [nt, "nombres-temps:15qfit3", ["au", "du"], ["en"]],
-    [nt, "nombres-temps:nv27vi", ["dans les années", "pendant les années", "durant les années", "au cours des années"], ["en les années"]],
-    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée"], ["dans le matin"]],
-    [nt, "nombres-temps:wp4c0", ["le soir", "en soirée", "dans la soirée"], ["dans le soir"]],
+    [
+      nt,
+      "nombres-temps:nv27vi",
+      ["dans les années", "pendant les années", "durant les années", "au cours des années", "dans le courant des années"],
+      ["en les années", "dès les années", "à partir des années"],
+    ],
+    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée", "au matin"], ["dans le matin", "ce matin"]],
+    [
+      nt,
+      "nombres-temps:wp4c0",
+      ["le soir", "en soirée", "dans la soirée", "au cours de la soirée", "pendant la soirée", "durant la soirée", "au soir"],
+      ["dans le soir", "chaque soir"],
+    ],
     [nt, "nombres-temps:a4zsto", ["par mois", "le mois", "chaque mois", "tous les mois"], ["par le mois"]],
     [te, "temps-expr:1t5wpfd", ["Désormais", "Dorénavant", "Maintenant"], ["Depuis maintenant"]],
-    [te, "temps-expr:k5p9tg", ["Désormais", "Dorénavant", "Maintenant", "À présent"], ["Depuis maintenant"]],
+    [
+      te,
+      "temps-expr:k5p9tg",
+      [
+        "Désormais",
+        "Dorénavant",
+        "À compter d'aujourd'hui",
+        "À compter de maintenant",
+        "À dater d'aujourd'hui",
+        "Maintenant",
+        "À présent",
+      ],
+      ["Depuis maintenant", "Depuis peu"],
+    ],
     [nt, "nombres-temps:xh2d79", ["midi et demi", "midi et demie", "midi trente"], ["midi et demis"]],
     [
       te,
@@ -4631,6 +4654,9 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
         "L'année dernière, nous sommes restés deux semaines en Corse.",
         "Nous sommes restés deux semaines en Corse l'année dernière.",
         "L'année dernière nous sommes restés deux semaines en Corse.",
+        "Nous sommes restés, l'année dernière, deux semaines en Corse.",
+        "Nous sommes restés deux semaines, l'année dernière, en Corse.",
+        "Nous sommes restés deux semaines l'année dernière en Corse.",
       ],
       ["L'année dernière, nous sommes restés depuis deux semaines en Corse."],
     ],
@@ -4640,10 +4666,37 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
       [
         "Je travaille dans cette entreprise depuis cinq ans.",
         "Je travaille depuis cinq ans dans cette entreprise.",
+        "Je travaille, depuis cinq ans, dans cette entreprise.",
         "Depuis cinq ans, je travaille dans cette entreprise.",
         "Depuis cinq ans je travaille dans cette entreprise.",
+        "Dans cette entreprise, je travaille depuis cinq ans.",
       ],
       ["Je travaille dans cette entreprise il y a cinq ans."],
+    ],
+    [te, "temps-expr:190asz7", ["il y a", "voilà", "voici"], ["dans", "depuis"]],
+    [te, "temps-expr:12wwj93", ["il y a", "voilà", "voici"], ["depuis", "avant"]],
+    [nt, "nombres-temps:nlq670", ["à midi", "à douze heures"], ["à midi heures", "midi heures"]],
+    [
+      te,
+      "temps-expr:9l617o",
+      ["trois semaines plus tard", "trois semaines après", "après trois semaines", "au bout de trois semaines", "au terme de trois semaines"],
+      ["dans trois semaines"],
+    ],
+    [
+      te,
+      "temps-expr:1ltsnwz",
+      [
+        "Depuis que j'ai arrêté le café le soir, je dors beaucoup mieux.",
+        "Je dors beaucoup mieux depuis que j'ai arrêté le café le soir.",
+        "Je dors, depuis que j'ai arrêté le café le soir, beaucoup mieux.",
+      ],
+      ["Depuis j'ai arrêté le café le soir, je dors beaucoup mieux."],
+    ],
+    [
+      nt,
+      "nombres-temps:12v9bbx",
+      ["tous les deux jours", "tous les 2 jours", "un jour sur deux", "1 jour sur 2"],
+      ["chaque deux jours"],
     ],
   ];
   for (const [pt, id, rights, wrongs] of r3Cases) {
@@ -4653,6 +4706,28 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
       for (const ans of rights) assert.equal(gradeWritten(dr, ans).result, "right", `${id} must accept "${ans}"`);
       for (const bad of wrongs) assert.equal(gradeWritten(dr, bad).result, "wrong", `${id} must reject "${bad}"`);
     }
+  }
+  assert.match(drillById(te, "temps-expr:x09kf3").h ?? "", /动身之后至今/u);
+  assert.match(drillById(te, "temps-expr:k5p9tg").h ?? "", /从今以后.*现在\s*\/\s*今天/u);
+  assert.match(drillById(nt, "nombres-temps:nv27vi").h ?? "", /八十年代期间/u);
+  assert.match(drillById(te, "temps-expr:1qwece3").h ?? "", /vivre/u);
+  assert.match(drillById(te, "temps-expr:1w3ckq8").h ?? "", /自从……以来/u);
+  assert.match(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /不加表持续的介词/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /2 个词/u);
+  assert.match(drillById(nt, "nombres-temps:cawygr").h ?? "", /介词搭配/u);
+  // R9 (round 2): legal readings that the visible hint, not the hidden translation, must rule out
+  assert.match(drillById(nt, "nombres-temps:wp4c0").h ?? "", /不是「每晚」/u);
+  assert.match(drillById(nt, "nombres-temps:hr9y3o").h ?? "", /不是「今早」或「每天早上」/u);
+  assert.match(drillById(nt, "nombres-temps:c52y5p").h ?? "", /定冠词 le/u);
+  assert.match(drillById(nt, "nombres-temps:19tg2ct").h ?? "", /à 的缩合形式/u);
+  assert.match(drillById(nt, "nombres-temps:13jz88v").h ?? "", /名词 bouteille/u);
+  assert.match(drillById(nt, "nombres-temps:8cvoot").h ?? "", /不用 avec/u);
+  assert.match(drillById(nt, "nombres-temps:12v9bbx").h ?? "", /不另加 une fois/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:12v9bbx").h ?? "", /4 个词/u);
+  assert.match(drillById(te, "temps-expr:8sy96n").h ?? "", /从现在算起/u);
+  for (const id of ["temps-expr:10l0imd", "temps-expr:1qwece3", "temps-expr:punmz0", "temps-expr:8khyhg"]) {
+    assert.match(drillById(te, id).h ?? "", /不用进行体短语/u, `${id} must rule out être en train de`);
+    assert.doesNotMatch(drillById(te, id).h ?? "", /1 个词/u, `${id} must not spoil simple vs compound tense`);
   }
 
   // R4: no over-strong syntactic assertions in 1088f7a or te-pendant-duree
@@ -4664,4 +4739,46 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
   const pendRule = te.rules.find((r) => r.id === "te-pendant-duree")!;
   assert.match(pendRule.text, /dernier\s*\/\s*prochain/u, "te-pendant-duree must note dernier/prochain exception");
   assert.match(pendRule.text, /tout le jour/u, "te-pendant-duree must note literary tout le jour");
+
+  // R7 (round 2): te-pendant-an-annee-link genuinely judges counting an & jour + retains long form
+  const teCov = JSON.parse(readFileSync("data/grammar/coverage/temps-expr.json", "utf8")) as {
+    items: { id: string; claim: string; drills: { s: string }[] }[];
+  };
+  const anLink = teCov.items.find((it) => it.id === "te-pendant-an-annee-link")!;
+  const anLinkStems = anLink.drills.map((d) => d.s);
+  assert.ok(!anLinkStems.includes("J'ai fait mes études à Lyon pendant trois ans."), "1jukgk8 only tests pendant, must not be mapped");
+  assert.ok(
+    !anLinkStems.includes("L'hiver dernier, il a neigé sans interruption pendant trois jours."),
+    "i603ov only tests pendant, must not be mapped",
+  );
+  const dCx1gdv = drillById(te, "temps-expr:cx1gdv");
+  assert.equal(dCx1gdv.k, "f");
+  assert.deepEqual(dCx1gdv.r, []);
+  assert.equal(dCx1gdv.s.slice(...dCx1gdv.b), "deux ans et dix jours");
+  assert.equal(gradeWritten(dCx1gdv, "deux ans et dix jours").result, "right");
+  assert.equal(gradeWritten(dCx1gdv, "deux an et dix jour").result, "wrong");
+  assert.ok(anLinkStems.includes(dCx1gdv.s));
+  assert.ok(anLinkStems.includes(drillById(te, "temps-expr:1kvk9oh").s));
+
+  // R25: te-depuis-neg-pc distinguishes cumulative record (PC) vs continuing habit (present)
+  const negRule = te.rules.find((r) => r.id === "te-depuis-neg-pc")!;
+  assert.match(negRule.text, /习惯/u);
+  assert.match(teCov.items.find((it) => it.id === "te-depuis-neg-pas-pc")!.claim, /习惯/u);
+  const dCv0ak6 = drillById(te, "temps-expr:cv0ak6");
+  assert.equal(dCv0ak6.k, "c");
+  assert.ok(!dCv0ak6.o.includes("n'annule jamais"), "R25: habitual present must not be listed as distractor");
+  assert.match(dCv0ak6.h ?? "", /累计记录/u);
+
+  // R26: no fabricated year words in à l'été prochain / à l'hiver suivant / à l'automne prochain translations
+  const seasonRule = nt.rules.find((r) => r.id === "nt-month-year-season")!;
+  for (const [fr, zh] of seasonRule.ex) {
+    if (/prochain|suivant/u.test(fr)) assert.doesNotMatch(zh, /今年|明年|次年/u, `R26 fabricated year in ${fr} => ${zh}`);
+  }
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1vie6tq").z, /明年|次年/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1x4uv3a").z, /今年|明年/u);
+
+  // R27: nt-clock-basic example uses logical minuit context with exact translation
+  const clockEx2 = clockRule.ex[1];
+  assert.match(clockEx2[0], /moins le quart.*à\} midi.*onze heures.*et demie.*avant minuit/u);
+  assert.doesNotMatch(clockEx2[1], /到达/u);
 });

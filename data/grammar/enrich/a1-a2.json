@@ -19754,12 +19754,12 @@
             ],
             [
               "La nouvelle saison culturelle démarre {p:à} l'automne prochain.",
-              "新的文化季将于今年秋天拉开帷幕。",
+              "新的文化季将于即将到来的秋季拉开帷幕。",
               "强调季节时间节点时 à l'automne 规范成立"
             ],
             [
               "Les travaux reprendront {p:à} l'été prochain et s'achèveront {p:à} l'hiver suivant.",
-              "工程将于明年夏天重启，并在次年冬天完工。",
+              "工程将于即将到来的夏季重启，并在随后的冬季完工。",
               "强调具体季节时间节点时，à l'été 与 à l'hiver 同样规范成立"
             ],
             [
@@ -19786,8 +19786,8 @@
               "报时用 il est，在几点用 à，过一刻用 et quart"
             ],
             [
-              "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le train part {p:à} trois heures {k:et demie}, avant minuit.",
-              "差一刻十点见，我们中午十二点吃午饭，火车三点半发车，在午夜前到达。",
+              "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le dernier train part {p:à} onze heures {k:et demie}, avant minuit.",
+              "差一刻十点见，我们中午十二点吃午饭，末班火车十一点半发车，在午夜之前。",
               "差一刻用 moins le quart，半点用 et demie，midi / minuit 不加 heures"
             ],
             [

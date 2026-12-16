@@ -447,7 +447,7 @@
       "cue": "12 小时制用 {k:et quart}（不加 le）",
       "examples": [
         "{v:Il est} huit heures {k:et quart}, et le cours commence {p:à} neuf heures.",
-        "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le train part {p:à} trois heures {k:et demie}, avant minuit."
+        "Rendez-vous {p:à} dix heures {k:moins le quart}, nous déjeunons {p:à} midi et le dernier train part {p:à} onze heures {k:et demie}, avant minuit."
       ],
       "drills": [
         { "s": "Rendez-vous à huit heures moins le quart." },

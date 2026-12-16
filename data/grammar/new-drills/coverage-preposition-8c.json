@@ -57,7 +57,7 @@
         "k": "t",
         "s": "Depuis janvier, mon frère [a appelé] quatre fois ce service client sans obtenir de réponse.",
         "a": [],
-        "h": "appeler（今年一月以来已累计拨打的次数）",
+        "h": "appeler（自一月以来已累计拨打的次数）",
         "z": "从一月起至今，我哥哥已经给这家客服打了四次电话，却没收到答复。",
         "y": "强调从起点（Depuis janvier）至今的重复次数（quatre fois）→ 复合过去时 a appelé",
         "g": "te-depuis-present"
@@ -115,19 +115,17 @@
         "g": "te-pendant-duree"
       },
       {
-        "s": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant [toute l'année].",
-        "z": "在里昂生活五年之后，她整整一年都在备考这场选拔。",
-        "x": [
-          ["tout l'an", "本句 elle a préparé son concours pendant ___ 强调整年备考过程，现代法语用阴性长形 toute l'année，不说 *tout l'an"],
-          ["tous les ans", "介词 pendant 后接完整持续时段 toute l'année，不接表频率的 tous les ans"],
-          ["toute l'an", "本句 elle a préparé son concours pendant ___ 中 an 为阳性短形，不能配阴性 toute，须用 toute l'année"]
-        ],
-        "y": "纯计数常用短形 cinq ans，强调整年持续过程带 toute l' 用阴性长形 toute l'année",
+        "k": "f",
+        "s": "Ce chercheur a travaillé sur ces archives à Genève pendant {deux ans et dix jours}.",
+        "r": [],
+        "z": "这位研究员在日内瓦研究这些档案花了两年零十天。",
+        "y": "搭配数字作纯计数时长时，法语多用阳性短形 an / jour（deux ans et dix jours；强调整段持续或带 toute la / 描述性形容词时多用阴性长形 année / journée），原句正确",
         "g": "te-pendant-duree"
       },
       {
         "k": "f",
         "s": "Ne t'inquiète pas, j'en ai {pendant} cinq minutes pour imprimer ce dossier.",
+        "h": "固定短语 en avoir … + 时长",
         "r": ["pour"],
         "z": "别担心，我打印这份材料只要五分钟。",
         "y": "固定结构 en avoir pour + 时长表示预计需要多久，不能用 pendant，应改为 pour",
@@ -236,15 +234,15 @@
         "g": "te-en-accomplish"
       },
       {
-        "s": "Depuis sa création en 2018, ce festival [n'a jamais annulé] une seule représentation.",
-        "z": "自从 2018 年创办以来，这个艺术节从未取消过一场演出。",
-        "h": "ne jamais annuler",
+        "s": "Cette année encore, le bilan reste intact : depuis sa création en 2018, ce festival [n'a jamais annulé] une seule représentation.",
+        "z": "今年这份记录依然保持完好：自从 2018 年创办以来，这个艺术节从未取消过一场演出。",
+        "h": "ne jamais annuler（回顾 2018 年至今的累计记录）",
         "x": [
-          ["n'annule jamais", "Depuis sa création en 2018 与 une seule représentation 统计自 2018 年至今从未发生过的经历，ne … jamais 搭配 depuis 须用复合过去时 n'a jamais annulé，不用现在时"],
-          ["n'annulera jamais", "Depuis sa création en 2018 回顾从 2018 年至今的记录，不能用将来时"],
-          ["n'annulait jamais", "Depuis sa création en 2018 以此刻为终点统计至今从未发生，不用未完成过去时"]
+          ["n'avait jamais annulé", "Cette année encore, le bilan reste intact 将视角锚定在当下并回顾 2018 年至今的累计记录，没有早于过去参照点的「过去的过去」，不用愈过去时，应用复合过去时 n'a jamais annulé"],
+          ["n'annulera jamais", "le bilan reste intact 与 depuis sa création en 2018 回顾自 2018 年至今的累计记录，不是对将来的预测，不用将来时"],
+          ["n'annulait jamais", "Cette année encore, le bilan reste intact 将参照点锚定在当下统计至今未发生的记录，不是以过去某刻为参照的背景，不用未完成过去时"]
         ],
-        "y": "否定句 ne … jamais 表示自某起点（Depuis sa création en 2018）至今从未发生，配复合过去时 → n'a jamais annulé",
+        "y": "否定句 ne … jamais 回顾自某起点（depuis sa création en 2018）至今一次也没发生的累计记录时，配复合过去时 → n'a jamais annulé（若表达自某起点起一直保持的否定习惯，则可用现在时）",
         "g": "te-depuis-neg-pc"
       },
       {
@@ -259,9 +257,10 @@
       {
         "k": "f",
         "s": "Je n'ai pas revu mes cousins {pendant} leur départ pour Montréal en 2022.",
+        "h": "表示「在他们 2022 年动身之后至今一直没再见过」",
         "r": ["depuis", "après"],
         "z": "自从我表亲们 2022 年去蒙特利尔以后，我就没再见过他们。",
-        "y": "leur départ pour Montréal en 2022 是过去时间起点而非持续时段，不能用 pendant，可改为 depuis（自该起点起至今）或 après（在该起点之后）",
+        "y": "leur départ pour Montréal en 2022 是过去时间起点而非持续时段，不能用 pendant，可改为 depuis（自该起点起至今）或 après（在该起点之后至今）",
         "g": "te-depuis-neg-pc"
       },
       {
@@ -328,7 +327,7 @@
         "k": "t",
         "s": "Marc a obtenu sa mutation en 2023 ; [depuis], il travaille dans notre agence de Nantes.",
         "a": [],
-        "h": "单独作副词，「从那以后（至今）」（1 个词）",
+        "h": "单独作副词，「从那以后（至今）」（与表持续起点的介词同形，1 个词）",
         "z": "马克在 2023 年调动了工作；从那以后，他在我们南特分部上班。",
         "y": "承接前文过去节点（en 2023）表「从那以后至今」，可单用副词 depuis",
         "g": "te-depuis-que"
@@ -371,7 +370,7 @@
         "k": "t",
         "s": "Lorsque le train est enfin entré en gare, les voyageurs [attendaient] sur le quai depuis quarante minutes.",
         "a": [],
-        "h": "attendre（到火车进站那一刻仍在等）",
+        "h": "attendre（到火车进站那一刻仍在等；直接变位，不用进行体短语）",
         "z": "当火车终于进站时，旅客们在站台上已经等了四十分钟。",
         "y": "持续至过去参照时刻（est entré en gare）的进行动作 → 未完成过去时 attendaient + depuis",
         "g": "te-depuis-imparfait"
@@ -379,6 +378,7 @@
       {
         "k": "f",
         "s": "Quand l'orage a éclaté hier soir, nous {avons marché} dans la montagne depuis trois heures.",
+        "h": "保留原动词 marcher 直接变位（不用进行体短语）",
         "r": ["marchions"],
         "z": "昨晚暴风雨袭来时，我们在山里已经走了三个小时。",
         "y": "以过去事件（a éclaté）为参照，表示当时仍在进行的持续动作须用未完成过去时 + depuis → marchions",
@@ -433,6 +433,7 @@
       {
         "k": "f",
         "s": "Le musée a rouvert en avril après avoir lancé les travaux {plus tôt six mois}.",
+        "h": "以四月重开为参照，表示「提前六个月」",
         "r": ["six mois plus tôt", "six mois avant", "six mois auparavant"],
         "z": "博物馆在六个月前启动修缮工程后，于四月重新开放。",
         "y": "plus tôt、avant 与 auparavant 表早于参照点某段时长时均置于时长之后，应改为 six mois plus tôt（或 six mois avant / six mois auparavant）",
@@ -519,6 +520,7 @@
       {
         "k": "f",
         "s": "Le contrat de location est valable {jusqu'à} 2028, avec possibilité de renouvellement.",
+        "h": "表示「直到 2028 年」（按规范年份终点搭配，不加名词）",
         "r": ["jusqu'en"],
         "z": "这份租房合同有效期至 2028 年，到期可续签。",
         "y": "年份前用介词 en，表达「直到某年」须用 jusqu'en（jusque + en 省音），不能写 jusqu'à 2028",
@@ -527,7 +529,7 @@
       {
         "k": "f",
         "s": "La piscine municipale reste ouverte chaque soir {jusqu'à les} fêtes de fin d'année.",
-        "h": "改正「直到……」的缩合形式",
+        "h": "表示「直到……」的缩合形式",
         "r": ["jusqu'aux"],
         "z": "市立游泳馆每晚开放，一直持续到年末节日。",
         "y": "在复数定冠词 les 前，jusqu'à 与 les 必须缩合为 jusqu'aux → jusqu'aux fêtes de fin d'année",
@@ -619,7 +621,7 @@
         "k": "t",
         "s": "Avec ce nouveau four, la pizza cuit [en moins de] dix minutes.",
         "a": [],
-        "h": "不到十分钟就能烤好（3 个词）",
+        "h": "不到十分钟就能烤好（3 个词，含 moins）",
         "z": "用这台新烤箱，比萨不到十分钟就能烤好。",
         "y": "表示「不到……时间就完成」用 en moins de + 时长 → en moins de dix minutes",
         "g": "te-deadline-dici-sous"
@@ -734,7 +736,7 @@
         "k": "t",
         "s": "Le budget annuel atteint [quatre-vingts] milliards d'euros.",
         "a": [],
-        "h": "80（法国本土拼写，置于名词 milliards 前）",
+        "h": "80（法国本土字母拼写，置于名词 milliards 前）",
         "z": "年度预算达到八百亿欧元。",
         "y": "milliard 是名词，其前被乘的 quatre-vingts 仍加复数 s → quatre-vingts milliards",
         "g": "nt-vingt-cent-mille"
@@ -834,6 +836,7 @@
       {
         "k": "f",
         "s": "La victoire de 1945 est célébrée {l'huit} mai chaque année.",
+        "h": "保留「五月八日」的日期含义",
         "r": ["le huit", "le 8"],
         "z": "每年五月八日纪念 1945 年的胜利。",
         "y": "huit 前不省音，具体日期应写作 le huit mai（或 le 8 mai），不能写 *l'huit",
@@ -873,16 +876,23 @@
       {
         "k": "f",
         "s": "La musique électronique s'est popularisée {en les années} quatre-vingt.",
-        "r": ["dans les années", "pendant les années", "durant les années", "au cours des années"],
+        "h": "表示「在八十年代期间」（不强调「贯穿整个年代」或「逐年」）",
+        "r": [
+          "dans les années",
+          "pendant les années",
+          "durant les années",
+          "au cours des années",
+          "dans le courant des années"
+        ],
         "z": "电子音乐在八十年代普及开来。",
-        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代」应改为 dans les années（亦可用 pendant / durant les années 或 au cours des années）",
+        "y": "不能把 en 与 les 连用写成 *en les années，表示「在八十年代期间」应改为 dans les années（亦可用 pendant / durant les années、au cours des années 或 dans le courant des années）",
         "g": "nt-month-year-season"
       },
       {
         "k": "f",
         "s": "La nouvelle exposition du musée ouvrira ses portes {à l'automne} prochain.",
         "r": [],
-        "z": "博物馆的新展览将于今年秋天开幕。",
+        "z": "博物馆的新展览将于即将到来的秋季开幕。",
         "y": "通用季节常用 en automne，但强调季节节点（尤其带 prochain / dernier 或事件时间点）时 à l'automne 同样规范成立，原句正确",
         "g": "nt-month-year-season"
       },
@@ -890,13 +900,14 @@
         "k": "f",
         "s": "Le festival d'art contemporain aura lieu {à l'été prochain et à l'hiver suivant} dans deux musées partenaires.",
         "r": [],
-        "z": "当代艺术节将在两家合作博物馆于明年夏天及次年冬天举行。",
+        "z": "当代艺术节将在两家合作博物馆于即将到来的夏季及随后的冬季举行。",
         "y": "通用夏冬季常用 en été / en hiver，但强调具体季节节点时 à l'été 与 à l'hiver 同样规范成立，原句正确",
         "g": "nt-month-year-season"
       },
       {
         "k": "f",
         "s": "Ce film documentaire dure {à deux heures} sans interruption.",
+        "h": "保留「两小时」原意（不加表持续的介词，用字母拼写）",
         "r": ["deux heures"],
         "z": "这部纪录片连续播放两个小时。",
         "y": "à + 钟点表示「在几点」，durer 后直接接时长补语不加 à，应改为 deux heures",
@@ -935,6 +946,7 @@
       {
         "k": "f",
         "s": "Cette métropole recense trois millions deux cent mille {d'habitants}.",
+        "h": "保留原名词 habitants",
         "r": ["habitants"],
         "z": "这座大都市统计有居民三百二十万人。",
         "y": "millions 后面还紧跟零头数词 deux cent mille 时，接名词不加 de / d'，应改为 habitants",
@@ -972,6 +984,7 @@
       {
         "k": "f",
         "s": "C'est la {1er} fois que je visite le château de Chambord.",
+        "h": "保留「第一」的意思（1 个词）",
         "r": ["1re", "première"],
         "z": "这是我第一次参观香波堡。",
         "y": "fois 是阴性名词，序数词「第一」阴性缩写为 1re（或拼写 première），1er 仅用于阳性",
@@ -1032,6 +1045,7 @@
       {
         "k": "f",
         "s": "Veuillez consulter le tableau figurant à la page {deux cents} du rapport.",
+        "h": "用字母拼写表示该页码",
         "r": ["deux cent", "deux-cent"],
         "z": "请查阅报告第两百页的表格。",
         "y": "页码起序数作用，cent 位于末尾也不加复数 s，应改为 deux cent（1990 写法亦收 deux-cent）",
@@ -1049,7 +1063,7 @@
       {
         "k": "x",
         "q": "Prenez la ligne 80 pour aller au port.",
-        "h": "把路线编号 80 改写成法国本土法语字母拼写",
+        "h": "把路线编号 80 改写成法国本土法语字母拼写（保持原句其余词序）",
         "a": ["Prenez la ligne quatre-vingt pour aller au port."],
         "z": "请乘八十路公交车去港口。",
         "y": "路线编号作序数，quatre-vingt 不加复数 s → Prenez la ligne quatre-vingt pour aller au port.",
@@ -1069,7 +1083,7 @@
       {
         "k": "f",
         "s": "La Révolution française a profondément transformé l'Europe {en} XVIIIe siècle.",
-        "h": "用 1 个缩合介词改正",
+        "h": "用 1 个介词或缩合介词表示「在 / 属于十八世纪」",
         "r": ["au", "du"],
         "z": "法国大革命深刻地改变了十八世纪的欧洲（在十八世纪深刻地改变了欧洲）。",
         "y": "世纪前不用 en：作时间状语「在十八世纪」用 au（au XVIIIe siècle），作定语「十八世纪的欧洲」亦可用 du（l'Europe du XVIIIe siècle）",
@@ -1251,7 +1265,7 @@
         "k": "t",
         "s": "Cette infirmière travaille [un jour sur deux], en alternance avec sa collègue.",
         "a": [],
-        "h": "每隔一天（4 个词，含介词 sur）",
+        "h": "每隔一天（4 个词，用惯用短形与介词 sur，用字母拼写）",
         "z": "这位护士与同事轮班，每隔一天上班一次。",
         "y": "表示交替频率「每隔一天」可用 un jour sur deux（等价于 tous les deux jours）",
         "g": "nt-frequency-tous-par"

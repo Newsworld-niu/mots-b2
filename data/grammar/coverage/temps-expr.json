@@ -333,10 +333,8 @@
         "Elle a préparé ce concours {p:pendant} toute l'{a:année}, après avoir révisé trois {a:jours} par semaine."
       ],
       "drills": [
-        { "s": "J'ai fait mes études à Lyon pendant trois ans." },
-        { "s": "L'hiver dernier, il a neigé sans interruption pendant trois jours." },
-        { "s": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud." },
-        { "s": "Après avoir vécu à Lyon pendant cinq ans, elle a préparé son concours pendant toute l'année." }
+        { "s": "Ce chercheur a travaillé sur ces archives à Genève pendant deux ans et dix jours." },
+        { "s": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "an / année 与 jour / journée 搭配时长表达", "status": "unchecked" }
@@ -481,8 +479,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "te-depuis-neg-pc",
-      "claim": "否定句表达从某起点或某时长以来一直没做某事（ne … pas / ne … jamais）时，depuis 搭配复合过去时。",
-      "cue": "表达「从过去某起点或某段时间以来一直没有发生某事」",
+      "claim": "否定句表达从某起点或某时长以来至今一次也没发生某事（ne … pas / ne … jamais 回顾累计记录）时，depuis 搭配复合过去时；若表达一直保持的否定习惯（如 Depuis son accident, il ne sort jamais），则用现在时。",
+      "cue": "表达「从过去某起点或某段时间以来至今一次也没发生某事」",
       "examples": [
         "Je ne l'{v:ai} pas {v:vu} {p:depuis} Noël.",
         "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois.",
@@ -496,7 +494,7 @@
         { "s": "Nous n'avons pas pris l'avion depuis cinq ans." },
         { "s": "Je ne l'ai pas vu depuis six mois : j'espère enfin le retrouver cette semaine." },
         { "s": "Je n'ai pas revu mes cousins pendant leur départ pour Montréal en 2022." },
-        { "s": "Depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation." }
+        { "s": "Cette année encore, le bilan reste intact : depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "négation + passé composé + depuis", "status": "unchecked" }
@@ -514,7 +512,7 @@
       "strength": "must",
       "rule": "te-depuis-neg-pc",
       "claim": "用 ne … plus 表示戒除、停止且该状态延续至今时，depuis 仍配现在时（Il ne fume plus depuis trois ans）。",
-      "cue": "用 {k:ne … plus} 表示戒除、停做且该状态至今持续，则仍配现在时",
+      "cue": "用 {k:ne … plus} 表示戒除、停做且状态至今持续",
       "examples": [
         "Mon oncle {k:ne} {v:fume} {k:plus} {p:depuis} trois ans."
       ],
@@ -1078,7 +1076,7 @@
         "fable": "须核实 après trois semaines 在将来双参照语境是否合法，不因缺出处轻易撤除答案。",
         "astra": "法兰西学院词典 après 条确认 après + 时长可衔接前文事件表示其后经过的时长，与 trois semaines plus tard / au bout de trois semaines 等价。"
       },
-      "ruling": "保留 9l617o 原题号、题句及全部 4 个可接受答案（含 après trois semaines），在 samples.json 补独立正反例与法兰西学院出处，清理 3 条 frozen。",
+      "ruling": "保留 9l617o 原题号、题句及全部 4 个可接受答案（含 après trois semaines），在 samples.json 补独立正反例与法兰西学院出处，清理 3 条 frozen；第 2 轮返工独立代回时另补收同义的 au terme de trois semaines。",
       "reason": "经核实法兰西学院词典第 9 版 après / bout / tard 条，après trois semaines 在该将来参照语境合法成立，不应无据收窄答案集。",
       "items": ["te-ref-after-plus-tard-au-bout"],
       "candidates": ["F-T16", "A-T17", "A-T18"]
