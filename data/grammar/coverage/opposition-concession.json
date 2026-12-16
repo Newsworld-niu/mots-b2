@@ -455,7 +455,7 @@
       "claim": "tandis que 与 alors que 接直陈式既可表客观对比，也可表两个动作同时进行。",
       "cue": "时间语境下也可表「当……的同时」",
       "examples": [
-        "L'orateur résumait le bilan, tandis que le public prenait des notes."
+        "Il fait beau à Nice, tandis qu'il pleut à Paris. / L'orateur résumait le bilan, tandis que le public prenait des notes."
       ],
       "drills": [
         {
@@ -547,8 +547,8 @@
       "claim": "au lieu de + 名词 / 不定式表「不做 A 而做 B」，plutôt que (de) + 不定式表「宁愿 B 也不 A」，loin de + 不定式表「非但没……反而……」。",
       "cue": "au lieu de + 名词 / 不定式",
       "examples": [
-        "Au lieu de regarder la télé, tu devrais sortir un peu.",
-        "Plutôt que d'attendre sous la pluie, nous rentrons à pied.",
+        "Au lieu de regarder la télé, sors un peu. / Prends ce train au lieu de la voiture.",
+        "Plutôt que d'attendre sous la pluie, rentrons. / Plutôt que céder, il démissionne.",
         "Loin de calmer le débat, cette phrase a ravivé les tensions."
       ],
       "drills": [
@@ -556,7 +556,7 @@
           "s": "Au lieu de regarder la télé, tu devrais sortir un peu."
         },
         {
-          "s": "Plutôt que d'attendre le prochain bus sous la pluie, nous rentrons à pied."
+          "s": "Plutôt que perdre deux heures dans les bouchons, nous prenons le train au lieu de la voiture."
         },
         {
           "s": "Loin de calmer le débat, cette déclaration a ravivé les tensions."
@@ -590,7 +590,7 @@
       "claim": "au contraire 可作一般对比，但前句否定、后句直接更正该否定时须用 au contraire，不能换用 en revanche。",
       "cue": "前句否定、后句直接更正该否定时须用 au contraire",
       "examples": [
-        "Ce quartier n'est pas bruyant ; au contraire, il reste calme le soir."
+        "Ce quartier n'est pas bruyant ; au contraire, il reste calme. / Paul préfère la mer ; sa sœur, au contraire, choisit la montagne."
       ],
       "drills": [
         {
@@ -754,11 +754,11 @@
       "claim": "bien que / quoique 引导的让步动作先于主句已完成时，从句用虚拟式过去时。",
       "cue": "从句动作先于主句已完成时，用虚拟式过去时",
       "examples": [
-        "Bien qu'ils aient prévenu la salle hier, peu de monde est venu."
+        "Bien qu'ils aient prévenu les invités hier, peu de personnes sont venues."
       ],
       "drills": [
         {
-          "s": "Bien qu'ils aient prévenu la salle la veille, peu d'invités ont vu le message."
+          "s": "Bien qu'ils aient prévenu les participants la veille, peu d'entre eux ont vu le message."
         }
       ],
       "refs": [
@@ -853,11 +853,15 @@
       "claim": "口语或随笔中偶见 bien que 接直陈式，quoique 单独表事后保留意见（「不过说回来」）亦可见直陈式，读到能认。",
       "cue": "事后保留意见（「不过说回来」）并接直陈式",
       "examples": [
-        "Ce scénario semble solide ; quoique, au fond, la fin reste brusque."
+        "Ce scénario semble solide ; quoique, au fond, la fin est trop brusque.",
+        "Bien qu'il a peu de temps, il passe toujours nous voir."
       ],
       "drills": [
         {
-          "s": "Ce scénario semble solide ; quoique, à bien y réfléchir, le dénouement reste brusque."
+          "s": "Ce scénario semble solide ; quoique, à bien y réfléchir, le dénouement est trop brusque."
+        },
+        {
+          "s": "Dans un essai au ton libre ou à l'oral, on rencontre parfois : « Bien qu'il a peu de moyens, ce théâtre reste ouvert toute l'année. »"
         }
       ],
       "refs": [
@@ -1065,7 +1069,8 @@
       "claim": "在委婉缓和或转述语气中，même si 后偶见条件式或将来时，读到能认，不按绝对错误判罚。",
       "cue": "委婉缓和或转述语境中，même si 后偶见条件式",
       "examples": [
-        "Même s'il faudrait revoir deux annexes, le bilan tient déjà debout."
+        "Même s'il faudrait revoir deux annexes, le bilan tient déjà debout.",
+        "Même si cette mesure sera sans doute débattue, son principe demeure solide."
       ],
       "drills": [
         {
@@ -1090,7 +1095,7 @@
       "kind": "register",
       "strength": "must",
       "rule": "oc-meme-si",
-      "claim": "偏书面的假设让步连词 quand bien même 从句与主句均配条件式，须与不能引导从句的副词 quand même 区分。",
+      "claim": "偏书面的假设让步连词 quand bien même 从句与主句均配条件式；注意区分 quand même：现代常用作副词，书面旧用法可同 quand bien même 引导条件式让步（读到能认），现代写作推荐 quand bien même。",
       "cue": "可用连词 quand bien même + 条件式",
       "examples": [
         "Quand bien même vous insisteriez, le jury maintiendrait son vote."
@@ -1143,8 +1148,7 @@
         "Malgré la fatigue, elle a continué à travailler.",
         "En dépit du coût élevé, la mairie restaure ce théâtre.",
         "Malgré le fait que le débat soit vif, chacun écoute avec calme.",
-        "Le début était dur, mais l'équipe a livré malgré tout.",
-        "J'ai souri malgré moi devant cette surprise."
+        "L'équipe a livré malgré tout. / J'ai souri malgré moi devant cette surprise."
       ],
       "drills": [
         {
@@ -1205,7 +1209,7 @@
       "claim": "口语和部分文学作品可见 malgré que + 虚拟式，书面保留固定式 malgré qu'il en ait，读到能认；正式书面与考试接从句推荐改用 bien que / quoique + 虚拟式。",
       "cue": "口语和部分文学作品中可见 malgré que",
       "examples": [
-        "Il devra accepter ce verdict, malgré qu'il en ait."
+        "Malgré qu'il soit tard, il travaille encore. / Il devra céder, malgré qu'il en ait."
       ],
       "drills": [
         {
@@ -1261,18 +1265,25 @@
       "claim": "句间转折副词 pourtant、cependant、néanmoins、toutefois 连接两个独立句子（同槽位常可互换）；certes 先承认前句再配 mais / pourtant 转折。",
       "cue": "连接两个独立句子表让步转折用 pourtant",
       "examples": [
-        "Il était malade ; pourtant, il est venu travailler.",
-        "Certes, ce quartier est loin, mais il offre un vrai calme."
+        "Il était malade ; pourtant, il est venu. / Ce lieu est petit ; cependant, il reste lumineux.",
+        "Le budget baisse ; néanmoins, le plan continue. / Le texte a des failles ; toutefois, il convainc.",
+        "Certes, ce quartier est loin, mais il reste calme. / Certes, le prix monte ; pourtant, la demande tient."
       ],
       "drills": [
         {
           "s": "Il était malade ; pourtant, il est venu travailler."
         },
         {
-          "s": "Cependant, ce rapport présente quelques lacunes."
+          "s": "L'appartement est petit ; cependant, il est très lumineux et bien situé."
         },
         {
-          "s": "Certes, ce quartier est éloigné du centre, mais il offre un calme précieux."
+          "s": "Le budget a été réduit de moitié ; néanmoins, l'équipe maintient l'ensemble du programme."
+        },
+        {
+          "s": "Le rapport comporte quelques lacunes ; toutefois, ses conclusions restent convaincantes."
+        },
+        {
+          "s": "Certes, ce quartier est éloigné du centre ; pourtant, il offre un calme précieux."
         }
       ],
       "refs": [
@@ -1395,7 +1406,8 @@
       "cue": "sans que 本身已含否定意义",
       "examples": [
         "Elle a réglé le souci sans que son collègue s'en rende compte.",
-        "Le déménagement s'achève sans que rien soit cassé."
+        "Le déménagement s'achève sans que rien soit cassé.",
+        "L'accord est signé sans qu'aucun détail soit oublié."
       ],
       "wrong": [
         "Il part sans que sa sœur ne le sache pas."
@@ -1409,6 +1421,9 @@
         },
         {
           "s": "Le déménagement s'est déroulé sans que rien soit cassé."
+        },
+        {
+          "s": "Le rapport a été publié sans qu'aucun chiffre soit contesté."
         }
       ],
       "refs": [
@@ -1552,8 +1567,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "oc-quel-que-soit",
-      "claim": "quel(le)(s) que soi(en)t（书面亦配 puisse être）须分写，quel 与动词随后置名词主语变性数。",
-      "cue": "quel 与 être 均随后面的名词主语变性数",
+      "claim": "quel(le)(s) que soi(en)t（书面亦配 puisse être）须分写，quel 随后置名词主语变性数，être（soit / soient）随其变单复数。",
+      "cue": "quel 随后面的名词主语变性数",
       "examples": [
         "Quelle que soit la météo, nous partirons demain.",
         "Quels que soient vos arguments, je ne céderai pas.",
@@ -1595,7 +1610,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "oc-quel-que-soit",
-      "claim": "quelque(s) + 名词 + que + 虚拟式中 quelque 作限定词随名词变数；n'importe quel 放主句名词前不引导虚拟式从句。",
+      "claim": "quelque(s) + 名词 + que + 虚拟式中 quelque 作限定词随名词变数；n'importe quel 作名词的限定词，本身不引导让步从句。",
       "cue": "quelque 随名词变单复数",
       "examples": [
         "Quelques efforts que tu fasses, ce travail prend du temps.",
@@ -1925,7 +1940,7 @@
       "examples": [
         "Il est très occupé ; il n'empêche qu'il aurait pu téléphoner.",
         "Ce bilan a des limites ; il n'en demeure pas moins que ses chiffres sont fiables.",
-        "La réforme coûte cher ; il n'en reste pas moins qu'elle aide les patients.",
+        "La réforme coûte cher ; il n'en reste pas moins qu'elle rend service aux patients.",
         "Ce quartier est excentré ; cela dit, les bus y sont fréquents."
       ],
       "drills": [
@@ -1936,7 +1951,7 @@
           "s": "Ce rapport comporte des limites ; il n'en demeure pas moins que ses chiffres sont fiables."
         },
         {
-          "s": "La réforme coûte cher ; il n'en reste pas moins qu'elle améliore l'accès aux soins."
+          "s": "La réforme coûte cher ; il n'en reste pas moins qu'elle permet un meilleur accès aux soins."
         },
         {
           "s": "Ce quartier est un peu excentré ; cela dit, les transports y sont fréquents."
@@ -2169,7 +2184,7 @@
           "s": "Que vous veniez ou non, nous commencerons la séance à neuf heures précises."
         },
         {
-          "s": "S'il accepte ou s'il refuse, le calendrier ne changera pas."
+          "s": "S'il vient ou s'il part tôt, la réunion aura lieu comme prévu."
         }
       ],
       "refs": [
@@ -2331,14 +2346,14 @@
       "cue": "常用 sauf que + 直陈式",
       "examples": [
         "L'offre semble bonne, sauf qu'elle exclut les frais de port.",
-        "Les deux textes coïncident, si ce n'est que le second ajoute une note."
+        "Les deux textes se ressemblent, si ce n'est que le second comprend une note finale."
       ],
       "drills": [
         {
           "s": "L'offre semble avantageuse, sauf qu'elle exclut les frais de livraison."
         },
         {
-          "s": "Les deux versions sont presque identiques, si ce n'est que la seconde ajoute un chapitre entier."
+          "s": "Les deux versions sont presque identiques, si ce n'est que la seconde comprend un chapitre supplémentaire."
         }
       ],
       "refs": [
@@ -2404,7 +2419,8 @@
       "claim": "表达假设限定或委婉修正时，encore que 后书面偶见条件式或直陈式，读到能认。",
       "cue": "书面亦偶见直陈式或条件式",
       "examples": [
-        "Cet itinéraire est agréable, encore qu'il faudrait prévoir plus de temps en hiver."
+        "Cet itinéraire est agréable, encore qu'il faudrait prévoir plus de temps en hiver.",
+        "Ce quartier paraît calme, encore que le loyer y est élevé."
       ],
       "drills": [
         {

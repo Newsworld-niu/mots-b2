@@ -14427,7 +14427,7 @@
         "让步后面接什么成分？ → 接名词或代词用 malgré / en dépit de（正式书面与考试推荐改用 bien que / quoique + 虚拟式接从句，口语可见 malgré que）；同主语「没做……却……」用 sans + 不定式，同主语让步也可用 tout en + 现在分词；「怎么……也没用」用 avoir beau + 不定式（不加 mais）；连接独立句用 pourtant / cependant / néanmoins / toutefois / cela dit，或 quand même / tout de même；接从句进入下一步",
         "是非现实假设让步，还是事实让步？ → 假设让步（「就算……也不会……」）：常规用 même si + 未完成过去时 / 愈过去时配条件式主句，或书面用 quand bien même + 条件式（même si 后委婉或转述偶见条件式，读到能认）；事实让步进入下一步",
         "从句连词接直陈式还是虚拟式？ → même si、alors que、tandis que、il n'empêche que、sauf que、si ce n'est que 常规接直陈式；bien que、quoique、sans que、si / aussi / pour / quelque … que、que … ou que / soit que 接虚拟式；tout … que 直陈虚拟皆有依据；encore que 通常接虚拟式，书面偶见直陈或条件式",
-        "要表达「无论……」吗？ → 后接名词用分写的 quel(le)(s) que soi(en)t + 名词（quel 与 être 随名词配合），或 quelque(s) + 名词 + que + 虚拟式；指事用分写的 quoi que、指人用 qui que、指地用 où que + 虚拟式（区别于连写的 quoique「尽管」）",
+        "要表达「无论……」吗？ → 后接名词用分写的 quel(le)(s) que soi(en)t + 名词（quel 随名词变性数，soit / soient 随名词变数），或 quelque(s) + 名词 + que + 虚拟式；指事用分写的 quoi que、指人用 qui que、指地用 où que + 虚拟式（区别于连写的 quoique「尽管」）",
         "最后核对语体与语气 → 正式书面推荐 en revanche、tout de même、cependant、néanmoins、toutefois、en dépit de、il n'en demeure pas moins que；日常口语常用 par contre、quand même（搭配条件式过去时或感叹句还可表责备）"
       ],
       "walk": {
@@ -14458,10 +14458,10 @@
           "tier": "core",
           "group": "核心对立与让步",
           "h": "客观对立与相反：alors que、tandis que、contrairement à、au lieu de、plutôt que、au contraire、loin de",
-          "text": "对立把两件不同事实并列对比（不涉及因果受阻），区别于「虽有 A 却未出现预期结果」的让步。引导对比从句用 {k:alors que}、{k:tandis que} + 直陈式；两者在时间语境下也可表「当……的同时」（同时义细讲见「先后和同时：avant de、après avoir、pendant que」）。后接名词或代词表「与……相反」用 {p:contrairement à}（固定配 à，不配 de）或 {p:à l'inverse de}（固定配 de）；若 contrairement à 后要接完整从句，须补中性代词写成 {p:contrairement à ce que} + 直陈式。表「不做 A 而做 B」用 {p:au lieu de} + 名词 / 不定式，表「宁愿做 B 也不做 A」用 {k:plutôt que} + 名词或 {k:plutôt que de} + 不定式；表「非但没有……反而……」同主语用 {p:loin de} + 不定式（异主语书面用 loin que + 虚拟式）。句间转折 {k:au contraire} 可作一般对比，但前句否定、后句直接更正该否定时须用 au contraire（不换 en revanche）。",
+          "text": "对立把两件不同事实并列对比（不涉及因果受阻），区别于「虽有 A 却未出现预期结果」的让步。引导对比从句用 {k:alors que}、{k:tandis que} + 直陈式；两者在时间语境下也可表「当……的同时」（同时义细讲见「先后和同时：avant de、après avoir、pendant que」）。后接名词或代词表「与……相反」用 {p:contrairement à}（固定配 à，不配 de）或 {p:à l'inverse de}（固定配 de）；若 contrairement à 后要接完整从句，须补中性代词写成 {p:contrairement à ce que} + 直陈式。表「不做 A 而做 B」用 {p:au lieu de} + 名词 / 不定式，表「宁愿做 B 也不做 A」用 {k:plutôt que} + 名词或 {k:plutôt que (de)} + 不定式（接不定式时通常带 de，书面或简洁表达中 de 亦可省略，两种写法均成立）；表「非但没有……反而……」同主语用 {p:loin de} + 不定式（异主语书面用 loin que + 虚拟式）。句间转折 {k:au contraire} 可作一般对比，但前句否定、后句直接更正该否定时须用 au contraire（不换 en revanche）。",
           "formula": [
             "{k:alors que} / {k:tandis que} + 直陈式（对比或同时）· {p:contrairement à ce que} + 直陈式",
-            "{p:contrairement à} / {p:à l'inverse de} + 名词 · {p:au lieu de} / {k:plutôt que de} / {p:loin de} + 不定式"
+            "{p:contrairement à} / {p:à l'inverse de} + 名词 · {p:au lieu de} / {k:plutôt que (de)} / {p:loin de} + 不定式"
           ],
           "ex": [
             [
@@ -14470,9 +14470,9 @@
               "alors que + 直陈式并列对比两件事（对立）"
             ],
             [
-              "L'orateur résumait le bilan, {k:tandis que} le public {v:prenait} des notes.",
-              "发言人当时在总结报告，而听众一边安静地记笔记。",
-              "tandis que 接直陈式，兼表同时与对比"
+              "Il fait beau à Nice, {k:tandis qu'}il {v:pleut} à Paris. / L'orateur résumait le bilan, {k:tandis que} le public {v:prenait} des notes.",
+              "尼斯天气晴朗，而巴黎在下雨。/ 发言人当时在总结报告，而听众一边记笔记。",
+              "tandis que 接直陈式，既可表客观对比，也可表同时进行"
             ],
             [
               "{p:Contrairement à} son frère, elle déteste le football. / {p:À l'inverse de} lui, elle choisit le théâtre.",
@@ -14485,19 +14485,19 @@
               "contrairement à 接从句须补 ce que + 直陈式"
             ],
             [
-              "{p:Au lieu de} regarder la télé, tu devrais sortir un peu.",
-              "与其看电视，你不如出去走走。",
-              "au lieu de + 不定式"
+              "{p:Au lieu de} regarder la télé, sors un peu. / Prends ce train {p:au lieu de} la voiture.",
+              "与其看电视，不如出去走走。/ 搭这趟火车，别开车。",
+              "au lieu de 既可接不定式，也可直接接名词短语"
             ],
             [
-              "{k:Plutôt que d'}attendre sous la pluie, nous rentrons à pied.",
-              "与其冒雨干等，不如我们步行回去。",
-              "plutôt que de + 不定式表宁愿选 B"
+              "{k:Plutôt que d'}attendre sous la pluie, rentrons. / {k:Plutôt que} céder, il démissionne.",
+              "与其冒雨干等，不如我们回去。/ 与其屈服，他宁愿辞职。",
+              "plutôt que 接不定式常带 de，书面或简洁表达也可省略 de"
             ],
             [
-              "Ce quartier n'est pas bruyant ; {k:au contraire}, il reste calme le soir.",
-              "这个街区并不吵；相反，晚上非常安静。",
-              "前句否定后直接更正 → au contraire"
+              "Ce quartier n'est pas bruyant ; {k:au contraire}, il reste calme. / Paul préfère la mer ; sa sœur, {k:au contraire}, choisit la montagne.",
+              "这个街区并不吵；相反，它很安静。/ 保罗喜欢海；相反，他妹妹选择高山。",
+              "前句否定后直接更正须用 au contraire；亦可作一般对比"
             ],
             [
               "{p:Loin de} calmer le débat, cette phrase a ravivé les tensions.",
@@ -14528,8 +14528,8 @@
               "连写 quoique + 虚拟式 soit"
             ],
             [
-              "{k:Bien qu'}ils {v:aient prévenu} la salle hier, peu de monde est venu.",
-              "尽管他们昨天通知了会场，没几个人前来。",
+              "{k:Bien qu'}ils {v:aient prévenu} les invités hier, peu de personnes sont venues.",
+              "尽管他们昨天就通知了来宾，却没几个人前来。",
               "先于主句完成的让步动作 → 虚拟式过去时"
             ],
             [
@@ -14543,9 +14543,14 @@
               "同主语无不定式替换，保留不同形虚拟式 soit"
             ],
             [
-              "Ce scénario semble solide ; {k:quoique}, au fond, la fin {v:reste} brusque.",
-              "这个剧本看似扎实；不过说回来，结局还是略显仓促。",
-              "quoique 事后补充保留意见，可见直陈式（读到能认）"
+              "Ce scénario semble solide ; {k:quoique}, au fond, la fin {v:est} trop brusque.",
+              "这个剧本看似扎实；不过说回来，结局还是太仓促。",
+              "quoique 事后补充保留意见，可见直陈式 est（读到能认）"
+            ],
+            [
+              "{k:Bien qu'}il {v:a} peu de temps, il passe toujours nous voir.",
+              "（口语 / 随笔偶见）尽管他时间不多，还是总来看我们。",
+              "口语或随笔中偶见 bien que 接直陈式 a（读到能认；正式书面推荐用 ait）"
             ]
           ]
         },
@@ -14554,7 +14559,7 @@
           "tier": "core",
           "group": "核心对立与让步",
           "h": "事实与假设让步：même si + 直陈式与 quand bien même + 条件式",
-          "text": "{k:même si}（「即使、就算」）引导事实让步和假设让步从句时通常接直陈式（与 bien que 的语式分工详见「虚拟式还是直陈式」）：表眼下或一般事实用现在时 / 复合过去时；表将来的现实让步遵循条件 si 规则，从句用现在时、主句用简单将来时（细讲见「简单将来时」）；表与现在或过去相反的假设让步时，从句用未完成过去时或愈过去时，主句配条件式现在时或过去时（细讲见「条件式现在时」「条件式过去时和过去的假设」「愈过去时」）。在现代法语的委婉缓和或转述语境中，même si 后偶见条件式或将来时，读到能认，但常规假设让步写作仍推荐按直陈式未完成 / 愈过去时搭配。正式书面强调「即便真的……」可用连词 {k:quand bien même} + 条件式（主从句均配条件式，细讲见「条件式过去时和过去的假设」），注意不要与不能引导从句的副词 quand même 混淆。",
+          "text": "{k:même si}（「即使、就算」）引导事实让步和假设让步从句时通常接直陈式（与 bien que 的语式分工详见「虚拟式还是直陈式」）：表眼下或一般事实用现在时 / 复合过去时；表将来的现实让步遵循条件 si 规则，从句用现在时、主句用简单将来时（细讲见「简单将来时」）；表与现在或过去相反的假设让步时，从句用未完成过去时或愈过去时，主句配条件式现在时或过去时（细讲见「条件式现在时」「条件式过去时和过去的假设」「愈过去时」）。在现代法语的委婉缓和或转述语境中，même si 后偶见条件式或将来时，读到能认，但常规假设让步写作仍推荐按直陈式未完成 / 愈过去时搭配。正式书面强调「即便真的……」可用连词 {k:quand bien même} + 条件式（主从句均配条件式，细讲见「条件式过去时和过去的假设」）；注意区分 {k:quand même}：现代常用作副词（「还是、照样」），书面旧用法可同 quand bien même 引导条件式让步，读到能认，现代写作引导条件式从句推荐用 quand bien même。",
           "formula": [
             "事实 / 将来：{k:même si} + 直陈式现在时 → 主句现在时 / 将来时",
             "假设让步：{k:même si} + 未完成 / 愈过去时 → 条件式 · 书面：{k:quand bien même} + 条件式"
@@ -14589,6 +14594,11 @@
               "{k:Même s'}il {v:faudrait} revoir deux annexes, le bilan tient déjà debout.",
               "即使或许还得核对两份附件，这份总结已经站得住脚。",
               "委婉缓和语气的条件式用例（读到能认）"
+            ],
+            [
+              "{k:Même si} cette mesure {v:sera} sans doute débattue, son principe demeure solide.",
+              "即使这项措施届时大概还会引发争论，其原则依然站得住脚。",
+              "强调或转述语境偶见 même si + 将来时 sera（读到能认；常规将来事实推荐用现在时）"
             ]
           ]
         },
@@ -14619,29 +14629,29 @@
               "malgré le fait que 过渡到虚拟式从句"
             ],
             [
-              "Le début était dur, mais l'équipe a livré {k:malgré tout}.",
-              "起步很艰难，但团队尽管如此还是完成交付。",
-              "固定短语 malgré tout「尽管如此」"
+              "L'équipe a livré {k:malgré tout}. / J'ai souri {p:malgré moi} devant cette surprise.",
+              "团队尽管如此还是完成交付。/ 面对这份惊喜，我不由自主地笑了。",
+              "固定短语 malgré tout「尽管如此」，malgré + 重读代词表「身不由己」"
             ],
             [
-              "J'ai souri {p:malgré moi} devant cette surprise.",
-              "面对这份惊喜，我不由自主地笑了。",
-              "malgré + 重读人称代词表「身不由己」"
+              "Il était malade ; {k:pourtant}, il est venu. / Ce lieu est petit ; {k:cependant}, il reste lumineux.",
+              "他病了；然而，他还是来了。/ 这地方不大；不过，它依然明亮。",
+              "pourtant 与 cependant 连接两个独立句子表转折让步"
             ],
             [
-              "Il était malade ; {k:pourtant}, il est venu travailler.",
-              "他病了；然而，他还是来上班了。",
-              "pourtant 连接两个独立句子"
+              "Le budget baisse ; {k:néanmoins}, le plan continue. / Le texte a des failles ; {k:toutefois}, il convainc.",
+              "预算下降；尽管如此，计划仍在推进。/ 文本虽有疏漏；不过依然令人信服。",
+              "néanmoins 与 toutefois 作较正式句间让步副词"
             ],
             [
-              "{k:Certes}, ce quartier est loin, {k:mais} il offre un vrai calme.",
-              "诚然，这个街区偏远，但它带来真正的宁静。",
-              "certes 先承认，后配 mais 转折"
+              "{k:Certes}, ce quartier est loin, {k:mais} il reste calme. / {k:Certes}, le prix monte ; {k:pourtant}, la demande tient.",
+              "诚然，这个街区偏远，但它依然宁静。/ 诚然，价格在上涨；然而需求依然坚挺。",
+              "certes 先承认前句，后配 mais 或 pourtant 转折"
             ],
             [
-              "Il devra accepter ce verdict, {k:malgré qu'il en ait}.",
-              "不管他愿不愿意，他都得接受这项裁决。",
-              "书面固定表达 malgré qu'il en ait（读到能认）"
+              "{k:Malgré qu'}il {v:soit} tard, il travaille encore. / Il devra céder, {k:malgré qu'il en ait}.",
+              "（口语偶见）尽管天色已晚，他仍在工作。/ 不管他愿不愿意，他都得让步。",
+              "口语可见 malgré que + 虚拟式，书面保留固定式 malgré qu'il en ait（读到能认；正式写作推荐 bien que）"
             ]
           ]
         },
@@ -14680,6 +14690,11 @@
               "Le départ s'est fait {k:sans que} {c:personne} {k:ne} s'en {v:aperçoive}.",
               "出发悄然完成，没有任何人察觉。",
               "正式书面偶见无否定意义的赘词 ne（读到能认）"
+            ],
+            [
+              "L'accord est signé {k:sans qu'}{c:aucun} détail {v:soit} oublié.",
+              "协议已签署，没有任何细节被遗漏。",
+              "sans que 直接搭配 aucun 表否定，不加 ne … pas"
             ]
           ]
         },
@@ -14720,10 +14735,10 @@
           "tier": "advanced",
           "group": "进阶让步句型与语体",
           "h": "无条件让步：quel(le)(s) que soi(en)t 与 quelque(s) + 名词 + que",
-          "text": "表示「无论……是什么」用分写的 {k:quel(le)(s) que} + être 虚拟式（{v:soit} / {v:soient}）+ 名词，quel 与 être 均随后面的名词主语变性数（不可连写成 *quelque soit）；正式书面也可配 pouvoir / devoir 的虚拟式 + être（如 {k:quel que puisse être}）。表示「无论怎样的 / 无论多少 + 名词」时，用连写的限定词 {k:quelque(s)} + 名词 + {k:que} + 虚拟式（quelque 随名词变单复数，如 quelques efforts que）。注意区分只放在主句名词短语内部作限定词的 {k:n'importe quel}（「任意一个」，不引导虚拟式从句）。",
+          "text": "表示「无论……是什么」用分写的 {k:quel(le)(s) que} + être 虚拟式（{v:soit} / {v:soient}）+ 名词，quel 随后面的名词主语变性数，être（soit / soient）随其变单复数（不可连写成 *quelque soit）；正式书面也可配 pouvoir / devoir 的虚拟式 + être（如 {k:quel que puisse être}）。表示「无论怎样的 / 无论多少 + 名词」时，用连写的限定词 {k:quelque(s)} + 名词 + {k:que} + 虚拟式（quelque 随名词变单复数，如 quelques efforts que）。注意区分作名词限定词的 {k:n'importe quel}（「任意一个」），它本身不引导让步从句。",
           "formula": [
             "{k:quel}(le)(s) {k:que} {v:soit} / {v:soient}（或 {v:puisse être}）+ 名词",
-            "{k:quelque}(s) + 名词 + {k:que} + 虚拟式 · 主句内限定：{k:n'importe quel} + 名词"
+            "{k:quelque}(s) + 名词 + {k:que} + 虚拟式 · 名词限定词：{k:n'importe quel} + 名词（不引导让步从句）"
           ],
           "ex": [
             [
@@ -14749,7 +14764,7 @@
             [
               "Tu peux choisir {k:n'importe quel} horaire : le guichet ouvre tôt.",
               "你可以选择任意时段：窗口很早开放。",
-              "n'importe quel 放主句名词前，不引导虚拟式从句"
+              "n'importe quel 作名词限定词，本身不引导让步从句"
             ]
           ]
         },
@@ -14874,9 +14889,9 @@
               "正式书面让步 + 直陈式 sont"
             ],
             [
-              "La réforme coûte cher ; {k:il n'en reste pas moins qu'}elle {v:aide} les patients.",
-              "这项改革耗资不菲；尽管如此，它依然帮助病患。",
-              "il n'en reste pas moins que + 直陈式"
+              "La réforme coûte cher ; {k:il n'en reste pas moins qu'}elle {v:rend} service aux patients.",
+              "这项改革耗资不菲；尽管如此，它依然造福病患。",
+              "il n'en reste pas moins que + 直陈式 rend"
             ],
             [
               "Ce quartier est excentré ; {k:cela dit}, les bus y {v:sont} fréquents.",
@@ -14998,9 +15013,9 @@
               "sauf que + 直陈式表局部保留"
             ],
             [
-              "Les deux textes coïncident, {k:si ce n'est que} le second {v:ajoute} une note.",
-              "两份文本一致，只是第二份多出一条附注。",
-              "偏书面 si ce n'est que + 直陈式"
+              "Les deux textes se ressemblent, {k:si ce n'est que} le second {v:comprend} une note finale.",
+              "两份文本相似，只是第二份多出一条尾注。",
+              "偏书面 si ce n'est que + 直陈式 comprend"
             ]
           ]
         },
@@ -15028,6 +15043,11 @@
               "Cet itinéraire est agréable, {k:encore qu'}il {v:faudrait} prévoir plus de temps en hiver.",
               "这条路线很惬意，不过冬天恐怕得多留些时间。",
               "假设限定偶见条件式 faudrait（读到能认）"
+            ],
+            [
+              "Ce quartier paraît calme, {k:encore que} le loyer y {v:est} élevé.",
+              "这个街区看似安静，不过那里的房租确实偏高。",
+              "书面偶见 encore que + 直陈式 est（读到能认；常规书面推荐用虚拟式 soit）"
             ]
           ]
         },
@@ -15152,7 +15172,7 @@
             [
               "{k:quel(le)(s) que} + être 虚拟式",
               "无论……是什么",
-              "分写；quel 与 être 随后置名词变性数",
+              "分写；quel 随名词变性数，être（soit / soient）随名词变数",
               "{k:Quelles que} {v:soient} vos raisons…"
             ],
             [
@@ -15650,7 +15670,7 @@
           "g": "oc-avoir-beau"
         },
         {
-          "match": "Plutôt que d'attendre le prochain bus sous la pluie, nous rentrons à pied.",
+          "match": "Plutôt que perdre deux heures dans les bouchons, nous prenons le train au lieu de la voiture.",
           "g": "oc-opposition"
         },
         {
@@ -15674,7 +15694,7 @@
           "g": "oc-opposition"
         },
         {
-          "match": "Bien qu'ils aient prévenu la salle la veille, peu d'invités ont vu le message.",
+          "match": "Bien qu'ils aient prévenu les participants la veille, peu d'entre eux ont vu le message.",
           "g": "oc-bien-que-meme-si"
         },
         {
@@ -15682,7 +15702,11 @@
           "g": "oc-bien-que-meme-si"
         },
         {
-          "match": "Ce scénario semble solide ; quoique, à bien y réfléchir, le dénouement reste brusque.",
+          "match": "Ce scénario semble solide ; quoique, à bien y réfléchir, le dénouement est trop brusque.",
+          "g": "oc-bien-que-meme-si"
+        },
+        {
+          "match": "Dans un essai au ton libre ou à l'oral, on rencontre parfois : « Bien qu'il a peu de moyens, ce théâtre reste ouvert toute l'année. »",
           "g": "oc-bien-que-meme-si"
         },
         {
@@ -15702,7 +15726,7 @@
           "g": "oc-meme-si"
         },
         {
-          "match": "Certes, ce quartier est éloigné du centre, mais il offre un calme précieux.",
+          "match": "Certes, ce quartier est éloigné du centre ; pourtant, il offre un calme précieux.",
           "g": "oc-malgre-adverbs"
         },
         {
@@ -15723,6 +15747,10 @@
         },
         {
           "match": "Le déménagement s'est déroulé sans que rien soit cassé.",
+          "g": "oc-sans-que"
+        },
+        {
+          "match": "Le rapport a été publié sans qu'aucun chiffre soit contesté.",
           "g": "oc-sans-que"
         },
         {
@@ -15782,7 +15810,7 @@
           "g": "oc-il-nempeche-or"
         },
         {
-          "match": "La réforme coûte cher ; il n'en reste pas moins qu'elle améliore l'accès aux soins.",
+          "match": "La réforme coûte cher ; il n'en reste pas moins qu'elle permet un meilleur accès aux soins.",
           "g": "oc-il-nempeche-or"
         },
         {
@@ -15826,7 +15854,7 @@
           "g": "oc-que-ou-que"
         },
         {
-          "match": "S'il accepte ou s'il refuse, le calendrier ne changera pas.",
+          "match": "S'il vient ou s'il part tôt, la réunion aura lieu comme prévu.",
           "g": "oc-que-ou-que"
         },
         {
@@ -15838,7 +15866,7 @@
           "g": "oc-tout-en-gerondif"
         },
         {
-          "match": "Les deux versions sont presque identiques, si ce n'est que la seconde ajoute un chapitre entier.",
+          "match": "Les deux versions sont presque identiques, si ce n'est que la seconde comprend un chapitre supplémentaire.",
           "g": "oc-tout-en-gerondif"
         },
         {

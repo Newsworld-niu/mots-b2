@@ -4808,6 +4808,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   assert.equal(gradeWritten(dIsex, "Puisque").result, "right");
   assert.equal(gradeWritten(dIsex, "Comme").result, "right");
   assert.equal(gradeWritten(dIsex, "Vu que").result, "right");
+  assert.equal(gradeWritten(dIsex, "Du fait que").result, "right");
   assert.equal(gradeWritten(dIsex, "Car").result, "wrong");
   const dCsh = drillById(oc, "opposition-concession:cshrgq");
   assert.equal(dCsh.k, "t");
@@ -4825,7 +4826,220 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   assert.equal(dBww.k, "t");
   assert.equal(gradeWritten(dBww, "Bien que").result, "right");
   assert.equal(gradeWritten(dBww, "Quoique").result, "right");
+  assert.equal(gradeWritten(dBww, "Encore que").result, "right");
+  assert.equal(gradeWritten(dBww, "Malgré le fait que").result, "right");
   assert.equal(gradeWritten(dBww, "Même si").result, "wrong");
+
+  // 8b. R2 distractor regressions (all 7 formerly valid distractors removed)
+  for (const [pt, id, forbidden] of [
+    [oc, "opposition-concession:1oa29h6", "Pourtant"],
+    [oc, "opposition-concession:nz8jhv", "Quand même"],
+    [oc, "opposition-concession:183g5rs", "Où que"],
+    [oc, "opposition-concession:1qyu9dp", "pourtant"],
+    [conn, "connecteurs:hi0g4z", "En fait"],
+    [conn, "connecteurs:1pmnz0b", "notamment"],
+    [conn, "connecteurs:1m8yz6e", "si bien"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    assert.ok(!d.o.includes(forbidden), `${id} must not use valid distractor ${forbidden}`);
+  }
+
+  // 8c. R3 written/fix/transform regressions (literal inputs, positive & negative)
+  for (const [pt, id, accepts, rejects] of [
+    [
+      oc,
+      "opposition-concession:1624o0y",
+      [
+        "Le festival a été un succès, malgré les retards.",
+        "Le festival, malgré les retards, a été un succès.",
+      ],
+      ["Malgré de les retards, le festival a été un succès."],
+    ],
+    [
+      oc,
+      "opposition-concession:2omopt",
+      ["Plutôt que", "Plutôt que de"],
+      ["Malgré"],
+    ],
+    [
+      oc,
+      "opposition-concession:1hj8p56",
+      ["Quelque", "Si", "Aussi", "Pour", "Toutes"],
+      ["Quelques"],
+    ],
+    [
+      conn,
+      "connecteurs:kztgj9",
+      [
+        "Ce quartier, bien qu'il soit excentré, attire de nombreuses familles.",
+        "Bien qu'excentré, ce quartier attire de nombreuses familles.",
+      ],
+      ["Bien que ce quartier est excentré, il attire de nombreuses familles."],
+    ],
+    [
+      conn,
+      "connecteurs:1xposqo",
+      [
+        "Ce musée, bien qu'il soit petit, attire des milliers de visiteurs.",
+        "Bien que petit, ce musée attire des milliers de visiteurs.",
+      ],
+      ["Bien que ce musée est petit, il attire des milliers de visiteurs."],
+    ],
+    [
+      conn,
+      "connecteurs:j4bycr",
+      [
+        "Ce médicament est à ce point efficace que les symptômes disparaissent en une heure.",
+        "Ce médicament est efficace au point que les symptômes disparaissent en une heure.",
+      ],
+      ["Ce médicament est très efficace que les symptômes disparaissent en une heure."],
+    ],
+    [
+      conn,
+      "connecteurs:145fm2a",
+      ["à la suite de", "par suite de", "suite à"],
+      ["grâce à"],
+    ],
+    [
+      conn,
+      "connecteurs:1l7hyzw",
+      ["à la suite du", "par suite du", "suite au"],
+      ["grâce au"],
+    ],
+    [
+      conn,
+      "connecteurs:1cfoe1g",
+      ["c'est pour cette raison que", "c'est la raison pour laquelle"],
+      ["c'est pourquoi que"],
+    ],
+    [
+      conn,
+      "connecteurs:n5eqdk",
+      ["Par voie de conséquence", "De fait", "Partant"],
+      ["Car"],
+    ],
+    [conn, "connecteurs:1s7i3lx", ["à tel point"], ["très"]],
+    [conn, "connecteurs:nuzb8w", ["dans l'intention de payer"], ["pour que je paie"]],
+    [conn, "connecteurs:1w4v2jz", ["de fait"], ["au fait"]],
+    [conn, "connecteurs:1ujgut1", ["pourtant", "cependant", "toutefois"], ["ou"]],
+    [conn, "connecteurs:1ntfjhj", ["or", "en fait"], ["en effet"]],
+    [conn, "connecteurs:1ppw8xk", ["et puis", "et ensuite"], ["puis ensuite"]],
+    [conn, "connecteurs:234nfz", ["grâce à", "en raison de", "du fait de"], ["à cause de"]],
+    [
+      conn,
+      "connecteurs:scgr6k",
+      ["Non seulement cette réforme allège-t-elle les démarches, mais elle accélère aussi le traitement des dossiers."],
+      ["Seulement cette réforme allège les démarches, mais elle accélère aussi le traitement des dossiers."],
+    ],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.ok(d.k === "t" || d.k === "f" || d.k === "x");
+    for (const ok of accepts) assert.equal(gradeWritten(d, ok).result, "right", `${id}: expected right for ${ok}`);
+    for (const bad of rejects) assert.equal(gradeWritten(d, bad).result, "wrong", `${id}: expected wrong for ${bad}`);
+  }
+
+  // 8d. R9 instruction-constrained drills registered in instructions.json
+  const inst = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<
+    string,
+    { cue: string; starts?: string }
+  >;
+  for (const [pt, id] of [
+    [oc, "opposition-concession:1qz6pkz"],
+    [oc, "opposition-concession:wru41a"],
+    [oc, "opposition-concession:mt3fu3"],
+    [oc, "opposition-concession:dbz8ap"],
+    [conn, "connecteurs:scgr6k"],
+    [conn, "connecteurs:1vudx5q"],
+    [conn, "connecteurs:1sexdte"],
+  ] as const) {
+    const entry = inst[id];
+    assert.ok(entry, `instructions.json missing ${id}`);
+    const d = drillById(pt, id);
+    assert.ok((d.h ?? "").includes(entry.cue), `${id}: hint does not contain declared cue "${entry.cue}"`);
+  }
+
+  // 8e. R4 & R5 form-demonstration assertions on coverage items (examples & drills actually show claimed forms)
+  type CovItem = { id: string; examples?: string[]; drills?: { s: string }[] };
+  const covItems = (id: string) =>
+    new Map(
+      (JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as { items: CovItem[] }).items.map((it) => [
+        it.id,
+        it,
+      ]),
+    );
+  const connCov = covItems("connecteurs");
+  const ocCov = covItems("opposition-concession");
+  const checkForms = (
+    map: Map<string, CovItem>,
+    itemId: string,
+    exPatterns: RegExp[],
+    drillPatterns: RegExp[],
+  ) => {
+    const it = map.get(itemId);
+    assert.ok(it, `missing coverage item ${itemId}`);
+    const exText = (it.examples ?? []).join("\n");
+    const drillText = (it.drills ?? []).map((x) => x.s).join("\n");
+    for (const re of exPatterns) assert.match(exText, re, `${itemId} examples missing ${re}`);
+    for (const re of drillPatterns) assert.match(drillText, re, `${itemId} drills missing ${re}`);
+  };
+  checkForms(connCov, "conn-conseq-ainsi-inv", [/ainsi faut-il/i], [/ainsi faut-il/i]);
+  checkForms(connCov, "conn-disc-enfin-finalement", [/finalement/i, /\benfin\b/i], [/finalement/i, /\benfin\b/i]);
+  checkForms(connCov, "conn-conseq-clause-mood", [/si bien que/i, /de sorte que/i], [/si bien que/i, /de sorte que/i]);
+  checkForms(connCov, "conn-conseq-degree-err", [/\btant\b/i, /\btant de\b/i], [/\btant\b/i, /\btant de\b/i]);
+  checkForms(
+    connCov,
+    "conn-or-vs-ou-err",
+    [/\bor\b/i, /\bmais\b/i, /\bdonc\b/i, /\bou\b/i],
+    [/\bor\b/i, /\bmais\b/i, /\bdonc\b/i, /\bou\b/i],
+  );
+  checkForms(connCov, "conn-concess-malgre-que-rec", [/malgré qu['’]/i], [/malgré qu['’]/i]);
+  checkForms(connCov, "conn-en-effet-no-redundancy", [/en effet/i], [/redondance.*en effet/i]);
+  checkForms(
+    connCov,
+    "conn-cause-car-comme-puisque",
+    [/\.\s*Car\b/, /\bvu que\b/i, /\bcomme\b/i],
+    [/\.\s*Car\b/, /\bvu que\b/i, /\bcomme\b/i],
+  );
+  checkForms(
+    connCov,
+    "conn-cause-non-que-pretexte-et-que",
+    [/sous prétexte d['’]/i, /sous prétexte qu['’]/i],
+    [/sous prétexte d['’]/i, /sous prétexte qu['’]/i],
+  );
+  checkForms(connCov, "conn-disc-reformulate", [/en d['’]autres termes/i], [/en d['’]autres termes/i]);
+  checkForms(
+    connCov,
+    "conn-disc-conclusion-register",
+    [/En conclusion/i, /Pour conclure/i, /En somme/i, /\bbref\b/i],
+    [/En conclusion/i, /En somme/i],
+  );
+  checkForms(connCov, "conn-disc-add-nuances", [/de plus/i], [/de plus/i]);
+  checkForms(connCov, "conn-disc-err-puis-ensuite", [/\bpuis\b/i, /\bensuite\b/i], [/puis ensuite/i]);
+  checkForms(
+    ocCov,
+    "oc-bien-que-quoique-ind-rec",
+    [/bien qu['’]il a\b/i, /quoique.*\best\b/i],
+    [/bien qu['’]il a\b/i, /quoique.*\best\b/i],
+  );
+  checkForms(
+    ocCov,
+    "oc-opp-au-lieu-plutot-loin",
+    [/au lieu de la voiture/i, /plutôt que céder/i],
+    [/au lieu de la voiture/i, /plutôt que perdre/i],
+  );
+  checkForms(ocCov, "oc-opp-au-contraire-boundary", [/n'est pas.*au contraire/i, /préfère.*au contraire/i], [/au contraire/i]);
+  checkForms(ocCov, "oc-opp-tandis-time", [/tandis qu['’]il pleut/i, /tandis que le public/i], [/tandis qu['’]il pleut/i, /tandis que le public/i]);
+  checkForms(ocCov, "oc-meme-si-cond-rec", [/même s['’]il faudrait/i, /même si .* sera/i], [/même s['’]il faudrait/i]);
+  checkForms(ocCov, "oc-encore-que-cond-rec", [/encore qu['’]il faudrait/i, /encore que .* est/i], [/encore qu['’]il faudrait/i]);
+  checkForms(ocCov, "oc-malgre-que-register", [/Malgré qu['’]il soit/i, /malgré qu['’]il en ait/i], [/Malgré qu['’]il soit/i, /malgré qu['’]il en ait/i]);
+  checkForms(
+    ocCov,
+    "oc-adverbs-certes",
+    [/pourtant/i, /cependant/i, /néanmoins/i, /toutefois/i, /Certes.*pourtant/i],
+    [/pourtant/i, /cependant/i, /néanmoins/i, /toutefois/i, /Certes.*pourtant/i],
+  );
+  checkForms(ocCov, "oc-sans-que-neg-scope", [/sans qu['’]aucun/i], [/sans qu['’]aucun/i]);
 
   // 9. Frozen & LT-baseline cleared to 0 for both 9b points
   const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
@@ -4973,6 +5187,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   assert.ok(!pickDrills(oc, skipProg, oc.drills.length, 1, [], { includeDetail: true }).includes(successor));
 
   // 12. choice-guards positive (must reject same-slot interchangeables) and negative (must allow valid register/boundary cases)
+  // Covers all 17 9b guards (choice-guards.json:58-74) with >=1 reject + >=1 allow each, including R8 regression sentences.
   const mkChoice = (point: string, s: string, ans: string, distractors: string[]) => {
     const start = s.indexOf(ans);
     assert.ok(start >= 0, `missing ${ans} in ${s}`);
@@ -4989,31 +5204,148 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
       g: point === "connecteurs" ? "conn-concess-clause" : "oc-malgre-adverbs",
     });
   };
-  assert.throws(() =>
-    checkChoices([mkChoice("opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["cependant"])]),
-  );
-  assert.throws(() =>
-    checkChoices([mkChoice("connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Quoiqu'"])]),
-  );
-  assert.throws(() =>
-    checkChoices([mkChoice("opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["malgré qu'"])]),
-  );
-  assert.throws(() =>
-    checkChoices([mkChoice("connecteurs", "Il pleut ; donc, nous restons.", "donc", ["alors"])]),
-  );
-  assert.throws(() =>
-    checkChoices([mkChoice("connecteurs", "Nous restons, car il pleut.", "car", ["parce que"])]),
-  );
-  assert.doesNotThrow(() =>
-    checkChoices([
-      mkChoice(
+  const guardCases: readonly [
+    string,
+    [string, string, string, string[]],
+    [string, string, string, string[]],
+  ][] = [
+    [
+      "1. OC pourtant/cependant",
+      ["opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["cependant"]],
+      ["opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["parce que"]],
+    ],
+    [
+      "2. CONN pourtant/cependant",
+      ["connecteurs", "Il pleut ; néanmoins, nous sortons.", "néanmoins", ["toutefois"]],
+      ["connecteurs", "Il pleut ; néanmoins, nous sortons.", "néanmoins", ["donc"]],
+    ],
+    [
+      "3. OC bien que/quoique (incl. curly apostrophe R8)",
+      ["opposition-concession", "Bien qu’il pleuve, elle sort.", "Bien qu’", ["Quoiqu’"]],
+      ["opposition-concession", "Bien qu’il pleuve, elle sort.", "Bien qu’", ["Malgré"]],
+    ],
+    [
+      "4. CONN bien que/quoique",
+      ["connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Quoiqu'"]],
+      ["connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Parce qu'"]],
+    ],
+    [
+      "5. OC bien que vs malgré que",
+      ["opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["malgré qu'"]],
+      ["opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Même s'"]],
+    ],
+    [
+      "6. CONN bien que vs malgré que (curly apostrophe)",
+      ["connecteurs", "Quoiqu’il pleuve, nous sortons.", "Quoiqu’", ["malgré qu’"]],
+      ["connecteurs", "Quoiqu’il pleuve, nous sortons.", "Quoiqu’", ["Malgré"]],
+    ],
+    [
+      "7. OC alors que/tandis que",
+      ["opposition-concession", "Paul lit, alors qu’elle court.", "alors qu’", ["tandis qu’"]],
+      ["opposition-concession", "Paul lit, alors qu’elle court.", "alors qu’", ["pourtant"]],
+    ],
+    [
+      "8. CONN alors que/tandis que",
+      ["connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["tandis que"]],
+      ["connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["pourtant"]],
+    ],
+    [
+      "9. OC par contre/en revanche (R8 courant + formel regressions)",
+      ["opposition-concession", "Le courant est coupé ; par contre, la lampe reste allumée.", "par contre", ["en revanche"]],
+      [
+        "opposition-concession",
+        "Dans un rapport officiel, de façon soutenue : « Les ventes reculent ; en revanche, le trafic monte. »",
+        "en revanche",
+        ["par contre"],
+      ],
+    ],
+    [
+      "10. CONN par contre/en revanche (R8 formel regression)",
+      ["connecteurs", "Un accord formel manque ; par contre, le dialogue continue.", "par contre", ["en revanche"]],
+      [
+        "connecteurs",
+        "Dans un rapport officiel, en style soutenu : « Les ventes reculent ; en revanche, la boutique en ligne progresse. »",
+        "en revanche",
+        ["par contre"],
+      ],
+    ],
+    [
+      "11. OC quand même/tout de même",
+      ["opposition-concession", "Il pleut ; il sort quand même.", "quand même", ["tout de même"]],
+      [
+        "opposition-concession",
+        "Dans un courrier formel, on écrit : « Ce délai est court ; je livrerai tout de même vendredi. »",
+        "tout de même",
+        ["quand même"],
+      ],
+    ],
+    [
+      "12. CONN quand même/tout de même",
+      ["connecteurs", "Ce travail est long ; il continue tout de même.", "tout de même", ["quand même"]],
+      [
+        "connecteurs",
+        "Dans une lettre administrative soutenue : « Le délai est court ; nous répondrons tout de même. »",
+        "tout de même",
+        ["quand même"],
+      ],
+    ],
+    [
+      "13. OC malgré/en dépit de",
+      ["opposition-concession", "Malgré la pluie, nous sortons.", "Malgré", ["En dépit de"]],
+      [
+        "opposition-concession",
+        "Dans un rapport officiel, en style soutenu : « En dépit de la pluie, le chantier avance. »",
+        "En dépit de",
+        ["Malgré"],
+      ],
+    ],
+    [
+      "14. CONN malgré/en dépit de",
+      ["connecteurs", "En dépit de la fatigue, il termine son texte.", "En dépit de", ["Malgré"]],
+      [
+        "connecteurs",
+        "Dans une dissertation universitaire, de façon soutenue : « En dépit de ces limites, la thèse tient. »",
+        "En dépit de",
+        ["Malgré"],
+      ],
+    ],
+    [
+      "15. CONN donc/alors/du coup/par conséquent (R8 exclamation regression)",
+      ["connecteurs", "Il pleut ; donc, elle ouvre son parapluie !", "donc", ["alors"]],
+      [
         "connecteurs",
         "Dans un rapport officiel, de façon soutenue : « La nappe baisse ; par conséquent, on limite les prélèvements. »",
         "par conséquent",
         ["du coup"],
-      ),
-      mkChoice("connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["pourtant"]),
-      mkChoice("connecteurs", "C'est parce que la demande monte qu'on recrute.", "parce que", ["car"]),
+      ],
+    ],
+    [
+      "16. CONN car vs parce que",
+      ["connecteurs", "Nous restons, car il pleut.", "car", ["parce que"]],
+      ["connecteurs", "Nous restons, car il pleut.", "car", ["pourtant"]],
+    ],
+    [
+      "17. CONN parce que vs car",
+      ["connecteurs", "Nous restons parce qu’il pleut.", "parce qu’", ["car"]],
+      ["connecteurs", "C'est parce que la demande monte qu'on recrute.", "parce que", ["car"]],
+    ],
+  ];
+  for (const [label, rejectCase, allowCase] of guardCases) {
+    assert.throws(() => checkChoices([mkChoice(...rejectCase)]), `guard ${label} must reject`);
+    assert.doesNotThrow(() => checkChoices([mkChoice(...allowCase)]), `guard ${label} must allow`);
+  }
+  // Extra R8 checks: bare "formel" in OC and emphatic interrogative/imperative donc allowed in CONN
+  assert.throws(() =>
+    checkChoices([
+      mkChoice("opposition-concession", "Un accord formel manque ; par contre, le dialogue continue.", "par contre", [
+        "en revanche",
+      ]),
+    ]),
+  );
+  assert.doesNotThrow(() =>
+    checkChoices([
+      mkChoice("connecteurs", "Mais où es-tu donc passé depuis ce matin ?", "donc", ["alors"]),
+      mkChoice("connecteurs", "Entre donc te réchauffer, il gèle dehors !", "donc", ["alors"]),
     ]),
   );
 });

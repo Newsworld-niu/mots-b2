@@ -550,7 +550,7 @@
           "s": "— Pourquoi la mairie a-t-elle fermé la piscine municipale ? — Parce que le système de chauffage est en panne."
         },
         {
-          "s": "C'est parce que la demande a doublé que l'atelier recrute trois techniciens."
+          "s": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région."
         },
         {
           "s": "Le projet est retardé parce que le financement soit encore insuffisant."
@@ -583,10 +583,10 @@
       "claim": "car 置于结果后或另起一句解释上文（不引导前置原因从句）；comme 表原因须置句首（兼有时间、比较义）；puisque、étant donné que、vu que 引出已知或正式前提。",
       "cue": "不引导前置原因从句也不单独回答 pourquoi",
       "examples": [
-        "Le comité rejette l'offre, car le budget reste flou.",
-        "Puisque vous connaissez le dossier, présentez-le au jury.",
-        "Comme il pleuvait, nous sommes restés à la maison.",
-        "Étant donné que les pièces manquent, l'examen attendra."
+        "Le comité rejette l'offre. Car le budget est encore flou.",
+        "Puisque vous connaissez le dossier, parlez. / Vu que le temps est court, on abrège.",
+        "Comme il pleuvait, on reste. / Comme j'entrais, il est parti. / Il agit comme son père.",
+        "Étant donné que deux pièces sont absentes, l'examen attendra."
       ],
       "drills": [
         {
@@ -600,6 +600,18 @@
         },
         {
           "s": "Le vol a été dérouté vers Lyon, comme la piste de Genève était fermée."
+        },
+        {
+          "s": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région."
+        },
+        {
+          "s": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire."
+        },
+        {
+          "s": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document."
+        },
+        {
+          "s": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir."
         }
       ],
       "refs": [
@@ -635,18 +647,18 @@
       "cue": "先否定一个原因再引出真因用 non que",
       "examples": [
         "Elle refuse ce poste, non qu'il soit mal payé, mais pour la distance.",
-        "Il annule la séance sous prétexte qu'un document manque.",
+        "Il annule la séance sous prétexte qu'un papier fait défaut. / Il part sous prétexte d'aller voir un client.",
         "Comme le train tarde et que la batterie faiblit, il écrit vite."
       ],
       "drills": [
         {
-          "s": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements."
+          "s": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire."
         },
         {
-          "s": "Il a annulé la réunion sous prétexte qu'il manquait un document."
+          "s": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document."
         },
         {
-          "s": "Comme le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir."
+          "s": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir."
         }
       ],
       "refs": [
@@ -671,7 +683,7 @@
       "claim": "car 不能引导前置的原因从句（不能写成 *Car A, B），前置原因应改用 comme / puisque / étant donné que。",
       "cue": "car 不引导前置原因从句",
       "examples": [
-        "Comme il pleuvait, nous sommes restés à la maison."
+        "Comme il pleuvait, on reste. / Comme j'entrais, il est parti. / Il agit comme son père."
       ],
       "wrong": [
         "Car le train était en retard, j'ai manqué la réunion."
@@ -703,12 +715,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "conn-cause-noun",
-      "claim": "原因后接名词短语按评价选用 grâce à（明确有利）、à cause de（不利或中性）、en raison de / du fait de（客观中性正式），不与从属连词混接。",
+      "claim": "原因后接名词短语按评价选用 grâce à（明确有利）、à cause de（不利或中性）、en raison de（客观中性正式，同类 du fait de 见讲义与例句），不与从属连词混接。",
       "cue": "grâce à 用于带来明确有利成果的原因",
       "examples": [
         "Grâce à votre soutien, ce projet voit le jour.",
         "Le vol est annulé à cause de la tempête.",
-        "La circulation s'arrête en raison de travaux nocturnes."
+        "La circulation s'arrête en raison de travaux. / Le vol est retardé du fait du brouillard."
       ],
       "drills": [
         {
@@ -722,6 +734,9 @@
         },
         {
           "s": "La réunion a été reportée parce qu'il y avait une panne d'électricité."
+        },
+        {
+          "s": "Le vol a été annulé à cause de la tempête."
         }
       ],
       "refs": [
@@ -767,18 +782,16 @@
       "kind": "condition",
       "strength": "must",
       "rule": "conn-cause-noun",
-      "claim": "faute de 表「因缺少……」，直接接无冠词泛指名词或同主语不定式 / 复合不定式（元音前省音 faute d'）。",
-      "cue": "直接接无冠词名词短语",
+      "claim": "faute de 表「因缺少……」，接泛指名词常不加冠词（名词有限定时可带限定词），同主语也可直接接不定式或复合不定式（元音前省音 faute d'）。",
+      "cue": "接泛指名词常不加冠词，名词有限定时可带限定词",
       "examples": [
         "Le festival reste suspendu faute de financements suffisants.",
-        "Il abandonne la course faute d'avoir préparé l'épreuve tôt."
+        "Il abandonne la course faute d'avoir préparé l'épreuve tôt.",
+        "Les négociations échouent faute d'un accord entre les États membres."
       ],
       "drills": [
         {
-          "s": "Le festival a été reporté faute de financements suffisants."
-        },
-        {
-          "s": "Il a abandonné la course faute d'avoir préparé l'épreuve assez tôt."
+          "s": "Le projet a été suspendu faute de financements ; il a ensuite été abandonné faute d'avoir obtenu l'accord du conseil."
         }
       ],
       "refs": [
@@ -831,15 +844,24 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "conn-consequence",
-      "claim": "donc 通用，alors / du coup 偏口语，正式报告与议论文推荐用 par conséquent / en conséquence / de ce fait 替代口语 du coup。",
+      "claim": "donc 通用，alors / du coup 偏口语，正式报告与议论文推荐用 par conséquent 等正式连接词替代口语 du coup（同组 en conséquence / de ce fait 见讲义与例句）。",
       "cue": "正式报告与议论文推荐用 par conséquent",
       "examples": [
-        "Il était malade, donc il n'est pas venu.",
-        "Le train était en retard ; par conséquent, j'ai manqué la réunion."
+        "Il pleut, donc on reste. / Il ferme tôt, alors viens vite ! / Il neige, du coup je prends le bus.",
+        "Le train tarde ; par conséquent, je manque le vol. / En conséquence, la séance est reportée. / De ce fait, les délais s'allongent."
       ],
       "drills": [
         {
+          "s": "Il pleuvait très fort, donc nous sommes restés à la maison."
+        },
+        {
+          "s": "Les magasins ferment dans dix minutes, alors dépêche-toi !"
+        },
+        {
           "s": "Dans un rapport officiel, pour introduire une conséquence de façon soutenue, on écrit : « La nappe phréatique baisse ; par conséquent, les prélèvements sont limités. »"
+        },
+        {
+          "s": "Le budget a été voté tardivement. Par conséquent, le chantier commencera en octobre."
         },
         {
           "s": "Les ressources en eau diminuent chaque été ; par conséquent, la préfecture restreint l'arrosage des jardins."
@@ -879,7 +901,7 @@
       "claim": "c'est pourquoi 引出结果时直接接主语和动词、后面不加 que，区别于带 que 的 c'est pour cela que。",
       "cue": "c'est pourquoi 后面不加 que",
       "examples": [
-        "Le dossier était incomplet ; c'est pourquoi le service demande un complément."
+        "Le dossier manquait ; c'est pourquoi on attend. / Il gèle : c'est pour cela qu'on reste."
       ],
       "drills": [
         {
@@ -887,6 +909,9 @@
         },
         {
           "s": "Le dossier était incomplet ; c'est pourquoi la préfecture a demandé de nouvelles pièces."
+        },
+        {
+          "s": "Le magasin était fermé ; c'est pourquoi nous sommes rentrés."
         }
       ],
       "refs": [
@@ -927,11 +952,15 @@
       "claim": "si bien que 与表既成结果的 de sorte que 后接直陈式，区别于表目的接虚拟式的 de sorte que / afin que。",
       "cue": "引导结果从句用 si bien que、de sorte que + 直陈式",
       "examples": [
-        "Les travaux durent trois semaines, si bien que la route n'ouvre que lundi."
+        "Les travaux durent trois semaines, si bien que la route est fermée jusqu'à lundi.",
+        "Le chantier tarde, de sorte que la ligne est fermée. / Parle fort de sorte que chacun t'entende."
       ],
       "drills": [
         {
           "s": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier."
+        },
+        {
+          "s": "Le chantier a pris deux mois de retard, de sorte que la ligne est encore fermée en ce moment."
         }
       ],
       "refs": [
@@ -973,7 +1002,7 @@
       "claim": "程度结果从句修饰形容词或副词用 si / tellement … que，动词用 tellement / tant … que，名词用 tant de … que，不能误写 *très … que。",
       "cue": "不用 très … que",
       "examples": [
-        "L'article est si clair que chacun saisit l'enjeu."
+        "L'article est si clair que chacun comprend. / Il a tant plu que la rue est inondée. / Il y a tant de bruit qu'on sort."
       ],
       "wrong": [
         "L'exposition est très populaire qu'il faut réserver tôt."
@@ -984,6 +1013,9 @@
         },
         {
           "s": "Il pleuvait tellement que nous sommes restés à la maison."
+        },
+        {
+          "s": "Il a tant plu cette nuit que les routes sont inondées ; il y a tant de brouillard que les vols sont retardés."
         }
       ],
       "refs": [
@@ -1008,11 +1040,11 @@
       "claim": "正式书面中分句句首表「因此」的 aussi 常触发主谓倒装，后不加 que。",
       "cue": "置于分句句首表「因此」的 aussi、ainsi 常触发主谓倒装",
       "examples": [
-        "Les dossiers abondent ; aussi avons-nous ouvert une seconde session."
+        "Les dossiers abondent ; aussi avons-nous ouvert une session. / Les délais pressent ; ainsi faut-il décider vite."
       ],
       "drills": [
         {
-          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session."
+          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire."
         }
       ],
       "refs": [
@@ -1057,11 +1089,11 @@
       "claim": "正式书面中句首表结果推导的 ainsi 可触发主谓倒装（也可用普通语序加逗号），读到能认。",
       "cue": "aussi、ainsi 常触发主谓倒装",
       "examples": [
-        "Les dossiers abondent ; aussi avons-nous ouvert une seconde session."
+        "Les dossiers abondent ; aussi avons-nous ouvert une session. / Les délais pressent ; ainsi faut-il décider vite."
       ],
       "drills": [
         {
-          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session."
+          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire."
         }
       ],
       "refs": [
@@ -1170,18 +1202,16 @@
       "kind": "condition",
       "strength": "must",
       "rule": "conn-but-subject",
-      "claim": "避险目的同主语用 de peur de / de crainte de + 不定式，异主语用 de peur que / de crainte que + (ne) + 虚拟式。",
+      "claim": "避险目的同主语用 de peur de + 不定式，异主语用 de peur que + (ne) + 虚拟式（书面同义形式 de crainte de / que 见讲义与例句）。",
       "cue": "避险用 de peur de / de crainte de + 不定式",
       "examples": [
         "Il prend des notes de peur d'oublier un détail.",
-        "Elle ferme les dossiers de peur qu'un visiteur ne les voie."
+        "Elle ferme les dossiers de peur qu'un visiteur ne les voie.",
+        "Elle vérifie ses clés de crainte d'être bloquée. / Il baisse la voix de crainte qu'on ne l'entende."
       ],
       "drills": [
         {
-          "s": "Elle vérifie deux fois son passeport de peur d'oublier un document à l'aéroport."
-        },
-        {
-          "s": "Elle range les dossiers sous clé de peur qu'un visiteur ne les voie."
+          "s": "Elle vérifie deux fois son passeport de peur d'oublier un document, puis elle range les dossiers sous clé de peur qu'un visiteur ne les voie."
         }
       ],
       "refs": [
@@ -1205,7 +1235,7 @@
       "cue": "从句用虚拟式且表让步选 bien que",
       "examples": [
         "Bien qu'il soit riche, il mène une vie sobre.",
-        "Même s'elle connaît ce quartier, elle consulte le plan.",
+        "Même si elle connaît ce quartier, elle consulte le plan.",
         "Quoique ce plan soit ambitieux, il reste réaliste."
       ],
       "drills": [
@@ -1411,7 +1441,8 @@
       "claim": "口语和部分作品中可见 malgré que + 虚拟式，书面保留固定表达 malgré qu'il en ait，读到能认；正式书面与考试接从句推荐改用 bien que。",
       "cue": "口语和部分作品中可见 malgré que",
       "examples": [
-        "Malgré le froid, il sort courir chaque matin."
+        "Malgré qu'elle soit très occupée, elle répond toujours.",
+        "Il accepte cette décision, malgré qu'il en ait."
       ],
       "drills": [
         {
@@ -1607,12 +1638,21 @@
       "claim": "须区分推进推理的 or、直接转折的 mais、引出结论的 donc 与表并列选择的 ou，不可把推理词 or 误写成 ou。",
       "cue": "把推理推进词 or 误拼成表选择的 ou",
       "examples": [
-        "Vous pouvez choisir le train ou l'avion pour aller à Marseille."
+        "Tout contrat exige deux signatures. Or, ce papier n'en porte qu'une.",
+        "Le délai est de quinze jours. Or, cet achat date d'un mois ; le retour est donc refusé.",
+        "Vous pouvez choisir le train ou l'avion pour aller à Marseille.",
+        "Le chantier n'est pas annulé, mais simplement reporté."
       ],
       "wrong": [
         "L'accord promettait un envoi rapide ; ou, les colis arrivent tard."
       ],
       "drills": [
+        {
+          "s": "Le règlement autorise un remboursement sous quinze jours. Or, vous avez acheté cet article il y a un mois ; nous ne pouvons donc pas le reprendre."
+        },
+        {
+          "s": "Le chantier n'est pas annulé, mais simplement reporté à l'automne."
+        },
         {
           "s": "Vous pouvez choisir le train ou l'avion pour rejoindre Marseille."
         },
@@ -1725,6 +1765,9 @@
       "drills": [
         {
           "s": "La séance a été ajournée : en effet, le quorum n'était pas atteint."
+        },
+        {
+          "s": "Pour éviter une redondance dans un compte rendu, on préfère écrire : « Le projet est suspendu : en effet, les crédits manquent encore. »"
         }
       ],
       "refs": [
@@ -1830,11 +1873,14 @@
       "cue": "区分 enfin（列举最后一项或「终于」）与 finalement",
       "examples": [
         "Après trois heures de débat, les élus ont finalement adopté le texte.",
-        "Enfin, nous évaluerons les résultats au bout d'un an."
+        "Ce plan a trois étapes : d'abord l'audit, puis la formation, enfin le bilan."
       ],
       "drills": [
         {
           "s": "Après trois heures de négociations et deux suspensions de séance, les syndicats ont finalement accepté le compromis."
+        },
+        {
+          "s": "Ce rapport comporte trois volets : premièrement, le bilan annuel ; deuxièmement, les risques financiers ; enfin, les priorités pour l'an prochain."
         }
       ],
       "refs": [
@@ -1858,7 +1904,8 @@
       "claim": "puis 与 ensuite 语义重复，不可叠写成 *puis ensuite，保留其一即可。",
       "cue": "puis 与 ensuite 语义重复",
       "examples": [
-        "Tout d'abord, il convient d'examiner les causes de cette crise."
+        "Ce plan a trois étapes : d'abord l'audit, puis la formation, enfin le bilan.",
+        "Nous présenterons d'abord les chiffres clés, ensuite nous détaillerons les solutions."
       ],
       "wrong": [
         "Nous lirons d'abord le rapport, puis ensuite nous voterons."
@@ -1890,12 +1937,16 @@
       "cue": "在同一论证方向上累加新论据用 de plus",
       "examples": [
         "Le train de nuit pollue peu. En outre, il arrive en centre-ville dès le matin.",
+        "Cette réforme réduit les délais. De plus, elle simplifie les démarches en ligne.",
         "Par ailleurs, l'étude examine la situation des communes rurales.",
         "Je ne peux pas venir jeudi. D'ailleurs, je suis en mission à Lyon."
       ],
       "drills": [
         {
           "s": "Le train de nuit limite les émissions de carbone. En outre, il permet aux voyageurs d'arriver en centre-ville dès le matin."
+        },
+        {
+          "s": "Cette mesure diminue les coûts de transport. De plus, elle réduit les émissions locales."
         },
         {
           "s": "L'étude souligne les progrès réalisés dans les grandes villes. Par ailleurs, elle examine la situation très différente des communes rurales."
@@ -1965,7 +2016,8 @@
       "cue": "用更直白的话重述或界定前文概念",
       "examples": [
         "Le contrat prévoit une révision annuelle. Autrement dit, le loyer suit l'indice officiel.",
-        "Cette aide vise les foyers modestes, c'est-à-dire sous le seuil fixé."
+        "Cette aide vise les foyers modestes, c'est-à-dire sous le seuil fixé.",
+        "Les règles changent dès juin. En d'autres termes, chaque dossier devra être numérisé."
       ],
       "drills": [
         {
@@ -1973,6 +2025,9 @@
         },
         {
           "s": "La mesure concerne les ménages modestes, c'est-à-dire ceux dont le revenu reste inférieur au seuil fixé."
+        },
+        {
+          "s": "Le décret impose une mise aux normes avant septembre. En d'autres termes, les anciens appareils ne pourront plus être vendus après l'été."
         }
       ],
       "refs": [
@@ -2030,14 +2085,19 @@
       "kind": "register",
       "strength": "preferred",
       "rule": "conn-discourse-reformulate",
-      "claim": "正式议论文与报告收束全文推荐用 En conclusion / Pour conclure / En somme，Bref 偏简短口语收束。",
+      "claim": "正式议论文与报告收束全文推荐用 En conclusion / En somme（亦见 Pour conclure，见讲义与例句），Bref 偏简短口语收束。",
       "cue": "正式议论文与报告推荐用 En conclusion",
       "examples": [
-        "En conclusion, une réforme progressive semble préférable."
+        "En conclusion, une réforme progressive semble préférable.",
+        "Pour conclure, ce dispositif répond aux enjeux. / En somme, le bilan reste positif.",
+        "Nous avons manqué le train et perdu nos bagages ; bref, la journée a été pénible."
       ],
       "drills": [
         {
           "s": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « En conclusion, une action coordonnée reste indispensable pour relever ce défi. »"
+        },
+        {
+          "s": "Dans la synthèse finale d'un rapport, on préfère écrire : « En somme, l'expérimentation a atteint ses principaux objectifs. »"
         }
       ],
       "refs": [
@@ -2060,7 +2120,7 @@
       "claim": "在正式议论文阅读中按后接成分辨认高阶让步句型：il n'en demeure / reste pas moins que 接直陈从句、avoir beau 接不定式、quel que soit 接名词、分写 quoi que 接虚拟从句，读到能认。",
       "cue": "按后接成分快速辨认即可",
       "examples": [
-        "Cette mesure comporte des limites ; il n'en demeure pas moins qu'elle marque un progrès.",
+        "Cette mesure a des limites ; il n'en demeure pas moins qu'elle fait progresser le droit.",
         "La discussion était tendue ; il n'en reste pas moins que l'accord répond aux besoins.",
         "Cette firme a beau lancer des offres, ses ventes stagnent.",
         "Quelle que soit l'issue du vote, le dialogue continue.",
@@ -2068,7 +2128,7 @@
       ],
       "drills": [
         {
-          "s": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il constitue une avancée majeure."
+          "s": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il permet une avancée majeure."
         },
         {
           "s": "La négociation a été difficile ; il n'en reste pas moins que l'accord répond aux demandes essentielles."
@@ -2201,7 +2261,7 @@
         "astra": "将原 detail 层的 conn-donc-position、conn-en-effet-en-fait 升至 advanced，确保默认练习能练到高频议论文考点。",
         "opus": "conn-concess-idioms 仅作按接续辨认的 recognize 规则，保留在 detail 层并配 5 道辨认题。"
       },
-      "ruling": "CONN 扩至 14 条规则（核心 5、进阶 8、细节 1），原 4 条零题规则各达 ≥5 题，篇章三组合计 19 道新题。",
+      "ruling": "CONN 扩至 14 条规则（核心 5、进阶 8、细节 1），原 4 条零题规则各达 ≥5 题，篇章三组合计 23 道新题。",
       "reason": "根治原 4 条零题规则与高频核心篇章词埋在 detail 层的缺口。",
       "items": [
         "conn-donc-word-order",

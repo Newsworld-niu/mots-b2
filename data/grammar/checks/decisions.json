@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "source": "atlas",
+    "id": "connecteurs:ctwbfz",
+    "kind": "c",
+    "rule": "purpose",
+    "version": 1,
+    "direction": "distractor",
+    "form": "soit",
+    "fingerprint": "b4aa152762cd3947aabdaa48dbe112a75d14af7c1e367042d682e67769a7b6ef",
+    "conclusion": "invalid-candidate",
+    "reason": "前句工程延误两个月与句末时间锚 en ce moment 共同表明线路关闭是既成客观结果而非主观意图，de sorte que 在此表结果须接直陈式 est，虚拟式 soit 语义不成立。",
+    "reference": "book:Le Bon Usage#Les propositions circonstancielles de conséquence et de but (de sorte que)"
+  }
+]

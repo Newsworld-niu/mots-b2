@@ -8922,24 +8922,24 @@
               "parce que 进入 c'est … que 强调框架"
             ],
             [
-              "Le comité rejette l'offre, {k:car} le budget {v:reste} flou.",
-              "委员会否决这项报价，因为预算仍不明确。",
-              "car 置于结果之后交代原因，接直陈式"
+              "Le comité rejette l'offre. {k:Car} le budget {v:est} encore flou.",
+              "委员会否决这项报价。因为预算依然不明确。",
+              "car 可置于结果之后或另起一句解释上文，接直陈式 est"
             ],
             [
-              "{k:Puisque} vous connaissez le dossier, présentez-le au jury.",
-              "既然您熟悉这份材料，就向评审团介绍一下吧。",
-              "puisque 引出对方已知前提"
+              "{k:Puisque} vous {v:connaissez} le dossier, parlez. / {k:Vu que} le temps {v:est} court, on abrège.",
+              "既然您熟悉这份材料，就介绍一下吧。/ 鉴于时间紧迫，我们精简流程。",
+              "puisque 与 vu que 引出已知或正式前提，接直陈式"
             ],
             [
-              "{k:Comme} il pleuvait, nous sommes restés à la maison.",
-              "因为当时下雨，我们留在家里了。",
-              "comme 表原因须放句首"
+              "{k:Comme} il pleuvait, on reste. / {k:Comme} j'entrais, il est parti. / Il agit {k:comme} son père.",
+              "因为当时下雨，我们留下。/ 正当我进门时，他离开了。/ 他行事像他父亲一样。",
+              "comme 表原因须放句首，亦兼表时间与比较"
             ],
             [
-              "{k:Étant donné que} les pièces manquent, l'examen attendra.",
-              "鉴于材料缺失，审核将延后。",
-              "正式书面原因连词 étant donné que + 直陈式"
+              "{k:Étant donné que} deux pièces {v:sont} absentes, l'examen attendra.",
+              "鉴于缺少两份材料，审核将延后。",
+              "正式书面原因连词 étant donné que + 直陈式 sont"
             ],
             [
               "Elle refuse ce poste, {k:non qu'}il {v:soit} mal payé, mais pour la distance.",
@@ -8947,9 +8947,9 @@
               "non que + 虚拟式 soit 否定次因"
             ],
             [
-              "Il annule la séance {k:sous prétexte qu'}un document {v:manque}.",
-              "他借口少一份文件取消会议。",
-              "sous prétexte que + 直陈式表存疑借口"
+              "Il annule la séance {k:sous prétexte qu'}un papier {v:fait} défaut. / Il part {k:sous prétexte d'}aller voir un client.",
+              "他借口少一份文件取消会议。/ 他借口去见客户而离开。",
+              "sous prétexte que + 直陈式 fait 表存疑借口；同主语用 sous prétexte de + 不定式"
             ],
             [
               "{k:Comme} le train tarde {k:et que} la batterie faiblit, il écrit vite.",
@@ -8963,10 +8963,10 @@
           "tier": "core",
           "group": "连接词句法框架与四大逻辑",
           "h": "原因介词的色彩与接续：grâce à、à cause de、en raison de、faute de",
-          "text": "原因后接名词短语须改用原因介词（与原因从句连词不混接；色彩与名词化转换细讲见「原因和结果」与「名词化：把动词和形容词变成名词」）：{p:grâce à} 用于带来明确有利成果的原因（反讽语境除外）；{p:à cause de} 用于不利或中性原因；客观正式的公告与报道常用 {p:en raison de} 或 {p:du fait de}；表示「因缺少……」用 {p:faute de}，直接接无冠词名词短语（不加冠词），同主语也可直接接不定式或复合不定式。注意 à / de 与定冠词的缩合（grâce au / aux，à cause du / des）。",
+          "text": "原因后接名词短语须改用原因介词（与原因从句连词不混接；色彩与名词化转换细讲见「原因和结果」与「名词化：把动词和形容词变成名词」）：{p:grâce à} 用于带来明确有利成果的原因（反讽语境除外）；{p:à cause de} 用于不利或中性原因；客观正式的公告与报道常用 {p:en raison de} 或 {p:du fait de}；表示「因缺少……」用 {p:faute de}，接泛指名词常不加冠词，名词有限定时可带限定词（如 faute d'un accord entre les États），同主语也可直接接不定式或复合不定式。注意 à / de 与定冠词的缩合（grâce au / aux，à cause du / des）。",
           "formula": [
             "{p:grâce à}（有利）/ {p:à cause de}（不利或中性）/ {p:en raison de}（正式中性）+ 名词",
-            "{p:faute de} + 无冠词名词 / 不定式（不与从属连词混接）"
+            "{p:faute de} + 名词（泛指常无冠词，有限定可带限定词）/ 不定式"
           ],
           "ex": [
             [
@@ -8980,19 +8980,24 @@
               "不利或中性原因 + 名词 → à cause de"
             ],
             [
-              "La circulation s'arrête {p:en raison de} travaux nocturnes.",
-              "由于夜间施工，交通中断。",
-              "客观正式公告 → en raison de"
+              "La circulation s'arrête {p:en raison de} travaux. / Le vol est retardé {p:du fait du} brouillard.",
+              "由于施工，交通中断。/ 由于大雾，航班延误。",
+              "客观正式公告常用 en raison de 或 du fait de"
             ],
             [
               "Le festival reste suspendu {p:faute de} financements suffisants.",
               "由于缺乏足够资金，艺术节暂缓举办。",
-              "faute de 直接接无冠词名词 financements"
+              "faute de 接泛指名词 financements 时常不加冠词"
             ],
             [
               "Il abandonne la course {p:faute d'}avoir préparé l'épreuve tôt.",
               "因为没能尽早备赛，他退出比赛。",
               "faute de + 复合不定式（元音前省音 faute d'）"
+            ],
+            [
+              "Les négociations échouent {p:faute d'}un accord entre les États membres.",
+              "由于各成员国之间未能达成协议，谈判破裂。",
+              "名词有限定时，faute de 后可带限定词"
             ]
           ]
         },
@@ -9008,39 +9013,44 @@
           ],
           "ex": [
             [
-              "Il était malade, {k:donc} il n'est pas venu.",
-              "他病了，所以没来。",
-              "通用句间结果连词 donc"
+              "Il pleut, {k:donc} on reste. / Il ferme tôt, {k:alors} viens vite ! / Il neige, {k:du coup} je prends le bus.",
+              "外面在下雨，所以我们留下。/ 那家店关门早，所以快来！/ 正在下雪，所以我坐公交。",
+              "donc 通用，alors / du coup 偏口语"
             ],
             [
-              "Le train était en retard ; {k:par conséquent}, j'ai manqué la réunion.",
-              "火车晚点了；因此我错过了会议。",
-              "正式书面推荐用 par conséquent"
+              "Le train tarde ; {k:par conséquent}, je manque le vol. / {k:En conséquence}, la séance est reportée. / {k:De ce fait}, les délais s'allongent.",
+              "火车晚点；因此我错过航班。/ 因此，会议延期。/ 由此，时限被拉长。",
+              "正式书面推荐用 par conséquent、en conséquence 或 de ce fait"
             ],
             [
-              "Le dossier était incomplet ; {k:c'est pourquoi} le service demande un complément.",
-              "材料当时不完整；因此相关部门要求补充材料。",
-              "c'est pourquoi 后不加 que"
+              "Le dossier manquait ; {k:c'est pourquoi} on attend. / Il gèle : {k:c'est pour cela qu'}on reste.",
+              "材料缺失；因此大家等待。/ 外面结冰：正因如此我们留下。",
+              "c'est pourquoi 后不加 que；同义 c'est pour cela que 带 que"
             ],
             [
-              "Les travaux durent trois semaines, {k:si bien que} la route n'ouvre que lundi.",
-              "施工持续三周，结果这条路直到周一才重新开放。",
-              "si bien que + 直陈式引出自然结果"
+              "Les travaux durent trois semaines, {k:si bien que} la route {v:est} fermée jusqu'à lundi.",
+              "施工持续三周，结果这条路直到周一才恢复通行。",
+              "si bien que + 直陈式 est 引出自然结果"
             ],
             [
-              "L'article est {k:si} clair {k:que} chacun saisit l'enjeu.",
-              "这篇文章如此清晰，以至于每个人都抓住核心。",
-              "si + 形容词 + que（不用 très … que）"
+              "L'article est {k:si} clair {k:que} chacun comprend. / Il a {k:tant} plu {k:que} la rue est inondée. / Il y a {k:tant de} bruit {k:qu'}on sort.",
+              "文章清晰得人人都能懂。/ 雨下得太大，街道都被淹了。/ 噪音太大，大家走出去。",
+              "形容词用 si … que，动词用 tant … que，名词用 tant de … que（不用 *très … que）"
             ],
             [
-              "Les dossiers abondent ; {k:aussi avons-nous} ouvert une seconde session.",
-              "申请材料很多；因此我们加开了一场。",
-              "句首表「因此」的 aussi 触发正式书面倒装"
+              "Les dossiers abondent ; {k:aussi avons-nous} ouvert une session. / Les délais pressent ; {k:ainsi faut-il} décider vite.",
+              "申请材料很多；因此我们加开了一场。/ 期限紧迫；因此必须迅速决定。",
+              "句首表「因此」的 aussi 与 ainsi 正式书面可触发主谓倒装"
             ],
             [
               "Le pont subit une crue, {k:d'où} la fermeture immédiate de la route.",
               "桥梁遭遇洪水，由此导致道路立即封闭。",
               "d'où 直接接名词短语表结果"
+            ],
+            [
+              "Le chantier tarde, {k:de sorte que} la ligne {v:est} fermée. / Parle fort {k:de sorte que} chacun t'{v:entende}.",
+              "工期延误，以致线路关闭。/ 说大声点，好让每个人都听见你。",
+              "de sorte que 表既成结果接直陈式 est，表目的接虚拟式 entende"
             ]
           ]
         },
@@ -9074,6 +9084,11 @@
               "Elle ferme les dossiers {k:de peur qu'}un visiteur ne les {v:voie}.",
               "她锁好档案，生怕有访客看见。",
               "异主语避险 → de peur que + (ne) + 虚拟式 voie"
+            ],
+            [
+              "Elle vérifie ses clés {k:de crainte d'}être bloquée. / Il baisse la voix {k:de crainte qu'}on ne l'{v:entende}.",
+              "她检查钥匙，生怕被锁在外面。/ 他压低声音，生怕被人听见。",
+              "较书面避险表达：同主语 de crainte de + 不定式，异主语 de crainte que + (ne) + 虚拟式"
             ]
           ]
         },
@@ -9094,7 +9109,7 @@
               "从句为虚拟式 soit → bien que"
             ],
             [
-              "{k:Même s'}elle {v:connaît} ce quartier, elle consulte le plan.",
+              "{k:Même si} elle {v:connaît} ce quartier, elle consulte le plan.",
               "即使她熟悉这个街区，依然查看地图。",
               "从句为直陈式 connaît → même si"
             ],
@@ -9140,6 +9155,16 @@
               "Les ventes reculent en magasin ; {k:en revanche}, la boutique en ligne progresse.",
               "门店销量回落；相反，网店业务在增长。",
               "正式书面对比推荐用 en revanche"
+            ],
+            [
+              "{k:Malgré qu'}elle {v:soit} très occupée, elle répond toujours.",
+              "（口语偶见）尽管她非常忙碌，还是总能回复。",
+              "口语可见 malgré que + 虚拟式 soit（读到能认；正式书面推荐改用 bien que）"
+            ],
+            [
+              "Il accepte cette décision, {k:malgré qu'il en ait}.",
+              "不管他愿不愿意，他都接受这项决定。",
+              "书面保留固定表达 malgré qu'il en ait（读到能认）"
             ]
           ]
         },
@@ -9211,6 +9236,11 @@
               "Vous pouvez choisir le train {k:ou} l'avion pour aller à Marseille.",
               "您可以选择乘火车或坐飞机前往马赛。",
               "并列选择用 ou，区别于推理词 or"
+            ],
+            [
+              "Le chantier n'est pas annulé, {k:mais} simplement reporté.",
+              "工程并未取消，而只是推迟。",
+              "mais 表直接转折更正，可连接词组；区别于引独立小前提分句的 or"
             ]
           ]
         },
@@ -9219,7 +9249,7 @@
           "tier": "advanced",
           "group": "让步接续与逻辑细辨",
           "h": "en effet、en fait、de fait、au fait 辨析与防冗余",
-          "text": "四个外形相近的短语功能截然不同：{k:en effet} 用来证实并解释前句判断（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）用来纠正前文误解或预期、揭示实情（「其实、实际上」），前后常带反差；{k:de fait} 表示「事实上、结果确实如此」，承接前文说明客观落实现象；{k:au fait} 表示「对了、顺便一提」，用于切换话题或突然想起某事，切勿与 en fait 混淆。另外，{k:en effet} 本身已含解释因果的作用，推荐单独使用（避免写成 car … en effet 或 parce que … en effet 造成语义冗余，单留其一更自然）。",
+          "text": "四个外形相近的短语功能截然不同：{k:en effet} 用来证实并解释前句判断（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）常用来纠正前文误解或预期、揭示实情（「其实、实际上」），有时也可进一步点明实情，但直接证实前句因果依据时首选 en effet；{k:de fait} 表示「事实上、结果确实如此」，承接前文说明客观落实现象；{k:au fait} 表示「对了、顺便一提」，用于切换话题或突然想起某事，切勿与 en fait 混淆。另外，{k:en effet} 本身已含解释因果的作用，推荐单独使用（避免写成 car … en effet 或 parce que … en effet 造成语义冗余，单留其一更自然）。",
           "formula": [
             "{k:en effet}（证实解释，同向）≠ {k:en fait}（纠正误解，反差）",
             "{k:de fait}（客观落地结果）≠ {k:au fait}（对了，切换话题）"
@@ -9284,9 +9314,14 @@
               "finalement 强调权衡波折后的最终结果"
             ],
             [
-              "{k:Enfin}, nous évaluerons les résultats au bout d'un an.",
-              "最后，我们将在一年后评估成效。",
-              "enfin 引出列举的最后一项"
+              "Ce plan a trois étapes : d'abord l'audit, {k:puis} la formation, {k:enfin} le bilan.",
+              "这项计划分三步：首先审计，然后培训，最后总结。",
+              "enfin 引出列举末项，并示范单用 puis"
+            ],
+            [
+              "Nous présenterons d'abord les chiffres clés, {k:ensuite} nous détaillerons les solutions.",
+              "我们先展示核心数据，然后详述方案。",
+              "puis 与 ensuite 单留其一，避免叠写成 *puis ensuite"
             ]
           ]
         },
@@ -9330,6 +9365,11 @@
               "Les habitudes changent vite. {k:Ainsi}, les livres audio attirent les jeunes actifs.",
               "阅读习惯变化很快。例如，有声书吸引着年轻上班族。",
               "句首 Ainsi, 作篇章举例"
+            ],
+            [
+              "Cette réforme réduit les délais. {k:De plus}, elle simplifie les démarches en ligne.",
+              "这项改革缩短时限。此外，它简化在线手续。",
+              "de plus 同向累加一条新论据"
             ]
           ]
         },
@@ -9363,6 +9403,21 @@
               "{k:En conclusion}, une réforme progressive semble préférable.",
               "综上所述，循序渐进的改革似乎更为可取。",
               "正式议论文收束全文推荐用 En conclusion"
+            ],
+            [
+              "Les règles changent dès juin. {k:En d'autres termes}, chaque dossier devra être numérisé.",
+              "六月起规则调整。换句话说，每份材料都须数字化。",
+              "en d'autres termes 换一种说法解释前句"
+            ],
+            [
+              "{k:Pour conclure}, ce dispositif répond aux enjeux. / {k:En somme}, le bilan reste positif.",
+              "最后总结，该机制回应核心挑战。/ 总而言之，总体评价依然积极。",
+              "正式议论文收束全文推荐用 Pour conclure / En somme / En conclusion"
+            ],
+            [
+              "Nous avons manqué le train et perdu nos bagages ; {k:bref}, la journée a été pénible.",
+              "我们误了火车又丢了行李；总之，这一天糟透了。",
+              "bref 偏简短口语收束"
             ]
           ]
         },
@@ -9378,9 +9433,9 @@
           ],
           "ex": [
             [
-              "Cette mesure comporte des limites ; {k:il n'en demeure pas moins qu'}elle {v:marque} un progrès.",
-              "这项措施存在局限；尽管如此，它仍标志着一项进步。",
-              "il n'en demeure pas moins que + 直陈式从句"
+              "Cette mesure a des limites ; {k:il n'en demeure pas moins qu'}elle {v:fait} progresser le droit.",
+              "这项措施存在局限；尽管如此，它仍推动法律进步。",
+              "il n'en demeure pas moins que + 直陈式 fait"
             ],
             [
               "La discussion était tendue ; {k:il n'en reste pas moins que} l'accord {v:répond} aux besoins.",
@@ -9474,13 +9529,13 @@
               "{k:de fait}",
               "客观落地结果（「事实上」）",
               "承接前文实效",
-              "La loi l'autorise. {k:De fait}, moitié y recourt."
+              "Le télétravail est légal. {k:De fait}, la moitié des salariés y recourt."
             ],
             [
               "{k:au fait}",
               "突然切换话题（「对了」）",
               "开启新话题",
-              "L'ordre est prêt. {k:Au fait}, où est la clé ?"
+              "L'ordre du jour est prêt. {k:Au fait}, où est la clé ?"
             ]
           ]
         },
@@ -9621,7 +9676,7 @@
           "tag": "conn-but-subject"
         },
         {
-          "a": "Le dossier est complet ; or, la signature manque encore.",
+          "a": "Toutes les pièces semblent prêtes ; or, la signature manque encore.",
           "b": "Le dossier est complet ; donc, le service peut le valider.",
           "d": "or 引入与前文对照的论证新事实（小前提）；donc 直接引出推论结论",
           "tag": "conn-or-reasoning"
@@ -10032,27 +10087,23 @@
           "g": "conn-syntax-framework"
         },
         {
-          "match": "C'est parce que la demande a doublé que l'atelier recrute trois techniciens.",
+          "match": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région.",
           "g": "conn-cause-clause"
         },
         {
-          "match": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements.",
+          "match": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire.",
           "g": "conn-cause-clause"
         },
         {
-          "match": "Il a annulé la réunion sous prétexte qu'il manquait un document.",
+          "match": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document.",
           "g": "conn-cause-clause"
         },
         {
-          "match": "Comme le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir.",
+          "match": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir.",
           "g": "conn-cause-clause"
         },
         {
-          "match": "Le festival a été reporté faute de financements suffisants.",
-          "g": "conn-cause-noun"
-        },
-        {
-          "match": "Il a abandonné la course faute d'avoir préparé l'épreuve assez tôt.",
+          "match": "Le projet a été suspendu faute de financements ; il a ensuite été abandonné faute d'avoir obtenu l'accord du conseil.",
           "g": "conn-cause-noun"
         },
         {
@@ -10064,7 +10115,15 @@
           "g": "conn-consequence"
         },
         {
-          "match": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session.",
+          "match": "Le chantier a pris deux mois de retard, de sorte que la ligne est encore fermée en ce moment.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Il a tant plu cette nuit que les routes sont inondées ; il y a tant de brouillard que les vols sont retardés.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire.",
           "g": "conn-consequence"
         },
         {
@@ -10072,11 +10131,7 @@
           "g": "conn-consequence"
         },
         {
-          "match": "Elle vérifie deux fois son passeport de peur d'oublier un document à l'aéroport.",
-          "g": "conn-but-subject"
-        },
-        {
-          "match": "Elle range les dossiers sous clé de peur qu'un visiteur ne les voie.",
+          "match": "Elle vérifie deux fois son passeport de peur d'oublier un document, puis elle range les dossiers sous clé de peur qu'un visiteur ne les voie.",
           "g": "conn-but-subject"
         },
         {
@@ -10136,6 +10191,10 @@
           "g": "conn-or-reasoning"
         },
         {
+          "match": "Le chantier n'est pas annulé, mais simplement reporté à l'automne.",
+          "g": "conn-or-reasoning"
+        },
+        {
           "match": "Le candidat affirme maîtriser cet outil ; or, il n'a pas su répondre à la première question technique.",
           "g": "conn-or-reasoning"
         },
@@ -10180,6 +10239,10 @@
           "g": "conn-en-effet-en-fait"
         },
         {
+          "match": "Pour éviter une redondance dans un compte rendu, on préfère écrire : « Le projet est suspendu : en effet, les crédits manquent encore. »",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
           "match": "Tout d'abord, il convient de rappeler le contexte historique de cette loi. Ensuite, nous en analyserons les effets.",
           "g": "conn-discourse-markers"
         },
@@ -10196,6 +10259,10 @@
           "g": "conn-discourse-markers"
         },
         {
+          "match": "Ce rapport comporte trois volets : premièrement, le bilan annuel ; deuxièmement, les risques financiers ; enfin, les priorités pour l'an prochain.",
+          "g": "conn-discourse-markers"
+        },
+        {
           "match": "Le rapport distingue deux priorités : d'une part, la formation des équipes ; d'autre part, le renouvellement du matériel.",
           "g": "conn-discourse-markers"
         },
@@ -10209,6 +10276,10 @@
         },
         {
           "match": "Le train de nuit limite les émissions de carbone. En outre, il permet aux voyageurs d'arriver en centre-ville dès le matin.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "Cette mesure diminue les coûts de transport. De plus, elle réduit les émissions locales.",
           "g": "conn-discourse-addition"
         },
         {
@@ -10236,11 +10307,19 @@
           "g": "conn-discourse-reformulate"
         },
         {
+          "match": "Le décret impose une mise aux normes avant septembre. En d'autres termes, les anciens appareils ne pourront plus être vendus après l'été.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
           "match": "Les transports ferroviaires progressent vite ; quant aux lignes de bus rurales, elles attendent encore des financements.",
           "g": "conn-discourse-reformulate"
         },
         {
           "match": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « En conclusion, une action coordonnée reste indispensable pour relever ce défi. »",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Dans la synthèse finale d'un rapport, on préfère écrire : « En somme, l'expérimentation a atteint ses principaux objectifs. »",
           "g": "conn-discourse-reformulate"
         },
         {
@@ -10256,7 +10335,7 @@
           "g": "conn-discourse-reformulate"
         },
         {
-          "match": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il constitue une avancée majeure.",
+          "match": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il permet une avancée majeure.",
           "g": "conn-concess-idioms"
         },
         {

@@ -2,14 +2,12 @@
   "drills": {
     "opposition-concession": [
       {
-        "s": "[Plutôt que d']attendre le prochain bus sous la pluie, nous rentrons à pied.",
-        "z": "与其冒雨等下一班公交车，不如我们步行回去。",
-        "x": [
-          ["Au lieu", "au lieu 后接不定式 attendre 时缺少介词 de（须写 au lieu d'）"],
-          ["Bien que", "bien que 是从属连词，后须接虚拟式从句，不能直接接不定式 attendre"],
-          ["Pourtant", "pourtant 是独立句转折副词，不能置于不定式 attendre 前引导状语"]
-        ],
-        "y": "表示「宁愿做 B 也不做 A」，后接不定式 attendre（元音开头省音）→ Plutôt que d'",
+        "k": "t",
+        "s": "[Plutôt que] perdre deux heures dans les bouchons, nous prenons le train au lieu de la voiture.",
+        "a": ["Plutôt que de"],
+        "h": "表示「宁愿 B 也不 A」（接不定式 perdre，de 可写可省）",
+        "z": "与其在堵车中浪费两小时，不如我们搭火车而不开车。",
+        "y": "plutôt que 接不定式通常带 de（Plutôt que de perdre），书面或简洁表达中 de 亦可省略（Plutôt que perdre）；au lieu de la voiture 展示 au lieu de + 名词",
         "g": "oc-opposition"
       },
       {
@@ -60,17 +58,17 @@
         "k": "f",
         "s": "L'orateur présentait le bilan, {tandis que} le public prenait des notes en silence.",
         "r": [],
-        "h": "句中划线连词的用法是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线结构的用法是否成立？（可能无误，也可能需要修改）",
         "z": "发言人当时正在介绍总结报告，而听众则安静地记笔记。",
         "y": "tandis que 接直陈式（prenait）既可表客观对比，也可表两个动作同时进行，原句正确",
         "g": "oc-opposition"
       },
       {
         "k": "t",
-        "s": "Bien qu'ils [aient prévenu] la salle la veille, peu d'invités ont vu le message.",
+        "s": "Bien qu'ils [aient prévenu] les participants la veille, peu d'entre eux ont vu le message.",
         "a": [],
         "h": "prévenir（先于主句 ont vu 已完成的动作）",
-        "z": "尽管他们前一天就通知了会场，没几位来宾看到这条消息。",
+        "z": "尽管他们前一天就通知了参会者，却没几个人看到这条消息。",
         "y": "bien que 接虚拟式，且 la veille 表明动作先于主句已完成 → 虚拟式过去时 aient prévenu",
         "g": "oc-bien-que-meme-si"
       },
@@ -80,20 +78,31 @@
         "x": [
           ["Malgré", "malgré 后接名词短语（如 malgré sa blessure），不能直接接裸过去分词 blessé"],
           ["Alors que", "alors que 引导完整直陈式从句，不能省略主语和动词直接接分词 blessé"],
-          ["Pourtant", "pourtant 是独立句转折副词，不能置于句首过去分词 blessé 前构成让步短语"]
+          ["Parce que", "parce que 表原因且须引导完整从句，不能接裸过去分词 blessé，也与受伤仍冲线的让步关系相反"]
         ],
         "y": "主从句主语相同（均为 le coureur）且从句谓语为 être 时，bien que 可省略主语和 être，直接接形容词或分词 blessé",
         "g": "oc-bien-que-meme-si"
       },
       {
-        "s": "Ce scénario semble solide ; [quoique], à bien y réfléchir, le dénouement reste brusque.",
-        "z": "这个剧本看似扎实；不过仔细想想，结局还是略显仓促。",
+        "s": "Ce scénario semble solide ; [quoique], à bien y réfléchir, le dénouement est trop brusque.",
+        "z": "这个剧本看似扎实；不过仔细想想，结局还是太仓促。",
         "x": [
-          ["malgré", "malgré 是介词，后须接名词或代词，不能孤立置于分号和逗号之间连接后文 le dénouement reste brusque"],
+          ["malgré", "malgré 是介词，后须接名词或代词，不能孤立置于分号和逗号之间连接后文 le dénouement est trop brusque"],
           ["donc", "donc 表示结果推导，与后句对 solide 提出保留意见的语气相反"],
-          ["afin de", "afin de 表目的且后须接不定式，不能孤立置于分号后连接后文 le dénouement reste brusque"]
+          ["afin de", "afin de 表目的且后须接不定式，不能孤立置于分号后连接后文 le dénouement est trop brusque"]
         ],
-        "y": "quoique 在分句开头或停顿后可单独作事后补充保留意见（「不过说回来」），后句可见直陈式，读到能认",
+        "y": "quoique 在分句开头或停顿后可单独作事后补充保留意见（「不过说回来」），后句可见直陈式（est），读到能认",
+        "g": "oc-bien-que-meme-si"
+      },
+      {
+        "s": "Dans un essai au ton libre ou à l'oral, on rencontre parfois : « [Bien qu']il a peu de moyens, ce théâtre reste ouvert toute l'année. »",
+        "z": "在语气自由的随笔或口语中偶见：「尽管资金有限，这家剧院依然全年开放。」",
+        "x": [
+          ["Malgré", "malgré 是介词，后接名词短语，不能引导带主语 il 和动词 a 的完整从句"],
+          ["Donc", "donc 表结果推论，与 peu de moyens 却 reste ouvert 的让步关系相反"],
+          ["Afin d'", "afin de 表目的且后接不定式，不能引导带主语 il 和直陈式动词 a 的从句"]
+        ],
+        "y": "口语或随笔中偶见 bien que 接直陈式（a），读到能认；正式书面写作与考试一般让步仍推荐用虚拟式 ait",
         "g": "oc-bien-que-meme-si"
       },
       {
@@ -121,7 +130,7 @@
         "s": "[Quand bien même] vous insisteriez encore demain, le jury maintiendrait sa décision.",
         "z": "就算您明天继续坚持，评审团依然会维持原决定。",
         "x": [
-          ["Quand même", "quand même 是副词（「还是、照样」），不能置于句首引导带条件式 insisteriez 的假设让步从句"],
+          ["Malgré", "malgré 是介词，后接名词或代词，不能置于句首引导带主语 vous 和条件式动词 insisteriez 的完整从句"],
           ["Bien que", "bien que 引导让步从句接虚拟式，不能搭配条件式 insisteriez 与 maintiendrait"],
           ["Même si", "même si 引导反事实假设让步从句时用未完成过去时（insistiez），不与条件式 insisteriez 搭配"]
         ],
@@ -141,14 +150,14 @@
         "g": "oc-meme-si"
       },
       {
-        "s": "[Certes], ce quartier est éloigné du centre, mais il offre un calme précieux.",
-        "z": "诚然，这个街区离市中心较远，但它带来难得的宁静。",
+        "s": "[Certes], ce quartier est éloigné du centre ; pourtant, il offre un calme précieux.",
+        "z": "诚然，这个街区离市中心较远；然而，它带来难得的宁静。",
         "x": [
           ["Malgré", "malgré 是介词，后须接名词或代词，不能孤立置于句首逗号前连接后文 ce quartier est éloigné"],
           ["Bien que", "bien que 是从属连词，须紧接虚拟式从句，不能孤立置于逗号前接直陈式 est"],
-          ["Afin de", "afin de 表目的且后接不定式，不能置于逗号前与 mais 构成让步呼应"]
+          ["Afin de", "afin de 表目的且后接不定式，不能置于逗号前与 pourtant 构成让步呼应"]
         ],
-        "y": "certes 先承认前句事实，后半句再配 mais / pourtant / cependant 转折，构成递进式让步",
+        "y": "certes 先承认前句事实，后半句再配 pourtant / mais / cependant 转折，构成递进式让步",
         "g": "oc-malgre-adverbs"
       },
       {
@@ -200,6 +209,17 @@
           ["rien pas", "rien 本身与 sans que 构成否定语义，不能再叠用 pas"]
         ],
         "y": "sans que 本身已含否定意义，直接搭配 rien / personne / aucun 作主语或宾语，不加 pas",
+        "g": "oc-sans-que"
+      },
+      {
+        "s": "Le rapport a été publié sans [qu'aucun] chiffre soit contesté.",
+        "z": "报告已经公布，没有任何数据遭到质疑。",
+        "x": [
+          ["que pas aucun", "sans que 本身已含否定意义，从句中不能在 aucun 前再加 pas"],
+          ["que ne aucun", "ne 不能置于主语 aucun chiffre 之前，且 sans que 从句不叠加 ne … pas"],
+          ["qu'aucune", "名词 chiffre 为阳性单数，修饰它的限定词不能用阴性形式 aucune"]
+        ],
+        "y": "sans que 本身已含否定意义，直接搭配 aucun / rien / personne（+ 虚拟式 soit），不再加 ne … pas",
         "g": "oc-sans-que"
       },
       {
@@ -260,11 +280,11 @@
         "s": "Tu peux choisir [n'importe quel] horaire, notre guichet reste ouvert toute la journée.",
         "z": "你可以选择任意一个时段，我们的窗口全天开放。",
         "x": [
-          ["quel que", "quel que 须引导带虚拟式动词的让步从句，不能直接放在名词 horaire 前作主句限定词"],
-          ["quelque soit", "既误连写，又不能在主句动词 choisir 后直接充当名词 horaire 的限定词"],
+          ["quel que", "quel que 须引导带虚拟式动词的让步从句，不能直接放在名词 horaire 前作名词限定词"],
+          ["quelque soit", "既误连写，又不能在动词 choisir 后直接充当名词 horaire 的限定词"],
           ["quoi que", "quoi que 是引导让步从句的代词，不能修饰后面的名词 horaire"]
         ],
-        "y": "n'importe quel 放主句名词短语内部作限定词（不引导虚拟式从句），区别于引导从句的 quel que soit",
+        "y": "n'importe quel 作名词的限定词，本身不引导让步从句，区别于引导从句的 quel que soit",
         "g": "oc-quel-que-soit"
       },
       {
@@ -272,17 +292,19 @@
         "q": "Peu importe la difficulté de cette épreuve, nous irons jusqu'au bout.",
         "h": "用 quel que soit 改写前半句（注意与 la difficulté 配合）",
         "a": [
-          "Quelle que soit la difficulté de cette épreuve, nous irons jusqu'au bout."
+          "Quelle que soit la difficulté de cette épreuve, nous irons jusqu'au bout.",
+          "Nous irons jusqu'au bout, quelle que soit la difficulté de cette épreuve.",
+          "Nous irons jusqu'au bout quelle que soit la difficulté de cette épreuve."
         ],
         "z": "无论这项考核有多难，我们都会坚持到底。",
-        "y": "la difficulté 为阴性单数 → Quelle que soit（quel que 分写，与名词配合）",
+        "y": "la difficulté 为阴性单数 → Quelle que soit（quel que 分写，quel 随名词变性数，soit 随名词变数）",
         "g": "oc-quel-que-soit"
       },
       {
         "k": "f",
         "s": "Où que vous {allez} cet été, emportez une copie de vos papiers.",
         "r": ["alliez"],
-        "h": "句中划线动词形式是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线词形式是否成立？（可能无误，也可能需要修改）",
         "z": "今年夏天无论您去哪里，请带上一份证件复印件。",
         "y": "où que（「无论在哪里」）引导泛指让步从句须接虚拟式，不能用直陈式 allez → alliez",
         "g": "oc-quoi-qui-ou-que"
@@ -293,7 +315,7 @@
         "x": [
           ["Quoi que", "quoi que 指事物（「无论什么」），不能指人并与 vous soyez 搭配"],
           ["Quel que", "quel que 须随后置名词变性数，不能直接接代词主语 vous soyez"],
-          ["Où que", "où que 指地点（「无论在哪里」），与表身份的 vous soyez 不符"]
+          ["Quoique", "连写的 quoique 是让步连词「尽管」，不能充当 vous soyez 的表语，代入后从句缺少表语"]
         ],
         "y": "qui que 指人（「无论谁」），后接虚拟式（soyez）",
         "g": "oc-quoi-qui-ou-que"
@@ -353,11 +375,11 @@
       },
       {
         "k": "t",
-        "s": "La réforme coûte cher ; il n'en [reste] pas moins qu'elle améliore l'accès aux soins.",
+        "s": "La réforme coûte cher ; il n'en [reste] pas moins qu'elle permet un meilleur accès aux soins.",
         "a": [],
         "h": "正式书面让步句型 il n'en … pas moins que（用 rester）",
-        "z": "这项改革耗资不菲；尽管如此，它依然改善了就医条件。",
-        "y": "il n'en reste pas moins que（与 il n'en demeure pas moins que 同类）接直陈式（améliore）",
+        "z": "这项改革耗资不菲；尽管如此，它依然带来了更好的就医条件。",
+        "y": "il n'en reste pas moins que（与 il n'en demeure pas moins que 同类）接直陈式（permet）",
         "g": "oc-il-nempeche-or"
       },
       {
@@ -416,10 +438,10 @@
       {
         "k": "f",
         "s": "{Quelques} difficiles que soient ces négociations, les deux équipes gardent le dialogue ouvert.",
-        "r": ["Quelque"],
+        "r": ["Quelque", "Si", "Aussi", "Pour", "Toutes"],
         "h": "句中划线词形式是否成立？（可能无误，也可能需要修改）",
         "z": "不管这些谈判多么艰难，双方团队依然保持对话畅通。",
-        "y": "quelque 修饰形容词（difficiles）表「不管多么……」时作副词，固定不变，不加 s → Quelque",
+        "y": "quelque 修饰形容词（difficiles）表「不管多么……」时作副词，固定不变，不加 s → Quelque（亦可用 Si / Aussi / Pour / Toutes）",
         "g": "oc-si-aussi-tout-que"
       },
       {
@@ -461,20 +483,22 @@
         "k": "f",
         "s": "Que vous choisissiez le train ou que vous {faites} le trajet en voiture, prévenez-nous avant midi.",
         "r": ["fassiez"],
-        "h": "句中划线动词形式是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线词形式是否成立？（可能无误，也可能需要修改）",
         "z": "无论您坐火车还是开车过来，请在正午前通知我们。",
         "y": "que … ou que … 引导的两个并列从句均须用虚拟式，第二从句不能退回直陈式 faites → fassiez",
         "g": "oc-que-ou-que"
       },
       {
         "k": "x",
-        "q": "S'il accepte ou s'il refuse, le calendrier ne changera pas.",
+        "q": "S'il vient ou s'il part tôt, la réunion aura lieu comme prévu.",
         "h": "用 que … ou que … 改写前半句（无条件让步）",
         "a": [
-          "Qu'il accepte ou qu'il refuse, le calendrier ne changera pas."
+          "Qu'il vienne ou qu'il parte tôt, la réunion aura lieu comme prévu.",
+          "La réunion aura lieu comme prévu, qu'il vienne ou qu'il parte tôt.",
+          "La réunion aura lieu comme prévu qu'il vienne ou qu'il parte tôt."
         ],
-        "z": "无论他同意还是拒绝，日程都不会改变。",
-        "y": "用 Qu'il … ou qu'il … 引导两个并列虚拟式从句表无条件让步",
+        "z": "无论他来还是提前离开，会议都会照常举行。",
+        "y": "用 Qu'il … ou qu'il … 引导两个并列虚拟式从句（vienne / parte）表无条件让步",
         "g": "oc-que-ou-que"
       },
       {
@@ -500,21 +524,21 @@
         "g": "oc-tout-en-gerondif"
       },
       {
-        "s": "Les deux versions sont presque identiques, [si ce n'est que] la seconde ajoute un chapitre entier.",
-        "z": "两个版本几乎一样，只是第二个版本多出整整一章。",
+        "s": "Les deux versions sont presque identiques, [si ce n'est que] la seconde comprend un chapitre supplémentaire.",
+        "z": "两个版本几乎一样，只是第二个版本多出一章。",
         "x": [
-          ["de peur que", "de peur que 表担忧避险且接虚拟式，与局部限定及直陈式 ajoute 不符"],
-          ["pour", "pour 后接不定式或名词，不能引导带主语 la seconde 和动词 ajoute 的从句"],
-          ["pourtant", "pourtant 是句间副词，不能在逗号后直接引导限定从句且不表「除了……之外」"]
+          ["de peur que", "de peur que 表担忧避险且接虚拟式（comprenne），与局部限定及直陈式 comprend 均不符"],
+          ["pour", "pour 后接不定式或名词，不能引导带主语 la seconde 和动词 comprend 的从句"],
+          ["malgré", "malgré 是介词，后接名词短语，不能引导带主语 la seconde 和变位动词 comprend 的从句"]
         ],
-        "y": "si ce n'est que + 直陈式是偏书面的局部限定连词（「除了……之外、只是」）",
+        "y": "si ce n'est que + 直陈式（comprend）是偏书面的局部限定连词（「除了……之外、只是」）",
         "g": "oc-tout-en-gerondif"
       },
       {
         "k": "f",
         "s": "{Toute en} admirant ce projet, la présidente demande des garanties financières.",
         "r": ["Tout en"],
-        "h": "句中划线结构是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线结构的用法是否成立？（可能无误，也可能需要修改）",
         "z": "女主席虽然赞赏这个项目，但仍要求提供财务担保。",
         "y": "tout en + 现在分词中的 tout 是副词，固定不变，不随阴性主语 la présidente 变成 toute → Tout en",
         "g": "oc-tout-en-gerondif"
@@ -645,74 +669,64 @@
         "a": [
           "En raison des pluies abondantes, la route est coupée.",
           "La route est coupée en raison des pluies abondantes.",
-          "La route est coupée, en raison des pluies abondantes."
+          "La route est coupée, en raison des pluies abondantes.",
+          "La route, en raison des pluies abondantes, est coupée."
         ],
         "z": "由于雨水充沛，道路中断。",
         "y": "从属连词 comme + 从句转为介词短语 en raison de + 名词短语（de + les 缩合为 des）",
         "g": "conn-syntax-framework"
       },
       {
-        "s": "[C'est parce que] la demande a doublé que l'atelier recrute trois techniciens.",
-        "z": "正是因为需求翻了一番，车间才招聘三名技术员。",
+        "s": "[C'est parce que] la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région.",
+        "z": "正是因为需求翻了一番，这家车间才像本地区其他工厂一样招收三名技术员。",
         "x": [
           ["C'est car", "car 不能进入 c'est … que 强调框架，强调原因从句须用 c'est parce que … que"],
-          ["C'est comme", "comme 表原因不能替代 parce que 进入后文 que l'atelier recrute 构成的 c'est … que 强调结构"],
-          ["C'est pourquoi", "c'est pourquoi 引出结果且不加 que，与后文 que l'atelier recrute 结构及因果方向均不符"]
+          ["C'est comme", "comme 表原因不能替代 parce que 进入后文 que cet atelier recrute 构成的 c'est … que 强调结构"],
+          ["C'est pourquoi", "c'est pourquoi 引出结果且不加 que，与后文 que cet atelier recrute 结构及因果方向均不符"]
         ],
-        "y": "用 c'est parce que … que … 强调原因从句（car / comme / puisque 均不可替代 parce que 进入该框架）",
+        "y": "用 c'est parce que … que … 强调原因从句（句尾 comme les autres usines 演示 comme 表比较「像……一样」）",
         "g": "conn-cause-clause"
       },
       {
-        "s": "Elle refuse ce poste, [non qu']il soit mal payé, mais parce qu'il exige trop de déplacements.",
-        "z": "她拒绝这个职位，倒不是因为薪水低，而是因为出差太多。",
+        "s": "Elle refuse ce poste, [non qu']il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire.",
+        "z": "她拒绝这个职位，倒不是因为薪水低，而是因为出差太多。因为她的两个孩子才刚上小学。",
         "x": [
           ["parce qu'", "parce que 接直陈式，不能搭配虚拟式 soit，且与后句 mais parce qu' 逻辑冲突"],
           ["car", "car 接直陈式，不能接后文虚拟式 soit，也不能与 mais parce qu' 构成否定原因配对"],
           ["malgré", "malgré 是介词，后接名词，不能引导带虚拟式 soit 的从句"]
         ],
-        "y": "non que（或 ce n'est pas que）+ 虚拟式（soit）用于先否定一个原因，再以 mais parce que 引出真正原因",
+        "y": "non que + 虚拟式（soit）先否次因再引真因（第二句 Car 另起一句解释上文，合语法）",
         "g": "conn-cause-clause"
       },
       {
-        "s": "Il a annulé la réunion [sous prétexte qu']il manquait un document.",
-        "z": "他借口少了一份文件就取消了会议。",
+        "s": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion [sous prétexte qu']il manquait un document.",
+        "z": "正当我们走进会议室时，他借口去见客户离开了，随后又借口少了一份文件取消了会议。",
         "x": [
-          ["sous prétexte d'", "sous prétexte de 后接不定式（同主语），不能接带无人称主语 il 的从句"],
-          ["faute de", "faute de 后接无冠词名词或不定式，不能引导完整句子 il manquait"],
+          ["sous prétexte d'", "前半句同主语接不定式用 sous prétexte d'aller，但此处后接带无人称主语 il 的完整从句 il manquait，须用 sous prétexte qu'"],
+          ["faute de", "faute de 后接名词短语或不定式，不能引导完整句子 il manquait"],
           ["grâce à", "grâce à 后接名词短语，不能引导完整句子 il manquait"]
         ],
-        "y": "表示「以……为借口」，后接完整从句用 sous prétexte que + 直陈式（同主语接不定式用 sous prétexte de）",
+        "y": "表存疑借口：同主语接不定式用 sous prétexte de（sous prétexte d'aller），接完整从句用 sous prétexte que + 直陈式（句首 Comme nous entrions 演示 comme 表时间「当……时」）",
         "g": "conn-cause-clause"
       },
       {
-        "s": "Comme le train avait du retard [et que] le téléphone n'avait plus de batterie, il n'a pas pu prévenir.",
-        "z": "因为火车晚点，而且手机又没电了，他没法提前通知。",
+        "s": "Vu que le train avait du retard [et que] le téléphone n'avait plus de batterie, il n'a pas pu prévenir.",
+        "z": "鉴于火车晚点，而且手机又没电了，他没法提前通知。",
         "x": [
-          ["et qui", "qui 是关系代词，不能代替句首原因连词 comme 引导完整从句 le téléphone n'avait plus de batterie"],
-          ["et car", "car 不能与句首前置的 comme 原因从句并列引导前置原因"],
+          ["et qui", "qui 是关系代词，不能代替句首原因连词 vu que 引导完整从句 le téléphone n'avait plus de batterie"],
+          ["et car", "car 不能与句首前置的 vu que 原因从句并列引导前置原因"],
           ["et donc", "donc 表结果推导，与两项并列导致 n'a pas pu prévenir 的原因关系相反"]
         ],
-        "y": "并列两个由 comme 等引导的从句时，第二个从句可用 et que 代替重复连词，并保持原从句的直陈式",
+        "y": "并列两个原因从句（句首用 vu que）时，第二个从句可用 et que 代替重复连词，并保持直陈式",
         "g": "conn-cause-clause"
-      },
-      {
-        "s": "Le festival a été reporté [faute de] financements suffisants.",
-        "z": "由于缺乏足够资金，艺术节被推迟。",
-        "x": [
-          ["faute des", "faute de 后接泛指原因名词 financements 时不加冠词，不用缩合冠词 des"],
-          ["grâce à", "grâce à 用于有利结果且后接带冠词名词，与 reporté 及无冠词 financements 均不符"],
-          ["parce que", "parce que 是从属连词，须接完整从句，不能接名词短语 financements suffisants"]
-        ],
-        "y": "faute de 表「因缺少……」，直接接无冠词名词短语（financements suffisants）",
-        "g": "conn-cause-noun"
       },
       {
         "k": "t",
-        "s": "Il a abandonné la course [faute d']avoir préparé l'épreuve assez tôt.",
-        "a": [],
+        "s": "Le projet a été suspendu faute de financements ; il a ensuite été abandonné [faute d']avoir obtenu l'accord du conseil.",
+        "a": ["à défaut d'"],
         "h": "表示「因缺少 / 因未能……」的介词短语（元音前省音）",
-        "z": "因为没能尽早备赛，他中途退出了比赛。",
-        "y": "faute de 除接无冠词名词外，同主语也可直接接不定式或复合不定式（元音前省音为 faute d'）",
+        "z": "该项目因缺乏资金而暂停；随后又因未能获得委员会批准而被放弃。",
+        "y": "faute de 接泛指名词常不加冠词（faute de financements），同主语接不定式或复合不定式且元音前省音为 faute d'（亦可用 à défaut d'）",
         "g": "conn-cause-noun"
       },
       {
@@ -738,14 +752,37 @@
         "g": "conn-consequence"
       },
       {
-        "s": "Les candidatures ont dépassé nos prévisions ; [aussi avons-nous] ouvert une seconde session.",
-        "z": "申请人数超出预期；因此我们加开了一场。",
+        "s": "Le chantier a pris deux mois de retard, de sorte que la ligne [est] encore fermée en ce moment.",
+        "z": "工程延误了两个月，以致该线路此刻依然处于关闭状态。",
         "x": [
-          ["aussi que nous avons", "后文 ouvert 为过去分词，句首表「因此」的 aussi 直接倒装配 avons-nous，中间不加 que"],
-          ["aussi avoir", "不定式 avoir 不能在分号后充当过去分词 ouvert 的变位助动词"],
-          ["car avons-nous", "car 表原因，与前文 dépassé nos prévisions 到 ouvert une seconde session 的因果方向相反，也不触发倒装"]
+          ["soit", "虚拟式用于 de sorte que 表目的，而工程延误导致此刻仍封闭是客观既成结果，非刻意目的"],
+          ["être", "不定式；从句已有主语 la ligne，不能用不定式充当谓语"],
+          ["sera", "简单将来时；与句末时间锚 en ce moment（此刻）矛盾"]
         ],
-        "y": "正式书面语中，分句句首的 aussi 表「因此」常触发主谓倒装（细讲见「句首倒装与语体升级：Peut-être、Aussi、À peine 与正式写作」）",
+        "h": "être",
+        "y": "de sorte que 引出客观既成结果时接直陈式（est），区别于表目的时接虚拟式（soit）",
+        "g": "conn-consequence"
+      },
+      {
+        "s": "Il a tant plu cette nuit que les routes sont inondées ; il y a [tant de] brouillard que les vols sont retardés.",
+        "z": "昨晚雨下得太大，道路都被淹了；雾气又太浓，以致航班延误。",
+        "x": [
+          ["si", "si 修饰形容词或副词，不能放在名词 brouillard 前构成结果从句"],
+          ["tant", "直接接名词 brouillard 构成结果从句缺少介词 de（须写 tant de）"],
+          ["très de", "très 不能与 de 或 que 搭配构成程度结果从句"]
+        ],
+        "y": "程度结果从句修饰动词用 tant / tellement … que（Il a tant plu … que），修饰名词用 tant de … que（tant de brouillard que）",
+        "g": "conn-consequence"
+      },
+      {
+        "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; [ainsi faut-il] prévoir un jury supplémentaire.",
+        "z": "申请人数超出预期；因此我们加开了一场。材料仍在不断涌来；因此必须增设一个评审团。",
+        "x": [
+          ["ainsi que faut-il", "ainsi que 表「以及、如同」，不能置于分号后引导倒装结果句 faut-il prévoir"],
+          ["car faut-il", "car 表原因且不触发主谓倒装，既与 Les dossiers affluent 到 prévoir un jury 的因果方向相反，也不合倒装语序"],
+          ["ainsi falloir", "分号后的分句缺少变位动词，不能用不定式 falloir 接 prévoir"]
+        ],
+        "y": "正式书面语中，句首表「因此」的 aussi 与 ainsi 常触发主谓倒装（ainsi 亦可用普通语序加逗号，读到能认）",
         "g": "conn-consequence"
       },
       {
@@ -758,25 +795,14 @@
         "g": "conn-consequence"
       },
       {
-        "s": "Elle vérifie deux fois son passeport [de peur d']oublier un document à l'aéroport.",
-        "z": "她把护照核对了两遍，生怕在机场漏带证件。",
+        "s": "Elle vérifie deux fois son passeport de peur d'oublier un document, puis elle range les dossiers sous clé [de peur qu']un visiteur ne les voie.",
+        "z": "她把护照核对了两遍，生怕漏带证件，随后又把档案锁起来，生怕有访客看见。",
         "x": [
-          ["de peur qu'", "前后主语相同（均为 elle）且后接不定式 oublier，不用接从句的 de peur qu'"],
-          ["afin", "后接不定式 oublier 须带 de（afin d'），且表肯定目的而非担忧避险"],
-          ["malgré", "malgré 表让步且接名词，不能直接接不定式 oublier"]
-        ],
-        "y": "同主语表达担忧避险目的用 de peur de / de crainte de + 不定式（元音前省音 de peur d'）",
-        "g": "conn-but-subject"
-      },
-      {
-        "s": "Elle range les dossiers sous clé [de peur qu']un visiteur ne les voie.",
-        "z": "她把档案锁起来，生怕有访客看见。",
-        "x": [
-          ["de peur d'", "前后主语不同（elle 与 un visiteur）且后接变位动词 voie，不能用接不定式的 de peur d'"],
+          ["de peur d'", "前半句同主语接不定式用 de peur d'，但此处换了新主语 un visiteur 且配虚拟式 voie，不能用接不定式的 de peur d'"],
           ["parce qu'", "parce que 表原因且接直陈式，不能接虚拟式 voie 及避险语境"],
           ["alors qu'", "alors que 表对比且接直陈式，不能搭配虚拟式 voie"]
         ],
-        "y": "异主语避险目的用 de peur que / de crainte que + (ne) + 虚拟式（voie）",
+        "y": "同主语避险用 de peur de + 不定式（de peur d'oublier），异主语改用 de peur que + (ne) + 虚拟式（de peur qu'un visiteur ne les voie）",
         "g": "conn-but-subject"
       },
       {
@@ -795,7 +821,7 @@
         "z": "两支团队拥有相同预算；然而，它们的成绩截然不同。",
         "x": [
           ["alors que", "alors que 是从属连词，须紧接从句，不能孤立置于分号和逗号之间"],
-          ["bien que", "bien que 是从属连词且接虚拟式，不能置于分号与逗号之间接直陈式 diffèrent"],
+          ["bien que", "bien que 是从属连词，不能孤立置于分号与逗号之间连接独立分句 leurs résultats diffèrent"],
           ["malgré", "malgré 是介词，后须接名词，不能孤立置于分号与逗号之间连接后半句 leurs résultats diffèrent"]
         ],
         "y": "分号和逗号之间连接两个独立句表转折，须用句间副词 pourtant（从属连词 alors que 须紧接从句不孤立）",
@@ -809,7 +835,11 @@
           "Bien que ce musée soit petit, il attire des milliers de visiteurs.",
           "Bien qu'il soit petit, ce musée attire des milliers de visiteurs.",
           "Ce musée attire des milliers de visiteurs, bien qu'il soit petit.",
-          "Ce musée attire des milliers de visiteurs bien qu'il soit petit."
+          "Ce musée attire des milliers de visiteurs bien qu'il soit petit.",
+          "Ce musée, bien qu'il soit petit, attire des milliers de visiteurs.",
+          "Bien que petit, ce musée attire des milliers de visiteurs.",
+          "Ce musée, bien que petit, attire des milliers de visiteurs.",
+          "Ce musée attire des milliers de visiteurs, bien que petit."
         ],
         "z": "尽管这座博物馆不大，它还是吸引着成千上万名参观者。",
         "y": "独立句副词 pourtant 转为从属连词 bien que 时，从句动词 est 改为虚拟式 soit",
@@ -859,7 +889,7 @@
         "k": "f",
         "s": "Les travaux sont terminés. {Donc}, la ligne reprendra son service normal dès demain.",
         "r": [],
-        "h": "句中划线词的位置与用法是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线连接词的用法是否成立？（可能无误，也可能需要修改）",
         "z": "施工已经结束。因此，该线路明天起恢复正常运营。",
         "y": "donc 放在句首或动词后均可，原句成立（书面写作中放在变位动词或助动词后往往更流畅自然）",
         "g": "conn-donc-position"
@@ -931,6 +961,17 @@
         "g": "conn-or-reasoning"
       },
       {
+        "s": "Le chantier n'est pas annulé, [mais] simplement reporté à l'automne.",
+        "z": "工程并未取消，而只是推迟到了秋季。",
+        "x": [
+          ["or", "or 只能引导完整独立分句引入论证小前提，不能连接同一谓语后的否定与肯定短语 pas annulé 与 simplement reporté"],
+          ["donc", "donc 表因果推导，与前文 n'est pas annulé 后直接更正为 simplement reporté 的转折语义相反"],
+          ["ou", "ou 表并列选择「或者」，与前文否定 n'est pas annulé 后的直接更正转折逻辑不符"]
+        ],
+        "y": "mais 表直接转折与更正，既可连接分句也可连接短语（pas annulé, mais reporté），区别于只引导独立论证小前提的 or",
+        "g": "conn-or-reasoning"
+      },
+      {
         "k": "t",
         "s": "Le candidat affirme maîtriser cet outil ; [or], il n'a pas su répondre à la première question technique.",
         "a": [],
@@ -942,17 +983,17 @@
       {
         "k": "f",
         "s": "L'entreprise promettait des livraisons en vingt-quatre heures ; {ou}, la plupart des colis arrivent après une semaine.",
-        "r": ["or"],
-        "h": "句中划线连接词是否准确？（可能无误，也可能需要修改）",
+        "r": ["or", "pourtant", "cependant", "toutefois", "néanmoins", "en fait", "en réalité", "en revanche", "par contre"],
+        "h": "句中划线连接词的用法是否成立？（可能无误，也可能需要修改）",
         "z": "该公司承诺二十四小时送达；而大多数包裹一周后才到。",
-        "y": "ou 表选择「或者」，不能置于分号和逗号之间引出与前文对照的论证事实 → 改为推理词 or",
+        "y": "ou 表选择「或者」，不能置于分号和逗号之间引出与前文对照的论证事实 → 改为推理词 or（语境中亦可改用 pourtant / cependant / en fait 等）",
         "g": "conn-or-reasoning"
       },
       {
         "k": "f",
         "s": "Le devis devait rester fixe ; {or} le prix des matériaux a doublé entre-temps.",
         "r": [],
-        "h": "句中划线连接词是否准确？（可能无误，也可能需要修改）",
+        "h": "句中划线连接词的用法是否成立？（可能无误，也可能需要修改）",
         "z": "报价原本应保持固定；而在此期间材料价格翻了一番。",
         "y": "or 置于分句开头引出推进论证的关键事实，后面加或不加逗号均成立，原句正确",
         "g": "conn-or-reasoning"
@@ -961,7 +1002,7 @@
         "s": "Cette bibliothèque est très fréquentée par les étudiants. [En effet], les trois cents places sont occupées dès neuf heures du matin.",
         "z": "这座图书馆深受学生欢迎。确实，三百个座位早上九点一到就坐满了。",
         "x": [
-          ["En fait", "en fait 用来纠正前文误解，而第二句用三百个座位坐满来证实第一句 très fréquentée"],
+          ["En revanche", "en revanche 表对比相反（「相反、另一方面」），与第二句用三百个座位坐满佐证第一句 très fréquentée 的同向关系矛盾"],
           ["Au fait", "au fait 用于顺便切换话题（「对了」），不用于举证证实前文 très fréquentée 的判断"],
           ["Pourtant", "pourtant 表转折，与后文 trois cents places sont occupées 佐证前文 très fréquentée 的方向相反"]
         ],
@@ -985,7 +1026,7 @@
         "x": [
           ["Au fait", "au fait 用于突然切换话题（「对了」），不用于承接前文 autorise le télétravail 说明实际情况"],
           ["Pourtant", "pourtant 表转折，但后文 près de la moitié des salariés travaillent chez eux 说明前文法律确实落地"],
-          ["Bien que", "bien que 是从属连词，不能孤立置于句首逗号前连接后文直陈式 travaillent"]
+          ["Bien que", "bien que 是从属连词，不能孤立置于句首逗号前连接独立句子 les salariés travaillent"]
         ],
         "y": "de fait 表示「事实上、结果确实如此」，承接前文说明客观落实现象（区别于常带纠正意味的 en fait）",
         "g": "conn-en-effet-en-fait"
@@ -1015,19 +1056,19 @@
       {
         "k": "t",
         "s": "Le réseau ferré doit se moderniser : [en effet], le nombre de passagers a crû de trente pour cent en cinq ans.",
-        "a": [],
+        "a": ["de fait"],
         "h": "证实并解释前句的两词短语（「确实、因为」）",
         "z": "铁路网必须现代化：确实，客流量五年间增长了百分之三十。",
-        "y": "后句用具体增幅佐证前句判断 → en effet",
+        "y": "后句用具体增幅佐证前句判断 → en effet（表「事实上、确实」亦可用 de fait）",
         "g": "conn-en-effet-en-fait"
       },
       {
         "k": "f",
         "s": "Nous pensions qu'il habitait encore à Nantes ; {en effet}, il s'est installé à Bordeaux dès 2022.",
-        "r": ["en fait", "en réalité"],
+        "r": ["en fait", "en réalité", "or", "pourtant", "cependant", "toutefois", "néanmoins", "en vérité"],
         "h": "句中划线短语与上下文逻辑是否匹配？（可能无误，也可能需要修改）",
         "z": "我们以为他还住在南特；其实，他 2022 年就定居波尔多了。",
-        "y": "后句纠正了前句「以为他仍住南特」的误解，不能用表证实的 en effet，应改为 en fait（或 en réalité）",
+        "y": "后句纠正了前句「以为他仍住南特」的误解，不能用表证实的 en effet，可改为 en fait（或 en réalité / or / pourtant 等）",
         "g": "conn-en-effet-en-fait"
       },
       {
@@ -1037,6 +1078,17 @@
         "h": "句中划线短语与上下文逻辑是否匹配？（可能无误，也可能需要修改）",
         "z": "会议延期了：因为未达到法定人数。",
         "y": "en effet 本身已含解释证实前文的作用，单独使用清晰紧凑（避免与 car / parce que 叠用造成冗余），原句正确",
+        "g": "conn-en-effet-en-fait"
+      },
+      {
+        "s": "Pour éviter une redondance dans un compte rendu, on préfère écrire : « Le projet est suspendu : [en effet], les crédits manquent encore. »",
+        "z": "在纪要中为避免语义冗余，更推荐写：「项目暂停：确实，资金依然不足。」",
+        "x": [
+          ["car en effet", "car 与 en effet 均表因果解释，叠用违反题干 éviter une redondance（避免语义冗余）的要求，单留其一更精炼"],
+          ["parce qu'en effet", "parce que 与 en effet 语义重叠，叠用违反题干 éviter une redondance 的要求"],
+          ["pourtant", "pourtant 表让步转折，与 les crédits manquent 解释 Le projet est suspendu 的因果方向相反"]
+        ],
+        "y": "en effet 本身已具解释因果的作用，正式写作推荐单独使用，避免与 car / parce que 叠用造成冗余（属推荐精炼表达，非硬性语法错）",
         "g": "conn-en-effet-en-fait"
       },
       {
@@ -1077,10 +1129,21 @@
         "z": "经过三小时谈判和两次休会，工会最终接受了折中方案。",
         "x": [
           ["d'abord", "前文 Après trois heures … 表示漫长权衡后的结果，非列举第一步"],
-          ["notamment", "notamment 用于引出重点特例，不能修饰经过谈判达成妥协的动词 accepté"],
+          ["quant à", "quant à 是话题引导介词短语，后须接名词或重读代词，不能插在助动词 ont 和过去分词 accepté 之间"],
           ["par exemple", "par exemple 表举例，与经过谈判最终接受方案的语境不符"]
         ],
         "y": "finalement 强调经过波折、变化或权衡之后的「最终结果」（区别于列举最后一项或表「终于」的 enfin）",
+        "g": "conn-discourse-markers"
+      },
+      {
+        "s": "Ce rapport comporte trois volets : premièrement, le bilan annuel ; deuxièmement, les risques financiers ; [enfin], les priorités pour l'an prochain.",
+        "z": "这份报告包含三个部分：第一，年度总结；第二，财务风险；最后，明年的优先事项。",
+        "x": [
+          ["finalement", "前文 trois volets : premièrement … deuxièmement … 是静态三部分目录列举，并无过程波折或改变决定，列举末项用 enfin 而非 finalement"],
+          ["d'abord", "前文已有 premièrement 与 deuxièmement，不能在第三项再用 d'abord 引出第一步"],
+          ["pourtant", "pourtant 表转折，与三项并列目录（trois volets）的列举关系不符"]
+        ],
+        "y": "enfin 用于引出列举序列的最后一项（对应 premièrement / deuxièmement），区别于强调波折权衡后终局的 finalement",
         "g": "conn-discourse-markers"
       },
       {
@@ -1095,10 +1158,10 @@
       {
         "k": "f",
         "s": "Nous présenterons d'abord les chiffres clés, {puis ensuite} nous détaillerons les solutions proposées.",
-        "r": ["puis", "ensuite"],
-        "h": "句中划线排序词是否规范？（可能无误，也可能需要修改）",
+        "r": ["puis", "ensuite", "et puis", "et ensuite", "après quoi"],
+        "h": "句中划线连接词的用法是否成立？（可能无误，也可能需要修改）",
         "z": "我们将先展示核心数据，然后详细说明拟议方案。",
-        "y": "puis 与 ensuite 语义重复，二者叠用构成冗余，保留其一即可 → puis 或 ensuite",
+        "y": "puis 与 ensuite 语义重复，二者叠用构成冗余，保留其一即可 → puis / ensuite（或 et puis / et ensuite / après quoi）",
         "g": "conn-discourse-markers"
       },
       {
@@ -1107,10 +1170,12 @@
         "h": "用 Non seulement … mais … aussi … 合并成一句话（Non seulement 置句首）",
         "a": [
           "Non seulement cette réforme allège les démarches, mais elle accélère aussi le traitement des dossiers.",
-          "Non seulement cette réforme allège les démarches mais elle accélère aussi le traitement des dossiers."
+          "Non seulement cette réforme allège les démarches mais elle accélère aussi le traitement des dossiers.",
+          "Non seulement cette réforme allège-t-elle les démarches, mais elle accélère aussi le traitement des dossiers.",
+          "Non seulement cette réforme allège-t-elle les démarches mais elle accélère aussi le traitement des dossiers."
         ],
         "z": "这项改革不仅简化了手续，而且加快了材料审批。",
-        "y": "用 Non seulement … , mais … aussi … 将两项同向递进事实合并为复句",
+        "y": "用 Non seulement … , mais … aussi … 将两项同向递进事实合并为复句（句首 Non seulement 亦可选用书面倒装 allège-t-elle）",
         "g": "conn-discourse-markers"
       },
       {
@@ -1122,6 +1187,17 @@
           ["Car", "car 不能孤立置于句首逗号前，且后文 permet aux voyageurs d'arriver 是并列优点而非前文原因"]
         ],
         "y": "在同一论证方向上补充一条新论据 → En outre（或 De plus）",
+        "g": "conn-discourse-addition"
+      },
+      {
+        "s": "Cette mesure diminue les coûts de transport. [De plus], elle réduit les émissions locales.",
+        "z": "这项措施降低了运输成本。此外，它还减少了本地排放。",
+        "x": [
+          ["Pourtant", "前句 diminue les coûts 与后句 réduit les émissions 同为积极优势，属同向叠加而非转折"],
+          ["En conclusion", "后句 réduit les émissions 是在补充第二项具体优势，而非收束全文"],
+          ["Au fait", "au fait 用于突然切换话题，不用于在 diminue les coûts 之后同向补充 réduit les émissions"]
+        ],
+        "y": "de plus（与 en outre 同类）在同一论证方向上累加新论据",
         "g": "conn-discourse-addition"
       },
       {
@@ -1172,7 +1248,7 @@
         "x": [
           ["Pourtant", "后文 livres audio séduisent 是前文 habitudes de lecture évoluent 的具体例证，并非转折"],
           ["Quant à", "quant à 后须直接接名词短语，不能孤立置于句首逗号前连接后文 les livres audio séduisent"],
-          ["Bien que", "bien que 是从属连词，不能孤立置于句首逗号前连接后文直陈式 séduisent"]
+          ["Bien que", "bien que 是从属连词，不能孤立置于句首逗号前连接独立句子 les livres audio séduisent"]
         ],
         "y": "ainsi 放在句首加逗号时，除结果义外还常起篇章举例作用（「例如、比方说」）",
         "g": "conn-discourse-addition"
@@ -1186,6 +1262,17 @@
           ["Quant à", "quant à 后须直接接名词，不能孤立置于逗号前连接后文 le loyer pourra être ajusté"]
         ],
         "y": "用更浅显的话重述、阐释前句内容 → Autrement dit（或 C'est-à-dire / En d'autres termes）",
+        "g": "conn-discourse-reformulate"
+      },
+      {
+        "s": "Le décret impose une mise aux normes avant septembre. [En d'autres termes], les anciens appareils ne pourront plus être vendus après l'été.",
+        "z": "法令要求九月前完成合规改造。换句话说，老旧设备在夏末之后将不能再销售。",
+        "x": [
+          ["Pourtant", "第二句用更具体的表述重述第一句 mise aux normes avant septembre 的含义，并非转折"],
+          ["Au fait", "au fait 用于顺便切换新话题，不是改述阐释前句 mise aux normes 与后句 anciens appareils 的同一要求"],
+          ["Quant à", "quant à 后须直接接名词短语切换话题，不能孤立置于逗号前连接整句 les anciens appareils ne pourront"]
+        ],
+        "y": "en d'autres termes（与 autrement dit / c'est-à-dire 同类）用于换一种说法重述阐释前句",
         "g": "conn-discourse-reformulate"
       },
       {
@@ -1211,6 +1298,17 @@
         "g": "conn-discourse-reformulate"
       },
       {
+        "s": "Dans la synthèse finale d'un rapport, on préfère écrire : « [En somme], l'expérimentation a atteint ses principaux objectifs. »",
+        "z": "在报告的最终总结部分，更常这样写：「总而言之，这项试点已达成主要目标。」",
+        "x": [
+          ["Bref", "bref 偏简短口语收束，不符合题干明示的正式报告总结语体（synthèse finale d'un rapport）"],
+          ["Tout d'abord", "tout d'abord 用于开篇第一点，与题干 synthèse finale 的收束语境矛盾"],
+          ["Quant à", "quant à 后须直接接名词短语切换话题，不能孤立置于逗号前连接整句 l'expérimentation a atteint"]
+        ],
+        "y": "正式报告与议论文收束全文推荐用 En conclusion / En somme / Pour conclure；bref 偏简短口语",
+        "g": "conn-discourse-reformulate"
+      },
+      {
         "k": "t",
         "s": "La mesure concerne les ménages modestes, [c'est-à-dire] ceux dont le revenu reste inférieur au seuil fixé.",
         "a": [],
@@ -1222,8 +1320,8 @@
       {
         "k": "f",
         "s": "{Quand au} calendrier des travaux, la mairie publiera une note précise la semaine prochaine.",
-        "r": ["Quant au"],
-        "h": "句中划线话题引导词的拼写是否准确？（可能无误，也可能需要修改）",
+        "r": ["Quant au", "Pour ce qui est du", "En ce qui concerne le", "Concernant le", "Au sujet du"],
+        "h": "句中划线结构的拼写与用法是否成立？（可能无误，也可能需要修改）",
         "z": "至于施工时间表，市政府将在下周发布详细通告。",
         "y": "表示「至于……」固定拼写为 quant à（末尾是 t，与 le 缩合为 Quant au），切勿写成表时间的 quand",
         "g": "conn-discourse-reformulate"
@@ -1240,14 +1338,14 @@
         "g": "conn-discourse-reformulate"
       },
       {
-        "s": "Ce texte présente quelques imperfections ; [il n'en demeure pas moins qu']il constitue une avancée majeure.",
-        "z": "这份文本存在些许瑕疵；尽管如此，它依然构成一项重大进步。",
+        "s": "Ce texte présente quelques imperfections ; [il n'en demeure pas moins qu']il permet une avancée majeure.",
+        "z": "这份文本存在些许瑕疵；尽管如此，它依然带来一项重大进步。",
         "x": [
-          ["avoir beau", "avoir beau 须配主语变位并接不定式，不能接 qu'il constitue"],
-          ["quel que soit", "quel que soit 后接名词短语，不能引导完整句子 qu'il constitue"],
-          ["malgré", "malgré 是介词，后接名词，不能引导完整句子 il constitue"]
+          ["avoir beau", "avoir beau 须配主语变位并接不定式，不能接 qu'il permet"],
+          ["quel que soit", "quel que soit 后接名词短语，不能引导完整句子 qu'il permet"],
+          ["malgré", "malgré 是介词，后接名词，不能引导完整句子 il permet"]
         ],
-        "y": "il n'en demeure pas moins que 后接直陈式从句（constitue），读到能认（细讲见 B1「对立和让步」）",
+        "y": "il n'en demeure pas moins que 后接直陈式从句（permet），读到能认（细讲见 B1「对立和让步」）",
         "g": "conn-concess-idioms"
       },
       {
@@ -1287,7 +1385,7 @@
         "k": "f",
         "s": "{Quoi qu'il choisisse} finalement, le conseil respectera la procédure prévue.",
         "r": [],
-        "h": "句中划线让步结构的拼写与接续是否成立？（可能无误，也可能需要修改）",
+        "h": "句中划线结构的拼写与用法是否成立？（可能无误，也可能需要修改）",
         "z": "无论他最终作何选择，理事会都将遵守既定程序。",
         "y": "分写 quoi que 表示「无论什么」，在从句中作 choisisse 的宾语并接虚拟式，原句成立（细讲见 B1「对立和让步」）",
         "g": "conn-concess-idioms"

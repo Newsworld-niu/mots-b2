@@ -55,5 +55,40 @@
     "cue": "保留前句的具体方位介词",
     "starts": "devant",
     "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
+  },
+  "opposition-concession:1qz6pkz": {
+    "cue": "Elle modifie le calendrier…",
+    "starts": "Elle modifie le",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-sans-same-diff-subj"
+  },
+  "opposition-concession:wru41a": {
+    "cue": "以 Il a beau 开头",
+    "starts": "Il a beau",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-avoir-beau-form"
+  },
+  "opposition-concession:mt3fu3": {
+    "cue": "Elle a beau…",
+    "starts": "Elle a beau",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-avoir-beau-form"
+  },
+  "opposition-concession:dbz8ap": {
+    "cue": "Bien qu'…",
+    "starts": "Bien qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-bien-que-subj"
+  },
+  "connecteurs:scgr6k": {
+    "cue": "Non seulement 置句首",
+    "starts": "Non seulement",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-ordering-correlatives"
+  },
+  "connecteurs:1vudx5q": {
+    "cue": "把原因放在句首",
+    "starts": "Comme",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-car-comme-puisque"
+  },
+  "connecteurs:1sexdte": {
+    "cue": "改写开头",
+    "starts": "Quant au",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-quant-a-err"
   }
 }
