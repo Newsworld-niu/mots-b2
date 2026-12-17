@@ -307,7 +307,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定愈过去时配 depuis", "status": "unchecked" }
       ],
-      "from": ["F-15", "A-04"]
+      "from": ["F-15", "A-04"],
+      "cross": {
+        "topic": "negative-duration-past",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-before-past" },
+        "peers": [{ "point": "temps-expr", "rule": "te-depuis-imparfait" }]
+      }
     },
     {
       "id": "pqp-before-past-premiere-fois",

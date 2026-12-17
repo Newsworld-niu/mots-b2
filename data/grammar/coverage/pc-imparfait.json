@@ -619,6 +619,10 @@
           {
             "point": "passe-compose",
             "rule": "pc-uses"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-pendant-duree"
           }
         ]
       }
@@ -1576,6 +1580,10 @@
           {
             "point": "pc-imparfait",
             "rule": "depuis-imparfait"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-depuis-imparfait"
           }
         ]
       }

@@ -1043,6 +1043,32 @@
       }
     },
     {
+      "id": "il-y-a-time-ago-point",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-y-a-forms",
+      "claim": "il y a + 时长（不带 que）定位过去某时间点（多久以前），配过去时（时间表达主讲见 temps-expr）。",
+      "cue": "注意分清 il y a 的三种语义",
+      "examples": [
+        "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend."
+      ],
+      "drills": [
+        { "s": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il y a + durée situé dans le passé", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-08"],
+      "cross": {
+        "topic": "il-y-a-time-ago",
+        "owner": { "point": "temps-expr", "rule": "te-ilya-dans" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-uses" },
+          { "point": "impersonnel", "rule": "imp-il-y-a-forms" }
+        ]
+      }
+    },
+    {
       "id": "il-arrive-que-subj",
       "kind": "condition",
       "strength": "must",
@@ -1129,7 +1155,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "天气与报时的无人称主语 il", "status": "unchecked" }
       ],
-      "from": ["F-44"]
+      "from": ["F-44"],
+      "cross": {
+        "topic": "clock-il-est",
+        "owner": { "point": "nombres-temps", "rule": "nt-clock-basic" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-weather-time-ilya" }]
+      }
     },
     {
       "id": "rel-pp-invariable",

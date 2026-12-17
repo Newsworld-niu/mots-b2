@@ -151,9 +151,8 @@ const LOCKED_WRONG = [
   "mots-confondus r10 *toute la jour",
   "mots-confondus r14 *Je pars la maison",
   "mots-confondus r17 *demander une question",
+  // preposition-8c: nt-frequency-tous-par removed overly strict inline *chaque deux jours and *trois fois dans une semaine
   "nombres-temps r2 *le deuxième mai",
-  "nombres-temps r8 *chaque deux jours",
-  "nombres-temps r8 *trois fois dans une semaine",
   // subjonctif is a tiered point (rules by id): r1 subj-etre-avoir
   "subjonctif r1 *soyions",
   "subjonctif r1 *ayiez",
@@ -188,8 +187,8 @@ const LOCKED_WRONG = [
   "passif r10 *Vous êtes demandé de…",
   // pc-imparfait: r11 et-si-suggest
   "pc-imparfait r11 *Et si tu prendrais",
-  // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4
-  "temps-expr r9 *depuis maintenant",
+  // preposition batch (tiered point): temps-expr r10 te-desormais-dorenavant (shifted r9 -> r10 in 8c when te-depuis-imparfait moved to advanced), decide1, pf4
+  "temps-expr r10 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
   // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis (r10 *après finir removed when ant-passe-anterieur-idioms was split in 3a)

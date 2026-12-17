@@ -5,6 +5,7 @@ import test from "node:test";
 import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
+import { skipped } from "../../src/store/grammar-skip.ts";
 import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
@@ -75,6 +76,8 @@ const REQUIRED_ALL = [
   "passe-simple",
   "comparatif",
   "comparaison-nuances",
+  "temps-expr",
+  "nombres-temps",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1183,6 +1186,10 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       "articles-nuances#art-titles-names",
       "contraction#place-names-contract",
     ],
+    "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "number-forms-invariable": ["nombres-temps#nt-vingt-cent-mille", "pluriel#pl-regular-sxz"],
+    "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
     "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
     "certain-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-certains"],
     "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
@@ -3871,6 +3878,7 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
+    "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
   };
   assert.deepEqual(actualCross8b, expectedCross8b);
 
@@ -5897,4 +5905,807 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   }
   assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
   assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
+});
+
+test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, locked pools, cross-links, 1990 dual spelling, legal-variant guards, and drill ledger", () => {
+  const BATCH_8C = ["temps-expr", "nombres-temps"] as const;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const drillById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit, `missing drill ${did}`);
+    return hit;
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const sources = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, sources), []);
+
+  // 1. Locked nomination pools (55 temps-expr + 59 nombres-temps) & per-item drill non-empty
+  const range = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => `${prefix}${String(i + 1).padStart(2, "0")}`);
+  const lockedPools: Record<(typeof BATCH_8C)[number], string[]> = {
+    "temps-expr": [...range("F-T", 24), ...range("A-T", 24), ...range("O-T", 7)],
+    "nombres-temps": [...range("F-N", 28), ...range("A-N", 24), ...range("O-N", 7)],
+  };
+
+  type CrossDef = {
+    topic: string;
+    owner: { point: string; rule: string };
+    peers: { point: string; rule: string }[];
+  };
+  type CovFile = {
+    point: string;
+    candidates: { id: string; by: string; text: string }[];
+    items: { id: string; rule: string; strength: string; drills?: unknown[]; from: string[]; cross?: CrossDef }[];
+    decisions: { id: string; topic: string }[];
+  };
+
+  const ABS_RE = /(?:一律|永远|只有|绝不|总是|所有|唯一|全部)/u;
+  const CIRCLE_RE = /[①②③④⑤⑥⑦⑧⑨⑩]/u;
+  const allCrossEndpoints = new Set<string>();
+  const actualCross8c: Record<string, [string, ...string[]]> = {};
+
+  for (const id of BATCH_8C) {
+    const cov = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as CovFile;
+    assert.deepEqual(
+      cov.candidates.map((c) => c.id),
+      lockedPools[id],
+      `${id}: locked nomination pool mismatch`,
+    );
+    const claimed = new Set(cov.items.flatMap((it) => it.from));
+    for (const cid of lockedPools[id]) {
+      assert.ok(claimed.has(cid), `${id}: unclaimed candidate ${cid}`);
+    }
+    assert.ok(cov.decisions.length >= 4, `${id}: expected >= 4 decisions`);
+
+    const pt = pointById(id);
+    assert.equal(pt.format, "tiered");
+    assert.ok(pt.motto && [...pt.motto].length <= 60, `${id}: motto missing or > 60 chars`);
+    assert.ok(pt.decide && pt.decide.length >= 2 && pt.decide.length <= 6, `${id}: decide missing or out of 2..6`);
+    const qrefs = (pt.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(qrefs.length, 1, `${id}: expected exactly 1 quickref table`);
+    assert.ok(qrefs[0].rows.length <= 10, `${id}: quickref > 10 rows`);
+    assert.ok(qrefs[0].headers.length <= 4, `${id}: quickref > 4 cols`);
+
+    // Contiguous rule groups, title <= 30, 2..8 examples, >= 3 retained drills per rule, no ABS_RE or circled nums
+    const seenGroups = new Set<string>();
+    let prevGroup: string | undefined;
+    for (const r of pt.rules) {
+      if (r.group !== prevGroup) {
+        assert.ok(!seenGroups.has(r.group ?? ""), `${id}: non-contiguous rule group ${r.group}`);
+        seenGroups.add(r.group ?? "");
+        prevGroup = r.group;
+      }
+      assert.ok([...r.h].length <= 30, `${id}/${r.id}: title > 30 chars`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex count out of 2..8`);
+      for (const [fr] of r.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${r.id}: Han in ex fr`);
+        assert.ok(!fr.includes("↔"), `${id}/${r.id}: ↔ in ex fr`);
+        assert.doesNotMatch(fr, /[（）]/u, `${id}/${r.id}: fullwidth parens in ex fr`);
+      }
+      assert.doesNotMatch(r.text, ABS_RE, `${id}/${r.id}: ABS_RE in rule text`);
+      assert.doesNotMatch(r.text, CIRCLE_RE, `${id}/${r.id}: circled number in rule text`);
+      const count = pt.drills.filter((d) => d.g === r.id).length;
+      assert.ok(count >= 3, `${id}/${r.id}: expected >= 3 retained drills, got ${count}`);
+    }
+    for (const pf of pt.pitfalls ?? []) {
+      assert.doesNotMatch(pf.why, ABS_RE, `${id}: ABS_RE in pitfall why: ${pf.why}`);
+    }
+    for (const t of pt.tables ?? []) {
+      for (const cell of [t.title, t.caption ?? "", t.note ?? "", ...t.headers, ...t.rows.flat()]) {
+        assert.doesNotMatch(cell, ABS_RE, `${id}: ABS_RE in table ${t.title}: ${cell}`);
+      }
+    }
+    for (const step of pt.decide ?? []) assert.doesNotMatch(step, ABS_RE, `${id}: ABS_RE in decide: ${step}`);
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.z, ABS_RE, `${id}/${d.id}: ABS_RE in z: ${d.z}`);
+      assert.doesNotMatch(d.y, ABS_RE, `${id}/${d.id}: ABS_RE in y: ${d.y}`);
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt] ?? "";
+          assert.ok(why.trim().length > 0, `${id}/${d.id}: missing distractor reason for ${opt}`);
+          assert.doesNotMatch(why, ABS_RE, `${id}/${d.id}: ABS_RE in distractor reason for ${opt}: ${why}`);
+          assert.equal(personLeak(ans, opt), null, `${id}/${d.id}: personLeak on ${ans} vs ${opt}`);
+        }
+      }
+    }
+
+    for (const it of cov.items) {
+      assert.ok(Array.isArray(it.drills) && it.drills.length >= 1, `${id}/${it.id}: expected >= 1 drill`);
+      if (it.cross) {
+        const sig: [string, ...string[]] = [
+          `${it.cross.owner.point}#${it.cross.owner.rule}`,
+          ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross8c[it.cross.topic]) {
+          assert.deepEqual(actualCross8c[it.cross.topic], sig, `inconsistent 8c cross ${it.cross.topic}`);
+        } else {
+          actualCross8c[it.cross.topic] = sig;
+        }
+        const eps = [it.cross.owner, ...it.cross.peers];
+        for (const a of eps) {
+          for (const b of eps) {
+            if (a.point !== b.point) allCrossEndpoints.add(`${a.point}->${b.point}`);
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Rule counts, core counts, and tier promotions
+  const te = pointById("temps-expr");
+  const nt = pointById("nombres-temps");
+  assert.equal(te.rules.length, 16, "temps-expr rule count");
+  assert.equal(nt.rules.length, 17, "nombres-temps rule count");
+  assert.equal(te.rules.filter((r) => r.tier === "core").length, 5, "temps-expr core count");
+  assert.equal(nt.rules.filter((r) => r.tier === "core").length, 5, "nombres-temps core count");
+  for (const rid of ["te-depuis-imparfait", "te-a-partir-durant", "te-deadline-dici-sous"]) {
+    assert.equal(te.rules.find((r) => r.id === rid)?.tier, "advanced", `temps-expr/${rid} must be advanced`);
+  }
+  for (const rid of ["nt-ordinal-and-num-order", "nt-num-as-ordinal-invar", "nt-century-roman", "nt-punctual-approx-time"]) {
+    assert.equal(nt.rules.find((r) => r.id === rid)?.tier, "advanced", `nombres-temps/${rid} must be advanced`);
+  }
+
+  // 3. New drill volume & kind mix in data/grammar/new-drills/coverage-preposition-8c.json
+  type RawNewDrill = { k?: string; s?: string; q?: string; r?: string[]; x?: [string, string][] };
+  const raw8c = JSON.parse(readFileSync("data/grammar/new-drills/coverage-preposition-8c.json", "utf8")) as {
+    drills: Record<(typeof BATCH_8C)[number], RawNewDrill[]>;
+  };
+  const teNew = raw8c.drills["temps-expr"];
+  const ntNew = raw8c.drills["nombres-temps"];
+  const totalNew = teNew.length + ntNew.length;
+  assert.ok(totalNew >= 80 && totalNew <= 150, `8c total new drills ${totalNew} outside 80..150`);
+  assert.equal(teNew.length, 70, "temps-expr new drills count");
+  assert.equal(ntNew.length, 70, "nombres-temps new drills count");
+  for (const [pid, arr] of [
+    ["temps-expr", teNew],
+    ["nombres-temps", ntNew],
+  ] as const) {
+    assert.ok(arr.length >= 40 && arr.length <= 70, `${pid}: new drills ${arr.length} outside 40..70`);
+    const tCount = arr.filter((d) => d.k === "t").length;
+    const fArr = arr.filter((d) => d.k === "f");
+    const fCorrect = fArr.filter((d) => Array.isArray(d.r) && d.r.length === 0).length;
+    assert.ok(tCount >= 5, `${pid}: typing drills ${tCount} < 5`);
+    assert.ok(fArr.length >= 5, `${pid}: fix drills ${fArr.length} < 5`);
+    const ratio = fCorrect / fArr.length;
+    assert.ok(ratio >= 1 / 3 && ratio <= 2 / 3, `${pid}: fix correct ratio ${ratio} outside [1/3, 2/3]`);
+  }
+
+  // 4. Complete 16 cross-topic signatures & newly added related edges actually used
+  const expectedCross8c: Record<string, [string, ...string[]]> = {
+    "an-annee-duration": ["mots-confondus#mc-an-jour-duree", "temps-expr#te-pendant-duree"],
+    "an-jour-frequency": ["mots-confondus#mc-an-jour-duree", "nombres-temps#nt-frequency-tous-par"],
+    "bounded-duration-pc": ["pc-imparfait#bounded-duration", "passe-compose#pc-uses", "temps-expr#te-pendant-duree"],
+    "clock-il-est": ["nombres-temps#nt-clock-basic", "impersonnel#imp-weather-time-ilya"],
+    "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
+    "depuis-imparfait": ["pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
+    "depuis-negative-pc": ["temps-expr#te-depuis-neg-pc", "present#depuis"],
+    "depuis-noun-vs-clause": ["temps-expr#te-depuis-que", "anteriorite#ant-jusqua-depuis"],
+    "depuis-present": ["temps-expr#te-depuis-present", "present#depuis"],
+    "duree-que": ["temps-expr#te-ca-fait-voila-que", "impersonnel#imp-il-y-a-forms", "mise-en-relief#mr-voila-duree"],
+    "duree-que-past-frame": ["mise-en-relief#mr-voila-duree", "pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "il-y-a-time-ago": ["temps-expr#te-ilya-dans", "impersonnel#imp-il-y-a-forms", "passe-compose#pc-uses"],
+    "jusqua-noun-vs-clause": ["anteriorite#ant-jusqua-depuis", "temps-expr#te-a-partir-durant"],
+    "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
+    "negative-duration-past": ["plus-que-parfait#pqp-before-past", "temps-expr#te-depuis-imparfait"],
+    "number-forms-invariable": ["nombres-temps#nt-vingt-cent-mille", "pluriel#pl-regular-sxz"],
+    "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
+    "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
+    "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
+  };
+  assert.deepEqual(actualCross8c, expectedCross8c);
+
+  const addedRelated8c: Record<string, readonly string[]> = {
+    "temps-expr": ["mise-en-relief", "impersonnel", "mots-confondus", "lieu", "plus-que-parfait"],
+    "nombres-temps": ["adj-agree", "mots-confondus", "impersonnel", "articles-nuances", "pluriel"],
+    "plus-que-parfait": ["temps-expr"],
+    pluriel: ["nombres-temps"],
+    "passe-compose": ["temps-expr"],
+    lieu: ["temps-expr"],
+    "adj-agree": ["nombres-temps"],
+    "mots-confondus": ["nombres-temps"],
+    impersonnel: ["nombres-temps"],
+    "articles-nuances": ["nombres-temps"],
+  };
+  for (const [pid, targets] of Object.entries(addedRelated8c)) {
+    const rel = pointById(pid).related ?? [];
+    for (const target of targets) {
+      assert.ok(rel.includes(target), `${pid}: missing added related edge ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: added related edge ${target} unused by 8c cross`);
+    }
+  }
+
+  // 5. Six defective old drills, preserved locks, drill-changes & skip compatibility
+  const d1hxf7h4 = drillById(te, "temps-expr:1hxf7h4");
+  assert.equal(d1hxf7h4.k, "c");
+  assert.ok(!d1hxf7h4.o.includes("depuis") && !d1hxf7h4.o.includes("pendant"), "1hxf7h4 must not fault depuis/pendant");
+
+  assert.equal(te.drills.some((d) => d.s === "Je reviens après une heure, attends-moi ici."), false, "1wce40i rewritten");
+  const dZqa97c = drillById(te, "temps-expr:zqa97c");
+  assert.equal(dZqa97c.k, "f");
+  assert.equal(gradeWritten(dZqa97c, "dans").result, "right");
+
+  const d5owv78 = drillById(te, "temps-expr:5owv78");
+  assert.equal(d5owv78.k, "c");
+  assert.doesNotMatch(d5owv78.h ?? "", /复合过去时|未完成过去时|现在时/u, "5owv78 hint must not leak tense");
+  assert.match(d5owv78.s, /j'espère enfin le retrouver cette semaine/u);
+
+  const dCrclad = drillById(te, "temps-expr:crclad");
+  assert.equal(dCrclad.k, "c");
+  assert.doesNotMatch(dCrclad.e?.Depuis ?? "", /不能单用|不能单独使用/u, "crclad must allow standalone depuis");
+
+  const d9l617o = drillById(te, "temps-expr:9l617o");
+  assert.equal(d9l617o.k, "f");
+  for (const ans of ["trois semaines plus tard", "trois semaines après", "après trois semaines", "au bout de trois semaines"]) {
+    assert.equal(gradeWritten(d9l617o, ans).result, "right", `9l617o must accept ${ans}`);
+  }
+  const refRule = te.rules.find((r) => r.id === "te-ref-plus-tard")!;
+  assert.match(refRule.text, /通常不用 dans/u);
+  const matTemps = (data.matrices ?? []).find((m) => m.id === "mat-temps-prep");
+  assert.ok(matTemps, "missing mat-temps-prep");
+  assert.doesNotMatch(JSON.stringify(matTemps), /只能从现在/u, "mat-temps-prep must not conflict with te-ref-plus-tard");
+
+  const dLr0n7r = drillById(nt, "nombres-temps:lr0n7r");
+  assert.equal(dLr0n7r.k, "c");
+  assert.ok(!dLr0n7r.o.includes("demie"), "lr0n7r must not penalize legal midi et demie");
+
+  const dIapaa7 = drillById(nt, "nombres-temps:iapaa7");
+  assert.equal(dIapaa7.k, "c");
+  assert.ok(!dIapaa7.o.includes("un"), "iapaa7 must not penalize legal moins un quart");
+
+  const d186p80p = drillById(nt, "nombres-temps:186p80p");
+  assert.equal(d186p80p.k, "c");
+  assert.ok(!d186p80p.o.includes("C'est"), "186p80p must not penalize spoken C'est + clock");
+
+  const d12v9bbx = drillById(nt, "nombres-temps:12v9bbx");
+  assert.equal(d12v9bbx.k, "f");
+  assert.match(d12v9bbx.h ?? "", /规范书面写法/u);
+  assert.equal(gradeWritten(d12v9bbx, "un jour sur deux").result, "right");
+  assert.equal(gradeWritten(d12v9bbx, "chaque deux jours").result, "wrong");
+
+  const dA4zsto = drillById(nt, "nombres-temps:a4zsto");
+  assert.equal(dA4zsto.k, "f");
+  assert.equal(gradeWritten(dA4zsto, "par mois").result, "right");
+  assert.equal(gradeWritten(dA4zsto, "le mois").result, "right");
+
+  const dWp4c0 = drillById(nt, "nombres-temps:wp4c0");
+  assert.equal(dWp4c0.k, "f");
+  assert.equal(gradeWritten(dWp4c0, "le soir").result, "right");
+  assert.equal(gradeWritten(dWp4c0, "en soirée").result, "right");
+
+  // Rewritten drills in drill-changes.json + old skip records match successors
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  for (const [oldId, newId] of [
+    ["temps-expr:l67wt0", "temps-expr:5owv78"],
+    ["temps-expr:1wce40i", "temps-expr:zqa97c"],
+  ] as const) {
+    const rec = changes.find((c) => c.from === oldId);
+    assert.ok(rec && "to" in rec && rec.to === newId, `expected drill-changes ${oldId} -> ${newId}`);
+    const successor = drillById(te, newId);
+    assert.ok(te.drillAliases?.[newId]?.includes(oldId), `${oldId} missing from drillAliases[${newId}]`);
+    assert.equal(skipped(te, successor, new Set([oldId])), true, `old skip ${oldId} must skip ${newId}`);
+  }
+
+  // 6. 1990 dual spelling acceptance & cross-point clock telling consistency
+  const r1990 = nt.rules.find((r) => r.id === "nt-1990-hyphens")!;
+  assert.doesNotMatch(r1990.text, /million.*仍不连字符/u, "nt-1990-hyphens must not falsely claim million never hyphenates");
+  assert.match(r1990.text, /OQLF/u);
+  for (const [did, trad, rect] of [
+    ["nombres-temps:73cg9c", "vingt et un", "vingt-et-un"],
+    ["nombres-temps:sv1u4z", "trente et un", "trente-et-un"],
+    ["nombres-temps:1mji4yu", "trente et une", "trente-et-une"],
+    ["nombres-temps:49fe5z", "trois cent cinquante", "trois-cent-cinquante"],
+    ["nombres-temps:1wiy05v", "quatre mille", "quatre-mille"],
+    ["nombres-temps:ktusse", "deux cent", "deux-cent"],
+    ["nombres-temps:1kg54od", "deux cent", "deux-cent"],
+  ] as const) {
+    const dr = drillById(nt, did);
+    assert.equal(dr.k === "t" || dr.k === "f", true);
+    if (dr.k === "t" || dr.k === "f") {
+      assert.equal(gradeWritten(dr, trad).result, "right", `${did} must accept traditional ${trad}`);
+      assert.equal(gradeWritten(dr, rect).result, "right", `${did} must accept 1990 ${rect}`);
+    }
+  }
+  const clockRule = nt.rules.find((r) => r.id === "nt-clock-basic")!;
+  const impClockRule = pointById("impersonnel").rules.find((r) => r.id === "imp-weather-time-ilya")!;
+  assert.match(clockRule.text, /c'est.*读到能认/u, "nt-clock-basic must match impersonnel spoken c'est stance");
+  assert.match(impClockRule.text, /c'est.*读到能认/u, "impersonnel must keep spoken c'est stance");
+
+  // 7. Context-aware legal-variant guard across ALL drills of temps-expr & nombres-temps (with positive & negative fixtures)
+  type MinimalDrill =
+    | { k: "c"; id?: string; s: string; b: [number, number]; o: string[]; h?: string }
+    | { k: "f"; id?: string; s: string; b: [number, number]; r: string[]; h?: string }
+    | { k: "t" | "x" | "o"; id?: string; s: string; h?: string };
+
+  const scanLegalVariants8c = (drills: readonly MinimalDrill[]): string[] => {
+    const violations: string[] = [];
+    const substitute = (s: string, b: [number, number], fill: string) => s.slice(0, b[0]) + fill + s.slice(b[1]);
+    for (const d of drills) {
+      const label = d.id ?? d.s;
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const sent = substitute(d.s, d.b, opt);
+          if (/(?:^|[\s«(])à l'(?:automne|été|hiver)\b/iu.test(sent)) violations.push(`${label}: penalized à l'automne/été/hiver (${opt})`);
+          if (/\b(?:midi|minuit)\s+et\s+demie\b/iu.test(sent)) violations.push(`${label}: penalized midi/minuit et demie (${opt})`);
+          if (/\bmoins\s+un\s+quart\b/iu.test(sent)) violations.push(`${label}: penalized moins un quart (${opt})`);
+          if (/\bc'est\s+(?:midi|minuit|(?:une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+heures?)\b/iu.test(sent))
+            violations.push(`${label}: penalized spoken c'est + clock (${opt})`);
+          if (/\bfois\s+(?:la\s+semaine|le\s+mois|l'an)\b/iu.test(sent))
+            violations.push(`${label}: penalized literary fois la semaine/l'an (${opt})`);
+          if (/\bdepuis\s+(?:une|deux|trois|quatre|cinq|six|dix|le\s+temps)\b[^.?!]*\bqu(?:e|')/iu.test(sent))
+            violations.push(`${label}: penalized Depuis + durée + que (${opt})`);
+          if (/\bdix-huit\s+heures\s+et\s+demie\b/iu.test(sent))
+            violations.push(`${label}: penalized dix-huit heures et demie (${opt})`);
+          if (/\bchaque\s+(?:deux|trois|quatre|cinq|six|dix|\d+)\s+\p{L}+s\b/iu.test(sent) && !/规范书面写法/u.test(d.h ?? ""))
+            violations.push(`${label}: penalized chaque + plural without 规范书面写法 prompt (${opt})`);
+        }
+      } else if (d.k === "f" && d.r.length > 0) {
+        const span = d.s.slice(d.b[0], d.b[1]);
+        if (/(?:^|[\s«(])à l'(?:automne|été|hiver)\b/iu.test(d.s) && /automne|été|hiver|à/iu.test(span))
+          violations.push(`${label}: fix faults à l'automne/été/hiver`);
+        if (/\b(?:midi|minuit)\s+et\s+demie\b/iu.test(d.s) && /demie/iu.test(span))
+          violations.push(`${label}: fix faults midi/minuit et demie`);
+        if (/\bmoins\s+un\s+quart\b/iu.test(d.s) && /un|quart/iu.test(span))
+          violations.push(`${label}: fix faults moins un quart`);
+        if (/\bdix-huit\s+heures\s+et\s+demie\b/iu.test(d.s) && /demie/iu.test(span))
+          violations.push(`${label}: fix faults dix-huit heures et demie`);
+        if (/\bchaque\s+(?:deux|trois|quatre|cinq|six|dix|\d+)\s+\p{L}+s\b/iu.test(d.s) && /chaque/iu.test(span) && !/规范书面写法/u.test(d.h ?? ""))
+          violations.push(`${label}: fix faults chaque + plural without 规范书面写法 prompt`);
+      }
+    }
+    return violations;
+  };
+
+  // Positive fixtures: bad drills MUST be caught by scanLegalVariants8c
+  assert.ok(
+    scanLegalVariants8c([
+      { k: "c", id: "bad-midi", s: "Le service commence à midi et demi.", b: [30, 34], o: ["demi", "demie"] },
+      { k: "c", id: "bad-quart", s: "Rendez-vous à huit heures moins le quart.", b: [32, 34], o: ["le", "un"] },
+      { k: "c", id: "bad-cest", s: "Il est neuf heures.", b: [0, 6], o: ["Il est", "C'est"] },
+      { k: "c", id: "bad-chaque", s: "Le bus passe toutes les deux heures.", b: [13, 23], o: ["toutes les", "chaque"] },
+      { k: "f", id: "bad-automne", s: "La saison démarre à l'automne prochain.", b: [18, 29], r: ["en automne"] },
+    ]).length === 5,
+    "positive fixtures must all be caught",
+  );
+  // Negative fixtures: legitimate drills (e.g., original-correct fix or explicit 规范书面写法 prompt) MUST pass
+  assert.deepEqual(
+    scanLegalVariants8c([
+      { k: "c", id: "ok-chaque", s: "Le bus passe toutes les deux heures.", b: [13, 23], o: ["toutes les", "chaque"], h: "请按规范书面写法选择" },
+      { k: "f", id: "ok-automne", s: "La saison démarre à l'automne prochain.", b: [18, 29], r: [] },
+    ]),
+    [],
+    "negative fixtures must pass cleanly",
+  );
+  // Real atlas scan across ALL retained drills of 8c
+  assert.deepEqual(scanLegalVariants8c([...te.drills, ...nt.drills]), []);
+
+  // 8. Rework R1–R4 positive/negative regression assertions
+  // R1: mettre + duration + pour + inf. is valid; mettre is not restricted to human subjects
+  const d1p1ybao = drillById(te, "temps-expr:1p1ybao");
+  assert.equal(d1p1ybao.k, "f");
+  assert.deepEqual(d1p1ybao.r, []);
+  assert.equal(gradeWritten(d1p1ybao, "pour").result, "right");
+  assert.equal(gradeWritten(d1p1ybao, "de").result, "wrong");
+  const dU0c1g5 = drillById(te, "temps-expr:u0c1g5");
+  assert.equal(dU0c1g5.k, "c");
+  assert.ok(!dU0c1g5.o.includes("pour"), "u0c1g5 must not list pour as a distractor");
+  const d14dbux3 = drillById(te, "temps-expr:14dbux3");
+  assert.equal(d14dbux3.k, "c");
+  assert.ok(d14dbux3.o.includes("met"), "14dbux3 keeps met distractor");
+  assert.match(d14dbux3.e?.met ?? "", /\bme\b/u, "14dbux3 met reason must point to indirect object me");
+  assert.doesNotMatch(d14dbux3.e?.met ?? "", /人作主语|须为人/u);
+  const enAccRule = te.rules.find((r) => r.id === "te-en-accomplish")!;
+  assert.match(enAccRule.text, /\{p:à\}\s*\/\s*\{p:pour\}/u, "te-en-accomplish must allow à / pour");
+  assert.doesNotMatch(enAccRule.text, /主语须为人|人作主语/u);
+
+  // R2: duration + auparavant accepted; rule no longer restricts auparavant to duration-less use
+  const d1ul1flb = drillById(te, "temps-expr:1ul1flb");
+  assert.equal(d1ul1flb.k, "t");
+  for (const ok of ["plus tôt", "avant", "auparavant"]) assert.equal(gradeWritten(d1ul1flb, ok).result, "right", `1ul1flb ${ok}`);
+  assert.equal(gradeWritten(d1ul1flb, "il y a").result, "wrong");
+  const dTjpymo = drillById(te, "temps-expr:tjpymo");
+  assert.equal(dTjpymo.k, "f");
+  for (const ok of ["six mois plus tôt", "six mois avant", "six mois auparavant"])
+    assert.equal(gradeWritten(dTjpymo, ok).result, "right", `tjpymo ${ok}`);
+  assert.equal(gradeWritten(dTjpymo, "plus tôt six mois").result, "wrong");
+  assert.doesNotMatch(refRule.text, /不接具体时长|无时长副词用 auparavant/u);
+  const refFormulaText = Array.isArray(refRule.formula) ? refRule.formula.join("\n") : (refRule.formula ?? "");
+  assert.doesNotMatch(refFormulaText, /无时长副词用 auparavant/u);
+
+  // R3 & R9: all named written/fix/transform drills accept legal forms and reject real errors
+  const r3Cases: readonly [typeof te, string, readonly string[], readonly string[]][] = [
+    [te, "temps-expr:x09kf3", ["depuis", "après"], ["pendant", "avant"]],
+    [nt, "nombres-temps:15qfit3", ["au", "du"], ["en"]],
+    [
+      nt,
+      "nombres-temps:nv27vi",
+      ["dans les années", "pendant les années", "durant les années", "lors des années"],
+      [
+        "en les années",
+        "dès les années",
+        "à partir des années",
+        "à l'époque des années",
+        // Legal French, but longer than the 3 words the hint allows
+        "au cours des années",
+        "dans le courant des années",
+        "dans le cours des années",
+        "en cours des années",
+      ],
+    ],
+    [nt, "nombres-temps:hr9y3o", ["le matin", "en matinée", "au matin"], ["dans le matin", "ce matin", "avant midi", "tôt le matin", "les matins"]],
+    [
+      nt,
+      "nombres-temps:wp4c0",
+      ["le soir", "en soirée", "au soir"],
+      [
+        "dans le soir",
+        "chaque soir",
+        "ce soir",
+        "le soir venu",
+        "à la nuit tombée",
+        "tard le soir",
+        // Legal French, but longer than the 2 words the hint allows
+        "dans la soirée",
+        "au cours de la soirée",
+        "en cours de soirée",
+        "dans le courant de la soirée",
+        "pendant la soirée",
+        "durant la soirée",
+      ],
+    ],
+    [nt, "nombres-temps:a4zsto", ["par mois", "le mois", "chaque mois", "tous les mois"], ["par le mois", "dans le mois", "chaque début de mois", "tous les mois de l'année"]],
+    [te, "temps-expr:1t5wpfd", ["Désormais", "Dorénavant", "Maintenant"], ["Depuis maintenant"]],
+    [
+      te,
+      "temps-expr:k5p9tg",
+      [
+        "Désormais",
+        "Dorénavant",
+        "À compter d'aujourd'hui",
+        "À compter de maintenant",
+        "À dater d'aujourd'hui",
+        "Maintenant",
+        "À présent",
+      ],
+      [
+        "Depuis maintenant",
+        "Depuis peu",
+        "Depuis aujourd'hui",
+        "À partir de cet instant",
+        "À compter de cet instant",
+        "Dès cet instant",
+        // Legal or attested, but excluded by the hint (no noun but « jour », at most 3 words with « présent »)
+        "À compter de la date de ce jour",
+        "À partir du jour présent",
+        "À partir d'à présent",
+      ],
+    ],
+    [nt, "nombres-temps:xh2d79", ["midi et demi", "midi et demie", "midi trente"], ["midi et demis", "douze heures trente", "midi 30"]],
+    [
+      te,
+      "temps-expr:14xtnt5",
+      [
+        "L'année dernière, nous sommes restés deux semaines en Corse.",
+        "L'année dernière, nous sommes restés en Corse deux semaines.",
+        "L'année dernière nous sommes restés deux semaines en Corse.",
+        "L'année dernière nous sommes restés en Corse deux semaines.",
+      ],
+      // Legal French, but the hint now fixes the opening « L'année dernière, nous sommes restés »
+      [
+        "En Corse nous sommes restés deux semaines l'année dernière.",
+        "En Corse, nous sommes restés deux semaines l'année dernière.",
+        "Nous sommes restés deux semaines en Corse l'année dernière.",
+        "Nous sommes restés, l'année dernière, deux semaines en Corse.",
+        "Nous sommes restés deux semaines, l'année dernière, en Corse.",
+        "Nous sommes restés deux semaines l'année dernière en Corse.",
+        // Legal emphatic commas (OQLF 23405), but the hint only allows one after the opening phrase
+        "L'année dernière, nous sommes restés en Corse, deux semaines.",
+        "L'année dernière nous sommes restés en Corse, deux semaines.",
+        "L'année dernière, nous sommes restés deux semaines, en Corse.",
+        "L'année dernière nous sommes restés deux semaines, en Corse.",
+        "L'année dernière, nous sommes restés, deux semaines, en Corse.",
+        "L'année dernière, nous sommes restés depuis deux semaines en Corse.",
+      ],
+    ],
+    [
+      te,
+      "temps-expr:yoxptn",
+      [
+        "Je travaille dans cette entreprise depuis cinq ans.",
+        "Je travaille depuis cinq ans dans cette entreprise.",
+        "Depuis cinq ans, je travaille dans cette entreprise.",
+        "Depuis cinq ans je travaille dans cette entreprise.",
+        "Dans cette entreprise, je travaille depuis cinq ans.",
+        "Dans cette entreprise je travaille depuis cinq ans.",
+      ],
+      [
+        "Je travaille dans cette entreprise il y a cinq ans.",
+        "Depuis cinq ans, dans cette entreprise, je travaille.",
+        // Legal French (OQLF 23405), but the hint only allows a comma after an opening phrase
+        "Je travaille, depuis cinq ans, dans cette entreprise.",
+        "Je travaille, dans cette entreprise, depuis cinq ans.",
+        "Je travaille dans cette entreprise, depuis cinq ans.",
+        "Je travaille depuis cinq ans, dans cette entreprise.",
+        "Depuis cinq ans, je travaille, dans cette entreprise.",
+        "Dans cette entreprise, je travaille, depuis cinq ans.",
+      ],
+    ],
+    [te, "temps-expr:190asz7", ["il y a", "voilà", "voici"], ["dans", "depuis", "cela fait"]],
+    [te, "temps-expr:12wwj93", ["il y a", "voilà", "voici"], ["depuis", "avant", "cela fait"]],
+    [nt, "nombres-temps:nlq670", ["à midi", "à douze heures"], ["à midi heures", "midi heures", "le midi", "vers midi", "à midi précis"]],
+    [
+      te,
+      "temps-expr:9l617o",
+      [
+        "trois semaines plus tard",
+        "trois semaines après",
+        "après trois semaines",
+        "au bout de trois semaines",
+      ],
+      [
+        "dans trois semaines",
+        "trois semaines après les épreuves",
+        "trois semaines après cela",
+        // Legal French, but excluded by the hint (no « passé », a prepositional phrase must use « bout »)
+        "passé trois semaines",
+        "au terme de trois semaines",
+        "à l'issue de trois semaines",
+        "à la fin de trois semaines",
+      ],
+    ],
+    [te, "temps-expr:1w3ckq8", ["Depuis que"], ["Depuis", "Depuis le moment où", "Depuis le jour où", "Maintenant que"]],
+    [te, "temps-expr:1wqdwqm", ["Depuis que"], ["Depuis", "Depuis le moment où", "Depuis le jour où", "Maintenant que"]],
+    [te, "temps-expr:1713xfe", ["plus tard", "après"], ["après sa parution", "après 2020", "ultérieurement"]],
+    [te, "temps-expr:1ul1flb", ["plus tôt", "avant", "auparavant"], ["avant sa réouverture", "avant cela", "antérieurement"]],
+    [
+      te,
+      "temps-expr:tjpymo",
+      ["six mois plus tôt", "six mois avant", "six mois auparavant"],
+      ["six mois à l'avance", "six mois avant la réouverture", "six mois antérieurement"],
+    ],
+    [te, "temps-expr:8nzthq", ["Depuis combien de temps", "Depuis combien d'années"], ["Depuis combien de mois", "Depuis combien de trimestres", "Depuis quand"]],
+    [
+      te,
+      "temps-expr:1158w50",
+      ["J'en ai pour dix minutes environ.", "J'en ai pour environ dix minutes.", "J'en ai environ pour dix minutes."],
+      ["J'en ai pour dix minutes environ avec ce réglage.", "J'en ai pour dix minutes, environ."],
+    ],
+    [
+      te,
+      "temps-expr:1ltsnwz",
+      [
+        "Depuis que j'ai arrêté le café le soir, je dors beaucoup mieux.",
+        "Depuis que j'ai arrêté le café le soir je dors beaucoup mieux.",
+        "Je dors beaucoup mieux depuis que j'ai arrêté le café le soir.",
+        "Je dors beaucoup mieux, depuis que j'ai arrêté le café le soir.",
+      ],
+      [
+        "Depuis j'ai arrêté le café le soir, je dors beaucoup mieux.",
+        // Legal French, but the hint keeps each clause in one piece with a comma only between them
+        "Je dors, depuis que j'ai arrêté le café le soir, beaucoup mieux.",
+        "Depuis que j'ai arrêté le café, le soir, je dors beaucoup mieux.",
+      ],
+    ],
+    [
+      nt,
+      "nombres-temps:12v9bbx",
+      ["tous les deux jours", "tous les 2 jours", "un jour sur deux", "1 jour sur 2"],
+      [
+        "chaque deux jours",
+        "une fois tous les deux jours",
+        "de deux jours l'un",
+        // Legal French, but excluded by the hint (keep « deux » and « jour(s) », no « intervalle »)
+        "une journée sur deux",
+        "un jour oui, un jour non",
+        "à deux jours d'intervalle",
+      ],
+    ],
+    // Round 4: legal emphatic commas or added words that the visible hint now rules out
+    [
+      te,
+      "temps-expr:1gsvg6u",
+      ["Ça fait cinq ans que j'habite dans ce quartier.", "Cela fait cinq ans que j'habite dans ce quartier."],
+      ["Ça fait cinq ans que j'habite, dans ce quartier.", "Dans ce quartier, ça fait cinq ans que j'habite."],
+    ],
+    [
+      te,
+      "temps-expr:193r2qh",
+      [
+        "Ça faisait vingt minutes que nous attendions le bus quand l'averse a commencé.",
+        "Cela faisait vingt minutes que nous attendions le bus, quand l'averse a commencé.",
+      ],
+      ["Quand l'averse a commencé, ça faisait vingt minutes que nous attendions le bus."],
+    ],
+    [te, "temps-expr:195t0il", ["Voilà deux ans qu'il a quitté Marseille."], ["Voilà 2 ans qu'il a quitté Marseille."]],
+    [
+      te,
+      "temps-expr:rccdv2",
+      [
+        "À partir de maintenant, la médiathèque ouvre aussi le dimanche matin.",
+        "À partir de maintenant la médiathèque ouvre aussi le dimanche matin.",
+      ],
+      ["À partir de maintenant, la médiathèque ouvre aussi, le dimanche matin."],
+    ],
+    [
+      nt,
+      "nombres-temps:19tg2ct",
+      ["Ce festival de musique a lieu au mois de juillet."],
+      ["Ce festival de musique a lieu, au mois de juillet.", "Ce festival de musique a lieu au cours du mois de juillet."],
+    ],
+    [
+      nt,
+      "nombres-temps:1xrcd60",
+      ["Je nage à la piscine tous les deux jours.", "Je nage à la piscine tous les 2 jours."],
+      ["Je nage à la piscine, tous les deux jours."],
+    ],
+    [
+      nt,
+      "nombres-temps:yns2ec",
+      ["Prenez la ligne quatre-vingt pour aller au port."],
+      ["Prenez la ligne quatre-vingt, pour aller au port."],
+    ],
+    [
+      nt,
+      "nombres-temps:fhk06a",
+      ["Le dernier métro passe à minuit et demi.", "Le dernier métro passe à minuit et demie."],
+      ["Le dernier métro passe, à minuit et demi.", "À minuit et demi passe le dernier métro."],
+    ],
+    [
+      nt,
+      "nombres-temps:10q5f3z",
+      ["Le dernier bus passe à minuit moins le quart."],
+      ["Le dernier bus passe, à minuit moins le quart."],
+    ],
+    [nt, "nombres-temps:8cvoot", ["en retard"], ["plus tard", "trop tard", "avec retard"]],
+  ];
+  for (const [pt, id, rights, wrongs] of r3Cases) {
+    const dr = drillById(pt, id);
+    assert.equal(dr.k === "t" || dr.k === "f" || dr.k === "x", true, `${id} must be written`);
+    if (dr.k === "t" || dr.k === "f" || dr.k === "x") {
+      for (const ans of rights) assert.equal(gradeWritten(dr, ans).result, "right", `${id} must accept "${ans}"`);
+      for (const bad of wrongs) assert.equal(gradeWritten(dr, bad).result, "wrong", `${id} must reject "${bad}"`);
+    }
+  }
+  assert.match(drillById(te, "temps-expr:x09kf3").h ?? "", /动身之后至今/u);
+  assert.match(
+    drillById(te, "temps-expr:k5p9tg").h ?? "",
+    /从今以后.*单个副词.*现在\s*\/\s*今天.*收尾.*除 jour 外不用名词，带 présent 的不超过 3 个词.*不再用 depuis，也不说「从此刻、这一刻起」/u,
+  );
+  assert.match(drillById(nt, "nombres-temps:nv27vi").h ?? "", /八十年代期间/u);
+  assert.match(drillById(te, "temps-expr:1qwece3").h ?? "", /vivre/u);
+  assert.match(drillById(te, "temps-expr:1w3ckq8").h ?? "", /自从……以来.*2 个词的连词/u);
+  assert.match(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /不加表持续的介词/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1vxm7e1").h ?? "", /2 个词/u);
+  assert.match(drillById(nt, "nombres-temps:cawygr").h ?? "", /介词搭配/u);
+  // R9 (round 2): legal readings that the visible hint, not the hidden translation, must rule out
+  assert.match(drillById(nt, "nombres-temps:wp4c0").h ?? "", /不是「每晚」/u);
+  assert.match(drillById(nt, "nombres-temps:hr9y3o").h ?? "", /不是「今早」或「每天早上」/u);
+  assert.match(drillById(nt, "nombres-temps:c52y5p").h ?? "", /定冠词 le/u);
+  assert.match(drillById(nt, "nombres-temps:19tg2ct").h ?? "", /à 的缩合形式/u);
+  assert.match(drillById(nt, "nombres-temps:13jz88v").h ?? "", /名词 bouteille/u);
+  assert.match(drillById(nt, "nombres-temps:8cvoot").h ?? "", /不用 avec/u);
+  assert.match(drillById(nt, "nombres-temps:12v9bbx").h ?? "", /不另加 une fois/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:12v9bbx").h ?? "", /4 个词/u);
+  assert.match(drillById(te, "temps-expr:8sy96n").h ?? "", /从现在算起/u);
+  for (const id of ["temps-expr:10l0imd", "temps-expr:1qwece3", "temps-expr:punmz0", "temps-expr:8khyhg"]) {
+    assert.match(drillById(te, id).h ?? "", /不用进行体短语/u, `${id} must rule out être en train de`);
+    assert.doesNotMatch(drillById(te, id).h ?? "", /1 个词/u, `${id} must not spoil simple vs compound tense`);
+  }
+
+  // R3 & R9 (round 3): the visible hint closes the answer form, so open synonyms no longer need to be enumerated
+  for (const [pt, id, closed] of [
+    [te, "temps-expr:14xtnt5", /以 L'année dernière 开头，紧接 nous sommes restés；时长与地点先后不限，其余照抄；只有句首的 L'année dernière 后可以加逗号/u],
+    [te, "temps-expr:9l617o", /保留原时长.*副词、介词或介词短语；不重复考试，不加其他词.*不用 passé.*须含 bout/u],
+    [te, "temps-expr:1wqdwqm", /2 个词/u],
+    [te, "temps-expr:1ltsnwz", /其余词语照抄，两部分各自词序不变、不拆开.*只有两部分之间可以加逗号/u],
+    [te, "temps-expr:yoxptn", /其余词语不变.*句首、动词后或句末，动词不放句末；只有句首的时间或地点短语后可以加逗号/u],
+    [te, "temps-expr:1713xfe", /1–2 个词的副词性说法，不加名词、代词或年份/u],
+    [te, "temps-expr:1ul1flb", /1–2 个词的副词性说法，不加名词或代词/u],
+    [te, "temps-expr:tjpymo", /保留原时长.*不用 avance，不加其他名词或代词/u],
+    [te, "temps-expr:12wwj93", /不用 faire，不另加词/u],
+    [te, "temps-expr:190asz7", /不用 faire，不另加词/u],
+    [te, "temps-expr:8nzthq", /不用月、周、天作单位/u],
+    [te, "temps-expr:1158w50", /不再提 ce réglage/u],
+    [te, "temps-expr:x09kf3", /1 个介词/u],
+    [nt, "nombres-temps:wp4c0", /共 2 个词，以原句名词 soir 或它的同根名词收尾；不是「每晚」「今晚」/u],
+    [nt, "nombres-temps:nv27vi", /共 3 个词，保留 les années.*不用 courant.*不用「时代、时期」义的名词/u],
+    [nt, "nombres-temps:hr9y3o", /2 个词，含表示「早上」的名词/u],
+    [nt, "nombres-temps:a4zsto", /不是「当月之内一次」；保留名词 mois，以它收尾，不超过 3 个词/u],
+    [nt, "nombres-temps:nlq670", /介词 à 不变.*不加副词/u],
+    [nt, "nombres-temps:12v9bbx", /现代通行说法，保留数字「二」和名词 jour\(s\)，不用 intervalle/u],
+    [nt, "nombres-temps:xh2d79", /全部用字母拼写/u],
+  ] as const) {
+    assert.match(drillById(pt, id).h ?? "", closed, `${id} hint must close the answer form`);
+  }
+  assert.doesNotMatch(drillById(te, "temps-expr:1w3ckq8").y, /必须改为/u);
+
+  // R3 (round 4): a comma before or around a late adverbial is legal (OQLF 23405), so every transform drill must
+  // state its comma rule, unless only a numeral inside the sentence is respelled.
+  const numeralOnly = new Set(["nombres-temps:1n0cj1g", "nombres-temps:1k0fcj1"]);
+  const transforms8c = [...te.drills, ...nt.drills].flatMap((d) => (d.k === "x" ? [d] : []));
+  assert.equal(transforms8c.length, 15);
+  for (const d of transforms8c) {
+    const id = d.id ?? "";
+    if (numeralOnly.has(id)) {
+      assert.match(d.h ?? "", /把数字 \d+ 改写成法语拼写/u, `${id} must only respell the numeral`);
+      continue;
+    }
+    assert.match(d.h ?? "", /逗号/u, `${id} hint must state its comma rule`);
+    if (/不加逗号/u.test(d.h ?? "")) assert.ok(d.a.every((a) => !a.includes(",")), `${id} answers must follow the comma rule`);
+  }
+  // Explanations call the longer or comma-marked forms legal, only outside the hint
+  for (const [pt, id] of [
+    [nt, "nombres-temps:wp4c0"],
+    [nt, "nombres-temps:nv27vi"],
+    [te, "temps-expr:14xtnt5"],
+    [te, "temps-expr:yoxptn"],
+    [te, "temps-expr:1ltsnwz"],
+    [te, "temps-expr:9l617o"],
+  ] as const) {
+    assert.match(drillById(pt, id).y, /合法，只是(?:超出本题限定|不合本题提示)/u, id);
+  }
+
+  // R4: no over-strong syntactic assertions in 1088f7a or te-pendant-duree
+  const d1088f7a = drillById(nt, "nombres-temps:1088f7a");
+  assert.equal(d1088f7a.k, "c");
+  for (const reason of Object.values(d1088f7a.e ?? {})) {
+    assert.doesNotMatch(reason, /不能再直接接|不接 chaque semaine/u, `1088f7a over-strong reason: ${reason}`);
+  }
+  const pendRule = te.rules.find((r) => r.id === "te-pendant-duree")!;
+  assert.match(pendRule.text, /dernier\s*\/\s*prochain/u, "te-pendant-duree must note dernier/prochain exception");
+  assert.match(pendRule.text, /tout le jour/u, "te-pendant-duree must note literary tout le jour");
+
+  // R7 (round 2): te-pendant-an-annee-link genuinely judges counting an & jour + retains long form
+  const teCov = JSON.parse(readFileSync("data/grammar/coverage/temps-expr.json", "utf8")) as {
+    items: { id: string; claim: string; drills: { s: string }[] }[];
+  };
+  const anLink = teCov.items.find((it) => it.id === "te-pendant-an-annee-link")!;
+  const anLinkStems = anLink.drills.map((d) => d.s);
+  assert.ok(!anLinkStems.includes("J'ai fait mes études à Lyon pendant trois ans."), "1jukgk8 only tests pendant, must not be mapped");
+  assert.ok(
+    !anLinkStems.includes("L'hiver dernier, il a neigé sans interruption pendant trois jours."),
+    "i603ov only tests pendant, must not be mapped",
+  );
+  const dCx1gdv = drillById(te, "temps-expr:cx1gdv");
+  assert.equal(dCx1gdv.k, "f");
+  assert.deepEqual(dCx1gdv.r, []);
+  assert.equal(dCx1gdv.s.slice(...dCx1gdv.b), "deux ans et dix jours");
+  assert.equal(gradeWritten(dCx1gdv, "deux ans et dix jours").result, "right");
+  assert.equal(gradeWritten(dCx1gdv, "deux an et dix jour").result, "wrong");
+  assert.ok(anLinkStems.includes(dCx1gdv.s));
+  assert.ok(anLinkStems.includes(drillById(te, "temps-expr:1kvk9oh").s));
+
+  // R25: te-depuis-neg-pc distinguishes cumulative record (PC) vs continuing habit (present)
+  const negRule = te.rules.find((r) => r.id === "te-depuis-neg-pc")!;
+  assert.match(negRule.text, /习惯/u);
+  assert.match(teCov.items.find((it) => it.id === "te-depuis-neg-pas-pc")!.claim, /习惯/u);
+  const dCv0ak6 = drillById(te, "temps-expr:cv0ak6");
+  assert.equal(dCv0ak6.k, "c");
+  assert.ok(!dCv0ak6.o.includes("n'annule jamais"), "R25: habitual present must not be listed as distractor");
+  assert.match(dCv0ak6.h ?? "", /累计记录/u);
+
+  // R26: no fabricated year words in à l'été prochain / à l'hiver suivant / à l'automne prochain translations
+  const seasonRule = nt.rules.find((r) => r.id === "nt-month-year-season")!;
+  for (const [fr, zh] of seasonRule.ex) {
+    if (/prochain|suivant/u.test(fr)) assert.doesNotMatch(zh, /今年|明年|次年/u, `R26 fabricated year in ${fr} => ${zh}`);
+  }
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1vie6tq").z, /明年|次年/u);
+  assert.doesNotMatch(drillById(nt, "nombres-temps:1x4uv3a").z, /今年|明年/u);
+
+  // R27: nt-clock-basic example uses logical minuit context with exact translation
+  const clockEx2 = clockRule.ex[1];
+  assert.match(clockEx2[0], /moins le quart.*à\} midi.*onze heures.*et demie.*avant minuit/u);
+  assert.doesNotMatch(clockEx2[1], /到达/u);
 });
