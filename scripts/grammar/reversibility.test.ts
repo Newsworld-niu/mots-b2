@@ -143,8 +143,13 @@ test("proof A: every derived rule gives its text back, leaf by leaf, with typogr
   // Coverage 5d batch (pronominaux, passif-autres) adds 6 rules (pronominaux +4, passif-autres +2): 936 + 6 = 942.
   // Coverage 8b batch (lieu, place-prep) adds 6 rules (lieu +3: 11 -> 14, place-prep +3: 12 -> 15): 942 + 6 = 948.
   // Coverage 5c batch (toniques, poss-dem, indefinis) adds 8 rules (toniques +3: 12 -> 15, poss-dem +1: 15 -> 16, indefinis +4: 15 -> 19): 948 + 8 = 956.
-  // Coverage 9b batch (opposition-concession, connecteurs) adds 8 rules (opposition-concession +4: 12 -> 16, connecteurs +4: 10 -> 14): 956 + 8 = 964.
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 964);
+  // Coverage 3c batch (participe-present, infinitif, passe-simple) adds 9 rules (participe-present +2, infinitif +6, passe-simple +1): 956 + 9 = 965.
+  // Coverage 9c batch (comparatif, comparaison-nuances) adds 5 rules (comparatif +4: 11 -> 15, comparaison-nuances +1: 15 -> 16): 965 + 5 = 970.
+  // Coverage 8c batch (temps-expr, nombres-temps) adds 7 rules (temps-expr +4: 12 -> 16, nombres-temps +3: 14 -> 17): 970 + 7 = 977.
+  // Coverage 6a batch (negation, negation-nuances, restriction) adds 1 rule (negation-nuances +1: 12 -> 13): 977 + 1 = 978.
+  // Coverage 6b batch (cest-ilest, passif) adds 3 rules (cest-ilest +2: 12 -> 14, passif +1: 11 -> 12): 978 + 3 = 981.
+  // Coverage 9b batch (opposition-concession, connecteurs) adds 8 rules (opposition-concession +4: 12 -> 16, connecteurs +4: 10 -> 14): 981 + 8 = 989.
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 989);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);

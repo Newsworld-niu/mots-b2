@@ -195,7 +195,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "常用前置短形容词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "常用前置短形容词", "status": "unchecked" }
       ],
-      "from": ["F-06", "F-07"]
+      "from": ["F-06", "F-07"],
+      "cross": {
+        "topic": "superlatif-adj-position",
+        "owner": { "point": "adj-place", "rule": "adj-before-bags" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-superlatif-basic" }
+        ]
+      }
     },
     {
       "id": "adj-before-autre-meme-num",

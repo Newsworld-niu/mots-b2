@@ -56,6 +56,635 @@
     "starts": "devant",
     "source": "data/grammar/coverage/lieu.json#lieu-spatial-prep-relative"
   },
+  "comparatif:u0azuh": {
+    "cue": "以 Ta voiture 开头",
+    "starts": "Ta voiture",
+    "source": "data/grammar/coverage/comparatif.json#comp-adj-adv-basic"
+  },
+  "comparatif:xse72k": {
+    "cue": "用 plus 构成",
+    "starts": "plus",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-bare-and-verb"
+  },
+  "comparatif:zjrl9p": {
+    "cue": "以 Léa 开头",
+    "starts": "Léa",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-bare-and-verb"
+  },
+  "comparatif:7868t6": {
+    "cue": "以 Ce gâteau 开头",
+    "starts": "Ce gâteau",
+    "source": "data/grammar/coverage/comparatif.json#comp-meilleur-mieux-core"
+  },
+  "comparatif:1516hfu": {
+    "cue": "以 C'est le parc… 开头",
+    "starts": "C'est le parc",
+    "source": "data/grammar/coverage/comparatif.json#comp-superlatif-position"
+  },
+  "comparatif:1kzosfr": {
+    "cue": "以 La robe 开头",
+    "starts": "La robe",
+    "source": "data/grammar/coverage/comparatif.json#comp-noun-verb-aussi-autant-err"
+  },
+  "comparatif:aecsoz": {
+    "cue": "委婉建议语气",
+    "tense": "cond",
+    "compound": false,
+    "source": "data/grammar/coverage/comparatif.json#comp-vaut-mieux-inf-cond"
+  },
+  "comparatif:dfupvv": {
+    "cue": "日常习惯",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/comparatif.json#comp-plus-dun-moins-de-deux-agree"
+  },
+  "comparatif:1uejtgb": {
+    "cue": "以 Ce film 开头",
+    "starts": "Ce film",
+    "source": "data/grammar/coverage/comparatif.json#comp-neg-pas-si-aussi"
+  },
+  "comparatif:1ctx574": {
+    "cue": "以 C'est mon roman… 开头",
+    "starts": "C'est mon roman",
+    "source": "data/grammar/coverage/comparatif.json#comp-poss-superlatif-pre-post"
+  },
+  "comparatif:6bci70": {
+    "cue": "以 Paul 开头（比较对象只写 Marc，不补从句动词）",
+    "starts": "Paul",
+    "source": "data/grammar/coverage/comparatif.json#comp-diff-amount-de"
+  },
+  "comparatif:1yxaduf": {
+    "cue": "用 davantage 构成",
+    "starts": "davantage",
+    "source": "data/grammar/coverage/comparatif.json#comp-davantage-usage"
+  },
+  "comparaison-nuances:1swyfc3": {
+    "cue": "用 pareil 搭配介词",
+    "starts": "pareilles",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-same-pareil-register"
+  },
+  "comparaison-nuances:3yxfi2": {
+    "cue": "补上赘词与中性代词",
+    "structure": "expletive",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-ne-expletif-le-optional"
+  },
+  "comparaison-nuances:mrwvye": {
+    "cue": "用 tel que",
+    "starts": "telles",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-comme-tel-que-agree"
+  },
+  "comparaison-nuances:1gipns6": {
+    "cue": "用 plutôt 构成的表达",
+    "starts": "plutôt",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-choice-plutot-parallel"
+  },
+  "comparaison-nuances:namylh": {
+    "cue": "用 plus … plus … 合并成一句",
+    "starts": "Plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-plus-directions-et"
+  },
+  "comparaison-nuances:1fbes7s": {
+    "cue": "用 plus 构成",
+    "starts": "plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-de-num-boundary"
+  },
+  "comparaison-nuances:46wte9": {
+    "cue": "以 Il commente 开头",
+    "starts": "Il commente",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-comme-si-anterior"
+  },
+  "comparaison-nuances:1qu84xg": {
+    "cue": "用 Plus … plus … 改写",
+    "starts": "Plus",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-plus-plus-noun-de-shift"
+  },
+  "comparaison-nuances:175ndep": {
+    "cue": "用 tel quel",
+    "starts": "telle",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-tel-quel-agree"
+  },
+  "comparaison-nuances:162kgln": {
+    "cue": "以 Nous restons à la maison 开头",
+    "starts": "Nous restons à la",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-choice-plutot-que-de-inf"
+  },
+  "comparaison-nuances:1ajfdee": {
+    "cue": "用 tout 构成",
+    "starts": "tout",
+    "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
+  },
+  "temps-expr:14xtnt5": {
+    "cue": "以 L'année dernière 开头",
+    "starts": "L'année",
+    "source": "data/grammar/coverage/temps-expr.json#te-pendant-optional-after-verb"
+  },
+  "temps-expr:195t0il": {
+    "cue": "用 Voilà … que 改写",
+    "starts": "Voilà",
+    "source": "data/grammar/coverage/temps-expr.json#te-fronted-duration-frames"
+  },
+  "temps-expr:rccdv2": {
+    "cue": "用 À partir de maintenant 改写句首",
+    "starts": "À partir de",
+    "source": "data/grammar/coverage/temps-expr.json#te-desormais-dorenavant-register"
+  },
+  "temps-expr:1158w50": {
+    "cue": "用固定短语 J'en ai … 改写",
+    "starts": "J'en ai",
+    "source": "data/grammar/coverage/temps-expr.json#te-en-avoir-pour"
+  },
+  "nombres-temps:xh2d79": {
+    "cue": "用 midi",
+    "starts": "midi",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-midi-minuit-et-demi"
+  },
+  "nombres-temps:bnwczo": {
+    "cue": "用 en",
+    "starts": "en",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-time-of-day-habit-vs-ee"
+  },
+  "nombres-temps:1ds2i69": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous les",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:1xrcd60": {
+    "cue": "保持原句其余词序",
+    "starts": "Je nage à la piscine",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:yns2ec": {
+    "cue": "保持原句其余词序",
+    "starts": "Prenez la ligne",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-num-ordinal-invar-no-s"
+  },
+  "nombres-temps:19tg2ct": {
+    "cue": "保持原句其余词序",
+    "starts": "Ce festival de musique a lieu",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-month-year-decade"
+  },
+  "nombres-temps:c52y5p": {
+    "cue": "定冠词 le",
+    "starts": "le",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-date-le-premier-cardinal"
+  },
+  "nombres-temps:nppqwa": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "negation:1o8aqu9": {
+    "cue": "以 Non, je 开头，沿用问句时态和动词，保留宾语（原词组或代词），在助动词与分词之间用两词表达「还没读」",
+    "starts": "Non, je",
+    "source": "data/grammar/coverage/negation.json#neg-chain-and-presupposition"
+  },
+  "negation-nuances:1rbd8ox": {
+    "cue": "以 Il a quitté la réunion 开头",
+    "starts": "Il a quitté la réunion",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-sans-neg-words-inf-order"
+  },
+  "negation-nuances:1helz9s": {
+    "cue": "用 encore 构成",
+    "starts": "pas",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "restriction:13sfcz9": {
+    "cue": "用 ni … ni …",
+    "starts": "ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-omit-indef-partitif"
+  },
+  "restriction:176e6g8": {
+    "cue": "用 il n'y a que … qui 改写（其余成分保持原位）",
+    "starts": "Il n'y a que",
+    "source": "data/grammar/coverage/restriction.json#rest-subject-il-ny-a-que-person"
+  },
+  "restriction:cigty8": {
+    "cue": "用 Ni … ni … 合并为一句",
+    "starts": "Ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-subject-cumulative-plural"
+  },
+  "restriction:uwkp4j": {
+    "cue": "用 ni … ni …",
+    "starts": "ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-keep-def-poss-dem-prep"
+  },
+  "restriction:18s32x2": {
+    "cue": "用 plus 构成限制",
+    "starts": "plus",
+    "source": "data/grammar/coverage/restriction.json#rest-sans-ni-and-plus-que"
+  },
+  "restriction:1xfxpag": {
+    "cue": "直接陈述当前常规流程，不用设想、往事或后续安排口吻",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-verb-ne-faire-que-avoir-qua"
+  },
+  "restriction:3ivikr": {
+    "cue": "其余成分保持原位",
+    "starts": "Ce train ne s'arrête",
+    "source": "data/grammar/coverage/restriction.json#rest-ne-que-focus-compound"
+  },
+  "negation:19bp1lp": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je n'ai rencontré",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:76logu": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Elle n'a rien",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:p7jejk": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je ne l'ai pas",
+    "source": "data/grammar/coverage/negation.json#neg-pronoun-clitic-frame"
+  },
+  "negation:1aqv1wm": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je préfère ne pas",
+    "source": "data/grammar/coverage/negation.json#neg-inf-preposed-core"
+  },
+  "negation-nuances:1gczmig": {
+    "cue": "把 encore 改为「不再」，其余成分保持原位，标点不变",
+    "starts": "Elle ne travaille plus",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:z4pc6c": {
+    "cue": "其余成分保持原位",
+    "starts": "Nous n'allons",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:1umoct6": {
+    "cue": "用 pas de … ni de … 改写",
+    "starts": "L'entreprise ne verse pas",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-pas-de-ni-de-symmetry"
+  },
+  "negation-nuances:n703p1": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ppct1n": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ykf03o": {
+    "cue": "句中多了一个否定词，只删不换（不增改其余词）",
+    "starts": "trouvé",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-chain-redundant-pas-error"
+  },
+  "restriction:3arxre": {
+    "cue": "保留 ouvre 和「只在周末营业」之意",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ne-que-no-seulement-blocker"
+  },
+  "negation:f8ffvy": {
+    "cue": "否定变位动词 veux，只调整词序",
+    "starts": "ne veux",
+    "source": "data/grammar/coverage/negation.json#neg-pronoun-semiaux-error"
+  },
+  "negation-nuances:kqk4yu": {
+    "cue": "保留 sais，表达不带时间变化的单纯否定，用现代中性语体，只补一词",
+    "starts": "ne sais",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-ne-alone-blockers-error"
+  },
+  "restriction:t7hlci": {
+    "cue": "保留原时态，只调整否定和主谓配合，表示两人都不知道密码",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-coord-basic"
+  },
+  "restriction:1x1nidn": {
+    "cue": "保留 as，用 avoir 的固定结构表示「只需打电话」",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-verb-ne-faire-que-avoir-qua"
+  },
+  "negation-nuances:m2b7ty": {
+    "cue": "只补一个词，不改原有词语",
+    "starts": "on",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-register-formal-keep-ne"
+  },
+  "negation-nuances:pp0gxi": {
+    "cue": "只删一个词，保留「什么也没解释」之意",
+    "starts": "sans",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-sans-neg-words-inf-order"
+  },
+  "negation:lf5ejk": {
+    "cue": "只删一词，表示无人到场",
+    "starts": "personne",
+    "source": "data/grammar/coverage/negation.json#neg-subject-redundant-pas-error"
+  },
+  "negation:xtvrqe": {
+    "cue": "只删一词，保留「哪儿也没去」之意",
+    "starts": "nulle",
+    "source": "data/grammar/coverage/negation.json#neg-pos-nulle-part-form"
+  },
+  "negation-nuances:1a3cqe9": {
+    "cue": "在不定式 signer 前填两词",
+    "starts": "ne",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-chain-combos-order"
+  },
+  "negation-nuances:ibeqni": {
+    "cue": "直接否定 finir，不用情态动词，用现代中性语体",
+    "tense": "subj",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-expletif-subj-true-neg-error"
+  },
+  "negation-nuances:10t0ibp": {
+    "cue": "只给原句添加一词，用现代中性语体表达单纯否定",
+    "starts": "Je crains qu'elle ne revienne",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-expletif-subj-true-neg-error"
+  },
+  "restriction:14pc7kv": {
+    "cue": "陈述眼下的停运状况，不预告后续安排",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-coord-basic"
+  },
+  "restriction:12f24ee": {
+    "cue": "表示「不只」，用两词，后接泛指复数的不定冠词",
+    "starts": "pas",
+    "source": "data/grammar/coverage/restriction.json#rest-combos-pas-que-link"
+  },
+  "cest-ilest:8r07v5": {
+    "cue": "用中性代词指认照片人物（书面复数，说明当前亲属关系）",
+    "starts": "ce",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ce-sont-plural-register"
+  },
+  "cest-ilest:1sejtmr": {
+    "cue": "书面复数",
+    "starts": "Ce sont",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ce-sont-plural-register"
+  },
+  "cest-ilest:1yhah73": {
+    "cue": "描述她目前的身份（人称代词 + être，承接 ma grand-mère，与 travaille 同时态）",
+    "starts": "elle",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-adj-job-zero-article"
+  },
+  "cest-ilest:1cybiyf": {
+    "cue": "用 avoir 的无人称存在句说明某处目前「有」什么",
+    "starts": "il y",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-il-y-a-existence-and-voici-voila"
+  },
+  "cest-ilest:1rny08f": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-un-job-err"
+  },
+  "cest-ilest:17dvtm7": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:6wencb": {
+    "cue": "改用中性指认句式",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:vtiakw": {
+    "cue": "Cette place, c'est",
+    "starts": "Cette place, c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-general-masc-sg-err"
+  },
+  "cest-ilest:eodr1r": {
+    "cue": "只调整原句主谓结构",
+    "starts": "C'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-tonic-pronoun"
+  },
+  "cest-ilest:3zoayc": {
+    "cue": "人称代词 + être（承接 Mes parents，与 travaillent 同时态）",
+    "starts": "ils",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-ilest-adj-job-zero-article"
+  },
+  "cest-ilest:1syxig3": {
+    "cue": "保留原词 froid",
+    "starts": "j'ai",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-weather-il-fait-and-contrast-err"
+  },
+  "cest-ilest:8hbiy1": {
+    "cue": "说明现行安排，用可省音的中性主语 + être + 介词 à，与 « La réunion commence » 同时态",
+    "starts": "c'est",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-adv-prep-location-time"
+  },
+  "cest-ilest:kazgse": {
+    "cue": "以 Qui 开头",
+    "starts": "Qui",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-questions-singular-both"
+  },
+  "cest-ilest:zj1ero": {
+    "cue": "保留话题 La poste,",
+    "starts": "La poste,",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-cest-adv-prep-location-time"
+  },
+  "cest-ilest:1bfnn0y": {
+    "cue": "保留介词 à",
+    "starts": "à",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-adj-a-patient-and-no-clitic-err"
+  },
+  "cest-ilest:11yvh38": {
+    "cue": "无人称存在表达，与 aime 同时态",
+    "starts": "il y",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-il-y-a-existence-and-voici-voila"
+  },
+  "cest-ilest:1qn0909": {
+    "cue": "用中性指认句式介绍带评价修饰语的职业（含不定冠词，与 aime 同时态）",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "cest-ilest:1c9bzj1": {
+    "cue": "改用中性指认句式修改划线部分，保留职业名词和原时态",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cest-ilest.json#ci-job-modified-cest-article"
+  },
+  "passif:idp13y": {
+    "cue": "未完成过去时",
+    "tense": "imp",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:1d4ua0o": {
+    "cue": "Les demandes…",
+    "starts": "Les demandes",
+    "tense": "fut",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:kzr0rn": {
+    "cue": "Ce jardin…",
+    "starts": "Ce jardin",
+    "tense": "imp",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:179c4qy": {
+    "cue": "用代词式动词，说明目前的常规保存方式",
+    "starts": "se",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:10lehcu": {
+    "cue": "改用 on 开头",
+    "starts": "On",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-alt-on-and-se-faire-boundary"
+  },
+  "passif:1e52f1s": {
+    "cue": "Cette expression…",
+    "starts": "Cette expression s'utilise",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:u0m6gj": {
+    "cue": "日常口语回顾今早已结束的一次会面，不用 venir de，与 « La directrice les a reçues » 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:1jimw64": {
+    "cue": "Les nouvelles consignes…",
+    "starts": "Les nouvelles consignes",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:9gpb8t": {
+    "cue": "用 on 代替被动，日常口语述说入场时已完成的一次动作，不用 venir de，宾语为「我」，与 « Je suis entré » 同时态",
+    "starts": "on",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-no-coi-person-blocker-err"
+  },
+  "passif:td3cf4": {
+    "cue": "Un jour de congé…",
+    "starts": "Un jour de congé",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-no-coi-person-blocker-err"
+  },
+  "passif:142maiw": {
+    "cue": "日常口语承接前句完成动作，与 est arrivée 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "passif:1fhpri5": {
+    "cue": "日常口语叙述修改划线部分，保持被动，与 « Elle a reçu un prix » 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "passif:k3dtb9": {
+    "cue": "用 c'est nous qui",
+    "starts": "c'est nous qui",
+    "source": "data/grammar/coverage/passif.json#passif-agent-pronoun-register"
+  },
+  "passif:1y1d3sz": {
+    "cue": "Les contrats…",
+    "starts": "Les contrats",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-modal-inf-core-err"
+  },
+  "passif:1af32kj": {
+    "cue": "日常口语回顾今早已结束的一次行动，不用 venir de，与 « Les gendarmes ont agi » 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:1nry175": {
+    "cue": "当前要求",
+    "starts": "doit",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-modal-inf-core-err"
+  },
+  "passif:aikhp2": {
+    "cue": "日常口语叙述昨晚已完成的一次表决，与 « On a voté » 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:16uwkdr": {
+    "cue": "保留原时态和施动者，以 Deux suspects 开头",
+    "starts": "Deux suspects",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-ete-invariable-err"
+  },
+  "passif:ggqdzq": {
+    "cue": "不出现施动者，保留原时态，以 Mon vélo 开头",
+    "starts": "Mon vélo",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-alt-on-and-se-faire-boundary"
+  },
+  "passif:8535hj": {
+    "cue": "以 Votre proposition 开头",
+    "starts": "Votre proposition",
+    "source": "data/grammar/coverage/passif.json#passif-core-formation-tenses"
+  },
+  "passif:cmpb60": {
+    "cue": "日常口语表刚才已完成，与 « Nous avons reçu la réponse » 同时态",
+    "starts": "a",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pc-adverb-postposed-neg"
+  },
+  "passif:v7ngys": {
+    "cue": "保留动词 fabriquer",
+    "starts": "est fabriqué",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-pronominal-no-par-agent"
+  },
+  "passif:vqmi2r": {
+    "cue": "按日常对话语体修改划线部分，保持被动，与 nous sommes entrés 同时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "passif:1qb4yr3": {
+    "cue": "以 Nous 直接作主语",
+    "starts": "Nous",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-agent-pronoun-register"
+  },
+  "passif:1qxum9y": {
+    "cue": "用 avoir 作助动词的被动形式（加副词 déjà，先于过去事件 sont rentrés）",
+    "starts": "avait",
+    "tense": "imp",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-pqp-recent-cond-subj"
+  },
+  "passif:sgx0rx": {
+    "cue": "保留动词 comporter、原时态和原宾语",
+    "starts": "comporte",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/passif.json#passif-measure-and-restricted-verbs"
+  },
+  "passif:k2a2fu": {
+    "cue": "与 « On a invité Sophie » 保持同一时态",
+    "tense": "pres",
+    "compound": true,
+    "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
   "opposition-concession:1qz6pkz": {
     "cue": "Elle modifie le calendrier…",
     "starts": "Elle modifie le",

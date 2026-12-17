@@ -1740,7 +1740,20 @@
       ],
       "from": [
         "F-37"
-      ]
+      ],
+      "cross": {
+        "topic": "neutral-ce-vs-ca-subject",
+        "owner": {
+          "point": "poss-dem",
+          "rule": "dem-neutral-ceci-cela-ca"
+        },
+        "peers": [
+          {
+            "point": "cest-ilest",
+            "rule": "ci-tense-neg-neutral"
+          }
+        ]
+      }
     },
     {
       "id": "dem-neutral-ce-ca-register",

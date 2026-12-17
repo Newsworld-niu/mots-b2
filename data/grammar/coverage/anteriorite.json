@@ -259,7 +259,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "après + 不定式过去时", "status": "unchecked" }
       ],
-      "from": ["F-10", "A-05", "O-06"]
+      "from": ["F-10", "A-05", "O-06"],
+      "cross": {
+        "topic": "apres-inf-passe",
+        "owner": { "point": "infinitif", "rule": "inf-passe" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-apres-inf-passe" }]
+      }
     },
     {
       "id": "ant-apres-inf-pres-error",
@@ -519,7 +524,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "jusqu'à + 名词与 jusqu'à ce que + 虚拟式", "status": "unchecked" }
       ],
-      "from": ["F-34", "F-35", "A-16", "O-21"]
+      "from": ["F-34", "F-35", "A-16", "O-21"],
+      "cross": {
+        "topic": "jusqua-noun-vs-clause",
+        "owner": { "point": "anteriorite", "rule": "ant-jusqua-depuis" },
+        "peers": [{ "point": "temps-expr", "rule": "te-a-partir-durant" }]
+      }
     },
     {
       "id": "ant-jusqua-missing-ce-error",
@@ -601,7 +611,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis 与 depuis que 的体貌和时态选择", "status": "unchecked" }
       ],
-      "from": ["F-38", "F-39", "A-15", "O-23"]
+      "from": ["F-38", "F-39", "A-15", "O-23"],
+      "cross": {
+        "topic": "depuis-noun-vs-clause",
+        "owner": { "point": "temps-expr", "rule": "te-depuis-que" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-jusqua-depuis" }]
+      }
     },
     {
       "id": "ant-apres-pronominal-person",
@@ -915,7 +930,8 @@
         "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
-          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
         ]
       }
     },
@@ -1042,7 +1058,10 @@
       "cross": {
         "topic": "passe-anterieur-literary",
         "owner": { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
-        "peers": [{ "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" }]
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" },
+          { "point": "passe-simple", "rule": "ps-passe-anterieur" }
+        ]
       }
     },
     {

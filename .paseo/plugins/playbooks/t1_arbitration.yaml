@@ -1,0 +1,50 @@
+title: T1 分歧路由与条件裁决
+description: 仅供 t123 内部使用。两份评估齐备后由引擎路由，任一方报 major 才调用 Fable 一次。
+hidden: true
+inputs:
+  request: { type: string, required: true }
+  constraints: { type: string, default: "" }
+  draft_plan: { type: string, required: true }
+  draft_root_cause: { type: string, required: true }
+  critique_neon: { type: string, required: true }
+  critique_opus: { type: string, required: true }
+  draft_divergence: { type: enum, values: [none, major], required: true }
+  neon_divergence: { type: enum, values: [none, minor, major], required: true }
+  opus_divergence: { type: enum, values: [none, minor, major], required: true }
+outputs:
+  ruling: { type: string, value: "{{ steps.fable.outputs.ruling }}" }
+steps:
+  - id: route
+    title: T1 引擎路由（不调用模型，分支仅表示首个命中来源）
+    branch:
+      cases:
+        - { name: draft_major, if: { draft_divergence: major } }
+        - { name: neon_major, if: { neon_divergence: major } }
+        - { name: opus_major, if: { opus_divergence: major } }
+        - { name: no_major }
+  - id: fable
+    title: T1 Fable High 裁决（仅重大分歧或架构级疑难决策）
+    needs: [route]
+    when: { steps.route.outcome: [draft_major, neon_major, opus_major] }
+    role:
+      name: planner_fable
+      prompt: |
+        【任务目标】
+        {{ inputs.request }}
+        【补充约束】
+        {{ inputs.constraints }}
+        【Astra 初稿】等级={{ inputs.draft_divergence }}
+        {{ inputs.draft_plan }}
+        【根因分析】
+        {{ inputs.draft_root_cause }}
+        【Neon 技术可行性评估】等级={{ inputs.neon_divergence }}
+        {{ inputs.critique_neon }}
+        【Opus 前端与交互评估】等级={{ inputs.opus_divergence }}
+        {{ inputs.critique_opus }}
+
+        只读核实全部 major 争议，逐项写明争议点、裁定、依据、被否路线及理由、对最终方案的硬性要求。
+        核实后认为并非重大分歧时，明写「并非重大分歧」并给出处理结论。只裁争议，不重写方案，不定 lane。
+        ruling ≤4000 字符，交回 Astra 融合采纳。
+    inputs: [request, constraints, draft_plan, draft_root_cause, critique_neon, critique_opus, draft_divergence, neon_divergence, opus_divergence]
+    outputs:
+      ruling: { type: string, description: 逐项裁定、依据与硬性要求（≤4000 字符） }

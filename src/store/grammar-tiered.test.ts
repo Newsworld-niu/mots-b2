@@ -1247,13 +1247,13 @@ test("syntax-1 batch (Batch 6) tiered points: tagAliases, sectionForTag, tagTier
 test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
   // Expected detail drill counts across all 7 syntax-1 points
   const expectedDetail: Record<string, number> = {
-    negation: 5,
-    "cest-ilest": 2,
-    passif: 3,
-    interrogation: 5,
-    restriction: 1,
+    negation: 8,
+    "cest-ilest": 6,
+    passif: 8,
+    interrogation: 7,
+    restriction: 16,
     "passif-autres": 24,
-    "negation-nuances": 2,
+    "negation-nuances": 20,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;
@@ -1427,7 +1427,7 @@ test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 over
     nominalisation: 12,
     impersonnel: 12,
     causatif: 9,
-    "registre-inversion": 16,
+    "registre-inversion": 18,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;
@@ -1658,8 +1658,8 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
   const expectedDetail: Record<string, number> = {
     "place-prep": 3,
     "mots-confondus": 15,
-    "nombres-temps": 2,
-    "temps-expr": 1,
+    "nombres-temps": 11,
+    "temps-expr": 10,
     adverbes: 27,
     prepositions: 3,
     lieu: 12,
@@ -1920,14 +1920,14 @@ test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, ta
 
 test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
-    comparatif: 1,
+    comparatif: 10,
     anteriorite: 14,
     "cause-consequence": 5,
     "opposition-concession": 11,
     but: 4,
     "discours-indirect": 5,
     connecteurs: 8,
-    "comparaison-nuances": 5,
+    "comparaison-nuances": 13,
     "hypothese-systeme": 6,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {

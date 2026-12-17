@@ -972,7 +972,14 @@
         { "s": "Ce matin, elle m'a salué comme si rien ne s'était passé lors de notre dispute d'hier." }
       ],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "comme si 的时态限制", "status": "unchecked" }],
-      "from": ["F-51", "A-20", "O-25"]
+      "from": ["F-51", "A-20", "O-25"],
+      "cross": {
+        "topic": "comme-si-no-conditionnel",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-comme-si" },
+        "peers": [
+          { "point": "cond-passe", "rule": "cp-concessive-comme-si" }
+        ]
+      }
     },
     {
       "id": "cp-comme-si-err-cond",

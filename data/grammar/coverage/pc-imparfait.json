@@ -619,6 +619,10 @@
           {
             "point": "passe-compose",
             "rule": "pc-uses"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-pendant-duree"
           }
         ]
       }
@@ -1404,7 +1408,20 @@
       ],
       "from": [
         "A-03"
-      ]
+      ],
+      "cross": {
+        "topic": "state-verb-bounded-shift",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "state-verb-shift"
+        },
+        "peers": [
+          {
+            "point": "passe-simple",
+            "rule": "ps-vs-imparfait"
+          }
+        ]
+      }
     },
     {
       "id": "state-verb-shift-possibility",
@@ -1563,6 +1580,10 @@
           {
             "point": "pc-imparfait",
             "rule": "depuis-imparfait"
+          },
+          {
+            "point": "temps-expr",
+            "rule": "te-depuis-imparfait"
           }
         ]
       }
@@ -2130,6 +2151,10 @@
           {
             "point": "imparfait",
             "rule": "imp-stylistic-uses"
+          },
+          {
+            "point": "passe-simple",
+            "rule": "ps-vs-imparfait"
           }
         ]
       }

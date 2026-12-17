@@ -983,24 +983,7 @@
         "F-14",
         "A-06",
         "O-05"
-      ],
-      "cross": {
-        "topic": "de-sorte-que-mood",
-        "owner": {
-          "point": "but",
-          "rule": "but-de-sorte-mood"
-        },
-        "peers": [
-          {
-            "point": "connecteurs",
-            "rule": "conn-consequence"
-          },
-          {
-            "point": "subj-indicatif",
-            "rule": "mood-de-sorte-que"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "conn-conseq-degree-err",

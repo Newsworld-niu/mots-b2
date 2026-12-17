@@ -235,7 +235,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "il fait、il y a 与 être 的分工", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称构式与表语", "status": "unchecked" }
       ],
-      "from": ["F-03", "A-02", "O-03"]
+      "from": ["F-03", "A-02", "O-03"],
+      "cross": {
+        "topic": "weather-feeling-object-contrast",
+        "owner": { "point": "cest-ilest", "rule": "ci-weather-il-fait" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-avoir-etats" }]
+      }
     },
     {
       "id": "mc-avoir-besoin-envie-de",
@@ -525,6 +530,32 @@
       }
     },
     {
+      "id": "mc-bon-bien-comparatif-bridge",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mc-bon-bien-adj-adv",
+      "claim": "原级用 bon / bien，比较级见 comparatif。",
+      "cue": "bon、mauvais、rapide 是形容词，修饰名词或作表语",
+      "examples": [
+        "C'est un {a:bon} film et les acteurs jouent {a:bien}."
+      ],
+      "drills": [
+        { "s": "Elle chante très bien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon/bien 原级与比较级分工", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-19", "O-31"],
+      "cross": {
+        "topic": "bon-bien-meilleur-mieux",
+        "owner": { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-irregular-common" },
+          { "point": "mots-confondus", "rule": "mc-bon-bien-adj-adv" }
+        ]
+      }
+    },
+    {
       "id": "mc-bon-bien-err-rapide",
       "kind": "error",
       "strength": "must",
@@ -652,7 +683,16 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级与 trop 的程度加强", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较结构程度词", "status": "unchecked" }
       ],
-      "from": ["F-30", "A-24", "O-39", "O-41"]
+      "from": ["F-30", "A-24", "O-39", "O-41"],
+      "cross": {
+        "topic": "comparatif-gap-modifiers",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-gap-modifiers" },
+        "peers": [
+          { "point": "adverbes", "rule": "adv-degree-intensifiers" },
+          { "point": "comparatif", "rule": "comp-meilleur-mieux" },
+          { "point": "mots-confondus", "rule": "mc-tres-beaucoup" }
+        ]
+      }
     },
     {
       "id": "mc-tres-adj-participle",
@@ -802,7 +842,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 与 c'est bien 的语义分工", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性表语 bon 与 bien", "status": "unchecked" }
       ],
-      "from": ["F-33", "A-25", "A-26", "O-35"]
+      "from": ["F-33", "A-25", "A-26", "O-35"],
+      "cross": {
+        "topic": "cest-bon-vs-bien",
+        "owner": { "point": "mots-confondus", "rule": "mc-cest-bon-bien" },
+        "peers": [{ "point": "cest-ilest", "rule": "ci-cest-comment" }]
+      }
     },
     {
       "id": "mc-cest-bon-done-signal",
@@ -909,7 +954,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "an/année、jour/journée 对比", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词短长形体貌差异", "status": "unchecked" }
       ],
-      "from": ["F-37", "A-28", "O-44"]
+      "from": ["F-37", "A-28", "O-44"],
+      "cross": {
+        "topic": "an-annee-duration",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "temps-expr", "rule": "te-pendant-duree" }]
+      }
     },
     {
       "id": "mc-an-jour-err-age-toute",
@@ -958,7 +1008,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "数词配 années 与 l'an dernier 变体", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词搭配边界", "status": "unchecked" }
       ],
-      "from": ["F-39", "F-40", "A-29", "A-30", "O-47", "O-48"]
+      "from": ["F-39", "F-40", "A-29", "A-30", "O-47", "O-48"],
+      "cross": {
+        "topic": "an-jour-frequency",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "nombres-temps", "rule": "nt-frequency-tous-par" }]
+      }
     },
     {
       "id": "mc-neuf-nouveau-core",

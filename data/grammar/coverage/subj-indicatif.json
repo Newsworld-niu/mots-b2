@@ -1118,7 +1118,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "已确定先行词后的关系从句用直陈式", "status": "unchecked" }
       ],
-      "from": ["F-63", "A-14"]
+      "from": ["F-63", "A-14"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
+        ]
+      }
     },
     {
       "id": "si-rel-sought-neg-pref",
@@ -1142,7 +1150,10 @@
       "cross": {
         "topic": "relative-subjonctif",
         "owner": { "point": "subj-indicatif", "rule": "mood-relative-subj" },
-        "peers": [{ "point": "subjonctif", "rule": "subj-relative-superlative" }]
+        "peers": [
+          { "point": "comparatif", "rule": "comp-superlatif-nuances" },
+          { "point": "subjonctif", "rule": "subj-relative-superlative" }
+        ]
       }
     },
     {
@@ -1218,10 +1229,6 @@
           "rule": "but-de-sorte-mood"
         },
         "peers": [
-          {
-            "point": "connecteurs",
-            "rule": "conn-consequence"
-          },
           {
             "point": "subj-indicatif",
             "rule": "mood-de-sorte-que"
@@ -1420,7 +1427,8 @@
         "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
-          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
         ]
       }
     },
@@ -1442,7 +1450,15 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Ne explétif", "topic": "赘词 ne 与真否定 ne … pas 的语义对比", "status": "unchecked" }
       ],
-      "from": ["F-73", "A-13"]
+      "from": ["F-73", "A-13"],
+      "cross": {
+        "topic": "ne-expletif-comparatif",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-comp-bound" }
+        ]
+      }
     },
     {
       "id": "si-ne-expletif-neg-fear-sans-que",
@@ -1494,6 +1510,10 @@
           "rule": "mood-ne-expletif"
         },
         "peers": [
+          {
+            "point": "negation-nuances",
+            "rule": "nn-sans-neg"
+          },
           {
             "point": "opposition-concession",
             "rule": "oc-sans-que"

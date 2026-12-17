@@ -379,7 +379,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "找出有语法错误的一项：[A] Ce quartier est [B] beaucoup plus bon [C] que l'ancien [D] pour les familles.",
     options: ["[A] Ce quartier est", "[B] beaucoup plus bon", "[C] que l'ancien", "[D] pour les familles."],
     answer: 1,
-    why: "形容词 bon 的优等比较级为不规则形式 meilleur，法语严禁说 plus bon。",
+    why: "形容词 bon 的优等比较级通常为不规则形式 meilleur，此处表示街区更好应写 bien / beaucoup meilleur（plus bon 仅偶见于两种性质对举的特殊语境，不用于本句）。",
   },
 
   // ==================== DIFFICULTY 3 (B1 · 14 core items: 8 structure, 4 lexique, 2 error; +4 in EXPANSION below) ====================
@@ -844,10 +844,10 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     difficulty: 5,
     point: "comparaison-nuances",
     tag: "cn-plus-plus",
-    prompt: "找出有语法错误的一项：[A] Plus les loyers [B] grimpent en ville, [C] et plus les familles [D] s'éloignent du centre.",
-    options: ["[A] Plus les loyers", "[B] grimpent en ville,", "[C] et plus les familles", "[D] s'éloignent du centre."],
-    answer: 2,
-    why: "成比例句式 Plus ..., plus ... 两个分句之间直接用逗号衔接，规范书面语法中不在第二个 plus 前加连词 et。",
+    prompt: "找出有语法错误的一项：[A] Le plus les loyers [B] grimpent en ville, [C] plus les familles [D] s'éloignent du centre.",
+    options: ["[A] Le plus les loyers", "[B] grimpent en ville,", "[C] plus les familles", "[D] s'éloignent du centre."],
+    answer: 0,
+    why: "成比例句式 Plus ..., plus ... 的分句前不加定冠词 le，应直接写作 Plus les loyers grimpent en ville（不能说 Le plus...）。",
   },
 
   // ==================== DIFFICULTY 6 (C1 · 14 core items: 8 structure, 4 lexique, 2 error; +4 in EXPANSION below) ====================
@@ -871,7 +871,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "Les syndicats redoutent que la fusion des deux services ____ entraîne des suppressions de postes.",
     options: ["n'en", "ne pas", "n'", "pas"],
     answer: 2,
-    why: "redouter que（担心……会发生）后接虚拟式并加无否定含义的赘词 ne，元音前省音为 n'entraîne。",
+    why: "肯定主句 redouter que（担心……会发生）后接虚拟式，书面语常带无否定意义的赘词 ne（可选，省略同样正确），在元音开头的 entraîne 前省音为 n'。",
   },
   {
     id: "gs-73",
@@ -882,7 +882,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "Sans garanties écrites sur les salaires, les représentants du personnel ____ sauraient signer ce protocole.",
     options: ["n'en", "ne pas", "point", "ne"],
     answer: 3,
-    why: "条件式 saurait / sauraient 单用 ne（不加 pas）接不定式是典雅书面否定 ne sauraient signer（绝不能签署）。",
+    why: "正式书面语中条件式 ne saurait / ne sauraient 单用 ne（不加 pas）接不定式表示能力否定「无法 / 不能」（相当于 ne pourraient pas），而非「不知道」。",
   },
   {
     id: "gs-74",
@@ -926,7 +926,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "Le directeur financier a présenté le bilan annuel comme si la crise énergétique n'____ aucun impact.",
     options: ["a eu", "aurait eu", "ait eu", "avait eu"],
     answer: 3,
-    why: "comme si（就好像……一样）遵循与 si 相同的时态铁律，表示先于主句的虚构过去情况须用愈过去时 n'avait eu（绝不用条件式或虚拟式）。",
+    why: "comme si（就好像……一样）引导与事实不符的比拟，现代法语不接条件式（aurait eu）或虚拟式过去时（ait eu），表示先于主句的假设情况用愈过去时 n'avait eu（文学体另有虚拟式愈过去时，此处选项未列出）。",
   },
   {
     id: "gs-78",

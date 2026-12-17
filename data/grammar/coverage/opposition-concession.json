@@ -1479,6 +1479,10 @@
         },
         "peers": [
           {
+            "point": "negation-nuances",
+            "rule": "nn-sans-neg"
+          },
+          {
             "point": "opposition-concession",
             "rule": "oc-sans-que"
           }

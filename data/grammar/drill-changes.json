@@ -5,5 +5,19 @@
   { "from": "lieu:1xg665x", "to": "lieu:lzfnvc" },
   { "from": "place-prep:ess3dy", "to": "place-prep:1kakuck" },
   { "from": "place-prep:1aquz0c", "to": "place-prep:1m05gbq" },
+  { "from": "participe-present:mv62zb", "to": "participe-present:mefzyo" },
+  { "from": "infinitif:o0g8z0", "to": "infinitif:cf90qi" },
+  { "from": "infinitif:19b90qk", "to": "infinitif:12aipv5" },
+  { "from": "passe-simple:1kjjof9", "to": "passe-simple:1hdhz6z" },
+  { "from": "passe-simple:1200f5h", "to": "passe-simple:1tjoz8i" },
+  {
+    "from": "comparatif:bz6g0h",
+    "retired": "动词后 plus que 的读音据 OQLF 存在 [plys] 与 [ply] 两读，原题将 /ply/ 判错失准，撤题改以稳定对立新题替代。"
+  },
+  { "from": "temps-expr:l67wt0", "to": "temps-expr:5owv78" },
+  { "from": "temps-expr:1wce40i", "to": "temps-expr:zqa97c" },
+  { "from": "negation-nuances:1qbpj01", "to": "negation-nuances:n703p1" },
+  { "from": "negation-nuances:1xq1nxj", "to": "negation-nuances:23h4mo" },
+  { "from": "passif:1b3myjx", "to": "passif:aikhp2" },
   { "from": "opposition-concession:mz2gp7", "to": "opposition-concession:qc5tww" }
 ]

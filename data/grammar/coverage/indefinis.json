@@ -913,7 +913,14 @@
       ],
       "from": [
         "F-22"
-      ]
+      ],
+      "cross": {
+        "topic": "aucun-indef-neg-det",
+        "owner": { "point": "indefinis", "rule": "indef-aucun-personne-rien" },
+        "peers": [
+          { "point": "negation", "rule": "neg-personne-aucun-pos" }
+        ]
+      }
     },
     {
       "id": "indef-aucun-double-pas-err",
@@ -977,7 +984,14 @@
       ],
       "from": [
         "F-24"
-      ]
+      ],
+      "cross": {
+        "topic": "personne-rien-subject-neg",
+        "owner": { "point": "negation", "rule": "neg-subject-neg" },
+        "peers": [
+          { "point": "indefinis", "rule": "indef-aucun-personne-rien" }
+        ]
+      }
     },
     {
       "id": "indef-personne-vs-une-personne",
@@ -2002,7 +2016,14 @@
       "from": [
         "F-25",
         "O-05"
-      ]
+      ],
+      "cross": {
+        "topic": "rien-personne-compound-pos",
+        "owner": { "point": "negation", "rule": "neg-personne-aucun-pos" },
+        "peers": [
+          { "point": "indefinis", "rule": "indef-neg-position-combos" }
+        ]
+      }
     },
     {
       "id": "indef-neg-combos-sans-elliptic",
@@ -2043,7 +2064,14 @@
         "O-04",
         "O-06",
         "O-13"
-      ]
+      ],
+      "cross": {
+        "topic": "neg-combos-sans-elliptic",
+        "owner": { "point": "negation-nuances", "rule": "nn-chain-position" },
+        "peers": [
+          { "point": "indefinis", "rule": "indef-neg-position-combos" }
+        ]
+      }
     },
     {
       "id": "indef-rien-a-faire-pref",

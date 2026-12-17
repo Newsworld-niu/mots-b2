@@ -3541,7 +3541,20 @@
         "F-78",
         "A-04",
         "O-05"
-      ]
+      ],
+      "cross": {
+        "topic": "depuis-negative-pc",
+        "owner": {
+          "point": "temps-expr",
+          "rule": "te-depuis-neg-pc"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "depuis"
+          }
+        ]
+      }
     },
     {
       "id": "uses-current",

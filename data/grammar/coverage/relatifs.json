@@ -1567,7 +1567,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "où + 不定式关系结构", "status": "unchecked" }
       ],
-      "from": ["F-47"]
+      "from": ["F-47"],
+      "cross": {
+        "topic": "relative-infinitive",
+        "owner": { "point": "infinitif", "rule": "inf-relative" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-ou-place" },
+          { "point": "relatifs-composes", "rule": "rc-rien-quoi" }
+        ]
+      }
     },
     {
       "id": "rel-proverbial-antecedentless-qui",
@@ -1613,7 +1621,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系从句中虚拟式与直陈式选择边界", "status": "unchecked" }
       ],
-      "from": ["F-48"]
+      "from": ["F-48"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
+        ]
+      }
     }
   ]
 }

@@ -704,7 +704,14 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "valoir mieux 后接不定式", "status": "unchecked" }
       ],
-      "from": ["F-27"]
+      "from": ["F-27"],
+      "cross": {
+        "topic": "vaut-mieux-advice",
+        "owner": { "point": "comparatif", "rule": "comp-vaut-mieux" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-advice-expect" }
+        ]
+      }
     },
     {
       "id": "cond-advice-expect-vaudrait-que",

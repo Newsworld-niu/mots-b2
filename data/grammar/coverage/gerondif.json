@@ -983,7 +983,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动形容词与现在分词区分", "status": "unchecked" }
       ],
-      "from": ["F-40"]
+      "from": ["F-40"],
+      "cross": {
+        "topic": "ppres-vs-adj",
+        "owner": { "point": "participe-present", "rule": "ppres-vs-adj" },
+        "peers": [{ "point": "gerondif", "rule": "ger-vs-ppres" }]
+      }
     },
     {
       "id": "ger-vs-ppres-initial-cause-formal",
@@ -1020,7 +1025,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词与动形容词拼写分化", "status": "unchecked" }
       ],
-      "from": ["A-04"]
+      "from": ["A-04"],
+      "cross": {
+        "topic": "ppres-spell-pairs",
+        "owner": { "point": "participe-present", "rule": "ppres-spell-pairs" },
+        "peers": [{ "point": "gerondif", "rule": "ger-vs-ppres" }]
+      }
     },
     {
       "id": "ger-compound-form-anterior",

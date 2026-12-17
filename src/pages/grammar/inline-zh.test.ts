@@ -115,14 +115,17 @@ const LOCKED_WRONG = [
   "y-en r3 *J'y ne vais plus",
   "y-en r9 *il en y a",
   "y-en r12 *achetées",
-  // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r10 comp-poss-superlatif
+  // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r9 comp-poss-superlatif, r12 comp-lexical-davantage
   "comparatif r1 *aussi de",
   "comparatif r1 *Il travaille aussi que moi",
   "comparatif r2 *plus bon",
   "comparatif r2 *plus bien",
   "comparatif r4 *plus pire",
   "comparatif r5 *il faut mieux",
-  "comparatif r10 *ma la meilleure amie",
+  "comparatif r9 *ma la meilleure amie",
+  "comparatif r12 *d'avantage",
+  "comparatif r12 *plus supérieur",
+  "comparatif r12 *supérieur que",
   // pronoun batch (tiered point) + coverage 5d: pronominaux
   "pronominaux r2 *Paul et Marc s'ont perdus",
   "pronominaux r2 *se ne sont pas",
@@ -148,9 +151,8 @@ const LOCKED_WRONG = [
   "mots-confondus r10 *toute la jour",
   "mots-confondus r14 *Je pars la maison",
   "mots-confondus r17 *demander une question",
+  // preposition-8c: nt-frequency-tous-par removed overly strict inline *chaque deux jours and *trois fois dans une semaine
   "nombres-temps r2 *le deuxième mai",
-  "nombres-temps r8 *chaque deux jours",
-  "nombres-temps r8 *trois fois dans une semaine",
   // subjonctif is a tiered point (rules by id): r1 subj-etre-avoir
   "subjonctif r1 *soyions",
   "subjonctif r1 *ayiez",
@@ -175,18 +177,17 @@ const LOCKED_WRONG = [
   "double-pronoms r5 *toi-en",
   "double-pronoms r6 *il en y a",
   "double-pronoms r7 *présente-moi-lui",
-  // syntax-1 batch (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi, r10 passif-exceptions
+  // syntax-1 / syntax-6b (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi (duplicate *Vous êtes demandé de… on r10 passif-exceptions deduplicated in 6b D3)
   "passif r1 *étée",
   "passif r1 *étés",
   "passif r4 *entouré des arbres",
   "passif r7 *Je suis dit",
   "passif r7 *J'ai été offert",
   "passif r7 *Vous êtes demandé de…",
-  "passif r10 *Vous êtes demandé de…",
   // pc-imparfait: r11 et-si-suggest
   "pc-imparfait r11 *Et si tu prendrais",
-  // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4
-  "temps-expr r9 *depuis maintenant",
+  // preposition batch (tiered point): temps-expr r10 te-desormais-dorenavant (shifted r9 -> r10 in 8c when te-depuis-imparfait moved to advanced), decide1, pf4
+  "temps-expr r10 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
   // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis (r10 *après finir removed when ant-passe-anterieur-idioms was split in 3a)
@@ -241,7 +242,7 @@ const LOCKED_WRONG = [
   "lieu r9 *à travers de",
   "modaux r4 *je suis failli",
   "modaux r10 *Peux-je",
-  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r10 sp-passive, r11 sp-same-subject-inf (indices shifted +3 in 3b after adding sp-neg-adv-pronoun, sp-agreement-pronominal, sp-agreement-exceptions); participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r10 sp-passive, r11 sp-same-subject-inf (indices shifted +3 in 3b after adding sp-neg-adv-pronoun, sp-agreement-pronominal, sp-agreement-exceptions); participe-present r0 ppres-formation, r9 ppres-register-oral (shifted +2 in 3c after adding ppres-subject-percep and moving ppres-neg-pronouns to advanced); passe-simple r9 ps-eut-pron (shifted +1 in 3c after adding ps-register-incise)
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",
   "subj-passe r0 *ayiez",
@@ -255,15 +256,15 @@ const LOCKED_WRONG = [
   "relatifs-composes r4 *à qui",
   "relatifs-composes r5 *parmi qui",
   "participe-present r0 *savant",
-  "participe-present r7 *qui sachant",
-  "participe-present r7 *comme n'ayant pas",
+  "participe-present r9 *qui sachant",
+  "participe-present r9 *comme n'ayant pas",
   // syntax-2 batch (tiered point): mise-en-relief r0 mr-cest-qui; preposition batch: verbes-prep r8 vp-meaning-shift-prep, r11 vp-prep-ce-que-clause, pf8
   "mise-en-relief r0 *C'est il qui",
   "verbes-prep r8 *Je lui pense",
   "verbes-prep r11 *à que",
   "verbes-prep r11 *de que",
   "verbes-prep pf8 *Je lui pense",
-  "passe-simple r8 *ut",
+  "passe-simple r9 *ut",
   // syntax-2 batch (tiered point): impersonnel r2 imp-sagir-de, r7 imp-parait-que, decide0
   "impersonnel r2 *Ce film s'agit de…",
   "impersonnel r2 *ça s'agit de…",
@@ -273,11 +274,11 @@ const LOCKED_WRONG = [
   "proportion r3 *augmenter à",
   "proportion decide3 *augmenter à",
   "proportion pf0 *augmenter à",
-  // clause batch (tiered point): comparaison-nuances r1 cn-plus-plus, r3 cn-comme-si, r5 cn-same-different
+  // clause batch (tiered point): comparaison-nuances r1 cn-plus-plus, r3 cn-comme-si, r6 cn-same-different
   "comparaison-nuances r1 *Le plus je lis…",
   "comparaison-nuances r3 *comme s'il est",
   "comparaison-nuances r3 *comme s'il serait",
-  "comparaison-nuances r5 *le même … comme",
+  "comparaison-nuances r6 *le même … comme",
   // syntax-1 batch (tiered point): passif-autres r0 pa-on-active, r3 pa-coi-no-passive, r4 pa-se-faire-invar
   "passif-autres r0 *on a été évacué l'immeuble",
   "passif-autres r3 *J'ai été offert un livre",
@@ -360,9 +361,13 @@ const LOCKED_IPA = [
   "comparatif r8 [ply]",
   "comparatif r8 [plyz]",
   "comparatif r8 [plys]",
+  "comparatif r8 [plys]",
+  "comparatif r8 [ply]",
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
   "comparatif decide4 [plys]",
+  "comparatif decide4 [plys]",
+  "comparatif decide4 [ply]",
   // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
   "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
@@ -397,7 +402,7 @@ const LOCKED_IPA = [
   "adverbes r1 [amɑ̃]",
   "adverbes r9 [tus]",
   "adverbes decide3 [tus]",
-  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation; futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation; futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r9 ps-eut-pron (shifted +1 in 3c after adding ps-register-incise)
   "cond-passe r0 [ɛ]",
   "cond-passe r0 [e]",
   "futur-anterieur r5 [e]",
@@ -407,19 +412,27 @@ const LOCKED_IPA = [
   "passe-simple intro [y]",
   "passe-simple r4 [s]",
   "passe-simple r4 [ʒ]",
-  "passe-simple r8 [ø]",
-  "passe-simple r8 [y]",
-  "passe-simple r8 [y]",
-  "passe-simple r8 [yʁ]",
+  "passe-simple r9 [ø]",
+  "passe-simple r9 [y]",
+  "passe-simple r9 [y]",
+  "passe-simple r9 [yʁ]",
   "passe-simple decide1 [y]",
   "passe-simple decide1 [yʁ]",
   // syntax-1 batch (tiered point): negation-nuances r6 nn-plus-pronunciation, decide5
   "negation-nuances r6 [ply]",
   "negation-nuances r6 [plyz]",
   "negation-nuances r6 [plys]",
+  "negation-nuances r6 [plys]",
+  "negation-nuances r6 [ply]",
+  "negation-nuances r6 [plyz]",
+  "negation-nuances r6 [ply]",
   "negation-nuances decide5 [ply]",
   "negation-nuances decide5 [plyz]",
   "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [ply]",
+  "negation-nuances decide5 [plyz]",
+  "negation-nuances decide5 [ply]",
   // syntax-2 batch (tiered point): registre-inversion r3 ri-t-euphonique
   "registre-inversion r3 [t]",
 ];
