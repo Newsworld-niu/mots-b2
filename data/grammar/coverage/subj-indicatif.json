@@ -1007,7 +1007,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "已确定先行词后的关系从句用直陈式", "status": "unchecked" }
       ],
-      "from": ["F-63", "A-14"]
+      "from": ["F-63", "A-14"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
+        ]
+      }
     },
     {
       "id": "si-rel-sought-neg-pref",

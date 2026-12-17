@@ -1658,8 +1658,8 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
   const expectedDetail: Record<string, number> = {
     "place-prep": 3,
     "mots-confondus": 15,
-    "nombres-temps": 2,
-    "temps-expr": 1,
+    "nombres-temps": 11,
+    "temps-expr": 10,
     adverbes: 27,
     prepositions: 3,
     lieu: 12,

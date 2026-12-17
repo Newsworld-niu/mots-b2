@@ -3395,7 +3395,9 @@
         "impersonnel",
         "comparatif",
         "comparaison-nuances",
-        "negation-nuances"
+        "negation-nuances",
+        "restriction",
+        "relatifs"
       ],
       "intro": "在 que 引导的从句里选直陈式还是虚拟式，关键看主句或连词表达的是确定陈述，还是意愿、情感、怀疑与评价。先掌握核心层：直陈式与虚拟式的主句及连词触发器，以及同主语改不定式的优先原则；进阶层展开看法动词否定与倒装疑问、espérer / souhaiter、probable / possible 与 il semble que、après que / avant que、trouver 看法与评价、同词异语式异义、主句过去时不做退格，以及关系从句、de sorte que、le fait que、句首 Que 与并列从句；细节层补充书面赘词 ne、文学虚拟式未完成过去时与固定虚拟表达。",
       "motto": "确定陈述用直陈，意愿情感怀疑用虚拟；看法否定看断言立场，同主语优先不定式",
@@ -16399,6 +16401,7 @@
         "mise-en-relief",
         "temps-expr",
         "passe-compose",
+        "nombres-temps",
         "pronominaux"
       ],
       "intro": "无人称结构里的形式主语 {c:il} 不指代任何人或物，动词和过去分词恒保持第三人称阳性单数。除了天气与时间，B2 书面语和议论文还高频使用它来表达必要性、客观评价、存在数量以及正式无人称被动。",
@@ -20008,7 +20011,7 @@
     "articles-nuances": {
       "format": "tiered",
       "category": "determiner",
-      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","pronominaux","place-prep"],
+      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","nombres-temps","pronominaux","place-prep"],
       "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [

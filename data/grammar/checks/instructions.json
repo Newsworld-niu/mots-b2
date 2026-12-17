@@ -173,6 +173,66 @@
     "starts": "tout",
     "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
   },
+  "temps-expr:14xtnt5": {
+    "cue": "以 L'année dernière 开头",
+    "starts": "L'année",
+    "source": "data/grammar/coverage/temps-expr.json#te-pendant-optional-after-verb"
+  },
+  "temps-expr:195t0il": {
+    "cue": "用 Voilà … que 改写",
+    "starts": "Voilà",
+    "source": "data/grammar/coverage/temps-expr.json#te-fronted-duration-frames"
+  },
+  "temps-expr:rccdv2": {
+    "cue": "用 À partir de maintenant 改写句首",
+    "starts": "À partir de",
+    "source": "data/grammar/coverage/temps-expr.json#te-desormais-dorenavant-register"
+  },
+  "temps-expr:1158w50": {
+    "cue": "用固定短语 J'en ai … 改写",
+    "starts": "J'en ai",
+    "source": "data/grammar/coverage/temps-expr.json#te-en-avoir-pour"
+  },
+  "nombres-temps:xh2d79": {
+    "cue": "用 midi",
+    "starts": "midi",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-midi-minuit-et-demi"
+  },
+  "nombres-temps:bnwczo": {
+    "cue": "用 en",
+    "starts": "en",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-time-of-day-habit-vs-ee"
+  },
+  "nombres-temps:1ds2i69": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous les",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:1xrcd60": {
+    "cue": "保持原句其余词序",
+    "starts": "Je nage à la piscine",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "nombres-temps:yns2ec": {
+    "cue": "保持原句其余词序",
+    "starts": "Prenez la ligne",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-num-ordinal-invar-no-s"
+  },
+  "nombres-temps:19tg2ct": {
+    "cue": "保持原句其余词序",
+    "starts": "Ce festival de musique a lieu",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-month-year-decade"
+  },
+  "nombres-temps:c52y5p": {
+    "cue": "定冠词 le",
+    "starts": "le",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-date-le-premier-cardinal"
+  },
+  "nombres-temps:nppqwa": {
+    "cue": "用 tout 的适当形式 + 定冠词",
+    "starts": "tous",
+    "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
   "negation:1o8aqu9": {
     "cue": "以 Non, je 开头，沿用问句时态和动词，保留宾语（原词组或代词），在助动词与分词之间用两词表达「还没读」",
     "starts": "Non, je",

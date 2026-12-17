@@ -550,7 +550,7 @@
       "cross": {
         "topic": "restrictive-relative-mood",
         "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
-        "peers": [{ "point": "relatifs", "rule": "rel-mood-boundary" }]
+        "peers": [{ "point": "relatifs", "rule": "rel-mood-boundary" }, { "point": "subj-indicatif", "rule": "mood-relative-subj" }]
       },
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Mode dans la relative restrictive après il n'y a que … qui", "status": "unchecked" }

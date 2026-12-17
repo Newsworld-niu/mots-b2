@@ -1626,7 +1626,8 @@
         "topic": "restrictive-relative-mood",
         "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
         "peers": [
-          { "point": "relatifs", "rule": "rel-mood-boundary" }
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
         ]
       }
     }
