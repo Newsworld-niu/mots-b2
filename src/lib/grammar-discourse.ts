@@ -525,7 +525,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         options: ["en raison de", "grâce à", "faute", "malgré"],
         point: "cause-consequence",
         tag: "cc-cause-prep",
-        why: "因成本上涨导致工程延误，书面中性/客观原因短语首选 en raison de（grâce à 只用于积极原因）。",
+        why: "因成本上涨导致工程延误，书面中性/客观原因短语首选 en raison de（du fait de、à cause de 亦成立；grâce à 常规用于有利结果，客观说明延误时不适用）。",
       },
       {
         id: "pv4",

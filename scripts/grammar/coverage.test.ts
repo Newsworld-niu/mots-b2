@@ -75,6 +75,8 @@ const REQUIRED_ALL = [
   "passe-simple",
   "comparatif",
   "comparaison-nuances",
+  "cause-consequence",
+  "but",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -3158,6 +3160,7 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     "celui-relative-antecedent": ["relatifs#rel-celui-antecedent", "poss-dem#dem-pron-celui"],
     "cleft-vs-relative-dont": ["mise-en-relief#mr-prep-fronted", "relatifs#rel-dont-de"],
     "cleft-vs-relative-ou": ["mise-en-relief#mr-cest-que", "relatifs#rel-ou-time"],
+    "dou-noun-result": ["cause-consequence#cc-dou-aussi-inv", "relatifs-composes#rc-ou-ext"],
     "indefinite-prep-quoi": ["relatifs-composes#rc-rien-quoi", "indefinis#indef-quelquun-de-adj"],
     "indefinite-relative-qui": ["relatifs#rel-qui-subject", "indefinis#indef-quelquun-de-adj"],
     "indirect-question-ce-qui-que": ["interrogation#int-indirect-q", "relatifs-composes#rc-indirect-q-quoi"],
@@ -4746,6 +4749,7 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     "a-infinitive-passive": ["infinitif#inf-a-passive", "passif-autres#pa-literary-passive-variants"],
     "a-peine-passe-anterieur": ["passe-simple#ps-passe-anterieur", "registre-inversion#ri-literary-tense-a-peine"],
     "apres-inf-passe": ["infinitif#inf-passe", "anteriorite#ant-apres-inf-passe"],
+    "conj-vs-prep-infinitive": ["infinitif#inf-conj-pairs", "but#but-diff-subject-subj", "but#but-same-subject-inf"],
     "faire-laisser-infinitive": ["causatif#caus-faire-basic", "infinitif#inf-faire-laisser"],
     "gerondif-vs-participe-present": ["gerondif#ger-vs-ppres", "participe-present#ppres-vs-gerondif"],
     "il-est-adj-de-vs-a": ["impersonnel#imp-il-est-adj-de", "infinitif#inf-a-passive"],
@@ -5490,6 +5494,8 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
+    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-cause-formal"],
+    "dautant-que-cause": ["cause-consequence#cc-cause-formal", "comparaison-nuances#cn-dautant-plus"],
     "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
     "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
     "plus-de-number": ["comparatif#comp-plus-de-num", "comparaison-nuances#cn-plus-de-num", "proportion#prop-approx-words"],
@@ -5897,4 +5903,330 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   }
   assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
   assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
+});
+
+test("coverage provenance supports both legacy (fable/astra/opus) and current (astra/neon/opus) rosters with strict rejection of invalid mixes", () => {
+  interface RosterDecision {
+    id: string;
+    topic: string;
+    positions: Record<string, string>;
+    ruling: string;
+    reason: string;
+    items: string[];
+    candidates: string[];
+  }
+  const makeRosterFixture = () => {
+    const f = fixture();
+    const candidates = [
+      { id: "A-01", by: "astra", text: "询问地点" },
+      { id: "N-01", by: "neon", text: "询问地点" },
+      { id: "O-01", by: "opus", text: "询问地点" },
+    ];
+    f.item.from = ["A-01", "N-01", "O-01"];
+    const decisions: RosterDecision[] = [
+      {
+        id: "D-01",
+        topic: "示例裁决",
+        positions: { astra: "主张甲", neon: "主张乙" },
+        ruling: "采纳并分层",
+        reason: "依据规范语法核对",
+        items: ["ask-where"],
+        candidates: ["A-01", "N-01"],
+      },
+    ];
+    const contract = {
+      ...f.contract,
+      listers: [
+        { model: "astra", mode: "draft-author" },
+        { model: "neon", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ],
+      candidates,
+      decisions,
+    };
+    return {
+      item: f.item,
+      contract,
+      check: () => checkCoverage({ points: f.points }, [{ file: "demo.json", data: contract }], ["demo"]),
+    };
+  };
+
+  // Positive: legacy roster still passes
+  assert.deepEqual(fixture().check(), []);
+  // Positive: current astra/neon/opus roster passes
+  assert.deepEqual(makeRosterFixture().check(), []);
+
+  // Negative 1: wrong lister order
+  const badOrder = makeRosterFixture();
+  badOrder.contract.listers = [
+    { model: "neon", mode: "draft-author" },
+    { model: "astra", mode: "saw-draft" },
+    { model: "opus", mode: "saw-draft" },
+  ];
+  assert.ok(badOrder.check().some((e) => e.includes("unexpected provenance")), badOrder.check().join("\n"));
+
+  // Negative 2: mixed roster (fable + neon + opus)
+  const mixed = makeRosterFixture();
+  mixed.contract.listers = [
+    { model: "fable", mode: "draft-author" },
+    { model: "neon", mode: "saw-draft" },
+    { model: "opus", mode: "saw-draft" },
+  ];
+  assert.ok(mixed.check().some((e) => e.includes("unexpected provenance")), mixed.check().join("\n"));
+
+  // Negative 3: wrong mode
+  const badMode = makeRosterFixture();
+  badMode.contract.listers[0] = { model: "astra", mode: "saw-draft" };
+  assert.ok(badMode.check().some((e) => e.includes("unexpected provenance")), badMode.check().join("\n"));
+
+  // Negative 4: wrong prefix for current roster (F-01 under neon)
+  const badPrefix = makeRosterFixture();
+  badPrefix.contract.candidates[1] = { id: "F-01", by: "neon", text: "询问地点" };
+  badPrefix.item.from = ["A-01", "F-01", "O-01"];
+  badPrefix.contract.decisions[0] = {
+    ...badPrefix.contract.decisions[0],
+    candidates: ["A-01", "F-01"],
+  };
+  assert.ok(badPrefix.check().some((e) => e.includes("invalid nomination")), badPrefix.check().join("\n"));
+
+  // Negative 5: missing lister in candidates
+  const missingLister = makeRosterFixture();
+  missingLister.contract.candidates = missingLister.contract.candidates.filter((c) => c.by !== "neon");
+  missingLister.item.from = ["A-01", "O-01"];
+  missingLister.contract.decisions = [];
+  assert.ok(missingLister.check().some((e) => e.includes("missing lister")), missingLister.check().join("\n"));
+
+  // Negative 6: cross-roster position key in decisions (fable key inside astra/neon/opus roster)
+  const crossPos = makeRosterFixture();
+  crossPos.contract.decisions[0].positions = {
+    fable: "越组立场",
+    astra: "本组立场",
+  };
+  assert.ok(crossPos.check().some((e) => e.includes("decision.positions.fable: unknown key")), crossPos.check().join("\n"));
+});
+
+test("clause-9a coverage batch (cause-consequence, but): required checklists, current roster, cross signatures, frozen cleanup, and semantic guards", () => {
+  const BATCH_9A = ["cause-consequence", "but"] as const;
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  for (const id of BATCH_9A) {
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED must include ${id}`);
+  }
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const byFile = new Map(files.map((f) => [f.file, f.data]));
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const ccPt = pointById("cause-consequence");
+  const butPt = pointById("but");
+
+  // 1. Current roster (astra/neon/opus), locked candidate pools, all kinds & strengths, must > 50%
+  const expectedPools: Record<(typeof BATCH_9A)[number], { a: number; n: number; o: number; rules: number; retained: number; newCount: number }> = {
+    "cause-consequence": { a: 15, n: 12, o: 8, rules: 16, retained: 160, newCount: 75 },
+    but: { a: 12, n: 9, o: 8, rules: 12, retained: 136, newCount: 54 },
+  };
+  const newDrills9a = JSON.parse(readFileSync("data/grammar/new-drills/coverage-clause-9a.json", "utf8")) as {
+    drills: Record<string, { k?: string; s: string; q?: string; r?: string[] }[]>;
+  };
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+
+  for (const id of BATCH_9A) {
+    const cfg = expectedPools[id];
+    const pt = pointById(id);
+    assert.equal(pt.rules.length, cfg.rules, `${id}: rule count`);
+    assert.equal(pt.drills.length, cfg.retained, `${id}: retained drill count`);
+    assert.equal(newDrills9a.drills[id].length, cfg.newCount, `${id}: new-drills count`);
+
+    // Check k:f r:[] ratio in [1/3, 2/3]
+    const fDrills = newDrills9a.drills[id].filter((d) => d.k === "f");
+    const fEmpty = fDrills.filter((d) => !d.r || d.r.length === 0).length;
+    assert.ok(fEmpty / fDrills.length >= 1 / 3 && fEmpty / fDrills.length <= 2 / 3, `${id}: k=f r=[] ratio ${fEmpty}/${fDrills.length}`);
+
+    const c = byFile.get(`data/grammar/coverage/${id}.json`) as {
+      listers: { model: string; mode: string }[];
+      candidates: { id: string; by: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: string;
+        rule: string;
+        from: string[];
+        examples: string[];
+        drills?: { s: string }[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+      decisions: { id: string; positions: Record<string, string>; items: string[]; candidates: string[] }[];
+    };
+    assert.deepEqual(c.listers, [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ]);
+    assert.equal(c.candidates.filter((x) => x.by === "astra").length, cfg.a, `${id}: astra candidates`);
+    assert.equal(c.candidates.filter((x) => x.by === "neon").length, cfg.n, `${id}: neon candidates`);
+    assert.equal(c.candidates.filter((x) => x.by === "opus").length, cfg.o, `${id}: opus candidates`);
+    assert.ok(c.decisions.length >= 4, `${id}: decisions count`);
+    for (const dec of c.decisions) {
+      assert.ok(Object.keys(dec.positions).length >= 2, `${id} ${dec.id}: at least 2 positions`);
+      for (const k of Object.keys(dec.positions)) {
+        assert.ok(["astra", "neon", "opus"].includes(k), `${id} ${dec.id}: invalid position key ${k}`);
+      }
+    }
+    const kinds = new Set(c.items.map((i) => i.kind));
+    assert.equal(kinds.size, 6, `${id}: all 6 kinds required`);
+    const strengths = new Set(c.items.map((i) => i.strength));
+    assert.equal(strengths.size, 3, `${id}: all 3 strengths required`);
+    const mustCount = c.items.filter((i) => i.strength === "must").length;
+    assert.ok(mustCount > c.items.length / 2, `${id}: must ${mustCount}/${c.items.length} must exceed 50%`);
+
+    // Every rule has 2..8 unique examples and >=3 drills
+    const seenEx = new Set<string>();
+    for (const r of pt.rules) {
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}#${r.id}: example count ${r.ex.length}`);
+      for (const [fr] of r.ex) {
+        const key = normCoverageText(fr).toLowerCase();
+        assert.ok(!seenEx.has(key), `${id}#${r.id}: duplicate example ${fr}`);
+        seenEx.add(key);
+      }
+      const rDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(rDrills.length >= 3, `${id}#${r.id}: drill count ${rDrills.length} < 3`);
+    }
+    // No ABS_RE anywhere in rule text, pitfalls, tables, or drill hints/explanations
+    const blob = JSON.stringify({
+      rules: pt.rules,
+      pitfalls: pt.pitfalls,
+      tables: pt.tables,
+      drills: pt.drills.map((d) => ({ h: d.h, y: d.y, e: d.k === "c" ? d.e : undefined })),
+    });
+    assert.doesNotMatch(blob, ABS_RE, `${id}: must not contain ABS_RE`);
+  }
+
+  // 2. Exact cross-topic signatures across all 12 9a topics + related limits
+  const expectedCross9a: Record<string, [string, ...string[]]> = {
+    "aussi-therefore": ["registre-inversion#ri-aussi-therefore", "adverbes#adv-front-inversion", "cause-consequence#cc-dou-aussi-inv"],
+    "avoir-state-intensifiers": ["mots-confondus#mc-avoir-tres-etats", "cause-consequence#cc-degree-avoir-state"],
+    "cause-prep-noun": ["cause-consequence#cc-cause-prep", "nominalisation#nom-negation-connectors"],
+    "cest-pourquoi-connector": ["cause-consequence#cc-conseq-basic", "mise-en-relief#mr-cest-parce-que"],
+    "conj-vs-prep-infinitive": ["infinitif#inf-conj-pairs", "but#but-diff-subject-subj", "but#but-same-subject-inf"],
+    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-cause-formal"],
+    "dautant-que-cause": ["cause-consequence#cc-cause-formal", "comparaison-nuances#cn-dautant-plus"],
+    "de-sorte-que-mood": ["but#but-de-sorte-mood", "cause-consequence#cc-conseq-basic", "subj-indicatif#mood-de-sorte-que"],
+    "dou-noun-result": ["cause-consequence#cc-dou-aussi-inv", "relatifs-composes#rc-ou-ext"],
+    "non-que-cause-subj": ["cause-consequence#cc-non-que-subj", "subj-indicatif#mood-subj-conjs"],
+    "parce-que-vs-pour-que": ["but#but-diff-subject-subj", "cause-consequence#cc-cause-clause"],
+    "subjonctif-conjunctions": ["subjonctif#subj-conjs", "but#but-diff-subject-subj", "subj-indicatif#mood-subj-conjs"],
+  };
+  const actualCross9a: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_9A) {
+    const c = byFile.get(`data/grammar/coverage/${id}.json`) as {
+      items: { cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+    };
+    for (const item of c.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((ep) => `${ep.point}#${ep.rule}`).sort(),
+      ];
+      if (actualCross9a[item.cross.topic]) {
+        assert.deepEqual(actualCross9a[item.cross.topic], sig, `inconsistent 9a cross ${item.cross.topic}`);
+      } else {
+        actualCross9a[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross9a, expectedCross9a);
+
+  assert.equal((ccPt.related ?? []).length, 12, "cause-consequence related must be exactly 12");
+  assert.equal((butPt.related ?? []).length, 6, "but related must remain unchanged (6)");
+  const mcRel = pointById("mots-confondus").related ?? [];
+  assert.ok(mcRel.length <= 12 && mcRel.includes("cause-consequence") && mcRel.at(-1) === "partitif", "mots-confondus related must include cause-consequence and preserve tail partitif");
+  assert.ok((pointById("relatifs-composes").related ?? []).includes("cause-consequence"));
+  assert.ok((pointById("subj-indicatif").related ?? []).includes("cause-consequence"));
+
+  // 3. Frozen hits & LT baseline reduced to 0 for both points + pv3 discourse absolutism removed
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  const batchFrozen = frozen.filter(
+    (f) => f.id.startsWith("cause-consequence:") || f.id.startsWith("but:") || f.id === "discourse:disc-passif:pv3",
+  );
+  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9a + pv3, got ${batchFrozen.length}`);
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as { entries: { point: string }[] };
+  assert.equal(ltBase.entries.filter((e) => e.point === "cause-consequence" || e.point === "but").length, 0);
+  const discourseSrc = readFileSync("src/lib/grammar-discourse.ts", "utf8");
+  assert.doesNotMatch(discourseSrc, /grâce à 只用于积极原因/u, "pv3 must not claim grâce à is only for positive causes");
+
+  // 4. Preserve but.drills[42] lock & spotlight independent gradeWritten probes
+  assert.equal(butPt.drills[42].id, "but:1lf9vsq");
+  assert.equal(butPt.drills[42].s, "Nous sommes partis une heure plus tôt de peur de rater notre correspondance.");
+  assert.equal(butPt.drills[42].g, "but-de-peur-crainte");
+
+  const writtenById = (pt: GrammarPoint, did: string) => {
+    const hit = pt.drills.find((d) => d.id === did);
+    assert.ok(hit && (hit.k === "t" || hit.k === "f" || hit.k === "x"), `expected written drill ${did}`);
+    return hit;
+  };
+  // zehs42, 134xcwm, 1xj4deu, 1w9ikca, 1gd13b, 10loxns replaced and migrated in drill-changes.json
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as { from: string; to?: string }[];
+  const expectedMoves: [string, string, GrammarPoint][] = [
+    ["cause-consequence:zehs42", "cause-consequence:jt35o3", ccPt],
+    ["cause-consequence:134xcwm", "cause-consequence:1na32ia", ccPt],
+    ["cause-consequence:1xj4deu", "cause-consequence:1p5ue9x", ccPt],
+    ["cause-consequence:1w9ikca", "cause-consequence:1eu8g0y", ccPt],
+    ["cause-consequence:1gd13b", "cause-consequence:x2yd2e", ccPt],
+    ["but:10loxns", "but:nga901", butPt],
+  ];
+  for (const [from, to, pt] of expectedMoves) {
+    assert.equal(pt.drills.some((d) => d.id === from), false, `${from} must be replaced`);
+    assert.equal(pt.drills.some((d) => d.id === to), true, `replacement ${to} must exist`);
+    assert.ok(changes.some((c) => c.from === from && c.to === to), `drill-changes.json missing ${from} -> ${to}`);
+    const total = countMatchingDrills(pt, {}, [], { includeDetail: true });
+    const afterSkip = countMatchingDrills(pt, { gramSkip: [from] }, [], { includeDetail: true });
+    assert.equal(afterSkip, total - 1, `old skip ${from} must skip migrated ${to}`);
+    const picked = pickDrills(pt, { gramSkip: [from], cards: {} }, total, 1, [], { includeDetail: true });
+    assert.ok(!picked.some((d) => drillId(pt.id, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
+  }
+
+  // ozuji4 non-absolutist
+  const ozuji4 = ccPt.drills.find((d) => d.id === "cause-consequence:ozuji4");
+  assert.ok(ozuji4 && ozuji4.k === "c");
+  assert.doesNotMatch(Object.values(ozuji4.e ?? {}).join(" "), /绝对|只能/u);
+
+  // Spotlight gradeWritten checks
+  const d14tui0 = writtenById(ccPt, "cause-consequence:14tui0");
+  assert.equal(gradeWritten(d14tui0, "à cause de").result, "right");
+  assert.equal(gradeWritten(d14tui0, "en raison de").result, "right");
+  assert.equal(gradeWritten(d14tui0, "parce que").result, "wrong");
+
+  const d1na = writtenById(ccPt, "cause-consequence:1na32ia");
+  for (const ok of ["c'est pourquoi", "c'est pour cela que", "c'est pour ça que", "c'est pour cette raison que", "c'est la raison pour laquelle"]) {
+    assert.equal(gradeWritten(d1na, ok).result, "right", `1na32ia must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(d1na, "c'est pourquoi que").result, "wrong");
+
+  const dx2y = writtenById(ccPt, "cause-consequence:x2yd2e");
+  for (const ok of ["parce qu'il", "car il", "puisqu'il", "étant donné qu'il", "vu qu'il", "du fait qu'il"]) {
+    assert.equal(gradeWritten(dx2y, ok).result, "right", `x2yd2e must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(dx2y, "à cause qu'il").result, "wrong");
+
+  const djt = writtenById(ccPt, "cause-consequence:jt35o3");
+  assert.equal(gradeWritten(djt, "a-t-il été").result, "right");
+  assert.equal(gradeWritten(djt, "a-il été").result, "wrong");
+
+  const qw3 = writtenById(butPt, "but:qw3z3k");
+  for (const ok of [
+    "Le professeur répète la consigne pour que les élèves comprennent.",
+    "Le professeur répète la consigne pour que les élèves la comprennent.",
+    "Pour que les élèves la comprennent, le professeur répète la consigne.",
+    "Pour que les élèves comprennent la consigne, le professeur la répète.",
+  ]) {
+    assert.equal(gradeWritten(qw3, ok).result, "right", `qw3z3k must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(qw3, "Le professeur répète la consigne pour que les élèves comprend.").result, "wrong");
+
+  const y87 = writtenById(butPt, "but:y87mn2");
+  assert.equal(gradeWritten(y87, "ne soit").result, "right");
+  assert.equal(gradeWritten(y87, "ne soit pas").result, "wrong");
 });

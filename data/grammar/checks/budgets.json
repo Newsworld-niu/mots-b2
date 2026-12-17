@@ -118,5 +118,7 @@
   {"file":"special-cases.json","point":"imperatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"comparatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"mots-confondus","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
-  {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"}
+  {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
+  {"file":"coverage-clause-9a.json","point":"cause-consequence","min":75,"max":75,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 cause-consequence 新增 75 题（含 4 道替换题），原句正确比例 10/18 落在三分之一到三分之二区间。"},
+  {"file":"coverage-clause-9a.json","point":"but","min":54,"max":54,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 but 新增 54 题，原句正确比例 7/12 落在三分之一到三分之二区间。"}
 ]

@@ -759,7 +759,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 无冠词感受名词的程度修饰", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词短语的程度修饰", "status": "unchecked" }
       ],
-      "from": ["F-05", "A-04", "O-06"]
+      "from": ["F-05", "A-04", "O-06"],
+      "cross": {
+        "topic": "avoir-state-intensifiers",
+        "owner": { "point": "mots-confondus", "rule": "mc-avoir-tres-etats" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-degree-avoir-state" }]
+      }
     },
     {
       "id": "mc-avoir-tres-err-beaucoup-etre",
@@ -784,7 +789,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir chaud / froid 与 être chaud / froid 区分", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词与轻动词短语", "status": "unchecked" }
       ],
-      "from": ["F-06", "A-03", "O-07"]
+      "from": ["F-06", "A-03", "O-07"],
+      "cross": {
+        "topic": "avoir-state-intensifiers",
+        "owner": { "point": "mots-confondus", "rule": "mc-avoir-tres-etats" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-degree-avoir-state" }]
+      }
     },
     {
       "id": "mc-savoir-vs-pouvoir-core",

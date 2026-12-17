@@ -1210,7 +1210,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'où + 无动词名词短语表结果", "status": "unchecked" }
       ],
-      "from": ["F-37"]
+      "from": ["F-37"],
+      "cross": {
+        "topic": "dou-noun-result",
+        "owner": { "point": "cause-consequence", "rule": "cc-dou-aussi-inv" },
+        "peers": [{ "point": "relatifs-composes", "rule": "rc-ou-ext" }]
+      }
     },
     {
       "id": "rc-spatial-prep-lequel-must",

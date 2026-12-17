@@ -13,5 +13,11 @@
   {
     "from": "comparatif:bz6g0h",
     "retired": "动词后 plus que 的读音据 OQLF 存在 [plys] 与 [ply] 两读，原题将 /ply/ 判错失准，撤题改以稳定对立新题替代。"
-  }
+  },
+  { "from": "cause-consequence:zehs42", "to": "cause-consequence:jt35o3" },
+  { "from": "cause-consequence:134xcwm", "to": "cause-consequence:1na32ia" },
+  { "from": "cause-consequence:1xj4deu", "to": "cause-consequence:1p5ue9x" },
+  { "from": "cause-consequence:1w9ikca", "to": "cause-consequence:1eu8g0y" },
+  { "from": "cause-consequence:1gd13b", "to": "cause-consequence:x2yd2e" },
+  { "from": "but:10loxns", "to": "but:nga901" }
 ]

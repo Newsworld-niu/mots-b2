@@ -313,7 +313,10 @@
       "cross": {
         "topic": "subjonctif-conjunctions",
         "owner": { "point": "subjonctif", "rule": "subj-conjs" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-subj-conjs" },
+          { "point": "but", "rule": "but-diff-subject-subj" }
+        ]
       }
     },
     {
@@ -339,7 +342,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de peur que、non que 与 à supposer que", "status": "unchecked" }
       ],
-      "from": ["F-21", "F-22", "F-23"]
+      "from": ["F-21", "F-22", "F-23"],
+      "cross": {
+        "topic": "non-que-cause-subj",
+        "owner": { "point": "cause-consequence", "rule": "cc-non-que-subj" },
+        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+      }
     },
     {
       "id": "si-same-subj-inf-must",
@@ -1087,7 +1095,10 @@
       "cross": {
         "topic": "de-sorte-que-mood",
         "owner": { "point": "but", "rule": "but-de-sorte-mood" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-de-sorte-que" }]
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-de-sorte-que" },
+          { "point": "cause-consequence", "rule": "cc-conseq-basic" }
+        ]
       }
     },
     {

@@ -1066,7 +1066,10 @@
       "cross": {
         "topic": "subjonctif-conjunctions",
         "owner": { "point": "subjonctif", "rule": "subj-conjs" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-subj-conjs" },
+          { "point": "but", "rule": "but-diff-subject-subj" }
+        ]
       }
     },
     {
@@ -1088,7 +1091,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "目的从句与虚拟式", "status": "unchecked" }
       ],
-      "from": ["F-52"]
+      "from": ["F-52"],
+      "cross": {
+        "topic": "subjonctif-conjunctions",
+        "owner": { "point": "subjonctif", "rule": "subj-conjs" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-subj-conjs" },
+          { "point": "but", "rule": "but-diff-subject-subj" }
+        ]
+      }
     },
     {
       "id": "subj-conjs-time",
