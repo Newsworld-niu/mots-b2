@@ -182,5 +182,15 @@
     "cue": "以 Ce reportage traite 开头",
     "starts": "Ce reportage traite",
     "source": "data/grammar/coverage/prepositions.json#prep-repeat-coord-preferred"
+  },
+  "verbes-prep:1yamct5": {
+    "cue": "保留动词 partir",
+    "starts": "partir",
+    "source": "data/grammar/coverage/verbes-prep.json#vp-direct-noun-traps-error"
+  },
+  "verbes-prep:rzcv7k": {
+    "cue": "主语仅用单个人称主语代词",
+    "starts": "ils",
+    "source": "data/grammar/coverage/verbes-prep.json#vp-manquer-inversion-error"
   }
 }

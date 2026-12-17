@@ -82,7 +82,7 @@
     "prep-a-from-person-source-error": [
       { "form": "emprunter qqch à qqn（不说 *emprunter de Julien）", "example": "J'ai emprunté ce livre à Julien", "drill": "prepositions:1mzm37c", "shows": "emprunté ce livre à Julien" },
       { "form": "acheter qqch à qqn", "example": "elle a acheté sa guitare d'occasion à mon frère", "drill": "prepositions:gavxex", "shows": "acheté sa guitare d'occasion à mon frère" },
-      { "form": "voler qqch à qqn", "example": "Un voleur a arraché son sac à la passante", "drill": "prepositions:1qhbn0u", "shows": "volé son portefeuille à ce voyageur" },
+      { "form": "voler qqch à qqn", "example": "a volé son portefeuille à un voyageur", "drill": "prepositions:1qhbn0u", "shows": "volé son portefeuille à ce voyageur" },
       { "form": "arracher qqch à qqn", "example": "a arraché son sac à la passante", "drill": "prepositions:1ndj2gl", "shows": "arraché son téléphone à cette touriste" }
     ],
     "prep-a-acheter-disambiguate-shop": [
@@ -120,7 +120,7 @@
     ],
     "prep-par-path-channel-motive-dist": [
       { "form": "passer par", "example": "sommes passés par Lyon", "drill": "prepositions:tm7142", "shows": "passés par Lyon" },
-      { "form": "regarder par la fenêtre", "example": "par la fenêtre du grenier", "drill": "prepositions:9zi50l", "shows": "regardé par la fenêtre" },
+      { "form": "regarder par la fenêtre", "example": "regarder les sommets par la fenêtre du grenier", "drill": "prepositions:9zi50l", "shows": "regardé par la fenêtre" },
       { "form": "passer pour", "example": "passe pour le plus calme", "drill": "prepositions:1j267cw", "shows": "passe pour" },
       { "form": "par courriel", "example": "la facture par courriel", "drill": "prepositions:m3oxut", "shows": "par courriel" },
       { "form": "par la poste", "example": "par la poste", "drill": "prepositions:1o5yhya", "shows": "en la poste" },
@@ -151,10 +151,14 @@
       { "form": "fermé pour travaux", "example": "est fermé pour travaux", "drill": "prepositions:blo8d2", "shows": "fermé pour travaux" },
       { "form": "condamné pour vol", "example": "condamné pour vol", "drill": "prepositions:11ae40o", "shows": "condamné pour vol" },
       { "form": "connu pour ses vins", "example": "est connue pour ses vins", "drill": "prepositions:lyqq3e", "shows": "pour ses vins" },
-      { "form": "puni pour avoir menti（remercier / punir 亦可配 de）", "example": "a été puni pour avoir menti", "drill": "prepositions:9qte9o", "shows": "d'avoir" }
+      { "form": "puni pour avoir menti", "example": "a été puni pour avoir menti", "drill": "prepositions:9qte9o", "shows": "puni pour avoir menti" },
+      { "form": "punir de + 不定式过去时", "example": "a été puni d'avoir menti", "drill": "prepositions:9qte9o", "shows": "puni d'avoir menti" },
+      { "form": "remercier pour + 不定式过去时", "example": "l'a remerciée pour avoir organisé", "drill": "prepositions:1mrlvtu", "shows": "remercié les techniciens pour avoir" },
+      { "form": "remercier de + 不定式过去时", "example": "a remercié l'équipe d'avoir répondu", "drill": "prepositions:1mrlvtu", "shows": "remercié les techniciens d'avoir" }
     ],
     "prep-repeat-coord-preferred": [
-      { "form": "et / ou 并列重复 à", "example": "à ses clients et à ses fournisseurs", "drill": "prepositions:11fxae9", "shows": "et à" },
+      { "form": "et 并列重复 à", "example": "à ses clients et à ses fournisseurs", "drill": "prepositions:11fxae9", "shows": "et à" },
+      { "form": "ou 并列重复 à", "example": "à la mairie ou à la préfecture", "drill": "prepositions:15sa4pf", "shows": "ou à" },
       { "form": "并列重复 de", "example": "de ce voyage et de cette rencontre", "drill": "prepositions:7zfxq2", "shows": "et de" },
       { "form": "并列重复 en", "example": "en France et en Allemagne", "drill": "prepositions:1rcpln4", "shows": "et en" }
     ],
@@ -173,10 +177,11 @@
       { "form": "faire confiance à qqn / qqch", "example": "je fais confiance à ton jugement", "drill": "prepositions:4pl9dh", "shows": "confiance à son avocate" }
     ],
     "prep-confiance-definite-noun-en-dans": [
-      { "form": "avoir / garder confiance dans l'avenir / en l'avenir（le / la / les）", "example": "gardent confiance dans l'avenir et en l'efficacité", "drill": "prepositions:ehkjz0", "shows": "dans l'avenir" }
+      { "form": "garder confiance dans l'avenir / en l'avenir（le / la / les）", "example": "gardent confiance dans l'avenir et en l'efficacité", "drill": "prepositions:ehkjz0", "shows": "dans l'avenir" },
+      { "form": "avoir confiance dans / en（le / la / les）", "example": "ont confiance dans la solidité du pont et en la compétence", "drill": "prepositions:175pxa3", "shows": "confiance dans la solidité" }
     ],
     "prep-croire-a-en-boundary": [
-      { "form": "croire à / croire aux fantômes（归 verbes-prep）", "example": "ne croit pas aux fantômes", "drill": "prepositions:2aw6vu", "shows": "croyait aux fantômes" },
+      { "form": "croire à / croire aux fantômes（归 verbes-prep，与 le / les 边界）", "example": "ne croit pas aux fantômes", "drill": "prepositions:2aw6vu", "shows": "croyait aux fantômes" },
       { "form": "croire en toi", "example": "et en toi", "drill": "prepositions:1py8d4y", "shows": "croire en toi" },
       { "form": "croire en ses capacités", "example": "croient vraiment en tes capacités", "drill": "prepositions:1apmh9x", "shows": "en ses capacités" }
     ],
@@ -197,7 +202,7 @@
       { "form": "par kilo", "example": "six euros par kilo", "drill": "prepositions:1wuodb5", "shows": "par kilo" }
     ],
     "prep-sans-bare-noun-error": [
-      { "form": "sans manteau（不说 *sans de manteau）", "example": "est sorti sans manteau", "drill": "prepositions:3osjsh", "shows": "sans de manteau" },
+      { "form": "sans manteau（不说 *sans de manteau）", "example": "est sorti sans manteau", "drill": "prepositions:14wksy5", "shows": "sans de manteau" },
       { "form": "sans son passeport", "example": "sans ton passeport", "drill": "prepositions:1h234tw", "shows": "sans son passeport" }
     ],
     "prep-sans-infinitive-neg": [
@@ -288,10 +293,12 @@
       { "form": "chercher", "example": "Karim cherche un logement", "drill": "verbes-prep:128zxwu", "shows": "cherche un logement" },
       { "form": "écouter", "example": "J'écoute la radio", "drill": "verbes-prep:2jdxz", "shows": "écoute souvent la radio" },
       { "form": "regarder", "example": "je regarde rarement les écrans", "drill": "verbes-prep:lzd5nv", "shows": "regardent au tableau" },
-      { "form": "quitter（对比 partir）", "example": "Le train quitte la gare", "drill": "verbes-prep:1yamct5", "shows": "partir de" },
+      { "form": "quitter", "example": "Le train quitte la gare", "drill": "verbes-prep:1bv7xtg", "shows": "ferry quitte le port" },
+      { "form": "partir（对比 quitter）", "example": "nous partons pour Dijon", "drill": "verbes-prep:1yamct5", "shows": "partir de" },
       { "form": "aider", "example": "l'aider à porter", "drill": "verbes-prep:1kiuhm9", "shows": "l'aident" },
       { "form": "remercier", "example": "Elle nous a remerciés", "drill": "verbes-prep:1ekndjv", "shows": "remercié les bénévoles" },
-      { "form": "payer（账单或受薪人）", "example": "a payé la facture", "drill": "verbes-prep:9zbp3s", "shows": "payé la facture" },
+      { "form": "payer（账单）", "example": "a payé la facture", "drill": "verbes-prep:9zbp3s", "shows": "payé la facture" },
+      { "form": "payer（受薪人）", "example": "paie ses stagiaires", "drill": "verbes-prep:1lslmdi", "shows": "paie ses techniciens" },
       { "form": "payer pour qqn", "example": "je paie pour toi", "drill": "verbes-prep:1gt3c2r", "shows": "paie pour toi" }
     ],
     "vp-verb-a-de-noun-errors": [
@@ -307,7 +314,7 @@
       { "form": "profiter de", "example": "profitons de la pause", "drill": "verbes-prep:1vw4z7a", "shows": "profité de l'escale" },
       { "form": "se méfier de", "example": "se méfient des rumeurs", "drill": "verbes-prep:1uosjut", "shows": "se méfier des offres" },
       { "form": "bénéficier de", "example": "bénéficient d'un tarif", "drill": "verbes-prep:biuop5", "shows": "bénéficient d'un tarif" },
-      { "form": "disposer de", "example": "disposent d'une médiathèque", "drill": "verbes-prep:biuop5", "shows": "disposent d'un accès" },
+      { "form": "disposer de", "example": "disposent d'une médiathèque", "drill": "verbes-prep:tw0nm6", "shows": "dispose d'un budget" },
       { "form": "se souvenir de", "example": "Je me souviens de ce voyage", "drill": "verbes-prep:1ber3z7", "shows": "me souviens encore de" }
     ],
     "vp-valence-relatives-cascade": [
@@ -317,18 +324,18 @@
     ],
     "vp-verb-gov-country-article": [
       { "form": "parler de l'Italie", "example": "parle de l'Italie", "drill": "verbes-prep:yli6a8", "shows": "parle longtemps de l'Italie" },
-      { "form": "penser à la France", "example": "pense souvent à la France", "drill": "verbes-prep:yli6a8", "shows": "pense souvent à la France" }
+      { "form": "penser à la France", "example": "pense souvent à la France", "drill": "verbes-prep:297p5f", "shows": "pense encore souvent à la France" }
     ],
     "vp-coi-lui-leur-error": [
       { "form": "téléphoner à qqn → lui（不说 *Je le téléphone）", "example": "Je lui téléphone", "drill": "verbes-prep:1xk8lgc", "shows": "je lui téléphone" },
       { "form": "répondre à qqn → leur", "example": "le jury leur répondra", "drill": "verbes-prep:1pkjtiv", "shows": "leur répondra" },
       { "form": "ressembler à qqn", "example": "leur ressemble beaucoup", "drill": "verbes-prep:1l21e01", "shows": "lui ressemble" },
       { "form": "plaire à qqn（不说 *il la plaît）", "example": "leur a beaucoup plu", "drill": "verbes-prep:101y0fc", "shows": "il la plaît" },
-      { "form": "obéir à", "example": "obéir aux règles", "drill": "verbes-prep:1ji7w7o", "shows": "obéir aux règles" },
+      { "form": "obéir à qqn → lui", "example": "tout l'équipage lui obéit", "drill": "verbes-prep:1xc7zg6", "shows": "lui obéissent" },
       { "form": "sourire à qqn", "example": "La vendeuse lui sourit", "drill": "verbes-prep:q58ng0", "shows": "lui sourit" }
     ],
     "vp-coi-penser-tonic-person": [
-      { "form": "penser à → à lui（不前置 lui / leur）", "example": "pensent souvent à lui", "drill": "verbes-prep:3g8m1t", "shows": "pensent souvent à lui" },
+      { "form": "penser à → à lui（不前置 lui / leur）", "example": "pensent souvent à lui", "drill": "verbes-prep:oniaoj", "shows": "pensent souvent à lui" },
       { "form": "s'intéresser à → à elle", "example": "s'intéresse beaucoup à lui", "drill": "verbes-prep:xdd44", "shows": "s'intéressent à elle" },
       { "form": "s'habituer à → à lui", "example": "s'habituer à lui", "drill": "verbes-prep:s7njhn", "shows": "habitués à lui" }
     ],
@@ -345,7 +352,7 @@
     ],
     "vp-rappeler-de-inf-tonic-recognize": [
       { "form": "Rappelle-toi de fermer（se rappeler de + 不定式）", "example": "Rappelle-toi de fermer", "drill": "verbes-prep:17u7xrd", "shows": "Rappelle-toi de fermer" },
-      { "form": "se rappeler de nous", "example": "se rappelle encore de nous", "drill": "verbes-prep:17u7xrd", "shows": "se rappelle encore de nous" }
+      { "form": "se rappeler de nous", "example": "se rappelle encore de nous", "drill": "verbes-prep:1x71oxx", "shows": "se rappelle encore de nous" }
     ],
     "vp-pronominal-y-en-idioms-core": [
       { "form": "s'en prendre à", "example": "t'en prends-tu à lui", "drill": "verbes-prep:t5bn2n", "shows": "t'en prends-tu à lui" },
@@ -370,8 +377,8 @@
       { "form": "finir par", "example": "ont fini par trouver", "drill": "verbes-prep:wqavex", "shows": "fini par trouver" }
     ],
     "vp-manquer-inversion-error": [
-      { "form": "manquer à qqn / Tu me manques（不说 *Je manque à toi / *je les manque）", "example": "ses amis lui manquent", "drill": "verbes-prep:30gtl8", "shows": "tu me manques" },
-      { "form": "纠正 *je les manque", "example": "ses amis lui manquent", "drill": "verbes-prep:w1mzma", "shows": "je les manque" }
+      { "form": "Tu me manques（manquer à qqn，不说 *Je manque à toi）", "example": "Tu me manques beaucoup", "drill": "verbes-prep:30gtl8", "shows": "tu me manques" },
+      { "form": "纠正 *je les manque", "example": "ses amis lui manquent", "drill": "verbes-prep:rzcv7k", "shows": "je les manque" }
     ],
     "vp-manquer-other-constructions": [
       { "form": "manquer à son devoir", "example": "manqué à son devoir", "drill": "verbes-prep:1bvb1yd", "shows": "manqué à son devoir" },
@@ -398,7 +405,7 @@
     ],
     "vp-meaning-shift-croire-owner": [
       { "form": "croire + 直宾（Je te crois）", "example": "Je te crois sur parole", "drill": "verbes-prep:xs5jen", "shows": "je te crois" },
-      { "form": "croire à", "example": "ne croit à cette rumeur", "drill": "verbes-prep:m5hjvf", "shows": "croit plus à cette rumeur" },
+      { "form": "croire à（遇 le / les 缩合 au / aux）", "example": "ne croit aux rumeurs", "drill": "verbes-prep:nrb22k", "shows": "croit plus aux rumeurs" },
       { "form": "croire en", "example": "croient en elle", "drill": "verbes-prep:6widfc", "shows": "croire en elle" }
     ],
     "vp-adj-noun-de-inf-boundary": [
@@ -413,12 +420,12 @@
       { "form": "habitué à", "example": "est habitué à marcher", "drill": "verbes-prep:gk0txu", "shows": "habitué à marcher" },
       { "form": "avoir du mal à", "example": "j'ai du mal à suivre", "drill": "verbes-prep:1vqw9zh", "shows": "du mal à trouver" },
       { "form": "avoir tendance à", "example": "tendance à négliger", "drill": "verbes-prep:xbvew3", "shows": "tendance à négliger" },
-      { "form": "mettre du temps à", "example": "met beaucoup de temps à traverser", "drill": "verbes-prep:1efcpin", "shows": "met souvent une heure à" }
+      { "form": "mettre du temps（常用 à，亦见 pour）", "example": "met du temps à traverser le centre ou pour trouver", "drill": "verbes-prep:1efcpin", "shows": "met souvent une heure à" }
     ],
     "vp-adj-impersonal-de-vs-concrete-a-error": [
       { "form": "avoir du mal à（不说 *avoir du mal de）", "example": "j'ai du mal à suivre", "drill": "verbes-prep:jarpv6", "shows": "du mal de suivre" },
       { "form": "Il est difficile de", "example": "Il est difficile de résumer", "drill": "verbes-prep:jj3l5", "shows": "il est difficile de" },
-      { "form": "Ce texte est facile à（不说 *Ce texte est facile de comprendre）", "example": "sont faciles à comprendre", "drill": "verbes-prep:o55q3p", "shows": "facile de comprendre" }
+      { "form": "Ce texte est facile à（不说 *Ce texte est facile de comprendre）", "example": "ce texte est facile à comprendre", "drill": "verbes-prep:o55q3p", "shows": "facile de comprendre" }
     ],
     "vp-demander-same-vs-other-agent-error": [
       { "form": "demander à（同施事）", "example": "Elle demande à rencontrer", "drill": "verbes-prep:7oei5d", "shows": "demande à parler" },

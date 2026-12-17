@@ -14411,7 +14411,7 @@
         "动词接不定式：先排除直接接不定式的动词（vouloir、pouvoir、devoir、savoir、aimer、préférer、espérer、compter、penser、souhaiter、sembler、oser、faillir、aller、venir 表目的）→ 其余按搭配选 à（apprendre / réussir / parvenir / arriver / chercher / hésiter / se mettre / aider qqn / inviter qqn à；commencer à；se décider à）或 de（éviter / essayer / oublier / refuser / accepter / conseiller / permettre / interdire à qqn de；empêcher / prier / charger / remercier qqn de；finir 表做完用 de；décider de），并看清谁是实际施事（如 promettre à qqn de 与 menacer qqn de 仍由主语执行）",
         "动词接名词或代词：先排除直接及物动词（attendre、chercher 找物、écouter、regarder、quitter、aider、remercier、rencontrer、payer 账单商品；替人买单才用 payer pour qqn）→ 其余按搭配用 à（participer / renoncer / s'opposer / assister / nuire / succéder à → y / auquel）或 de（parler / se souvenir / s'occuper / dépendre / profiter / se méfier / douter / bénéficier / disposer / se passer de → en / dont），动宾固有介词接国名时保留定冠词（penser à la France）",
         "遇到接人代词、回忆类或换介词换义：téléphoner / répondre / ressembler / plaire / obéir / sourire à qqn 用 lui / leur；s'intéresser / s'habituer / s'adresser / se fier / penser / tenir à qqn 用动词后 à + 重读代词；se souvenir de 配 en / dont，se rappeler 规范直接接宾语；penser / jouer / tenir / servir / croire / manquer 按介词定词义",
-        "形容词与名词短语后接不定式：多数用 de（content / fier / sûr de；avoir envie / peur / besoin / l'habitude de）；高频用 à 记 prêt à（标准推荐）、habitué à、avoir du mal / tendance / intérêt à、mettre du temps à；无人称 il est facile / difficile de 对比具体主语 ce texte est facile / difficile à",
+        "形容词与名词短语后接不定式：多数用 de（content / fier / sûr de；avoir envie / peur / besoin / l'habitude de）；高频用 à 记 prêt à（标准推荐）、habitué à、avoir du mal / tendance / intérêt à、mettre du temps à（亦见 pour）；无人称 il est facile / difficile de 对比具体主语 ce texte est facile / difficile à",
         "同异主语、主被动切换与从句：demander 按谁执行不定式动作区分（主语自己做用 demander à，要求他人做用 demander à qqn de）；主动 obliger / forcer / contraindre qqn à（推荐）对比被动无施动者 être obligé / forcé / contraint de；接异主语从句忌写 *à que / *de que，须按谓词用 à ce que（虚拟式）、de ce que 或直接 que（se souvenir que、se rendre compte que、douter que），同主语回不定式"
       ],
       "walk": {
@@ -14745,6 +14745,11 @@
               "Même après son départ, ses amis pensent souvent {p:à} {c:lui} ; toute sa famille tient beaucoup {p:à} {c:lui}.",
               "即使在他离开后，朋友们依然常想起他，全家人也都很牵挂他。",
               "penser à 与 tenir à 接人用动词后 à + 重读代词"
+            ],
+            [
+              "Le capitaine donne un ordre clair et tout l'équipage {c:lui} obéit sans discuter.",
+              "船长下达明确命令，全体船员都毫无异议地服从他。",
+              "obéir à qqn 接人用动词前间接宾语代词 lui"
             ]
           ]
         },
@@ -14876,6 +14881,11 @@
               "Hier matin, le livreur a {v:manqué} notre rendez-vous à cause des embouteillages.",
               "昨天上午，快递员因为堵车错过了我们的预约时间。",
               "manquer + 直接宾语表错过"
+            ],
+            [
+              "« Tu {c:me} {v:manques} beaucoup », lui écrit sa sœur depuis Lyon.",
+              "「我非常想你，」她妹妹从里昂写信告诉她。",
+              "manquer à qqn 表想念：被想念者作主语 Tu，想念者作间宾 me"
             ]
           ]
         },
@@ -14884,7 +14894,7 @@
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
           "h": "换介词换义：penser / jouer / tenir / servir / croire（附 répondre / s'occuper）",
-          "text": "多组高频动词随直接宾语或不同介词立即切换词义：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……的看法）；{v:jouer} {p:à}（游戏、棋类、球类）vs {v:jouer} {p:de}（演奏乐器）vs jouer + 直宾（扮演角色、演出剧目：jouer un rôle）；{v:tenir} {p:à}（珍视、执意要；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈）vs tenir + 直宾（握持、信守：tenir sa promesse）；{v:servir} {p:à}（用来做）vs {v:servir} {p:de}（充当、用作：servir de guide）vs {v:se servir} {p:de}（使用工具）vs servir + 直宾（端上、服务）；{v:croire} {p:à}（相信存在 / 可行）vs {v:croire} {p:en}（信赖某人 / 能力，详见「五大介词与常用搭配」）vs croire + 直宾（相信某人或其陈述：Je te crois）。另注意次义对照：répondre {p:à}（回复）vs répondre {p:de}（为……担保）；s'occuper {p:de}（负责、照顾）vs s'occuper {p:à}（忙于消遣某事）。",
+          "text": "多组高频动词随直接宾语或不同介词立即切换词义：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……的看法）；{v:jouer} {p:à}（游戏、棋类、球类）vs {v:jouer} {p:de}（演奏乐器）vs jouer + 直宾（扮演角色、演出剧目：jouer un rôle）；{v:tenir} {p:à}（珍视、执意要；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈）vs tenir + 直宾（握持、信守：tenir sa promesse）；{v:servir} {p:à}（用来做）vs {v:servir} {p:de}（充当、用作：servir de guide）vs {v:se servir} {p:de}（使用工具）vs servir + 直宾（端上、服务）；{v:croire} {p:à}（多用于相信存在、属实或可行，遇 le / les 缩合为 au / aux，如 croire {p:aux} rumeurs，不连用 en les）vs {v:croire} {p:en}（接人称代词或人名表深层信赖须用 en，如 croire {p:en} elle；接不带 le / les 的抽象名词或部分消息事物时与 croire à 存在重叠，详见「五大介词与常用搭配」）vs croire + 直宾（相信某人或其陈述：Je te crois）。另注意次义对照：répondre {p:à}（回复）vs répondre {p:de}（为……担保）；s'occuper {p:de}（负责、照顾）vs s'occuper {p:à}（忙于消遣某事）。",
           "formula": [
             "penser {p:à} / {p:de} · jouer {p:à}（运动棋类）/ {p:de}（乐器）/ 直宾（角色）",
             "tenir {p:à}（珍视执意）/ {p:de}（随长辈）/ 直宾（握持遵守）· croire {p:à} / {p:en} / 直宾（相信某人）",
@@ -14912,9 +14922,9 @@
               "servir à 表用途；servir de 表充当；se servir de 表使用"
             ],
             [
-              "Je {c:te} crois sur parole, ses amis croient {p:en} elle, mais personne ne croit {p:à} cette rumeur.",
-              "我完全相信你的话，她的朋友们信赖她，但没人相信这则谣言。",
-              "croire + 直宾相信某人；croire en 信赖；croire à 相信存在或属实"
+              "Je {c:te} crois sur parole, ses amis croient {p:en} elle, mais personne ne croit {p:aux} rumeurs.",
+              "我完全相信你的话，她的朋友们信赖她，但没人相信这些谣言。",
+              "croire + 直宾相信某人；croire en + 人表信赖；croire à + les 缩合为 aux 表相信传言属实"
             ],
             [
               "Je pense souvent {p:à} {c:lui}, mais je ne peux pas répondre {p:de} ses décisions.",
@@ -14961,14 +14971,14 @@
               "avoir tendance à 与 avoir du mal à"
             ],
             [
-              "Tu as intérêt {p:à} réserver tôt, car on met beaucoup de temps {p:à} traverser le centre.",
-              "你最好早点预订，因为穿过市中心很花时间。",
-              "avoir intérêt à 与 mettre du temps à"
+              "Tu as intérêt {p:à} réserver tôt, car on met du temps {p:à} traverser le centre ou {p:pour} trouver une place.",
+              "你最好早点预订，因为穿过市中心或找车位都很花时间。",
+              "avoir intérêt à 与 mettre du temps à（亦见 pour）"
             ],
             [
-              "Il est difficile {p:de} résumer cet ouvrage, mais ses schémas sont faciles {p:à} comprendre.",
-              "概括这部著作很难，不过其中的图表很容易看懂。",
-              "无人称 il est difficile de 对比具体主语 faciles à"
+              "Il est difficile {p:de} résumer cet ouvrage, mais ce texte est facile {p:à} comprendre.",
+              "概括这部著作很难，不过这篇文章很容易看懂。",
+              "无人称 il est difficile de 对比具体主语 facile à"
             ],
             [
               "Elle est disposée {p:à} vous aider et il a l'habitude {p:de} relire ses textes avant l'envoi.",
@@ -15587,7 +15597,13 @@
         },
         {
           "match": "Dès que tu auras fini de corriger ces copies, nous irons déjeuner.",
-          "g": "vp-commencer-finir-decider"
+          "g": "vp-commencer-finir-decider",
+          "y": "finir 表示「做完、完成某事」时接不定式用 de（finir de corriger，区别于表示「最终做了某事」的 finir par）",
+          "e": {
+            "à": "句中 auras fini 后接 corriger 表示「批改完」，表示做完某事用 finir de（表示「最终做了」则用 finir par），不能用 à",
+            "pour": "句中 auras fini 后接 corriger 表示「做完某事」，须用 finir de（表示「最终做了」才用 finir par），不用 pour",
+            "en": "en 不能连接 fini 与动词不定式 corriger"
+          }
         },
         {
           "match": "Le comité a décidé de reporter l'inauguration au mois prochain.",
@@ -15608,7 +15624,8 @@
         },
         {
           "match": "L'équipe n'a pas encore fini à rédiger les conclusions de l'enquête.",
-          "g": "vp-commencer-finir-decider"
+          "g": "vp-commencer-finir-decider",
+          "y": "句中 n'a pas encore fini 表示「还没写完」，finir 表示「做完某事」时接不定式用 de（finir de，区别于表示「最终做了某事」的 finir par），不能受 commencer à 影响误用 à，应改为 de"
         },
         {
           "match": "Nous nous sommes finalement décidés de partir dès l'aube.",
@@ -15791,6 +15808,10 @@
           "g": "vp-direct-noun-traps"
         },
         {
+          "match": "Dès la fin du spectacle, le théâtre paie ses techniciens conformément au contrat signé.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
           "match": "Marc prépare sa reconversion : les conseillers l'aident à préparer ses entretiens.",
           "g": "vp-direct-noun-traps"
         },
@@ -15843,6 +15864,14 @@
           "g": "vp-verb-a-de-noun"
         },
         {
+          "match": "Pour mener cette enquête de terrain, le laboratoire dispose d'un budget suffisant jusqu'en décembre.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Installé au Japon depuis dix ans, ce cinéaste pense encore souvent à la France, son pays natal.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
           "match": "Tu connais cette chercheuse ? Beaucoup d'étudiants s'intéressent à elle depuis sa conférence.",
           "g": "vp-coi-person-pronoun"
         },
@@ -15851,7 +15880,11 @@
           "g": "vp-coi-person-pronoun"
         },
         {
-          "match": "Même après son départ pour Lyon, ses amis pensent souvent à lui.",
+          "match": "Julien est très discret, mais ses anciens collègues pensent souvent à lui.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Même quand l'entraîneur reste exigeant, tous les joueurs lui obéissent sans hésiter.",
           "g": "vp-coi-person-pronoun"
         },
         {
@@ -15888,6 +15921,10 @@
         },
         {
           "match": "Rappelle-toi de fermer les volets avant l'orage : il se rappelle encore de nous.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Même après tant d'années à l'étranger, notre ancien voisin se rappelle encore de nous.",
           "g": "vp-pronominal-idioms"
         },
         {
@@ -15931,7 +15968,7 @@
           "g": "vp-commencer-finir-decider"
         },
         {
-          "match": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à nos soirées ensemble : je les manque terriblement.",
+          "match": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à eux : je les manque terriblement.",
           "g": "vp-manquer-pairs"
         },
         {
@@ -15979,7 +16016,7 @@
           "g": "vp-meaning-shift-prep"
         },
         {
-          "match": "En voyant les preuves, personne ne croit plus à cette rumeur infondée.",
+          "match": "En voyant les preuves, personne ne croit plus aux rumeurs infondées qui circulent en ligne.",
           "g": "vp-meaning-shift-prep"
         },
         {

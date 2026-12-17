@@ -560,7 +560,8 @@
           "par",
           "via"
         ],
-        "y": "表示寄送渠道不能用 en 接带定冠词的 la poste，常用 par（par la poste），亦可用 via（via la poste）",
+        "h": "表示「通过邮局」的寄送渠道（非发件地点），判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不写短语）",
+        "y": "表示寄送渠道不能用 en 接带定冠词的 la poste；按提示仅表寄送渠道且用单个简单介词，常用 par（par la poste）或当代常用 via（via la poste）（depuis / de 表发件地点，par l'intermédiaire de 属多词短语，均不合提示范围）",
         "z": "由于需要亲笔原件签名，我们今天就通过邮局把合同寄给客户。",
         "g": "prep-par-core"
       },
@@ -568,12 +569,10 @@
         "k": "f",
         "s": "Le billet d'entrée du musée coûte douze euros {pour} personne.",
         "r": [
-          "par",
-          "pour une",
-          "pour chaque",
-          "à chaque"
+          "par"
         ],
-        "y": "pour 不能直接接无冠词 personne 表每人单价（pour personne 意为「不为任何人」），按人头分配用 par personne，亦可补限定词改作 pour une / pour chaque / à chaque personne",
+        "h": "表示「每人」按人头分配，判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不写冠词、限定词或短语）",
+        "y": "pour 不能直接接无冠词 personne 表每人单价（pour personne 意为「不为任何人」），按提示改用单个简单介词作 par personne（若不限词类，语境中也可见定冠词 la personne 或短语 pour une / pour chaque / à chaque personne）",
         "z": "博物馆门票每人十二欧元。",
         "g": "prep-par-core"
       },
@@ -635,18 +634,30 @@
           "pour avoir",
           "d'avoir"
         ],
-        "y": "因已完成动作受罚不能用 par，常用 pour + 不定式过去时（puni pour avoir menti），punir / remercier 亦可接 de（puni d'avoir menti）",
+        "h": "表示受罚原因（不改作时间先后），判断画线处是否有错；若有错，请改为「单个简单介词 + avoir」",
+        "y": "因已完成动作受罚不用 par，按提示表示受罚原因改为「单个简单介词 + avoir」时，常用 pour avoir（puni pour avoir menti），punir / remercier 亦可配 de 省音作 d'avoir（puni d'avoir menti）",
         "z": "这名学生因为谎报作业日期而受到惩罚。",
+        "g": "prep-pour-core"
+      },
+      {
+        "k": "t",
+        "s": "Après le concert, la mairie a remercié les techniciens [pour avoir] installé la scène sous la pluie.",
+        "a": [
+          "d'avoir"
+        ],
+        "h": "表示致谢的原因（不改作时间先后），填「单个简单介词 + avoir」",
+        "y": "remercier qqn 因已完成动作致谢常用 pour + 不定式过去时（pour avoir installé），亦可配 de + 不定式过去时（d'avoir installé）",
+        "z": "音乐会结束后，市政厅感谢技术人员冒雨搭建舞台。",
         "g": "prep-pour-core"
       },
       {
         "k": "f",
         "s": "L'exposition est temporairement fermée {par} rénovation jusqu'au 20 juin.",
         "r": [
-          "pour",
-          "pour cause de"
+          "pour"
         ],
-        "y": "场馆因施工、翻修暂时关闭不用 par，接无冠词名词常用 pour（fermée pour rénovation），亦可用 pour cause de rénovation",
+        "h": "表示暂时关闭的原因，判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不加冠词或短语）",
+        "y": "场馆因施工、翻修暂时关闭不用 par，按提示改用单个简单介词接无冠词名词作 pour（fermée pour rénovation；若不限词数，pour cause de / en raison de 等短语亦可表达原因）",
         "z": "展览因翻修暂时关闭至 6 月 20 日。",
         "g": "prep-pour-core"
       },
@@ -676,6 +687,17 @@
         "r": [],
         "y": "两个独立并列补语（son enfance 与 ses voyages）前按推荐规范重复介词 de，原句正确",
         "z": "女作家在小说里讲述她的童年和她的旅行。",
+        "g": "prep-repeat-coord"
+      },
+      {
+        "k": "t",
+        "s": "En cas de litige, les consommateurs peuvent s'adresser à l'association locale [ou à] la mairie.",
+        "a": [
+          "ou"
+        ],
+        "h": "用表示选择的单个连词 ou 连接两个独立机构（不加副词，不改换介词种类）",
+        "y": "ou 连接两个独立名词补语时，规范书面语推荐重复单音节介词（ou à la mairie），日常省略第二处介词（ou la mairie）亦可接受，不可中途误换介词",
+        "z": "如遇纠纷，消费者可以联系当地协会或市政厅。",
         "g": "prep-repeat-coord"
       },
       {
@@ -886,6 +908,17 @@
         "g": "prep-en-confiance-croire"
       },
       {
+        "k": "t",
+        "s": "Après cet audit indépendant, les actionnaires ont confiance [dans] la solidité de cette banque.",
+        "a": [
+          "en"
+        ],
+        "h": "现代标准法语中，avoir confiance 接带定冠词抽象名词 la solidité 所用的单个简单介词",
+        "y": "avoir confiance 后接带定冠词的抽象名词（la solidité）时，dans 与 en 均成立（le / la / les 前用 dans 常更自然）",
+        "z": "经过这次独立审计后，股东们对这家银行的稳健性抱有信心。",
+        "g": "prep-en-confiance-croire"
+      },
+      {
         "s": "Enfant, il croyait [aux] fantômes dès que le vent faisait craquer le parquet.",
         "x": [
           [
@@ -1015,18 +1048,23 @@
         "g": "prep-unit-price-le"
       },
       {
-        "k": "f",
-        "s": "Pressé par le temps, il est sorti dans le vent {sans de} manteau.",
-        "r": [
-          "sans",
-          "sans son",
-          "sans aucun",
-          "sans un",
-          "sans porter de",
-          "sans mettre de",
-          "sans prendre de"
+        "s": "Pressé par le temps, il est sorti dans le vent [sans] manteau.",
+        "x": [
+          [
+            "sans de",
+            "sans 后接泛指单数名词 manteau 直接省去冠词和 de，不能写成 sans de manteau"
+          ],
+          [
+            "sans du",
+            "manteau 为泛指可数单数名词，sans 后既不加部分冠词 du 也不加 de，应直接写 sans manteau"
+          ],
+          [
+            "avec de",
+            "后接单数可数名词 manteau 时 avec 不能裸接 de，且按提示表示泛指「没穿外套」须用 sans manteau"
+          ]
         ],
-        "y": "sans 后接泛指名词不加不定冠词或 de（sans manteau），改作特指或强调带限定词（sans son / aucun / un manteau）或补动词（sans porter de manteau）亦均成立",
+        "h": "表示泛指「没穿外套」",
+        "y": "sans 后接泛指名词不加不定冠词或 de（sans manteau，不说 *sans de manteau）；特指或强调时才保留限定词（如 sans son manteau）",
         "z": "时间紧迫，他在大风里没穿外套就出门了。",
         "g": "prep-sans-compound"
       },
@@ -1625,12 +1663,31 @@
         "k": "f",
         "s": "Comme la réunion commence tôt, je dois {partir} la maison avant sept heures.",
         "r": [
-          "quitter",
-          "partir de",
-          "sortir de"
+          "partir de"
         ],
-        "y": "partir 不能直接接离去地点直宾 la maison，须改为直接及物动词 quitter，或补介词改作 partir de / sortir de",
+        "h": "表示「离开家」，判断画线处是否有错；若有错，请保留动词 partir 并修正与 la maison 的介词搭配（不换用其他动词）",
+        "y": "partir 为不及物动词，不能直接接离去地点直宾 la maison；按提示保留原动词 partir 须补介词 de → partir de（若不限定动词，改用直接及物 quitter 或 sortir de / s'en aller de 亦成立）",
         "z": "因为会议开始得早，我必须在七点前离开家。",
+        "g": "vp-direct-noun-traps"
+      },
+      {
+        "s": "Dès la fin du spectacle, le théâtre paie [ses] techniciens conformément au contrat signé.",
+        "x": [
+          [
+            "à ses",
+            "payer 单独接受薪人 ses techniciens 时为直接及物动词，不加介词 à（同时带具体金额与人才说 payer qqch à qqn）"
+          ],
+          [
+            "de ses",
+            "payer 接受薪人 ses techniciens 为直接及物动词，不搭配介词 de"
+          ],
+          [
+            "en ses",
+            "paie 后接受薪人 ses techniciens 为直接及物动词，不能加介词 en"
+          ]
+        ],
+        "y": "payer 接账单、商品或受薪人时均为直接及物动词，不加介词（paie ses techniciens）；仅「替某人买单」才用 payer pour qqn",
+        "z": "演出一结束，剧院就按签署的合同向技术人员支付酬劳。",
         "g": "vp-direct-noun-traps"
       },
       {
@@ -1850,6 +1907,46 @@
         "g": "vp-verb-a-de-noun"
       },
       {
+        "s": "Pour mener cette enquête de terrain, le laboratoire dispose [d'un] budget suffisant jusqu'en décembre.",
+        "x": [
+          [
+            "un",
+            "disposer 表「拥有、可支配」为间接及物动词，后接名词 budget 固定搭配介词 de（dispose d'un budget），不能直接接 un"
+          ],
+          [
+            "à un",
+            "动词 dispose 表「拥有、可支配」固定搭配 de 而非 à"
+          ],
+          [
+            "avec un",
+            "dispose 后接可支配的 budget 固定搭配 de（dispose d'un），不用 avec"
+          ]
+        ],
+        "y": "disposer de qqch 表示「拥有、可支配某物」，固定搭配介词 de（遇 un 省音为 d'un）",
+        "z": "为开展这项实地调查，实验室在十二月前拥有充足的预算。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
+        "s": "Installé au Japon depuis dix ans, ce cinéaste pense encore souvent [à la] France, son pays natal.",
+        "x": [
+          [
+            "en",
+            "前文 Installé au Japon 表明身在日本，且 penser à 接国名 France 属动词固有支配而非地点状语，须保留定冠词作 à la France，不能用表地点的 en"
+          ],
+          [
+            "à",
+            "后文 son pays natal 说明 France 是阴性国名，penser à 后须保留定冠词 la（à la France），不能省去冠词只写 à"
+          ],
+          [
+            "de la",
+            "此处表示「常想起故国法国」，penser 固定搭配 à（penser à la France），penser de 用于询问看法"
+          ]
+        ],
+        "y": "penser à 属于动词固有支配而非地点介词，后接阴性国名 France 须保留定冠词：penser à la France（不能改作地点介词 en France）",
+        "z": "定居日本十年后，这位电影人依然常常想起他的祖国法国。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
         "s": "Tu connais cette chercheuse ? Beaucoup d'étudiants [s'intéressent à elle] depuis sa conférence.",
         "x": [
           [
@@ -1890,23 +1987,44 @@
         "g": "vp-coi-person-pronoun"
       },
       {
-        "s": "Même après son départ pour Lyon, ses amis [pensent souvent à lui].",
+        "s": "Julien est très discret, mais ses anciens collègues [pensent souvent à lui].",
         "x": [
           [
             "lui pensent souvent",
-            "主语 ses amis 后 penser à qqn 属于重读代词类动词，接人不能前置 lui，须放动词后用 à lui"
+            "主语 ses anciens collègues 后 penser à qqn 属于动词后重读代词类，回指具体人物 Julien 不能前置 lui，须放动词后用 à lui"
           ],
           [
-            "le pensent souvent",
-            "主语 ses amis 后 penser à qqn 为间接及物动词，不能用直宾代词 le 代替人"
+            "pensent souvent lui",
+            "主语 ses anciens collègues 后回指具体人物 Julien，penser à qqn 接重读代词 lui 时必须保留介词 à（pensent souvent à lui），不能省略 à"
           ],
           [
-            "y pensent souvent",
-            "前文 son départ 回指具体的人而非事物，penser à qqn 接人须用 à lui 而不用 y"
+            "pensent souvent de lui",
+            "前文与提示均表示「常想起 Julien」，penser à qqn 须保留介词 à 接重读代词（pensent souvent à lui），penser de 须带评价内容（如 du bien / du mal），不能用于此句"
           ]
         ],
-        "y": "penser à 接人不前置 lui / leur，须留动词后用 à + 重读代词：pensent souvent à lui",
-        "z": "即使在他动身去里昂之后，他的朋友们依然经常想起他。",
+        "h": "表示「常想起 Julien」",
+        "y": "penser à 接人不前置 lui / leur，须保留介词 à 放动词后接重读代词：pensent souvent à lui",
+        "z": "朱利安为人非常低调，但他的老同事们依然经常想起他。",
+        "g": "vp-coi-person-pronoun"
+      },
+      {
+        "s": "Même quand l'entraîneur reste exigeant, tous les joueurs [lui obéissent] sans hésiter.",
+        "x": [
+          [
+            "l'obéissent",
+            "obéir à qqn 是间接及物动词，回指教练 l'entraîneur 须用间接宾语代词 lui，不能用直宾 l'"
+          ],
+          [
+            "obéissent à lui",
+            "obéir à 属于第一类动词前间接宾语代词类，回指 l'entraîneur 须前置作 lui obéissent，不放动词后用 à lui"
+          ],
+          [
+            "y obéissent",
+            "前文先行词仅为具体的人 l'entraîneur，obéir à qqn 回指人须用 lui，不用指物的 y"
+          ]
+        ],
+        "y": "obéir à qqn 属于第一类带 à 动词，接人换成动词前的间接宾语代词 lui / leur（lui obéissent），不能用直宾 l' 或指物的 y",
+        "z": "即使教练要求严格，所有球员依然毫不犹豫地服从他。",
         "g": "vp-coi-person-pronoun"
       },
       {
@@ -2035,6 +2153,14 @@
         "r": [],
         "y": "虽然 se rappeler 接名词规范用直宾，但接不定式（se rappeler de + 不定式）与重读人称代词（de nous）在词典中有收，原句正确",
         "z": "记得暴风雨前关上百叶窗：他还记得我们。",
+        "g": "vp-pronominal-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Même après tant d'années à l'étranger, notre ancien voisin se rappelle encore {de} nous.",
+        "r": [],
+        "y": "se rappeler 接第一、二人称重读人称代词（de nous / de vous / de moi / de toi）时加介词 de 为传统与规范可见用法，读到能认，原句正确",
+        "z": "即使在国外待了这么多年，我们的老邻居依然还记得我们。",
         "g": "vp-pronominal-idioms"
       },
       {
@@ -2207,14 +2333,13 @@
       },
       {
         "k": "f",
-        "s": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à nos soirées ensemble : {je les manque} terriblement.",
+        "s": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à eux : {je les manque} terriblement.",
         "r": [
-          "ils me manquent",
-          "Lucas et Manon me manquent",
-          "Manon et Lucas me manquent"
+          "ils me manquent"
         ],
-        "y": "前文 habitent à Montréal 与 je pense sans cesse 明确表达「想念」，manquer à qqn 的主语是被想念的人，想念者作间接宾语 me → ils me manquent（或 Lucas et Manon / Manon et Lucas me manquent）",
-        "z": "自从吕卡和玛农住在蒙特利尔以来，我总想起我们一起度过的夜晚：我非常想念他们。",
+        "h": "表达「我非常想念 Lucas 和 Manon」，判断画线处是否有错；若有错，请保留原动词 manquer 与原时态，主语仅用单个人称主语代词（不写人名或限定短语）",
+        "y": "前文 habitent à Montréal 与 je pense sans cesse à eux 明确表达「我非常想念 Lucas 和 Manon」；manquer à qqn 的主语是被想念的人，想念者作间接宾语 me，按提示主语仅用单个人称代词 → ils me manquent（若不限定代词，Lucas et Manon / Manon et Lucas / tous les deux me manquent 亦成立）",
+        "z": "自从吕卡和玛农住在蒙特利尔以来，我一直惦记着他们：我非常想念他们。",
         "g": "vp-manquer-pairs"
       },
       {
@@ -2407,23 +2532,23 @@
         "g": "vp-meaning-shift-prep"
       },
       {
-        "s": "En voyant les preuves, personne ne croit plus [à] cette rumeur infondée.",
+        "s": "En voyant les preuves, personne ne croit plus [aux] rumeurs infondées qui circulent en ligne.",
         "x": [
           [
-            "en",
-            "后接 cette rumeur infondée 表示是否相信某传言属实或存在，须用 croire à（croire en 用于对人或价值的深层信赖）"
+            "en les",
+            "介词 en 不能与复数定冠词 les 连用，此处 croire 后接带定冠词复数名词 rumeurs infondées 须用缩合形式 aux（à + les）"
           ],
           [
-            "de",
-            "croire 不搭配介词 de 引出相信的对象 cette rumeur"
+            "par les",
+            "croire 后接 rumeurs infondées 表相信传言属实用 à + 定冠词（aux），不搭配 par"
           ],
           [
-            "sur",
-            "croire 后接 cette rumeur 表相信其真实性用 à，不搭配 sur"
+            "sur les",
+            "croire 后接 rumeurs infondées 表相信传言属实用 aux，不搭配 sur"
           ]
         ],
-        "y": "croire à qqch 侧重相信某事物存在、真实或可行（croire à une rumeur / aux miracles），区别于深层信赖 croire en",
-        "z": "看到证据后，再也没有人相信这则毫无根据的谣言了。",
+        "y": "croire à qqch 多用于表示相信某事物存在或属实，遇复数定冠词 les 缩合为 aux（croire aux rumeurs），且介词 en 不能与 les 连用（接无 le / les 的抽象名词或部分消息时 croire à 与 croire en 存在重叠；接人称代词则须用 croire en）",
+        "z": "看到证据后，再也没有人相信网上传播的这些毫无根据的谣言了。",
         "g": "vp-meaning-shift-prep"
       },
       {

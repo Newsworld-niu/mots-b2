@@ -393,7 +393,7 @@
       "wrong": ["J'ai emprunté ce livre de Julien."],
       "examples": [
         "J'ai emprunté ce livre à Julien et elle a acheté sa guitare d'occasion à mon frère.",
-        "Un voleur a arraché son sac à la passante, et la police a retiré son permis au conducteur."
+        "Un pickpocket a volé son portefeuille à un voyageur, puis un autre a arraché son sac à la passante."
       ],
       "drills": [
         { "s": "J'ai emprunté ce livre à Julien." },
@@ -536,7 +536,7 @@
         "J'ai ouvert ce pli par erreur, je l'ai lu par curiosité et j'y ai trouvé ton adresse par hasard.",
         "Par ce froid, il vaut mieux envoyer le dossier par la poste plutôt que de sortir.",
         "Le père prend l'enfant par la main avant de traverser ; la visite coûte dix euros par personne, deux fois par semaine.",
-        "Par beau temps, on peut voir les sommets par la fenêtre du grenier."
+        "Par beau temps, les enfants aiment regarder les sommets par la fenêtre du grenier."
       ],
       "drills": [
         { "s": "Nous sommes passés par Lyon pour aller à Marseille." },
@@ -641,7 +641,8 @@
         "Le train pour Nice a du retard, et le musée est fermé pour travaux.",
         "Cette région est connue pour ses vins ; il a été puni pour avoir menti.",
         "L'association l'a remerciée pour avoir organisé la collecte, puis elle est partie pour Bordeaux.",
-        "Cet homme a été condamné pour vol, alors que son associé a été félicité pour avoir coopéré."
+        "Cet homme a été condamné pour vol, alors que son associé a été félicité pour avoir coopéré.",
+        "La directrice a remercié l'équipe d'avoir répondu si vite et l'élève a été puni d'avoir menti."
       ],
       "drills": [
         { "s": "Le musée est fermé pour travaux." },
@@ -649,7 +650,8 @@
         { "s": "Cette région est connue dans le monde entier pour ses vins." },
         { "s": "Cet homme a été condamné pour vol à six mois de prison avec sursis." },
         { "s": "L'athlète a été disqualifié pour avoir franchi la ligne avant le signal sonore." },
-        { "s": "Cet élève a été puni par avoir menti sur la date du devoir." }
+        { "s": "Cet élève a été puni par avoir menti sur la date du devoir." },
+        { "s": "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pour + 客观事由名词与 pour + 不定式过去时", "status": "unchecked" }
@@ -665,10 +667,12 @@
       "cue": "在规范书面语中通常推荐逐项重复",
       "examples": [
         "La responsable a annoncé la nouvelle à ses clients et à ses fournisseurs.",
-        "Il se souvient encore de ce voyage et de cette rencontre, et il travaille en France et en Allemagne."
+        "Il se souvient encore de ce voyage et de cette rencontre, et il travaille en France et en Allemagne.",
+        "Pour cette démarche, vous pouvez écrire à la mairie ou à la préfecture."
       ],
       "drills": [
         { "s": "Dans son roman, l'autrice parle de son enfance et de ses voyages." },
+        { "s": "En cas de litige, les consommateurs peuvent s'adresser à l'association locale ou à la mairie." },
         { "s": "Cette année, l'orchestre se produit en France et en Belgique." },
         { "s": "N'oublie pas d'envoyer le compte rendu à ta collègue et à ton directeur." },
         { "s": "Dans son éditorial, le journaliste a parlé de l'économie et de l'environnement." },
@@ -765,10 +769,12 @@
       "claim": "avoir / garder confiance 后接带定冠词的抽象名词时，en 与 dans 均成立（dans l'avenir / en l'avenir，在 le / la / les 前用 dans 常更自然）。",
       "cue": "接带定冠词的抽象名词时",
       "examples": [
-        "Les chercheurs gardent confiance dans l'avenir et en l'efficacité de cette méthode."
+        "Les chercheurs gardent confiance dans l'avenir et en l'efficacité de cette méthode.",
+        "Malgré ces retards, les habitants ont confiance dans la solidité du pont et en la compétence des ingénieurs."
       ],
       "drills": [
-        { "s": "Malgré la crise, les artisans gardent confiance dans l'avenir de leur métier." }
+        { "s": "Malgré la crise, les artisans gardent confiance dans l'avenir de leur métier." },
+        { "s": "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Avoir confiance en ou dans", "topic": "定指名词前 avoir confiance en / dans 并存", "status": "unchecked" }
@@ -780,8 +786,8 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "prep-en-confiance-croire",
-      "claim": "croire à 表相信存在或可行（croire aux fantômes），croire en 表对人或能力的深层信赖（croire en toi / en ses capacités），词义对立主讲归 verbes-prep。",
-      "cue": "侧重相信某事存在、真实或可行",
+      "claim": "croire à 表相信存在或可行（croire aux fantômes），croire en 表对人或能力的深层信赖（croire en toi / en ses capacités；接非 le / les 的抽象名词时与 croire à 有重叠），词义对立主讲归 verbes-prep。",
+      "cue": "多用于相信某事存在、真实或可行",
       "examples": [
         "Tes parents croient vraiment en tes capacités et en toi, mais ton frère ne croit pas aux fantômes."
       ],
@@ -903,7 +909,7 @@
         "Tu ne peux pas embarquer sans ton passeport, et il a quitté la salle sans un mot."
       ],
       "drills": [
-        { "s": "Pressé par le temps, il est sorti dans le vent sans de manteau." },
+        { "s": "Pressé par le temps, il est sorti dans le vent sans manteau." },
         { "s": "À l'aéroport, aucun voyageur ne peut embarquer sans son passeport en cours de validité." }
       ],
       "refs": [

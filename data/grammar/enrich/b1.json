@@ -17230,9 +17230,9 @@
               "明确受益人推荐用 pour；在店铺购买用 à la boulangerie"
             ],
             [
-              "Un voleur a arraché son sac {p:à} la passante, et la police a retiré son permis {p:au} conducteur.",
-              "一名小偷抢走了女路人的包，警方也吊销了这名司机的驾照。",
-              "夺走与剥夺（arracher / retirer qqch à qqn）固定用 à"
+              "Un pickpocket a volé son portefeuille {p:à} un voyageur, puis un autre a arraché son sac {p:à} la passante.",
+              "一名扒手偷走了一名旅客的钱包，接着另一人抢走了女路人的包。",
+              "偷取与夺走（voler / arracher qqch à qqn）固定用 à"
             ],
             [
               "Le conseil est favorable {p:à} ce projet, mais le syndicat reste opposé {p:à} cette réforme.",
@@ -17358,9 +17358,9 @@
               "抓握部位 prendre par la main 与单位分配 par personne / par semaine"
             ],
             [
-              "{p:Par} beau temps, on peut voir les sommets {p:par} la fenêtre du grenier.",
-              "天气晴朗时，透过阁楼窗户可以看到山峰。",
-              "天气条件 par beau temps 与透过某处 par la fenêtre"
+              "{p:Par} beau temps, les enfants aiment regarder les sommets {p:par} la fenêtre du grenier.",
+              "天气晴朗时，孩子们喜欢透过阁楼窗户看山峰。",
+              "天气条件 par beau temps 与透过某处 regarder par la fenêtre"
             ]
           ]
         },
@@ -17410,6 +17410,11 @@
               "Avant l'examen oral, elle relit ses fiches {p:pour} réviser les points essentiels.",
               "口试前，她重读卡片以复习重点。",
               "同主语动词不定式前用 pour 表目的（完整目的体系见「目的表达」）"
+            ],
+            [
+              "La directrice a remercié l'équipe {p:d'}{v:avoir répondu} si vite et l'élève a été puni {p:d'}{v:avoir menti}.",
+              "女主任感谢团队回复如此迅速，而这名学生因撒谎受了惩罚。",
+              "remercier / punir 接已完成动作亦可配 de + 不定式过去时"
             ]
           ]
         },
@@ -17454,6 +17459,11 @@
               "Les élèves étudient le début {p:de} Roméo et Juliette en cours de littérature.",
               "学生们在文学课上学习《罗密欧与朱丽叶》的开篇。",
               "作品专名作整体，内部不重复介词 de"
+            ],
+            [
+              "Pour cette démarche, vous pouvez écrire {p:à} la mairie ou {p:à} la préfecture.",
+              "办理这项手续，您可以致信市政厅或省政府。",
+              "ou 连接独立并列名词补语时同样推荐重复单音节介词 à"
             ]
           ]
         },
@@ -17462,7 +17472,7 @@
           "tier": "advanced",
           "group": "高频搭配、复合介词与并列规则",
           "h": "信赖与信念：avoir / faire confiance、croire à / en / dans",
-          "text": "表达信任与信念时，各搭配有明确边界与重叠区：{v:avoir confiance} 接人称代词或人名时必须用 {p:en}（avoir confiance {p:en} toi / {p:en} Martin，不说 *avoir confiance dans toi 或 *avoir confiance à toi）；接带定冠词的抽象名词时，{p:en} 与 {p:dans} 均成立（avoir confiance {p:en} l'avenir / {p:dans} l'avenir，在 le / la / les 前用 dans 常更自然，而书面偶见的 avoir confiance à 读到能认）。近义短语 {v:faire confiance} 则固定配 {p:à}（faire confiance {p:à} qqn / qqch）。{v:croire} {p:à} 侧重相信某事存在、真实或可行（croire {p:aux} fantômes、croire {p:à} ce projet），{v:croire} {p:en} 侧重对人、价值或能力的深层信赖（croire {p:en} ses capacités、croire {p:en} lui，详见「动词的介词搭配」）；对部分抽象概念两者存在重叠，新闻和当代书面语中也常见 {v:croire} {p:dans} + 事物（读到能认）。",
+          "text": "表达信任与信念时，各搭配有明确边界与重叠区：{v:avoir confiance} 接人称代词或人名时必须用 {p:en}（avoir confiance {p:en} toi / {p:en} Martin，不说 *avoir confiance dans toi 或 *avoir confiance à toi）；接带定冠词的抽象名词时，{p:en} 与 {p:dans} 均成立（avoir confiance {p:en} l'avenir / {p:dans} l'avenir，在 le / la / les 前用 dans 常更自然，而书面偶见的 avoir confiance à 读到能认）。近义短语 {v:faire confiance} 则固定配 {p:à}（faire confiance {p:à} qqn / qqch）。{v:croire} {p:à} 多用于相信某事存在、真实或可行（croire {p:aux} fantômes、croire {p:à} ce projet，遇 le / les 缩合为 au / aux）；{v:croire} {p:en} 接人称代词或人名表深层信赖时必用 en（croire {p:en} lui / {p:en} toi），接不带 le / les 的抽象名词或部分事物（如 croire {p:en} ses capacités、书面亦见 croire en une nouvelle）时与 croire à 存在重叠，新闻和当代书面语中也常见 {v:croire} {p:dans} + 事物（读到能认，详见「动词的介词搭配」）。",
           "formula": [
             "{v:avoir confiance} {p:en} + 人 / 代词（必用 en）；+ 定指名词可用 {p:en} / {p:dans}",
             "{v:faire confiance} {p:à} qqn / qqch（固定配 à）",
@@ -17493,6 +17503,11 @@
               "Cet éditorial explique pourquoi les électeurs croient moins {p:dans} les promesses rapides.",
               "这篇社论阐释选民为何不再那么轻信速成承诺。",
               "新闻书面语中 croire dans + 事物（读到能认）"
+            ],
+            [
+              "Malgré ces retards, les habitants ont confiance {p:dans} la solidité du pont et {p:en} la compétence des ingénieurs.",
+              "尽管有所延误，居民们依然相信大桥的稳固与工程师的能力。",
+              "avoir confiance 接带定冠词的抽象名词时 dans 与 en 均成立"
             ]
           ]
         },
@@ -18142,7 +18157,7 @@
           "match": "Je rentre à pied.",
           "g": "prep-transport",
           "e": {
-            "en": "「步行」固定用 à pied，不能用 en（en 用于无冠词封闭交通工具，如 en bus、en métro）",
+            "en": "名词 pied 表「步行」固定搭配 à pied，不能用 en",
             "par": "名词 pied 表步行方式固定用 à pied，不用 par",
             "de": "名词 pied 表步行方式固定用 à pied，不用 de"
           }
@@ -18151,7 +18166,7 @@
           "match": "Pendant leurs vacances en Camargue, ils ont fait une promenade à cheval.",
           "g": "prep-transport",
           "e": {
-            "en": "骑马（à cheval）固定用 à，不用 en（封闭交通工具泛指才用 en）",
+            "en": "表示骑马方式固定搭配 à cheval，不能用 en",
             "par": "名词 cheval 表骑马方式固定用 à cheval，不用 par"
           }
         },
@@ -18390,6 +18405,10 @@
           "g": "prep-pour-core"
         },
         {
+          "match": "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie.",
+          "g": "prep-pour-core"
+        },
+        {
           "match": "L'exposition est temporairement fermée par rénovation jusqu'au 20 juin.",
           "g": "prep-pour-core"
         },
@@ -18403,6 +18422,10 @@
             32,
             64
           ],
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "En cas de litige, les consommateurs peuvent s'adresser à l'association locale ou à la mairie.",
           "g": "prep-repeat-coord"
         },
         {
@@ -18466,6 +18489,10 @@
           "g": "prep-en-confiance-croire"
         },
         {
+          "match": "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
           "match": "Enfant, il croyait aux fantômes dès que le vent faisait craquer le parquet.",
           "g": "prep-en-confiance-croire"
         },
@@ -18502,7 +18529,7 @@
           "g": "prep-unit-price-le"
         },
         {
-          "match": "Pressé par le temps, il est sorti dans le vent sans de manteau.",
+          "match": "Pressé par le temps, il est sorti dans le vent sans manteau.",
           "g": "prep-sans-compound"
         },
         {

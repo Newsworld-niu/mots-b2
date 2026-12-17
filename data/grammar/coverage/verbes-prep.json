@@ -188,7 +188,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "vp-direct-inf",
-      "claim": "现代标准法语中 espérer、compter、penser（打算 / 认为自己）、savoir、devoir、préférer、oser、sembler、faillir 直接接不定式，不加 de 或 à（不说 *J'espère de te revoir；旧式文学语可见 espérer de / faillir de）。",
+      "claim": "现代标准法语中 espérer、compter、penser（打算 / 认为自己）、savoir、devoir、préférer、oser、sembler、faillir 直接接不定式，不加 de 或 à（不说 *J'espère de te revoir）。",
       "cue": "现代标准法语中直接接动词原形",
       "wrong": ["J'espère de te revoir bientôt."],
       "examples": [
@@ -268,6 +268,7 @@
         { "s": "Les voyageurs attendent le dernier train sur le quai." },
         { "s": "Chaque soir, le dernier ferry quitte le port à vingt-deux heures précises." },
         { "s": "Comme la réunion commence tôt, je dois partir la maison avant sept heures." },
+        { "s": "Dès la fin du spectacle, le théâtre paie ses techniciens conformément au contrat signé." },
         { "s": "Marc prépare sa reconversion : les conseillers l'aident à préparer ses entretiens." },
         { "s": "Tu as oublié ton portefeuille ? Ne t'inquiète pas, je paie pour toi ce midi." },
         { "s": "Après la cérémonie, la présidente a remercié les bénévoles et a payé les musiciens." }
@@ -320,7 +321,8 @@
         { "s": "Vendredi matin, toute la promotion assistera à la conférence d'ouverture." },
         { "s": "Malgré le gel prolongé, ces vieux oliviers ont survécu à l'hiver rigoureux." },
         { "s": "Cette humidité constante nuit aux archives anciennes conservées au sous-sol." },
-        { "s": "Grâce à cette carte, les étudiants bénéficient d'un tarif réduit et disposent d'un accès libre à la médiathèque." }
+        { "s": "Grâce à cette carte, les étudiants bénéficient d'un tarif réduit et disposent d'un accès libre à la médiathèque." },
+        { "s": "Pour mener cette enquête de terrain, le laboratoire dispose d'un budget suffisant jusqu'en décembre." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接及物动词支配 à 与 de 的核心配价", "status": "unchecked" }
@@ -366,7 +368,8 @@
         "Dans son exposé, elle parle de l'Italie et pense souvent à la France."
       ],
       "drills": [
-        { "s": "Dans sa conférence sur le cinéma européen, l'historienne parle longtemps de l'Italie et pense souvent à la France." }
+        { "s": "Dans sa conférence sur le cinéma européen, l'historienne parle longtemps de l'Italie et pense souvent à la France." },
+        { "s": "Installé au Japon depuis dix ans, ce cinéaste pense encore souvent à la France, son pays natal." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Prépositions devant un nom de pays", "topic": "动词固有配价保留国名定冠词", "status": "unchecked" }
@@ -388,13 +391,14 @@
       "wrong": ["Je le téléphone ce soir."],
       "examples": [
         "Je lui téléphone chaque dimanche, le jury leur répondra lundi et cette maquette leur a beaucoup plu.",
-        "Elle s'intéresse beaucoup à lui, et tout conducteur doit obéir aux règles.",
         "La vendeuse lui sourit en lui tendant le paquet, et il fait très attention à elle.",
-        "Ce jeune acteur leur ressemble beaucoup, mais ses cousins ont encore du mal à s'habituer à lui."
+        "Ce jeune acteur leur ressemble beaucoup, mais ses cousins ont encore du mal à s'habituer à lui.",
+        "Le capitaine donne un ordre clair et tout l'équipage lui obéit sans discuter."
       ],
       "drills": [
         { "s": "J'ai téléphoné à mon médecin ce matin." },
         { "s": "Tout conducteur doit obéir aux règles de sécurité routière." },
+        { "s": "Même quand l'entraîneur reste exigeant, tous les joueurs lui obéissent sans hésiter." },
         { "s": "Nous avons présenté la maquette aux clients et elle leur a beaucoup plu." },
         { "s": "Tu connais la sœur cadette de Thomas ? Il lui ressemble énormément." },
         { "s": "Comme ma grand-mère vit seule, je lui téléphone chaque dimanche." },
@@ -424,7 +428,7 @@
       "drills": [
         { "s": "Tu connais cette chercheuse ? Beaucoup d'étudiants s'intéressent à elle depuis sa conférence." },
         { "s": "Notre nouveau voisin est très discret, mais les enfants se sont vite habitués à lui." },
-        { "s": "Même après son départ pour Lyon, ses amis pensent souvent à lui." }
+        { "s": "Julien est très discret, mais ses anciens collègues pensent souvent à lui." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "penser à / s'intéresser à 接人用重读代词", "status": "unchecked" }
@@ -503,7 +507,8 @@
         "Rappelle-toi de fermer les volets avant l'orage ; il se rappelle encore de nous."
       ],
       "drills": [
-        { "s": "Rappelle-toi de fermer les volets avant l'orage : il se rappelle encore de nous." }
+        { "s": "Rappelle-toi de fermer les volets avant l'orage : il se rappelle encore de nous." },
+        { "s": "Même après tant d'années à l'étranger, notre ancien voisin se rappelle encore de nous." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Se rappeler et se souvenir", "topic": "se rappeler de + 不定式与重读代词用例", "status": "unchecked" }
@@ -631,7 +636,8 @@
       "cue": "主语是被想念的人或物，想念者作间接宾语",
       "wrong": ["Je manque à toi beaucoup."],
       "examples": [
-        "Depuis son départ, ses amis lui manquent beaucoup, et cette commune manque de moyens."
+        "Depuis son départ, ses amis lui manquent beaucoup, et cette commune manque de moyens.",
+        "« Tu me manques beaucoup », lui écrit sa sœur depuis Lyon."
       ],
       "drills": [
         { "s": "Ses amis manquent beaucoup à Léa depuis son départ." },
@@ -639,7 +645,7 @@
         { "s": "Inès quitte l'agence vendredi : l'ambiance du bureau lui manque déjà." },
         { "s": "Depuis leur départ à la retraite, la vie au laboratoire leur manque encore parfois." },
         { "s": "« Depuis ton départ pour Montréal, tu me manques terriblement », lui écrit sa sœur." },
-        { "s": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à nos soirées ensemble : je les manque terriblement." },
+        { "s": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à eux : je les manque terriblement." },
         { "s": "Même après cinq ans à l'étranger, la cuisine de ma grand-mère me manque toujours autant." },
         { "s": "Ses anciens collègues manquent beaucoup à Sophie." }
       ],
@@ -725,14 +731,14 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "vp-meaning-shift-prep",
-      "claim": "croire + 直宾表相信某人或陈述（Je te crois），croire à 表相信存在或可行，croire en 表对人或能力的深层信赖。",
-      "cue": "相信存在 / 可行",
+      "claim": "croire + 直宾表相信某人或陈述（Je te crois），croire à 多用于相信存在或属实（遇 le / les 缩合为 au / aux），croire en 接人必用 en（接无 le / les 的抽象名词或部分消息与 croire à 有重叠）。",
+      "cue": "多用于相信存在、属实或可行",
       "examples": [
-        "Je te crois sur parole, ses amis croient en elle, mais personne ne croit à cette rumeur."
+        "Je te crois sur parole, ses amis croient en elle, mais personne ne croit aux rumeurs."
       ],
       "drills": [
         { "s": "Tu n'as pas besoin d'insister : je te crois sur parole." },
-        { "s": "En voyant les preuves, personne ne croit plus à cette rumeur infondée." },
+        { "s": "En voyant les preuves, personne ne croit plus aux rumeurs infondées qui circulent en ligne." },
         { "s": "Même quand tout semble difficile, ses amis continuent de croire en elle." }
       ],
       "refs": [
@@ -776,12 +782,12 @@
       "kind": "boundary",
       "strength": "preferred",
       "rule": "vp-adj-noun-phrases",
-      "claim": "être prêt à 接不定式为标准推荐（法兰西学院第九版亦收 prêt pour，不判错），须区分表「快要」的不变短语 près de；habitué à 与 avoir du mal / tendance à、mettre du temps à 固定用 à。",
+      "claim": "être prêt à 接不定式为标准推荐（法兰西学院第九版亦收 prêt pour，不判错），须区分表「快要」的不变短语 près de；habitué à 与 avoir du mal / tendance à 固定用 à，mettre du temps 常用 à（亦见 pour）。",
       "cue": "标准推荐，注意法兰西学院第九版亦收",
       "examples": [
         "Nous sommes prêts à partir, il se dit prêt pour passer l'examen, mais ce dossier n'est pas près de se conclure.",
         "On a souvent tendance à négliger son sommeil et j'ai du mal à suivre dans cette salle bruyante.",
-        "Tu as intérêt à réserver tôt, car on met beaucoup de temps à traverser le centre.",
+        "Tu as intérêt à réserver tôt, car on met du temps à traverser le centre ou pour trouver une place.",
         "Après trois ans à Brest, il est habitué à marcher sous la pluie et il a le temps de lire le soir."
       ],
       "drills": [
@@ -818,7 +824,7 @@
       ],
       "examples": [
         "On a souvent tendance à négliger son sommeil et j'ai du mal à suivre dans cette salle bruyante.",
-        "Il est difficile de résumer cet ouvrage, mais ses schémas sont faciles à comprendre."
+        "Il est difficile de résumer cet ouvrage, mais ce texte est facile à comprendre."
       ],
       "drills": [
         { "s": "Dans cette salle bruyante, j'ai vraiment du mal de suivre la conférence." },
