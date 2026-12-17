@@ -647,7 +647,8 @@ export function mergeFetchedCards(
  * this tab changed is told from it). `resave`: this tab holds card content to write.
  * `unseen`: own words the other tab's copy lacks (this tab's, carried back by the merge): its index says nothing of
  * them, so their content stays, keeps its version here and is written again (a version above the other tab's rev).
- * An own word new here (brought in by the other tab) whose content it lists is always read in.
+ * A custom word can arrive before its content is indexed. The dataset revision alone cannot tell whether
+ * this tab has seen that word's content.
  */
 export function reattachCards(
   prev: Progress,
@@ -718,7 +719,10 @@ export function reattachCards(
         }
         continue;
       }
-      const brought = kind === "c" && !local && light !== undefined && t !== undefined;
+      // A light-only save can precede the index announcement. Even if an unrelated write advanced
+      // known.rev in between, read the announced record unless this tab has its own content or edits.
+      const brought = kind === "c" && light !== undefined && t !== undefined &&
+        (!local || (o === undefined && !localHeavy && !dirty));
       if (t !== undefined && (brought || (o === undefined ? t > known.rev : t > o))) {
         // newer in the other tab (or an own word it brought, whose content this tab never had): read it from IndexedDB
         nextIdx[id] = brought ? Math.max(t, o ?? 0) : t;

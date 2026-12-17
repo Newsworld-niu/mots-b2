@@ -2739,3 +2739,105 @@ for (const fallback of [false, true]) {
     checkSaved();
   });
 }
+
+for (const journey of [false, true]) for (const edit of ["word", "tip"]) {
+  test(`split custom save survives a newer ${edit} write and a journey commit (peer journey=${journey})`, async () => {
+    const ds = `split-${edit}-${journey}`, id = "u-hibou001";
+    const { ls, key, mem } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } } });
+    // Independent module state, shared localStorage and card database. The memory
+    // backend completes in microtasks, so yield a turn between browser events.
+    type Tab = typeof import("./store");
+    const a: Tab = await import("./store");
+    const b: Tab = await import(new URL("./store.ts?peer", import.meta.url).href);
+    const drain = () => new Promise<void>(resolve => setImmediate(resolve));
+    for (const tab of [a, b]) {
+      tab.store.useDataset(ds);
+      assert.ok(await tab.store.waitHydrated(ds));
+      await drain();
+    }
+    type Notice = { key: string; oldValue: string | null; newValue: string };
+    const toA: Notice[] = [], toB: Notice[] = [];
+    let target = toB;
+    const write = ls.setItem;
+    ls.setItem = (key, newValue) => {
+      const oldValue = ls.getItem(key);
+      write(key, newValue);
+      if (oldValue !== newValue) target.push({ key, oldValue, newValue });
+    };
+    const deliver = async (tab: Tab, events: Notice[]) => {
+      target = tab === a ? toB : toA;
+      for (const event of events.splice(0)) {
+        tab.handleStorageEvent(event);
+        await drain();
+      }
+    };
+    const start = (tab: Tab) => tab.commitJourney(tab.journeyGuard(), "start", () => tab.store.progress(p => ({
+      ...p, session: {
+        id: "learn", started: Date.now(), index: 0, graded: {}, newIds: ["lit"], reviewIds: [],
+        steps: [{ id: "lit", kind: "intro" }],
+      },
+    })));
+    const fields = { note: "甲的笔记", ex: [{ fr: "Le hibou chasse.", zh: "猫头鹰捕猎。" }] };
+    const checkWord = (tab: Tab) => {
+      const word = tab.store.get().progress.custom?.[id];
+      assert.equal(word?.note, fields.note);
+      assert.deepEqual(word.ex, fields.ex);
+    };
+    const disk = () => JSON.parse(ls.getItem(key)!);
+    const checkSaved = () => {
+      const record = mem.cards.get(`${ds}:c:${id}`);
+      assert.deepEqual(record?.fields, fields);
+      assert.equal(disk().cardHeavyIndex.c?.[id], record.hv);
+    };
+
+    a.store.progress(p => ({ ...p, custom: { [id]: { w: "hibou", pos: "n.m.", zh: "猫头鹰", created: 1, ...fields } } }));
+    a.flush();
+    await drain();
+    assert.equal(toB.length, 2);
+    assert.equal(toB[0].key, key);
+    assert.equal(toB[1].key, key);
+    assert.equal(toB[1].oldValue, toB[0].newValue);
+    const first = JSON.parse(toB[0].newValue);
+    assert.equal(first.custom[id].w, "hibou");
+    assert.equal(first.cardHeavyIndex.c?.[id], undefined);
+    const version = JSON.parse(toB[1].newValue).cardHeavyIndex.c[id];
+    checkSaved();
+
+    target = toA;
+    b.store.progress(p => edit === "word"
+      ? { ...p, custom: { "u-lapin001": { w: "lapin", pos: "n.m.", zh: "兔子", created: 2, note: "乙的笔记" } } }
+      : { ...p, edits: { chat: { zh: "猫", tip: "新提示" } } });
+    b.flush();
+    await drain();
+    if (journey) assert.equal(await start(b), "ok");
+    assert.ok(disk().cardHeavyIndex.rev >= version);
+    assert.equal(disk().journey?.revision, journey ? 1 : undefined);
+    await deliver(b, toB);
+    checkWord(b);
+    b.toggleBookmark("pomme");
+    b.flush();
+    await drain();
+    checkSaved();
+
+    // A refreshes from disk under the journey lock before any B notification.
+    target = toB;
+    assert.ok(toA.length);
+    assert.equal(await start(a), journey ? "conflict" : "ok");
+    checkWord(a);
+    for (const tab of [a, b]) {
+      await deliver(tab, tab === a ? toA : toB);
+      tab.toggleBookmark(tab === a ? "maison" : "chien");
+      tab.flush();
+      await drain();
+      checkSaved();
+    }
+    await deliver(a, toA);
+    checkWord(a);
+    checkWord(b);
+    b.store.useDataset(ds + "-closed");
+    assert.ok(await b.store.waitHydrated(ds + "-closed"));
+    assert.ok(await reopen(ds));
+    checkWord(a);
+    checkSaved();
+  });
+}
