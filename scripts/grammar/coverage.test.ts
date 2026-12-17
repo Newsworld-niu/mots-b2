@@ -75,6 +75,8 @@ const REQUIRED_ALL = [
   "passe-simple",
   "comparatif",
   "comparaison-nuances",
+  "prepositions",
+  "verbes-prep",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1197,6 +1199,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     ],
     "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
     "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
+    "unit-price-definite-article": ["articles-nuances#art-body-and-price", "prepositions#prep-unit-price-le"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -1885,7 +1888,12 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     "clitic-compound-neg-order": ["pronoms-objet#obj-place-simple-compound", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
     "clitic-infinitive-placement": ["pronoms-objet#obj-place-inf", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
     "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
-    "cod-transitivity-traps": ["pronoms-objet#obj-cod-traps", "verbes-prep#vp-direct-noun-traps"],
+    "cod-transitivity-traps": [
+      "pronoms-objet#obj-cod-traps",
+      "mots-confondus#mc-partir-sortir-quitter",
+      "mots-confondus#mc-voir-entendre-sens",
+      "verbes-prep#vp-direct-noun-traps",
+    ],
     "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
     "definite-le-vs-partitive-en": ["y-en#en-de-partitif-place", "pronoms-objet#obj-cod-basic"],
     "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
@@ -2445,7 +2453,7 @@ test("preposition-8d coverage batch (adverbes, mots-confondus): contracts, locke
   // Related whitelist: exact tail-appends and every appended partner is actually used by a cross topic.
   const appended: Record<string, readonly string[]> = {
     adverbes: ["registre-inversion", "cause-consequence", "modaux", "plus-que-parfait"],
-    "mots-confondus": ["partitif"],
+    "mots-confondus": ["partitif", "pronoms-objet"],
     "adj-agree": ["adverbes"],
     "passe-compose": ["adverbes"],
     "plus-que-parfait": ["adverbes"],
@@ -3170,6 +3178,7 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     "relative-noun-subject-postposition": ["relatifs#rel-inversion", "mise-en-relief#mr-cest-clause-adv", "registre-inversion#ri-comme-inversion"],
     "relative-qui-no-elision": ["relatifs#rel-qui-subject", "mise-en-relief#mr-cest-qui"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
+    "verb-valence-relatives": ["verbes-prep#vp-verb-a-de-noun", "relatifs#rel-dont-de", "relatifs-composes#rc-contract-a-de"],
   };
   const actualCross5b: Record<string, [string, ...string[]]> = {};
   for (const id of BATCH_5B) {
@@ -3688,9 +3697,11 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
       "toniques#ton-after-prep",
       "pronominaux#pron-imperatif",
       "pronominaux#pron-prepositions-impersonal",
+      "verbes-prep#vp-coi-person-pronoun",
     ],
     "pronominal-se-faire-double-pron": ["pronominaux#pron-se-faire-invar", "double-pronoms#dp-causatif-faire"],
     "pronominal-sen-aller-imp": ["double-pronoms#dp-imp-men-ten", "pronominaux#pron-sen-aller-imp"],
+    "pronominal-y-en-idioms": ["pronominaux#pron-sen-aller-imp", "verbes-prep#vp-pronominal-idioms"],
     "se-faire-fait-invariable": [
       "causatif#caus-fait-invar",
       "passif-autres#pa-se-faire-invar",
@@ -3704,7 +3715,7 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
 
   // Related tail-append whitelist & every appended partner actually used by a cross topic
   const appended5d: Record<string, readonly string[]> = {
-    pronominaux: ["double-pronoms", "articles-nuances", "causatif", "impersonnel"],
+    pronominaux: ["double-pronoms", "articles-nuances", "causatif", "impersonnel", "verbes-prep"],
     "passif-autres": ["causatif"],
     causatif: ["pronominaux"],
     "articles-nuances": ["pronominaux", "place-prep"],
@@ -3712,6 +3723,7 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     "accord-pp": ["passif-autres"],
   };
   const appended5dOwned: Record<string, readonly string[]> = {
+    pronominaux: ["double-pronoms", "articles-nuances", "causatif", "impersonnel"],
     "articles-nuances": ["pronominaux"],
   };
   for (const [pid, extras] of Object.entries(appended5d)) {
@@ -3868,9 +3880,12 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
       "contraction#place-names-contract",
     ],
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "en-vs-dans-enclosed-determiner": ["lieu#lieu-dans-sur-a", "prepositions#prep-en-vs-dans"],
     "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
+    "transport-en-vs-dans": ["prepositions#prep-transport", "lieu#lieu-transport-dans"],
+    "verb-gov-vs-place-prep": ["verbes-prep#vp-verb-a-de-noun", "place-prep#pp-from-places"],
   };
   assert.deepEqual(actualCross8b, expectedCross8b);
 
@@ -4517,7 +4532,12 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     "ne-que-coord-tonic-blocker": ["pronoms-objet#obj-special-constructions", "toniques#ton-comparative"],
     "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
     "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
-    "pronominal-prep-person-tonic": ["toniques#ton-after-prep", "pronominaux#pron-imperatif", "pronominaux#pron-prepositions-impersonal"],
+    "pronominal-prep-person-tonic": [
+      "toniques#ton-after-prep",
+      "pronominaux#pron-imperatif",
+      "pronominaux#pron-prepositions-impersonal",
+      "verbes-prep#vp-coi-person-pronoun",
+    ],
     "pronoun-leur-vs-possessive-leurs": ["pronoms-objet#obj-coi-basic", "poss-dem#poss-adj-leur"],
     "quelque-approx-number": ["proportion#prop-approx-words", "indefinis#indef-literary-variants"],
     "tonic-left-dislocation": ["mise-en-relief#mr-dislocation", "toniques#ton-emphasis-standalone"],
@@ -4768,6 +4788,7 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     "same-subject-infinitive": ["subjonctif#subj-same-subject", "infinitif#inf-same-subject", "subj-indicatif#mood-same-subject"],
     "state-verb-bounded-shift": ["pc-imparfait#state-verb-shift", "passe-simple#ps-vs-imparfait"],
     "venir-vs-venir-de-infinitive": ["modaux#periphrases-syntax", "infinitif#inf-perception-motion"],
+    "verb-prep-object-control": ["verbes-prep#vp-verb-de-inf", "infinitif#inf-object-control"],
   };
   const actualCross3c: Record<string, [string, ...string[]]> = {};
   for (const id of BATCH_3C) {
@@ -5489,6 +5510,7 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
     ],
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
+    "compare-par-rapport-a": ["comparaison-nuances#cn-compare-choice", "prepositions#prep-sans-compound"],
     "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
     "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
     "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
@@ -5897,4 +5919,644 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
   }
   assert.equal(gradeWritten(ou0, "ne le prévoyais pas").result, "wrong");
   assert.equal(gradeWritten(ou0, "ne la prévoyais").result, "wrong");
+});
+
+test("C7 provenance: accepts only legacy and T1-new closed rosters with strict candidate & decision coupling", () => {
+  const withDecision = (
+    f: Fixture,
+    positions: Record<string, string>,
+    cands: string[] = f.contract.candidates.map((c) => c.id),
+  ) => {
+    (f.contract.decisions as unknown[]).push({
+      id: "D1",
+      topic: "示例裁决",
+      positions,
+      ruling: "采纳条件仲裁结论，保留现行规则",
+      reason: "Fable 条件裁决只记入裁决与理由，不新增字段或名册条目。",
+      items: ["ask-where"],
+      candidates: cands,
+    });
+  };
+
+  const newFixture = () => {
+    const f = fixture();
+    const candidates = [
+      { by: "astra", id: "A-01", text: "询问地点" },
+      { by: "neon", id: "N-01", text: "询问地点" },
+      { by: "opus", id: "O-01", text: "询问地点" },
+    ];
+    f.contract.listers = [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ];
+    f.contract.candidates = candidates;
+    f.item.from = candidates.map((c) => c.id);
+    return f;
+  };
+
+  // Positive: legacy roster (fable/astra/opus) with decision
+  {
+    const f = fixture();
+    withDecision(f, { fable: "主讲规则", astra: "同意主讲" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  // Positive: new roster (astra/neon/opus) with Fable arbitration recorded only in ruling/reason
+  {
+    const f = newFixture();
+    withDecision(f, { astra: "归入常规层", neon: "改为辨认层", opus: "同意常规层" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  const expectError = (label: string, build: () => Fixture, pattern: RegExp) => {
+    const f = build();
+    const errs = f.check();
+    assert.ok(
+      errs.some((e) => pattern.test(e)),
+      `${label}: expected ${pattern}, got:\n${errs.join("\n")}`,
+    );
+  };
+
+  // Wrong order (legacy & new)
+  expectError(
+    "legacy wrong order",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "saw-draft" },
+        { model: "fable", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong order",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "neon", mode: "saw-draft" },
+        { model: "astra", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Wrong mode (legacy & new)
+  expectError(
+    "legacy wrong mode",
+    () => {
+      const f = fixture();
+      f.contract.listers[0].mode = "saw-draft";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong mode",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].mode = "draft-author";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in listers (no fallback to legacy)
+  expectError(
+    "listers missing third member",
+    () => {
+      const f = newFixture();
+      f.contract.listers = f.contract.listers.slice(0, 2);
+      return f;
+    },
+    /listers: expected three listers/,
+  );
+
+  // Mixed rosters & unknown model (no fallback, no free strings)
+  expectError(
+    "mixed fable + neon + opus",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "fable", mode: "draft-author" },
+        { model: "neon", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "mixed astra + fable + opus",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "draft-author" },
+        { model: "fable", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "free string unknown model",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].model = "gemini";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in candidates (legacy & new)
+  expectError(
+    "legacy missing opus candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "opus");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "opus"\)/,
+  );
+  expectError(
+    "new missing neon candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "neon");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "neon"\)/,
+  );
+
+  // Wrong prefix (legacy & new)
+  expectError(
+    "legacy wrong prefix",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new wrong prefix",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "neon", id: "A-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Cross-roster contamination: F-/fable in new roster, N-/neon in legacy roster
+  expectError(
+    "new roster rejects fable candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "fable", id: "F-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects F- prefix on astra",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "旧前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects neon candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "neon", id: "N-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects N- prefix on astra",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "N-02", text: "新前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Decision positions: non-roster keys (legacy & new)
+  expectError(
+    "new roster rejects fable in decision.positions",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "立场二", fable: "裁决方不能进 positions" });
+      return f;
+    },
+    /decision\.positions\.fable: unknown key/,
+  );
+  expectError(
+    "legacy roster rejects neon in decision.positions",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "立场一", astra: "立场二", neon: "新名册成员不能进旧清单" });
+      return f;
+    },
+    /decision\.positions\.neon: unknown key/,
+  );
+  expectError(
+    "new roster rejects unknown decision.positions key",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", claude: "自由字符串" });
+      return f;
+    },
+    /decision\.positions\.claude: unknown key/,
+  );
+
+  // Decision positions: fewer than 2 non-empty positions (legacy & new)
+  expectError(
+    "legacy roster rejects single decision position",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects single decision position",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects empty decision position value",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "   " });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+});
+
+test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, provenance, drills, cross-links, semantic guards, skip migration, and frozen cleanup", () => {
+  const BATCH_8A = ["prepositions", "verbes-prep"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((pt) => pt.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+
+  // 1. Provenance (T1-new closed roster), item/candidate/decision/kind/strength/rule/pitfall/drill coverage.
+  const expectedCounts = {
+    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 160, detail: 5, newDrills: 71 },
+    "verbes-prep": { items: 33, must: 27, preferred: 3, recognize: 3, rules: 14, pitfalls: 13, drills: 162, detail: 8, newDrills: 75 },
+  } as const;
+  const newDrillsRaw = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-preposition-8a.json", "utf8"),
+  ) as { drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[] }[]> };
+  assert.equal(
+    (newDrillsRaw.drills.prepositions?.length ?? 0) + (newDrillsRaw.drills["verbes-prep"]?.length ?? 0),
+    146,
+    "batch 8a total new drills must stay within 100-150 (146)",
+  );
+
+  const allCrossEndpoints = new Set<string>();
+  const actualCross8a: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_8A) {
+    const exp = expectedCounts[id];
+    const pt = pointById(id);
+    assert.equal(pt.rules.length, exp.rules, `${id} rule count`);
+    assert.equal((pt.pitfalls ?? []).length, exp.pitfalls, `${id} pitfall count`);
+    assert.equal(pt.drills.length, exp.drills, `${id} retained drill count`);
+    assert.equal(pt.drills.filter((d) => drillTier(pt, d) === "detail").length, exp.detail, `${id} detail drill count`);
+    assert.equal(newDrillsRaw.drills[id]?.length ?? 0, exp.newDrills, `${id} new drills count`);
+
+    // Every rule has 2..8 examples and >= 3 retained drills.
+    for (const r of pt.rules) {
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}#${r.id} example count ${r.ex.length}`);
+      assert.ok(pt.drills.filter((d) => d.g === r.id).length >= 3, `${id}#${r.id} needs >= 3 drills`);
+      assert.doesNotMatch(r.text + " " + r.h + " " + (r.formula ?? []).join(" "), ABS_RE, `${id}#${r.id} ABS_RE`);
+    }
+    assert.doesNotMatch(pt.intro + " " + pt.motto + " " + (pt.decide ?? []).join(" "), ABS_RE, `${id} header ABS_RE`);
+
+    // Drill kind floors: c >= 10, t >= 4, f >= 5 (both error and correct >= 2).
+    const cDrills = pt.drills.filter((d) => d.k === "c");
+    const tDrills = pt.drills.filter((d) => d.k === "t");
+    const fDrills = pt.drills.filter((d) => d.k === "f");
+    assert.ok(cDrills.length >= 10, `${id} choice >= 10`);
+    assert.ok(tDrills.length >= 4, `${id} type >= 4`);
+    assert.ok(fDrills.length >= 5, `${id} fix >= 5`);
+    assert.ok(fDrills.filter((d) => d.r.length === 0).length >= 2, `${id} fix-correct >= 2`);
+    assert.ok(fDrills.filter((d) => d.r.length > 0).length >= 2, `${id} fix-error >= 2`);
+
+    // Every retained choice drill explains every distractor without ABS_RE.
+    for (const d of cDrills) {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        const why = d.e?.[opt];
+        assert.ok(typeof why === "string" && why.trim().length > 0, `${id}: empty distractor why on ${d.id}/${opt}`);
+        assert.doesNotMatch(why, ABS_RE, `${id}: ABS_RE in distractor why on ${d.id}/${opt}`);
+      }
+    }
+
+    const file = files.find((f) => f.file.endsWith(`/${id}.json`));
+    assert.ok(file?.data, `missing coverage file for ${id}`);
+    const contract = file!.data as {
+      listers: { model: string; mode: string }[];
+      candidates: { by: string; id: string; text: string }[];
+      decisions: { id: string; positions: Record<string, string> }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: string;
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+    };
+    assert.deepEqual(contract.listers, [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ]);
+    assert.equal(contract.items.length, exp.items, `${id} item count`);
+    assert.equal(contract.items.filter((i) => i.strength === "must").length, exp.must, `${id} must count`);
+    assert.equal(contract.items.filter((i) => i.strength === "preferred").length, exp.preferred, `${id} preferred count`);
+    assert.equal(contract.items.filter((i) => i.strength === "recognize").length, exp.recognize, `${id} recognize count`);
+    const kinds = new Set(contract.items.map((i) => i.kind));
+    for (const k of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(kinds.has(k), `${id} missing coverage kind ${k}`);
+    }
+    for (const by of ["astra", "neon", "opus"]) {
+      assert.ok(contract.candidates.some((c) => c.by === by), `${id} missing candidate by ${by}`);
+    }
+    assert.ok(contract.decisions.length >= 4, `${id} needs >= 4 decisions`);
+
+    for (const item of contract.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((ep) => `${ep.point}#${ep.rule}`).sort(),
+      ];
+      if (actualCross8a[item.cross.topic]) {
+        assert.deepEqual(actualCross8a[item.cross.topic], sig, `inconsistent 8a cross ${item.cross.topic}`);
+      } else {
+        actualCross8a[item.cross.topic] = sig;
+      }
+      for (const ep of [item.cross.owner, ...item.cross.peers]) {
+        allCrossEndpoints.add(`${id}->${ep.point}`);
+        allCrossEndpoints.add(`${ep.point}->${id}`);
+      }
+    }
+  }
+
+  // 2. Previously 0/1/2-drill rules now have >= 5 drills and non-detail deterministic-error/active placement.
+  const prepPt = pointById("prepositions");
+  const vpPt = pointById("verbes-prep");
+  for (const [pt, tags] of [
+    [prepPt, ["prep-unit-price-le", "prep-en-confiance-croire"]],
+    [vpPt, ["vp-demander-obliger-switch", "vp-prep-ce-que-clause"]],
+  ] as const) {
+    for (const g of tags) {
+      const rule = pt.rules.find((r) => r.id === g)!;
+      assert.equal(rule.tier, "advanced", `${pt.id}#${g} must be promoted to advanced`);
+      assert.ok(pt.drills.filter((d) => d.g === g).length >= 5, `${pt.id}#${g} must have >= 5 drills`);
+    }
+  }
+
+  // 3. Pitfall triad locks (exact [wrong, right, tag] triples).
+  const expectedPitfalls8a: Record<(typeof BATCH_8A)[number], [string, string, string][]> = {
+    prepositions: [
+      ["Ce matin, j'ai bu une tasse à café.", "Ce matin, j'ai bu une tasse {p:de} café.", "prep-de-content-cat"],
+      ["Je vais au bureau en pied.", "Je vais au bureau {p:à} pied.", "prep-transport"],
+      ["Je suis venu au lycée à bus.", "Je suis venu au lycée {p:en} bus.", "prep-transport"],
+      ["Je t'attends en ma voiture.", "Je t'attends {p:dans} ma voiture.", "prep-en-vs-dans"],
+      ["J'ai emprunté ce livre de Julien.", "J'ai emprunté ce livre {p:à} Julien.", "prep-a-from-person-adj"],
+      ["J'ai confié la clé à lui et elle.", "J'ai confié la clé {p:à} lui et {p:à} elle.", "prep-repeat-coord"],
+      ["La responsable a annoncé la nouvelle à ses clients et de ses fournisseurs.", "La responsable a annoncé la nouvelle {p:à} ses clients et {p:à} ses fournisseurs.", "prep-repeat-coord"],
+      ["J'ai entièrement confiance dans toi.", "J'ai entièrement confiance {p:en} toi.", "prep-en-confiance-croire"],
+      ["Ces tomates coûtent trois euros par le kilo.", "Ces tomates coûtent trois euros {a:le} kilo.", "prep-unit-price-le"],
+      ["Il est sorti sans de manteau.", "Il est sorti {p:sans} manteau.", "prep-sans-compound"],
+    ],
+    "verbes-prep": [
+      ["J'espère de te revoir bientôt.", "J'{v:espère} te revoir bientôt.", "vp-direct-inf"],
+      ["J'attends pour le bus depuis vingt minutes.", "J'{v:attends} le bus depuis vingt minutes.", "vp-direct-noun-traps"],
+      ["Plusieurs économistes doutent sur ces prévisions.", "Plusieurs économistes doutent {p:de} ces prévisions.", "vp-verb-a-de-noun"],
+      ["Les signataires s'opposent contre cette réduction d'offre.", "Les signataires s'opposent {p:à} cette réduction d'offre.", "vp-verb-a-de-noun"],
+      ["Je le téléphone ce soir.", "Je {c:lui} téléphone ce soir.", "vp-coi-person-pronoun"],
+      ["L'équipe n'a pas encore fini à rédiger le rapport.", "L'équipe n'a pas encore fini {p:de} rédiger le rapport.", "vp-commencer-finir-decider"],
+      ["Nous nous sommes décidés de partir dès l'aube.", "Nous nous sommes décidés {p:à} partir dès l'aube.", "vp-commencer-finir-decider"],
+      ["Je manque à toi beaucoup.", "Tu {c:me} {v:manques} beaucoup.", "vp-manquer-pairs"],
+      ["Je lui pense souvent.", "Je pense souvent {p:à} {c:lui}.", "vp-meaning-shift-prep"],
+      ["J'ai vraiment du mal de suivre cette conférence.", "J'ai vraiment du mal {p:à} suivre cette conférence.", "vp-adj-noun-phrases"],
+      ["Ce texte est facile de comprendre.", "Ce texte est facile {p:à} comprendre.", "vp-adj-noun-phrases"],
+      ["Son chef lui a demandé à rédiger le bilan.", "Son chef lui a demandé {p:de} rédiger le bilan.", "vp-demander-obliger-switch"],
+      ["Je tiens à que vous soyez informé à temps.", "Je tiens {k:à ce que} vous {v:soyez} informé à temps.", "vp-prep-ce-que-clause"],
+    ],
+  };
+  for (const id of BATCH_8A) {
+    assert.deepEqual(
+      (pointById(id).pitfalls ?? []).map((pf) => [pf.wrong, pf.right, pf.tag]),
+      expectedPitfalls8a[id],
+      `${id} pitfall triad mismatch`,
+    );
+  }
+
+  // 4. Semantic & legal-variant guards: false-error drills replaced; legal variants never penalized.
+  for (const retiredId of ["prepositions:1pgaq17", "prepositions:1sfthem", "prepositions:almly6", "prepositions:y2cc91", "prepositions:15paroj", "prepositions:5f7o5z", "prepositions:vgqiaq"]) {
+    assert.equal(prepPt.drills.some((d) => d.id === retiredId), false, `${retiredId} must not remain`);
+  }
+  assert.equal(vpPt.drills.some((d) => d.id === "verbes-prep:1m0fbn9"), false, "1m0fbn9 must not remain");
+  const cxebzn = prepPt.drills.find((d) => d.id === "prepositions:cxebzn");
+  assert.ok(cxebzn && cxebzn.k === "f" && cxebzn.r.length === 0, "cxebzn must be fix-correct replacement for 1sfthem");
+  assert.equal(cxebzn.s, "Dans son roman, l'autrice parle de son enfance et de ses voyages.");
+  assert.equal(cxebzn.z, "女作家在小说里讲述她的童年和她的旅行。");
+  const gavxex = prepPt.drills.find((d) => d.id === "prepositions:gavxex");
+  assert.ok(gavxex && (gavxex.h ?? "").includes("从某人那里买"), "gavxex must carry visible direction hint");
+
+  for (const d of prepPt.drills) {
+    if (d.k === "c") {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      const dist = d.o.filter((o) => o !== ans);
+      if (/\b(?:vélo|moto)\b/iu.test(d.s) && ans === "à") {
+        assert.ok(!dist.includes("en"), `prepositions must not penalize spoken en vélo/moto: ${d.s}`);
+      }
+      if (/\bpart\s+$/iu.test(d.s.slice(0, d.b[0])) && ans === "pour") {
+        assert.ok(!dist.includes("à"), `prepositions must not penalize partir à + city: ${d.s}`);
+      }
+      if (/\bbois\b/iu.test(d.s) && ans === "en") {
+        assert.ok(!dist.includes("de"), `prepositions must not penalize literary de bois: ${d.s}`);
+      }
+    }
+    if (d.k === "f" && d.r.length > 0 && /\b(?:vélo|moto)\b/iu.test(d.s)) {
+      assert.notEqual(d.s.slice(d.b[0], d.b[1]).trim(), "en", `prepositions fix must not mark en vélo/moto wrong: ${d.s}`);
+    }
+  }
+  for (const d of vpPt.drills) {
+    if (d.k === "c") {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      const dist = d.o.filter((o) => o !== ans);
+      if (/\bprêts?\b/iu.test(d.s) && ans === "à") {
+        assert.ok(!dist.includes("pour"), `verbes-prep must not penalize prêt pour + inf: ${d.s}`);
+      }
+      if (!/\bà\s+force\s+d/iu.test(d.s) && /\b(?:commenc|continu|oblig|contrain|forcer|forcé)/iu.test(d.s) && (ans === "à" || ans === "par")) {
+        assert.ok(!dist.includes("de"), `verbes-prep must not penalize commencer/continuer/obliger de: ${d.s}`);
+      }
+    }
+  }
+
+  // 5. Real gradeWritten positive & negative verification across multi-variant and replaced written drills.
+  const expectWritten8a = (pt: GrammarPoint, id: string, right: string[], wrong: string[]) => {
+    const d = pt.drills.find((x) => x.id === id);
+    assert.ok(d && (d.k === "t" || d.k === "f" || d.k === "x"), `missing written drill ${id}`);
+    for (const inp of right) assert.equal(gradeWritten(d, inp).result, "right", `${id} should accept "${inp}"`);
+    for (const inp of wrong) assert.equal(gradeWritten(d, inp).result, "wrong", `${id} should reject "${inp}"`);
+  };
+  expectWritten8a(
+    prepPt,
+    "prepositions:darbia",
+    [
+      "Nous avons écrit à Lucas et à Nadia.",
+      "Nous avons écrit à Nadia et à Lucas.",
+      "Nous avons écrit à Lucas et Nadia.",
+      "Nous avons écrit à Nadia et Lucas.",
+    ],
+    ["Nous avons écrit à Lucas et de Nadia.", "Nous avons écrit de Lucas et de Nadia."],
+  );
+  expectWritten8a(
+    prepPt,
+    "prepositions:lle88z",
+    [
+      "Ce reportage traite de la forêt et de la rivière.",
+      "Ce reportage traite de la rivière et de la forêt.",
+      "Ce reportage traite de la forêt et la rivière.",
+      "Ce reportage traite de la rivière et la forêt.",
+    ],
+    ["Ce reportage traite de la forêt et à la rivière."],
+  );
+  expectWritten8a(prepPt, "prepositions:nvchdy", ["dans", "à bord de"], ["en", "sur"]);
+  expectWritten8a(prepPt, "prepositions:ehkjz0", ["dans", "en"], ["à", "de"]);
+  expectWritten8a(prepPt, "prepositions:10m6fc4", ["le", "au"], ["par le", "du"]);
+  expectWritten8a(prepPt, "prepositions:1eijo5e", ["le", "au", "par"], ["par le", "du"]);
+  expectWritten8a(vpPt, "verbes-prep:1yamct5", ["quitter", "partir de"], ["partir", "sortir"]);
+  expectWritten8a(vpPt, "verbes-prep:avpkvq", ["à", "de"], ["pour", "en"]);
+  expectWritten8a(vpPt, "verbes-prep:ex157q", ["de tomber", "tomber"], ["à tomber", "pour tomber"]);
+  expectWritten8a(vpPt, "verbes-prep:1kg5z9l", ["ils me manquent", "Lucas et Manon me manquent"], ["je les manque", "je manque d'eux"]);
+  expectWritten8a(vpPt, "verbes-prep:1efcpin", ["à", "pour"], ["de", "en"]);
+  expectWritten8a(vpPt, "verbes-prep:1pyd6xq", ["d'accueillir", "d’accueillir"], ["à accueillir", "de accueillir"]);
+  expectWritten8a(vpPt, "verbes-prep:1ajlbhq", ["à", "de"], ["pour", "en"]);
+
+  // 6. Real old skip-record migration for all 8 batch-8a drill-changes entries.
+  const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const migrated8a = changes.filter(
+    (c): c is { from: string; to: string } =>
+      "to" in c && (c.from.startsWith("prepositions:") || c.from.startsWith("verbes-prep:")),
+  );
+  assert.equal(migrated8a.length, 8, `expected 8 migrated batch 8a drills, got ${migrated8a.length}`);
+  for (const { from, to } of migrated8a) {
+    const pid = from.split(":")[0];
+    const p = pointById(pid);
+    const total = countMatchingDrills(p, {}, [], { includeDetail: true });
+    assert.equal(countMatchingDrills(p, { gramSkip: [from] }, [], { includeDetail: true }), total - 1, `old skip ${from} -> ${to}`);
+    const picked = pickDrills(p, { gramSkip: [from], cards: {} }, total, 1, [], { includeDetail: true });
+    assert.ok(!picked.some((d) => drillId(pid, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
+  }
+
+  // 7. Exact 19 cross-topic signatures and 6 approved related additions (all <= 12 and backed by cross topics).
+  const expectedCross8a: Record<string, [string, ...string[]]> = {
+    "adj-prep-a-boundary": ["prepositions#prep-a-from-person-adj", "verbes-prep#vp-adj-noun-phrases"],
+    "adj-prep-de-boundary": ["prepositions#prep-de-cause-diff-adj", "verbes-prep#vp-adj-noun-phrases"],
+    "cod-transitivity-traps": [
+      "pronoms-objet#obj-cod-traps",
+      "mots-confondus#mc-partir-sortir-quitter",
+      "mots-confondus#mc-voir-entendre-sens",
+      "verbes-prep#vp-direct-noun-traps",
+    ],
+    "commencer-finir-par-sequence": ["verbes-prep#vp-commencer-finir-decider", "prepositions#prep-par-core"],
+    "commencer-finir-prepositions": ["verbes-prep#vp-commencer-finir-decider", "modaux#periphrases-more"],
+    "compare-par-rapport-a": ["comparaison-nuances#cn-compare-choice", "prepositions#prep-sans-compound"],
+    "croire-a-en-nuance": ["verbes-prep#vp-meaning-shift-prep", "prepositions#prep-en-confiance-croire"],
+    "en-vs-dans-enclosed-determiner": ["lieu#lieu-dans-sur-a", "prepositions#prep-en-vs-dans"],
+    "etre-oblige-de-agree": ["verbes-prep#vp-demander-obliger-switch", "modaux#permission-ability-phrases"],
+    "manquer-a-inversion": ["pronoms-objet#obj-coi-special-verbs", "verbes-prep#vp-manquer-pairs"],
+    "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
+    "pronominal-prep-person-tonic": [
+      "toniques#ton-after-prep",
+      "pronominaux#pron-imperatif",
+      "pronominaux#pron-prepositions-impersonal",
+      "verbes-prep#vp-coi-person-pronoun",
+    ],
+    "pronominal-y-en-idioms": ["pronominaux#pron-sen-aller-imp", "verbes-prep#vp-pronominal-idioms"],
+    "transport-en-vs-dans": ["prepositions#prep-transport", "lieu#lieu-transport-dans"],
+    "unit-price-definite-article": ["articles-nuances#art-body-and-price", "prepositions#prep-unit-price-le"],
+    "verb-a-infinitive": ["verbes-prep#vp-verb-a-inf", "modaux#permission-ability-phrases"],
+    "verb-gov-vs-place-prep": ["verbes-prep#vp-verb-a-de-noun", "place-prep#pp-from-places"],
+    "verb-prep-object-control": ["verbes-prep#vp-verb-de-inf", "infinitif#inf-object-control"],
+    "verb-valence-relatives": ["verbes-prep#vp-verb-a-de-noun", "relatifs#rel-dont-de", "relatifs-composes#rc-contract-a-de"],
+  };
+  assert.deepEqual(actualCross8a, expectedCross8a);
+
+  for (const [pid, added] of [
+    ["prepositions", ["comparaison-nuances"]],
+    ["verbes-prep", ["toniques", "mots-confondus", "place-prep"]],
+    ["pronoms-objet", ["mots-confondus"]],
+    ["mots-confondus", ["pronoms-objet"]],
+    ["pronominaux", ["verbes-prep"]],
+    ["place-prep", ["verbes-prep"]],
+  ] as const) {
+    const rel = pointById(pid).related ?? [];
+    assert.ok(rel.length <= 12, `${pid}: related exceeds 12`);
+    for (const target of added) {
+      assert.ok(rel.includes(target), `${pid}: missing approved related ${target}`);
+    }
+  }
+  for (const target of ["comparaison-nuances"]) {
+    assert.ok(allCrossEndpoints.has(`prepositions->${target}`), `unused prepositions related ${target}`);
+  }
+  for (const target of ["toniques", "mots-confondus", "place-prep"]) {
+    assert.ok(allCrossEndpoints.has(`verbes-prep->${target}`), `unused verbes-prep related ${target}`);
+  }
+
+  // 8. All 6 frozen hits and all LT baseline hits for batch 8a are 0.
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  assert.equal(
+    frozen.filter((x) => x.id.startsWith("prepositions:") || x.id.startsWith("verbes-prep:")).length,
+    0,
+    "all 6 batch 8a frozen items must be cleared",
+  );
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  assert.equal(
+    ltBase.entries.filter((e) => e.point === "prepositions" || e.point === "verbes-prep").length,
+    0,
+    "expected 0 lt-baseline hits for batch 8a",
+  );
 });

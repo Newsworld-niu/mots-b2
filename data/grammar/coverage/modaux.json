@@ -1355,7 +1355,20 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être obligé de 的配合与介词", "status": "unchecked" }
       ],
-      "from": ["F-50"]
+      "from": ["F-50"],
+      "cross": {
+        "topic": "etre-oblige-de-agree",
+        "owner": {
+          "point": "verbes-prep",
+          "rule": "vp-demander-obliger-switch"
+        },
+        "peers": [
+          {
+            "point": "modaux",
+            "rule": "permission-ability-phrases"
+          }
+        ]
+      }
     },
     {
       "id": "permission-ability-phrases-capable-arriver-mal",

@@ -1199,7 +1199,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "单价计量单位的定冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "单价计量单位的定冠词", "status": "unchecked" }
       ],
-      "from": ["F-48"]
+      "from": ["F-48"],
+      "cross": {
+        "topic": "unit-price-definite-article",
+        "owner": {
+          "point": "articles-nuances",
+          "rule": "art-body-and-price"
+        },
+        "peers": [
+          {
+            "point": "prepositions",
+            "rule": "prep-unit-price-le"
+          }
+        ]
+      }
     },
     {
       "id": "art-weather-bare-partitif",

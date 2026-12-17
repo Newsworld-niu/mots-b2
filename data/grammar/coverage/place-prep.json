@@ -285,7 +285,20 @@
           "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23285/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-le-nom-haiti"
         }
       ],
-      "from": ["A-P04"]
+      "from": ["A-P04"],
+      "cross": {
+        "topic": "verb-gov-vs-place-prep",
+        "owner": {
+          "point": "verbes-prep",
+          "rule": "vp-verb-a-de-noun"
+        },
+        "peers": [
+          {
+            "point": "place-prep",
+            "rule": "pp-from-places"
+          }
+        ]
+      }
     },
     {
       "id": "pp-masc-e-list",

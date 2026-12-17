@@ -61,7 +61,20 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词 dans 表围合空间与出版物内部", "status": "unchecked" }
       ],
-      "from": ["F-L01", "F-L06"]
+      "from": ["F-L01", "F-L06"],
+      "cross": {
+        "topic": "en-vs-dans-enclosed-determiner",
+        "owner": {
+          "point": "lieu",
+          "rule": "lieu-dans-sur-a"
+        },
+        "peers": [
+          {
+            "point": "prepositions",
+            "rule": "prep-en-vs-dans"
+          }
+        ]
+      }
     },
     {
       "id": "lieu-sur-surface-plane",
@@ -293,7 +306,20 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "交通工具带冠词 dans 与无冠词 en 的分工", "status": "unchecked" }
       ],
-      "from": ["F-L03"]
+      "from": ["F-L03"],
+      "cross": {
+        "topic": "transport-en-vs-dans",
+        "owner": {
+          "point": "prepositions",
+          "rule": "prep-transport"
+        },
+        "peers": [
+          {
+            "point": "lieu",
+            "rule": "lieu-transport-dans"
+          }
+        ]
+      }
     },
     {
       "id": "lieu-transport-dans-err",

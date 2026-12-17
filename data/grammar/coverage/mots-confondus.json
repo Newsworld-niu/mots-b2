@@ -1170,7 +1170,28 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "écouter 的直接宾语结构", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "及物动词构造", "status": "unchecked" }
       ],
-      "from": ["A-36", "O-55"]
+      "from": ["A-36", "O-55"],
+      "cross": {
+        "topic": "cod-transitivity-traps",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-cod-traps"
+        },
+        "peers": [
+          {
+            "point": "mots-confondus",
+            "rule": "mc-partir-sortir-quitter"
+          },
+          {
+            "point": "mots-confondus",
+            "rule": "mc-voir-entendre-sens"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-direct-noun-traps"
+          }
+        ]
+      }
     },
     {
       "id": "mc-voir-film-entendre-parler",
@@ -1217,7 +1238,28 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "quitter 与 partir 的及物性区分", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词配价与宾语结构", "status": "unchecked" }
       ],
-      "from": ["F-19", "A-14", "O-24", "O-25"]
+      "from": ["F-19", "A-14", "O-24", "O-25"],
+      "cross": {
+        "topic": "cod-transitivity-traps",
+        "owner": {
+          "point": "pronoms-objet",
+          "rule": "obj-cod-traps"
+        },
+        "peers": [
+          {
+            "point": "mots-confondus",
+            "rule": "mc-partir-sortir-quitter"
+          },
+          {
+            "point": "mots-confondus",
+            "rule": "mc-voir-entendre-sens"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-direct-noun-traps"
+          }
+        ]
+      }
     },
     {
       "id": "mc-sortir-vs-partir-nuance",
