@@ -458,7 +458,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "频率表达 par + 零冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "频率表达 par + 零冠词", "status": "unchecked" }
       ],
-      "from": ["O-03"]
+      "from": ["O-03"],
+      "cross": {
+        "topic": "freq-par-zero-article",
+        "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+      }
     },
     {
       "id": "art-zero-coord-repeat",
@@ -1597,7 +1602,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "ni … ni 保留定冠词与主有词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ni … ni 保留定冠词与主有词", "status": "unchecked" }
       ],
-      "from": ["F-65"]
+      "from": ["F-65"],
+      "cross": {
+        "topic": "ni-ni-definite-keep",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-article" },
+        "peers": [
+          { "point": "articles-nuances", "rule": "art-ni-definite-keep" }
+        ]
+      }
     },
     {
       "id": "art-ni-aimer-zero-err",
@@ -1638,7 +1650,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans 后特指名词恢复冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans 后特指名词恢复冠词", "status": "unchecked" }
       ],
-      "from": ["F-67"]
+      "from": ["F-67"],
+      "cross": {
+        "topic": "sans-article-exceptions",
+        "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+        ]
+      }
     },
     {
       "id": "art-sans-emphatic-un",
@@ -1657,7 +1676,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans un mot 强调回归不定冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans un mot 强调回归不定冠词", "status": "unchecked" }
       ],
-      "from": ["F-68"]
+      "from": ["F-68"],
+      "cross": {
+        "topic": "sans-article-exceptions",
+        "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+        ]
+      }
     },
     {
       "id": "art-apposition-zero",

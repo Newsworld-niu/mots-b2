@@ -837,7 +837,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "起点 à partir de 与区间 de … à …", "status": "unchecked" }
       ],
-      "from": ["F-L13", "O-L05"]
+      "from": ["F-L13", "O-L05"],
+      "cross": {
+        "topic": "start-end-space-time",
+        "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      }
     },
     {
       "id": "lieu-jusqua-contract",
@@ -862,6 +867,29 @@
       },
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "jusqu'à 的省音与缩合", "status": "unchecked" }
+      ],
+      "from": ["F-L13", "O-L05"]
+    },
+    {
+      "id": "lieu-jusqua-space-time",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "lieu-route-direction",
+      "claim": "表示空间终点「直到……」的 jusqu'à 与时间终点的 jusqu'à 共用同一介词及缩合规则（时间表达主讲见 temps-expr）。",
+      "cue": "表示终点「直到……」用 {p:jusqu'à}",
+      "examples": [
+        "Le sentier est balisé {p:à partir du} lac et continue {p:jusqu'aux} plages du sud."
+      ],
+      "drills": [
+        { "s": "Pour aller à la gare, continuez tout droit jusqu'au feu." }
+      ],
+      "cross": {
+        "topic": "start-end-space-time",
+        "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "jusqu'à 空间与时间终点分工", "status": "unchecked" }
       ],
       "from": ["F-L13", "O-L05"]
     },
@@ -1073,7 +1101,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne … nulle part 构成、不定式与省略答语", "status": "unchecked" }
       ],
-      "from": ["F-L17"]
+      "from": ["F-L17"],
+      "cross": {
+        "topic": "nulle-part-negation",
+        "owner": { "point": "negation", "rule": "neg-personne-aucun-pos" },
+        "peers": [
+          { "point": "lieu", "rule": "lieu-nulle-part" }
+        ]
+      }
     },
     {
       "id": "lieu-nulle-part-pas-err",
@@ -1118,7 +1153,14 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "nulle part 在复合时态中的常规后置语序", "status": "unchecked" }
       ],
-      "from": ["F-L17", "A-L02", "O-L10"]
+      "from": ["F-L17", "A-L02", "O-L10"],
+      "cross": {
+        "topic": "nulle-part-compound-order",
+        "owner": { "point": "lieu", "rule": "lieu-nulle-part" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-chain-position" }
+        ]
+      }
     },
     {
       "id": "lieu-nulle-part-literary-mid",
@@ -1136,7 +1178,14 @@
       "refs": [
         { "source": "other", "title": "Vikner (1978), Revue Romane — Les auxiliaires négatifs : fonction et position", "topic": "书面长补语语境下 nulle part 的中置现象", "status": "unchecked" }
       ],
-      "from": ["A-L02", "O-L10"]
+      "from": ["A-L02", "O-L10"],
+      "cross": {
+        "topic": "nulle-part-compound-order",
+        "owner": { "point": "lieu", "rule": "lieu-nulle-part" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-chain-position" }
+        ]
+      }
     },
     {
       "id": "lieu-avenue-zero-address",

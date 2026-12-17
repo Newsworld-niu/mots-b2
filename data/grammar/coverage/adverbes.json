@@ -784,7 +784,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句中的副词位置与作用域", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定作用域", "status": "unchecked" }
       ],
-      "from": ["A-21", "O-19"]
+      "from": ["A-21", "O-19"],
+      "cross": {
+        "topic": "adv-neg-simple-scope",
+        "owner": { "point": "adverbes", "rule": "adv-position-inf-neg" },
+        "peers": [
+          { "point": "negation", "rule": "neg-simple-tense" }
+        ]
+      }
     },
     {
       "id": "adv-pos-neg-inf-err",
@@ -808,7 +815,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定不定式与副词顺序", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定式否定语序", "status": "unchecked" }
       ],
-      "from": ["O-27"]
+      "from": ["O-27"],
+      "cross": {
+        "topic": "adv-neg-inf-order",
+        "owner": { "point": "adverbes", "rule": "adv-position-inf-neg" },
+        "peers": [
+          { "point": "negation", "rule": "neg-infinitive" }
+        ]
+      }
     },
     {
       "id": "adv-adj-invar-core",

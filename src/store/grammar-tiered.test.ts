@@ -1247,13 +1247,13 @@ test("syntax-1 batch (Batch 6) tiered points: tagAliases, sectionForTag, tagTier
 test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
   // Expected detail drill counts across all 7 syntax-1 points
   const expectedDetail: Record<string, number> = {
-    negation: 5,
+    negation: 8,
     "cest-ilest": 6,
     passif: 8,
     interrogation: 7,
-    restriction: 1,
+    restriction: 16,
     "passif-autres": 24,
-    "negation-nuances": 2,
+    "negation-nuances": 20,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;
@@ -1658,8 +1658,8 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
   const expectedDetail: Record<string, number> = {
     "place-prep": 3,
     "mots-confondus": 15,
-    "nombres-temps": 2,
-    "temps-expr": 1,
+    "nombres-temps": 11,
+    "temps-expr": 10,
     adverbes: 27,
     prepositions: 3,
     lieu: 12,

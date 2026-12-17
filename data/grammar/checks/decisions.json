@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "source": "atlas",
+    "id": "temps-expr:1rcxk4f",
+    "kind": "c",
+    "rule": "duration",
+    "version": 1,
+    "direction": "distractor",
+    "form": "pendant",
+    "fingerprint": "2442d5c165ce3df1be0afef5d43e8b0ede8271eab391449b06b33a24fd995381",
+    "conclusion": "invalid-candidate",
+    "reason": "本句 durant 后置于时间名词 des années 之后（des années durant）强调绵延不断；与 durant 不同，介词 pendant 不可后置于时间名词，*des années pendant 不合语法。",
+    "reference": "book:Dictionnaire de l'Académie française (9e éd.)#durant"
+  },
+  {
+    "source": "atlas",
+    "id": "negation:1r16qra",
+    "kind": "f",
+    "rule": "ne",
+    "version": 1,
+    "direction": "missing",
+    "form": "fasse",
+    "fingerprint": "bbb9fe845b15c58dabbb3f0f1bfea303d68ffdfdef691e8de976b51a06f3e44d",
+    "conclusion": "inapplicable",
+    "reason": "本题为原句正确的书面赘词辨认判断题，空替换列表表示原句成立而非列举可选改写，不存在漏收省略赘词形式的问题。",
+    "reference": "book:Le Bon Usage#Le ne explétif facultatif après avant que"
+  },
+  {
+    "source": "atlas",
+    "id": "negation-nuances:9c0g3o",
+    "kind": "f",
+    "rule": "ne",
+    "version": 1,
+    "direction": "missing",
+    "form": "provoque",
+    "fingerprint": "8efc08d8cebbe24ecd6e487bb27c7fca540964c311cc29edb339b6ef2e361ccb",
+    "conclusion": "inapplicable",
+    "reason": "该改错题考查担心动词后带可选书面赘词的肯定从句原句无误，空替换集意为确认原句合法，不涉及漏收无赘词变体。",
+    "reference": "book:Grammaire méthodique du français#Le ne explétif après les verbes de crainte"
+  },
+  {
+    "source": "atlas",
+    "id": "negation:o3pp79",
+    "kind": "f",
+    "rule": "ne",
+    "version": 1,
+    "direction": "missing",
+    "form": "n'arrive",
+    "fingerprint": "ee45366a2f5b9f0c194304623ee89e56fabe67667df78a7d8644ed9f10dd0ac7",
+    "conclusion": "inapplicable",
+    "reason": "本题为原句正确的赘词可选性辨认判断题，展示 avoir peur que 后省略赘词 ne 同样合法，空替换列表表示原句成立而非列举可选改写，不存在漏收带赘词形式的问题。",
+    "reference": "book:Le Bon Usage#Le ne explétif facultatif après avoir peur que"
+  }
+]

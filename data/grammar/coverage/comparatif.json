@@ -691,7 +691,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "限制结构 ne … plus que", "status": "unchecked" }
       ],
-      "from": ["F-C14", "O-C05"]
+      "from": ["F-C14", "O-C05"],
+      "cross": {
+        "topic": "ne-plus-que-restrictive",
+        "owner": { "point": "restriction", "rule": "rest-sans-ni-and-combos" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-plus-de-num" }
+        ]
+      }
     },
     {
       "id": "comp-plus-dun-moins-de-deux-agree",
@@ -780,7 +787,14 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Prononciation de plus", "topic": "plus 的稳定读音规则", "status": "unchecked" }
       ],
-      "from": ["F-C17", "A-C15"]
+      "from": ["F-C17", "A-C15"],
+      "cross": {
+        "topic": "plus-pronunciation",
+        "owner": { "point": "negation-nuances", "rule": "nn-plus-pronunciation" },
+        "peers": [
+          { "point": "comparatif", "rule": "comp-plus-pron" }
+        ]
+      }
     },
     {
       "id": "comp-plus-pron-variable",

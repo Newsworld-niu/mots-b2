@@ -775,8 +775,8 @@
           "rows": [
             [
               "{p:depuis}",
-              "自……以来（仍在继续）",
-              "现在时（否定可用复合过去时）",
+              "自……以来（持续至今 / 结果仍在）",
+              "现在时（否定、累计量或完成且结果仍在可用复合过去时）",
               "J'{v:habite} ici {p:depuis} trois ans."
             ],
             [
@@ -787,7 +787,7 @@
             ],
             [
               "{p:dans} + 时长",
-              "……以后（从现在算）",
+              "……以后（通常从说话此刻算）",
               "将来时 / 现在时",
               "Je {v:reviens} {p:dans} dix minutes."
             ],
@@ -850,7 +850,7 @@
         {
           "wrong": "Il est arrivé dans deux heures.",
           "right": "Il est arrivé deux heures plus tard.",
-          "why": "dans 只能从现在往后算；从过去某个时间往后算要用 plus tard / après。"
+          "why": "dans 通常从说话此刻往后算；从过去或将来的另一参照时间往后推，通常改用 plus tard / après 或 au bout de。"
         }
       ]
     },

@@ -1,30 +1,6 @@
 {
   "entries": [
     {
-      "point": "nombres-temps",
-      "text": "Mon grand-père a quatre-vingts ans et habite au numéro deux cent.",
-      "rule": "CENT",
-      "match": "cent"
-    },
-    {
-      "point": "restriction",
-      "text": "Seule la bibliothécaire a la clé de la réserve.",
-      "rule": "A_ACCENT",
-      "match": "a"
-    },
-    {
-      "point": "restriction",
-      "text": "Il n'y a que les abonnés qui ont accès à cette rubrique.",
-      "rule": "QUE_V_IND",
-      "match": "ont"
-    },
-    {
-      "point": "restriction",
-      "text": "Ce marché ne propose ni fruits ni légumes bio.",
-      "rule": "AGREEMENT_ADJ",
-      "match": "bio"
-    },
-    {
       "point": "opposition-concession",
       "text": "Que vous acceptiez ou que vous refusiez, la réunion a lieu demain.",
       "rule": "A_A_ACCENT2",
@@ -41,42 +17,6 @@
       "text": "Quoiqu'il pleuve, nous sortirons.",
       "rule": "QUOIQUE_QUOI_QUE",
       "match": "Quoiqu'"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Je ne saurais vous dire à quelle heure il arrivera.",
-      "rule": "COND_VS_FUTUR",
-      "match": "saurais"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Dans « Je n'en veux plus », le mot « plus » se prononce /ply/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "ply"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plys"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Dans « Il ne travaille plus dans cette banque », le mot « plus » se prononce /ply/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "ply"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Dans « Tu ne viens pas ? Moi non plus », le mot « plus » se prononce /ply/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "ply"
-    },
-    {
-      "point": "negation-nuances",
-      "text": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/.",
-      "rule": "FR_SPELLING_RULE",
-      "match": "plys"
     },
     {
       "point": "hypothese-systeme",

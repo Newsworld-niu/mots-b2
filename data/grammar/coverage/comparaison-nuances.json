@@ -833,7 +833,8 @@
         "topic": "ne-expletif-comparatif",
         "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
         "peers": [
-          { "point": "subj-indicatif", "rule": "mood-ne-expletif" }
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-comp-bound" }
         ]
       }
     },

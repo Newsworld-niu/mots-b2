@@ -1014,7 +1014,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置 demi- 不变加连字符", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置 demi- 不变加连字符", "status": "unchecked" }
       ],
-      "from": ["F-38"]
+      "from": ["F-38"],
+      "cross": {
+        "topic": "demi-agreement",
+        "owner": { "point": "nombres-temps", "rule": "nt-demi-agree" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-demi-nu" }]
+      }
     },
     {
       "id": "adj-demi-after-gender",
