@@ -17,6 +17,8 @@ import {
   readCoverageDir,
 } from "./coverage.ts";
 import { PERSON_IS_THE_POINT, personLeak } from "./written.ts";
+import { checkChoices } from "./declarations.ts";
+import { atlasQuestion } from "./questions.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import type { GrammarPoint } from "../../src/lib/grammar.ts";
 
@@ -83,6 +85,8 @@ const REQUIRED_ALL = [
   "restriction",
   "cest-ilest",
   "passif",
+  "opposition-concession",
+  "connecteurs",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -7163,7 +7167,7 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     }
   }
 
-  // 2. Exact cross-topic signatures (all 34 topics) & related <= 12
+  // 2. Exact cross-topic signatures (all 35 topics) & related <= 12
   const expectedCross6a: Record<string, [string, ...string[]]> = {
     "adv-neg-inf-order": ["adverbes#adv-position-inf-neg", "negation#neg-infinitive"],
     "adv-neg-simple-scope": ["adverbes#adv-position-inf-neg", "negation#neg-simple-tense"],
@@ -7206,6 +7210,11 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     "rien-personne-compound-pos": ["negation#neg-personne-aucun-pos", "indefinis#indef-neg-position-combos"],
     "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg"],
     "sans-plus-infinitive": ["negation#neg-infinitive", "negation-nuances#nn-sans-neg"],
+    "sans-que-expletive-ne": [
+      "subj-indicatif#mood-ne-expletif",
+      "negation-nuances#nn-sans-neg",
+      "opposition-concession#oc-sans-que",
+    ],
     "seul-focus-emphasis": ["restriction#rest-subject-seul", "mise-en-relief#mr-other-focus"],
     "spoken-ne-omission-bridge": ["negation-nuances#nn-register-ne", "negation#neg-register-ne"],
   };
@@ -8711,4 +8720,1046 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
       "R10: passif-exceptions must have a drill forcing discrimination on both action and measure senses of peser & mesurer",
     );
   }
+});
+
+test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, drills, distractors, tiers, malgre que, grading, cross, choice-guards, frozen & LT baseline", () => {
+  const BATCH_9B = ["opposition-concession", "connecteurs"] as const;
+  const pools: Record<(typeof BATCH_9B)[number], readonly [number, number, number]> = {
+    "opposition-concession": [40, 20, 18],
+    connecteurs: [41, 20, 22],
+  };
+  const newRanges: Record<(typeof BATCH_9B)[number], readonly [number, number]> = {
+    "opposition-concession": [45, 58],
+    connecteurs: [55, 72],
+  };
+  const oldSparseRules = [
+    ["opposition-concession", "oc-encore-que"],
+    ["opposition-concession", "oc-que-ou-que"],
+    ["opposition-concession", "oc-si-aussi-tout-que"],
+    ["opposition-concession", "oc-il-nempeche-or"],
+    ["connecteurs", "conn-discourse-markers"],
+    ["connecteurs", "conn-concess-idioms"],
+    ["connecteurs", "conn-donc-position"],
+    ["connecteurs", "conn-en-effet-en-fait"],
+  ] as const;
+
+  for (const id of BATCH_9B) {
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+  }
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const drillById = (pt: GrammarPoint, id: string) => {
+    const d = pt.drills.find((x) => x.id === id);
+    assert.ok(d, `missing drill ${id}`);
+    return d;
+  };
+  const ids = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-clause-9b.json", "utf8"),
+  ) as {
+    drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[]; g: string }[]>;
+  };
+
+  const ABS_9B = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const CIRCLED_RE = /[①-⑩]/u;
+
+  const actualCross9b: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+  for (const f of files) {
+    const raw = f.data as {
+      point?: string;
+      items?: {
+        cross?: {
+          owner: { point: string; rule: string };
+          peers: { point: string; rule: string }[];
+        };
+      }[];
+    };
+    if (!raw.point || !Array.isArray(raw.items)) continue;
+    for (const it of raw.items) {
+      if (!it.cross) continue;
+      const pts = [it.cross.owner.point, ...it.cross.peers.map((p) => p.point)];
+      for (const a of pts) for (const b of pts) if (a !== b) allCrossEndpoints.add(`${a}->${b}`);
+    }
+  }
+
+  let totalNew = 0;
+  for (const id of BATCH_9B) {
+    const pt = pointById(id);
+    const cov = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      point: string;
+      candidates: { id: string; by: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: "must" | "preferred" | "recognize";
+        rule: string;
+        drills?: { s: string }[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+      decisions: { id: string }[];
+    };
+
+    // 1. Candidate pool & concise texts
+    const [fCnt, aCnt, oCnt] = pools[id];
+    assert.deepEqual(
+      cov.candidates.map((c) => c.id).sort(),
+      [...ids("A-", aCnt), ...ids("F-", fCnt), ...ids("O-", oCnt)],
+      `${id}: candidate pool mismatch`,
+    );
+    for (const c of cov.candidates) {
+      assert.ok([...c.text].length <= 40, `${id} candidate ${c.id} text > 40 chars`);
+    }
+
+    // 2. All 6 kinds, strength bounds, every item (including recognize) has >= 1 drill
+    const kinds = new Set(cov.items.map((it) => it.kind));
+    assert.equal(kinds.size, 6, `${id}: expected all 6 kinds`);
+    const counts = { must: 0, preferred: 0, recognize: 0 };
+    for (const it of cov.items) {
+      counts[it.strength]++;
+      assert.ok((it.drills?.length ?? 0) >= 1, `${id}: item ${it.id} (${it.strength}) needs >= 1 drill`);
+      if (it.cross) {
+        const sig: [string, ...string[]] = [
+          `${it.cross.owner.point}#${it.cross.owner.rule}`,
+          ...it.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross9b[it.cross.topic]) {
+          assert.deepEqual(actualCross9b[it.cross.topic], sig, `inconsistent 9b cross ${it.cross.topic}`);
+        } else {
+          actualCross9b[it.cross.topic] = sig;
+        }
+      }
+    }
+    assert.ok(counts.preferred >= 3, `${id}: preferred >= 3`);
+    assert.ok(counts.recognize >= 4, `${id}: recognize >= 4`);
+    assert.ok(cov.decisions.length >= 6, `${id}: decisions >= 6`);
+
+    // 3. Per-rule drill count >= 3, examples 2..8, no circled digits, no absolutes, no literal subjonctif
+    const tiersPresent = new Set(pt.rules.map((r) => r.tier));
+    assert.deepEqual([...tiersPresent].sort(), ["advanced", "core", "detail"], `${id}: all 3 tiers non-empty`);
+    const seenEx = new Set<string>();
+    for (const r of pt.rules) {
+      const rDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(rDrills.length >= 3, `${id}.${r.id}: expected >= 3 drills, got ${rDrills.length}`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}.${r.id}: ex count ${r.ex.length} out of [2, 8]`);
+      assert.equal(CIRCLED_RE.test(r.text), false, `${id}.${r.id}: circled digit`);
+      assert.equal(ABS_9B.test(r.text), false, `${id}.${r.id}: absolute wording in text`);
+      assert.equal(r.text.toLowerCase().includes("subjonctif"), false, `${id}.${r.id}: literal subjonctif`);
+      for (const ex of r.ex) {
+        const key = normCoverageText(ex[0]);
+        assert.ok(!seenEx.has(key), `${id}: duplicate example ${ex[0]}`);
+        seenEx.add(key);
+      }
+    }
+    for (const d of pt.drills) {
+      if (d.k === "c") {
+        const ans = d.s.slice(...d.b);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          const why = d.e?.[opt];
+          assert.ok(typeof why === "string" && why.trim().length > 0, `${id} drill ${d.id}: empty distractor why for ${opt}`);
+        }
+      }
+    }
+
+    // 4. New drills file counts, all 4 kinds, fix ratio in [1/3, 2/3], tuple distractors, real-signature personLeak
+    const added = newDrillsFile.drills[id] ?? [];
+    totalNew += added.length;
+    const [minNew, maxNew] = newRanges[id];
+    assert.ok(added.length >= minNew && added.length <= maxNew, `${id}: new drill count ${added.length} not in [${minNew}, ${maxNew}]`);
+    const addedKinds = new Set(added.map((d) => d.k ?? "c"));
+    for (const k of ["c", "t", "f", "x"]) {
+      assert.ok(addedKinds.has(k), `${id}: missing drill kind ${k} in new drills`);
+    }
+    const addedFix = added.filter((d) => d.k === "f");
+    const okRatio = addedFix.filter((d) => (d.r?.length ?? 0) === 0).length / addedFix.length;
+    assert.ok(okRatio >= 1 / 3 && okRatio <= 2 / 3, `${id}: fix r=[] ratio ${okRatio} outside [1/3, 2/3]`);
+    for (const nd of added) {
+      if (!nd.k || nd.k === "c") {
+        assert.ok(Array.isArray(nd.x) && nd.x.length >= 2 && nd.x.length <= 3, `${id}: bad x on ${nd.s}`);
+        for (const pair of nd.x) {
+          assert.ok(
+            Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].trim().length > 0,
+            `${id}: distractor tuple required on ${nd.s}`,
+          );
+        }
+        const m = nd.s?.match(/\[([^\]]+)\]/);
+        if (m) {
+          const ans = m[1];
+          for (const [opt] of nd.x as [string, string][]) {
+            assert.equal(personLeak(ans, opt), null, `${id}: personLeak on ${nd.s} (${ans} vs ${opt})`);
+          }
+        }
+      }
+    }
+    assert.ok((pt.related ?? []).length <= 12, `${id}: related length <= 12`);
+  }
+  assert.ok(totalNew >= 100 && totalNew <= 130, `9b total new drills ${totalNew} outside [100, 130]`);
+
+  // 5. Old sparse rules (0-3 drills) each reach >= 5; CONN cause/conseq/but new <= 12; discourse new >= 10
+  for (const [pid, rid] of oldSparseRules) {
+    const cnt = pointById(pid).drills.filter((d) => d.g === rid).length;
+    assert.ok(cnt >= 5, `${pid}#${rid}: expected >= 5 drills, got ${cnt}`);
+  }
+  const connAdded = newDrillsFile.drills.connecteurs ?? [];
+  const causeConseqButNew = connAdded.filter((d) =>
+    ["conn-cause-clause", "conn-cause-noun", "conn-consequence", "conn-but-subject"].includes(d.g),
+  ).length;
+  assert.ok(causeConseqButNew <= 12, `CONN cause/consequence/but new drills ${causeConseqButNew} > 12`);
+  const discourseNew = connAdded.filter((d) =>
+    ["conn-discourse-markers", "conn-discourse-addition", "conn-discourse-reformulate"].includes(d.g),
+  ).length;
+  assert.ok(discourseNew >= 10, `CONN discourse new drills ${discourseNew} < 10`);
+
+  // 6. Promoted rules are NOT in detail tier
+  const oc = pointById("opposition-concession");
+  const conn = pointById("connecteurs");
+  for (const rid of ["oc-si-aussi-tout-que", "oc-que-ou-que"]) {
+    const r = oc.rules.find((x) => x.id === rid);
+    assert.ok(r && r.tier !== "detail", `OC ${rid} must not be in detail tier`);
+  }
+  for (const rid of ["conn-en-effet-en-fait", "conn-donc-position", "conn-or-reasoning"]) {
+    const r = conn.rules.find((x) => x.id === rid);
+    assert.ok(r && r.tier !== "detail", `CONN ${rid} must not be in detail tier`);
+  }
+
+  // 7. All 10 malgré que drills follow Ruling 5
+  for (const [pt, id, keepOrig] of [
+    [oc, "opposition-concession:gp4ppe", "Malgré qu'"],
+    [oc, "opposition-concession:1s3wra5", "Malgré qu'il soit"],
+    [conn, "connecteurs:1y4yxvb", "Malgré qu'"],
+    [conn, "connecteurs:1n671wl", "Malgré qu'il"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "f");
+    assert.deepEqual(d.r, [], `${id}: malgré que fix drill must set r=[]`);
+    assert.equal(d.tier, "detail", `${id}: must keep detail tier`);
+    assert.ok(d.h.includes("日常口语") && d.h.includes("可能"), `${id}: must carry symmetric non-leaking hint`);
+    assert.equal(gradeWritten(d, keepOrig).result, "right", `${id}: keeping original must grade right`);
+  }
+  for (const [pt, id] of [
+    [oc, "opposition-concession:1s8l5im"],
+    [conn, "connecteurs:181bkpu"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    assert.equal(d.tier, "detail", `${id}: must keep detail tier`);
+    assert.ok(!d.o.some((opt) => /malgré\s+qu/iu.test(opt)), `${id}: must replace malgré que distractor`);
+  }
+  for (const [pt, id] of [
+    [oc, "opposition-concession:1g9hvam"],
+    [oc, "opposition-concession:158c8t7"],
+    [oc, "opposition-concession:dihvqj"],
+    [oc, "opposition-concession:1nm0pgv"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    const mqWhy = Object.entries(d.e ?? {}).find(([k]) => /malgré\s+qu/iu.test(k))?.[1] ?? "";
+    assert.ok(mqWhy.length > 0, `${id}: expected malgré que option explanation`);
+    assert.doesNotMatch(mqWhy, /不规范|不接\s*que/u, `${id}: malgré que why must cite indicative/syntax clue`);
+  }
+
+  // 8. Other Ruling 3 & 6 & 5 regressions and written grading positive/negative checks
+  const dE6 = drillById(oc, "opposition-concession:e6xjtm");
+  assert.equal(dE6.k, "c");
+  assert.ok(!dE6.o.includes("seraient"), "e6xjtm must drop seraient");
+  const d16l = drillById(oc, "opposition-concession:16l1tto");
+  assert.equal(d16l.k, "c");
+  assert.ok(!d16l.o.includes("quand même"), "16l1tto must drop quand même");
+  const d1k6 = drillById(oc, "opposition-concession:1k6q8bk");
+  assert.equal(d1k6.k, "f");
+  assert.deepEqual(d1k6.r, [], "1k6q8bk par contre must not be marked grammatically wrong");
+  assert.equal(gradeWritten(d1k6, "par contre").result, "right");
+  const d1pl = drillById(oc, "opposition-concession:1plllhe");
+  assert.equal(d1pl.k, "c");
+  assert.ok(!d1pl.o.includes("pourtant il"), "1plllhe must drop pourtant il");
+  const dX1q = drillById(conn, "connecteurs:x1qgfr");
+  assert.equal(dX1q.k, "c");
+  assert.ok(!dX1q.o.includes("À cause de"), "x1qgfr must drop À cause de");
+  const dYmg = drillById(conn, "connecteurs:ymg3c4");
+  assert.equal(dYmg.k, "c");
+  assert.ok(!dYmg.o.includes("grâce à"), "ymg3c4 must drop grâce à");
+
+  // Positive/negative written grading checks (literal inputs only, no self-proof)
+  const dIsex = drillById(conn, "connecteurs:isexos");
+  assert.equal(dIsex.k, "t");
+  assert.equal(gradeWritten(dIsex, "Puisque").result, "right");
+  assert.equal(gradeWritten(dIsex, "Étant donné que").result, "right");
+  assert.equal(gradeWritten(dIsex, "Comme").result, "right");
+  assert.equal(gradeWritten(dIsex, "Vu que").result, "right");
+  assert.equal(gradeWritten(dIsex, "Du fait que").result, "right");
+  assert.equal(gradeWritten(dIsex, "Car").result, "wrong");
+  const dCsh = drillById(oc, "opposition-concession:cshrgq");
+  assert.equal(dCsh.k, "t");
+  assert.equal(gradeWritten(dCsh, "Cependant").result, "right");
+  assert.equal(gradeWritten(dCsh, "Toutefois").result, "right");
+  assert.equal(gradeWritten(dCsh, "Néanmoins").result, "right");
+  assert.equal(gradeWritten(dCsh, "Pourtant").result, "right");
+  assert.equal(gradeWritten(dCsh, "Bien que").result, "wrong");
+  const d1ur = drillById(oc, "opposition-concession:1urtd8d");
+  assert.equal(d1ur.k, "t");
+  assert.equal(gradeWritten(d1ur, "quand même").result, "right");
+  assert.equal(gradeWritten(d1ur, "tout de même").result, "right");
+  assert.equal(gradeWritten(d1ur, "malgré").result, "wrong");
+  const dBww = drillById(conn, "connecteurs:bwwmns");
+  assert.equal(dBww.k, "t");
+  assert.equal(gradeWritten(dBww, "Bien que").result, "right");
+  assert.equal(gradeWritten(dBww, "Malgré que").result, "wrong");
+  assert.equal(gradeWritten(dBww, "Même si").result, "wrong");
+  assert.ok(dBww.h.includes("规范书面语") && dBww.h.includes("两词") && dBww.h.includes("以 B 开头"));
+
+  // 8b. R2 distractor regressions (all formerly valid distractors removed, incl. 183g5rs Quel que & 6tzbdt d'abord)
+  for (const [pt, id, forbidden] of [
+    [oc, "opposition-concession:1oa29h6", "Pourtant"],
+    [oc, "opposition-concession:nz8jhv", "Quand même"],
+    [oc, "opposition-concession:183g5rs", "Où que"],
+    [oc, "opposition-concession:183g5rs", "Quel que"],
+    [oc, "opposition-concession:1qyu9dp", "pourtant"],
+    [conn, "connecteurs:hi0g4z", "En fait"],
+    [conn, "connecteurs:6tzbdt", "notamment"],
+    [conn, "connecteurs:6tzbdt", "d'abord"],
+    [conn, "connecteurs:1a9kj0z", "finalement"],
+    [conn, "connecteurs:1m8yz6e", "si bien"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    assert.ok(!d.o.includes(forbidden), `${id} must not use valid distractor ${forbidden}`);
+  }
+  const d183 = drillById(oc, "opposition-concession:183g5rs");
+  assert.equal(d183.k, "c");
+  assert.doesNotMatch(Object.values(d183.e ?? {}).join("\n"), /不能直接接代词主语/u);
+
+  // 8c. R3 written/fix/transform regressions (literal inputs, positive & negative, plus narrowed-hint & replaced-drill checks)
+  for (const [pt, id, accepts, rejects] of [
+    [
+      oc,
+      "opposition-concession:1624o0y",
+      [
+        "Le festival a été un succès, malgré les retards.",
+        "Le festival, malgré les retards, a été un succès.",
+      ],
+      ["Malgré de les retards, le festival a été un succès."],
+    ],
+    [
+      oc,
+      "opposition-concession:2omopt",
+      ["Plutôt que", "Plutôt que de"],
+      ["Malgré"],
+    ],
+    [
+      oc,
+      "opposition-concession:1hj8p56",
+      ["Quelque", "Si", "Aussi", "Pour", "Toutes"],
+      ["Quelques"],
+    ],
+    [
+      oc,
+      "opposition-concession:1rua6ef",
+      ["Qu'il vienne ou qu'il parte tôt, la réunion aura lieu comme prévu."],
+      ["La réunion, qu'il vienne ou qu'il parte tôt, aura lieu comme prévu."],
+    ],
+    [
+      oc,
+      "opposition-concession:wasjhp",
+      ["Quelle que soit la difficulté de cette épreuve, nous irons jusqu'au bout."],
+      ["Nous irons jusqu'au bout, quelle que soit la difficulté de cette épreuve."],
+    ],
+    [
+      oc,
+      "opposition-concession:kb5df4",
+      ["Bien qu'il pleuve, nous allons nous promener."],
+      ["Nous allons nous promener bien qu'il pleuve."],
+    ],
+    [
+      conn,
+      "connecteurs:kztgj9",
+      [
+        "Ce quartier, bien qu'il soit excentré, attire de nombreuses familles.",
+        "Bien qu'excentré, ce quartier attire de nombreuses familles.",
+      ],
+      ["Bien que ce quartier est excentré, il attire de nombreuses familles."],
+    ],
+    [
+      conn,
+      "connecteurs:1xposqo",
+      [
+        "Ce musée, bien qu'il soit petit, attire des milliers de visiteurs.",
+        "Bien que petit, ce musée attire des milliers de visiteurs.",
+      ],
+      ["Bien que ce musée est petit, il attire des milliers de visiteurs."],
+    ],
+    [
+      conn,
+      "connecteurs:j4bycr",
+      ["Ce médicament est si efficace que les symptômes disparaissent en une heure."],
+      [
+        "Ce médicament est très efficace que les symptômes disparaissent en une heure.",
+        "Ce médicament est efficace à un point tel que les symptômes disparaissent en une heure.",
+        "Ce médicament est si efficace qu'en une heure les symptômes disparaissent.",
+      ],
+    ],
+    [
+      conn,
+      "connecteurs:1vi1t4a",
+      [
+        "La médiathèque élargit ses horaires pour que les salariés puissent venir après le travail.",
+        "La médiathèque élargit ses horaires, pour que les salariés puissent venir après le travail.",
+      ],
+      [
+        "La médiathèque, pour que les salariés puissent venir après le travail, élargit ses horaires.",
+        "Pour que les salariés puissent venir après le travail, la médiathèque élargit ses horaires.",
+      ],
+    ],
+    [
+      conn,
+      "connecteurs:qqd6e9",
+      ["Malgré le loyer élevé, nous gardons cet appartement."],
+      ["Nous gardons cet appartement malgré le loyer élevé."],
+    ],
+    [
+      conn,
+      "connecteurs:145fm2a",
+      ["à la suite de", "par suite de", "suite à"],
+      ["grâce à"],
+    ],
+    [
+      conn,
+      "connecteurs:1l7hyzw",
+      ["à la suite du", "par suite du", "suite au"],
+      ["grâce au"],
+    ],
+    [
+      conn,
+      "connecteurs:1cfoe1g",
+      ["c'est pour cette raison que", "c'est la raison pour laquelle"],
+      ["c'est pourquoi que"],
+    ],
+    [
+      conn,
+      "connecteurs:n5eqdk",
+      ["Par voie de conséquence", "De fait", "Partant"],
+      ["Car"],
+    ],
+    [conn, "connecteurs:1s7i3lx", ["si", "tellement", "à tel point", "à ce point"], ["très"]],
+    [conn, "connecteurs:nuzb8w", ["pour payer"], ["pour que je paie", "à seule fin de payer"]],
+    [
+      conn,
+      "connecteurs:1qb4ri5",
+      ["pour faire"],
+      [
+        "pour que nous fassions",
+        "afin de faire",
+        "histoire de faire",
+        "avec pour objectif de faire",
+        "à seule fin de faire",
+        "de sorte à faire",
+      ],
+    ],
+    [
+      conn,
+      "connecteurs:ljgp3e",
+      ["afin de corriger"],
+      [
+        "afin que tu corriges",
+        "pour corriger",
+        "histoire de corriger",
+        "avec pour objectif de corriger",
+        "à seule fin de corriger",
+        "de sorte à corriger",
+      ],
+    ],
+    [conn, "connecteurs:1w4v2jz", ["de fait"], ["au fait"]],
+    [conn, "connecteurs:1gch7ar", ["ou"], ["or", "en pratique", "dans les faits"]],
+    [conn, "connecteurs:1i9tbrd", ["quant"], ["quand", "Pour ce qui concerne le"]],
+    [conn, "connecteurs:234nfz", ["grâce à"], ["à cause de", "en raison de", "du fait de", "de par"]],
+    [conn, "connecteurs:1xwd993", ["à cause de", "à la suite de"], ["grâce à", "en raison de", "suite à", "compte tenu de"]],
+    [conn, "connecteurs:25mybp", ["Parce que"], ["Car", "Comme", "Puisque", "Dans la mesure où"]],
+    [conn, "connecteurs:124ahkb", ["Parce qu'il"], ["Car il", "Comme il", "Puisqu'il", "Dans la mesure où il"]],
+    [conn, "connecteurs:11gze8n", ["parce que"], ["comme", "car", "puisque", "dans la mesure où"]],
+    [conn, "connecteurs:11cr8p3", ["à tel point", "à ce point"], ["très", "si", "tellement", "à un tel point"]],
+    [
+      conn,
+      "connecteurs:scgr6k",
+      ["Non seulement cette réforme allège-t-elle les démarches, mais elle accélère aussi le traitement des dossiers."],
+      ["Seulement cette réforme allège les démarches, mais elle accélère aussi le traitement des dossiers."],
+    ],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.ok(d.k === "t" || d.k === "f" || d.k === "x");
+    for (const ok of accepts) assert.equal(gradeWritten(d, ok).result, "right", `${id}: expected right for ${ok}`);
+    for (const bad of rejects) assert.equal(gradeWritten(d, bad).result, "wrong", `${id}: expected wrong for ${bad}`);
+  }
+  // R3 open-synonym new fix drills converted to closed choice drills (1ntfjhj -> 1311lwo, 1ppw8xk -> lhrf22)
+  const d1311 = drillById(conn, "connecteurs:1311lwo");
+  assert.equal(d1311.k, "c");
+  assert.equal(d1311.s.slice(...d1311.b), "En réalité");
+  assert.ok(d1311.o.includes("En effet"));
+  const dLhrf = drillById(conn, "connecteurs:lhrf22");
+  assert.equal(dLhrf.k, "c");
+  assert.equal(dLhrf.s.slice(...dLhrf.b), "Ensuite");
+  assert.ok(dLhrf.o.includes("Puis ensuite"));
+
+  // 8d. R9 & R3 instruction-constrained drills registered in instructions.json
+  const inst = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<
+    string,
+    { cue: string; starts?: string }
+  >;
+  for (const [pt, id, mustContain] of [
+    [oc, "opposition-concession:1qz6pkz", "Elle modifie"],
+    [oc, "opposition-concession:wru41a", "Il a beau"],
+    [oc, "opposition-concession:mt3fu3", "Elle a beau"],
+    [oc, "opposition-concession:dbz8ap", "Bien qu"],
+    [oc, "opposition-concession:1rua6ef", "置于句首"],
+    [oc, "opposition-concession:wasjhp", "置于句首"],
+    [oc, "opposition-concession:kb5df4", "置于句首"],
+    [conn, "connecteurs:scgr6k", "Non seulement 置句首"],
+    [conn, "connecteurs:1vudx5q", "把原因放在句首"],
+    [conn, "connecteurs:1sexdte", "改写开头"],
+    [conn, "connecteurs:1vi1t4a", "目的从句置于句末"],
+    [conn, "connecteurs:qqd6e9", "置于句首"],
+    [conn, "connecteurs:j4bycr", "用 si … que"],
+    [conn, "connecteurs:nuzb8w", "单音节目的介词"],
+    [conn, "connecteurs:bwwmns", "规范书面语"],
+    [conn, "connecteurs:1qb4ri5", "沿用划线部分的第一个词"],
+    [conn, "connecteurs:ljgp3e", "沿用划线部分的第一个词"],
+    [conn, "connecteurs:124ahkb", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:25mybp", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:11gze8n", "以 p 开头、由两个词组成的原因连词"],
+    [conn, "connecteurs:11cr8p3", "以 à 开头、以 point 结尾、共三个词的短语"],
+    [conn, "connecteurs:1xwd993", "以 à 开头"],
+    [conn, "connecteurs:234nfz", "以 g 开头"],
+    [oc, "opposition-concession:183o6h6", "三个词"],
+    [oc, "opposition-concession:4ccque", "两个词"],
+    [oc, "opposition-concession:i0r48h", "四词固定表达"],
+    [oc, "opposition-concession:15ey0pi", "两个词"],
+    [conn, "connecteurs:1cfoe1g", "c'est …"],
+    [conn, "connecteurs:1j1htoc", "两词短语（en …）"],
+    [conn, "connecteurs:hdt8k0", "两词短语"],
+    [conn, "connecteurs:jawssu", "把 donc 移到助动词 avons 后面"],
+  ] as const) {
+    const entry = inst[id];
+    assert.ok(entry, `instructions.json missing ${id}`);
+    const d = drillById(pt, id);
+    assert.ok((d.h ?? "").includes(entry.cue), `${id}: hint does not contain declared cue "${entry.cue}"`);
+    assert.ok((d.h ?? "").includes(mustContain), `${id}: hint missing narrowing phrase "${mustContain}"`);
+  }
+
+  // R3: narrowed correction hints never tell whether the sentence is wrong. The purpose and the causal
+  // conjunction drills share one hint verbatim; the others carry the same frame on correct sentences too.
+  const fixHint = (id: string) => {
+    const d = drillById(conn, "connecteurs:" + id);
+    assert.equal(d.k, "f");
+    assert.ok(
+      d.h.startsWith("划线部分是否成立？（可能无误，也可能需要修改；如需修改，"),
+      `${id}: hint must leave open whether the sentence is correct`,
+    );
+    assert.doesNotMatch(d.h, /不定式|原句(?:正确|有误)|同主语/u, `${id}: hint gives the diagnosis away`);
+    return { hint: d.h, correct: d.r.length === 0 };
+  };
+  for (const ids of [
+    ["1qb4ri5", "ljgp3e", "18jzcl7", "sa73qp", "1mx6155"],
+    ["25mybp", "124ahkb", "11gze8n", "1kjcukq"],
+    ["1xwd993", "1789lgl"],
+    ["234nfz", "1reoxm8"],
+  ]) {
+    const group = ids.map(fixHint);
+    assert.equal(new Set(group.map((x) => x.hint)).size, 1, `${ids.join(", ")} must share one hint`);
+    assert.ok(group.some((x) => x.correct) && group.some((x) => !x.correct), `${ids.join(", ")}: hint gives the answer away`);
+  }
+  const h11cr8p3 = fixHint("11cr8p3");
+  const hn3t58b = fixHint("n3t58b");
+  assert.ok(!h11cr8p3.correct && hn3t58b.correct);
+  for (const h of [h11cr8p3.hint, hn3t58b.hint]) {
+    assert.ok(h.includes("共三个词的短语"), `degree/consequence pair hint must share neutral 3-word phrase frame: ${h}`);
+    assert.doesNotMatch(h, /程度/u, `degree/consequence pair hint must stay neutral: ${h}`);
+  }
+  for (const id of ["connecteurs:25mybp", "connecteurs:124ahkb", "connecteurs:11gze8n", "connecteurs:11cr8p3"]) {
+    assert.ok(inst[id]?.starts, `${id} must declare starts in instructions.json`);
+  }
+
+  // 8e. R4, R5 & R19 form-demonstration and discourse context assertions on coverage items
+  type CovItem = { id: string; claim?: string; cue?: string; examples?: string[]; drills?: { s: string }[] };
+  const covItems = (id: string) =>
+    new Map(
+      (JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as { items: CovItem[] }).items.map((it) => [
+        it.id,
+        it,
+      ]),
+    );
+  const connCov = covItems("connecteurs");
+  const ocCov = covItems("opposition-concession");
+  const checkForms = (
+    map: Map<string, CovItem>,
+    itemId: string,
+    exPatterns: RegExp[],
+    drillPatterns: RegExp[],
+  ) => {
+    const it = map.get(itemId);
+    assert.ok(it, `missing coverage item ${itemId}`);
+    const exText = (it.examples ?? []).join("\n");
+    const drillText = (it.drills ?? []).map((x) => x.s).join("\n");
+    for (const re of exPatterns) assert.match(exText, re, `${itemId} examples missing ${re}`);
+    for (const re of drillPatterns) assert.match(drillText, re, `${itemId} drills missing ${re}`);
+  };
+  checkForms(connCov, "conn-conseq-ainsi-inv", [/ainsi faut-il/i], [/ainsi faut-il/i]);
+  checkForms(connCov, "conn-disc-enfin-finalement", [/finalement/i, /\benfin\b/i], [/finalement/i, /\benfin\b/i]);
+  const dFinal = drillById(conn, "connecteurs:6tzbdt");
+  assert.equal(dFinal.k, "c");
+  assert.equal(dFinal.s.slice(...dFinal.b), "finalement");
+  assert.ok(dFinal.o.includes("enfin"), "6tzbdt must contrast finalement (answer) against enfin (distractor)");
+  // The speakers hoped for the opposite outcome and regret this one, and the verb names a state that goes on:
+  // the sentence itself excludes the awaited, relieved and impatient readings of enfin, and lists nothing.
+  for (const clue of ["Nous rêvions de nous installer à Marseille", "restés à Lille", "à notre grand regret"])
+    assert.ok(dFinal.s.includes(clue), `6tzbdt must keep the clue "${clue}" that rules out enfin`);
+  for (const clue of ["rêvions", "à notre grand regret"])
+    assert.ok(dFinal.e?.enfin?.includes(clue), `6tzbdt: the reason against enfin must cite "${clue}"`);
+  assert.ok(dFinal.y.includes("à notre grand regret"));
+  assert.doesNotMatch(
+    connCov.get("conn-disc-enfin-finalement")?.claim ?? "",
+    /而非\s*finalement|不能收束列举/u,
+  );
+  checkForms(
+    connCov,
+    "conn-conseq-clause-mood",
+    [/si bien que .* est\b/i, /de sorte que la ligne est\b/i, /de sorte que chacun t'entende\b/i],
+    [/si bien que .* n'a rouvert\b/i, /de sorte que la ligne est\b/i, /de sorte que les habitants puissent\b/i],
+  );
+  checkForms(
+    connCov,
+    "conn-but-de-peur",
+    [/de peur d['’]/i, /de peur qu['’]/i],
+    [/de peur d['’]/i, /de peur qu['’]/i],
+  );
+  assert.doesNotMatch(
+    `${connCov.get("conn-but-de-peur")?.claim ?? ""}\n${connCov.get("conn-but-de-peur")?.cue ?? ""}`,
+    /de crainte/i,
+    "conn-but-de-peur claim/cue must not list unpracticed de crainte",
+  );
+  checkForms(
+    connCov,
+    "conn-conseq-degree-err",
+    [
+      ...["si", "tellement", "à tel point", "à ce point"].map(
+        (form) => new RegExp(`(?:^| )${form} \\S+ qu(?:e\\b|['’])`, "im"),
+      ),
+      /\btellement que\b/i,
+      /\btant\b/i,
+      /\btant (?!de )\S+ que\b/i,
+      /\btant de\b/i,
+    ],
+    [/\bsi \S+ que\b/i, /\btellement que\b/i, /\btant\b/i, /\btant de\b/i],
+  );
+  checkForms(
+    connCov,
+    "conn-cause-err-car-front",
+    ["Parce que", "Comme", "Puisque", "Étant donné que"].map(
+      (form) => new RegExp(`(?:^| / )${form} [^,./]+, `, "m"),
+    ),
+    [/^Comme .+, /m, /^Puisque .+, /m],
+  );
+  // The alternatives above are accepted in these drills but do not appear in their sentence text.
+  for (const [itemId, drill] of [
+    ["conn-cause-err-car-front", dIsex],
+    ["conn-conseq-degree-err", drillById(conn, "connecteurs:1s7i3lx")],
+  ] as const) {
+    assert.ok(connCov.get(itemId)?.drills?.some(({ s }) => s === drill.s), `${itemId} must cite ${drill.id}`);
+  }
+  checkForms(
+    connCov,
+    "conn-or-vs-ou-err",
+    [/\bor\b/i, /\bmais\b/i, /\bdonc\b/i, /\bou\b/i],
+    [/\bor\b/i, /\bmais\b/i, /\bdonc\b/i, /\bou\b/i],
+  );
+  checkForms(connCov, "conn-concess-malgre-que-rec", [/malgré qu['’]/i], [/malgré qu['’]/i]);
+  checkForms(connCov, "conn-en-effet-no-redundancy", [/en effet/i], [/redondance.*en effet/i]);
+  checkForms(
+    connCov,
+    "conn-en-effet-err-misuse",
+    [/en fait/i, /en réalité/i],
+    [/En fait/i, /En réalité/i],
+  );
+  checkForms(
+    connCov,
+    "conn-cause-car-comme-puisque",
+    [/\.\s*Car\b/, /\bvu que\b/i, /\bcomme\b/i],
+    [/\.\s*Car\b/, /\bvu que\b/i, /\bcomme\b/i],
+  );
+  checkForms(
+    connCov,
+    "conn-cause-non-que-pretexte-et-que",
+    [/sous prétexte d['’]/i, /sous prétexte qu['’]/i],
+    [/sous prétexte d['’]/i, /sous prétexte qu['’]/i],
+  );
+  checkForms(connCov, "conn-disc-reformulate", [/en d['’]autres termes/i], [/en d['’]autres termes/i]);
+  checkForms(
+    connCov,
+    "conn-disc-conclusion-register",
+    [/En conclusion/i, /En somme/i, /\bbref\b/i],
+    [/En conclusion/i, /En somme/i],
+  );
+  assert.doesNotMatch(
+    `${connCov.get("conn-disc-conclusion-register")?.claim ?? ""}\n${connCov.get("conn-disc-conclusion-register")?.cue ?? ""}`,
+    /Pour conclure/i,
+    "conn-disc-conclusion-register claim/cue must not list unpracticed Pour conclure",
+  );
+  for (const cid of ["connecteurs:3rvn6p", "connecteurs:6d0lud"] as const) {
+    const dc = drillById(conn, cid);
+    assert.equal(dc.k, "c");
+    assert.ok(dc.o.includes("Bref"), `${cid} must keep Bref register contrast`);
+  }
+  checkForms(connCov, "conn-disc-add-nuances", [/de plus/i], [/de plus/i]);
+  checkForms(connCov, "conn-disc-err-puis-ensuite", [/\bpuis\b/i, /\bensuite\b/i], [/\bEnsuite\b/]);
+  // R19: Every new conn-discourse-* choice drill must provide >= 2 sentences of context
+  const discourseChoices = connAdded.filter((d) => d.g.startsWith("conn-discourse-") && (!d.k || d.k === "c"));
+  assert.ok(discourseChoices.length >= 16, `expected >= 16 discourse choice drills, got ${discourseChoices.length}`);
+  for (const nd of discourseChoices) {
+    const sentEnds = (nd.s ?? "").match(/[.!?]/g) ?? [];
+    assert.ok(sentEnds.length >= 2, `R19 discourse choice drill needs >= 2 sentences: ${nd.s}`);
+  }
+  checkForms(
+    ocCov,
+    "oc-bien-que-quoique-ind-rec",
+    [/bien qu['’]il a\b/i, /quoique.*\best\b/i],
+    [/bien qu['’]il a\b/i, /quoique.*\best\b/i],
+  );
+  checkForms(
+    ocCov,
+    "oc-opp-au-lieu-plutot-loin",
+    [/au lieu de la voiture/i, /plutôt que céder/i],
+    [/au lieu de la voiture/i, /plutôt que perdre/i],
+  );
+  checkForms(ocCov, "oc-opp-au-contraire-boundary", [/n'est pas.*au contraire/i, /préfère.*au contraire/i], [/au contraire/i]);
+  checkForms(ocCov, "oc-opp-tandis-time", [/tandis qu['’]il pleut/i, /tandis que le public/i], [/tandis qu['’]il pleut/i, /tandis que le public/i]);
+  checkForms(
+    ocCov,
+    "oc-meme-si-cond-rec",
+    [/même s['’]il faudrait/i, /même si .* sera/i],
+    [/même s['’]il faudrait/i, /même si cette réforme sera\b/i],
+  );
+  checkForms(
+    ocCov,
+    "oc-encore-que-cond-rec",
+    [/encore qu['’]il faudrait/i, /encore que .* est/i],
+    [/encore qu['’]il faudrait/i, /encore qu['’]elle ne peut\b/i],
+  );
+  checkForms(ocCov, "oc-malgre-que-register", [/Malgré qu['’]il soit/i, /malgré qu['’]il en ait/i], [/Malgré qu['’]il soit/i, /malgré qu['’]il en ait/i]);
+  checkForms(
+    ocCov,
+    "oc-adverbs-certes",
+    [/pourtant/i, /cependant/i, /néanmoins/i, /toutefois/i, /Certes.*pourtant/i],
+    [/pourtant/i, /cependant/i, /néanmoins/i, /toutefois/i, /Certes.*pourtant/i],
+  );
+  checkForms(ocCov, "oc-sans-que-neg-scope", [/sans qu['’]aucun/i], [/sans qu['’]aucun/i]);
+
+  // 9. Frozen & LT-baseline cleared to 0 for both 9b points
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  assert.equal(
+    frozen.filter((x) => /^(opposition-concession|connecteurs):/.test(x.id)).length,
+    0,
+    "9b frozen entries must be cleared",
+  );
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  assert.equal(
+    ltBase.entries.filter((x) => (BATCH_9B as readonly string[]).includes(x.point)).length,
+    0,
+    "9b lt-baseline entries must be cleared",
+  );
+
+  // 10. Cross-link signatures (all 24 topics involving OC or CONN)
+  const expectedCross9b: Record<string, [string, ...string[]]> = {
+    "ainsi-fronted-inversion": [
+      "registre-inversion#ri-optional-inv-adverbs",
+      "adverbes#adv-sense-shifts",
+      "connecteurs#conn-consequence",
+    ],
+    "aussi-therefore": [
+      "registre-inversion#ri-aussi-therefore",
+      "adverbes#adv-front-inversion",
+      "cause-consequence#cc-dou-aussi-inv",
+      "connecteurs#conn-consequence",
+    ],
+    "bien-que-same-subject-no-inf": [
+      "subj-indicatif#mood-same-subject",
+      "opposition-concession#oc-bien-que-meme-si",
+      "subj-passe#sp-same-subject-inf",
+      "subjonctif#subj-same-subject",
+    ],
+    "cause-prep-noun": [
+      "cause-consequence#cc-cause-prep",
+      "connecteurs#conn-cause-noun",
+      "nominalisation#nom-negation-connectors",
+    ],
+    "cest-pourquoi-connector": [
+      "cause-consequence#cc-conseq-basic",
+      "connecteurs#conn-consequence",
+      "mise-en-relief#mr-cest-parce-que",
+    ],
+    "concession-advanced-idioms": [
+      "opposition-concession#oc-il-nempeche-or",
+      "connecteurs#conn-concess-idioms",
+    ],
+    "concession-clause-mood-syntax": [
+      "opposition-concession#oc-bien-que-meme-si",
+      "connecteurs#conn-concess-clause",
+    ],
+    "concession-clause-to-prep": [
+      "nominalisation#nom-negation-connectors",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concession-prep-and-adverbs": [
+      "opposition-concession#oc-malgre-adverbs",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concession-register-en-revanche": [
+      "opposition-concession#oc-register-contrast",
+      "connecteurs#conn-concess-prep-adv",
+    ],
+    "concessive-subjonctif-passe": [
+      "subj-passe#sp-triggers",
+      "opposition-concession#oc-bien-que-meme-si",
+    ],
+    "connector-or-reasoning": [
+      "connecteurs#conn-or-reasoning",
+      "opposition-concession#oc-il-nempeche-or",
+    ],
+    "formal-connector-register": [
+      "registre-inversion#ri-register-upgrade",
+      "connecteurs#conn-consequence",
+    ],
+    "malgre-que-register": [
+      "opposition-concession#oc-malgre-adverbs",
+      "subj-indicatif#mood-fixed-register",
+      "subjonctif#subj-conjs",
+    ],
+    "meme-si-future-present": [
+      "opposition-concession#oc-meme-si",
+      "futur#si-no-futur",
+    ],
+    "meme-si-hypothetical-concession": [
+      "opposition-concession#oc-meme-si",
+      "cond-passe#cp-si-past",
+      "conditionnel#si-hypothese",
+      "plus-que-parfait#si-pqp",
+    ],
+    "meme-si-indicatif-vs-bien-que": [
+      "opposition-concession#oc-meme-si",
+      "subj-indicatif#mood-ind-conjs",
+    ],
+    "quand-bien-meme-concession": [
+      "cond-passe#cp-concessive-comme-si",
+      "opposition-concession#oc-meme-si",
+    ],
+    "quoique-and-indef-concessive": [
+      "opposition-concession#oc-quoi-qui-ou-que",
+      "subj-indicatif#mood-clause-syntax",
+      "subjonctif#subj-b2-conjs",
+      "subjonctif#subj-conjs",
+    ],
+    "sans-que-expletive-ne": [
+      "subj-indicatif#mood-ne-expletif",
+      "negation-nuances#nn-sans-neg",
+      "opposition-concession#oc-sans-que",
+    ],
+    "sans-que-subjonctif": [
+      "opposition-concession#oc-sans-que",
+      "subjonctif#subj-conjs",
+    ],
+    "subjonctif-conjunctions": [
+      "subjonctif#subj-conjs",
+      "opposition-concession#oc-bien-que-meme-si",
+      "subj-indicatif#mood-subj-conjs",
+    ],
+    "tandis-que-contrast-vs-time": [
+      "opposition-concession#oc-opposition",
+      "anteriorite#ant-simultaneite",
+    ],
+    "tout-en-concession": [
+      "gerondif#ger-tout-en",
+      "opposition-concession#oc-tout-en-gerondif",
+    ],
+  };
+  assert.deepEqual(actualCross9b, expectedCross9b);
+
+  // 11. drill-changes.json legacy gramSkip skips successor drill (mz2gp7 -> qc5tww)
+  const successor = drillById(oc, "opposition-concession:qc5tww");
+  assert.ok(
+    oc.drillAliases?.["opposition-concession:qc5tww"]?.includes("opposition-concession:mz2gp7"),
+    "drillAliases must map mz2gp7 -> qc5tww",
+  );
+  const skipProg = { cards: {}, gramSkip: ["opposition-concession:mz2gp7"] };
+  assert.equal(countMatchingDrills(oc, skipProg, [], { includeDetail: true }), oc.drills.length - 1);
+  assert.ok(!pickDrills(oc, skipProg, oc.drills.length, 1, [], { includeDetail: true }).includes(successor));
+
+  // 12. choice-guards positive (must reject same-slot interchangeables) and negative (must allow valid register/boundary cases)
+  // Covers all 17 9b guards (choice-guards.json:58-74) with >=1 reject + >=1 allow each, including R8 regression sentences.
+  const mkChoice = (point: string, s: string, ans: string, distractors: string[]) => {
+    const start = s.indexOf(ans);
+    assert.ok(start >= 0, `missing ${ans} in ${s}`);
+    return atlasQuestion(point, {
+      id: `${point}:guard-test`,
+      k: "c",
+      s,
+      b: [start, start + ans.length],
+      o: [ans, ...distractors],
+      e: Object.fromEntries(distractors.map((o) => [o, "test"])),
+      h: "",
+      z: "",
+      y: "",
+      g: point === "connecteurs" ? "conn-concess-clause" : "oc-malgre-adverbs",
+    });
+  };
+  const guardCases: readonly [
+    string,
+    [string, string, string, string[]],
+    [string, string, string, string[]],
+  ][] = [
+    [
+      "1. OC pourtant/cependant",
+      ["opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["cependant"]],
+      ["opposition-concession", "Il pleut ; pourtant, nous sortons.", "pourtant", ["parce que"]],
+    ],
+    [
+      "2. CONN pourtant/cependant",
+      ["connecteurs", "Il pleut ; néanmoins, nous sortons.", "néanmoins", ["toutefois"]],
+      ["connecteurs", "Il pleut ; néanmoins, nous sortons.", "néanmoins", ["donc"]],
+    ],
+    [
+      "3. OC bien que/quoique (incl. curly apostrophe R8)",
+      ["opposition-concession", "Bien qu’il pleuve, elle sort.", "Bien qu’", ["Quoiqu’"]],
+      ["opposition-concession", "Bien qu’il pleuve, elle sort.", "Bien qu’", ["Malgré"]],
+    ],
+    [
+      "4. CONN bien que/quoique",
+      ["connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Quoiqu'"]],
+      ["connecteurs", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Parce qu'"]],
+    ],
+    [
+      "5. OC bien que vs malgré que",
+      ["opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["malgré qu'"]],
+      ["opposition-concession", "Bien qu'il pleuve, nous sortons.", "Bien qu'", ["Même s'"]],
+    ],
+    [
+      "6. CONN bien que vs malgré que (curly apostrophe)",
+      ["connecteurs", "Quoiqu’il pleuve, nous sortons.", "Quoiqu’", ["malgré qu’"]],
+      ["connecteurs", "Quoiqu’il pleuve, nous sortons.", "Quoiqu’", ["Malgré"]],
+    ],
+    [
+      "7. OC alors que/tandis que",
+      ["opposition-concession", "Paul lit, alors qu’elle court.", "alors qu’", ["tandis qu’"]],
+      ["opposition-concession", "Paul lit, alors qu’elle court.", "alors qu’", ["pourtant"]],
+    ],
+    [
+      "8. CONN alors que/tandis que",
+      ["connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["tandis que"]],
+      ["connecteurs", "Paul aime le sport, alors que son frère lit.", "alors que", ["pourtant"]],
+    ],
+    [
+      "9. OC par contre/en revanche (R8 courant + formel regressions)",
+      ["opposition-concession", "Le courant est coupé ; par contre, la lampe reste allumée.", "par contre", ["en revanche"]],
+      [
+        "opposition-concession",
+        "Dans un rapport officiel, de façon soutenue : « Les ventes reculent ; en revanche, le trafic monte. »",
+        "en revanche",
+        ["par contre"],
+      ],
+    ],
+    [
+      "10. CONN par contre/en revanche (R8 formel regression)",
+      ["connecteurs", "Un accord formel manque ; par contre, le dialogue continue.", "par contre", ["en revanche"]],
+      [
+        "connecteurs",
+        "Dans un rapport officiel, en style soutenu : « Les ventes reculent ; en revanche, la boutique en ligne progresse. »",
+        "en revanche",
+        ["par contre"],
+      ],
+    ],
+    [
+      "11. OC quand même/tout de même",
+      ["opposition-concession", "Il pleut ; il sort quand même.", "quand même", ["tout de même"]],
+      [
+        "opposition-concession",
+        "Dans un courrier formel, on écrit : « Ce délai est court ; je livrerai tout de même vendredi. »",
+        "tout de même",
+        ["quand même"],
+      ],
+    ],
+    [
+      "12. CONN quand même/tout de même",
+      ["connecteurs", "Ce travail est long ; il continue tout de même.", "tout de même", ["quand même"]],
+      [
+        "connecteurs",
+        "Dans une lettre administrative soutenue : « Le délai est court ; nous répondrons tout de même. »",
+        "tout de même",
+        ["quand même"],
+      ],
+    ],
+    [
+      "13. OC malgré/en dépit de",
+      ["opposition-concession", "Malgré la pluie, nous sortons.", "Malgré", ["En dépit de"]],
+      [
+        "opposition-concession",
+        "Dans un rapport officiel, en style soutenu : « En dépit de la pluie, le chantier avance. »",
+        "En dépit de",
+        ["Malgré"],
+      ],
+    ],
+    [
+      "14. CONN malgré/en dépit de",
+      ["connecteurs", "En dépit de la fatigue, il termine son texte.", "En dépit de", ["Malgré"]],
+      [
+        "connecteurs",
+        "Dans une dissertation universitaire, de façon soutenue : « En dépit de ces limites, la thèse tient. »",
+        "En dépit de",
+        ["Malgré"],
+      ],
+    ],
+    [
+      "15. CONN donc/alors/du coup/par conséquent (R8 exclamation regression)",
+      ["connecteurs", "Il pleut ; donc, elle ouvre son parapluie !", "donc", ["alors"]],
+      [
+        "connecteurs",
+        "Dans un rapport officiel, de façon soutenue : « La nappe baisse ; par conséquent, on limite les prélèvements. »",
+        "par conséquent",
+        ["du coup"],
+      ],
+    ],
+    [
+      "16. CONN car vs parce que",
+      ["connecteurs", "Nous restons, car il pleut.", "car", ["parce que"]],
+      ["connecteurs", "Nous restons, car il pleut.", "car", ["pourtant"]],
+    ],
+    [
+      "17. CONN parce que vs car",
+      ["connecteurs", "Nous restons parce qu’il pleut.", "parce qu’", ["car"]],
+      ["connecteurs", "C'est parce que la demande monte qu'on recrute.", "parce que", ["car"]],
+    ],
+  ];
+  for (const [label, rejectCase, allowCase] of guardCases) {
+    assert.throws(() => checkChoices([mkChoice(...rejectCase)]), `guard ${label} must reject`);
+    assert.doesNotThrow(() => checkChoices([mkChoice(...allowCase)]), `guard ${label} must allow`);
+  }
+  // Extra R8 checks: bare "formel" in OC and emphatic interrogative/imperative donc allowed in CONN
+  assert.throws(() =>
+    checkChoices([
+      mkChoice("opposition-concession", "Un accord formel manque ; par contre, le dialogue continue.", "par contre", [
+        "en revanche",
+      ]),
+    ]),
+  );
+  assert.doesNotThrow(() =>
+    checkChoices([
+      mkChoice("connecteurs", "Mais où es-tu donc passé depuis ce matin ?", "donc", ["alors"]),
+      mkChoice("connecteurs", "Entre donc te réchauffer, il gèle dehors !", "donc", ["alors"]),
+    ]),
+  );
 });

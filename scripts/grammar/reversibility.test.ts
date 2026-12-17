@@ -148,7 +148,8 @@ test("proof A: every derived rule gives its text back, leaf by leaf, with typogr
   // Coverage 8c batch (temps-expr, nombres-temps) adds 7 rules (temps-expr +4: 12 -> 16, nombres-temps +3: 14 -> 17): 970 + 7 = 977.
   // Coverage 6a batch (negation, negation-nuances, restriction) adds 1 rule (negation-nuances +1: 12 -> 13): 977 + 1 = 978.
   // Coverage 6b batch (cest-ilest, passif) adds 3 rules (cest-ilest +2: 12 -> 14, passif +1: 11 -> 12): 978 + 3 = 981.
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 981);
+  // Coverage 9b batch (opposition-concession, connecteurs) adds 8 rules (opposition-concession +4: 12 -> 16, connecteurs +4: 10 -> 14): 981 + 8 = 989.
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 989);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);

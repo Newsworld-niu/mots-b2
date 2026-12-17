@@ -389,6 +389,14 @@
         { "s": "Dans ce récit soutenu, « Cet écrivain a traversé l'époque sans qu'un seul incident ne vienne troubler sa retraite » emploie un « ne » explétif littéraire." }
       ],
       "from": ["A-05", "N-05", "O-02"],
+      "cross": {
+        "topic": "sans-que-expletive-ne",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-sans-neg" },
+          { "point": "opposition-concession", "rule": "oc-sans-que" }
+        ]
+      },
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Sans que et emploi controversé du ne explétif", "status": "unchecked" }
       ]

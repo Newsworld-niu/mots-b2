@@ -270,5 +270,9 @@
   {"text":"— Combien coûte ce billet de TGV pour Lyon, et quelle est la durée du trajet ? — C'est quatre-vingts euros et c'est deux heures de voyage.","rule":"WRONG_ETRE_VPPA","match":"C'est","offset":81,"why":"金额视作整体报总价用单数 C'est quatre-vingts euros（Grevisse, Le Bon Usage），LanguageTool 误报助动词。"},
   {"text":"Entre amis : « C'est qui à la porte ? » / « C'est quoi sur la table ? »","rule":"A_ACCENT","match":"à","offset":25,"why":"à la porte 中 à 为地点介词（在门口），LanguageTool 误将口语后置疑问 C'est qui à la porte 中的 à 解析为动词 avoir 变位 a。"},
   {"text":"Goûte cette tarte aux fraises que j'ai préparée : c'est vraiment bon !","rule":"QUE_AVOIR","match":"préparée","offset":39,"why":"关系代词 que 的先行词为阴性单数名词 cette tarte（aux fraises 为其修饰补语），过去分词 préparée 按阴性单数配合完全正确。"},
-  {"text":"Je me demande s'il viendra ce soir ou s'il préfère rester chez lui.","rule":"OU","match":"ou","offset":35,"why":"此处 ou 为并列选择连词「或者」，连接两个重复 si 的间接是非问从句，非地点词 où。"}
+  {"text":"Je me demande s'il viendra ce soir ou s'il préfère rester chez lui.","rule":"OU","match":"ou","offset":35,"why":"此处 ou 为并列选择连词「或者」，连接两个重复 si 的间接是非问从句，非地点词 où。"},
+  {"text":"Quoique nous fassions des économies, le budget de l'association reste serré.","rule":"QUOIQUE_QUOI_QUE","match":"Quoique","offset":0,"why":"从句动词 fassions 已带直接宾语 des économies，此处为表「虽然」的让步连词 quoique（相当于 bien que），并非缺宾语的 quoi que。"},
+  {"text":"Bien qu'il a peu de temps, il passe toujours nous voir.","rule":"SUBJ_LOCU","match":"a","offset":11,"why":"oc-bien-que-quoique-ind-rec 辨认（recognize）考点刻意展示口语或随笔中偶见的 bien que + 直陈式用法，例句注释已标明语体与正式写作虚拟式推荐。"},
+  {"text":"Ce quartier paraît calme, encore que le loyer y est élevé.","rule":"SUBJ_LOCU","match":"est","offset":48,"why":"oc-encore-que-cond-rec 辨认（recognize）考点刻意展示书面中偶见的 encore que + 直陈式补充限定用法（Grevisse, Le Bon Usage），例句注释已标明。"},
+  {"text":"Dans un essai au ton libre, on lit : « Cette réforme répond à une vraie attente, encore qu'elle ne peut pas tout régler dès cette année. »","rule":"SUBJ_LOCU","match":"peut","offset":99,"why":"oc-encore-que-cond-rec 辨认（recognize）考点以随笔引文语境刻意训练辨认书面偶见的 encore que + 直陈式变体（Grevisse, Le Bon Usage），题干与解析已写清语体及常规虚拟式。"}
 ]
