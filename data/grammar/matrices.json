@@ -889,7 +889,7 @@
               "{k:parce que}、{k:puisque}、{k:comme}（句首）、{k:étant donné que}、{k:vu que}",
               "—（{k:non que} + 虚拟：并非因为）",
               "{p:grâce à}、{p:à cause de}、{p:en raison de}、{p:faute de}、{p:à force de}",
-              "{k:en effet}、{k:car}（句中）"
+              "{k:en effet}；并列连词 {k:car}（结果后或另起一句，不前置）"
             ],
             [
               "结果",
@@ -926,17 +926,17 @@
         {
           "wrong": "Malgré qu'il pleuve, nous sortons.",
           "right": "{k:Bien qu'}il {v:pleuve}, nous sortons.",
-          "why": "malgré 只接名词（malgré la pluie）；接句子用 bien que + 虚拟式。"
+          "why": "口语和部分作品中偶见 malgré que + 虚拟式，但正式书面语与考试推荐改用 bien que / quoique + 虚拟式（后接名词短语时用介词 malgré，如 malgré la pluie）。"
         },
         {
           "wrong": "Car il pleuvait, nous sommes restés.",
           "right": "{k:Comme} il pleuvait, nous sommes restés.",
-          "why": "car 不能放在句首；句首表原因用 comme。"
+          "why": "car 不能引导前置的原因从句（不能写成 Car A, B），它只能放在结果之后或另起一句解释上文；原因前置时改用 comme（或 puisque / étant donné que）。"
         },
         {
           "wrong": "Je travaille pour que je réussisse.",
           "right": "Je travaille {p:pour} {v:réussir}.",
-          "why": "主语相同用 pour + 不定式。"
+          "why": "常规同主语、无对比强调时，目的结构改用 pour / afin de + 不定式，不重复用 que 从句。"
         }
       ]
     },

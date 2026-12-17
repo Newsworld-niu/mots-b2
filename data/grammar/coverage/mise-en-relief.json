@@ -824,15 +824,44 @@
       "rule": "mr-cest-parce-que",
       "claim": "c'est pourquoi 引出结果时直接接主语和动词，后面不能加 que。",
       "cue": "直接接主语和动词，后面不加 que",
-      "examples": ["Le délai était trop court ; {k:c'est pourquoi} j'{v:ai refusé}."],
-      "wrong": ["C'est pourquoi que j'ai refusé."],
-      "drills": [{ "s": "Les tarifs ont doublé ; c'est pourquoi que nous avons changé de fournisseur." }],
-      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est pourquoi 后不加 que", "status": "unchecked" }],
-      "from": ["F-40"],
+      "examples": [
+        "Le délai était trop court ; {k:c'est pourquoi} j'{v:ai refusé}."
+      ],
+      "wrong": [
+        "C'est pourquoi que j'ai refusé."
+      ],
+      "drills": [
+        {
+          "s": "Les tarifs ont doublé ; c'est pourquoi que nous avons changé de fournisseur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "La grammaire pour tous",
+          "topic": "c'est pourquoi 后不加 que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-40"
+      ],
       "cross": {
         "topic": "cest-pourquoi-connector",
-        "owner": { "point": "cause-consequence", "rule": "cc-conseq-basic" },
-        "peers": [{ "point": "mise-en-relief", "rule": "mr-cest-parce-que" }]
+        "owner": {
+          "point": "cause-consequence",
+          "rule": "cc-conseq-basic"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          },
+          {
+            "point": "mise-en-relief",
+            "rule": "mr-cest-parce-que"
+          }
+        ]
       }
     },
     {

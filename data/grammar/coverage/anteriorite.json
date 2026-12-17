@@ -431,14 +431,42 @@
         "Elle lit un roman {k:alors que} son voisin écoute la radio ; il préfère le calme, {k:alors qu'}elle aime la musique."
       ],
       "drills": [
-        { "s": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai." },
-        { "s": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques." },
-        { "s": "Mon frère adore le ski alpin, alors que je préfère les randonnées d'été." }
+        {
+          "s": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai."
+        },
+        {
+          "s": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques."
+        },
+        {
+          "s": "Mon frère adore le ski alpin, alors que je préfère les randonnées d'été."
+        }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tandis que 与 alors que 的同时义与对比义", "status": "unchecked" }
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "tandis que 与 alors que 的同时义与对比义",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-29", "A-14", "O-19"]
+      "from": [
+        "F-29",
+        "A-14",
+        "O-19"
+      ],
+      "cross": {
+        "topic": "tandis-que-contrast-vs-time",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-opposition"
+        },
+        "peers": [
+          {
+            "point": "anteriorite",
+            "rule": "ant-simultaneite"
+          }
+        ]
+      }
     },
     {
       "id": "ant-simultaneite-division",

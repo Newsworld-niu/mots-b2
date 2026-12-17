@@ -1,24 +1,6 @@
 {
   "entries": [
     {
-      "point": "opposition-concession",
-      "text": "Que vous acceptiez ou que vous refusiez, la réunion a lieu demain.",
-      "rule": "A_A_ACCENT2",
-      "match": "a"
-    },
-    {
-      "point": "opposition-concession",
-      "text": "Quoique nous fassions des économies, le budget de l'association reste serré.",
-      "rule": "QUOIQUE_QUOI_QUE",
-      "match": "Quoique"
-    },
-    {
-      "point": "connecteurs",
-      "text": "Quoiqu'il pleuve, nous sortirons.",
-      "rule": "QUOIQUE_QUOI_QUE",
-      "match": "Quoiqu'"
-    },
-    {
       "point": "hypothese-systeme",
       "text": "Préviens-moi au cas où tu serais en retard.",
       "rule": "COND_VS_FUTUR",

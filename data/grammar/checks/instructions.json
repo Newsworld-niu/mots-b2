@@ -684,5 +684,160 @@
     "tense": "pres",
     "compound": true,
     "source": "data/grammar/coverage/passif.json#passif-vs-etre-pc-event-state-err"
+  },
+  "opposition-concession:1qz6pkz": {
+    "cue": "Elle modifie le calendrier…",
+    "starts": "Elle modifie le",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-sans-same-diff-subj"
+  },
+  "opposition-concession:wru41a": {
+    "cue": "以 Il a beau 开头",
+    "starts": "Il a beau",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-avoir-beau-form"
+  },
+  "opposition-concession:mt3fu3": {
+    "cue": "Elle a beau…",
+    "starts": "Elle a beau",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-avoir-beau-form"
+  },
+  "opposition-concession:dbz8ap": {
+    "cue": "Bien qu'…",
+    "starts": "Bien qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-bien-que-subj"
+  },
+  "connecteurs:scgr6k": {
+    "cue": "Non seulement 置句首",
+    "starts": "Non seulement",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-ordering-correlatives"
+  },
+  "connecteurs:1vudx5q": {
+    "cue": "把原因放在句首",
+    "starts": "Comme",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-car-comme-puisque"
+  },
+  "connecteurs:1sexdte": {
+    "cue": "改写开头",
+    "starts": "Quant au",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-quant-a-err"
+  },
+  "opposition-concession:1rua6ef": {
+    "cue": "用 que … ou que … 改写前半句并置于句首（无条件让步）",
+    "starts": "Qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-que-ou-que-must"
+  },
+  "opposition-concession:wasjhp": {
+    "cue": "用 quel que soit 改写前半句并置于句首（注意与 la difficulté 配合）",
+    "starts": "Quelle que soit",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-quel-que-agreement"
+  },
+  "opposition-concession:kb5df4": {
+    "cue": "用 bien que 合并为一句，让步从句置于句首",
+    "starts": "Bien qu'il",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-bien-que-subj"
+  },
+  "connecteurs:1vi1t4a": {
+    "cue": "用 pour que 合并成一句话，目的从句置于句末（主句 La médiathèque élargit… 在前，从句其余词序不变）",
+    "starts": "La médiathèque élargit",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:qqd6e9": {
+    "cue": "用 malgré + 名词短语（le loyer élevé）改写让步部分并置于句首",
+    "starts": "Malgré",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-prep-choice"
+  },
+  "connecteurs:j4bycr": {
+    "cue": "去掉 très，用 si … que 合并成一句话（其余词序不变）",
+    "starts": "Ce médicament est si efficace que les symptômes",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-degree-err"
+  },
+  "connecteurs:nuzb8w": {
+    "cue": "单音节目的介词 + payer（同主语）",
+    "starts": "pour",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:bwwmns": {
+    "cue": "规范书面语两词让步连词（表「尽管」，以 B 开头，后接 soit）",
+    "starts": "Bien",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-clause-mood"
+  },
+  "connecteurs:1qb4ri5": {
+    "cue": "沿用划线部分的第一个词",
+    "starts": "pour",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:ljgp3e": {
+    "cue": "沿用划线部分的第一个词",
+    "starts": "afin de",
+    "source": "data/grammar/coverage/connecteurs.json#conn-but-same-diff-subj"
+  },
+  "connecteurs:124ahkb": {
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-err-car-front"
+  },
+  "connecteurs:25mybp": {
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-err-car-front"
+  },
+  "connecteurs:11gze8n": {
+    "cue": "换成以 p 开头、由两个词组成的原因连词",
+    "starts": "parce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-car-comme-puisque"
+  },
+  "connecteurs:11cr8p3": {
+    "cue": "换成以 à 开头、以 point 结尾、共三个词的短语",
+    "starts": "à",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-degree-err"
+  },
+  "connecteurs:1xwd993": {
+    "cue": "换成以 à 开头的原因短语",
+    "starts": "à",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-noun-polarity"
+  },
+  "connecteurs:234nfz": {
+    "cue": "换成以 g 开头的原因短语",
+    "starts": "grâce",
+    "source": "data/grammar/coverage/connecteurs.json#conn-cause-noun-polarity"
+  },
+  "opposition-concession:183o6h6": {
+    "cue": "比 quand même 更正式的书面表达（三个词）",
+    "starts": "tout",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-register-tout-de-meme"
+  },
+  "opposition-concession:4ccque": {
+    "cue": "兼表让步与责备的短语（两个词）",
+    "starts": "quand",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-quand-meme-uses"
+  },
+  "opposition-concession:i0r48h": {
+    "cue": "表示「任何东西 / 任何事」的四词固定表达",
+    "starts": "quoi",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-qui-ou-que-idioms"
+  },
+  "opposition-concession:15ey0pi": {
+    "cue": "把口语表达 par contre 改成对应的正式书面表达（两个词）",
+    "starts": "L'hôtel est un peu loin du centre ; en",
+    "source": "data/grammar/coverage/opposition-concession.json#oc-register-en-revanche"
+  },
+  "connecteurs:1cfoe1g": {
+    "cue": "c'est …",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/connecteurs.json#conn-conseq-cest-pourquoi"
+  },
+  "connecteurs:1j1htoc": {
+    "cue": "两词短语（en …）",
+    "starts": "en",
+    "source": "data/grammar/coverage/connecteurs.json#conn-concess-adv-register"
+  },
+  "connecteurs:hdt8k0": {
+    "cue": "通用举例的两词短语（「例如」）",
+    "starts": "par",
+    "source": "data/grammar/coverage/connecteurs.json#conn-disc-examples-ainsi"
+  },
+  "connecteurs:jawssu": {
+    "cue": "用分号连接两句，并把 donc 移到助动词 avons 后面",
+    "starts": "Les délais étaient serrés ; nous avons donc",
+    "source": "data/grammar/coverage/connecteurs.json#conn-donc-word-order"
   }
 }

@@ -643,13 +643,45 @@
         "Je resterai ici {k:jusqu'à ce que} j'{v:aie} terminé ce rapport."
       ],
       "drills": [
-        { "s": "Bien que je sois très occupé cette semaine, je passerai te voir." },
-        { "s": "Je resterai au bureau jusqu'à ce que j'aie fini ce rapport." }
+        {
+          "s": "Bien que je sois très occupé cette semaine, je passerai te voir."
+        },
+        {
+          "s": "Je resterai au bureau jusqu'à ce que j'aie fini ce rapport."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien que 与 jusqu'à ce que 的同主语从句", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "bien que 与 jusqu'à ce que 的同主语从句",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-36"]
+      "from": [
+        "F-36"
+      ],
+      "cross": {
+        "topic": "bien-que-same-subject-no-inf",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-same-subject"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-passe",
+            "rule": "sp-same-subject-inf"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-same-subject"
+          }
+        ]
+      }
     },
     {
       "id": "subj-same-subject-il-faut-general",
@@ -1055,18 +1087,43 @@
         "{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}."
       ],
       "drills": [
-        { "s": "Bien qu'il fasse encore frais le matin, les terrasses des cafés sont déjà pleines." },
-        { "s": "Ce roman est très long. Pourtant, il se lit d'une traite." },
-        { "s": "Quoiqu'il soit très jeune, il dirige déjà l'entreprise familiale." }
+        {
+          "s": "Bien qu'il fasse encore frais le matin, les terrasses des cafés sont déjà pleines."
+        },
+        {
+          "s": "Ce roman est très long. Pourtant, il se lit d'une traite."
+        },
+        {
+          "s": "Quoiqu'il soit très jeune, il dirige déjà l'entreprise familiale."
+        }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "让步连词与虚拟式", "status": "unchecked" }
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "让步连词与虚拟式",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-51"],
+      "from": [
+        "F-51"
+      ],
       "cross": {
         "topic": "subjonctif-conjunctions",
-        "owner": { "point": "subjonctif", "rule": "subj-conjs" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
+        "owner": {
+          "point": "subjonctif",
+          "rule": "subj-conjs"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-subj-conjs"
+          }
+        ]
       }
     },
     {
@@ -1119,14 +1176,40 @@
         "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail, {k:à condition que} tu {v:fasses} l'effort d'écouter."
       ],
       "drills": [
-        { "s": "Je veux bien te prêter mon appareil photo à condition que tu en prennes grand soin." },
-        { "s": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial." },
-        { "s": "Elle travaille dans le salon sans que le bruit la dérange." }
+        {
+          "s": "Je veux bien te prêter mon appareil photo à condition que tu en prennes grand soin."
+        },
+        {
+          "s": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial."
+        },
+        {
+          "s": "Elle travaille dans le salon sans que le bruit la dérange."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à condition que 与 sans que 的虚拟式", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "à condition que 与 sans que 的虚拟式",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-54"]
+      "from": [
+        "F-54"
+      ],
+      "cross": {
+        "topic": "sans-que-subjonctif",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-sans-que"
+        },
+        "peers": [
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "subj-conjs-err-bien-que-est",
@@ -1173,15 +1256,49 @@
       "rule": "subj-conjs",
       "claim": "区分连写的 quoique（尽管）与分写的 quoi que（无论什么），读到能认。",
       "cue": "辨认 quoique（尽管）vs quoi que（无论什么）",
-      "examples": ["{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}."],
+      "examples": [
+        "{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}."
+      ],
       "drills": [
-        { "s": "Quoi que tu décides pour la suite, je respecterai ton choix." },
-        { "s": "Quoiqu'elle habite loin, elle vient nous voir chaque semaine." }
+        {
+          "s": "Quoi que tu décides pour la suite, je respecterai ton choix."
+        },
+        {
+          "s": "Quoiqu'elle habite loin, elle vient nous voir chaque semaine."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "quoique 与 quoi que 辨析", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quoique 与 quoi que 辨析",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-57"]
+      "from": [
+        "F-57"
+      ],
+      "cross": {
+        "topic": "quoique-and-indef-concessive",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-quoi-qui-ou-que"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-clause-syntax"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-b2-conjs"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "subj-conjs-malgre-que",
@@ -1190,15 +1307,45 @@
       "rule": "subj-conjs",
       "claim": "malgré que 在规范用法中有争议，正式书面改用 bien que，读到能认。",
       "cue": "malgré que 有争议、书面用 bien que，均读到能认",
-      "examples": ["On continue la réunion {k:malgré qu'}il {v:soit} tard."],
+      "examples": [
+        "On continue la réunion {k:malgré qu'}il {v:soit} tard."
+      ],
       "drills": [
-        { "s": "Dans un essai formel : « Bien que les délais soient courts, le projet reste viable. »" },
-        { "s": "À l'oral, un collègue dit : « On poursuit malgré qu'il soit tard. »" }
+        {
+          "s": "Dans un essai formel : « Bien que les délais soient courts, le projet reste viable. »"
+        },
+        {
+          "s": "À l'oral, un collègue dit : « On poursuit malgré qu'il soit tard. »"
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "malgré que 的规范争议", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "malgré que 的规范争议",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-58"]
+      "from": [
+        "F-58"
+      ],
+      "cross": {
+        "topic": "malgre-que-register",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-malgre-adverbs"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-fixed-register"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "subj-vs-esperer-penser-esperer",
@@ -1626,14 +1773,48 @@
         "{k:Quoi que} tu {v:fasses} et {k:qui que} tu {v:sois}, tu seras bien accueilli ici."
       ],
       "drills": [
-        { "s": "Où que tu ailles dans cette région, tu trouveras des sentiers balisés." },
-        { "s": "Quoi que tu dises, il ne changera pas d'avis." },
-        { "s": "Qui que vous soyez, vous devez présenter une pièce d'identité." }
+        {
+          "s": "Où que tu ailles dans cette région, tu trouveras des sentiers balisés."
+        },
+        {
+          "s": "Quoi que tu dises, il ne changera pas d'avis."
+        },
+        {
+          "s": "Qui que vous soyez, vous devez présenter une pièce d'identité."
+        }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "泛指让步关联词与虚拟式", "status": "unchecked" }
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "泛指让步关联词与虚拟式",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-80"]
+      "from": [
+        "F-80"
+      ],
+      "cross": {
+        "topic": "quoique-and-indef-concessive",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-quoi-qui-ou-que"
+        },
+        "peers": [
+          {
+            "point": "subj-indicatif",
+            "rule": "mood-clause-syntax"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-b2-conjs"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-conjs"
+          }
+        ]
+      }
     },
     {
       "id": "subj-relative-superlative-superlative",
