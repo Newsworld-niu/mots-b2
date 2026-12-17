@@ -944,7 +944,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "an/année、jour/journée 对比", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词短长形体貌差异", "status": "unchecked" }
       ],
-      "from": ["F-37", "A-28", "O-44"]
+      "from": ["F-37", "A-28", "O-44"],
+      "cross": {
+        "topic": "an-annee-duration",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "temps-expr", "rule": "te-pendant-duree" }]
+      }
     },
     {
       "id": "mc-an-jour-err-age-toute",
@@ -993,7 +998,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "数词配 années 与 l'an dernier 变体", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词搭配边界", "status": "unchecked" }
       ],
-      "from": ["F-39", "F-40", "A-29", "A-30", "O-47", "O-48"]
+      "from": ["F-39", "F-40", "A-29", "A-30", "O-47", "O-48"],
+      "cross": {
+        "topic": "an-jour-frequency",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "nombres-temps", "rule": "nt-frequency-tous-par" }]
+      }
     },
     {
       "id": "mc-neuf-nouveau-core",
