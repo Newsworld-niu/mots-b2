@@ -633,10 +633,14 @@ export function mergeFetchedCards(
   return { progress, base, local };
 }
 
+export type CardFetch =
+  | { kind: CardHeavyKind; id: string; verify?: false }
+  | { kind: "c"; id: string; verify: true };
+
 /**
  * Another tab wrote compact progress (its cards' heavy parts in IndexedDB, versions in `index`): put card content back
  * into the merged progress, card by card, comparing the other tab's version with the one this tab knows (`known`).
- * The index of each tab is the truth up to its `rev`, so:
+ * Except for a custom word saved in two stages, the index of each tab is the truth up to its `rev`, so:
  *  - newer there (or unknown here and above this tab's rev): read from IndexedDB (`fetch`); this tab's content stays
  *    meanwhile, and its unsaved changes stay after;
  *  - the version this tab has, or one the other tab cannot have seen yet (above its rev): this tab's content stays
@@ -657,10 +661,10 @@ export function reattachCards(
   known: CardHeavyIndex,
   base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>,
   unseen?: ReadonlySet<string>,
-  legacy?: { fallbackRev: number | null; pending: ReadonlyMap<string, unknown> },
-): { progress: Progress; index: CardHeavyIndex; resave: boolean; fetch: { kind: CardHeavyKind; id: string }[] } {
+  options?: { pending: ReadonlyMap<string, CardFetch>; fallbackRev?: number | null },
+): { progress: Progress; index: CardHeavyIndex; resave: boolean; fetch: CardFetch[] } {
   let resave = false;
-  const fetch: { kind: CardHeavyKind; id: string }[] = [];
+  const fetch: CardFetch[] = [];
   const out: Progress = { ...merged };
   const idx: CardHeavyIndex = { v: 1, rev: Math.max(index.rev, known.rev) };
   const cardsOf = (p: Progress, kind: CardHeavyKind): Record<string, WordEdit | CustomWord> | undefined => (kind === "e" ? p.edits : p.custom);
@@ -689,11 +693,11 @@ export function reattachCards(
       }
       const t = theirs[id];
       const o = ours[id];
-      if (legacy) {
+      if (options?.fallbackRev !== undefined) {
         const baseHeavy = extractCardHeavy(kind, b);
         const incoming = extractCardHeavy(kind, light);
-        const revision = legacy.fallbackRev;
-        const protectedCard = legacy.pending.has(`${kind}:${id}`) || (kind === "c" && unseen?.has(id)) || (revision !== null && o !== undefined && o > revision);
+        const revision = options.fallbackRev;
+        const protectedCard = options.pending.has(`${kind}:${id}`) || (kind === "c" && unseen?.has(id)) || (revision !== null && o !== undefined && o > revision);
         const remote = revision === null ? { ...incoming, ...baseHeavy } : incoming;
         const fields = protectedCard ? localHeavy : rebaseCardHeavy(kind, localHeavy, baseHeavy, remote).fields;
         const value = { ...(light && stripCardHeavy(kind, light)), ...fields };
@@ -707,6 +711,13 @@ export function reattachCards(
         if (localHeavy) next[id] = { ...(light ?? {}), ...localHeavy } as WordEdit;
         else if (light === undefined) delete next[id];
       };
+      // Until verified, another light copy cannot turn the held fields into
+      // either a deletion or a fresh local edit. A newer announcement supersedes the read.
+      if (kind === "c" && options?.pending.get(`c:${id}`)?.verify && (t === undefined || t <= known.rev)) {
+        withLocal();
+        if (!unseen?.has(id)) fetch.push({ kind, id, verify: true });
+        continue;
+      }
       if (kind === "c" && unseen?.has(id)) {
         // an own word the other tab has not seen yet: this tab's content stays; when in sync, its in-sync copy loses the
         // content so the next write puts it all again (a version the other tabs' indexes cannot miss), its version
@@ -719,10 +730,18 @@ export function reattachCards(
         }
         continue;
       }
-      // A light-only save can precede the index announcement. Even if an unrelated write advanced
-      // known.rev in between, read the announced record unless this tab has its own content or edits.
-      const brought = kind === "c" && light !== undefined && t !== undefined &&
-        (!local || (o === undefined && !localHeavy && !dirty));
+      // An unrelated write can advance either revision between the word and
+      // its index announcement. A missing entry can also mean a real clear.
+      // Hold the fields and base, but publish no version until IndexedDB confirms it.
+      if (kind === "c" && !dirty && (
+        (o === undefined && t !== undefined && t <= known.rev && !localHeavy) ||
+        (t === undefined && o !== undefined && o <= index.rev)
+      )) {
+        withLocal();
+        fetch.push({ kind, id, verify: true });
+        continue;
+      }
+      const brought = kind === "c" && !local && t !== undefined;
       if (t !== undefined && (brought || (o === undefined ? t > known.rev : t > o))) {
         // newer in the other tab (or an own word it brought, whose content this tab never had): read it from IndexedDB
         nextIdx[id] = brought ? Math.max(t, o ?? 0) : t;

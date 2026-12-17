@@ -182,10 +182,11 @@ interface HeavyCtx {
   /** The progress last handed to a save: what a write still queued when the word list is left writes. */
   latest: Progress;
   /**
-   * Cards another tab wrote (newer than this tab holds) not read in yet (keys `kind:id`; an entry is replaced when a
-   * newer version is announced meanwhile). Until read, this tab takes nothing of them off and does not export.
+   * Cards announced by another tab or awaiting verification of an ambiguous custom index.
+   * Keys are `kind:id`; a new announcement replaces the token to invalidate an in-flight read.
+   * Until read, this tab takes nothing of them off and does not export.
    */
-  pendingFetch: Map<string, { kind: CardHeavyKind; id: string }>;
+  pendingFetch: Map<string, import("./card-heavy-io").CardFetch>;
   /**
    * In "legacy" mode after a failed write of a word list already migrated: the version of fb2-card-heavy the whole
    * progress in localStorage supersedes (kept there as `cardHeavyFallbackRev`, so a reload before the next write
@@ -1447,13 +1448,15 @@ function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyInd
   if (!ioLoaded) return { progress: merged, resave: false };
   const c = hc;
   if (index.rev >= c.index.rev) c.unseenCustom = unseen;
-  const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
+  const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen, { pending: c.pendingFetch });
   c.index = out.index;
   c.seen = null;
-  for (const [k, v] of c.pendingFetch) if (out.index[v.kind]?.[v.id] === undefined) c.pendingFetch.delete(k);
+  for (const [k, v] of c.pendingFetch) {
+    if (v.verify ? !out.progress.custom?.[v.id] : out.index[v.kind]?.[v.id] === undefined) c.pendingFetch.delete(k);
+  }
   if (out.fetch.length) {
     // each entry a new object: a read already under way leaves a card announced again meanwhile still to read
-    for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, { kind: f.kind, id: f.id });
+    for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, f);
     queueFetch(c);
   }
   return { progress: out.progress, resave: out.resave };
@@ -1483,8 +1486,10 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
   const backend = await cardHeavyBackend();
   const keys = list.map(({ kind, id }) => cardHeavyKey(ds, kind, id));
   let res = await backend.readKeys(ds, keys);
-  // a card missing may have been deleted again since, or not be visible yet: once more shortly
-  if (res.ok && res.records.length < list.length) {
+  // Only a missing announced version warrants a second read. For verification,
+  // a successful lookup with no record is itself the answer.
+  const returned = res.ok && res.records.length < list.length ? new Set(res.records.map(r => r.key)) : undefined;
+  if (returned && list.some((item, i) => !item.verify && !returned.has(keys[i]))) {
     await new Promise((r) => setTimeout(r, 120));
     res = await backend.readKeys(ds, keys);
   }
@@ -1494,14 +1499,19 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
     return false;
   }
   const found = new Map(res.records.map(r => [`${r.kind}:${r.id}`, r]));
+  let reindexed = false;
   const active = entries.filter(([key, token]) => {
     if (c.pendingFetch.get(key) !== token) return false;
     const listed = c.index[token.kind]?.[token.id];
     const record = found.get(key);
     if (record && listed !== undefined && record.hv < listed) { scheduleHeavyRetry(); return false; }
     c.pendingFetch.delete(key);
-    if (listed === undefined) return false;
-    if (record && record.hv > listed) c.index = { ...c.index, [token.kind]: { ...c.index[token.kind], [token.id]: record.hv } };
+    if (listed === undefined && !token.verify) return false;
+    if (token.kind === "c" && !state.progress.custom?.[token.id]) return false;
+    if (record && (listed === undefined || record.hv > listed)) {
+      c.index = { ...c.index, [token.kind]: { ...c.index[token.kind], [token.id]: record.hv } };
+      if (listed === undefined) reindexed = true;
+    }
     return true;
   }).map(([, token]) => token);
   const bases = new Map(list.map(({ kind, id }) => [`${kind}:${id}`, c.base[kind].get(id)]));
@@ -1515,7 +1525,7 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
     c.seen = null;
     state = { ...state, progress: out.progress };
     emit();
-    if (out.local && loadedId === ds) scheduleSave("progress");
+    if ((out.local || reindexed) && loadedId === ds) scheduleSave("progress");
   }
   return c.pendingFetch.size === 0;
 }
