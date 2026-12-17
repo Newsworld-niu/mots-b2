@@ -172,5 +172,15 @@
     "cue": "用 tout 构成",
     "starts": "tout",
     "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
+  },
+  "prepositions:darbia": {
+    "cue": "以 Nous avons écrit 开头",
+    "starts": "Nous avons écrit",
+    "source": "data/grammar/coverage/prepositions.json#prep-repeat-coord-preferred"
+  },
+  "prepositions:lle88z": {
+    "cue": "以 Ce reportage traite 开头",
+    "starts": "Ce reportage traite",
+    "source": "data/grammar/coverage/prepositions.json#prep-repeat-coord-preferred"
   }
 }

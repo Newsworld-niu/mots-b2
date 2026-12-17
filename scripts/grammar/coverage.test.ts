@@ -6233,16 +6233,16 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
 
   // 1. Provenance (T1-new closed roster), item/candidate/decision/kind/strength/rule/pitfall/drill coverage.
   const expectedCounts = {
-    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 160, detail: 5, newDrills: 71 },
-    "verbes-prep": { items: 33, must: 27, preferred: 3, recognize: 3, rules: 14, pitfalls: 13, drills: 162, detail: 8, newDrills: 75 },
+    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 171, detail: 5, newDrills: 86 },
+    "verbes-prep": { items: 33, must: 27, preferred: 3, recognize: 3, rules: 14, pitfalls: 13, drills: 183, detail: 8, newDrills: 99 },
   } as const;
   const newDrillsRaw = JSON.parse(
     readFileSync("data/grammar/new-drills/coverage-preposition-8a.json", "utf8"),
   ) as { drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[] }[]> };
   assert.equal(
     (newDrillsRaw.drills.prepositions?.length ?? 0) + (newDrillsRaw.drills["verbes-prep"]?.length ?? 0),
-    146,
-    "batch 8a total new drills must stay within 100-150 (146)",
+    185,
+    "batch 8a total new drills must match budgeted 185 (<= 200 ceiling)",
   );
 
   const allCrossEndpoints = new Set<string>();
@@ -6314,7 +6314,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     for (const by of ["astra", "neon", "opus"]) {
       assert.ok(contract.candidates.some((c) => c.by === by), `${id} missing candidate by ${by}`);
     }
-    assert.ok(contract.decisions.length >= 4, `${id} needs >= 4 decisions`);
+    assert.ok(contract.decisions.length >= 5, `${id} needs >= 5 decisions`);
 
     for (const item of contract.items) {
       if (!item.cross) continue;
@@ -6374,7 +6374,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
       ["Je lui pense souvent.", "Je pense souvent {p:à} {c:lui}.", "vp-meaning-shift-prep"],
       ["J'ai vraiment du mal de suivre cette conférence.", "J'ai vraiment du mal {p:à} suivre cette conférence.", "vp-adj-noun-phrases"],
       ["Ce texte est facile de comprendre.", "Ce texte est facile {p:à} comprendre.", "vp-adj-noun-phrases"],
-      ["Son chef lui a demandé à rédiger le bilan.", "Son chef lui a demandé {p:de} rédiger le bilan.", "vp-demander-obliger-switch"],
+      ["Son chef lui a demandé à rédiger le bilan qu'elle doit rendre lundi.", "Son chef lui a demandé {p:de} rédiger le bilan qu'elle doit rendre lundi.", "vp-demander-obliger-switch"],
       ["Je tiens à que vous soyez informé à temps.", "Je tiens {k:à ce que} vous {v:soyez} informé à temps.", "vp-prep-ce-que-clause"],
     ],
   };
@@ -6387,16 +6387,48 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   }
 
   // 4. Semantic & legal-variant guards: false-error drills replaced; legal variants never penalized.
-  for (const retiredId of ["prepositions:1pgaq17", "prepositions:1sfthem", "prepositions:almly6", "prepositions:y2cc91", "prepositions:15paroj", "prepositions:5f7o5z", "prepositions:vgqiaq"]) {
+  for (const retiredId of [
+    "prepositions:1pgaq17",
+    "prepositions:1sfthem",
+    "prepositions:almly6",
+    "prepositions:y2cc91",
+    "prepositions:15paroj",
+    "prepositions:5f7o5z",
+    "prepositions:vgqiaq",
+    "prepositions:12i712o",
+    "prepositions:1p0f8ox",
+    "prepositions:8drlzw",
+    "prepositions:1j8dn41",
+  ]) {
     assert.equal(prepPt.drills.some((d) => d.id === retiredId), false, `${retiredId} must not remain`);
   }
-  assert.equal(vpPt.drills.some((d) => d.id === "verbes-prep:1m0fbn9"), false, "1m0fbn9 must not remain");
+  for (const retiredId of ["verbes-prep:1m0fbn9", "verbes-prep:e3of76", "verbes-prep:4mzji5", "verbes-prep:1kg5z9l"]) {
+    assert.equal(vpPt.drills.some((d) => d.id === retiredId), false, `${retiredId} must not remain`);
+  }
   const cxebzn = prepPt.drills.find((d) => d.id === "prepositions:cxebzn");
   assert.ok(cxebzn && cxebzn.k === "f" && cxebzn.r.length === 0, "cxebzn must be fix-correct replacement for 1sfthem");
   assert.equal(cxebzn.s, "Dans son roman, l'autrice parle de son enfance et de ses voyages.");
   assert.equal(cxebzn.z, "女作家在小说里讲述她的童年和她的旅行。");
   const gavxex = prepPt.drills.find((d) => d.id === "prepositions:gavxex");
   assert.ok(gavxex && (gavxex.h ?? "").includes("从某人那里买"), "gavxex must carry visible direction hint");
+  const p1p0m52f = prepPt.drills.find((d) => d.id === "prepositions:1p0m52f");
+  assert.ok(p1p0m52f && p1p0m52f.k === "c" && !/自行车|骑在上面|vélo|moto/.test(p1p0m52f.e?.en ?? ""), "R12: 1p0m52f must not penalize cycling with en");
+  const ptws2pk = prepPt.drills.find((d) => d.id === "prepositions:tws2pk");
+  assert.ok(ptws2pk && ptws2pk.k === "c" && !/自行车|骑在上面|vélo|moto/.test(ptws2pk.e?.en ?? ""), "R12: tws2pk must not penalize cycling with en");
+  const vp1r31kgf = vpPt.drills.find((d) => d.id === "verbes-prep:1r31kgf");
+  assert.ok(vp1r31kgf && vp1r31kgf.k === "c" && !vp1r31kgf.o.includes("pour récupérer"), "R2: venir pour must not be a distractor");
+  const vp1h1xa6 = vpPt.drills.find((d) => d.id === "verbes-prep:1h1xa6");
+  assert.ok(vp1h1xa6 && vp1h1xa6.k === "c" && !vp1h1xa6.o.includes("de recevoir"), "R11: espérer de must not be a distractor");
+  const vp1jibjft = vpPt.drills.find((d) => d.id === "verbes-prep:1jibjft");
+  assert.ok(vp1jibjft && vp1jibjft.k === "c" && !vp1jibjft.o.includes("de tomber") && !vp1jibjft.o.includes("à tomber"), "R11: faillir de/à must not be distractors");
+  const vp1yk7pee = vpPt.drills.find((d) => d.id === "verbes-prep:1yk7pee");
+  assert.ok(vp1yk7pee && (vp1yk7pee.h ?? "").includes("现代标准法语") && vp1yk7pee.y.includes("旧式文学语"), "R11: 1yk7pee must note contemporary standard vs archaic literary");
+  const vp1uldfjd = vpPt.drills.find((d) => d.id === "verbes-prep:1uldfjd");
+  assert.ok(vp1uldfjd && !(vp1uldfjd.h ?? "").includes("s'y"), "R14: 1uldfjd hint must not leak s'y");
+  const vpyli6a8 = vpPt.drills.find((d) => d.id === "verbes-prep:yli6a8");
+  assert.ok(vpyli6a8 && vpyli6a8.z.includes("想到法国"), "R18: yli6a8 translation must say 想到法国");
+  const vpswq20h = vpPt.drills.find((d) => d.id === "verbes-prep:swq20h");
+  assert.ok(vpswq20h && vpswq20h.k === "c" && !vpswq20h.o.includes("de ce que"), "R18: swq20h must not use contradictory de ce que distractor");
 
   for (const d of prepPt.drills) {
     if (d.k === "c") {
@@ -6460,17 +6492,36 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   );
   expectWritten8a(prepPt, "prepositions:nvchdy", ["dans", "à bord de"], ["en", "sur"]);
   expectWritten8a(prepPt, "prepositions:ehkjz0", ["dans", "en"], ["à", "de"]);
-  expectWritten8a(prepPt, "prepositions:10m6fc4", ["le", "au"], ["par le", "du"]);
+  expectWritten8a(prepPt, "prepositions:10m6fc4", ["le", "au", "par"], ["par le", "du"]);
   expectWritten8a(prepPt, "prepositions:1eijo5e", ["le", "au", "par"], ["par le", "du"]);
-  expectWritten8a(vpPt, "verbes-prep:1yamct5", ["quitter", "partir de"], ["partir", "sortir"]);
+  expectWritten8a(prepPt, "prepositions:1tgeh8q", ["pour", "à"], ["en", "de"]);
+  expectWritten8a(prepPt, "prepositions:1o5yhya", ["par", "via"], ["en", "de"]);
+  expectWritten8a(prepPt, "prepositions:18cib1k", ["par", "pour une", "pour chaque", "à chaque"], ["pour", "pour le"]);
+  expectWritten8a(prepPt, "prepositions:9qte9o", ["pour avoir", "d'avoir", "d’avoir"], ["par avoir", "en avoir"]);
+  expectWritten8a(prepPt, "prepositions:1n6z2d9", ["pour", "pour cause de"], ["par", "de"]);
+  expectWritten8a(prepPt, "prepositions:11fxae9", ["et à", "et"], ["et de", "et en"]);
+  expectWritten8a(prepPt, "prepositions:7zfxq2", ["et de", "et"], ["et à", "et en"]);
+  expectWritten8a(
+    prepPt,
+    "prepositions:3osjsh",
+    ["sans", "sans son", "sans aucun", "sans un", "sans porter de", "sans mettre de", "sans prendre de"],
+    ["sans de", "sans du"],
+  );
+  expectWritten8a(vpPt, "verbes-prep:1yamct5", ["quitter", "partir de", "sortir de"], ["partir", "sortir"]);
+  expectWritten8a(vpPt, "verbes-prep:sdstth", ["fient à lui", "fient en lui"], ["lui fient", "le fient"]);
   expectWritten8a(vpPt, "verbes-prep:avpkvq", ["à", "de"], ["pour", "en"]);
   expectWritten8a(vpPt, "verbes-prep:ex157q", ["de tomber", "tomber"], ["à tomber", "pour tomber"]);
-  expectWritten8a(vpPt, "verbes-prep:1kg5z9l", ["ils me manquent", "Lucas et Manon me manquent"], ["je les manque", "je manque d'eux"]);
+  expectWritten8a(
+    vpPt,
+    "verbes-prep:w1mzma",
+    ["ils me manquent", "Lucas et Manon me manquent", "Manon et Lucas me manquent"],
+    ["je les manque", "je manque d'eux"],
+  );
   expectWritten8a(vpPt, "verbes-prep:1efcpin", ["à", "pour"], ["de", "en"]);
   expectWritten8a(vpPt, "verbes-prep:1pyd6xq", ["d'accueillir", "d’accueillir"], ["à accueillir", "de accueillir"]);
   expectWritten8a(vpPt, "verbes-prep:1ajlbhq", ["à", "de"], ["pour", "en"]);
 
-  // 6. Real old skip-record migration for all 8 batch-8a drill-changes entries.
+  // 6. Real old skip-record migration for all 15 batch-8a drill-changes entries.
   const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
     | { from: string; to: string }
     | { from: string; retired: string }
@@ -6479,7 +6530,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     (c): c is { from: string; to: string } =>
       "to" in c && (c.from.startsWith("prepositions:") || c.from.startsWith("verbes-prep:")),
   );
-  assert.equal(migrated8a.length, 8, `expected 8 migrated batch 8a drills, got ${migrated8a.length}`);
+  assert.equal(migrated8a.length, 15, `expected 15 migrated batch 8a drills, got ${migrated8a.length}`);
   for (const { from, to } of migrated8a) {
     const pid = from.split(":")[0];
     const p = pointById(pid);
@@ -6559,4 +6610,53 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     0,
     "expected 0 lt-baseline hits for batch 8a",
   );
+});
+
+// R15/R16: every form an 8a claim names must be shown by that item's own examples and practised by its own drills.
+test("8a coverage claims: each named form is backed by the item's own example and drill", () => {
+  type Row = { form: string; example: string; drill: string; shows: string };
+  type Item = { id: string; claim: string; examples: string[]; drills?: { s: string }[] };
+  const table = JSON.parse(
+    readFileSync("scripts/grammar/fixtures/coverage-8a-claims.json", "utf8"),
+  ) as Record<string, Record<string, Row[]>>;
+  const words = (s: string): string[] => normCoverageText(s).toLowerCase().match(/\p{Script=Latin}+/gu) ?? [];
+  const gaps: string[] = [];
+  for (const id of ["prepositions", "verbes-prep"]) {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, `missing point ${id}`);
+    const items = (
+      JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as { items: Item[] }
+    ).items;
+    assert.deepEqual(Object.keys(table[id]).sort(), items.map((i) => i.id).sort(), `${id}: one entry per item`);
+    for (const item of items) {
+      const rows = table[id][item.id];
+      const listed = new Set(rows.flatMap((r) => words(r.form)));
+      const unlisted = [...new Set(words(item.claim))].filter((w) => !listed.has(w));
+      if (unlisted.length) gaps.push(`${item.id}: claim names ${unlisted.join(", ")} without evidence`);
+      if (!rows.length) gaps.push(`${item.id}: no evidence rows`);
+      for (const row of rows) {
+        if (!item.examples.some((e) => normCoverageText(e).includes(normCoverageText(row.example))))
+          gaps.push(`${item.id} [${row.form}]: no example with "${row.example}"`);
+        const drill = point.drills.find((d) => d.id === row.drill);
+        const cited = drill && (item.drills ?? []).some((d) => d.s === (drill.k === "x" ? drill.q : drill.s));
+        if (!drill || !cited) {
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} is not cited`);
+          continue;
+        }
+        const shown = [
+          drill.s,
+          ...("q" in drill ? [drill.q] : []),
+          ...("o" in drill ? drill.o : []),
+          ...("r" in drill ? drill.r : []),
+          ...("a" in drill ? drill.a : []),
+        ];
+        if (!shown.some((t) => normCoverageText(t).includes(normCoverageText(row.shows))))
+          gaps.push(`${item.id} [${row.form}]: drill ${row.drill} does not show "${row.shows}"`);
+        const head = normCoverageText(row.form).match(/^(\p{Script=Latin}+)\s*[（+]/u)?.[1].toLowerCase();
+        if (head && words(row.shows).includes(head) && !words(row.example).includes(head))
+          gaps.push(`${item.id} [${row.form}]: example "${row.example}" shows another form than "${head}"`);
+      }
+    }
+  }
+  assert.deepEqual(gaps, [], "8a claim forms without example or drill:\n" + gaps.join("\n"));
 });

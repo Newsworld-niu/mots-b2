@@ -1,0 +1,457 @@
+{
+  "prepositions": {
+    "prep-a-purpose-container-machine": [
+      { "form": "une tasse à café", "example": "des tasses à café", "drill": "prepositions:1ppoxaj", "shows": "tasses à café" },
+      { "form": "un verre à eau", "example": "quatre verres à eau", "drill": "prepositions:up8nze", "shows": "verres à eau" },
+      { "form": "une machine à laver", "example": "Notre machine à laver", "drill": "prepositions:az9vme", "shows": "machine à laver" }
+    ],
+    "prep-a-flavor-feature-manner": [
+      { "form": "tarte aux pommes", "example": "une tarte aux pommes", "drill": "prepositions:3hijby", "shows": "tarte aux pommes" },
+      { "form": "glace à la vanille", "example": "une glace à la vanille", "drill": "prepositions:2ut9kd", "shows": "glace à la vanille" },
+      { "form": "aux cheveux roux", "example": "aux cheveux roux", "drill": "prepositions:zpav6y", "shows": "aux cheveux roux" },
+      { "form": "jus de pomme", "example": "un jus de pomme", "drill": "prepositions:12rfq3v", "shows": "jus de pomme" },
+      { "form": "à la main", "example": "lavé à la main", "drill": "prepositions:1oy251y", "shows": "à la main" },
+      { "form": "à voix basse", "example": "parle à voix basse", "drill": "prepositions:197a5my", "shows": "à voix basse" },
+      { "form": "à voix haute", "example": "lit le texte à voix haute", "drill": "prepositions:2kpxru", "shows": "à voix haute" }
+    ],
+    "prep-de-content-quantity-category": [
+      { "form": "tasse de thé", "example": "une tasse de thé", "drill": "prepositions:165vilm", "shows": "tasse de thé" },
+      { "form": "verre d'eau", "example": "un grand verre d'eau", "drill": "prepositions:14fjc1i", "shows": "verre d'eau" },
+      { "form": "bol de lait", "example": "un bol de lait chaud", "drill": "prepositions:6z1w0v", "shows": "bol de lait" },
+      { "form": "grammes de farine", "example": "deux cents grammes de farine", "drill": "prepositions:l889z4", "shows": "grammes de farine" },
+      { "form": "litre d'huile", "example": "un litre d'huile", "drill": "prepositions:21ai0u", "shows": "demi-litre d'huile" },
+      { "form": "billet de train", "example": "un billet de train", "drill": "prepositions:l6ighm", "shows": "billet de train" },
+      { "form": "table de nuit", "example": "ma table de nuit", "drill": "prepositions:f9d87z", "shows": "table de nuit" },
+      { "form": "cours de français", "example": "un cours de français", "drill": "prepositions:1c96a2a", "shows": "cours de français" }
+    ],
+    "prep-de-content-determined-exception": [
+      { "form": "de + 定冠词缩合（un verre du vin）", "example": "un verre du vin", "drill": "prepositions:dtsx4l", "shows": "un verre du vin" }
+    ],
+    "prep-de-content-vs-use-error": [
+      { "form": "boire / préparer 指向饮品内容，不用 *une tasse à café / *une tasse à chocolat chaud", "example": "j'ai bu une tasse de café et j'ai préparé une tasse de chocolat chaud", "drill": "prepositions:13bq40", "shows": "préparé une tasse à chocolat chaud" }
+    ],
+    "prep-transport-core-and-errors": [
+      { "form": "à pied（不说 *en pied）", "example": "Je rentre à pied", "drill": "prepositions:2g37cl", "shows": "en pied" },
+      { "form": "en bus（不说 *à bus）", "example": "le trajet en bus", "drill": "prepositions:d4c91x", "shows": "à bus" },
+      { "form": "en métro", "example": "traverse Paris en métro", "drill": "prepositions:2f7q8t", "shows": "en métro" },
+      { "form": "en train", "example": "aller à l'aéroport en train", "drill": "prepositions:1kniu7q", "shows": "en train" },
+      { "form": "en voiture", "example": "traverse la France en voiture", "drill": "prepositions:r2193", "shows": "en voiture" },
+      { "form": "en avion", "example": "il voyage en avion", "drill": "prepositions:r63eec", "shows": "en avion" }
+    ],
+    "prep-transport-cycling-register": [
+      { "form": "à vélo", "example": "ou bien à vélo", "drill": "prepositions:7oukvb", "shows": "à vélo" },
+      { "form": "à moto", "example": "il circule à moto", "drill": "prepositions:1ypvm9k", "shows": "à moto" },
+      { "form": "à cheval", "example": "se promener à cheval", "drill": "prepositions:tws2pk", "shows": "à cheval" },
+      { "form": "en vélo（口语合法变体）", "example": "vont au travail en vélo", "drill": "prepositions:h4y447", "shows": "en vélo" },
+      { "form": "en moto（口语合法变体）", "example": "en vélo ou en moto", "drill": "prepositions:lbgbko", "shows": "en moto" }
+    ],
+    "prep-transport-determined-dans-sur": [
+      { "form": "monter dans le train", "example": "montent dans le train", "drill": "prepositions:kqmw5g", "shows": "montent dans le train" },
+      { "form": "monter sur son vélo", "example": "monte sur son vélo neuf", "drill": "prepositions:1xc0iuo", "shows": "monte sur son vieux vélo" }
+    ],
+    "prep-en-material-state-clothing-transform": [
+      { "form": "en bois", "example": "Cette table en bois", "drill": "prepositions:qtsbcp", "shows": "table en bois" },
+      { "form": "en panne", "example": "ma voiture est en panne", "drill": "prepositions:1xg86q8", "shows": "en panne" },
+      { "form": "en forme", "example": "Marc est en forme", "drill": "prepositions:g9jer3", "shows": "en forme" },
+      { "form": "en retard", "example": "arrive rarement en retard", "drill": "prepositions:b9ql6u", "shows": "en retard" },
+      { "form": "en vacances", "example": "sont encore en vacances", "drill": "prepositions:vap4bz", "shows": "en vacances" },
+      { "form": "se mettre en colère", "example": "le client s'est mis en colère", "drill": "prepositions:177nt3d", "shows": "s'est mis à colère" },
+      { "form": "en noir", "example": "L'invitée en noir", "drill": "prepositions:13ujvbg", "shows": "en noir" },
+      { "form": "en jean", "example": "sort en jean", "drill": "prepositions:1ov844m", "shows": "dans jean" },
+      { "form": "couper en deux", "example": "Coupe cette pomme en deux", "drill": "prepositions:1ete82u", "shows": "coupe-la en deux" },
+      { "form": "transformer en", "example": "a transformé cette ancienne gare en médiathèque", "drill": "prepositions:dm2298", "shows": "transformé cette ancienne gare en médiathèque" },
+      { "form": "en français", "example": "a été traduit en français", "drill": "prepositions:16tqslm", "shows": "en français" }
+    ],
+    "prep-en-capacity-progression": [
+      { "form": "parler en ami", "example": "Je te parle en ami", "drill": "prepositions:5mbmkn", "shows": "je te parle en ami" },
+      { "form": "de jour en jour", "example": "change de jour en jour", "drill": "prepositions:108fqa1", "shows": "de jour en jour" }
+    ],
+    "prep-en-vs-dans-generic-vs-determined": [
+      { "form": "en ville", "example": "nous allons en ville", "drill": "prepositions:l63f37", "shows": "en ville" },
+      { "form": "en banlieue", "example": "Ils vivent en banlieue", "drill": "prepositions:1rvv3ef", "shows": "en banlieue" },
+      { "form": "en province", "example": "dix ans en province", "drill": "prepositions:qyv9if", "shows": "en province" },
+      { "form": "dans un fauteuil", "example": "dans un grand fauteuil", "drill": "prepositions:1ea3rws", "shows": "dans un grand fauteuil" },
+      { "form": "dans un journal", "example": "dans un journal local", "drill": "prepositions:1eecyb0", "shows": "dans un journal régional" }
+    ],
+    "prep-en-vs-dans-error-determined": [
+      { "form": "带限定词不用 *en ma voiture / *en cet avion", "example": "Monte dans ma voiture", "drill": "prepositions:nvchdy", "shows": "en cet avion" }
+    ],
+    "prep-en-bare-modifier-idiom": [
+      { "form": "en pleine ville（与 dans 按功能区分）", "example": "en pleine ville", "drill": "prepositions:1xhx07a", "shows": "en pleine ville" }
+    ],
+    "prep-a-from-person-source-error": [
+      { "form": "emprunter qqch à qqn（不说 *emprunter de Julien）", "example": "J'ai emprunté ce livre à Julien", "drill": "prepositions:1mzm37c", "shows": "emprunté ce livre à Julien" },
+      { "form": "acheter qqch à qqn", "example": "elle a acheté sa guitare d'occasion à mon frère", "drill": "prepositions:gavxex", "shows": "acheté sa guitare d'occasion à mon frère" },
+      { "form": "voler qqch à qqn", "example": "Un voleur a arraché son sac à la passante", "drill": "prepositions:1qhbn0u", "shows": "volé son portefeuille à ce voyageur" },
+      { "form": "arracher qqch à qqn", "example": "a arraché son sac à la passante", "drill": "prepositions:1ndj2gl", "shows": "arraché son téléphone à cette touriste" }
+    ],
+    "prep-a-acheter-disambiguate-shop": [
+      { "form": "acheter qqch à qqn / pour 消歧", "example": "j'ai acheté ce pull pour mon fils", "drill": "prepositions:vlp9jo", "shows": "achète cet album illustré pour elle" },
+      { "form": "à la boulangerie", "example": "à la boulangerie du coin", "drill": "prepositions:1frgz0b", "shows": "à la boulangerie du quartier" }
+    ],
+    "prep-a-adjectives-noun": [
+      { "form": "favorable à", "example": "est favorable à ce projet", "drill": "prepositions:cwiu4a", "shows": "favorable à" },
+      { "form": "opposé à", "example": "reste opposé à cette réforme", "drill": "prepositions:a0nukl", "shows": "opposé à" },
+      { "form": "supérieur à", "example": "est supérieur à nos attentes", "drill": "prepositions:ulpnfy", "shows": "supérieurs de" },
+      { "form": "sensible au（遇 le 缩合）", "example": "très sensible au bruit", "drill": "prepositions:1ft2z1e", "shows": "sensibles au" },
+      { "form": "utile aux（遇 les 缩合）", "example": "très utile aux nouveaux arrivants", "drill": "prepositions:13jtf7w", "shows": "utile aux" },
+      { "form": "prêt à l'emploi", "example": "déjà prêt à l'emploi", "drill": "prepositions:siouyk", "shows": "prêt à l'emploi" },
+      { "form": "prêt pour le départ", "example": "est prête pour le départ", "drill": "prepositions:1drv2ae", "shows": "prête pour le départ" },
+      { "form": "prêt à + 不定式（边界归 verbes-prep）", "example": "sont prêts à lancer", "drill": "prepositions:3e9mmq", "shows": "prêts à signer" }
+    ],
+    "prep-de-cause-diff-manner": [
+      { "form": "mourir de faim", "example": "il meurt de faim", "drill": "prepositions:owrpjr", "shows": "meurs de faim" },
+      { "form": "trembler de peur", "example": "l'enfant tremble de peur", "drill": "prepositions:m04883", "shows": "tremblait de peur" },
+      { "form": "pleurer de joie", "example": "elle a pleuré de joie", "drill": "prepositions:1hii26y", "shows": "pleuré de joie" },
+      { "form": "avancer de", "example": "Ma montre avance de cinq minutes", "drill": "prepositions:2ubh2l", "shows": "avance de cinq minutes" },
+      { "form": "retarder de", "example": "l'horloge retarde de dix minutes", "drill": "prepositions:u8lac7", "shows": "retarde de dix minutes" },
+      { "form": "augmenter de", "example": "les prix ont augmenté de 8 %", "drill": "prepositions:13nqldq", "shows": "augmenté de 8 %" },
+      { "form": "baisser de", "example": "a baissé de 15 %", "drill": "prepositions:1gmgmxe", "shows": "baissé par 15 %" },
+      { "form": "d'un ton sec", "example": "d'un ton sec", "drill": "prepositions:1r66r3h", "shows": "d'un ton sec" },
+      { "form": "d'un air triste", "example": "d'un air triste", "drill": "prepositions:cxuu88", "shows": "d'un air triste" },
+      { "form": "d'une voix calme", "example": "d'une voix calme", "drill": "prepositions:1ueo0au", "shows": "d'une voix calme" }
+    ],
+    "prep-de-adjectives-noun": [
+      { "form": "content de（不用 avec）", "example": "reste contente de la saison", "drill": "prepositions:l6zoxd", "shows": "content avec" },
+      { "form": "fier de（不用 à）", "example": "très fière de son équipe", "drill": "prepositions:1tx338r", "shows": "fière de" },
+      { "form": "sûr de", "example": "pas sûre de sa réponse", "drill": "prepositions:1xibp6s", "shows": "sûre de" },
+      { "form": "responsable de", "example": "responsable de l'organisation", "drill": "prepositions:1k135kp", "shows": "responsable de" },
+      { "form": "différent de", "example": "très différente de la nôtre", "drill": "prepositions:fjr1ym", "shows": "différente de" }
+    ],
+    "prep-par-path-channel-motive-dist": [
+      { "form": "passer par", "example": "sommes passés par Lyon", "drill": "prepositions:tm7142", "shows": "passés par Lyon" },
+      { "form": "regarder par la fenêtre", "example": "par la fenêtre du grenier", "drill": "prepositions:9zi50l", "shows": "regardé par la fenêtre" },
+      { "form": "passer pour", "example": "passe pour le plus calme", "drill": "prepositions:1j267cw", "shows": "passe pour" },
+      { "form": "par courriel", "example": "la facture par courriel", "drill": "prepositions:m3oxut", "shows": "par courriel" },
+      { "form": "par la poste", "example": "par la poste", "drill": "prepositions:1o5yhya", "shows": "en la poste" },
+      { "form": "par avion", "example": "envoyé le colis par avion", "drill": "prepositions:1763vz8", "shows": "colis par avion" },
+      { "form": "par curiosité", "example": "je l'ai lu par curiosité", "drill": "prepositions:1h5jjd", "shows": "par curiosité" },
+      { "form": "par hasard", "example": "ton adresse par hasard", "drill": "prepositions:1fcb9lw", "shows": "par hasard" },
+      { "form": "par erreur", "example": "ouvert ce pli par erreur", "drill": "prepositions:71w7dq", "shows": "par erreur" },
+      { "form": "par semaine", "example": "deux fois par semaine", "drill": "prepositions:1rbjx81", "shows": "par semaine" },
+      { "form": "par personne", "example": "dix euros par personne", "drill": "prepositions:18cib1k", "shows": "pour personne" }
+    ],
+    "prep-par-weather-grip": [
+      { "form": "par ce froid", "example": "Par ce froid", "drill": "prepositions:1br7zmv", "shows": "Par ce froid" },
+      { "form": "prendre qqn par la main", "example": "prend l'enfant par la main", "drill": "prepositions:1820qjn", "shows": "sa fille par la main" }
+    ],
+    "prep-par-commencer-finir-sequence": [
+      { "form": "commencer par（归 verbes-prep）", "example": "a commencé par remercier", "drill": "prepositions:afygzf", "shows": "commencé par remercier" },
+      { "form": "finir par", "example": "a fini par accepter", "drill": "prepositions:16r3de9", "shows": "fini par accepter" }
+    ],
+    "prep-pour-dest-recipient-exchange-duration": [
+      { "form": "pour réviser", "example": "ses fiches pour réviser", "drill": "prepositions:odk6u1", "shows": "pour réviser" },
+      { "form": "le train pour Nice", "example": "Le train pour Nice", "drill": "prepositions:179fk0e", "shows": "le train pour Nice" },
+      { "form": "partir pour Marseille", "example": "est partie pour Bordeaux", "drill": "prepositions:rucsso", "shows": "part pour Marseille" },
+      { "form": "un colis pour", "example": "un colis pour madame Laurent", "drill": "prepositions:4g4ge1", "shows": "un colis à l'accueil pour" },
+      { "form": "pour quinze euros", "example": "pour vingt euros", "drill": "prepositions:1tgeh8q", "shows": "pour quinze euros" },
+      { "form": "partir pour trois jours", "example": "part à Toulouse pour trois jours", "drill": "prepositions:16gjhsr", "shows": "part à Toulouse pour trois jours" }
+    ],
+    "prep-pour-objective-cause-past-inf": [
+      { "form": "fermé pour travaux", "example": "est fermé pour travaux", "drill": "prepositions:blo8d2", "shows": "fermé pour travaux" },
+      { "form": "condamné pour vol", "example": "condamné pour vol", "drill": "prepositions:11ae40o", "shows": "condamné pour vol" },
+      { "form": "connu pour ses vins", "example": "est connue pour ses vins", "drill": "prepositions:lyqq3e", "shows": "pour ses vins" },
+      { "form": "puni pour avoir menti（remercier / punir 亦可配 de）", "example": "a été puni pour avoir menti", "drill": "prepositions:9qte9o", "shows": "d'avoir" }
+    ],
+    "prep-repeat-coord-preferred": [
+      { "form": "et / ou 并列重复 à", "example": "à ses clients et à ses fournisseurs", "drill": "prepositions:11fxae9", "shows": "et à" },
+      { "form": "并列重复 de", "example": "de ce voyage et de cette rencontre", "drill": "prepositions:7zfxq2", "shows": "et de" },
+      { "form": "并列重复 en", "example": "en France et en Allemagne", "drill": "prepositions:1rcpln4", "shows": "et en" }
+    ],
+    "prep-repeat-coord-pronoun-and-switch-error": [
+      { "form": "à lui et à elle（不说 *à lui et elle）", "example": "à lui et à elle", "drill": "prepositions:hqa93b", "shows": "à lui et à elle" },
+      { "form": "不说 *annoncer à ses clients et de ses fournisseurs", "example": "a annoncé la nouvelle à ses clients et à ses fournisseurs", "drill": "prepositions:5j78f8", "shows": "à ses clients et de ses fournisseurs" }
+    ],
+    "prep-repeat-coord-exceptions": [
+      { "form": "à mon amie et collègue", "example": "à mon amie et collègue", "drill": "prepositions:njsinx", "shows": "à mon amie et collègue" },
+      { "form": "en leur âme et conscience", "example": "en son âme et conscience", "drill": "prepositions:99g8pf", "shows": "en leur âme et conscience" },
+      { "form": "de cinq ou six ans", "example": "de cinq ou six ans", "drill": "prepositions:o1wph7", "shows": "de cinq ou six ans" },
+      { "form": "de Roméo et Juliette", "example": "de Roméo et Juliette", "drill": "prepositions:12dhb8z", "shows": "de Roméo et Juliette" }
+    ],
+    "prep-confiance-person-and-faire-error": [
+      { "form": "avoir confiance en（不说 *avoir confiance dans toi / *à toi）", "example": "J'ai entièrement confiance en toi", "drill": "prepositions:1pdlg6a", "shows": "confiance en toi" },
+      { "form": "faire confiance à qqn / qqch", "example": "je fais confiance à ton jugement", "drill": "prepositions:4pl9dh", "shows": "confiance à son avocate" }
+    ],
+    "prep-confiance-definite-noun-en-dans": [
+      { "form": "avoir / garder confiance dans l'avenir / en l'avenir（le / la / les）", "example": "gardent confiance dans l'avenir et en l'efficacité", "drill": "prepositions:ehkjz0", "shows": "dans l'avenir" }
+    ],
+    "prep-croire-a-en-boundary": [
+      { "form": "croire à / croire aux fantômes（归 verbes-prep）", "example": "ne croit pas aux fantômes", "drill": "prepositions:2aw6vu", "shows": "croyait aux fantômes" },
+      { "form": "croire en toi", "example": "et en toi", "drill": "prepositions:1py8d4y", "shows": "croire en toi" },
+      { "form": "croire en ses capacités", "example": "croient vraiment en tes capacités", "drill": "prepositions:1apmh9x", "shows": "en ses capacités" }
+    ],
+    "prep-croire-dans-recognize": [
+      { "form": "croire dans les solutions rapides", "example": "croient moins dans les promesses rapides", "drill": "prepositions:v2xotq", "shows": "croient moins dans les solutions rapides" }
+    ],
+    "prep-unit-price-definite-and-au": [
+      { "form": "le kilo", "example": "trois euros le kilo", "drill": "prepositions:1j4pxok", "shows": "le kilo" },
+      { "form": "la douzaine", "example": "quatre euros la douzaine", "drill": "prepositions:18d2xxy", "shows": "la douzaine" },
+      { "form": "le litre", "example": "deux euros le litre", "drill": "prepositions:10m6fc4", "shows": "le litre" },
+      { "form": "vendre au mètre", "example": "ce tissu au mètre", "drill": "prepositions:1cdd5lv", "shows": "se vend au mètre" },
+      { "form": "par personne", "example": "dix euros par personne", "drill": "prepositions:gun36r", "shows": "par personne" }
+    ],
+    "prep-unit-price-par-le-kilo-error": [
+      { "form": "禁写 *par le kilo，改用 le kilo 或 au kilo", "example": "trois euros le kilo", "drill": "prepositions:1eijo5e", "shows": "par le kilo" }
+    ],
+    "prep-unit-price-commercial-par-kilo": [
+      { "form": "par kilo", "example": "six euros par kilo", "drill": "prepositions:1wuodb5", "shows": "par kilo" }
+    ],
+    "prep-sans-bare-noun-error": [
+      { "form": "sans manteau（不说 *sans de manteau）", "example": "est sorti sans manteau", "drill": "prepositions:3osjsh", "shows": "sans de manteau" },
+      { "form": "sans son passeport", "example": "sans ton passeport", "drill": "prepositions:1h234tw", "shows": "sans son passeport" }
+    ],
+    "prep-sans-infinitive-neg": [
+      { "form": "sans hésiter", "example": "a accepté sans hésiter", "drill": "prepositions:1nvw68y", "shows": "sans hésiter" },
+      { "form": "sans avoir lu", "example": "sans avoir lu les annexes", "drill": "prepositions:m7rtzv", "shows": "sans avoir lu" },
+      { "form": "sans rien dire", "example": "sans rien dire", "drill": "prepositions:18a4lbr", "shows": "sans rien dire" },
+      { "form": "sans prévenir personne", "example": "sans prévenir personne", "drill": "prepositions:rjt3e8", "shows": "sans prévenir personne" }
+    ],
+    "prep-par-rapport-a-compare": [
+      { "form": "par rapport à → par rapport au（互链 comparaison-nuances）", "example": "par rapport au trimestre", "drill": "prepositions:iu7wrt", "shows": "par rapport au" },
+      { "form": "par rapport aux", "example": "par rapport aux prévisions", "drill": "prepositions:1ogx32b", "shows": "par rapport aux" }
+    ],
+    "prep-compound-quant-cause-malgre": [
+      { "form": "quant à / quant aux（遇 les 缩合）", "example": "Quant aux nouveaux horaires", "drill": "prepositions:jx4mo6", "shows": "Quant aux" },
+      { "form": "grâce à", "example": "grâce à son soutien", "drill": "prepositions:ngegyj", "shows": "grâce au" },
+      { "form": "à cause de", "example": "à cause du brouillard", "drill": "prepositions:1up5who", "shows": "à cause du" },
+      { "form": "faute de", "example": "faute de financements", "drill": "prepositions:1y4p28j", "shows": "faute de" },
+      { "form": "malgré", "example": "malgré le vent", "drill": "prepositions:1sc56j8", "shows": "malgré la fatigue" }
+    ],
+    "prep-en-determiner-idioms": [
+      { "form": "en l'absence de", "example": "En l'absence de la directrice", "drill": "prepositions:1v99yw", "shows": "En l'absence" },
+      { "form": "en l'honneur de", "example": "en l'honneur des lauréats", "drill": "prepositions:1ukosaw", "shows": "en l'honneur" },
+      { "form": "en son nom", "example": "en son nom", "drill": "prepositions:1eeok50", "shows": "en son nom" },
+      { "form": "en l'an 2000", "example": "en l'an 2000", "drill": "prepositions:5fj1cv", "shows": "en l'an 2000" }
+    ],
+    "prep-de-material-literary": [
+      { "form": "une statue de marbre（与日常 en 并存）", "example": "une statue de marbre", "drill": "prepositions:1qkppmf", "shows": "statue de marbre" }
+    ]
+  },
+  "verbes-prep": {
+    "vp-a-inf-same-subject": [
+      { "form": "apprendre à", "example": "apprennent à argumenter", "drill": "verbes-prep:15ybnce", "shows": "apprennent à" },
+      { "form": "réussir à", "example": "a réussi à trouver", "drill": "verbes-prep:5h001g", "shows": "réussi à" },
+      { "form": "parvenir à", "example": "est parvenue à réparer", "drill": "verbes-prep:12icyr0", "shows": "parvenue à" },
+      { "form": "arriver à", "example": "n'arrive pas à joindre", "drill": "verbes-prep:5txm7y", "shows": "arrive pas de joindre" },
+      { "form": "chercher à", "example": "cherche à réduire", "drill": "verbes-prep:kf192w", "shows": "cherche à" },
+      { "form": "hésiter à", "example": "hésitait à signer", "drill": "verbes-prep:9ari13", "shows": "hésite à accepter" },
+      { "form": "se mettre à", "example": "s'est mise à imprimer", "drill": "verbes-prep:db8yzm", "shows": "s'est mise à" },
+      { "form": "consister à", "example": "consiste à vérifier", "drill": "verbes-prep:wd011i", "shows": "consiste à" },
+      { "form": "s'attendre à", "example": "ne s'attendait à voir", "drill": "verbes-prep:bxbfqf", "shows": "s'attendaient pas à accueillir" }
+    ],
+    "vp-a-inf-human-cod-control": [
+      { "form": "aider qqn à", "example": "l'aide à préparer", "drill": "verbes-prep:11sy2v1", "shows": "l'a aidée de monter" },
+      { "form": "encourager qqn à", "example": "encourage les commerçants à trier", "drill": "verbes-prep:pbyy24", "shows": "encouragée à" },
+      { "form": "autoriser qqn à", "example": "l'autorise à consulter", "drill": "verbes-prep:1nuq4gx", "shows": "autorisé les chercheurs à" }
+    ],
+    "vp-de-inf-same-subject": [
+      { "form": "éviter de / d'", "example": "évite de regarder", "drill": "verbes-prep:675oi2", "shows": "évitez de" },
+      { "form": "oublier de", "example": "N'oublie pas de fermer", "drill": "verbes-prep:evc93f", "shows": "oublie pas de" },
+      { "form": "refuser de", "example": "refuse de partir", "drill": "verbes-prep:npssoz", "shows": "refusé à signer" },
+      { "form": "risquer de", "example": "risque de manquer", "drill": "verbes-prep:4t24mx", "shows": "risque de" },
+      { "form": "rêver de", "example": "rêve de voyager", "drill": "verbes-prep:1rz6ea5", "shows": "rêve de" }
+    ],
+    "vp-de-inf-coi-object-control": [
+      { "form": "permettre à qqn de（遇 le / les 缩合 au / aux）", "example": "permettent aux élèves d'étudier", "drill": "verbes-prep:sk1ms8", "shows": "lui a permis de" },
+      { "form": "interdire à qqn de", "example": "interdit aux voitures de circuler", "drill": "verbes-prep:9x92s0", "shows": "interdit aux voitures de" },
+      { "form": "conseiller à qqn de", "example": "lui conseille de marcher", "drill": "verbes-prep:6u7atd", "shows": "m'a conseillé de" },
+      { "form": "proposer à qqn de", "example": "lui propose de diriger", "drill": "verbes-prep:46e4i5", "shows": "lui a proposé de" },
+      { "form": "promettre à qqn de", "example": "te promets de te rappeler", "drill": "verbes-prep:16cfds0", "shows": "lui ai promis de" }
+    ],
+    "vp-de-inf-cod-person-control": [
+      { "form": "empêcher qqn de（不给人加 à）", "example": "empêché les trains de partir", "drill": "verbes-prep:1nqprjs", "shows": "empêché les cars scolaires de" },
+      { "form": "prier qqn de", "example": "vous prie de vérifier", "drill": "verbes-prep:1fksxeh", "shows": "prie les riverains de" },
+      { "form": "charger qqn de", "example": "a chargé Nadia de prévenir", "drill": "verbes-prep:1pyd6xq", "shows": "d'accueillir" },
+      { "form": "persuader qqn de", "example": "l'a persuadé de maintenir", "drill": "verbes-prep:bbd1ow", "shows": "persuadé ce jeune architecte de" },
+      { "form": "menacer qqn de", "example": "le menaçait de résilier", "drill": "verbes-prep:69e79", "shows": "menace le locataire de" }
+    ],
+    "vp-direct-inf-core-and-error": [
+      { "form": "espérer（不说 *J'espère de te revoir）", "example": "J'espère recevoir", "drill": "verbes-prep:1yk7pee", "shows": "espèrent de réunir" },
+      { "form": "compter", "example": "je compte partir", "drill": "verbes-prep:1kvhz7", "shows": "compte ouvrir" },
+      { "form": "penser", "example": "pensent pouvoir", "drill": "verbes-prep:1f26i2f", "shows": "pensent pouvoir" },
+      { "form": "savoir（不加 à）", "example": "Elle sait parler", "drill": "verbes-prep:16uy62f", "shows": "sait déjà à parler" },
+      { "form": "devoir", "example": "doit déposer", "drill": "verbes-prep:1r6lm3q", "shows": "doivent déposer" },
+      { "form": "préférer", "example": "préfère prendre", "drill": "verbes-prep:tzmo9f", "shows": "préférons prendre" },
+      { "form": "oser", "example": "n'a osé contester", "drill": "verbes-prep:15hl4jx", "shows": "osé contester" },
+      { "form": "sembler", "example": "semble fonctionner", "drill": "verbes-prep:1rjxg46", "shows": "semble porter" },
+      { "form": "faillir（不加 de）", "example": "a failli tomber", "drill": "verbes-prep:1jibjft", "shows": "failli tomber" }
+    ],
+    "vp-direct-inf-venir-preferer-penser": [
+      { "form": "venir + 不定式（目的）", "example": "Elle vient récupérer", "drill": "verbes-prep:1r31kgf", "shows": "elle vient récupérer" },
+      { "form": "venir de（刚刚）", "example": "vient de partir", "drill": "verbes-prep:kanvj9", "shows": "vient tout juste de partir" },
+      { "form": "venir à（万一）", "example": "venait à se lever", "drill": "verbes-prep:1smhz4j", "shows": "venait à interrompre" },
+      { "form": "préférer A plutôt que de B", "example": "préférerions rentrer plutôt que de rester", "drill": "verbes-prep:1t6mdgo", "shows": "plutôt que de payer" },
+      { "form": "penser à + 不定式", "example": "pense à éteindre", "drill": "verbes-prep:19msziw", "shows": "pense à éteindre" }
+    ],
+    "vp-direct-noun-traps-error": [
+      { "form": "attendre（不说 *J'attends pour le bus）", "example": "Nous attendons le bus", "drill": "verbes-prep:11ylx5w", "shows": "attendons le bus" },
+      { "form": "chercher", "example": "Karim cherche un logement", "drill": "verbes-prep:128zxwu", "shows": "cherche un logement" },
+      { "form": "écouter", "example": "J'écoute la radio", "drill": "verbes-prep:2jdxz", "shows": "écoute souvent la radio" },
+      { "form": "regarder", "example": "je regarde rarement les écrans", "drill": "verbes-prep:lzd5nv", "shows": "regardent au tableau" },
+      { "form": "quitter（对比 partir）", "example": "Le train quitte la gare", "drill": "verbes-prep:1yamct5", "shows": "partir de" },
+      { "form": "aider", "example": "l'aider à porter", "drill": "verbes-prep:1kiuhm9", "shows": "l'aident" },
+      { "form": "remercier", "example": "Elle nous a remerciés", "drill": "verbes-prep:1ekndjv", "shows": "remercié les bénévoles" },
+      { "form": "payer（账单或受薪人）", "example": "a payé la facture", "drill": "verbes-prep:9zbp3s", "shows": "payé la facture" },
+      { "form": "payer pour qqn", "example": "je paie pour toi", "drill": "verbes-prep:1gt3c2r", "shows": "paie pour toi" }
+    ],
+    "vp-verb-a-de-noun-errors": [
+      { "form": "participer à", "example": "participent aux négociations", "drill": "verbes-prep:54u9cw", "shows": "participé aux négociations" },
+      { "form": "renoncer à", "example": "à laquelle ils renoncent", "drill": "verbes-prep:mvqd74", "shows": "renoncé au projet" },
+      { "form": "s'opposer à（不说 *s'opposer contre）", "example": "s'opposent à ce projet", "drill": "verbes-prep:1vimtm2", "shows": "s'opposent contre" },
+      { "form": "nuire à", "example": "nuit à la concentration", "drill": "verbes-prep:27zbf4", "shows": "nuit aux archives" },
+      { "form": "survivre à", "example": "ont survécu à l'hiver", "drill": "verbes-prep:l3k8n5", "shows": "survécu à l'hiver" },
+      { "form": "assister à（出席）", "example": "assiste à la conférence", "drill": "verbes-prep:axzxhj", "shows": "assistera à la conférence" },
+      { "form": "assister qqn（协助）", "example": "assiste le chirurgien", "drill": "verbes-prep:hhlk9m", "shows": "assistent le chirurgien" },
+      { "form": "dépendre de", "example": "dépend du temps", "drill": "verbes-prep:grp980", "shows": "dépend du temps" },
+      { "form": "douter de（不说 *douter sur）", "example": "doutent de ce bilan", "drill": "verbes-prep:15510si", "shows": "doutent sur" },
+      { "form": "profiter de", "example": "profitons de la pause", "drill": "verbes-prep:1vw4z7a", "shows": "profité de l'escale" },
+      { "form": "se méfier de", "example": "se méfient des rumeurs", "drill": "verbes-prep:1uosjut", "shows": "se méfier des offres" },
+      { "form": "bénéficier de", "example": "bénéficient d'un tarif", "drill": "verbes-prep:biuop5", "shows": "bénéficient d'un tarif" },
+      { "form": "disposer de", "example": "disposent d'une médiathèque", "drill": "verbes-prep:biuop5", "shows": "disposent d'un accès" },
+      { "form": "se souvenir de", "example": "Je me souviens de ce voyage", "drill": "verbes-prep:1ber3z7", "shows": "me souviens encore de" }
+    ],
+    "vp-valence-relatives-cascade": [
+      { "form": "renoncer à → à laquelle", "example": "à laquelle ils renoncent", "drill": "verbes-prep:1jgg7f2", "shows": "à laquelle" },
+      { "form": "parler de → dont", "example": "dont nous parlons", "drill": "verbes-prep:ai50r2", "shows": "dont la chercheuse parle" },
+      { "form": "attendre → que", "example": "que j'attends", "drill": "verbes-prep:ohiutf", "shows": "que toute l'équipe attend" }
+    ],
+    "vp-verb-gov-country-article": [
+      { "form": "parler de l'Italie", "example": "parle de l'Italie", "drill": "verbes-prep:yli6a8", "shows": "parle longtemps de l'Italie" },
+      { "form": "penser à la France", "example": "pense souvent à la France", "drill": "verbes-prep:yli6a8", "shows": "pense souvent à la France" }
+    ],
+    "vp-coi-lui-leur-error": [
+      { "form": "téléphoner à qqn → lui（不说 *Je le téléphone）", "example": "Je lui téléphone", "drill": "verbes-prep:1xk8lgc", "shows": "je lui téléphone" },
+      { "form": "répondre à qqn → leur", "example": "le jury leur répondra", "drill": "verbes-prep:1pkjtiv", "shows": "leur répondra" },
+      { "form": "ressembler à qqn", "example": "leur ressemble beaucoup", "drill": "verbes-prep:1l21e01", "shows": "lui ressemble" },
+      { "form": "plaire à qqn（不说 *il la plaît）", "example": "leur a beaucoup plu", "drill": "verbes-prep:101y0fc", "shows": "il la plaît" },
+      { "form": "obéir à", "example": "obéir aux règles", "drill": "verbes-prep:1ji7w7o", "shows": "obéir aux règles" },
+      { "form": "sourire à qqn", "example": "La vendeuse lui sourit", "drill": "verbes-prep:q58ng0", "shows": "lui sourit" }
+    ],
+    "vp-coi-penser-tonic-person": [
+      { "form": "penser à → à lui（不前置 lui / leur）", "example": "pensent souvent à lui", "drill": "verbes-prep:3g8m1t", "shows": "pensent souvent à lui" },
+      { "form": "s'intéresser à → à elle", "example": "s'intéresse beaucoup à lui", "drill": "verbes-prep:xdd44", "shows": "s'intéressent à elle" },
+      { "form": "s'habituer à → à lui", "example": "s'habituer à lui", "drill": "verbes-prep:s7njhn", "shows": "habitués à lui" }
+    ],
+    "vp-coi-pronominal-tonic-and-de-en": [
+      { "form": "s'adresser à（不与 lui / leur 同现）", "example": "adressez-vous à elle", "drill": "verbes-prep:1ggv61c", "shows": "vous adresser à elle" },
+      { "form": "se fier à", "example": "nous nous fions entièrement à eux", "drill": "verbes-prep:sdstth", "shows": "fient à lui" },
+      { "form": "se méfier de（de + 人亦可见 en 回指）", "example": "Nous nous méfions de lui, mais Paul en parle", "drill": "verbes-prep:155w95z", "shows": "nous méfions de lui" }
+    ],
+    "vp-rappeler-vs-souvenir-error": [
+      { "form": "se souvenir de → en", "example": "je m'en souviens", "drill": "verbes-prep:mrmakw", "shows": "m'en souviens" },
+      { "form": "se souvenir de → dont", "example": "dont je me souviens", "drill": "verbes-prep:o5xgd9", "shows": "dont je me souviens" },
+      { "form": "se rappeler → que（避免 *dont je me rappelle）", "example": "que mes amis se rappellent", "drill": "verbes-prep:1arkmtv", "shows": "que je me rappelle" },
+      { "form": "se rappeler → le（避免 *s'en rappeler）", "example": "je me le rappelle", "drill": "verbes-prep:13yuugv", "shows": "me le" }
+    ],
+    "vp-rappeler-de-inf-tonic-recognize": [
+      { "form": "Rappelle-toi de fermer（se rappeler de + 不定式）", "example": "Rappelle-toi de fermer", "drill": "verbes-prep:17u7xrd", "shows": "Rappelle-toi de fermer" },
+      { "form": "se rappeler de nous", "example": "se rappelle encore de nous", "drill": "verbes-prep:17u7xrd", "shows": "se rappelle encore de nous" }
+    ],
+    "vp-pronominal-y-en-idioms-core": [
+      { "form": "s'en prendre à", "example": "t'en prends-tu à lui", "drill": "verbes-prep:t5bn2n", "shows": "t'en prends-tu à lui" },
+      { "form": "s'en sortir", "example": "nous en serions jamais sortis", "drill": "verbes-prep:f4rv0o", "shows": "s'en est sortie" },
+      { "form": "s'en rendre compte", "example": "s'en est pas rendu compte", "drill": "verbes-prep:1qgj0e2", "shows": "s'en est rendu compte" },
+      { "form": "s'y connaître en", "example": "s'y connaît en mécanique", "drill": "verbes-prep:1uldfjd", "shows": "s'y connaît vraiment en" },
+      { "form": "s'y prendre", "example": "Comment t'y prends-tu", "drill": "verbes-prep:rbqrr5", "shows": "s'y prendre" }
+    ],
+    "vp-finir-decider-errors": [
+      { "form": "finir de（不说 *finir à）", "example": "auras fini de corriger", "drill": "verbes-prep:1tlk07h", "shows": "fini à rédiger" },
+      { "form": "décider de", "example": "a décidé de reprendre", "drill": "verbes-prep:o78jk2", "shows": "décidé de reporter" },
+      { "form": "se décider à", "example": "s'est enfin décidée à créer", "drill": "verbes-prep:1i76pwl", "shows": "décidés de partir" },
+      { "form": "décider qqn à", "example": "décidé la directrice à lancer", "drill": "verbes-prep:1j4n40r", "shows": "décidé les deux voisins à" }
+    ],
+    "vp-commencer-continuer-dual": [
+      { "form": "commencer à", "example": "commencerons à préparer", "drill": "verbes-prep:t3dk9m", "shows": "commencent à se remplir" },
+      { "form": "commencer de", "example": "commencent de tomber", "drill": "verbes-prep:6dgipg", "shows": "commencent de couvrir" },
+      { "form": "continuer à / de", "example": "continuent à avancer", "drill": "verbes-prep:avpkvq", "shows": "continuent à planter" }
+    ],
+    "vp-commencer-finir-par-owner": [
+      { "form": "commencer par", "example": "a commencé par écouter", "drill": "verbes-prep:ggeief", "shows": "commence par rappeler" },
+      { "form": "finir par", "example": "ont fini par trouver", "drill": "verbes-prep:wqavex", "shows": "fini par trouver" }
+    ],
+    "vp-manquer-inversion-error": [
+      { "form": "manquer à qqn / Tu me manques（不说 *Je manque à toi / *je les manque）", "example": "ses amis lui manquent", "drill": "verbes-prep:30gtl8", "shows": "tu me manques" },
+      { "form": "纠正 *je les manque", "example": "ses amis lui manquent", "drill": "verbes-prep:w1mzma", "shows": "je les manque" }
+    ],
+    "vp-manquer-other-constructions": [
+      { "form": "manquer à son devoir", "example": "manqué à son devoir", "drill": "verbes-prep:1bvb1yd", "shows": "manqué à son devoir" },
+      { "form": "manquer de", "example": "manque de moyens", "drill": "verbes-prep:r77tm9", "shows": "manque de moyens" },
+      { "form": "il manque", "example": "il manque une signature", "drill": "verbes-prep:133p6gs", "shows": "il manque une signature" },
+      { "form": "manquer (de) + 不定式", "example": "a manqué de tomber", "drill": "verbes-prep:ex157q", "shows": "de tomber" },
+      { "form": "ne pas manquer de", "example": "ne manquera pas de susciter", "drill": "verbes-prep:1pa11t6", "shows": "ne manquera pas de" },
+      { "form": "manquer + 直宾", "example": "a manqué notre rendez-vous", "drill": "verbes-prep:1mkonew", "shows": "manqué le train" }
+    ],
+    "vp-meaning-shift-penser-jouer-tenir-servir": [
+      { "form": "penser à（不用 *Je lui pense）vs penser de", "example": "tu penses de ce film", "drill": "verbes-prep:h6did4", "shows": "je lui pense" },
+      { "form": "penser de", "example": "tu penses de ce film", "drill": "verbes-prep:qqrvkz", "shows": "tu penses de" },
+      { "form": "jouer à", "example": "lui joue aux échecs", "drill": "verbes-prep:ihtrks", "shows": "jouent aux échecs" },
+      { "form": "jouer de", "example": "Elle joue du piano", "drill": "verbes-prep:6r2nlt", "shows": "joue du piano" },
+      { "form": "jouer + 直宾", "example": "joue un rôle central", "drill": "verbes-prep:13cb5cf", "shows": "joue un rôle" },
+      { "form": "tenir à", "example": "Je tiens beaucoup à cette montre", "drill": "verbes-prep:1oifnnc", "shows": "tiens beaucoup à" },
+      { "form": "tenir de", "example": "tient son talent de son grand-père", "drill": "verbes-prep:155w2se", "shows": "tient son oreille musicale de" },
+      { "form": "tenir + 直宾", "example": "tient toujours sa promesse", "drill": "verbes-prep:sxvsu5", "shows": "tenu sa promesse" },
+      { "form": "直接及物 servir（服务上菜）", "example": "le serveur les sert", "drill": "verbes-prep:1s3tukk", "shows": "les servir" },
+      { "form": "servir à", "example": "Cette clé sert à ouvrir", "drill": "verbes-prep:1r4h9np", "shows": "sert à ouvrir" },
+      { "form": "servir de", "example": "la grange sert de dépôt", "drill": "verbes-prep:6dql6a", "shows": "sert aujourd'hui de" },
+      { "form": "se servir de", "example": "se servent de ce logiciel", "drill": "verbes-prep:qy25qw", "shows": "se servent de" },
+      { "form": "répondre de", "example": "répondre de ses décisions", "drill": "verbes-prep:1rf4r9t", "shows": "réponds de son sérieux" }
+    ],
+    "vp-meaning-shift-croire-owner": [
+      { "form": "croire + 直宾（Je te crois）", "example": "Je te crois sur parole", "drill": "verbes-prep:xs5jen", "shows": "je te crois" },
+      { "form": "croire à", "example": "ne croit à cette rumeur", "drill": "verbes-prep:m5hjvf", "shows": "croit plus à cette rumeur" },
+      { "form": "croire en", "example": "croient en elle", "drill": "verbes-prep:6widfc", "shows": "croire en elle" }
+    ],
+    "vp-adj-noun-de-inf-boundary": [
+      { "form": "content de", "example": "sont contents de voir", "drill": "verbes-prep:j4s2xc", "shows": "contents de voir" },
+      { "form": "avoir envie de", "example": "nous avons envie de participer", "drill": "verbes-prep:y9m0n3", "shows": "envie de prendre" },
+      { "form": "avoir l'habitude de", "example": "il a l'habitude de relire", "drill": "verbes-prep:qh1a7i", "shows": "l'habitude de vérifier" }
+    ],
+    "vp-adj-noun-a-inf-and-pret-pres": [
+      { "form": "être prêt à", "example": "Nous sommes prêts à partir", "drill": "verbes-prep:fyox33", "shows": "prêt à partir" },
+      { "form": "prêt pour", "example": "prêt pour passer l'examen", "drill": "verbes-prep:sl0ymp", "shows": "prêt pour passer l'examen" },
+      { "form": "près de", "example": "pas près de se conclure", "drill": "verbes-prep:1gh31km", "shows": "près de s'achever" },
+      { "form": "habitué à", "example": "est habitué à marcher", "drill": "verbes-prep:gk0txu", "shows": "habitué à marcher" },
+      { "form": "avoir du mal à", "example": "j'ai du mal à suivre", "drill": "verbes-prep:1vqw9zh", "shows": "du mal à trouver" },
+      { "form": "avoir tendance à", "example": "tendance à négliger", "drill": "verbes-prep:xbvew3", "shows": "tendance à négliger" },
+      { "form": "mettre du temps à", "example": "met beaucoup de temps à traverser", "drill": "verbes-prep:1efcpin", "shows": "met souvent une heure à" }
+    ],
+    "vp-adj-impersonal-de-vs-concrete-a-error": [
+      { "form": "avoir du mal à（不说 *avoir du mal de）", "example": "j'ai du mal à suivre", "drill": "verbes-prep:jarpv6", "shows": "du mal de suivre" },
+      { "form": "Il est difficile de", "example": "Il est difficile de résumer", "drill": "verbes-prep:jj3l5", "shows": "il est difficile de" },
+      { "form": "Ce texte est facile à（不说 *Ce texte est facile de comprendre）", "example": "sont faciles à comprendre", "drill": "verbes-prep:o55q3p", "shows": "facile de comprendre" }
+    ],
+    "vp-demander-same-vs-other-agent-error": [
+      { "form": "demander à（同施事）", "example": "Elle demande à rencontrer", "drill": "verbes-prep:7oei5d", "shows": "demande à parler" },
+      { "form": "demander à qqn de（异施事，不写 *lui a demandé à rédiger）", "example": "son chef lui a demandé de rédiger", "drill": "verbes-prep:18tsz9e", "shows": "lui a demandé à rédiger" }
+    ],
+    "vp-obliger-active-preferred-passive-de": [
+      { "form": "obliger qqn à", "example": "oblige les voyageurs à changer", "drill": "verbes-prep:px9wkd", "shows": "oblige les voyageurs à" },
+      { "form": "contraindre qqn à", "example": "contraint les agriculteurs à réduire", "drill": "verbes-prep:1ajlbhq", "shows": "contraint les agriculteurs à" },
+      { "form": "être obligé(e)(s) de", "example": "sont obligées de travailler", "drill": "verbes-prep:arxli8", "shows": "obligées de" },
+      { "form": "être contraint(e)(s) de", "example": "est contrainte de fermer", "drill": "verbes-prep:1hddon4", "shows": "contrainte de" }
+    ],
+    "vp-a-ce-que-de-ce-que-bare-error": [
+      { "form": "tenir à ce que（禁裸写 *à que / *de que）", "example": "Je tiens à ce que", "drill": "verbes-prep:dhluzk", "shows": "tient à que" },
+      { "form": "s'attendre à ce que", "example": "ne s'attendaient pas à ce qu'", "drill": "verbes-prep:e7o0dv", "shows": "à ce qu'" },
+      { "form": "veiller à ce que", "example": "veille à ce que", "drill": "verbes-prep:1eszm53", "shows": "veille à ce que" },
+      { "form": "consentir à ce que", "example": "ont consenti à ce que", "drill": "verbes-prep:hnkh08", "shows": "consenti à ce que" },
+      { "form": "venir de ce que", "example": "vient de ce que", "drill": "verbes-prep:wxxzv6", "shows": "vient simplement de ce que" },
+      { "form": "se réjouir de ce que", "example": "Je me réjouis de ce que", "drill": "verbes-prep:1qrrjnd", "shows": "se réjouit de ce que" }
+    ],
+    "vp-direct-que-drop-de-and-same-subj-inf": [
+      { "form": "se souvenir que（省 de）", "example": "Je me souviens qu'il", "drill": "verbes-prep:1oz6pem", "shows": "me souviens très bien qu'" },
+      { "form": "se rendre compte que", "example": "nous nous rendons compte que", "drill": "verbes-prep:swq20h", "shows": "rendu compte que" },
+      { "form": "douter que", "example": "je doute qu'il", "drill": "verbes-prep:1r316je", "shows": "doute que" },
+      { "form": "tenir à assister", "example": "je tiens aussi à rester", "drill": "verbes-prep:jp9ftl", "shows": "tiens vraiment à assister" }
+    ],
+    "vp-literary-aimer-souhaiter-desirer": [
+      { "form": "aimer à（J'aimerais à croire）", "example": "J'aimerais à croire", "drill": "verbes-prep:nbakx3", "shows": "J'aimerais à croire" },
+      { "form": "désirer de", "example": "le héros désire de revoir", "drill": "verbes-prep:15wmhqn", "shows": "désire de revoir" }
+    ],
+    "vp-literary-passive-agent-zero-manquer-sattendre": [
+      { "form": "obligé par qqn à", "example": "fut obligé par le juge à se taire", "drill": "verbes-prep:fkf0h7", "shows": "obligé par le magistrat à" },
+      { "form": "manquer tomber", "example": "a manqué tomber", "drill": "verbes-prep:1yer44t", "shows": "manqué tomber" },
+      { "form": "s'attendre que", "example": "On ne s'attend pas qu'", "drill": "verbes-prep:nio8pc", "shows": "s'attend guère qu'" }
+    ]
+  }
+}

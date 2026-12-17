@@ -51,23 +51,23 @@
         "g": "prep-a-use-feature"
       },
       {
-        "s": "Pour remercier son voisin, il lui sert un verre [du] vin que son oncle a apporté de Bourgogne.",
+        "s": "Mon oncle a ouvert sa meilleure bouteille de Bourgogne et il nous a servi un verre [du] vin qu'il gardait depuis dix ans.",
         "x": [
           [
-            "de",
-            "vin 后有关系从句 que son oncle a apporté 特指这一瓶酒，须恢复定冠词并与 de 缩合为 du"
+            "de le",
+            "前文 sa meilleure bouteille 特指这瓶酒，恢复定冠词后 de 与 le 必须缩合为 du，不能写成 de le"
           ],
           [
             "à",
-            "动词 sert 表端出杯中饮品内容，且 vin 被关系从句特指，不能用表空杯用途的 à"
+            "动词 servi 表示倒出杯中饮品内容而非空杯用途，不能用表器皿用途的 à"
           ],
           [
             "au",
-            "表示容器里的特指饮品内容用 de + 定冠词缩合 du，不用表用途配料的 au"
+            "servi 后接容器里的特指饮品内容用 de + 定冠词缩合 du，不用表用途或配料的 au"
           ]
         ],
-        "y": "容器所盛内容带关系从句或限定词特指时，定冠词恢复并与 de 缩合：un verre du vin que…",
-        "z": "为了感谢邻居，他给对方倒了一杯舅舅从勃艮第带来的红酒。",
+        "y": "容器所盛内容明确指特定那份饮品时，恢复定冠词并与 de 缩合：un verre du vin",
+        "z": "我舅舅打开了他最好的勃艮第红酒，给我们每人倒了一杯他珍藏十年的酒。",
         "g": "prep-de-content-cat"
       },
       {
@@ -80,13 +80,23 @@
         "g": "prep-de-content-cat"
       },
       {
-        "k": "f",
-        "s": "Chaque mardi soir, mon frère suit un cours {en} français à l'institut municipal.",
-        "r": [
-          "de"
+        "s": "Pour apprendre la grammaire et la prononciation, mon frère suit un cours [de] français expliqué en anglais à l'institut municipal.",
+        "x": [
+          [
+            "en",
+            "后文 expliqué en anglais 说明授课语言是英语，这里指课程科目「法语课」，类别须用 de 而非表语言载体的 en"
+          ],
+          [
+            "à",
+            "un cours 后表示所学科目类别用无冠词 de（un cours de français），不用表用途的 à"
+          ],
+          [
+            "pour",
+            "un cours 后接无冠词学科名词 français 表课程类别用 de，不搭配 pour"
+          ]
         ],
-        "y": "表示课程所属学科类别用无冠词 de（un cours de français），en français 用于书籍或译入语载体",
-        "z": "每周二晚上，我哥哥在市立学院上法语课。",
+        "y": "表示课程所属学科类别用无冠词 de（un cours de français）；en français 用于书籍或授课语言载体",
+        "z": "为了学习语法和发音，我哥哥在市立学院上用英语讲解的法语课。",
         "g": "prep-de-content-cat"
       },
       {
@@ -158,12 +168,40 @@
         "g": "prep-transport"
       },
       {
+        "k": "f",
+        "s": "Dans un échange familier, son voisin raconte qu'il traverse la ville {en} moto pour éviter les bouchons.",
+        "r": [],
+        "y": "题干明示日常口语语境，en moto 与 en vélo 同属词典收录的合法口语变体（正式书面推荐 à moto），原句正确",
+        "z": "在日常闲聊中，他的邻居说自己骑摩托车穿城以避开堵车。",
+        "g": "prep-transport"
+      },
+      {
+        "s": "Pour relier Paris à Lyon sans conduire, les voyageurs préfèrent souvent partir [en] train.",
+        "x": [
+          [
+            "à",
+            "train 是无冠词的封闭交通工具，乘坐出行须用 en（en train），不能用 à"
+          ],
+          [
+            "dans",
+            "train 前没有冠词或限定词，dans 不能直接接无冠词名词 train"
+          ],
+          [
+            "sur",
+            "train 是坐在车厢内部的封闭交通工具，不能用表表面的 sur"
+          ]
+        ],
+        "y": "坐在里面的无冠词封闭交通工具用 en：en train、en bus、en métro、en voiture、en avion",
+        "z": "不开车往返巴黎与里昂时，旅客们通常更愿意坐火车出发。",
+        "g": "prep-transport"
+      },
+      {
         "k": "t",
-        "s": "Depuis l'ouverture de la piste cyclable, l'enfant apprend à monter [sur] un vélo sans petites roues.",
+        "s": "Avec trois valises et deux enfants, cette famille part plus facilement [en] voiture.",
         "a": [],
-        "h": "表示「骑上」带不定冠词 un 的自行车所用的介词",
-        "y": "带限定词的骑跨交通工具（un vélo）配 monter 用 sur：monter sur un vélo",
-        "z": "自行车道开通后，孩子开始学习骑不带辅助轮的自行车。",
+        "h": "无冠词封闭交通工具 voiture 前表示出行方式所用的介词",
+        "y": "无冠词封闭交通工具泛指出行方式用 en：en voiture（带限定词才改用 dans ma voiture）",
+        "z": "带着三个行李箱和两个孩子，这一家人开车出行更方便。",
         "g": "prep-transport"
       },
       {
@@ -244,23 +282,23 @@
         "g": "prep-en-vs-dans"
       },
       {
-        "s": "Nous avons découvert cette exposition photo [dans] un journal régional de samedi.",
+        "s": "Nous avons lu ce long reportage sur l'architecture [dans] un journal régional de samedi.",
         "x": [
           [
             "en",
-            "journal 前带不定冠词 un 与定语 régional，指具体报刊内部内容，须用 dans"
+            "journal 前带不定冠词 un 与定语 régional，指具体报刊内部文章，须用 dans 而不用 en"
           ],
           [
             "par",
-            "exposition photo 刊登在具体的 un journal 里面，不是通过媒介发送，不用 par"
+            "动词 avons lu ce long reportage 表示阅读报刊内部文章而非借渠道获知，不能用 par"
           ],
           [
             "à",
-            "报刊书籍内容内部用 dans un journal，不能用 à"
+            "un journal régional 为报刊而非听众，阅读报刊内部文章用 dans un journal，不能用 à"
           ]
         ],
-        "y": "书报刊内容内部且带限定词时用 dans：dans un journal",
-        "z": "我们在周六的一份地方报纸上看到了这场摄影展的消息。",
+        "y": "书报刊内容内部且带限定词时用 dans：lire un reportage dans un journal",
+        "z": "我们在周六的一份地方报纸上读了这篇关于建筑的长篇报道。",
         "g": "prep-en-vs-dans"
       },
       {
@@ -272,11 +310,11 @@
         "g": "prep-en-vs-dans"
       },
       {
-        "s": "Le pickpocket a arraché le téléphone [à] cette touriste avant de s'enfuir dans le métro.",
+        "s": "Le pickpocket a arraché son téléphone [à] cette touriste avant de s'enfuir dans le métro.",
         "x": [
           [
             "de",
-            "a arraché 后接 cette touriste 表示「从某人手里抢走」，对象须用 à 而不用 de"
+            "名词前已有主有词 son téléphone，后接被夺取对象 cette touriste 须按 arracher qqch à qqn 用 à，不能用 de"
           ],
           [
             "par",
@@ -287,7 +325,7 @@
             "en 不能引出 arracher 的被夺取对象 cette touriste"
           ]
         ],
-        "y": "表取走、夺走或剥夺（arracher / retirer / voler qqch à qqn）固定用 à",
+        "y": "表取走、夺走或剥夺（arracher / voler / emprunter qqch à qqn）固定用 à",
         "z": "扒手抢走了这名女游客的手机，随后逃进地铁。",
         "g": "prep-a-from-person-adj"
       },
@@ -313,11 +351,11 @@
         "g": "prep-a-from-person-adj"
       },
       {
-        "s": "Chaque matin avant le travail, nous achetons deux croissants [à] la boulangerie du quartier.",
+        "s": "Tu aimes ces croissants ? Chaque matin, nous les achetons [à] la boulangerie du quartier.",
         "x": [
           [
             "de",
-            "表示在店铺购买物品用 à la boulangerie（或 chez le boulanger），不用 de"
+            "宾语已前置为代词 les，动词 achetons 后接购买场所 la boulangerie 须用 à la，不能用 de"
           ],
           [
             "chez",
@@ -328,8 +366,8 @@
             "la boulangerie 带定冠词 la 且为具体店铺，不能用 en"
           ]
         ],
-        "y": "在某店铺购买用 à la / au + 店铺名（à la boulangerie），接人称职业名才用 chez le boulanger",
-        "z": "每天上班前，我们在街区面包店买两个牛角面包。",
+        "y": "在某店铺购买用 à la / au + 店铺名（à la boulangerie），接商家职业名才用 chez le boulanger",
+        "z": "你喜欢这些牛角面包吗？每天早晨我们都在街区面包店买。",
         "g": "prep-a-from-person-adj"
       },
       {
@@ -359,6 +397,34 @@
         "h": "形容词 sensible 后接阳性单数定冠词 le 时的缩合形式",
         "y": "sensible 固定搭配介词 à，遇阳性单数定冠词 le 缩合为 au：sensible au froid",
         "z": "这座温室里的热带植物对冬季严寒非常敏感。",
+        "g": "prep-a-from-person-adj"
+      },
+      {
+        "k": "f",
+        "s": "Après une dernière vérification des bagages, toute l'équipe est prête {pour} le départ.",
+        "r": [],
+        "y": "形容词 prêt 接名词补语既可配 à（prêt à l'emploi / au départ），也常用 pour（prêt pour le départ / pour l'examen），原句正确",
+        "z": "最后核对完行李后，全队已经做好出发准备。",
+        "g": "prep-a-from-person-adj"
+      },
+      {
+        "s": "Après le réglage final, cet appareil est livré prêt [à] l'emploi dans son coffret.",
+        "x": [
+          [
+            "de",
+            "固定搭配 prêt à l'emploi 用介词 à，不用 de"
+          ],
+          [
+            "en",
+            "prêt 后接 l'emploi 不搭配介词 en"
+          ],
+          [
+            "sur",
+            "prêt 后接 l'emploi 不搭配介词 sur"
+          ]
+        ],
+        "y": "prêt 接名词可配 à（固定搭配 prêt à l'emploi）或 pour（prêt pour le départ）",
+        "z": "最终调试完成后，这台设备装在盒中交付，拆箱即可使用。",
         "g": "prep-a-from-person-adj"
       },
       {
@@ -489,12 +555,26 @@
       },
       {
         "k": "f",
-        "s": "Comme la signature originale est exigée, nous envoyons le contrat {en} la poste dès aujourd'hui.",
+        "s": "Comme la signature originale est exigée, nous envoyons le contrat au client {en} la poste dès aujourd'hui.",
         "r": [
-          "par"
+          "par",
+          "via"
         ],
-        "y": "表示寄送渠道固定用 par（par la poste、par courriel），且 en 不接带定冠词的 la poste，应改为 par",
-        "z": "由于需要亲笔原件签名，我们今天就通过邮局寄出合同。",
+        "y": "表示寄送渠道不能用 en 接带定冠词的 la poste，常用 par（par la poste），亦可用 via（via la poste）",
+        "z": "由于需要亲笔原件签名，我们今天就通过邮局把合同寄给客户。",
+        "g": "prep-par-core"
+      },
+      {
+        "k": "f",
+        "s": "Le billet d'entrée du musée coûte douze euros {pour} personne.",
+        "r": [
+          "par",
+          "pour une",
+          "pour chaque",
+          "à chaque"
+        ],
+        "y": "pour 不能直接接无冠词 personne 表每人单价（pour personne 意为「不为任何人」），按人头分配用 par personne，亦可补限定词改作 pour une / pour chaque / à chaque personne",
+        "z": "博物馆门票每人十二欧元。",
         "g": "prep-par-core"
       },
       {
@@ -513,16 +593,18 @@
             "en 不能接完成不定式 avoir franchi 引出被取消资格的原因"
           ]
         ],
-        "y": "因已完成的动作而受罚、被处分用 pour + 不定式过去时：disqualifié pour avoir franchi",
+        "y": "因已完成的动作而受罚、被处分常用 pour + 不定式过去时：disqualifié pour avoir franchi",
         "z": "这名运动员因在鸣哨前越过起跑线而被取消资格。",
         "g": "prep-pour-core"
       },
       {
         "k": "t",
         "s": "Sur ce marché aux livres, j'ai trouvé cette édition reliée [pour] quinze euros.",
-        "a": [],
-        "h": "表示交换或成交价格（花十五欧元买到）所用的介词",
-        "y": "pour + 金额表示交换对价：trouver / acheter qqch pour quinze euros",
+        "a": [
+          "à"
+        ],
+        "h": "表示成交价格（「花十五欧元买到」）所用的单音节介词",
+        "y": "表示交换对价或成交价格时，pour quinze euros 与 à quinze euros 均获词典收录并成立",
         "z": "在这个旧书市集上，我花十五欧元淘到了这本精装版。",
         "g": "prep-pour-core"
       },
@@ -548,12 +630,44 @@
       },
       {
         "k": "f",
-        "s": "Cet élève a été puni {par} avoir menti sur la date du devoir.",
+        "s": "Cet élève a été puni {par avoir} menti sur la date du devoir.",
         "r": [
-          "pour"
+          "pour avoir",
+          "d'avoir"
         ],
-        "y": "表示因已完成的动作受罚须用 pour + 不定式过去时（puni pour avoir menti），不能用 par",
+        "y": "因已完成动作受罚不能用 par，常用 pour + 不定式过去时（puni pour avoir menti），punir / remercier 亦可接 de（puni d'avoir menti）",
         "z": "这名学生因为谎报作业日期而受到惩罚。",
+        "g": "prep-pour-core"
+      },
+      {
+        "k": "f",
+        "s": "L'exposition est temporairement fermée {par} rénovation jusqu'au 20 juin.",
+        "r": [
+          "pour",
+          "pour cause de"
+        ],
+        "y": "场馆因施工、翻修暂时关闭不用 par，接无冠词名词常用 pour（fermée pour rénovation），亦可用 pour cause de rénovation",
+        "z": "展览因翻修暂时关闭至 6 月 20 日。",
+        "g": "prep-pour-core"
+      },
+      {
+        "s": "Avant l'examen oral, les candidats relisent leurs fiches [pour] réviser les points essentiels.",
+        "x": [
+          [
+            "par",
+            "后接动词原形 réviser 表示「为了复习」这一目的，不能用 par"
+          ],
+          [
+            "en",
+            "en 不接动词不定式 réviser 表示目的"
+          ],
+          [
+            "chez",
+            "chez 后接人或处所名词，不能接动词不定式 réviser"
+          ]
+        ],
+        "y": "主从同主语时用 pour + 不定式表示目的（pour réviser；完整目的体系与异主语 pour que 见「目的表达」）",
+        "z": "口试前，考生们重读卡片以复习重点。",
         "g": "prep-pour-core"
       },
       {
@@ -665,17 +779,47 @@
         "g": "prep-repeat-coord"
       },
       {
+        "k": "t",
+        "s": "N'oublie pas d'envoyer le compte rendu à ta collègue [et à] ton directeur.",
+        "a": [
+          "et"
+        ],
+        "h": "用 et 连接并列补语（规范书面语推荐重复介词）",
+        "y": "两个独立补语前在规范书面语中通常推荐重复介词 à（et à ton directeur），日常省略第二处 à 写 et 亦接受",
+        "z": "别忘了把会议纪要发给你的女同事和你的主管。",
+        "g": "prep-repeat-coord"
+      },
+      {
+        "k": "t",
+        "s": "Dans son éditorial, le journaliste a parlé de l'économie [et de] l'environnement.",
+        "a": [
+          "et"
+        ],
+        "h": "用 et 连接并列补语（规范书面语推荐重复介词）",
+        "y": "两个独立补语前在规范书面语中通常推荐重复介词 de（et de l'environnement），省略第二处 de 写 et 亦接受",
+        "z": "记者在社论中谈到了经济和环境问题。",
+        "g": "prep-repeat-coord"
+      },
+      {
         "k": "f",
-        "s": "Dans cette école maternelle, les enfants sont âgés {de cinq ou six ans} et lisent des extraits de Roméo et Juliette au collège.",
+        "s": "Dans cette école maternelle, les enfants de la grande section sont âgés {de cinq ou six ans}.",
         "r": [],
-        "y": "由 ou 连接的约数区间（de cinq ou six ans）与作品专名（de Roméo et Juliette）作为整体均不重复介词 de，原句正确",
-        "z": "在这所幼儿园里，孩子们大约五六岁，到了初中则阅读《罗密欧与朱丽叶》节选。",
+        "y": "由 ou 连接的约数区间（de cinq ou six ans）作整体，不重复介词 de，原句正确",
+        "z": "在这所幼儿园里，大班的孩子们大约五六岁。",
+        "g": "prep-repeat-coord"
+      },
+      {
+        "k": "f",
+        "s": "En classe de troisième, les collégiens lisent des extraits {de Roméo et Juliette} avant la sortie au théâtre.",
+        "r": [],
+        "y": "作品专名 Roméo et Juliette 作一个整体，内部不重复介词 de（不说 *de Roméo et de Juliette），原句正确",
+        "z": "九年级时，初中生们在去剧院观剧前阅读《罗密欧与朱丽叶》节选。",
         "g": "prep-repeat-coord"
       },
       {
         "k": "x",
         "q": "Nous avons écrit à Lucas. Nous avons aussi écrit à Nadia.",
-        "h": "用 et 合并成一句（去掉 aussi，保留原句先后顺序或互换均可）",
+        "h": "以 Nous avons écrit 开头，用 et 合并成一句（动词只写一次、只并列补语，去掉 aussi，并列顺序互换均可）",
         "a": [
           "Nous avons écrit à Lucas et à Nadia.",
           "Nous avons écrit à Nadia et à Lucas.",
@@ -689,7 +833,7 @@
       {
         "k": "x",
         "q": "Ce reportage traite de la forêt. Il traite aussi de la rivière.",
-        "h": "用 et 合并成一句（去掉 aussi，保留原句先后顺序或互换均可）",
+        "h": "以 Ce reportage traite 开头，用 et 合并成一句（动词只写一次、只并列补语，去掉 aussi，并列顺序互换均可）",
         "a": [
           "Ce reportage traite de la forêt et de la rivière.",
           "Ce reportage traite de la rivière et de la forêt.",
@@ -802,10 +946,11 @@
         "k": "t",
         "s": "Dans cette coopérative, le lait cru se vend deux euros [le] litre.",
         "a": [
-          "au"
+          "au",
+          "par"
         ],
-        "h": "表示「每升两欧元」单价所用的定冠词（或缩合形式）",
-        "y": "按容积计单价用定冠词 le litre，与 se vendre 连用亦可说 au litre",
+        "h": "表示「每升两欧元」单价所用的冠词或介词",
+        "y": "按容积计单价常用定冠词 le litre，与 se vendre 连用亦可说 au litre，商业标价中也接受无冠词的 par litre",
         "z": "在这家合作社里，鲜牛奶卖两欧元一升。",
         "g": "prep-unit-price-le"
       },
@@ -854,7 +999,7 @@
           ],
           [
             "pour",
-            "表示每人分摊的固定单价用 par personne，不用 pour"
+            "后接无冠词 personne 表示每人分摊须用 par personne（pour personne 意为「不为任何人」，加不定冠词 pour une personne 才表「供一人」）"
           ]
         ],
         "y": "按人头或周期分配用无冠词 par（par personne、par semaine），区别于按重量长度计价的 le / au",
@@ -873,9 +1018,15 @@
         "k": "f",
         "s": "Pressé par le temps, il est sorti dans le vent {sans de} manteau.",
         "r": [
-          "sans"
+          "sans",
+          "sans son",
+          "sans aucun",
+          "sans un",
+          "sans porter de",
+          "sans mettre de",
+          "sans prendre de"
         ],
-        "y": "sans 后接泛指名词不加不定冠词或 de（sans manteau、sans sucre），应删去多余的 de",
+        "y": "sans 后接泛指名词不加不定冠词或 de（sans manteau），改作特指或强调带限定词（sans son / aucun / un manteau）或补动词（sans porter de manteau）亦均成立",
         "z": "时间紧迫，他在大风里没穿外套就出门了。",
         "g": "prep-sans-compound"
       },
@@ -900,7 +1051,7 @@
         "g": "prep-sans-compound"
       },
       {
-        "s": "Il a signé le contrat [sans] avoir lu les annexes, et il est reparti sans rien dire.",
+        "s": "Par impatience, il a signé le contrat [sans] avoir lu les annexes, ce qui lui a valu une pénalité.",
         "x": [
           [
             "avant",
@@ -908,15 +1059,75 @@
           ],
           [
             "pour",
-            "后文 et il est reparti sans rien dire 与句意表未读附件就签约，pour 表目的与之矛盾"
+            "前文 Par impatience 与后文 une pénalité 说明签约前漏看了附件，与表「因读完附件」的 pour avoir lu 矛盾"
           ],
           [
             "par",
             "par 不能直接接完成不定式 avoir lu"
           ]
         ],
-        "y": "sans 后可直接接简单不定式（sans hésiter）或完成不定式（sans avoir lu），否定词 rien 置不定式前",
-        "z": "他没看附件就签了合同，而且一言不发地离开了。",
+        "y": "sans 后可直接接完成不定式表先前未做（sans avoir lu），不加 de",
+        "z": "由于急躁，他没看附件就签了合同，结果被罚了款。",
+        "g": "prep-sans-compound"
+      },
+      {
+        "s": "Face à cette urgence, les pompiers sont intervenus [sans hésiter].",
+        "x": [
+          [
+            "sans d'hésiter",
+            "紧跟 sont intervenus 修饰伴随方式，sans 后直接接简单不定式，中间不加介词 de / d'"
+          ],
+          [
+            "sans à hésiter",
+            "紧跟 sont intervenus 修饰伴随方式，sans 后直接接不定式，不加介词 à"
+          ],
+          [
+            "sans n'hésiter",
+            "紧跟 sont intervenus 时 sans 本身已含否定意义，接不定式不再加否定副词 n'"
+          ]
+        ],
+        "y": "sans 后直接接简单不定式表示伴随的否定状态（sans hésiter），不加 de 或 ne",
+        "z": "面对这一紧急情况，消防员毫不犹豫地介入了。",
+        "g": "prep-sans-compound"
+      },
+      {
+        "s": "Contrarié par la décision, il a quitté la réunion [sans rien dire].",
+        "x": [
+          [
+            "sans dire rien",
+            "紧跟 a quitté la réunion 表伴随否定，sans 接不定式与 rien 时 rien 须置于不定式之前：sans rien dire"
+          ],
+          [
+            "sans ne rien dire",
+            "紧跟 a quitté la réunion 时 sans 本身已含否定意义，搭配 rien 不再加 ne，应作 sans rien dire"
+          ],
+          [
+            "sans de rien dire",
+            "紧跟 a quitté la réunion 表伴随，sans 直接接否定词与不定式，中间不加 de"
+          ]
+        ],
+        "y": "sans 已含否定意义，接 rien + 不定式时不加 ne，且 rien 放在不定式之前：sans rien dire",
+        "z": "他对这项决定很不满，一言不发地离开了会场。",
+        "g": "prep-sans-compound"
+      },
+      {
+        "s": "Pour garder la surprise, elle a organisé la fête [sans prévenir personne].",
+        "x": [
+          [
+            "sans ne prévenir personne",
+            "紧跟 a organisé la fête 表伴随否定，sans 本身已含否定意义，与 personne 搭配时不再加 ne"
+          ],
+          [
+            "sans personne prévenir",
+            "紧跟 a organisé la fête 时，不同于 rien，否定代词 personne 须置于不定式之后：sans prévenir personne"
+          ],
+          [
+            "sans de prévenir personne",
+            "紧跟 a organisé la fête 表伴随否定，sans 后直接接不定式，不加 de"
+          ]
+        ],
+        "y": "sans + 不定式 + personne 同样不加 ne，且 personne 置于不定式之后：sans prévenir personne",
+        "z": "为了保持惊喜，她没有通知任何人就筹办了派对。",
         "g": "prep-sans-compound"
       },
       {
@@ -926,6 +1137,46 @@
         "h": "par rapport à 遇阳性单数定冠词 le 时的缩合形式",
         "y": "复合介词 par rapport à 遇阳性单数定冠词 le 必须缩合为 au → par rapport au trimestre",
         "z": "第一季度铁路客运量比上一季度增长了 6%。",
+        "g": "prep-sans-compound"
+      },
+      {
+        "s": "Cette année, les inscriptions ont augmenté de 12 % [par rapport aux] chiffres de l'an dernier.",
+        "x": [
+          [
+            "par rapport à les",
+            "后接复数名词 chiffres，par rapport à 遇复数定冠词 les 必须缩合为 par rapport aux，不能分开写 à les"
+          ],
+          [
+            "par rapport des",
+            "固定比较介词是 par rapport à（缩合为 aux），不搭配 de / des"
+          ],
+          [
+            "par rapport au",
+            "后接复数名词 chiffres，定冠词缩合须用复数 aux 而非单数 au"
+          ]
+        ],
+        "y": "复合介词 par rapport à 遇复数定冠词 les 必须缩合为 par rapport aux",
+        "z": "今年报名人数比去年的数字增长了 12%。",
+        "g": "prep-sans-compound"
+      },
+      {
+        "s": "Le refuge de montagne a pu être rénové avant l'hiver [grâce au] soutien des bénévoles.",
+        "x": [
+          [
+            "à cause du",
+            "前文 a pu être rénové 表示顺利完成的积极结果，须用积极原因 grâce au 而非消极原因 à cause du"
+          ],
+          [
+            "faute du",
+            "faute de 表示「因缺乏某物」且多接无冠词名词，与顺利翻修的句意相反"
+          ],
+          [
+            "malgré le",
+            "前文 a pu être rénové 与后文 soutien des bénévoles 为积极因果关系，与表让步的 malgré 矛盾"
+          ]
+        ],
+        "y": "grâce à 引出积极正面原因，遇阳性单数定冠词 le 缩合为 grâce au（消极原因才用 à cause de）",
+        "z": "多亏了志愿者的支持，这座山间木屋得以在入冬前完成翻修。",
         "g": "prep-sans-compound"
       },
       {
@@ -992,7 +1243,7 @@
         "k": "f",
         "s": "Les randonneurs ont atteint le refuge avant la nuit {malgré} la fatigue et le brouillard.",
         "r": [],
-        "y": "malgré 直接接名词短语（la fatigue et le brouillard）表让步，不加 de 或 que，原句正确",
+        "y": "malgré 直接接名词短语（la fatigue et le brouillard）表让步，规范语体一般避免接 que 从句（固定短语 malgré qu'il en ait 例外），原句正确",
         "z": "尽管疲惫且大雾弥漫，徒步者们还是在天黑前抵达了山间木屋。",
         "g": "prep-sans-compound"
       },
@@ -1213,6 +1464,66 @@
         "g": "vp-verb-de-inf"
       },
       {
+        "s": "En cas de retard répété, le propriétaire menace le locataire [de] résilier le bail.",
+        "x": [
+          [
+            "à",
+            "menacer qqn 后接不定式 résilier 固定搭配介词 de（且施事为主句主语 le propriétaire），不能用 à"
+          ],
+          [
+            "pour",
+            "menacer qqn 后引出威胁要采取的动作 résilier 不用 pour"
+          ],
+          [
+            "en",
+            "en 不能连接 menacer qqn 与不定式 résilier"
+          ]
+        ],
+        "y": "menacer qqn de + 不定式（不给人加 à）固定用 de，注意不定式动作的施事是主句主语（le propriétaire）而非直宾人",
+        "z": "若一再拖延，房东威胁租客称将解除租约。",
+        "g": "vp-verb-de-inf"
+      },
+      {
+        "s": "Dans ce courriel professionnel, nous espérons [recevoir] votre confirmation d'ici vendredi soir.",
+        "x": [
+          [
+            "à recevoir",
+            "动词 espérons 在现代标准法语中直接接不定式，不加介词 à"
+          ],
+          [
+            "pour recevoir",
+            "动词 espérons 直接接不定式，不加介词 pour"
+          ],
+          [
+            "en recevoir",
+            "动词 espérons 后接不定式且已有直接宾语 votre confirmation，不能加 en"
+          ]
+        ],
+        "y": "现代标准法语中 espérer 直接接不定式，不加介词（espérer de 仅见于旧式文学语）",
+        "z": "在这封公务邮件中，我们希望在本周五晚前收到您的确认。",
+        "g": "vp-direct-inf"
+      },
+      {
+        "s": "En glissant sur le verglas ce matin, le cycliste a failli [tomber] devant le bus.",
+        "x": [
+          [
+            "pour tomber",
+            "动词 a failli 表示「差点儿做某事」时直接接不定式，不加表目的的 pour"
+          ],
+          [
+            "en tomber",
+            "动词 a failli 不搭配介词 en 引出不定式"
+          ],
+          [
+            "par tomber",
+            "动词 a failli 不搭配介词 par 引出不定式"
+          ]
+        ],
+        "y": "现代标准法语中 faillir 直接接不定式（faillir tomber），旧式文学语亦见 faillir de / à",
+        "z": "今天早晨在薄冰上打滑时，骑车人差点摔倒在公交车前面。",
+        "g": "vp-direct-inf"
+      },
+      {
         "s": "Si une panne imprévue venait [à] interrompre la liaison, le générateur prendrait le relais.",
         "x": [
           [
@@ -1233,24 +1544,44 @@
         "g": "vp-direct-inf"
       },
       {
-        "s": "Ma voisine vient [chercher] les clés que j'ai gardées pendant son voyage.",
+        "s": "Ne le cherche plus à l'accueil : il vient tout juste [de] partir pour la gare.",
         "x": [
           [
-            "à chercher",
-            "vient 后按提示表「前来取走」的移动目的，直接接不定式，不加 à"
+            "à",
+            "前文 Ne le cherche plus 与 tout juste 表明动作刚刚发生，最近过去须用 venir de 而非表偶然的 venir à"
           ],
           [
-            "de chercher",
-            "后文 que j'ai gardées 说明钥匙还在我手里，vient 在此表前来取而非刚找完，不用 de"
+            "pour",
+            "tout juste 强调刚刚动身而非前往目的，且 partir pour la gare 已交代去向，须用最近过去 venir de"
           ],
           [
-            "pour chercher",
-            "运动动词 vient 后直接接不定式表前来取走的目的，不加多余的 pour"
+            "en",
+            "en 不能在 vient 后引出不定式 partir 构成最近过去时"
           ]
         ],
-        "h": "表示「前来取走」这一移动目的",
-        "y": "运动动词 venir 表「前来做某事」时直接接不定式，不加介词",
-        "z": "我邻居过来取她旅行期间托我保管的钥匙。",
+        "y": "venir de + 不定式表示最近过去「刚刚做了某事」，区别于表目的的 venir (pour) + 不定式与表偶然的 venir à",
+        "z": "别再在前台找他了：他刚刚动身去火车站。",
+        "g": "vp-direct-inf"
+      },
+      {
+        "s": "Ma voisine sonne à ma porte : elle vient [récupérer] les clés qu'elle n'a pas encore reprises.",
+        "x": [
+          [
+            "à récupérer",
+            "前文 sonne à ma porte 与提示表「前来取回」的移动目的，不用表示偶然发生的 venir à"
+          ],
+          [
+            "de récupérer",
+            "后文 qu'elle n'a pas encore reprises 说明她尚未取走钥匙，与表示「刚刚取完」的 venir de 矛盾"
+          ],
+          [
+            "par récupérer",
+            "主句运动动词 vient 不搭配介词 par 引出不定式"
+          ]
+        ],
+        "h": "表示「前来取回」这一移动目的",
+        "y": "运动动词 venir 表「前来做某事」时直接接不定式（venir pour + 不定式强调目的时同样成立）",
+        "z": "我邻居在按我家门铃：她过来取她还没拿走的钥匙。",
         "g": "vp-direct-inf"
       },
       {
@@ -1295,9 +1626,10 @@
         "s": "Comme la réunion commence tôt, je dois {partir} la maison avant sept heures.",
         "r": [
           "quitter",
-          "partir de"
+          "partir de",
+          "sortir de"
         ],
-        "y": "partir 不能直接接离去地点直宾 la maison，须改为直接及物动词 quitter（或加介词 partir de）",
+        "y": "partir 不能直接接离去地点直宾 la maison，须改为直接及物动词 quitter，或补介词改作 partir de / sortir de",
         "z": "因为会议开始得早，我必须在七点前离开家。",
         "g": "vp-direct-noun-traps"
       },
@@ -1369,6 +1701,46 @@
         "g": "vp-verb-a-de-noun"
       },
       {
+        "s": "Vendredi matin, toute la promotion assistera [à] la conférence d'ouverture.",
+        "x": [
+          [
+            "de",
+            "宾语 la conférence 为活动场合，表示「出席、参加」须用 assister à，不用 de"
+          ],
+          [
+            "en",
+            "la conférence 带定冠词 la 且为活动名词，assister 表出席固定配 à，不用 en"
+          ],
+          [
+            "pour",
+            "assister 后接活动名词 la conférence 表出席固定配 à，不用 pour"
+          ]
+        ],
+        "y": "assister à qqch 表示「出席、参加活动」（区别于直接及物 assister qqn「协助某人」）",
+        "z": "周五上午，全年级学生将出席开幕讲座。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
+        "s": "Malgré le gel prolongé, ces vieux oliviers ont survécu [à] l'hiver rigoureux.",
+        "x": [
+          [
+            "de",
+            "survivre 表示「在……之后幸存、挺过」固定支配介词 à（survivre à l'hiver），不用 de"
+          ],
+          [
+            "par",
+            "survivre 后引出挺过的严寒 l'hiver rigoureux 固定用 à，不用 par"
+          ],
+          [
+            "en",
+            "l'hiver 带定冠词 l' 且为 survivre 支配的补语，须用 à 而不用 en"
+          ]
+        ],
+        "y": "survivre à qqch / qqn 固定支配介词 à（与 nuire à、échapper à 同类）",
+        "z": "尽管霜冻持续很久，这些老橄榄树还是熬过了严冬。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
         "s": "Cette humidité constante nuit [aux] archives anciennes conservées au sous-sol.",
         "x": [
           [
@@ -1429,13 +1801,113 @@
         "g": "vp-verb-a-de-noun"
       },
       {
+        "s": "Voici le colloque international [dont] la chercheuse parle dans son dernier article.",
+        "x": [
+          [
+            "que",
+            "从句动词 parle 支配介词 de（parler d'un colloque），关系代词须用 dont 而非直宾 que"
+          ],
+          [
+            "auquel",
+            "从句动词 parle 谈论 colloque 支配介词 de（而非 à），不能用 auquel"
+          ],
+          [
+            "où",
+            "先行词 colloque 在此作 parler de 的话题补语而非地点状语，须用 dont"
+          ]
+        ],
+        "y": "动词支配 de 时（parler de），关系代词用 dont（区别于支配 à 的 auquel 与直宾 que）",
+        "z": "这就是那位女研究员在最新文章中谈到的国际研讨会。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
+        "s": "Voici la réponse officielle [que] toute l'équipe attend depuis lundi matin.",
+        "x": [
+          [
+            "dont",
+            "从句动词 attend 是直接及物动词（attendre une réponse），不带介词 de，不能用 dont"
+          ],
+          [
+            "à laquelle",
+            "attendre 直接接宾语，不支配介词 à，不能用 à laquelle"
+          ],
+          [
+            "pour laquelle",
+            "attendre 直接接等待对象 une réponse，不加 pour，不能用 pour laquelle"
+          ]
+        ],
+        "y": "直接及物动词（attendre）不带介词，关系代词直接用 que（区别于 à → auquel、de → dont）",
+        "z": "这就是整个团队从周一上午起一直等待的官方答复。",
+        "g": "vp-verb-a-de-noun"
+      },
+      {
         "k": "t",
         "s": "Dans sa conférence sur le cinéma européen, l'historienne parle longtemps [de] l'Italie et pense souvent à la France.",
         "a": [],
         "h": "parler 后接国名 l'Italie（带定冠词）所用的动词固有介词",
         "y": "parler de 与 penser à 属于动词固有介词搭配而非地点介词，后接国名须保留定冠词（de l'Italie、à la France）",
-        "z": "在关于欧洲电影的讲座中，这位历史学家长时间谈到意大利，也常提到法国。",
+        "z": "在关于欧洲电影的讲座中，这位历史学家长时间谈到意大利，也常想到法国。",
         "g": "vp-verb-a-de-noun"
+      },
+      {
+        "s": "Tu connais cette chercheuse ? Beaucoup d'étudiants [s'intéressent à elle] depuis sa conférence.",
+        "x": [
+          [
+            "se lui intéressent",
+            "前文 chercheuse 为具体的人且主语为 étudiants，s'intéresser à 接人不可前置 lui，且 se 不与 lui 同现，须写 à elle"
+          ],
+          [
+            "lui s'intéressent",
+            "前文 chercheuse 为人，主语 étudiants 后的 s'intéresser à 须留动词后接 à + 重读代词，且 lui 不能置于自反代词之前"
+          ],
+          [
+            "la s'intéressent",
+            "前文 chercheuse 为 s'intéresser à 的间接宾语，主语 étudiants 后不能用直宾代词 la 代替 à elle"
+          ]
+        ],
+        "y": "s'intéresser à 接人不能前置 lui / leur，须在动词后用 à + 重读代词：s'intéressent à elle",
+        "z": "你认识那位女研究员吗？自从她的讲座以来，很多学生都很关注她。",
+        "g": "vp-coi-person-pronoun"
+      },
+      {
+        "s": "Notre nouveau voisin est très discret, mais les enfants [se sont vite habitués à lui].",
+        "x": [
+          [
+            "se lui sont vite habitués",
+            "前文 voisin 为具体的人，主语 les enfants 后 s'habituer à 接人不前置 lui / leur，须留动词后用 à + 重读代词"
+          ],
+          [
+            "lui se sont vite habitués",
+            "前文 voisin 为具体的人，主语 les enfants 后 s'habituer à 不能把 lui 放动词前，须放动词后写 à lui"
+          ],
+          [
+            "l'ont vite habitué",
+            "主语 les enfants 是适应对方的人而非使邻居适应，须用代动词 s'habituer à lui"
+          ]
+        ],
+        "y": "s'habituer à 接人不可前置 lui / leur，须放动词后用 à + 重读代词：s'habituer à lui",
+        "z": "我们的新邻居很低调，但孩子们很快就习惯他了。",
+        "g": "vp-coi-person-pronoun"
+      },
+      {
+        "s": "Même après son départ pour Lyon, ses amis [pensent souvent à lui].",
+        "x": [
+          [
+            "lui pensent souvent",
+            "主语 ses amis 后 penser à qqn 属于重读代词类动词，接人不能前置 lui，须放动词后用 à lui"
+          ],
+          [
+            "le pensent souvent",
+            "主语 ses amis 后 penser à qqn 为间接及物动词，不能用直宾代词 le 代替人"
+          ],
+          [
+            "y pensent souvent",
+            "前文 son départ 回指具体的人而非事物，penser à qqn 接人须用 à lui 而不用 y"
+          ]
+        ],
+        "y": "penser à 接人不前置 lui / leur，须留动词后用 à + 重读代词：pensent souvent à lui",
+        "z": "即使在他动身去里昂之后，他的朋友们依然经常想起他。",
+        "g": "vp-coi-person-pronoun"
       },
       {
         "s": "Pour toute question sur ce remboursement, vous pouvez vous adresser [à elle] dès demain.",
@@ -1461,9 +1933,10 @@
         "k": "f",
         "s": "Ce nouvel entraîneur est exigeant, mais les joueurs se {lui fient} sans réserve.",
         "r": [
-          "fient à lui"
+          "fient à lui",
+          "fient en lui"
         ],
-        "y": "se fier à 属于不可与 lui / leur 同现的代动词，接人须放动词后用 à + 重读代词 → se fient à lui",
+        "y": "se fier 属于不可与 lui / leur 同现的代动词，接人须放动词后接介词 + 重读代词：常规用 se fient à lui（词典亦收偏书面的 se fient en lui）",
         "z": "这位新教练很严格，但队员们毫无保留地信赖他。",
         "g": "vp-coi-person-pronoun"
       },
@@ -1485,11 +1958,11 @@
         "g": "vp-coi-person-pronoun"
       },
       {
-        "s": "C'est une promenade au bord de la mer [que] je me rappelle avec beaucoup d'émotion.",
+        "s": "Dans ses mémoires, l'écrivain écrit : « C'est une promenade au bord de la mer [que] je me rappelle avec une vive émotion. »",
         "x": [
           [
             "dont",
-            "rappelle 是直接及物动词，先行词 promenade 作直接宾语须用 que，不能混用表 de 的 dont"
+            "按提示的规范书面语标准，se rappeler 直接接宾语，避免配表 de 的 dont（口语虽常见 se rappeler de，正式书面用 que；se souvenir de 才用 dont）"
           ],
           [
             "à laquelle",
@@ -1500,18 +1973,60 @@
             "promenade 在此作 se rappeler 的直接宾语而非地点状语，须用 que"
           ]
         ],
-        "y": "se rappeler 规范直接接宾语，关系代词用 que（se souvenir de 才用 dont）",
-        "z": "那是一次我怀着深厚感情铭记在心的海滨漫步。",
+        "h": "按规范书面语选择关系代词",
+        "y": "规范书面语中 se rappeler 直接接宾语、关系代词用 que（口语常见 se rappeler de，但正式书面语避免 *dont je me rappelle；se souvenir de 才用 dont）",
+        "z": "在回忆录中，作家写道：「那是一次我怀着深厚感情铭记在心的海滨漫步。」",
         "g": "vp-pronominal-idioms"
       },
       {
         "k": "f",
-        "s": "Tu te rappelles ce code d'accès ? Oui, je {m'en} rappelle parfaitement.",
+        "s": "Dans un courrier officiel concernant cet entretien, le directeur répond : « Je {m'en} rappelle avec une grande précision. »",
         "r": [
           "me le"
         ],
-        "y": "se rappeler 是直接及物动词，不能搭配代替 de 补语的 en（不说 *s'en rappeler），应改为直宾代词 me le",
-        "z": "你还记得这个门禁密码吗？记得，我记得清清楚楚。",
+        "h": "按规范书面语判断正误",
+        "y": "规范书面语中 se rappeler 直接接宾语，应避免混用代替 de 补语的 en（口语中常见 s'en rappeler，但正式公文应改作直宾 me le）",
+        "z": "在一封涉及这次会谈的正式信函中，主任回复道：「我对这次会谈记得非常清楚。」",
+        "g": "vp-pronominal-idioms"
+      },
+      {
+        "s": "Tu te souviens de notre premier voyage à Marseille ? — Oui, je [m'en] souviens très bien.",
+        "x": [
+          [
+            "me le",
+            "se souvenir 固定搭配介词 de（de notre premier voyage），代物须用 en（m'en），不能用直宾 me le"
+          ],
+          [
+            "m'y",
+            "se souvenir 支配介词 de 而非 à，回指 de notre premier voyage 须用 m'en 而非 m'y"
+          ],
+          [
+            "me la",
+            "se souvenir de 间接及物且 voyage 为阳性，须用代词 m'en 而非直宾 me la"
+          ]
+        ],
+        "y": "se souvenir de qqch 用副代词 en 回指事物：je m'en souviens（区别于 se rappeler 的直宾 je me le rappelle）",
+        "z": "你还记得我们第一次去马赛旅行吗？——记得，我记得很清楚。",
+        "g": "vp-pronominal-idioms"
+      },
+      {
+        "s": "C'est un concert en plein air [dont] je me souviens encore avec beaucoup de plaisir.",
+        "x": [
+          [
+            "que",
+            "从句动词 se souvenir 固定搭配介词 de（se souvenir d'un concert），关系代词须用 dont 而非直宾 que"
+          ],
+          [
+            "auquel",
+            "se souvenir 支配介词 de 而非 à，先行词 un concert 处不能用 auquel"
+          ],
+          [
+            "où",
+            "un concert 在此作 se souvenir de 的宾语而非地点状语，须用 dont"
+          ]
+        ],
+        "y": "se souvenir de 引出关系从句用 dont（le concert dont je me souviens），区别于 se rappeler 规范配 que",
+        "z": "那是一场我至今依然满怀喜悦记得的露天音乐会。",
         "g": "vp-pronominal-idioms"
       },
       {
@@ -1566,13 +2081,13 @@
         "k": "t",
         "s": "Demande conseil à Marc : il [s'y] connaît vraiment en restauration de meubles anciens.",
         "a": [],
-        "h": "习语 s'y connaître en 的代词组合（第三人称单数）",
+        "h": "表示「非常内行、精通」的固定代动词习语所需代词组合（第三人称单数，自反代词 + 副代词）",
         "y": "固定习语 s'y connaître en + 领域表示「精通、很内行」，自反代词 s' 置于 y 前",
         "z": "去请教马克吧：他非常精通古董家具修复。",
         "g": "vp-pronominal-idioms"
       },
       {
-        "s": "Dans un premier temps, personne ne [s'en est rendu] compte, mais ils savent comment s'y prendre désormais.",
+        "s": "Dans un premier temps, personne ne [s'en est rendu] compte malgré l'indice évident.",
         "x": [
           [
             "s'y est rendu",
@@ -1587,8 +2102,28 @@
             "personne ne 后的自反代词 s' 必须排在 en 之前，不能写 en s'est"
           ]
         ],
-        "y": "固定习语 s'en rendre compte（意识到，rendu 不配合）与 s'y prendre（着手处理）",
-        "z": "起初没人意识到这一点，但他们现在知道该如何处理了。",
+        "y": "固定习语 s'en rendre compte 表示「意识到」（自反代词排在 en 前，rendu 不配合）",
+        "z": "尽管线索明显，起初还是没人意识到这一点。",
+        "g": "vp-pronominal-idioms"
+      },
+      {
+        "s": "Face à ce dossier complexe, l'équipe ne sait pas encore comment [s'y] prendre.",
+        "x": [
+          [
+            "s'en",
+            "comment … prendre 表示「如何着手处理」是固定习语 s'y prendre（s'en prendre à 才表怪罪）"
+          ],
+          [
+            "se lui",
+            "s'y prendre 为固定习语，自反代词 se 不与 lui 同现"
+          ],
+          [
+            "y se",
+            "comment … prendre 构成固定习语 s'y prendre，自反代词 s' 必须排在副代词 y 之前，不能写成 y se"
+          ]
+        ],
+        "y": "固定习语 s'y prendre 表示「着手处理、应付」，自反代词 s' 排在 y 之前",
+        "z": "面对这份复杂的卷宗，团队还不知道该如何着手处理。",
         "g": "vp-pronominal-idioms"
       },
       {
@@ -1643,12 +2178,44 @@
         "g": "vp-commencer-finir-decider"
       },
       {
+        "s": "Après trois heures de négociation tendue, les deux parties ont fini [par] trouver un compromis.",
+        "x": [
+          [
+            "à",
+            "finir 接不定式 trouver 不搭配介词 à"
+          ],
+          [
+            "en",
+            "finir 后接不定式 trouver 不能用介词 en"
+          ],
+          [
+            "pour",
+            "前文 Après trois heures de négociation 表明「最终达成妥协」，须用 finir par 而不用 pour"
+          ]
+        ],
+        "y": "finir par + 不定式表示「最终做了某事」（区别于表「做完某事」的 finir de + 不定式）",
+        "z": "经过三小时紧张谈判，双方最终达成了折中方案。",
+        "g": "vp-commencer-finir-decider"
+      },
+      {
         "k": "f",
         "s": "Dans cette nouvelle d'automne, les feuilles commencent {de} couvrir le sentier humide.",
         "r": [],
         "y": "commencer 接不定式日常推荐 à，讲究书面语中 commencer de 亦为规范收录用法，原句正确",
         "z": "在这篇秋日短篇小说里，落叶开始铺满潮湿的小径。",
         "g": "vp-commencer-finir-decider"
+      },
+      {
+        "k": "f",
+        "s": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à nos soirées ensemble : {je les manque} terriblement.",
+        "r": [
+          "ils me manquent",
+          "Lucas et Manon me manquent",
+          "Manon et Lucas me manquent"
+        ],
+        "y": "前文 habitent à Montréal 与 je pense sans cesse 明确表达「想念」，manquer à qqn 的主语是被想念的人，想念者作间接宾语 me → ils me manquent（或 Lucas et Manon / Manon et Lucas me manquent）",
+        "z": "自从吕卡和玛农住在蒙特利尔以来，我总想起我们一起度过的夜晚：我非常想念他们。",
+        "g": "vp-manquer-pairs"
       },
       {
         "s": "Malgré la pression, ce magistrat n'a jamais manqué [à] son devoir.",
@@ -1760,6 +2327,46 @@
         "g": "vp-meaning-shift-prep"
       },
       {
+        "s": "Cette clé en laiton sert [à] ouvrir la petite porte du jardin.",
+        "x": [
+          [
+            "de",
+            "后接不定式 ouvrir 表示「用来做某事」须用 servir à（servir de 后接无冠词名词表充当）"
+          ],
+          [
+            "en",
+            "servir 不搭配介词 en 引出不定式 ouvrir"
+          ],
+          [
+            "par",
+            "servir 后引出用途不定式 ouvrir 固定用 à，不用 par"
+          ]
+        ],
+        "y": "servir à + 不定式 / 名词表示「用来做、起作用」（区别于 servir de「充当」与 se servir de「使用」）",
+        "z": "这把黄铜钥匙是用来开花园小门的。",
+        "g": "vp-meaning-shift-prep"
+      },
+      {
+        "s": "Les clients attendent à leur table : le serveur vient [les] servir avec le sourire.",
+        "x": [
+          [
+            "leur",
+            "主语 le serveur 对桌旁顾客提供餐饮服务，servir qqn 是直接及物动词，须用直宾代词 les 而非间接宾语 leur"
+          ],
+          [
+            "à eux",
+            "servir 表「为顾客服务、招待」直接接人作直宾，不用 à eux"
+          ],
+          [
+            "chez eux",
+            "前文 à leur table 表明在餐厅内由侍者招待，直接及物 servir qqn 用直宾 les 而非 chez eux"
+          ]
+        ],
+        "y": "servir + 直接宾语（servir les clients / servir le café）表示「招待、端上」，区别于 servir à / de",
+        "z": "客人们在桌旁等候：服务员微笑着过来招待他们。",
+        "g": "vp-meaning-shift-prep"
+      },
+      {
         "s": "Dans cette adaptation théâtrale, une jeune comédienne joue [un] rôle déterminant.",
         "x": [
           [
@@ -1797,6 +2404,46 @@
         ],
         "y": "croire + 直接宾语（人或陈述）表示「相信某人 / 相信某事属实」（区别于 croire à 存在与 croire en 信赖）",
         "z": "你不用再反复强调了：我完全相信你的话。",
+        "g": "vp-meaning-shift-prep"
+      },
+      {
+        "s": "En voyant les preuves, personne ne croit plus [à] cette rumeur infondée.",
+        "x": [
+          [
+            "en",
+            "后接 cette rumeur infondée 表示是否相信某传言属实或存在，须用 croire à（croire en 用于对人或价值的深层信赖）"
+          ],
+          [
+            "de",
+            "croire 不搭配介词 de 引出相信的对象 cette rumeur"
+          ],
+          [
+            "sur",
+            "croire 后接 cette rumeur 表相信其真实性用 à，不搭配 sur"
+          ]
+        ],
+        "y": "croire à qqch 侧重相信某事物存在、真实或可行（croire à une rumeur / aux miracles），区别于深层信赖 croire en",
+        "z": "看到证据后，再也没有人相信这则毫无根据的谣言了。",
+        "g": "vp-meaning-shift-prep"
+      },
+      {
+        "s": "Même quand tout semble difficile, ses amis continuent de croire [en] elle.",
+        "x": [
+          [
+            "à",
+            "后接指人的重读代词 elle 表示深层信赖，须用 croire en elle（不能说 *croire à elle）"
+          ],
+          [
+            "de",
+            "croire 不搭配介词 de 接人称代词 elle"
+          ],
+          [
+            "pour",
+            "croire 后接人称代词 elle 表示信赖固定用 en，不用 pour"
+          ]
+        ],
+        "y": "对人表示深层信任与信心固定用 croire en + 人（croire en elle / en lui），不能用 croire à",
+        "z": "即便一切看似艰难，她的朋友们仍然信赖她。",
         "g": "vp-meaning-shift-prep"
       },
       {
@@ -1857,6 +2504,14 @@
         ],
         "y": "être prêt à + 不定式为标准推荐搭配（注意勿与 près de「快要」混淆）",
         "z": "我们重读了全部卡片，只要您发出信号我就准备好出发。",
+        "g": "vp-adj-noun-phrases"
+      },
+      {
+        "k": "f",
+        "s": "Dans l'exemple de l'Académie française, le candidat ne se sent pas encore prêt {pour} passer l'examen.",
+        "r": [],
+        "y": "法兰西学院词典第九版收录 prêt pour + 不定式用例，原句正确（日常仍以 prêt à 为标准推荐）",
+        "z": "在法兰西学院词典的例句中，这位考生觉得自己还没准备好参加考试。",
         "g": "vp-adj-noun-phrases"
       },
       {
@@ -1962,33 +2617,33 @@
         "g": "vp-demander-obliger-switch"
       },
       {
-        "s": "Avant la réunion, le directeur a demandé à son assistante [de] préparer un résumé chiffré.",
+        "s": "Avant la réunion, le directeur a demandé à son assistante [de] préparer un résumé chiffré ; elle le lui remettra à midi.",
         "x": [
           [
             "à",
-            "句中 à son assistante 是被要求做事的他人（异施事），后接不定式 préparer 必须用 de，不能再用 à"
+            "后文 elle le lui remettra 说明由助理（而非主句主语 le directeur）执行 préparer 这一动作，异施事须用 demander … de，不用表示主语自己请求获准做的 à"
           ],
           [
             "pour",
-            "demander à qqn 后引出要求对方做的动作 préparer 固定用 de，不用 pour"
+            "demander 引出要求他人执行的动作 préparer 固定用 de，不用 pour"
           ],
           [
             "que",
             "que 后须接带主语的虚拟式从句，不能直接接不定式 préparer"
           ]
         ],
-        "y": "要求他人做某事（异施事）用 demander à qqn de + 不定式",
-        "z": "开会前，主任请他的女助理准备一份带数据的摘要。",
+        "y": "判据在于谁执行不定式动作：此处由助理（而非主句主语）执行 préparer（异施事），须用 demander à qqn de + 不定式",
+        "z": "开会前，主任请他的女助理准备一份带数据的摘要；她中午会交给他。",
         "g": "vp-demander-obliger-switch"
       },
       {
         "k": "f",
-        "s": "Son chef lui a demandé {à} rédiger le compte rendu avant vendredi soir.",
+        "s": "Son chef lui a demandé {à} rédiger le compte rendu avant vendredi, et elle le lui a remis dès jeudi.",
         "r": [
           "de"
         ],
-        "y": "句中有间接宾语 lui（要求对方去起草，异施事），demander à qqn 后接不定式必须用 de，应改为 de",
-        "z": "她的上司要求她在周五晚上前起草会议纪要。",
+        "y": "后文 elle le lui a remis 说明由下属本人（而非主句主语 Son chef）执行 rédiger 这一动作（异施事），须用 demander … de，应改为 de",
+        "z": "她的上司要求她在周五前起草会议纪要，而她周四就交给了他。",
         "g": "vp-demander-obliger-switch"
       },
       {
@@ -2141,6 +2796,26 @@
         "g": "vp-prep-ce-que-clause"
       },
       {
+        "s": "Toute la commune se réjouit [de ce que] l'école maternelle puisse enfin rouvrir.",
+        "x": [
+          [
+            "de que",
+            "法语不能在 que 前裸放介词 de（*de que），se réjouir de 引出从句须借 ce 写成 de ce que（或直接接 que）"
+          ],
+          [
+            "à ce que",
+            "se réjouir 支配介词 de 而非 à，不能用 à ce que"
+          ],
+          [
+            "par ce que",
+            "se réjouir 后引出感到高兴的原因从句用 de ce que，不用 par ce que"
+          ]
+        ],
+        "y": "se réjouir de ce que + 虚拟式表示「为……感到高兴」（亦常直接接 que + 虚拟式，忌裸写 *de que）",
+        "z": "全市镇都为幼儿园终于能够重开感到高兴。",
+        "g": "vp-prep-ce-que-clause"
+      },
+      {
         "s": "En relisant le contrat, nous nous sommes rendu compte [que] la date de fin manquait.",
         "x": [
           [
@@ -2152,12 +2827,52 @@
             "se rendre compte 接名词用 de，不搭配 à ce que"
           ],
           [
-            "de ce que",
-            "后文 la date de fin manquait 是完整命题而非缺宾语的关系从句，se rendre compte 直接接 que"
+            "dont",
+            "后文 la date de fin manquait 是独立完整从句而非缺 de 补语的关系从句，不能用关系代词 dont"
           ]
         ],
-        "y": "se rendre compte / se souvenir / s'apercevoir / douter / se douter 接完整从句时直接用 que（省去 de）",
+        "y": "se rendre compte / se souvenir / douter 接完整从句时直接省去 de 用 que",
         "z": "重读合同时，我们意识到少了截止日期。",
+        "g": "vp-prep-ce-que-clause"
+      },
+      {
+        "s": "Je me souviens très bien [qu']il neigeait le jour de notre déménagement.",
+        "x": [
+          [
+            "de qu'",
+            "法语不能裸写 *de qu'，且 se souvenir 接完整从句时直接省去 de 用 que / qu'"
+          ],
+          [
+            "à ce qu'",
+            "se souvenir 接名词用 de 而非 à，接从句直接用 qu'，不用 à ce qu'"
+          ],
+          [
+            "dont",
+            "后文 il neigeait 是完整从句且前无名词先行词，不能用关系代词 dont"
+          ]
+        ],
+        "y": "se souvenir 接名词用 de，但接完整从句直接省去 de 用 que / qu'（不写 *de que）",
+        "z": "我清楚记得我们搬家那天在下雪。",
+        "g": "vp-prep-ce-que-clause"
+      },
+      {
+        "s": "Vu l'ampleur des travaux, le chef de chantier doute [que] le pont rouvre dès mai.",
+        "x": [
+          [
+            "de que",
+            "法语不能在 que 前裸放介词 de（*de que），douter 接从句直接省去 de 用 que + 虚拟式"
+          ],
+          [
+            "à ce que",
+            "douter 接名词用 de 而非 à，接从句直接用 que，不搭配 à ce que"
+          ],
+          [
+            "dont",
+            "后文 le pont rouvre dès mai 是完整从句而非关系从句，不能用关系代词 dont"
+          ]
+        ],
+        "y": "douter 接名词用 de，但接完整从句直接省去 de 用 que + 虚拟式（douter que）",
+        "z": "鉴于工程规模，工地负责人怀疑这座桥能否在五月就重新开放。",
         "g": "vp-prep-ce-que-clause"
       },
       {

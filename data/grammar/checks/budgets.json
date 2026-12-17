@@ -119,6 +119,6 @@
   {"file":"special-cases.json","point":"comparatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"mots-confondus","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
-  {"file":"coverage-preposition-8a.json","point":"prepositions","min":71,"max":71,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a prepositions 新增题量（含撤换 7 道旧题后的补齐），原句正确比例落在三分之一到三分之二区间。"},
-  {"file":"coverage-preposition-8a.json","point":"verbes-prep","min":75,"max":75,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a verbes-prep 新增题量（含撤换 1m0fbn9 后的补齐），原句正确比例落在三分之一到三分之二区间。"}
+  {"file":"coverage-preposition-8a.json","point":"prepositions","min":86,"max":86,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a prepositions 新增题量（含撤换 11 道旧题及 R15 逐形式覆盖补题，两批合计 185 题 ≤ 200 上限），原句正确比例落在三分之一到三分之二区间。"},
+  {"file":"coverage-preposition-8a.json","point":"verbes-prep","min":99,"max":99,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a verbes-prep 新增题量（含撤换 4 道旧题及 R16 逐形式覆盖补题，两批合计 185 题 ≤ 200 上限），原句正确比例落在三分之一到三分之二区间。"}
 ]
