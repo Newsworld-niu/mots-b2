@@ -1338,7 +1338,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "带修饰职业表语的冠词回归", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带修饰职业表语的冠词回归", "status": "unchecked" }
       ],
-      "from": ["F-17"]
+      "from": ["F-17"],
+      "cross": {
+        "topic": "job-modified-cest-article",
+        "owner": { "point": "cest-ilest", "rule": "ci-job-modified" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-titles-names" }]
+      }
     },
     {
       "id": "art-titles-narrative-def",

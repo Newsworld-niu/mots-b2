@@ -4200,6 +4200,172 @@
       "from": [
         "F-I78"
       ]
+    },
+    {
+      "id": "quest-ce-que-cest-que-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-identity-questions",
+      "claim": "追问具体定义或带惊讶、质疑语气时用扩展问式 Qu'est-ce que c'est que + 名词 ?。",
+      "cue": "扩展问式",
+      "examples": [
+        "Qu'est-ce que c'est que la photosynthèse ? / Qu'est-ce que c'est que ce vacarme ?"
+      ],
+      "drills": [
+        {
+          "s": "En cours de sciences, un élève demande la définition d'un terme nouveau : « Qu'est-ce que c'est que la photosynthèse ? »"
+        },
+        {
+          "s": "Un bruit étrange vient du grenier ; surpris, Paul demande : « Qu'est-ce que c'est que ce vacarme ? »"
+        },
+        {
+          "s": "Dans un dialogue surpris : « Qu'est-ce que c'est que cette histoire de règlement ? »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "扩展定义与惊讶疑问式 Qu'est-ce que c'est que + 名词",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I47"
+      ]
+    },
+    {
+      "id": "je-ne-sais-que-infinitive",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-infinitive-q",
+      "claim": "书面语中可用单 ne（不加 pas）配 que + 不定式（Je ne sais que faire / dire），与日常 Je ne sais pas quoi faire 对照，读到能认。",
+      "cue": "单用 ne（不加 pas）配 que + 不定式",
+      "examples": [
+        "Je ne sais que faire. / Je ne sais que dire."
+      ],
+      "drills": [
+        {
+          "s": "Dans un roman classique, la phrase soutenue « Je ne sais que faire face à ce dilemme » correspond au français courant « Je ne sais pas quoi faire »."
+        },
+        {
+          "s": "Dans une lettre soignée, pour exprimer « je ne sais pas quoi dire » en style soutenu sans « pas », on lit : « Je ne sais que dire. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "书面单 ne + savoir + que + 不定式",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-58",
+        "A-59",
+        "F-I69"
+      ]
+    },
+    {
+      "id": "long-distance-cross-clause-q",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-literary-fixed-questions",
+      "claim": "书面长距离跨从句提问把疑问词提至主句首，从句按抽提宾语或主语用 que（penser/croire 倒装疑问后常用虚拟式）或 qui 连接，读到能认。",
+      "cue": "书面长距离跨从句提问",
+      "examples": [
+        "Que penses-tu qu'il fasse demain ? / Qui crois-tu qui remportera ce concours ?"
+      ],
+      "drills": [
+        {
+          "s": "En français soutenu, pour demander ce que ton ami pense qu'il va faire, on reconnaît la question à longue distance : « Que penses-tu qu'il fasse demain ? »"
+        },
+        {
+          "s": "Dans un texte soutenu, pour interroger le sujet de la subordonnée (« qui va remporter le prix »), on reconnaît : « Qui crois-tu qui remportera ce concours ? »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "长距离跨从句疑问抽提（que…que / qui…qui）",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-02",
+        "A-11",
+        "A-14",
+        "F-I37",
+        "F-I39"
+      ]
+    },
+    {
+      "id": "coordinated-indirect-si-repeat",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-noun-inv",
+      "claim": "并列两个独立间接是非问从句时须重复 si（不按条件句改为 et que / ou que）；同一从句内同主语并列谓语或并列短语时可共用一个 si。",
+      "cue": "并列两个独立间接是非问从句",
+      "examples": [
+        "Je me demande s'il viendra ou si sa sœur restera chez elle.",
+        "Dis-moi s'il viendra avec nous et apportera les dossiers. / Dis-moi s'il préfère le train ou le bus."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande s'il viendra ce soir ou s'il préfère rester chez lui."
+        },
+        {
+          "s": "Dis-moi si Paul viendra avec nous et que Marie apportera les dossiers."
+        },
+        {
+          "s": "Dis-moi s'il viendra avec nous et apportera les dossiers demain matin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "并列间接是非问句重复连词 si（区别于条件句 si…et que）",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-51",
+        "F-I59"
+      ]
+    },
+    {
+      "id": "pourquoi-noun-elliptical",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "int-infinitive-q",
+      "claim": "直接问原因而省略动词时可用 Pourquoi + 名词短语 ?（Pourquoi ce silence ?），区别于提建议问与带动词倒装问。",
+      "cue": "直接问原因而省略动词",
+      "examples": [
+        "Pourquoi ce silence ? / Pourquoi tant de retard ?"
+      ],
+      "drills": [
+        {
+          "s": "En voyant la salle vide, le directeur s'étonne : « Pourquoi ce silence ? »"
+        },
+        {
+          "s": "Pour demander brièvement la raison d'un retard sans verbe conjugué, on dit : « Pourquoi tant de retard ? »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "无动词原因疑问句 Pourquoi + 名词短语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-27",
+        "F-I24",
+        "F-I49"
+      ]
     }
   ],
   "candidates": [
@@ -5266,6 +5432,39 @@
       "candidates": [
         "F-I18",
         "A-48"
+      ]
+    },
+    {
+      "id": "D26",
+      "topic": "batch-6b-pilot-gap-items",
+      "positions": {
+        "astra": "核查六项试点遗漏：se passer 两种问式已由 impersonnel#se-passe-question 与本点 que-impersonal 双向覆盖，不再重复；其余五项（Qu'est-ce que c'est que + 名词、Je ne sais que + 不定式、跨从句长距离提问、并列间接问重复 si、D3 提及却缺证据的 Pourquoi + 名词）需挂靠既有上位候选尾加条目与题据，不动原候选池与旧项。",
+        "opus": "单列补齐除疑问不定式外的四项细分条件（疑问不定式认可既有上位范围 A-58/A-59/F-I69），强调并列间接问不改 et que、区分 Pourquoi + 名词与建议问/倒装问，并把跨从句抽提与单 ne 不定式列为 recognize。"
+      },
+      "ruling": "本轮 6b 首次补列 5 项细化考点并保持旧候选池不变：quest-ce-que-cest-que-noun、coordinated-indirect-si-repeat、pourquoi-noun-elliptical 归 must，je-ne-sais-que-infinitive 与 long-distance-cross-clause-q 归 recognize；se passer 问式已在 se-passer-impersonal-question 覆盖不重复。",
+      "reason": "原试点候选池只收上位范围（F-I47、A-58/A-59/F-I69、A-02/A-11/A-14/F-I37/F-I39、A-51/F-I59、A-27/F-I24/F-I49），6b 首次落地具体子条件与完整例题；Neon 同轮复核确认全部五项均无既有重复，并核实 int-indirect-q 已满 8 例故将并列 si 挂入有余量的 int-indirect-noun-inv 而不删旧例。",
+      "items": [
+        "quest-ce-que-cest-que-noun",
+        "je-ne-sais-que-infinitive",
+        "long-distance-cross-clause-q",
+        "coordinated-indirect-si-repeat",
+        "pourquoi-noun-elliptical"
+      ],
+      "candidates": [
+        "F-I47",
+        "A-58",
+        "A-59",
+        "F-I69",
+        "A-02",
+        "A-11",
+        "A-14",
+        "F-I37",
+        "F-I39",
+        "A-51",
+        "F-I59",
+        "A-27",
+        "F-I24",
+        "F-I49"
       ]
     }
   ]

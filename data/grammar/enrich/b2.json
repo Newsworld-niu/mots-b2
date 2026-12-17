@@ -20011,7 +20011,7 @@
     "articles-nuances": {
       "format": "tiered",
       "category": "determiner",
-      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","nombres-temps","pronominaux","place-prep"],
+      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","nombres-temps","cest-ilest","pronominaux","place-prep"],
       "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [
@@ -23175,7 +23175,7 @@
           "tier": "detail",
           "group": "文学倒装与公函套语",
           "h": "祝愿、让步与假设倒装",
-          "text": "读到能认：Puisse-t-il + 不定式 用虚拟式表达祝愿；fût-il 或 serait-il 等可引出让步假设；ne serait-ce que 表示「哪怕只是」。这些陈述与祝愿不用按疑问句来翻译。",
+          "text": "读到能认：Puisse-t-il + 不定式 用虚拟式表达祝愿；fût-il 或 serait-il 等可引出让步假设；ne serait-ce que 及更书面的虚拟式未完成过去时变体 ne fût-ce que 均表示「哪怕只是」。这些陈述与祝愿不用按疑问句来翻译。",
           "ex": [
             [
               "Puisse-t-il réussir !",
@@ -23188,6 +23188,10 @@
             [
               "Je voudrais revenir, ne serait-ce que pour quelques jours.",
               "我想再回来，哪怕只待几天。"
+            ],
+            [
+              "Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates.",
+              "这篇文本值得重读，哪怕只为核对日期。"
             ]
           ]
         },
@@ -23571,7 +23575,9 @@
         {"match": "Ça me paraît pas utile.", "g": "ri-register-upgrade"},
         {"match": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, Madame la Directrice, mes salutations distinguées.", "g": "ri-formal-letter-formulas"},
         {"match": "Peut-être viendront-ils demain.", "g": "ri-adverb-inv-basic"},
-        {"match": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.", "g": "ri-formal-letter-formulas"}
+        {"match": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.", "g": "ri-formal-letter-formulas"},
+        {"match": "Dans un essai soutenu : « Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates. » Cette locution signifie « même si ce n'est que ».", "g": "ri-concessive-hypothetical-inv"},
+        {"match": "Dans la phrase littéraire « J'aimerais le revoir, ne fût-ce que cinq minutes », la locution « ne fût-ce que » équivaut en français courant soutenu à « ne serait-ce que ».", "g": "ri-concessive-hypothetical-inv"}
       ],
       "related": [
         "connecteurs",

@@ -1,24 +1,6 @@
 {
   "entries": [
     {
-      "point": "passif",
-      "text": "Ces données ne peuvent pas être partagées sans accord écrit.",
-      "rule": "ACCORD_SUJET_VERBE",
-      "match": "écrit"
-    },
-    {
-      "point": "passif",
-      "text": "Ces données confidentielles ne peuvent pas être partagées sans accord écrit.",
-      "rule": "ACCORD_SUJET_VERBE",
-      "match": "écrit"
-    },
-    {
-      "point": "passif",
-      "text": "la semaine prochaine les résultats seront publiés.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "publiés"
-    },
-    {
       "point": "opposition-concession",
       "text": "Que vous acceptiez ou que vous refusiez, la réunion a lieu demain.",
       "rule": "A_A_ACCENT2",

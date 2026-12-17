@@ -341,7 +341,12 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Forme pronominale de sens passif", "topic": "代动式被动排斥施动者补语 par", "status": "unchecked" }
       ],
-      "from": ["F-08", "A-04"]
+      "from": ["F-08", "A-04"],
+      "cross": {
+        "topic": "pronominal-passive-no-par-agent",
+        "owner": { "point": "passif-autres", "rule": "pa-pronominal-passive" },
+        "peers": [{ "point": "passif", "rule": "passif-alternatives" }]
+      }
     },
     {
       "id": "pa-pronominal-passive-par-means-allowed",
@@ -790,7 +795,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "动态代动被动与静态状态被动的界限", "status": "unchecked" }
       ],
-      "from": ["O-08"]
+      "from": ["O-08"],
+      "cross": {
+        "topic": "dynamic-pronominal-vs-static-etre",
+        "owner": { "point": "passif-autres", "rule": "pa-pronominal-modal" },
+        "peers": [{ "point": "passif", "rule": "passif-alternatives" }]
+      }
     },
     {
       "id": "pa-neutral-change-vs-pronominal-passive",
@@ -929,7 +939,10 @@
       "cross": {
         "topic": "impersonal-passive-structure",
         "owner": { "point": "impersonnel", "rule": "imp-passive" },
-        "peers": [{ "point": "passif-autres", "rule": "pa-impersonal-passive" }]
+        "peers": [
+          { "point": "passif", "rule": "passif-literary-impersonal" },
+          { "point": "passif-autres", "rule": "pa-impersonal-passive" }
+        ]
       }
     },
     {
@@ -1054,7 +1067,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "de 与 par 的语义转移对照（suivi / entouré）", "status": "unchecked" }
       ],
-      "from": ["F-39", "O-25"]
+      "from": ["F-39", "O-25"],
+      "cross": {
+        "topic": "passive-agent-par-concrete-action-shift",
+        "owner": { "point": "passif", "rule": "passif-agent-par" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-agent-de" }]
+      }
     },
     {
       "id": "pa-agent-de-par-overlap-both-valid",
@@ -1276,7 +1294,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "obéir / désobéir / pardonner 被动语态历史例外", "status": "unchecked" }
       ],
-      "from": ["F-33", "A-16"]
+      "from": ["F-33", "A-16"],
+      "cross": {
+        "topic": "historical-coi-passive-exceptions",
+        "owner": { "point": "passif", "rule": "passif-exceptions" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-literary-passive-variants" }]
+      }
     },
     {
       "id": "pa-a-plus-infinitive-passive-sense",
