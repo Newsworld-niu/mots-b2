@@ -239,7 +239,7 @@ export function PlacementTest({ initial, onApply, onCancel }: PlacementTestProps
               onApply(result);
             }}
           >
-            <Check size={18} /> 采纳推荐起点（{LEVEL_CODES[result.level]}）并保存
+            <Check size={18} /> 设为每日新词起点（{LEVEL_CODES[result.level]}）并保存
           </button>
           <div className="placement-sub-actions">
             <button className="btn btn-ghost" onClick={restart}>

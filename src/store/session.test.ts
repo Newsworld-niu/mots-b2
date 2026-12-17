@@ -400,3 +400,307 @@ test("Wave7.3: B2+ words unlock collocation and register quiz kinds from reps >=
     for (let n = 2; n < run.length; n++) assert.ok(run.slice(n - 2, n + 1).includes("spell"), "keeps recall cadence");
   }
 });
+
+import { CORE_DECK, dayKey } from "./types.ts";
+
+function dailyFixture() {
+  const words = Array.from({ length: 172 }, (_, i) => ref("w" + i, "mot" + i, i));
+  const atlas = { words, byId: new Map(words.map(w => [w.id, w])) } as unknown as Atlas;
+  const p = seen(words.slice(0, 140).map(w => w.id));
+  const now = Date.now();
+  for (let i = 0; i < 12; i++) {
+    p.cards["w" + i] = review(p.cards["w" + i], Rating.Good, now);
+    p.cards["w" + (140 + i)] = review(undefined, Rating.Good, now);
+  }
+  p.days[dayKey()] = { n: 12, r: 31, c: 9, t: 52 };
+  return { p, atlas };
+}
+
+test("daily totals deduct 12 distinct new and 12 reviews even after repeated changes, excluding note grades", () => {
+  const { p, atlas } = dailyFixture();
+  const original = structuredClone(p);
+  for (const total of [20, 10, 20, 20, 0, 13]) {
+    const s = { ...settings, dailyNew: total, dailyReviewCap: total };
+    const session = buildSession(atlas, p, s);
+    const remaining = Math.max(0, total - 12);
+    assert.deepEqual(session.newIds, atlas.words.slice(152, 152 + remaining).map(w => w.id));
+    assert.deepEqual(session.reviewIds, atlas.words.slice(12, 12 + remaining).map(w => w.id));
+    assert.deepEqual(todayPlan(atlas, p, s).due, session.reviewIds);
+    assert.deepEqual(p, original);
+  }
+});
+
+test("unlimited schedules every outstanding card but excludes short-interval repeats of either class", () => {
+  const { p, atlas } = dailyFixture();
+  p.cards.w0.due = p.cards.w140.due = 1;
+  assert.equal(dueIds(p).length, 130);
+  const session = buildSession(atlas, p, { ...settings, dailyReviewCap: null });
+  assert.deepEqual(session.reviewIds, atlas.words.slice(12, 140).map(w => w.id));
+});
+
+test("a late quiz and a late undo cannot change a replacement journey at the same index", () => {
+  resetSessionUndo();
+  const { p, atlas } = dailyFixture();
+  const original = buildSession(atlas, p, settings, { ids: ["w12"] });
+  const step = original.steps[0];
+  assert.ok(step.kind !== "intro" && step.kind !== "pairing");
+  const replacement = { ...original, steps: [...original.steps, { id: "w153", kind: "intro" as const }] };
+  store.progress(() => ({ ...p, session: original }));
+  answer(atlas, step, true, Rating.Good, "w12");
+  store.progress(current => ({ ...current, session: replacement }));
+  assert.equal(undoLastStep(), false);
+  const next = buildSession(atlas, p, settings, { ids: ["w13"] });
+  store.progress(() => ({ ...p, session: next }));
+  const before = structuredClone(store.get().progress);
+  answer(atlas, step, false, Rating.Again, "wrong");
+  assert.deepEqual(store.get().progress, before);
+});
+
+import { counts, dailyDefaults, effectivePlan, parseTotal, wordDay } from "./daily.ts";
+import { rearrange } from "./session.ts";
+import { applyGradeReflow } from "./note-review.ts";
+import { sanitizeProgress } from "./sanitize.ts";
+
+test("replanning keeps the ungraded introduced word and its unknown flag, not paused work", () => {
+  const { p, atlas } = dailyFixture();
+  const target = { ...dailyDefaults(settings), dailyNew: 20, dailyReviewCap: 20, mode: "new" as const };
+  const active = rearrange(atlas, p, settings, target);
+  store.progress(() => active);
+  introduce("w152", "unknown", 4);
+  const marked = store.get().progress;
+  assert.deepEqual(marked.session?.unknown, ["w152"]);
+  assert.deepEqual(counts(wordDay(marked)), { learned: 12, reviewed: 12 });
+  const smaller = rearrange(atlas, marked, settings, { ...target, dailyNew: 13 });
+  const s = smaller.session!;
+  assert.equal(s.steps[s.index].id, "w152");
+  assert.equal(s.steps[s.index].kind, "meaning");
+  assert.deepEqual(s.unknown, ["w152"]);
+  const stopped = rearrange(atlas, smaller, settings, { ...target, mode: "stop" });
+  assert.equal(stopped.session?.index, stopped.session?.steps.length);
+  const restored = sanitizeProgress(JSON.parse(JSON.stringify(stopped)), "t");
+  assert.deepEqual(effectivePlan(restored, settings), { ...target, mode: "stop" });
+  assert.equal(buildSession(atlas, restored, settings).steps.length, 0);
+  const more = rearrange(atlas, restored, settings, { ...target, mode: "both" });
+  assert.equal(more.session?.steps.filter(st => st.kind === "intro" && st.id === "w152").length, 1);
+  assert.deepEqual(more.session?.reviewIds, atlas.words.slice(12, 20).map(w => w.id));
+  assert.deepEqual(more.cards, marked.cards);
+  assert.deepEqual(more.days, marked.days);
+});
+
+test("old grade identities and n survive upgrade, #13, feedback, reflow and undo", () => {
+  const { p, atlas } = dailyFixture();
+  delete p.cards.w140;
+  delete p.cards.w141;
+  const old = buildSession(atlas, p, settings, { ids: ["w152", "w153", "w154"] });
+  delete old.source;
+  p.session = old;
+  assert.equal(effectivePlan(p, settings).dailyNew, 15);
+  store.progress(() => p);
+  introduce("w152", "mastered", 3);
+  const graded = store.get().progress;
+  assert.deepEqual(counts(wordDay(graded)), { learned: 13, reviewed: 12 });
+  assert.equal(graded.days[dayKey()].n, 13);
+  store.progress(cur => ({ ...applyGradeReflow(cur, "note:abc", Rating.Good), mistakes: ["other"] }));
+  assert.equal(undoLastStep(), true);
+  const after = store.get().progress;
+  assert.deepEqual(after.days[dayKey()], { n: 12, r: 32, c: 10, t: 52 });
+  assert.deepEqual(counts(wordDay(after)), { learned: 12, reviewed: 12 });
+  assert.deepEqual(after.mistakes, ["other"]);
+  assert.equal(after.cards.w152, undefined);
+});
+
+test("a scored pending answer stays attached across adjustments, previous undo and advance expire", () => {
+  const { p, atlas } = dailyFixture();
+  const plan = { ...dailyDefaults(settings), dailyNew: 13, dailyReviewCap: 14 };
+  store.progress(() => rearrange(atlas, p, settings, plan));
+  const step = store.get().progress.session!.steps[0];
+  assert.ok(step.kind !== "intro" && step.kind !== "pairing");
+  answer(atlas, step, false, Rating.Again, "bad");
+  const before = store.get().progress;
+  const adjusted = rearrange(atlas, before, settings, plan);
+  store.progress(() => adjusted);
+  assert.deepEqual(adjusted.session?.pending, before.session?.pending);
+  assert.equal(adjusted.session?.steps[adjusted.session.index].id, "w12");
+  assert.equal(adjusted.session?.steps.filter(st => st.id === "w12" && "retry" in st && st.retry).length, 1);
+  assert.equal(undoLastStep(), false);
+  assert.equal(regradePending(Rating.Easy), false);
+  advance(7, before.session);
+  assert.equal(store.get().progress.days[dayKey()].t, 52);
+  advance(2, adjusted.session);
+  assert.equal(store.get().progress.days[dayKey()].t, 54);
+  const stop = rearrange(atlas, before, settings, { ...plan, mode: "stop" });
+  assert.equal(stop.session?.pending, undefined);
+  assert.ok(stop.session?.finished);
+  assert.equal(stop.session?.graded.w12, Rating.Again);
+  assert.deepEqual(stop.cards, before.cards);
+  assert.deepEqual(stop.mistakes, ["w12"]);
+  assert.deepEqual(counts(wordDay(stop)), { learned: 12, reviewed: 13 });
+});
+
+test("explicit practice of an already scored word updates FSRS but undo keeps the earlier score", () => {
+  const { p, atlas } = dailyFixture();
+  const selection = buildSession(atlas, p, settings, { ids: ["w140", "w140"] });
+  store.progress(() => ({ ...p, session: selection }));
+  const step = selection.steps[0];
+  assert.ok(step.kind !== "intro" && step.kind !== "pairing");
+  answer(atlas, step, true, Rating.Good, "w140");
+  assert.deepEqual(counts(wordDay(store.get().progress)), { learned: 12, reviewed: 12 });
+  assert.equal(store.get().progress.cards.w140.reps, p.cards.w140.reps + 1);
+  assert.ok(undoLastStep());
+  assert.deepEqual(store.get().progress.cards, p.cards);
+  assert.deepEqual(counts(wordDay(store.get().progress)), { learned: 12, reviewed: 12 });
+});
+
+test("yesterday's plan, pending retry and grades are not today's facts; invalid totals never coerce", () => {
+  const { p, atlas } = dailyFixture();
+  const yesterday = dayKey(new Date(Date.now() - 86400000));
+  p.today = { ...dailyDefaults(settings, yesterday), mode: "stop" };
+  p.session = { ...buildSession(atlas, p, settings, { ids: ["w152"] }), started: Date.now() - 86400000, graded: { w152: Rating.Easy } };
+  assert.deepEqual(effectivePlan(p, settings), dailyDefaults(settings));
+  assert.equal(wordDay(p).words.w152, undefined);
+  for (const value of ["", " ", "2 ", "+2", "-2", "1.0", "2e1", "2001"]) assert.equal(parseTotal(value, 2000), undefined);
+  assert.equal(parseTotal("0", 300), 0);
+  assert.equal(parseTotal("2000", 2000), 2000);
+});
+
+test("a 2000 new word session and unlimited reviews survive reload with bounded whole-path reads", () => {
+  const words = Array.from({ length: 2605 }, (_, i) => ref("w" + i, "mot" + i, i));
+  let reads = 0;
+  const path = new Proxy(words, { get(list, key, receiver) {
+    if (typeof key === "string" && /^\d+$/.test(key)) reads++;
+    return Reflect.get(list, key, receiver);
+  } });
+  const atlas = { words: path, byId: new Map(words.map(w => [w.id, w])) } as unknown as Atlas;
+  const p = seen(words.slice(0, 605).map(w => w.id));
+  const session = buildSession(atlas, p, { ...settings, dailyNew: 2000, dailyReviewCap: null });
+  assert.deepEqual(session.reviewIds, words.slice(0, 605).map(w => w.id));
+  assert.deepEqual(session.newIds, words.slice(605).map(w => w.id));
+  assert.ok(reads <= 3 * words.length, "collect the path once for selection and once for distractors");
+  session.unknown = [...session.newIds];
+  session.index = 1800;
+  const restored = sanitizeProgress(JSON.parse(JSON.stringify({ ...p, session })), "t");
+  assert.deepEqual(JSON.parse(JSON.stringify(restored.session)), JSON.parse(JSON.stringify(session)));
+});
+
+import { matchPair } from "./session.ts";
+
+test("pairing keeps its matches, rejects an old phase, and never changes the schedule or vocabulary totals", () => {
+  const { p, atlas } = dailyFixture();
+  const ids = ["w0", "w1", "w2", "w3", "w4"];
+  const step = { id: ids[0], kind: "pairing" as const, ids };
+  const original = { ...buildSession(atlas, p, settings, { ids }), steps: [step] };
+  store.progress(() => ({ ...p, session: original }));
+  matchPair(step, "w0", "w0");
+  matchPair(step, "w1", "w2");
+  assert.deepEqual(store.get().progress.mistakes, []);
+  const current = store.get().progress.session!.steps[0];
+  assert.ok(current.kind === "pairing");
+  matchPair(current, "w1", "w2");
+  const saved = sanitizeProgress(JSON.parse(JSON.stringify(store.get().progress)), "t");
+  assert.deepEqual(saved.session?.steps[0], { ...step, matched: ["w0"], misses: 1 });
+  assert.deepEqual(saved.cards, p.cards);
+  assert.deepEqual(saved.days, p.days);
+  assert.deepEqual(saved.mistakes, ["w1"]);
+  assert.deepEqual(counts(wordDay(saved)), { learned: 12, reviewed: 12 });
+});
+
+test("live replans shrink, stop, refill, repeat and change one range without spending the other quota", () => {
+  const { atlas, p } = dailyFixture();
+  const day = dayKey();
+  const due = Array.from({ length: 8 }, (_, i) => "w" + (12 + i));
+  const fresh = Array.from({ length: 8 }, (_, i) => "w" + (152 + i));
+  const target = { ...dailyDefaults(settings), dailyNew: 20, dailyReviewCap: 20 };
+  const original = structuredClone(p);
+  let current = p;
+  function apply(patch: Partial<typeof target>, newIds: string[], reviewIds: string[]) {
+    current = rearrange(atlas, current, settings, { ...target, ...patch });
+    assert.deepEqual(current.session?.newIds ?? [], newIds);
+    assert.deepEqual(current.session?.reviewIds ?? [], reviewIds);
+    assert.deepEqual(current.cards, original.cards);
+    assert.deepEqual(current.days, original.days);
+    assert.deepEqual(current.mistakes, original.mistakes);
+    assert.deepEqual(wordDay(current, day), wordDay(original, day));
+  }
+  apply({}, fresh, due);
+  apply({ dailyNew: 10 }, [], due);
+  apply({ dailyReviewCap: 10 }, fresh, []);
+  apply({ dailyNew: 10, dailyReviewCap: 10 }, [], []);
+  assert.equal(current.session, null);
+  apply({}, fresh, due);
+  apply({}, fresh, due);
+  apply({ mode: "new" }, fresh, []);
+  apply({ mode: "review" }, [], due);
+  apply({ mode: "stop" }, [], []);
+  assert.deepEqual(current.today, { ...target, mode: "stop" });
+  current = { ...current, decks: [{ id: "d-test1", words: ["w6", "w14", "w155", "w157"], created: 1, name: "小组" }] };
+  const selected = { ...target.newScope, studyDecks: ["d-test1"] };
+  apply({ newScope: selected }, ["w155", "w157"], due);
+  apply({ newScope: selected, reviewScope: selected }, ["w155", "w157"], ["w14"]);
+  apply({ newScope: { ...target.newScope, studyDecks: [CORE_DECK] } }, fresh, due);
+  assert.equal(todayPlan(atlas, current, settings, current.today).overflowDue, 120);
+});
+
+test("pending feedback keeps active answer time through replan, stop and reload without double billing", () => {
+  const { p, atlas } = dailyFixture();
+  const plan = { ...dailyDefaults(settings), dailyNew: 13, dailyReviewCap: 14 };
+  store.progress(() => rearrange(atlas, p, settings, plan));
+  const step = store.get().progress.session!.steps[0];
+  assert.ok(step.kind !== "intro" && step.kind !== "pairing");
+  answer(atlas, step, true, Rating.Good, step.id, false, false, 13);
+  const graded = store.get().progress;
+  const original = p.days[dayKey()];
+  assert.equal(graded.days[dayKey()].t, original.t + 13);
+  assert.equal(graded.session?.seconds, 13);
+  const stopped = rearrange(atlas, graded, settings, { ...plan, mode: "stop" });
+  assert.equal(stopped.days[dayKey()].t, original.t + 13);
+  const adjusted = rearrange(atlas, graded, settings, plan);
+  const refreshed = sanitizeProgress(JSON.parse(JSON.stringify(adjusted)), p.datasetId);
+  assert.deepEqual(refreshed.session?.pending, graded.session?.pending);
+  store.progress(() => refreshed);
+  advance(6);
+  assert.equal(store.get().progress.days[dayKey()].t, original.t + 19);
+  assert.equal(store.get().progress.session?.seconds, 19);
+  store.progress(() => rearrange(atlas, p, settings, plan));
+  const second = store.get().progress.session!.steps[0];
+  assert.ok(second.kind !== "intro" && second.kind !== "pairing");
+  answer(atlas, second, false, Rating.Again, "wrong", false, false, 66);
+  assert.ok(regradePending(Rating.Good));
+  advance(54);
+  assert.equal(store.get().progress.days[dayKey()].t, original.t + 90);
+  assert.ok(undoLastStep());
+  assert.deepEqual(store.get().progress.days, p.days);
+});
+
+for (const side of ["review", "new"] as const) {
+  test(`replanning preserves current pairing and retries when ${side} reaches its cap or runs out of candidates`, () => {
+    const { p, atlas } = dailyFixture();
+    const ids = Array.from({ length: 5 }, (_, i) => "w" + ((side === "new" ? 140 : 0) + i));
+    const pairing: Step = { id: ids[0], kind: "pairing", ids, matched: [ids[0]], misses: 1 };
+    const retry: Step = { id: ids[4], kind: "meaning", retry: true };
+    const plan = { ...dailyDefaults(settings), dailyNew: 12, dailyReviewCap: 12 };
+    p.today = plan;
+    p.session = {
+      ...buildSession(atlas, p, settings), source: "daily", steps: [pairing, retry],
+      graded: Object.fromEntries(ids.map(id => [id, Rating.Again])),
+      newIds: side === "new" ? ids : [], reviewIds: side === "review" ? ids : [],
+    };
+    const scope = side === "new" ? "newScope" : "reviewScope";
+    const target = side === "new" ? "dailyNew" : "dailyReviewCap";
+    const opposite = side === "new" ? "dailyReviewCap" : "dailyNew";
+    p.decks = [{ id: "d-drills", created: 1, name: "练习", words: ids }];
+    const limited = { ...plan, [scope]: { ...plan[scope], studyDecks: ["d-drills"] } };
+    for (const next of [plan, { ...plan, [opposite]: 15 }, { ...limited, [target]: side === "new" ? 20 : null }]) {
+      const result = rearrange(atlas, p, settings, next);
+      assert.deepEqual(result.session?.steps[0], pairing);
+      assert.ok(result.session?.steps.some(st => "retry" in st && st.retry && st.id === ids[4]));
+      assert.deepEqual(result.days, p.days);
+      assert.deepEqual(result.cards, p.cards);
+    }
+    for (const next of [
+      { ...plan, [target]: 11 }, { ...plan, [target]: 0 }, { ...plan, mode: "stop" as const },
+      { ...plan, [scope]: { ...plan[scope], studyDecks: ["d-other"] } },
+    ]) assert.equal(rearrange(atlas, p, settings, next).session, null);
+    p.suspendedLeeches = [ids[4]];
+    assert.equal(rearrange(atlas, p, settings, plan).session, null);
+  });
+}

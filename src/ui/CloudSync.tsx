@@ -2,7 +2,7 @@ import { Check, Cloud, CloudOff, Copy, Download, Eye, EyeOff, History, KeyRound,
 import QRCode from "qrcode";
 import { useEffect, useMemo, useState } from "react";
 import { downloadRawBackupFile } from "../lib/backup";
-import { dayKey } from "../store/store";
+import { dayKey, journeyGuard } from "../store/store";
 import { isSyncConfigured, type SyncHistoryItem } from "../sync/api";
 import { summarizeBackup } from "../sync/decide";
 import {
@@ -214,6 +214,7 @@ export function CloudSync() {
   };
 
   const onRestoreHistory = async (item: SyncHistoryItem) => {
+    const guard = journeyGuard();
     if (
       !(await confirmAction({
         title: "恢复云端历史版本？",
@@ -225,7 +226,7 @@ export function CloudSync() {
     }
     setRestoringId(item.id);
     try {
-      await restoreHistoryVersion(item.id);
+      if (!await restoreHistoryVersion(item.id, guard)) throw new Error("同步状态已变化，请重新选择历史版本。");
       toast("已恢复到所选历史版本", "ok");
       void loadHistory();
     } catch (err) {

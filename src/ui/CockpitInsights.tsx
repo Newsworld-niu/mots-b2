@@ -1,3 +1,4 @@
+import { runJourney } from "./journey";
 import { AlertTriangle, BarChart3, CalendarCheck, Compass, Flame, ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useAtlas } from "../atlas/context";
@@ -7,7 +8,7 @@ import { buildWeeklyRemediation } from "../lib/remediation";
 import { go } from "../lib/router";
 import { saveWeeklyPlan, toggleWeeklyPlanTask } from "../store/essays";
 import { buildSession, forgettingRiskCards } from "../store/session";
-import { store, useStore, useStoreShallow } from "../store/store";
+import { journeyGuard, store, useStore, useStoreShallow } from "../store/store";
 import { toast } from "./Toast";
 
 type CockpitTab = "trends" | "topics" | "rescue";
@@ -69,21 +70,20 @@ export function CockpitInsights() {
   const target = settings.targetScore || 75;
   const hasTrendData = EXAM_PARTS.some((p) => trends[p].points.length > 0);
 
+  const guard = journeyGuard();
   const rescueWords = () => {
     if (!risks.length) return;
     const full = store.get().progress;
-    if (full.session && !full.session.finished) {
-      go({ page: "learn" });
-      toast("当前已有进行中的复习旅程，先前往完成吧", "warn");
+    if (full.session && !full.session.finished && full.session.index < full.session.steps.length) {
+      toast("有旅程正在进行。请先完成本轮再开始自选复习。", "warn");
       return;
     }
-    const sess = buildSession(atlas, full, settings, {
-      ids: risks.map((r) => r.id),
-      reviewOnly: true,
-    });
-    if (!sess.steps.length) return;
-    store.progress((p) => ({ ...p, session: sess }));
-    go({ page: "learn" });
+    void runJourney(guard, "replace", () => {
+      const current = store.get();
+      const ids = forgettingRiskCards(atlas, current.progress, current.settings.retention, 8).map(r => r.id);
+      if (!ids.length) return;
+      store.progress(p => ({ ...p, session: buildSession(atlas, p, current.settings, { ids }) }));
+    }, () => go({ page: "learn" }));
   };
 
   const buildPlan = () => {

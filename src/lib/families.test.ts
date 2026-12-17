@@ -76,3 +76,29 @@ test("shared families appear in both decks with deck-specific members and counts
   assert.deepEqual(scopeFamilies(groups,new Set()),[]);
   assert.deepEqual(groups[0].words,["a","b","c"]);
 });
+
+test("each side checks actual family members inside its own decks, including the implicit core", async () => {
+  const { dailyDefaults } = await import("../store/daily.ts");
+  const { CORE_DECK, FAVORITES_DECK } = await import("../store/types.ts");
+  const f = FAMILIES[0];
+  const ids = [f.words[0], f.words[1], "outside"];
+  const words: WordRef[] = ids.map((id, order) => ({ id, word: id, zh: "词义", ipa: "", cefr: 0, topic: 0, media: 0, order }));
+  const atlas = { words, byId: new Map(words.map(w => [w.id, w])) } as Atlas;
+  const p = emptyProgress("t");
+  p.decks = [{ id: FAVORITES_DECK, name: "收藏", created: 1, words: ["outside"] }];
+  const plan = dailyDefaults({ ...defaultSettings, studyFamilies: [f.id],
+    newScope: { studyDecks: [FAVORITES_DECK] }, reviewScope: { studyDecks: [CORE_DECK] } });
+  p.cards[ids[0]] = { ...review(undefined, Rating.Good, Date.now() - 86400000), due: 0 };
+  const before = todayPlan(atlas, p, defaultSettings, plan);
+  assert.deepEqual(before.due, [ids[0]]);
+  assert.deepEqual(before.fresh, []);
+  assert.equal(before.newRange.invalid, true);
+  assert.equal(before.reviewRange.invalid, false);
+  p.coreMigrated = true;
+  p.decks.push({ id: CORE_DECK, name: "初始词本", created: 2, words: [ids[0], ids[1]] });
+  p.decks[0].words.push(ids[1]);
+  const after = todayPlan(atlas, p, defaultSettings, plan);
+  assert.equal(after.newRange.invalid, false);
+  assert.deepEqual(after.due, [ids[0]]);
+  assert.deepEqual(after.fresh, [ids[1]]);
+});

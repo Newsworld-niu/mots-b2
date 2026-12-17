@@ -20,6 +20,8 @@ export function useAtlas() {
  */
 export function useEntry(id: string | null | undefined) {
   const atlas = useAtlas();
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt(n => n + 1);
   const known = !!id && atlas.byId.has(id);
   const hit = known ? atlas.peek(id!) : undefined;
   const hasHit = !!hit;
@@ -51,7 +53,7 @@ export function useEntry(id: string | null | undefined) {
     return () => {
       live = false;
     };
-  }, [atlas, id, hasHit]);
+  }, [atlas, id, hasHit, attempt]);
 
   let entry: Entry | undefined;
   if (known) {
@@ -64,8 +66,8 @@ export function useEntry(id: string | null | undefined) {
     last.current = entry ? { entry, atlas } : null;
   });
   // a word that is not in the atlas (an old link, a deleted own word): say so instead of loading forever
-  if (id && !known) return { entry: undefined, error: `没有找到词条 ${id}` };
-  return { entry, error: !entry && error && error.id === id && error.atlas === atlas ? error.message : null };
+  if (id && !known) return { entry: undefined, retry, error: `没有找到词条 ${id}` };
+  return { entry, retry, error: !entry && error && error.id === id && error.atlas === atlas ? error.message : null };
 }
 
 /** Warm the chunks for a list of ids (e.g. a learning session). */

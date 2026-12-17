@@ -1,3 +1,10 @@
+import { compactVocab, legacyCompletion, preserveLegacyScores, pruneDailyQueue } from "./daily";
+import {
+  JOURNAL, captureJourney, exclusiveJourney, matchesJourney, newerJourney, protectJourney, publish, rebaseMembership, replayEdits,
+  readJournal, restoredSettings, restoreJourney, revision, withRevision,
+  type JourneyGuard, type JourneyAction, type JourneyResult,
+} from "./journey";
+import { dayKey } from "./types";
 import { useRef, useSyncExternalStore } from "react";
 import { migrateAliases as migrateAliasesPure, type AliasMap } from "./aliases";
 import { createBackupActions } from "./backup";
@@ -33,7 +40,7 @@ import {
   type JobGuard,
   type StoredJob,
 } from "./card-heavy";
-import { sanitizeProgress, sanitizeSettings } from "./sanitize";
+import { isObj, sanitizeProgress, sanitizeSettings } from "./sanitize";
 import {
   SETTINGS_KEY,
   compactProgressForLocalStorage,
@@ -81,9 +88,44 @@ function write(key: string, value: unknown) {
   }
 }
 
+let journalText: string | null = null;
+let journal = readJournal(null);
+function currentJournal() {
+  if (typeof localStorage === "undefined") return journal;
+  const text = localStorage.getItem(JOURNAL);
+  if (journalText !== text) {
+    journal = readJournal(text);
+    journalText = text;
+  }
+  return journal;
+}
+
+function loadSettings() {
+  const raw = read(SETTINGS_KEY);
+  try {
+    return restoredSettings(raw, currentJournal());
+  } catch (error) {
+    console.warn("无法读取计划设置", error);
+    return sanitizeSettings(raw);
+  }
+}
+
+function recover(p: Progress) {
+  try {
+    return pruneDailyQueue(purgeTombstonedCustomWords(restoreJourney(p, currentJournal())));
+  } catch (error) {
+    console.warn("无法恢复旅程", error);
+    return p;
+  }
+}
+
+let lastMirror: string | null = null;
+let settingsPatch: Partial<Settings> = {};
+let wholeSettingsSerial: number | undefined;
+let draft: State | undefined;
 let state: State = {
   progress: emptyProgress("word-atlas-open"),
-  settings: sanitizeSettings(read(SETTINGS_KEY)),
+  settings: loadSettings(),
   saveError: false,
   cardHeavyStatus: "ready",
 };
@@ -140,10 +182,11 @@ interface HeavyCtx {
   /** The progress last handed to a save: what a write still queued when the word list is left writes. */
   latest: Progress;
   /**
-   * Cards another tab wrote (newer than this tab holds) not read in yet (keys `kind:id`; an entry is replaced when a
-   * newer version is announced meanwhile). Until read, this tab takes nothing of them off and does not export.
+   * Cards announced by another tab or awaiting verification of an ambiguous custom index.
+   * Keys are `kind:id`; a new announcement replaces the token to invalidate an in-flight read.
+   * Until read, this tab takes nothing of them off and does not export.
    */
-  pendingFetch: Map<string, { kind: CardHeavyKind; id: string }>;
+  pendingFetch: Map<string, import("./card-heavy-io").CardFetch>;
   /**
    * In "legacy" mode after a failed write of a word list already migrated: the version of fb2-card-heavy the whole
    * progress in localStorage supersedes (kept there as `cardHeavyFallbackRev`, so a reload before the next write
@@ -265,6 +308,45 @@ function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
   return c.fallbackRev !== null ? { ...out, cardHeavyFallbackRev: c.fallbackRev } : out;
 }
 
+/** All paths, including asynchronous heavy-card fallback and vault compaction,
+ * rebase the journey projection. An older whole-dataset generation cannot write. */
+function writeMirror(p: Progress, value: unknown) {
+  const key = progressKey(p.datasetId);
+  const local = value;
+  try {
+    const raw = localStorage.getItem(key);
+    let latest = p;
+    if (raw && (p.datasetId !== loadedId || raw !== lastMirror)) {
+      const disk = sanitizeProgress(JSON.parse(raw), p.datasetId);
+      if ((disk.replacedAt ?? 0) > (p.replacedAt ?? 0)) return false;
+      if (disk.replacedAt === p.replacedAt) {
+        const base = p.datasetId === loadedId ? sanitizeProgress(parseRaw(lastMirror), p.datasetId) : undefined;
+        const members = rebaseMembership(base, p, disk);
+        latest = { ...protectJourney(p, disk), ...members };
+        value = { ...Object(value), ...members };
+      }
+    }
+    latest = restoreJourney(latest, currentJournal());
+    if (latest !== p) {
+      const { cards, days, mistakes, session, vocab, scoreHistory, today, journey } = pruneDailyQueue(purgeTombstonedCustomWords(latest));
+      value = { ...Object(value), cards, days, mistakes, session, vocab, scoreHistory, today, journey };
+    }
+    const text = JSON.stringify(value);
+    localStorage.setItem(key, text);
+    // Acknowledge the membership edits this tab actually made. On a rebase
+    // its in-memory baseline still differs from disk, so the next action
+    // reads the merged copy without replaying already flushed edits.
+    if (loadedId === p.datasetId) {
+      if (latest === p) lastMirror = text;
+      else if (p === state.progress) lastMirror = JSON.stringify(local);
+    }
+    return true;
+  } catch (error) {
+    console.warn("学习进度副本写入失败", error);
+    return false;
+  }
+}
+
 function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
   // The other tab's whole copy can be the only durable copy until this tab's transaction succeeds.
   if (c.protectWhole) return true;
@@ -272,7 +354,7 @@ function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
     const disk = parseRaw(readRaw(c.ds));
     if (disk && !readCardHeavyIndex(disk)) return true;
   }
-  return write(progressKey(c.ds), lsProgressFor(c, p, stripTexts));
+  return writeMirror(p, lsProgressFor(c, p, stripTexts));
 }
 
 /** Every card with a heavy part (a migration, an import or a reset writes them all). */
@@ -301,7 +383,7 @@ function heavyPending(c: HeavyCtx, p: Progress) {
 /** Put a new progress of `c`'s word list where it lives: memory when open, else what a queued write of it writes. */
 function setCtxProgress(c: HeavyCtx, p: Progress) {
   if (isLive(c)) {
-    state = { ...state, progress: p };
+    state = { ...state, progress: protectJourney(p, state.progress) };
     emit();
   } else {
     c.latest = p;
@@ -359,7 +441,7 @@ function keepWholeAfterFailure(c: HeavyCtx) {
   // leaving the migrated format: the whole copy supersedes what fb2-card-heavy holds up to the version this tab knows
   const fallbackRev = c.mode === "synced" ? Math.max(c.index.rev, c.fallbackRev ?? 0) : c.fallbackRev;
   const lightOrWhole = vaultSynced.has(c.ds) ? compactProgressForLocalStorage(now) : now;
-  const whole = !c.pendingFetch.size && write(progressKey(c.ds), fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
+  const whole = !c.pendingFetch.size && writeMirror(now, fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
   if (whole) {
     c.protectWhole = false;
     c.canDelta ||= c.mode === "synced";
@@ -431,7 +513,7 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
     if (r.next) p = r.next;
   }
   const jobOp = job !== undefined ? job : replace && c.clearJob ? null : undefined;
-  const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()));
+  const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()), c.unseenCustom);
   if (!replace && !changes.length && jobOp === undefined) {
     if (c.pendingFetch.size) { scheduleHeavyRetry(); return "failed"; }
     setBaseFrom(c, p);
@@ -632,7 +714,7 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
       c.mode = index ? "synced" : "legacy";
       c.index = index ?? { v: 1, rev: 0 };
       c.fallbackRev = index ? null : readCardHeavyFallbackRev(raw);
-      state = { ...state, progress: { ...sanitizeProgress(raw, ds), texts: state.progress.texts, essays: state.progress.essays } };
+      state = { ...state, progress: { ...recover(sanitizeProgress(raw, ds)), texts: state.progress.texts, essays: state.progress.essays } };
       c.latest = state.progress;
     }
     void hydrateVaultForDataset(ds);
@@ -830,6 +912,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
   if (typeof indexedDB === "undefined") return;
   const existing = vaultHydrating.get(datasetId);
   if (existing) return existing;
+  // Only the mirror that supplied vault data needs compacting. Rewriting a
+  // peer's already compact copy would echo storage events and pending edits.
+  const original = readRaw(datasetId);
   const task = (async () => {
     try {
       for (const key of listSnapshots(datasetId)) {
@@ -862,7 +947,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
           };
           emit();
         }
-        if (loadedId === datasetId) {
+        const source = original && (cur.texts?.length || cur.essays?.length) ? parseRaw(original) : null;
+        if (loadedId === datasetId && source && typeof source === "object" &&
+            ("texts" in source || "essays" in source) && readRaw(datasetId) === original) {
           storageSaveError = !writeLightProgress(hc, state.progress, true);
           syncSaveError();
         }
@@ -875,7 +962,9 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
   return task;
 }
 
+let notifiedSerial = journal.serial;
 function emit() {
+  notifiedSerial = journal.serial;
   listeners.forEach((l) => l());
 }
 
@@ -971,7 +1060,22 @@ export function flush(opts?: { skipHeavy?: boolean }) {
       }
     }
   }
-  const settingsOk = writeSettings ? write(SETTINGS_KEY, state.settings) : true;
+  let settingsOk = true;
+  if (writeSettings) {
+    // Write only the patch made in this tab over the most recently committed defaults.
+    const latest = loadSettings();
+    const settings = wholeSettingsSerial === journal.serial
+      ? state.settings : { ...latest, ...settingsPatch };
+    settingsOk = write(SETTINGS_KEY, { ...settings, ...(journal.serial ? { dailySerial: journal.serial } : {}) });
+    if (settingsOk) {
+      settingsPatch = {};
+      wholeSettingsSerial = undefined;
+    }
+    if (!shallowEqual(settings, state.settings)) {
+      state = { ...state, settings };
+      emit();
+    }
+  }
   storageSaveError = !(progressOk && settingsOk);
   syncSaveError();
 }
@@ -1134,22 +1238,98 @@ function retainCardContent(merged: Progress, cards: ReturnType<typeof heavyAll>)
   return light;
 }
 
-export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
+/**
+ * The journey on disk is newer than this late event, but the disk may hold a copy this tab wrote before it saw the
+ * event: the other tab's data is then only in the event. Put this tab's unsaved edits and what the event changed
+ * (`oldValue` → `incoming`) onto the disk copy. Undefined when the event is a replacement of the whole progress, not an edit.
+ */
+function replayLateWrite(oldValue: string | null, raw: unknown, incoming: Progress, actual: unknown, disk: Progress): Progress | undefined {
+  const before = parseRaw(oldValue);
+  const old = sanitizeProgress(before, disk.datasetId);
+  const prev = state.progress;
+  if (old.replacedAt !== incoming.replacedAt || prev.replacedAt !== incoming.replacedAt) return undefined;
+  const compact = !!readCardHeavyIndex(actual);
+  const local = replayEdits(sanitizeProgress(parseRaw(lastMirror), disk.datasetId),
+    compact ? compactCardHeavyForLocalStorage(prev, hc.index) : prev, disk);
+  const next = replayEdits(old, incoming, local);
+  // A whole copy next to compact ones (IndexedDB failing in the other tab) can be the only place its card content is
+  // in: like any event, it comes in as it is, with the version it names.
+  if ([raw, before].some(x => isObj(x) && (!!readCardHeavyIndex(x) !== compact || readCardHeavyFallbackRev(x) !== null))) {
+    next.edits = incoming.edits;
+    next.custom = incoming.custom;
+  }
+  // The learner's own study items have a merge of their own, which needs both copies whole.
+  const { customGrammar, grammarOverlays, grammarDecks, customExpr, customCommScenarios, customCommTopics, commOverlays, commCardLinks } = incoming;
+  return mergeTabCustomData(disk, sanitizeProgress(withCustomFields(next, {
+    customGrammar, grammarOverlays, grammarDecks, customExpr, customCommScenarios, customCommTopics, commOverlays, commCardLinks,
+  }), disk.datasetId));
+}
+
+export function handleStorageEvent(e: { key: string | null; newValue: string | null; oldValue?: string | null }): void {
   if (!e.newValue) return;
   try {
+    if (e.key === JOURNAL) {
+      refreshJourney();
+      return;
+    }
     if (e.key === SETTINGS_KEY) {
-      state = { ...state, settings: sanitizeSettings(JSON.parse(e.newValue)) };
+      const settings = restoredSettings(read(SETTINGS_KEY) ?? JSON.parse(e.newValue), currentJournal());
+      state = { ...state, settings: { ...settings, ...settingsPatch } };
     } else if (e.key === progressKey(state.progress.datasetId)) {
       const prev = state.progress;
-      const raw = JSON.parse(e.newValue) as unknown;
-      const incoming = sanitizeProgress(raw, prev.datasetId);
+      let mirror = e.newValue;
+      let raw = JSON.parse(mirror) as unknown;
+      let incoming = sanitizeProgress(raw, prev.datasetId);
+      // Only the words in the snapshot carrying the index or fallback revision
+      // were visible to its writer. Replaying a late write can add disk words.
+      let rawCustom = incoming.custom;
+      const stored = readRaw(prev.datasetId);
+      let membership = incoming;
+      let membershipMirror = mirror;
+      if (stored && stored !== mirror) {
+        // Delayed notifications can predate even the existence of a selected deck.
+        // Identify the current mirror before restoring or pruning its journey.
+        const actual = parseRaw(stored);
+        const disk = sanitizeProgress(actual, prev.datasetId);
+        // Native storage notifications describe completed writes. A legacy
+        // unversioned update without oldValue can also be delivered directly,
+        // while the disk still holds the unchanged local baseline.
+        if (disk.replacedAt === incoming.replacedAt && (e.oldValue !== undefined || disk.journey || stored !== lastMirror)) {
+          membership = disk;
+          membershipMirror = stored;
+        }
+        if (newerJourney(incoming, disk)) {
+          const late = e.oldValue === undefined ? undefined : replayLateWrite(e.oldValue, raw, incoming, actual, disk);
+          if (late) incoming = late;
+          else {
+            mirror = stored;
+            raw = actual;
+            incoming = disk;
+            rawCustom = disk.custom;
+          }
+        }
+      }
+      // Membership writes do not advance the journey revision. Replay only
+      // local edits since the last mirror, before a recovered queue can be
+      // pruned against the wrong decks. Never carry edits across a replacement.
+      if (incoming.replacedAt === prev.replacedAt) {
+        const base = sanitizeProgress(parseRaw(lastMirror), prev.datasetId);
+        incoming = { ...protectJourney(incoming, prev), ...rebaseMembership(base, prev, membership) };
+      }
+      incoming = recover(incoming);
+      if (prev.session && revision(incoming) === revision(prev) && prev.replacedAt === incoming.replacedAt &&
+          canonicalJson(prev.session) === canonicalJson(incoming.session)) incoming.session = prev.session;
+      // Baseline the disk members just observed, never the rebased result:
+      // it also contains unsaved local edits. A direct legacy notification
+      // can still supply the heavy-card payload independently of membership.
+      if (stored === membershipMirror) lastMirror = stored;
       if ((incoming.replacedAt ?? 0) > (prev.replacedAt ?? 0)) {
         cancelScheduledSave();
         progressDirty = false;
         heavyDirty = false;
         // the other tab replaced everything: its card content is read back from IndexedDB (or comes whole); what
         // this tab still had to write of the old progress is dropped
-        const started = adoptStoredProgress(prev.datasetId, e.newValue, syncFavorites(incoming), { drop: true });
+        const started = adoptStoredProgress(prev.datasetId, mirror, syncFavorites(incoming), { drop: true });
         invalidateBatches("replaced");
         emit();
         if (!started && typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
@@ -1179,19 +1359,19 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
         hc.legacyResave = true;
         hc.latest = syncFavorites({ ...retainCardContent(merged, heavyAll(prev)), texts, essays });
         state = { ...state, progress: hc.latest, cardHeavyStatus: "hydrating" };
-        heavyHydration = startCardHeavyHydration(hc, e.newValue);
+        heavyHydration = startCardHeavyHydration(hc, mirror);
         emit();
         return;
       }
       if ((status === "error" && !incomingIndex && fallback !== null) || (status === "ready" && !hc.hydrated && incomingIndex)) {
         const patches = status === "ready" && ioLoaded ? ioLoaded.captureHeavyPatch(hc.base, prev) : hc.pendingLocalPatch;
-        restartCardHeavyHydration(prev.datasetId, e.newValue, syncFavorites({ ...merged, texts, essays }), undefined, patches);
+        restartCardHeavyHydration(prev.datasetId, mirror, syncFavorites({ ...merged, texts, essays }), undefined, patches);
         emit();
         return;
       }
       if (status === "hydrating") {
         hc.storageSeq++;
-        hc.rawSeen = e.newValue;
+        hc.rawSeen = mirror;
         if (incomingIndex && (hc.mode === "legacy" || hc.legacyResave)) {
           const fields = heavyAll(prev);
           withCards.progress = retainCardContent(merged, fields);
@@ -1205,8 +1385,9 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           hc.fallbackRev = fallback;
         } else if (!incomingIndex && hc.mode === "synced") hc.legacyResave = true;
       }
+      const unseenCustom = () => new Set(Object.keys(merged.custom ?? {}).filter(id => !rawCustom?.[id]));
       if (!incomingIndex && status === "ready" && hc.hydrated && ioLoaded) {
-        const unseen = new Set(Object.keys(merged.custom ?? {}).filter(id => !incoming.custom?.[id]));
+        const unseen = unseenCustom();
         withCards = ioLoaded.reattachCards(prev, merged, hc.index, hc.index, hc.base, unseen, { fallbackRev: fallback, pending: hc.pendingFetch });
         hc.seen = null;
         if (fallback !== null) {
@@ -1227,7 +1408,7 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           hc.index = { ...hc.index, rev: Math.max(hc.index.rev, hc.fallbackRev ?? 0, fallback) };
           hc.fallbackRev = fallback;
         }
-      } else if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
+      } else if (incomingIndex && status === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, unseenCustom());
       else if (incomingIndex && !hc.hydrated && hc.fallbackRev === null && incomingIndex.rev >= hc.index.rev) {
         // still reading back: the newer index is the one to read with
         hc.mode = "synced";
@@ -1253,8 +1434,8 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       return;
     }
     emit();
-  } catch {
-    /* ignore malformed writes */
+  } catch (error) {
+    console.warn("无法读取其他页面的学习记录", error);
   }
 }
 
@@ -1263,19 +1444,19 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
  * card-heavy-io.ts; loaded by then, as this runs only once the word list was read back). The next save compares
  * every card again (this tab may hold changes not written yet); cards changed there are read in.
  */
-function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyIndex, incoming: Progress): { progress: Progress; resave: boolean } {
+function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyIndex, unseen: Set<string>): { progress: Progress; resave: boolean } {
   if (!ioLoaded) return { progress: merged, resave: false };
   const c = hc;
-  // own words the other tab's copy lacks (this tab's, carried back by the merge)
-  const unseen = new Set(Object.keys(merged.custom ?? {}).filter((id) => !incoming.custom?.[id]));
   if (index.rev >= c.index.rev) c.unseenCustom = unseen;
-  const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
+  const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen, { pending: c.pendingFetch });
   c.index = out.index;
   c.seen = null;
-  for (const [k, v] of c.pendingFetch) if (out.index[v.kind]?.[v.id] === undefined) c.pendingFetch.delete(k);
+  for (const [k, v] of c.pendingFetch) {
+    if (v.verify ? !out.progress.custom?.[v.id] : out.index[v.kind]?.[v.id] === undefined) c.pendingFetch.delete(k);
+  }
   if (out.fetch.length) {
     // each entry a new object: a read already under way leaves a card announced again meanwhile still to read
-    for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, { kind: f.kind, id: f.id });
+    for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, f);
     queueFetch(c);
   }
   return { progress: out.progress, resave: out.resave };
@@ -1305,8 +1486,10 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
   const backend = await cardHeavyBackend();
   const keys = list.map(({ kind, id }) => cardHeavyKey(ds, kind, id));
   let res = await backend.readKeys(ds, keys);
-  // a card missing may have been deleted again since, or not be visible yet: once more shortly
-  if (res.ok && res.records.length < list.length) {
+  // Only a missing announced version warrants a second read. For verification,
+  // a successful lookup with no record is itself the answer.
+  const returned = res.ok && res.records.length < list.length ? new Set(res.records.map(r => r.key)) : undefined;
+  if (returned && list.some((item, i) => !item.verify && !returned.has(keys[i]))) {
     await new Promise((r) => setTimeout(r, 120));
     res = await backend.readKeys(ds, keys);
   }
@@ -1316,14 +1499,19 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
     return false;
   }
   const found = new Map(res.records.map(r => [`${r.kind}:${r.id}`, r]));
+  let reindexed = false;
   const active = entries.filter(([key, token]) => {
     if (c.pendingFetch.get(key) !== token) return false;
     const listed = c.index[token.kind]?.[token.id];
     const record = found.get(key);
     if (record && listed !== undefined && record.hv < listed) { scheduleHeavyRetry(); return false; }
     c.pendingFetch.delete(key);
-    if (listed === undefined) return false;
-    if (record && record.hv > listed) c.index = { ...c.index, [token.kind]: { ...c.index[token.kind], [token.id]: record.hv } };
+    if (listed === undefined && !token.verify) return false;
+    if (token.kind === "c" && !state.progress.custom?.[token.id]) return false;
+    if (record && (listed === undefined || record.hv > listed)) {
+      c.index = { ...c.index, [token.kind]: { ...c.index[token.kind], [token.id]: record.hv } };
+      if (listed === undefined) reindexed = true;
+    }
     return true;
   }).map(([, token]) => token);
   const bases = new Map(list.map(({ kind, id }) => [`${kind}:${id}`, c.base[kind].get(id)]));
@@ -1337,7 +1525,7 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
     c.seen = null;
     state = { ...state, progress: out.progress };
     emit();
-    if (out.local && loadedId === ds) scheduleSave("progress");
+    if ((out.local || reindexed) && loadedId === ds) scheduleSave("progress");
   }
   return c.pendingFetch.size === 0;
 }
@@ -1387,6 +1575,114 @@ function writeSnapshot(p: Progress): string {
   return key;
 }
 
+/** Re-read under the write lock, not from a potentially delayed storage event. */
+export function refreshJourney() {
+  if (!loadedId || typeof localStorage === "undefined") return;
+  const raw = localStorage.getItem(progressKey(loadedId));
+  if (raw && raw !== lastMirror) handleStorageEvent({ key: progressKey(loadedId), newValue: raw });
+  const progress = restoreJourney(state.progress, currentJournal());
+  const stored = localStorage.getItem(SETTINGS_KEY);
+  const settings = stored || journal.daily
+    ? { ...restoredSettings(parseRaw(stored), journal), ...settingsPatch } : state.settings;
+  if (progress === state.progress && notifiedSerial === journal.serial && JSON.stringify(state.settings) === JSON.stringify(settings)) return;
+  state = { ...state, progress: purgeTombstonedCustomWords(progress), settings };
+  emit();
+}
+
+export const journeyGuard = () => captureJourney(state, datasetGen, journal.serial);
+
+let onCommitted: (() => void) | undefined;
+export function afterJourney(fn: () => void) {
+  if (draft) onCommitted = fn;
+  else fn();
+}
+
+/** Stage reducers privately. The journal setItem is the commit point for progress and
+ * optional defaults together. Never navigate, expose an undo, or enqueue a flush on rejection. */
+export async function commitJourney(
+  guard: JourneyGuard, action: JourneyAction, reduce: () => void,
+): Promise<JourneyResult> {
+  let committed = false;
+  try {
+    return await exclusiveJourney<JourneyResult>(() => {
+      if (loadedId !== guard.dataset) return "conflict";
+      refreshJourney();
+      if (!matchesJourney(guard, journeyGuard(), action) || state.cardHeavyStatus !== "ready") return "conflict";
+      if (action === "resume") return "ok";
+      const before = state;
+      draft = before;
+      try {
+        reduce();
+        const changedSettings = draft.settings !== before.settings;
+        if (dayKey() !== guard.day) return "conflict";
+        if (!changedSettings && draft.progress === before.progress) return action === "start" ? "empty" : "conflict";
+        if (action === "replace" && before.progress.session !== draft.progress.session &&
+            draft.progress.today === before.progress.today) {
+          const legacy = legacyCompletion(before.progress, before.settings);
+          if (legacy && !legacy.tooLarge) draft.progress = { ...draft.progress, today: legacy.plan };
+        }
+        const p = draft.progress === before.progress ? before.progress : withRevision(before.progress,
+          { ...draft.progress, ...compactVocab(draft.progress, guard.day) },
+          action === "adjust" || action === "replace" || action === "start");
+        const settings = draft.settings;
+        const publication = publish(currentJournal(), p !== before.progress ? p : undefined, changedSettings ? settings : undefined);
+        journal = publication.journal;
+        journalText = publication.text;
+        committed = true;
+        state = { ...before, progress: p, settings };
+        onCommitted?.();
+        if (changedSettings) {
+          wholeSettingsSerial = journal.serial;
+          settingsPatch = {};
+          settingsDirty = true;
+        }
+        if (p !== before.progress) progressDirty = true;
+      } finally {
+        draft = undefined;
+        onCommitted = undefined;
+      }
+      emit();
+      flush();
+      return storageSaveError || hc.protectWhole ? "partial" : "ok";
+    });
+  } catch (error) {
+    console.error("提交今日旅程失败", error);
+    return committed ? "partial" : "failed";
+  }
+}
+
+/** Destructive confirmations and file reads can outlive the score they were opened on.
+ * Keep the lock through persistence. Drop the obsolete recovery copy only once the
+ * replacement is durable, without touching another dataset's journal. */
+export async function replaceWhileCurrent<T>(guard: JourneyGuard, apply: () => T | Promise<T>): Promise<T> {
+  const result = await exclusiveJourney<"conflict" | { value: T }>(async () => {
+    refreshJourney();
+    if (!matchesJourney(guard, journeyGuard(), "replace")) return "conflict";
+    const value = await apply();
+    const p = state.progress;
+    if (p.datasetId === guard.dataset && p.replacedAt !== guard.replaced && !state.saveError) {
+      const current = currentJournal();
+      const defaultsChanged = journeyGuard().defaults !== guard.defaults;
+      if (current.heads[p.datasetId] || defaultsChanged) {
+        const heads = { ...current.heads };
+        delete heads[p.datasetId];
+        const publication = publish({ ...current, heads }, undefined, defaultsChanged ? state.settings : undefined);
+        journal = publication.journal;
+        journalText = publication.text;
+        if (defaultsChanged) {
+          wholeSettingsSerial = journal.serial;
+          settingsDirty = true;
+          flush();
+        }
+      }
+    }
+    return { value };
+  });
+  if (result === "unavailable") throw new Error("当前环境不支持跨页锁，无法安全替换学习记录。");
+  if (result === "conflict") throw new Error("日期、计划或学习进度已变化，请核对后重新操作。");
+  return result.value;
+}
+
 export const store = {
   get: () => state,
   /** Move alias records onto their primary ids. Saves a snapshot first; changes nothing when already migrated. */
@@ -1394,7 +1690,7 @@ export const store = {
     const { progress, report } = migrateAliasesPure(state.progress, aliases);
     if (!report.changed) return { ...report, snapshot: null as string | null };
     const snapshot = writeSnapshot(state.progress);
-    state = { ...state, progress: syncFavorites(progress) };
+    state = { ...state, progress: syncFavorites(withRevision(state.progress, progress, true, true)) };
     markDirty("all");
     emit();
     flush();
@@ -1405,7 +1701,8 @@ export const store = {
     const raw = read<Progress>(key);
     if (!raw) return false;
     const prevReplaced = state.progress.replacedAt ?? 0;
-    const restored = sanitizeProgress(raw, state.progress.datasetId);
+    if (raw.datasetId !== state.progress.datasetId) return false;
+    const restored = sanitizeProgress({ ...raw, session: null, today: undefined, journey: undefined }, state.progress.datasetId);
     state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
     markCardHeavyReplaced();
     markDirty("all");
@@ -1414,17 +1711,20 @@ export const store = {
     return true;
   },
   async restoreSnapshotAsync(key: string): Promise<boolean> {
+    const guard = journeyGuard();
     const raw = (await getSnapshotIdb(key)) ?? read<Progress>(key);
-    if (!raw) return false;
-    const prevReplaced = state.progress.replacedAt ?? 0;
-    const restored = sanitizeProgress(raw, state.progress.datasetId);
-    state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
-    markCardHeavyReplaced();
-    markDirty("all");
-    emit();
-    flush();
-    await heavyChain;
-    return true;
+    if (!raw || raw.datasetId !== guard.dataset) return false;
+    return replaceWhileCurrent(guard, async () => {
+      const prevReplaced = state.progress.replacedAt ?? 0;
+      const restored = sanitizeProgress({ ...raw, session: null, today: undefined, journey: undefined }, guard.dataset);
+      state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
+      markCardHeavyReplaced();
+      markDirty("all");
+      emit();
+      flush();
+      await heavyChain;
+      return !state.saveError;
+    });
   },
   subscribe(l: () => void) {
     listeners.add(l);
@@ -1435,7 +1735,18 @@ export const store = {
     const switching = loadedId !== null && loadedId !== datasetId;
     const text = readRaw(datasetId);
     loadedId = datasetId;
-    const started = adoptStoredProgress(datasetId, text, sanitizeProgress(parseRaw(text), datasetId));
+    lastMirror = text;
+    const raw = parseRaw(text);
+    const loaded = sanitizeProgress(raw, datasetId);
+    // Make space for the first journal write even when an earlier client
+    // already filled the quota. Preserve the exact heavy-card representation.
+    if (isObj(raw) && isObj(raw.vocab) && Object.entries(raw.vocab).some(([day, row]) => {
+      const kept = loaded.vocab?.[day];
+      return !kept || (isObj(row) && isObj(row.changes) && Object.keys(row.changes).length > Object.keys(kept.changes ?? {}).length);
+    })) {
+      writeMirror(loaded, { ...raw, vocab: loaded.vocab, scoreHistory: loaded.scoreHistory });
+    }
+    const started = adoptStoredProgress(datasetId, lastMirror, recover(loaded));
     if (switching) invalidateBatches("dataset");
     emit();
     if (!started) void hydrateVaultForDataset(datasetId);
@@ -1485,7 +1796,7 @@ export const store = {
     // on progress as it is now (it may have changed while the snapshot was written)
     const { progress, report } = migrateAliasesPure(state.progress, aliases);
     if (!report.changed) return { ...report, snapshot };
-    state = { ...state, progress: syncFavorites(progress) };
+    state = { ...state, progress: syncFavorites(withRevision(state.progress, progress, true, true)) };
     markDirty("all");
     emit();
     flush();
@@ -1535,8 +1846,25 @@ export const store = {
     return () => batchInvalidators.delete(fn);
   },
   progress(fn: (p: Progress) => Progress) {
+    if (draft) {
+      const previous = draft.progress;
+      let progress = fn(previous);
+      if (progress.session !== previous.session && progress.vocab === previous.vocab) {
+        const saved = preserveLegacyScores(previous);
+        if (saved !== previous) progress = { ...progress, vocab: saved.vocab, scoreHistory: saved.scoreHistory };
+      }
+      draft = { ...draft, progress };
+      return;
+    }
     const prev = state.progress;
-    const next = syncFavorites(fn(prev));
+    const value = fn(prev);
+    if (value === prev) return;
+    const membershipChanged = value.decks !== prev.decks || value.hidden !== prev.hidden || value.coreMigrated !== prev.coreMigrated ||
+      value.bookmarks !== prev.bookmarks || value.suspendedLeeches !== prev.suspendedLeeches;
+    const synced = syncFavorites(value);
+    const checked = membershipChanged ? pruneDailyQueue(synced) : synced;
+    const next = checked.session !== prev.session || checked.today !== prev.today
+      ? withRevision(prev, checked, true, true) : checked;
     if (prev.texts !== next.texts || prev.essays !== next.essays) heavyDirty = true;
     if (prev.texts?.length && !next.texts?.length) {
       pendingClearTexts.add(next.datasetId);
@@ -1553,6 +1881,11 @@ export const store = {
     scheduleSave("progress");
   },
   settings(patch: Partial<Settings>) {
+    if (draft) {
+      draft = { ...draft, settings: { ...draft.settings, ...patch } };
+      return;
+    }
+    settingsPatch = { ...settingsPatch, ...patch };
     state = { ...state, settings: { ...state.settings, ...patch } };
     emit();
     scheduleSave("settings");
@@ -1616,6 +1949,8 @@ export function toggleBookmark(id: string) {
 const backupActions = createBackupActions({
   getState: () => state,
   setState: (next) => {
+    wholeSettingsSerial = journal.serial;
+    settingsPatch = {};
     state = next;
   },
   updateSettings: (patch) => store.settings(patch),

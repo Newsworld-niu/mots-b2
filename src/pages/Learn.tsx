@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, Check, Lightbulb, RotateCcw, Share2, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import { focusRef, focusSense } from "../atlas/merge";
 import type { Accent, Entry, WordRef } from "../atlas/types";
@@ -13,10 +13,14 @@ import { articleVerdict } from "../lib/accent";
 import { AccentKeys } from "../ui/AccentKeys";
 import { ARTICLE_CHOICES, articleTone, isArticleCorrect, isSpellableHeadword, spellTarget } from "../lib/gender";
 import { useKeys } from "../lib/keys";
-import { useFamilies } from "../lib/families";
-import { answer, advance, buildSession, canRegradePending, canUndoStep, getPendingPrevCard, gradeFor, introduce, isTyped, recordMistake, regradePending, sessionStats, undoLastStep, type IntroVerdict } from "../store/session";
+import { requestFamilies, useFamilyStatus } from "../lib/families";
+import { effectivePlan, legacyCompletion } from "../store/daily";
+import { runJourney, startDaily, usePlanEditor } from "../ui/journey";
+import { openSheetCount } from "../ui/Sheet";
+import { answer, advance, buildSession, needsFamilies, canRegradePending, canUndoStep, getPendingPrevCard, gradeFor, introduce, isTyped, matchPair, regradePending, sessionStats, undoLastStep, type IntroVerdict } from "../store/session";
 import { formatInterval, preview, Rating, type Grade } from "../store/srs";
-import { store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
+import { journeyGuard, store, useStore, useStoreShallow, type ActiveSession, type QuizKind, type Step } from "../store/store";
+import { matchesJourney, type JourneyGuard } from "../store/journey";
 import { EntryView, Highlight, VoicePick } from "../ui/EntryView";
 import { Illustration, plateArticle } from "../ui/Illustration";
 import { Galaxy } from "../galaxy/Galaxy";
@@ -26,63 +30,129 @@ import { Speak } from "../ui/Speak";
 import { shareSession } from "../ui/shareSession";
 import { MixedText } from "../ui/MixedText";
 
+const Editing = createContext(false);
+const OpenEditor = createContext<() => void>(() => undefined);
+
+function Adjust({ session }: { session?: ActiveSession }) {
+  const show = useContext(OpenEditor);
+  const remaining = session && [
+    session.newIds.filter(id => !(id in session.graded)).length,
+    session.reviewIds.filter(id => !(id in session.graded)).length,
+  ];
+  return <button type="button" aria-label="调整今日计划" className="learn-adjust" onClick={show}
+    aria-description={remaining ? `本轮还剩新词 ${remaining[0]}、复习 ${remaining[1]}` : undefined}>
+    调整计划
+    {remaining && <small>{session?.source === "selection" ? "自选" : "剩余"} · 新 {remaining[0]} · 复 {remaining[1]}</small>}
+  </button>;
+}
+
+function useStepAction() {
+  const guard = journeyGuard();
+  const submitted = useRef<JourneyGuard | null>(null);
+  const editing = useContext(Editing);
+  return (reduce: () => void, success?: () => void) => {
+    if (editing || openSheetCount()) return;
+    // Two clicks can arrive before Web Locks grants even the first request.
+    // Only coalesce this component's own submission for the same phase.
+    if (submitted.current && matchesJourney(submitted.current, guard, "step")) return;
+    submitted.current = guard;
+    void runJourney(guard, "step", () => {
+      if (!openSheetCount()) reduce();
+    }, success).then(accepted => {
+      if (!accepted && submitted.current === guard) submitted.current = null;
+    });
+  };
+}
+
+// Card hydration can remount this page without an actual navigation. That must
+// not turn a remote clear into a new direct visit and recreate its queue.
+const learnVisits = new WeakSet<ReturnType<typeof useLocation>>();
+
 export function Learn() {
   const atlas = useAtlas();
-  const session = useStore((s) => s.progress.session);
-  const studyFamilies = useStore((s) => s.settings.studyFamilies);
-  const baseFamilies = useFamilies(Boolean(studyFamilies?.length));
-  const familiesReady = !studyFamilies?.length || baseFamilies.length > 0;
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!familiesReady) return;
+  const visit = useLocation();
+  useLayoutEffect(() => { learnVisits.add(visit); }, [visit]);
+  const { editing, show, editor, day } = usePlanEditor();
+  const session = useStore(s => s.progress.session);
+  const generation = useStore(s => s.progress.journey?.generation);
+  const [entry] = useState(() => {
     const { progress, settings } = store.get();
-    if (!progress.session) {
-      const s = buildSession(atlas, progress, settings);
-      if (!s.steps.length) {
-        go({ page: "today" }, null, true);
-        return;
-      }
-      store.progress((p) => ({ ...p, session: s }));
-    }
-  }, [atlas, familiesReady]);
-
-  const ids = useMemo(() => [...new Set(session?.steps.map((s) => s.id) ?? [])], [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  // the latest atlas, without loading the whole session again each time a card is changed (a new atlas)
-  const atlasRef = useRef(atlas);
-  atlasRef.current = atlas;
-  const atlasId = atlas.id;
+    return progress.session || learnVisits.has(visit) ? null : { guard: journeyGuard(), target: effectivePlan(progress, settings) };
+  });
+  const family = useFamilyStatus(!session && !!entry && needsFamilies(entry.target));
+  const attempted = useRef(false);
+  const [empty, setEmpty] = useState(!entry);
   useEffect(() => {
-    if (!ids.length) return;
-    let live = true;
-    const a = atlasRef.current;
-    // Load the first chunk before rendering, the rest in the background.
-    prefetch(a, ids.slice(0, 6)).then(() => live && setReady(true));
-    void prefetch(a, ids);
-    return () => {
-      live = false;
-    };
-  }, [atlasId, ids]);
+    if (session || editing) attempted.current = true;
+    if (!entry || attempted.current || (needsFamilies(entry.target) && family !== "ready")) return;
+    attempted.current = true;
+    if (day !== entry.guard.day || entry.target.mode === "stop" ||
+        (!entry.target.dailyNew && entry.target.dailyReviewCap === 0)) {
+      setEmpty(true);
+      return;
+    }
+    void startDaily(atlas, entry.guard, false).then(ok => { if (!ok) setEmpty(true); });
+  }, [session, atlas, family, entry, day, editing]);
 
-  useEffect(() => () => stopAudio(), []);
+  // Never gate the next question on an earlier prefetch. useEntry owns the current id.
+  useEffect(() => {
+    if (!session || session.finished) return;
+    const ids = session.steps.slice(session.index, session.index + 6).map(st => st.id);
+    void prefetch(atlas, [...new Set(ids)]);
+  }, [atlas, session]);
+  useLayoutEffect(() => () => stopAudio(), [generation, session?.id, session?.index]);
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    if (editing) {
+      wasEditing.current = true;
+      stopAudio();
+    } else if (wasEditing.current) {
+      wasEditing.current = false;
+      const frame = requestAnimationFrame(() => {
+        if (openSheetCount()) return;
+        const primary = document.querySelector<HTMLElement>(
+          ".feedback .btn-xl, .spell-field, .intro-verdict-row .btn-primary, .option:not([disabled]), .pairing button:not([disabled]), .summary-actions .btn-primary, .plan-idle .btn-ghost"
+        );
+        (primary ?? document.querySelector<HTMLElement>(".learn"))?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [editing]);
 
-  if (!session || !ready) return <div className="learn learn-loading"><span className="spinner" /></div>;
-  if (session.finished || session.index >= session.steps.length) return <Summary session={session} />;
-  return <Runner session={session} />;
+  const finished = session && (session.finished || session.index >= session.steps.length);
+  const missing = session && !finished && !atlas.byId.has(session.steps[session.index].id);
+  const waiting = entry && !empty && !attempted.current && !session;
+  const stopped = useStore(s => s.progress.today?.day === day && s.progress.today.mode === "stop");
+  return <OpenEditor.Provider value={() => { stopAudio(); setEmpty(true); show(); }}>
+    <Editing.Provider value={editing}>
+      {!session || missing || (finished && !Object.keys(session.graded).length) ? (
+        <div className="learn learn-loading" tabIndex={-1} inert={editing}><div className="panel plan-idle">
+          <p role="status">{missing ? "当前词卡已不可用" : stopped ? "今天已暂停" : waiting ?
+            family === "error" ? "词族加载失败" : "正在准备旅程…" : "暂无可继续的步骤"}</p>
+          {waiting && family === "error" && <button className="link" onClick={requestFamilies}>重试加载词族</button>}
+          <Adjust />
+          <button className="btn btn-ghost" onClick={() => go({ page: "today" })}>返回今日</button>
+        </div></div>
+      ) : finished ? <Summary session={session} stopped={stopped} /> : <Runner key={generation} session={session} />}
+      {editor}
+    </Editing.Provider>
+  </OpenEditor.Provider>;
 }
 
 function Runner({ session }: { session: ActiveSession }) {
+  const editing = useContext(Editing);
   const settingsAccent = useStore((s) => s.settings.accent);
   const [exVoice, setExVoice] = useState<Accent>(settingsAccent);
   const step = session.steps[session.index];
   const total = session.steps.length;
+  const act = useStepAction();
   const showUndo = canUndoStep(session.id) && !session.pending;
   const exit = () => {
     stopAudio();
     go({ page: "today" });
   };
   return (
-    <div className="learn">
+    <div className="learn" inert={editing} tabIndex={-1}>
       <header className="learn-top">
         <button className="icon-btn" onClick={exit} aria-label="暂停并返回">
           <X size={22} />
@@ -94,10 +164,7 @@ function Runner({ session }: { session: ActiveSession }) {
           <button
             type="button"
             className="icon-btn"
-            onClick={() => {
-              stopAudio();
-              undoLastStep();
-            }}
+            onClick={() => act(undoLastStep, stopAudio)}
             aria-label="撤销上一题"
             title="撤销上一题"
           >
@@ -108,29 +175,49 @@ function Runner({ session }: { session: ActiveSession }) {
           {session.index + 1}
           <small>/{total}</small>
         </span>
+        <Adjust session={session} />
         <AmbiencePicker />
       </header>
-      <div className="learn-stage" key={`${session.id}-${session.index}`}>
+      <div className="learn-stage" key={`${session.id}-${session.index}-${step.kind}-${step.id}`}>
         {step.kind === "intro" ? <Intro step={step} /> : step.kind === "pairing" ? <Pairing step={step} /> : <Quiz step={step} session={session} exVoice={exVoice} onExVoice={setExVoice} />}
       </div>
     </div>
   );
 }
 
-function useStepTimer() {
-  const t = useRef(performance.now());
-  return () => (performance.now() - t.current) / 1000;
+function useStepTimer(feedback = false) {
+  const editing = useContext(Editing);
+  const timer = useRef<{ start: number; paused?: number; feedback: boolean }>({ start: performance.now(), feedback });
+  useLayoutEffect(() => {
+    if (timer.current.feedback !== feedback) timer.current = { start: performance.now(), feedback };
+    const t = timer.current;
+    if (editing) t.paused = performance.now();
+    else if (t.paused !== undefined) {
+      t.start += performance.now() - t.paused;
+      t.paused = undefined;
+    }
+  }, [editing, feedback]);
+  return () => ((timer.current.paused ?? performance.now()) - timer.current.start) / 1000;
+}
+
+function EntryLoading({ error, retry }: { error: string | null; retry: () => void }) {
+  return error ? <div className="panel plan-idle">
+    <p role="alert">词条加载失败，请检查网络后重试。</p>
+    <button className="btn btn-ghost" onClick={retry}>重试加载词条</button>
+  </div> : <span className="spinner" />;
 }
 
 function Intro({ step }: { step: Extract<Step, { kind: "intro" }> }) {
   const atlas = useAtlas();
-  const { entry: raw } = useEntry(step.id);
+  const { entry: raw, error, retry } = useEntry(step.id);
   // the sense the deck studies comes first
   const entry = useMemo(() => raw && focusSense(raw, step.sense), [raw, step.sense]);
   const settings = useStore((s) => s.settings);
   const elapsed = useStepTimer();
+  const act = useStepAction();
   // a word sheet open on top (#/learn?w=…): nothing is read until it closes
-  const sheetOpen = !!useLocation().word;
+  const editing = useContext(Editing);
+  const sheetOpen = !!useLocation().word || editing;
   // read the word once when the card first shows (and again for another voice): changing this card, adding a
   // meaning or an example, or making another card gives a new entry, and must not read it out again. Not read
   // while a word sheet is open: once it closes, a card not read yet is; turning 自动播放 on reads it too.
@@ -144,16 +231,19 @@ function Intro({ step }: { step: Extract<Step, { kind: "intro" }> }) {
   }, [entry, atlas, step.id, settings.autoplay, settings.accent, sheetOpen]);
   const next = useCallback(
     (verdict: IntroVerdict) => {
-      stopAudio();
-      if (store.get().settings.sfx) void cue("flip");
-      introduce(step.id, verdict, elapsed());
+      if (!entry) return;
+      const seconds = elapsed();
+      act(() => introduce(step.id, verdict, seconds), () => {
+        stopAudio();
+        if (store.get().settings.sfx) void cue("flip");
+      });
     },
-    [elapsed, step.id],
+    [act, elapsed, step.id, entry],
   );
   // how far away 完全认识 puts the word
   const easy = useMemo(() => formatInterval(preview(undefined, Date.now(), settings.retention)[Rating.Easy]), [settings.retention]);
   useKeys({ Enter: () => next("known"), " ": () => next("known"), "1": () => next("unknown"), "2": () => next("known"), "3": () => next("mastered") });
-  if (!entry) return <span className="spinner" />;
+  if (!entry) return <EntryLoading error={error} retry={retry} />;
   return (
     <div className="intro">
       <p className="stage-label">
@@ -198,29 +288,29 @@ function Pairing({ step }: { step: PairingStep }) {
   const atlas = useAtlas();
   const settings = useStore((s) => s.settings);
   const elapsed = useStepTimer();
+  const act = useStepAction();
   const words = useMemo(() => step.ids.map((id) => atlas.byId.get(id)).filter((w): w is WordRef => !!w), [atlas, step.ids]);
   const left = useMemo(() => shuffle(words, hashSeed(step.id + "l")), [words, step.id]);
   const right = useMemo(() => shuffle(words, hashSeed(step.id + "r")), [words, step.id]);
   const [selL, setSelL] = useState<string | null>(null);
   const [selR, setSelR] = useState<string | null>(null);
-  const [done, setDone] = useState<string[]>([]);
+  const done = step.matched ?? [];
   const [bad, setBad] = useState<[string, string] | null>(null);
-  const [misses, setMisses] = useState(0);
-  const finished = words.length > 0 && done.length === words.length;
+  const misses = step.misses ?? 0;
+  const finished = words.length > 0 && words.every(w => done.includes(w.id));
 
-  const check = (l: string, r: string) => {
+  useEffect(() => {
     setSelL(null);
     setSelR(null);
-    if (l === r) {
-      setDone((d) => [...d, l]);
-      if (settings.sfx) void cue("correct");
-    } else {
-      setBad([l, r]);
-      setMisses((m) => m + 1);
-      recordMistake(l);
-      if (settings.sfx) void cue("wrong");
-      window.setTimeout(() => setBad(null), 450);
-    }
+  }, [step]);
+  const check = (l: string, r: string) => {
+    act(() => matchPair(step, l, r), () => {
+      if (settings.sfx) void cue(l === r ? "correct" : "wrong");
+      if (l !== r) {
+        setBad([l, r]);
+        window.setTimeout(() => setBad(null), 450);
+      }
+    });
   };
   const pickL = (id: string) => {
     if (done.includes(id)) return;
@@ -235,9 +325,9 @@ function Pairing({ step }: { step: PairingStep }) {
     else setSelR(id);
   };
   const next = useCallback(() => {
-    stopAudio();
-    advance(elapsed());
-  }, [elapsed]);
+    const seconds = elapsed();
+    act(() => advance(seconds), stopAudio);
+  }, [act, elapsed]);
 
   const keys: Record<string, () => void> = {};
   if (finished) {
@@ -251,8 +341,8 @@ function Pairing({ step }: { step: PairingStep }) {
 
   // nothing to pair (words missing from the index): skip quietly
   useEffect(() => {
-    if (words.length < 2) advance(0);
-  }, [words.length]);
+    if (words.length < 2) act(() => advance(0));
+  }, [words.length, act]);
 
   const tile = (w: WordRef, side: "l" | "r", i: number) => {
     const isDone = done.includes(w.id);
@@ -287,7 +377,7 @@ function Pairing({ step }: { step: PairingStep }) {
       {finished && (
         <footer className="learn-actions">
           <p className="pairing-result">{misses === 0 ? "全部配对正确！" : `完成，配错 ${misses} 次（已记入错词本）`}</p>
-          <button className="btn btn-primary btn-xl" onClick={next} ref={(b) => b?.focus({ preventScroll: true })}>
+          <button className="btn btn-primary btn-xl" onClick={next} ref={b => { if (!openSheetCount()) b?.focus({ preventScroll: true }); }}>
             继续 <ArrowRight size={20} />
           </button>
         </footer>
@@ -321,12 +411,13 @@ function Quiz({
 }) {
   const atlas = useAtlas();
   const ref = focusRef(atlas.byId.get(step.id)!, step.sense);
-  const { entry: raw } = useEntry(step.id);
+  const { entry: raw, error, retry } = useEntry(step.id);
   // a deck that studies another sense of this word asks that sense (avocat: 牛油果, not 律师)
   const entry = useMemo(() => raw && focusSense(raw, step.sense), [raw, step.sense]);
   const settings = useStore((s) => s.settings);
   const pending = session.pending;
-  const elapsed = useStepTimer();
+  const elapsed = useStepTimer(!!pending);
+  const act = useStepAction();
   const [hints, setHints] = useState(0);
   const [pureFr, setPureFr] = useState(readPureFr);
   const [peekZh, setPeekZh] = useState(false);
@@ -351,31 +442,32 @@ function Quiz({
   }, [entry]);
 
   const submit = useCallback(
-    (value: string, correct: boolean, accentOnly = false, articleWrong = false) => {
-      if (pending) return;
+    (value: string, correct: boolean, accentOnly = false, articleWrong = false, reveal = false) => {
+      if (pending || !entry) return;
       const ms = elapsed() * 1000;
-      if (correct) {
-        const el = document.querySelector<HTMLElement>(isTyped(step.kind) ? ".slots" : `[data-option="${value}"]`);
-        const r = el?.getBoundingClientRect();
-        if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
-      }
-      if (settings.sfx) void cue(correct ? "correct" : "wrong");
-      answer(atlas, step, correct, gradeFor(step.kind, correct, ms, hints > 0 || accentOnly), value, accentOnly, articleWrong);
-      if (entry) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+      act(() => answer(atlas, step, correct, gradeFor(step.kind, correct, ms, hints > 0 || accentOnly), value, accentOnly, articleWrong, ms / 1000), () => {
+        if (correct) {
+          const el = document.querySelector<HTMLElement>(isTyped(step.kind) ? ".slots" : `[data-option="${value}"]`);
+          const r = el?.getBoundingClientRect();
+          if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
+        }
+        if (settings.sfx) void cue(correct ? "correct" : "wrong");
+        if (reveal && entry) openWord(entry.id);
+        else if (entry && !openSheetCount()) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+      });
     },
-    [pending, elapsed, settings, atlas, step, hints, entry],
+    [act, pending, elapsed, settings, atlas, step, hints, entry],
   );
 
   const next = useCallback(() => {
-    stopAudio();
-    advance(elapsed());
-  }, [elapsed]);
+    const seconds = elapsed();
+    act(() => advance(seconds), stopAudio);
+  }, [act, elapsed]);
 
   /** 不会: counted as a miss, the answer is shown and the whole card opens to study it; 继续 goes on once it is closed. */
   const giveUp = useCallback(() => {
     if (pending || !entry) return;
-    submit("", false);
-    openWord(entry.id);
+    submit("", false, false, false, true);
   }, [pending, entry, submit]);
 
   const sentence = entry?.ex[0] ? gap(entry.ex[0].en, entry.w, entry.ex[0].hl) : null;
@@ -397,7 +489,8 @@ function Quiz({
   // listen and dictation play once when the question shows: a changed card (new entry, atlas or playSentence)
   // must not play it again. Undoing the answer asks the question again, and plays it again. Nothing plays while a
   // word sheet is open on top; once it closes, a question not played yet is.
-  const sheetOpen = !!useLocation().word;
+  const editing = useContext(Editing);
+  const sheetOpen = !!useLocation().word || editing;
   const autoPlayedKey = useRef("");
   const wasPending = useRef(false);
   useEffect(() => {
@@ -423,16 +516,13 @@ function Quiz({
     keys.Enter = next;
     keys[" "] = next;
     if (canRegrade) {
-      keys["1"] = () => regradePending(Rating.Again, atlas);
-      keys["2"] = () => regradePending(Rating.Hard, atlas);
-      keys["3"] = () => regradePending(Rating.Good, atlas);
-      keys["4"] = () => regradePending(Rating.Easy, atlas);
+      keys["1"] = () => act(() => regradePending(Rating.Again, atlas));
+      keys["2"] = () => act(() => regradePending(Rating.Hard, atlas));
+      keys["3"] = () => act(() => regradePending(Rating.Good, atlas));
+      keys["4"] = () => act(() => regradePending(Rating.Easy, atlas));
     }
     if (canUndoStep(session.id)) {
-      keys.z = () => {
-        stopAudio();
-        undoLastStep();
-      };
+      keys.z = () => act(undoLastStep, stopAudio);
     }
   } else if (kind === "gender") {
     ARTICLE_CHOICES.forEach((a, i) => (keys[String(i + 1)] = () => submit(a, isArticleCorrect(a, ref.g))));
@@ -442,9 +532,9 @@ function Quiz({
     options.forEach((o, i) => (keys[String(i + 1)] = () => submit(o.id, o.id === ref.id)));
   }
   if (!pending && !isTyped(kind)) keys["0"] = giveUp;
-  useKeys(keys);
+  useKeys(entry ? keys : {});
 
-  if (!entry) return <span className="spinner" />;
+  if (!entry) return <EntryLoading error={error} retry={retry} />;
   const target = kind === "dictation" && sentence ? sentence.hidden : spellTarget(entry);
 
   const promptEl = (
@@ -678,10 +768,10 @@ function Quiz({
           canUndo={canUndoStep(session.id)}
           prevCard={getPendingPrevCard(session.id, session.index)}
           retention={settings.retention}
-          onRegrade={(g) => regradePending(g, atlas)}
+          onRegrade={(g) => act(() => regradePending(g, atlas))}
           onUndo={() => {
-            stopAudio();
-            undoLastStep();
+
+            act(undoLastStep, stopAudio);
           }}
           onNext={next}
         />
@@ -854,7 +944,8 @@ function Feedback({
 }) {
   const atlas = useAtlas();
   const btn = useRef<HTMLButtonElement>(null);
-  const sheetOpen = useLocation().word !== null;
+  const editing = useContext(Editing);
+  const sheetOpen = useLocation().word !== null || editing;
   const intervals = useMemo(() => (canRegrade ? preview(prevCard, Date.now(), retention) : null), [canRegrade, prevCard, retention]);
   // focus "continue" on arrival and again once the word sheet closes, so Enter keeps going
   useEffect(() => {
@@ -943,31 +1034,33 @@ function Feedback({
   );
 }
 
-function Summary({ session }: { session: ActiveSession }) {
+function Summary({ session, stopped }: { session: ActiveSession; stopped: boolean }) {
   const atlas = useAtlas();
   useEffect(() => {
-    if (store.get().settings.sfx) void cue("complete");
-  }, []);
+    if (!stopped && store.get().settings.sfx) void cue("complete");
+  }, [stopped]);
+  const editing = useContext(Editing);
   const stats = sessionStats(session);
-  const words = [...new Set(session.steps.map((s) => s.id))].map((id) => atlas.byId.get(id)!).filter(Boolean);
+  const oversized = useStore(s => legacyCompletion(s.progress, s.settings)?.tooLarge);
+  const guard = useStoreShallow(journeyGuard);
+  const words = Object.keys(session.graded).map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
-  const minutes = Math.max(1, Math.round(((session.finished ?? Date.now()) - session.started) / 60000));
-  const done = () => {
+  const minutes = Math.max(1, Math.round((session.seconds ?? ((session.finished ?? Date.now()) - session.started) / 1000) / 60));
+  const done = () => void runJourney(guard, "replace", () => {
     store.progress((p) => ({ ...p, session: null }));
-    go({ page: "today" });
-  };
-  const again = () => {
-    const { progress, settings } = store.get();
-    store.progress((p) => ({ ...p, session: buildSession(atlas, progress, settings, { ids: wrong.map((w) => w.id) }) }));
-  };
+  }, () => go({ page: "today" }));
+  const again = () => void runJourney(guard, "replace", () => {
+    store.progress(p => ({ ...p, session: buildSession(atlas, p, store.get().settings, { ids: wrong.map(w => w.id) }) }));
+  });
   return (
-    <div className="learn summary">
+    <div className="learn summary" inert={editing} tabIndex={-1}>
       <div className="summary-card">
         <div className="summary-sky">
           <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
-          <p>今天点亮了 {words.length} 颗星</p>
+          <p>这一程点亮了 {words.length} 颗星</p>
         </div>
-        <p className="eyebrow">这一程结束了</p>
+        <Adjust />
+        <p className="eyebrow">{stopped ? "今天已暂停，可调整计划恢复" : "这一程结束了"}</p>
         <h1 className="display">{stats.accuracy >= 90 ? "漂亮的一程。" : stats.accuracy >= 60 ? "稳稳向前。" : "错过的，会再相遇。"}</h1>
         <div className="summary-stats">
           <Ring value={stats.accuracy / 100} size={128} tone={stats.accuracy >= 60 ? "sage" : "terra"}>
@@ -977,11 +1070,11 @@ function Summary({ session }: { session: ActiveSession }) {
           <dl>
             <div>
               <dt>新词</dt>
-              <dd>{session.newIds.length}</dd>
+              <dd>{stats.fresh}</dd>
             </div>
             <div>
               <dt>复习</dt>
-              <dd>{session.reviewIds.length}</dd>
+              <dd>{stats.reviewed}</dd>
             </div>
             <div>
               <dt>用时</dt>
@@ -1002,6 +1095,7 @@ function Summary({ session }: { session: ActiveSession }) {
           ))}
         </ul>
         <p className="summary-note">FSRS 已为每个词排好下次相遇的时间。答错的词，会更早回来。</p>
+        {oversized && <p className="summary-note">旧版总量超过可编辑上限。完成或重练将保留成绩，后续按每日设置安排。也可先调整今日计划。</p>}
         <div className="summary-actions">
           {wrong.length > 0 && (
             <button className="btn btn-ghost" onClick={again}>
@@ -1011,7 +1105,7 @@ function Summary({ session }: { session: ActiveSession }) {
           <button className="btn btn-ghost" onClick={() => shareSession(atlas, session)}>
             <Share2 size={18} /> 分享成绩卡
           </button>
-          <button className="btn btn-primary btn-xl" onClick={done} ref={(b) => b?.focus({ preventScroll: true })}>
+          <button className="btn btn-primary btn-xl" onClick={done} ref={b => { if (!editing) b?.focus({ preventScroll: true }); }}>
             完成 <ArrowRight size={20} />
           </button>
         </div>
