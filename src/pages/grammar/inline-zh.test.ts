@@ -423,9 +423,17 @@ const LOCKED_IPA = [
   "negation-nuances r6 [ply]",
   "negation-nuances r6 [plyz]",
   "negation-nuances r6 [plys]",
+  "negation-nuances r6 [plys]",
+  "negation-nuances r6 [ply]",
+  "negation-nuances r6 [plyz]",
+  "negation-nuances r6 [ply]",
   "negation-nuances decide5 [ply]",
   "negation-nuances decide5 [plyz]",
   "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [ply]",
+  "negation-nuances decide5 [plyz]",
+  "negation-nuances decide5 [ply]",
   // syntax-2 batch (tiered point): registre-inversion r3 ri-t-euphonique
   "registre-inversion r3 [t]",
 ];

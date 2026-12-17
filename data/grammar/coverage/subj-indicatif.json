@@ -1007,7 +1007,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "已确定先行词后的关系从句用直陈式", "status": "unchecked" }
       ],
-      "from": ["F-63", "A-14"]
+      "from": ["F-63", "A-14"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
+        ]
+      }
     },
     {
       "id": "si-rel-sought-neg-pref",
@@ -1240,7 +1248,8 @@
         "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
-          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
         ]
       }
     },
@@ -1267,7 +1276,8 @@
         "topic": "ne-expletif-comparatif",
         "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
         "peers": [
-          { "point": "subj-indicatif", "rule": "mood-ne-expletif" }
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-comp-bound" }
         ]
       }
     },

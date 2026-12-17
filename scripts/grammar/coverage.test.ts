@@ -2,7 +2,7 @@ import { indicativeDistractors } from "./compounds.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
+import { drillId, drillTier, normAnswer, orderRight } from "../../src/lib/grammar.ts";
 import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
 import { skipped } from "../../src/store/grammar-skip.ts";
@@ -78,6 +78,9 @@ const REQUIRED_ALL = [
   "comparaison-nuances",
   "temps-expr",
   "nombres-temps",
+  "negation",
+  "negation-nuances",
+  "restriction",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1204,6 +1207,8 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     ],
     "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
     "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
+    "ni-ni-definite-keep": ["restriction#rest-ni-ni-article", "articles-nuances#art-ni-definite-keep"],
+    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -3176,6 +3181,7 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     "relative-infinitive": ["infinitif#inf-relative", "relatifs#rel-ou-place", "relatifs-composes#rc-rien-quoi"],
     "relative-noun-subject-postposition": ["relatifs#rel-inversion", "mise-en-relief#mr-cest-clause-adv", "registre-inversion#ri-comme-inversion"],
     "relative-qui-no-elision": ["relatifs#rel-qui-subject", "mise-en-relief#mr-cest-qui"],
+    "restrictive-relative-mood": ["restriction#rest-il-ny-a-que-mood", "relatifs#rel-mood-boundary", "subj-indicatif#mood-relative-subj"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
   };
   const actualCross5b: Record<string, [string, ...string[]]> = {};
@@ -3876,6 +3882,8 @@ test("preposition-8b coverage batch (lieu, place-prep): contracts, locked pools,
     ],
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
     "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
+    "nulle-part-compound-order": ["lieu#lieu-nulle-part", "negation-nuances#nn-chain-position"],
+    "nulle-part-negation": ["negation#neg-personne-aucun-pos", "lieu#lieu-nulle-part"],
     "place-adverb-vs-preposition": ["lieu#lieu-adv-vs-prep", "adverbes#adv-position-long-place-time"],
     "spatial-prep-lequel": ["relatifs-composes#rc-ou-vs-dans-lequel", "lieu#lieu-locutions-de", "relatifs-composes#rc-prep-lequel"],
     "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
@@ -4508,6 +4516,7 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     "chez-person-as-place": ["lieu#lieu-maison-chez", "toniques#ton-after-prep", "y-en#y-place-and-a-thing"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
+    "aucun-indef-neg-det": ["indefinis#indef-aucun-personne-rien", "negation#neg-personne-aucun-pos"],
     "en-indefinite-pronouns-retain": ["y-en#en-quantity-adj-nuances", "indefinis#indef-quelques-plusieurs"],
     "entre-parmi-tonic": ["toniques#ton-after-prep", "lieu#lieu-entre-parmi"],
     "etre-a-possession": ["toniques#ton-etre-a", "poss-dem#poss-emphatic-a-moi"],
@@ -4523,11 +4532,14 @@ test("5c coverage batch (toniques, poss-dem, indefinis): contracts, locked pools
     "meme-position-meaning": ["adj-place#adj-meaning-shift", "indefinis#indef-meme-quelconque"],
     "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
     "ne-que-coord-tonic-blocker": ["pronoms-objet#obj-special-constructions", "toniques#ton-comparative"],
+    "neg-combos-sans-elliptic": ["negation-nuances#nn-chain-position", "indefinis#indef-neg-position-combos"],
     "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
+    "personne-rien-subject-neg": ["negation#neg-subject-neg", "indefinis#indef-aucun-personne-rien"],
     "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price", "poss-dem#poss-body-def"],
     "pronominal-prep-person-tonic": ["toniques#ton-after-prep", "pronominaux#pron-imperatif", "pronominaux#pron-prepositions-impersonal"],
     "pronoun-leur-vs-possessive-leurs": ["pronoms-objet#obj-coi-basic", "poss-dem#poss-adj-leur"],
     "quelque-approx-number": ["proportion#prop-approx-words", "indefinis#indef-literary-variants"],
+    "rien-personne-compound-pos": ["negation#neg-personne-aucun-pos", "indefinis#indef-neg-position-combos"],
     "tonic-left-dislocation": ["mise-en-relief#mr-dislocation", "toniques#ton-emphasis-standalone"],
     "tout-adv-vs-tous-pron": ["indefinis#indef-tous-pronunciation", "adverbes#adv-tout-agree"],
     "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases", "indefinis#indef-tout-adverb"],
@@ -4768,6 +4780,7 @@ test("3c coverage batch (participe-present, infinitif, passe-simple): contracts,
     "perception-inf-vs-ppres": ["infinitif#inf-perception-motion", "participe-present#ppres-subject-percep"],
     "perception-infinitive-syntax": ["causatif#caus-laisser-percep-order", "infinitif#inf-perception-motion"],
     "ppres-spell-pairs": ["participe-present#ppres-spell-pairs", "gerondif#ger-vs-ppres"],
+    "literary-ne-without-pas": ["negation-nuances#nn-ne-alone", "participe-present#ppres-neg-pronouns"],
     "ppres-vs-adj": ["participe-present#ppres-vs-adj", "gerondif#ger-vs-ppres"],
     "pronominal-infinitive": ["pronominaux#pron-infinitive-match", "infinitif#inf-pronominal"],
     "recit-passe-simple": ["passe-simple#ps-vs-imparfait", "pc-imparfait#recit-passe-simple"],
@@ -5498,9 +5511,15 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
-    "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
+    "ne-expletif-comparatif": [
+      "comparaison-nuances#cn-ne-expletif-le",
+      "negation-nuances#nn-ne-expletif-comp-bound",
+      "subj-indicatif#mood-ne-expletif",
+    ],
+    "ne-plus-que-restrictive": ["restriction#rest-sans-ni-and-combos", "comparatif#comp-plus-de-num"],
     "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
     "plus-de-number": ["comparatif#comp-plus-de-num", "comparaison-nuances#cn-plus-de-num", "proportion#prop-approx-words"],
+    "plus-pronunciation": ["negation-nuances#nn-plus-pronunciation", "comparatif#comp-plus-pron"],
     "relative-subjonctif": [
       "subj-indicatif#mood-relative-subj",
       "comparatif#comp-superlatif-nuances",
@@ -6708,4 +6727,1062 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
   const clockEx2 = clockRule.ex[1];
   assert.match(clockEx2[0], /moins le quart.*à\} midi.*onze heures.*et demie.*avant minuit/u);
   assert.doesNotMatch(clockEx2[1], /到达/u);
+});
+
+test("C7 provenance: accepts only legacy and T1-new closed rosters with strict candidate & decision coupling", () => {
+  const withDecision = (
+    f: Fixture,
+    positions: Record<string, string>,
+    cands: string[] = f.contract.candidates.map((c) => c.id),
+  ) => {
+    (f.contract.decisions as unknown[]).push({
+      id: "D1",
+      topic: "示例裁决",
+      positions,
+      ruling: "采纳条件仲裁结论，保留现行规则",
+      reason: "Fable 条件裁决只记入裁决与理由，不新增字段或名册条目。",
+      items: ["ask-where"],
+      candidates: cands,
+    });
+  };
+
+  const newFixture = () => {
+    const f = fixture();
+    const candidates = [
+      { by: "astra", id: "A-01", text: "询问地点" },
+      { by: "neon", id: "N-01", text: "询问地点" },
+      { by: "opus", id: "O-01", text: "询问地点" },
+    ];
+    f.contract.listers = [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ];
+    f.contract.candidates = candidates;
+    f.item.from = candidates.map((c) => c.id);
+    return f;
+  };
+
+  // Positive: legacy roster (fable/astra/opus) with decision
+  {
+    const f = fixture();
+    withDecision(f, { fable: "主讲规则", astra: "同意主讲" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  // Positive: new roster (astra/neon/opus) with Fable arbitration recorded only in ruling/reason
+  {
+    const f = newFixture();
+    withDecision(f, { astra: "归入常规层", neon: "改为辨认层", opus: "同意常规层" });
+    assert.deepEqual(f.check(), []);
+  }
+
+  const expectError = (label: string, build: () => Fixture, pattern: RegExp) => {
+    const f = build();
+    const errs = f.check();
+    assert.ok(
+      errs.some((e) => pattern.test(e)),
+      `${label}: expected ${pattern}, got:\n${errs.join("\n")}`,
+    );
+  };
+
+  // Wrong order (legacy & new)
+  expectError(
+    "legacy wrong order",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "saw-draft" },
+        { model: "fable", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong order",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "neon", mode: "saw-draft" },
+        { model: "astra", mode: "draft-author" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Wrong mode (legacy & new)
+  expectError(
+    "legacy wrong mode",
+    () => {
+      const f = fixture();
+      f.contract.listers[0].mode = "saw-draft";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "new wrong mode",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].mode = "draft-author";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in listers (no fallback to legacy)
+  expectError(
+    "listers missing third member",
+    () => {
+      const f = newFixture();
+      f.contract.listers = f.contract.listers.slice(0, 2);
+      return f;
+    },
+    /listers: expected three listers/,
+  );
+
+  // Mixed rosters & unknown model (no fallback, no free strings)
+  expectError(
+    "mixed fable + neon + opus",
+    () => {
+      const f = newFixture();
+      f.contract.listers = [
+        { model: "fable", mode: "draft-author" },
+        { model: "neon", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "mixed astra + fable + opus",
+    () => {
+      const f = fixture();
+      f.contract.listers = [
+        { model: "astra", mode: "draft-author" },
+        { model: "fable", mode: "saw-draft" },
+        { model: "opus", mode: "saw-draft" },
+      ];
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+  expectError(
+    "free string unknown model",
+    () => {
+      const f = newFixture();
+      f.contract.listers[1].model = "gemini";
+      return f;
+    },
+    /listers: unexpected provenance/,
+  );
+
+  // Missing lister in candidates (legacy & new)
+  expectError(
+    "legacy missing opus candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "opus");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "opus"\)/,
+  );
+  expectError(
+    "new missing neon candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates = f.contract.candidates.filter((c) => c.by !== "neon");
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidates: missing lister \(got "neon"\)/,
+  );
+
+  // Wrong prefix (legacy & new)
+  expectError(
+    "legacy wrong prefix",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new wrong prefix",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "neon", id: "A-02", text: "错误前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Cross-roster contamination: F-/fable in new roster, N-/neon in legacy roster
+  expectError(
+    "new roster rejects fable candidate",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "fable", id: "F-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "new roster rejects F- prefix on astra",
+    () => {
+      const f = newFixture();
+      f.contract.candidates.push({ by: "astra", id: "F-02", text: "旧前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects neon candidate",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "neon", id: "N-01", text: "跨名册" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+  expectError(
+    "legacy roster rejects N- prefix on astra",
+    () => {
+      const f = fixture();
+      f.contract.candidates.push({ by: "astra", id: "N-02", text: "新前缀" });
+      f.item.from = f.contract.candidates.map((c) => c.id);
+      return f;
+    },
+    /candidate: invalid nomination/,
+  );
+
+  // Decision positions: non-roster keys (legacy & new)
+  expectError(
+    "new roster rejects fable in decision.positions",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "立场二", fable: "裁决方不能进 positions" });
+      return f;
+    },
+    /decision\.positions\.fable: unknown key/,
+  );
+  expectError(
+    "legacy roster rejects neon in decision.positions",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "立场一", astra: "立场二", neon: "新名册成员不能进旧清单" });
+      return f;
+    },
+    /decision\.positions\.neon: unknown key/,
+  );
+  expectError(
+    "new roster rejects unknown decision.positions key",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", claude: "自由字符串" });
+      return f;
+    },
+    /decision\.positions\.claude: unknown key/,
+  );
+
+  // Decision positions: fewer than 2 non-empty positions (legacy & new)
+  expectError(
+    "legacy roster rejects single decision position",
+    () => {
+      const f = fixture();
+      withDecision(f, { fable: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects single decision position",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "仅一方立场" });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+  expectError(
+    "new roster rejects empty decision position value",
+    () => {
+      const f = newFixture();
+      withDecision(f, { astra: "立场一", neon: "   " });
+      return f;
+    },
+    /decision\.positions: expected two positions/,
+  );
+});
+
+test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new roster, pools, drills, cross, R10, R17, register & variant regressions", () => {
+  const BATCH_6A = ["negation", "negation-nuances", "restriction"] as const;
+  const ALL_KINDS = ["condition", "blocker", "exception", "register", "boundary", "error"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const pointById = (id: string) => {
+    const p = data.points.find((x) => x.id === id);
+    assert.ok(p, `missing point ${id}`);
+    return p;
+  };
+  const drillById = (pt: GrammarPoint, id: string) => {
+    const d = pt.drills.find((x) => x.id === id);
+    assert.ok(d, `missing drill ${id}`);
+    return d;
+  };
+  const writtenDrillById = (pt: GrammarPoint, id: string) => {
+    const d = drillById(pt, id);
+    assert.ok(d.k === "t" || d.k === "f" || d.k === "x", `expected written drill ${id}, got ${d.k}`);
+    return d;
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 1. New T1 roster (astra/neon/opus), locked nomination pools, kinds, strengths, pitfalls, per-item mapping
+  const pools6a: Record<(typeof BATCH_6A)[number], { a: number; n: number; o: number; items: number; must: number; pref: number; rec: number; decisions: number }> = {
+    negation: { a: 15, n: 15, o: 10, items: 37, must: 28, pref: 2, rec: 7, decisions: 3 },
+    "negation-nuances": { a: 13, n: 13, o: 9, items: 34, must: 17, pref: 4, rec: 13, decisions: 4 },
+    restriction: { a: 10, n: 10, o: 6, items: 26, must: 16, pref: 2, rec: 8, decisions: 3 },
+  };
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  type Contract6a = {
+    listers: { model: string; mode: string }[];
+    candidates: { id: string; by: string; text: string }[];
+    decisions: { id: string; topic: string; positions: Record<string, string>; ruling: string; items: string[]; candidates: string[] }[];
+    items: {
+      id: string;
+      kind: string;
+      strength: "must" | "preferred" | "recognize";
+      rule: string;
+      claim: string;
+      from: string[];
+      wrong?: string[];
+      examples: string[];
+      drills: { s: string; answer?: string; b?: [number, number] }[];
+      cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+    }[];
+  };
+
+  const actualCross6a: Record<string, [string, ...string[]]> = {};
+  const allCrossEndpoints = new Set<string>();
+  for (const src of files) {
+    const c = src.data as { items?: { cross?: { owner: { point: string }; peers: { point: string }[] } }[] } | undefined;
+    for (const item of c?.items ?? []) {
+      if (!item.cross) continue;
+      const pts = [item.cross.owner.point, ...item.cross.peers.map((p) => p.point)];
+      for (const a of pts) for (const b of pts) if (a !== b) allCrossEndpoints.add(`${a}->${b}`);
+    }
+  }
+
+  for (const id of BATCH_6A) {
+    const spec = pools6a[id];
+    const c = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract6a;
+    assert.deepEqual(c.listers, [
+      { model: "astra", mode: "draft-author" },
+      { model: "neon", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ], `${id}: must use new T1 provenance roster`);
+    assert.deepEqual(
+      c.candidates.map((x) => x.id).sort(),
+      [...ids("A-", spec.a), ...ids("N-", spec.n), ...ids("O-", spec.o)],
+      `${id}: locked candidate pool`,
+    );
+    for (const cand of c.candidates) {
+      assert.ok([...cand.text].length <= 40, `${id} candidate ${cand.id} > 40 chars: ${cand.text}`);
+      assertPaired(cand.text, "（", "）");
+      assertPaired(cand.text, "「", "」");
+    }
+    const usedCands = new Set(c.items.flatMap((i) => i.from));
+    for (const cand of c.candidates) {
+      assert.ok(usedCands.has(cand.id), `${id}: unclaimed candidate ${cand.id}`);
+    }
+    assert.equal(c.items.length, spec.items, `${id}: item count`);
+    assert.equal(c.decisions.length, spec.decisions, `${id}: decision count`);
+    for (const dec of c.decisions) {
+      for (const k of Object.keys(dec.positions)) {
+        assert.ok(["astra", "neon", "opus"].includes(k), `${id} ${dec.id}: non-roster key ${k}`);
+      }
+      assert.ok(Object.values(dec.positions).filter((v) => v.trim().length > 0).length >= 2, `${id} ${dec.id}: < 2 positions`);
+    }
+    const kinds = new Set(c.items.map((i) => i.kind));
+    for (const k of ALL_KINDS) assert.ok(kinds.has(k), `${id}: missing kind ${k}`);
+    assert.equal(c.items.filter((i) => i.strength === "must").length, spec.must, `${id}: must count`);
+    assert.equal(c.items.filter((i) => i.strength === "preferred").length, spec.pref, `${id}: preferred count`);
+    assert.equal(c.items.filter((i) => i.strength === "recognize").length, spec.rec, `${id}: recognize count`);
+
+    for (const item of c.items) {
+      assert.ok(item.examples.length >= 1, `${id}/${item.id}: missing examples`);
+      assert.ok(item.drills.length >= 1, `${id}/${item.id}: missing drills`);
+      if (item.kind === "error") {
+        assert.equal(item.strength, "must", `${id}/${item.id}: error item must be must`);
+        assert.ok(Array.isArray(item.wrong) && item.wrong.length >= 1, `${id}/${item.id}: error item missing wrong`);
+      } else {
+        assert.equal(item.wrong, undefined, `${id}/${item.id}: non-error item must not set wrong`);
+      }
+      if (item.cross) {
+        const sig: [string, ...string[]] = [
+          `${item.cross.owner.point}#${item.cross.owner.rule}`,
+          ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross6a[item.cross.topic]) {
+          assert.deepEqual(actualCross6a[item.cross.topic], sig, `inconsistent 6a cross ${item.cross.topic}`);
+        } else {
+          actualCross6a[item.cross.topic] = sig;
+        }
+      }
+    }
+  }
+
+  // 2. Exact cross-topic signatures (all 34 topics) & related <= 12
+  const expectedCross6a: Record<string, [string, ...string[]]> = {
+    "adv-neg-inf-order": ["adverbes#adv-position-inf-neg", "negation#neg-infinitive"],
+    "adv-neg-simple-scope": ["adverbes#adv-position-inf-neg", "negation#neg-simple-tense"],
+    "aucun-indef-neg-det": ["indefinis#indef-aucun-personne-rien", "negation#neg-personne-aucun-pos"],
+    "il-ny-a-que-qui-focus": ["restriction#rest-subject-seul", "mise-en-relief#mr-other-focus"],
+    "imperatif-neg-pronouns": ["imperatif#neg-pronoun", "double-pronoms#dp-imperatif-neg", "negation#neg-imperative"],
+    "literary-ne-without-pas": ["negation-nuances#nn-ne-alone", "participe-present#ppres-neg-pronouns"],
+    "ne-expletif-bridge-link": ["negation-nuances#nn-ne-expletif-subj", "negation#neg-expletif-bridge"],
+    "ne-expletif-comparatif": [
+      "comparaison-nuances#cn-ne-expletif-le",
+      "negation-nuances#nn-ne-expletif-comp-bound",
+      "subj-indicatif#mood-ne-expletif",
+    ],
+    "ne-expletif-subj": [
+      "subj-indicatif#mood-ne-expletif",
+      "anteriorite#ant-avant-ne-expletif",
+      "negation-nuances#nn-ne-expletif-subj",
+      "subjonctif#subj-b2-conjs",
+    ],
+    "ne-pas-que-not-only": ["negation-nuances#nn-pas-que", "restriction#rest-sans-ni-and-combos"],
+    "ne-plus-que-restrictive": ["restriction#rest-sans-ni-and-combos", "comparatif#comp-plus-de-num"],
+    "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
+    "ne-que-restriction-bridge": ["restriction#rest-ne-que-pos", "negation#neg-que-ni-bridge"],
+    "neg-article-de-negation": ["partitif#negation-de", "negation#neg-article-de"],
+    "neg-combos-sans-elliptic": ["negation-nuances#nn-chain-position", "indefinis#indef-neg-position-combos"],
+    "neg-compound-tense": ["negation#neg-compound-tense", "passe-compose#pc-word-order"],
+    "neg-question-si": ["negation#neg-replies-si-nonplus", "interrogation#int-neg-question-si"],
+    "negation-chain-combos": ["negation-nuances#nn-chain-position", "negation#neg-chain-and-encore"],
+    "negation-clitic-order": ["negation#neg-pronoun-order", "pronoms-objet#obj-place-simple-compound", "y-en#yen-position-neg"],
+    "ni-ni-article": ["restriction#rest-ni-ni-article", "articles-nuances#art-zero-structures"],
+    "ni-ni-definite-keep": ["restriction#rest-ni-ni-article", "articles-nuances#art-ni-definite-keep"],
+    "ni-ni-double-negation-bridge": ["restriction#rest-ni-ni-basic", "negation#neg-que-ni-bridge"],
+    "nulle-part-compound-order": ["lieu#lieu-nulle-part", "negation-nuances#nn-chain-position"],
+    "nulle-part-negation": ["negation#neg-personne-aucun-pos", "lieu#lieu-nulle-part"],
+    "pas-de-ni-de-vs-ni-ni": ["negation-nuances#nn-pas-de-ni-de", "restriction#rest-ni-ni-article"],
+    "personne-rien-subject-neg": ["negation#neg-subject-neg", "indefinis#indef-aucun-personne-rien"],
+    "plus-pronunciation": ["negation-nuances#nn-plus-pronunciation", "comparatif#comp-plus-pron"],
+    "register-keep-ne": ["negation-nuances#nn-register-ne", "registre-inversion#ri-register-upgrade"],
+    "restrictive-relative-mood": ["restriction#rest-il-ny-a-que-mood", "relatifs#rel-mood-boundary", "subj-indicatif#mood-relative-subj"],
+    "rien-personne-compound-pos": ["negation#neg-personne-aucun-pos", "indefinis#indef-neg-position-combos"],
+    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg"],
+    "sans-plus-infinitive": ["negation#neg-infinitive", "negation-nuances#nn-sans-neg"],
+    "seul-focus-emphasis": ["restriction#rest-subject-seul", "mise-en-relief#mr-other-focus"],
+    "spoken-ne-omission-bridge": ["negation-nuances#nn-register-ne", "negation#neg-register-ne"],
+  };
+  assert.deepEqual(actualCross6a, expectedCross6a);
+
+  for (const [pid, added] of [
+    ["negation", ["interrogation", "y-en", "imperatif", "double-pronoms", "adverbes", "lieu", "indefinis"]],
+    ["negation-nuances", ["registre-inversion", "articles-nuances", "lieu", "participe-present", "comparatif"]],
+    ["restriction", ["comparatif", "subj-indicatif"]],
+    ["comparatif", ["negation-nuances", "restriction"]],
+    ["subjonctif", ["negation-nuances"]],
+    ["subj-indicatif", ["negation-nuances", "restriction", "relatifs"]],
+    ["adverbes", ["negation"]],
+    ["relatifs", ["restriction", "subj-indicatif"]],
+    ["participe-present", ["negation-nuances"]],
+    ["mise-en-relief", ["restriction"]],
+  ] as const) {
+    const rel = pointById(pid).related ?? [];
+    assert.ok(rel.length <= 12, `${pid}: related length ${rel.length} > 12`);
+    for (const target of added) {
+      assert.ok(rel.includes(target), `${pid}: missing 6a related edge ${target}`);
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 6a related edge ${target}`);
+    }
+  }
+  // adverbes tail-append order preserved (negation inserted before registre-inversion)
+  const advRel = pointById("adverbes").related ?? [];
+  assert.ok(advRel.indexOf("negation") >= 0 && advRel.indexOf("negation") < advRel.indexOf("registre-inversion"));
+
+  // 3. New drills file: 100..150 retained, kind ratios, [form, reason], personLeak, per-rule >= 3, pure French ex
+  const raw6a = JSON.parse(readFileSync("data/grammar/new-drills/coverage-syntax-6a.json", "utf8")) as {
+    drills: Record<
+      string,
+      { k?: string; s?: string; q?: string; x?: [string, string][]; r?: string[]; a?: string[]; y?: string; h?: string; z?: string; g?: string }[]
+    >;
+  };
+  let totalNew = 0;
+  let personChecked = 0;
+  for (const id of BATCH_6A) {
+    const pt = pointById(id);
+    const list = raw6a.drills[id] ?? [];
+    totalNew += list.length;
+    const byKind = { c: 0, t: 0, f: 0, x: 0, o: 0 };
+    let okFix = 0;
+    for (const d of list) {
+      const k = (d.k ?? "c") as keyof typeof byKind;
+      byKind[k]++;
+      if (k === "f" && Array.isArray(d.r) && d.r.length === 0) okFix++;
+      for (const f of ["y", "h", "z"] as const) {
+        if (d[f]) assert.doesNotMatch(d[f]!, ABS_RE, `${id} new drill ${f} has ABS_RE: ${d[f]}`);
+      }
+      if (k === "c") {
+        assert.ok(Array.isArray(d.x) && d.x.length >= 2, `${id}: choice needs >= 2 x tuples: ${d.s}`);
+        for (const pair of d.x) {
+          assert.ok(Array.isArray(pair) && pair.length === 2 && pair[1].trim().length > 0, `${id}: bad x tuple in ${d.s}`);
+          assert.doesNotMatch(pair[1], ABS_RE, `${id}: distractor reason has ABS_RE: ${pair[1]}`);
+        }
+        const plain = (d.s ?? "").replace(/[[\]{}]/g, "");
+        const built = pt.drills.find((x) => x.k === "c" && x.s === plain);
+        assert.ok(built && built.k === "c", `${id}: missing built choice drill ${plain}`);
+        const ans = built.s.slice(built.b[0], built.b[1]);
+        for (const opt of built.o) {
+          if (opt === ans) continue;
+          assert.ok(built.e?.[opt]?.trim(), `${id}: built distractor ${opt} missing e in ${built.s}`);
+          if (built.g !== "rest-ni-subject-agree" && !/il n'y a que (?:moi|toi|nous|vous) qui/i.test(built.s)) {
+            assert.equal(personLeak(ans, opt), null, `${id}: person-only distractor ${opt} in ${built.s}`);
+            personChecked++;
+          }
+        }
+      }
+    }
+    assert.ok(byKind.c >= 20, `${id}: new choice ${byKind.c} < 20`);
+    assert.ok(byKind.t >= 2, `${id}: new typed ${byKind.t} < 2`);
+    assert.ok(byKind.f >= 10, `${id}: new fix ${byKind.f} < 10`);
+    assert.ok(okFix * 3 >= byKind.f && okFix * 3 <= byKind.f * 2, `${id}: new okFix ${okFix}/${byKind.f} out of [1/3, 2/3]`);
+    const ptC = pt.drills.filter((d) => d.k === "c").length;
+    const ptT = pt.drills.filter((d) => d.k === "t").length;
+    const ptF = pt.drills.filter((d) => d.k === "f");
+    const ptFOk = ptF.filter((d) => d.k === "f" && d.r.length === 0).length;
+    const ptFErr = ptF.length - ptFOk;
+    assert.ok(ptC >= 10, `${id}: total choice ${ptC} < 10`);
+    assert.ok(ptT >= 4, `${id}: total typed ${ptT} < 4`);
+    assert.ok(ptF.length >= 5 && ptFOk >= 2 && ptFErr >= 2, `${id}: total fix ${ptF.length} (ok ${ptFOk}, err ${ptFErr})`);
+    assert.ok(pt.drills.length >= 30 && pt.drills.length >= 3 * (pt.rules.length + pt.traps.length), `${id}: total drills floor`);
+    for (const r of pt.rules) {
+      const ruleDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(ruleDrills.length >= 3, `${id}/${r.id}: only ${ruleDrills.length} drills (< 3)`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex length ${r.ex.length}`);
+      for (const [fr] of r.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}|↔|[（）]/u, `${id}/${r.id}: non-French in ex: ${fr}`);
+      }
+    }
+  }
+  assert.equal(totalNew, 150, `6a total new drills=${totalNew}`);
+  assert.ok(totalNew >= 100 && totalNew <= 150, `6a total new drills ${totalNew} out of [100, 150]`);
+  assert.ok(personChecked >= 150, `6a person-leak checked ${personChecked} distractors`);
+
+  // 4. R10: negation:15osj2i & negation:l05pwj keep original IDs, space before '!', entries/2.json synced
+  const negPt = pointById("negation");
+  const nnPt = pointById("negation-nuances");
+  const restPt = pointById("restriction");
+
+  const dGasp = drillById(negPt, "negation:15osj2i");
+  assert.equal(dGasp.k, "o");
+  assert.equal(dGasp.s, "Ne gaspille pas l'eau !");
+  assert.equal(dGasp.g, "neg-imperative");
+  const dChance = drillById(negPt, "negation:l05pwj");
+  assert.equal(dChance.k, "o");
+  assert.equal(dChance.s, "Tu n'as pas de chance !");
+  assert.equal(dChance.g, "neg-article-de");
+  const shard2 = readFileSync("public/atlas/entries/2.json", "utf8");
+  assert.ok(shard2.includes("Tu n'as pas de chance !"), "entries/2.json must contain spaced chance example");
+  assert.ok(!shard2.includes("Tu n'as pas de chance!"), "entries/2.json must not contain unspaced chance!");
+
+  // 5. R17: negation-nuances:5a93wx aligned with lieu D-L01 + sprint gs-72/gs-73 why calibrated
+  const dR17 = drillById(nnPt, "negation-nuances:5a93wx");
+  assert.equal(dR17.k, "c");
+  assert.equal(dR17.s, "Pendant toute la grève des transports, nous ne sommes allés nulle part.");
+  assert.equal(dR17.s.slice(dR17.b[0], dR17.b[1]), "allés nulle part");
+  assert.ok(!dR17.o.includes("nulle part allés"), "5a93wx must not penalize literary mid-position nulle part allés");
+  assert.ok(dR17.o.includes("allés nul part"), "5a93wx must use ungrammatical distractor allés nul part");
+  const gs72 = GRAMMAR_SPRINT_BANK.find((x) => x.id === "gs-72");
+  const gs73 = GRAMMAR_SPRINT_BANK.find((x) => x.id === "gs-73");
+  assert.ok(gs72 && /可选/u.test(gs72.why), "gs-72 why must mark expletive ne as optional");
+  assert.ok(gs73 && /能力|无法|不能/u.test(gs73.why), "gs-73 why must note conditional ne saurait ability meaning");
+
+  // 6. Six register drills no longer penalize spoken ne-omission without explicit written-register anchor
+  for (const [pt, id, forbidden] of [
+    [negPt, "negation:2laurl", "ai trouvé personne"],
+    [negPt, "negation:3g78nr", "personne a répondu"],
+    [negPt, "negation:1n1wnsz", "rien marche"],
+    [restPt, "restriction:1wy8soz", "parlent"],
+    [restPt, "restriction:lybr2a", "avons vu"],
+    [restPt, "restriction:spf2z4", "veut"],
+  ] as const) {
+    const d = drillById(pt, id);
+    assert.equal(d.k, "c");
+    assert.ok(!d.o.includes(forbidden), `${id} must not use unanchored spoken ne-omission distractor '${forbidden}'`);
+  }
+  for (const id of ["restriction:1wy8soz", "restriction:lybr2a", "restriction:spf2z4"]) {
+    const d = drillById(restPt, id);
+    assert.match(d.h ?? "", /规范书面语/u, `${id} hint must anchor formal written register`);
+  }
+
+  // 7. restriction:cigty8 real gradeWritten: accepts all 4 order x number combinations & rejects invalid forms
+  const cig = writtenDrillById(restPt, "restriction:cigty8");
+  for (const ok of [
+    "Ni Paul ni Marie ne viendront.",
+    "Ni Paul ni Marie ne viendra.",
+    "Ni Marie ni Paul ne viendront.",
+    "Ni Marie ni Paul ne viendra.",
+  ]) {
+    assert.equal(gradeWritten(cig, ok).result, "right", `cigty8 must accept '${ok}'`);
+  }
+  for (const bad of ["Ni Paul ni Marie viendront.", "Pas Paul ni Marie ne viendront.", "Ni Paul ni Marie ne viendront pas."]) {
+    assert.equal(gradeWritten(cig, bad).result, "wrong", `cigty8 must reject '${bad}'`);
+  }
+
+  // 8. negation-nuances:1xq1nxj migrated & aligned with OQLF/TLFi and comparatif#comp-plus-pron (en plus / de plus allow /plys/ and /ply/)
+  const changes6a = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as (
+    | { from: string; to: string }
+    | { from: string; retired: string }
+  )[];
+  const plusChange = changes6a.find((c) => c.from === "negation-nuances:1xq1nxj");
+  assert.ok(plusChange && "to" in plusChange, "1xq1nxj must be migrated in drill-changes.json");
+  const dPlus = drillById(nnPt, plusChange.to);
+  assert.equal(dPlus.k, "c");
+  assert.equal(dPlus.s.slice(dPlus.b[0], dPlus.b[1]), "/plys/ ou /ply/");
+  assert.ok(nnPt.drillAliases?.[plusChange.to]?.includes("negation-nuances:1xq1nxj"), "1xq1nxj must be in drillAliases");
+  assert.equal(skipped(nnPt, dPlus, new Set(["negation-nuances:1xq1nxj"])), true, "old gramSkip for 1xq1nxj must skip migrated drill");
+  assert.doesNotMatch(dPlus.y ?? "", /读\s*s\s*就是肯定|不读\s*s\s*就是否定/u);
+
+  // 9. Frozen hits & LT baseline entries for all 3 6a points reduced to 0
+  const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
+  const batchFrozen = frozen.filter(
+    (f) => f.id.startsWith("negation:") || f.id.startsWith("negation-nuances:") || f.id.startsWith("restriction:"),
+  );
+  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 6a, got ${batchFrozen.length}`);
+  const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as {
+    entries: { point: string }[];
+  };
+  const batchLt = ltBase.entries.filter(
+    (e) => e.point === "negation" || e.point === "negation-nuances" || e.point === "restriction",
+  );
+  assert.equal(batchLt.length, 0, `expected 0 lt-baseline hits for 6a, got ${batchLt.length}`);
+
+  // 10. Rework seq 1 regressions (R1-R13): legal answers right, counterexample distractors fixed, per-form ex+drills complete
+  const findDrill = (pt: GrammarPoint, substr: string) => {
+    const d = pt.drills.find((x) => x.s.includes(substr));
+    assert.ok(d, `missing drill containing '${substr}' in ${pt.id}`);
+    return d;
+  };
+  const covNeg = JSON.parse(readFileSync("data/grammar/coverage/negation.json", "utf8")) as Contract6a;
+  const covNn = JSON.parse(readFileSync("data/grammar/coverage/negation-nuances.json", "utf8")) as Contract6a;
+  const covRest = JSON.parse(readFileSync("data/grammar/coverage/restriction.json", "utf8")) as Contract6a;
+  const itemOf = (c: Contract6a, id: string) => {
+    const it = c.items.find((x) => x.id === id);
+    assert.ok(it, `missing coverage item ${id}`);
+    return it;
+  };
+  const hasExAndDrill = (c: Contract6a, itemId: string, re: RegExp, label: string) => {
+    const it = itemOf(c, itemId);
+    assert.ok(it.examples.some((ex) => re.test(ex)), `${itemId}: missing example for ${label}`);
+    assert.ok(it.drills.some((d) => re.test(d.s)), `${itemId}: missing drill for ${label}`);
+  };
+
+  // R1: je ne puis pas is legal (Académie), never taught as forbidden or used as distractor
+  const nnFixedRule = nnPt.rules.find((r) => r.id === "nn-ne-alone-fixed")!;
+  assert.doesNotMatch(nnFixedRule.text, /固定单用\s*ne\s*不加\s*pas/u);
+  assert.match(nnFixedRule.text, /加\s*pas\s*也合法/u);
+  const dPuis = findDrill(nnPt, "Je ne puis accéder à votre demande.");
+  assert.equal(dPuis.k, "c");
+  assert.ok(!dPuis.o.includes("ne puis pas"), "11p3lgj must not penalize legal 'ne puis pas'");
+
+  // R2: negation decide step 2 must not lump ni...ni into 3rd person singular
+  assert.ok(negPt.decide && negPt.decide.length >= 2);
+  assert.doesNotMatch(negPt.decide[1], /aucun[^？]*ni\s*…\s*ni[^？]*作主语/u);
+  assert.match(negPt.decide[1], /ni\s*…\s*ni.*数与人称配合/u);
+
+  // R3: nn-register-ne & neg-register-ne homophony only for on + vowel verb, paired accurately
+  const nnRegRule = nnPt.rules.find((r) => r.id === "nn-register-ne")!;
+  const negRegRule = negPt.rules.find((r) => r.id === "neg-register-ne")!;
+  for (const r of [nnRegRule, negRegRule]) {
+    assert.doesNotMatch(r.text, /il n'y a pas.*同音|ce n'est pas.*同音/u);
+    assert.doesNotMatch(r.text, /on n'entend rien[^。；]*on a pas\s*(?:同音|相同)/u, `${r.id}: must not equate on n'entend rien with on a pas`);
+    assert.match(r.text, /on n'a pas[^。；]*on a pas[^。；]*同音/u, `${r.id}: must pair on n'a pas with on a pas`);
+    assert.match(r.text, /on n'entend rien[^。；]*on entend rien[^。；]*同音/u, `${r.id}: must pair on n'entend rien with on entend rien`);
+  }
+
+  // R4: five choice drills have visible cues excluding distractors
+  const dPasTout = findDrill(nnPt, "n'a pas tout retenu");
+  assert.equal(dPasTout.k, "c");
+  assert.match(dPasTout.s, /se souvient des règles principales/u);
+  const dDoute = findDrill(nnPt, "je ne doute pas que ce candidat ne réussisse");
+  assert.equal(dDoute.k, "c");
+  assert.match(dDoute.s, /remarquable/u);
+  const dBus = findDrill(restPt, "ne dessert que le centre-ville");
+  assert.equal(dBus.k, "c");
+  assert.match(dBus.s, /cœur de la ville|sans arrêt en banlieue/u);
+  const dColis = findDrill(restPt, "n'arrivera qu'en fin de semaine");
+  assert.equal(dColis.k, "c");
+  assert.match(dColis.s, /samedi/u);
+  const dManuel = findDrill(restPt, "n'a consulté ni ce manuel ni cet article");
+  assert.equal(dManuel.k, "c");
+  assert.match(dManuel.s, /deux documents précis/u);
+
+  // R5: negation contrast drill does not penalize un thé / de thé; nn-register-ne Il n'y a plus has full-room cue
+  const dThe = findDrill(negPt, "Je ne prends pas du thé, mais du café le matin.");
+  if (dThe.k === "c") {
+    assert.ok(!dThe.o.includes("un thé") && !dThe.o.includes("de thé"));
+  } else {
+    assert.equal(dThe.k, "f");
+    assert.deepEqual(dThe.r, []);
+  }
+  const dPlace = findDrill(nnPt, "Il n'y a plus de place");
+  assert.equal(dPlace.k, "c");
+  assert.match(dPlace.s, /complète/u);
+
+  // R6: ne...plus seulement is grammatical with different meaning; 1u5uu9k & 190yib3 fixed
+  const restCombosRule = restPt.rules.find((r) => r.id === "rest-sans-ni-and-combos")!;
+  assert.match(restCombosRule.text, /ne\s*…\s*plus seulement/u);
+  assert.ok(!restPt.drills.some((d) => d.s.includes("il ne reste plus seulement deux semaines")), "must not penalize valid ne...plus seulement");
+  const dPleonasm = writtenDrillById(restPt, findDrill(restPt, "deux semaines avant la clôture").id!);
+  assert.equal(gradeWritten(dPleonasm, "plus que").result, "right");
+  assert.equal(gradeWritten(dPleonasm, "que").result, "right");
+  const dStock = findDrill(restPt, "il ne reste plus que trois exemplaires en stock");
+  assert.equal(dStock.k, "c");
+  assert.match(dStock.s, /Presque tout a été vendu/u);
+  assert.doesNotMatch(dStock.e?.["plus seulement"] ?? "", /已有\s*ne，不能与\s*seulement\s*叠用/u);
+
+  // R7: written-register hints explicit for all ne-requiring drills (seq 1 + seq 2)
+  for (const [pt, did] of [
+    [nnPt, "negation-nuances:a2ofwj"],
+    [restPt, "restriction:14pc7kv"],
+    [restPt, "restriction:18s6jzl"],
+    [restPt, "restriction:cigty8"],
+    [restPt, "restriction:o0h81c"],
+    [negPt, "negation:f8ffvy"],
+    [nnPt, "negation-nuances:kqk4yu"],
+    [restPt, "restriction:1x1nidn"],
+    [restPt, "restriction:3arxre"],
+    [negPt, "negation:lf5ejk"],
+    [negPt, "negation:1r6nxl5"],
+    [negPt, "negation:1te34b3"],
+    [nnPt, "negation-nuances:m2b7ty"],
+  ] as const) {
+    assert.match(drillById(pt, did).h ?? "", /规范书面语/u, `${did} must anchor 规范书面语 in h`);
+  }
+  // Every new t/f/x drill in coverage-syntax-6a.json whose accepted answer contains ne/n' must explicitly require formal written register or ne in h or s
+  const neTokenRe = /(?:^|[\s«"'(])(?:ne\s|n['’])/i;
+  const regOrNeCueRe = /规范书面语|正式书面|书面语|保留\s*ne|写出\s*ne|补上\s*ne|用\s*ne|含\s*ne/u;
+  for (const id of BATCH_6A) {
+    const pt = pointById(id);
+    for (const rawD of raw6a.drills[id] ?? []) {
+      const k = rawD.k ?? "c";
+      if (!["t", "f", "x"].includes(k)) continue;
+      const plain = (rawD.s ?? "").replace(/[[\]{}]/g, "");
+      const built = pt.drills.find((x) => (x.k === "x" ? k === "x" && x.q === rawD.q : x.k === k && x.s === plain));
+      assert.ok(built, `${id}: missing built ${k} drill for ${plain || rawD.q}`);
+      const answers = built.k === "f" ? built.r : built.k === "t" || built.k === "x" ? built.a : [];
+      if (answers.some((ans) => neTokenRe.test(ans))) {
+        assert.match(built.h ?? "", regOrNeCueRe, `${built.id}: new ${k} drill with ne/n' answer must explicitly anchor register or ne in h`);
+      }
+    }
+  }
+  const d130 = drillById(restPt, "restriction:130yzmi");
+  assert.equal(d130.k, "c");
+  assert.match(d130.e?.que ?? "", /省音/u);
+  const d74 = drillById(restPt, "restriction:74zzko");
+  assert.equal(d74.k, "c");
+  assert.ok(!d74.o.includes("fait que d'arriver"), "74zzko must not penalize unanchored spoken ne-omission");
+
+  // R8: written/transform drills accept legal variants & 1o8aqu9 registered in instructions.json
+  const d70 = writtenDrillById(nnPt, "negation-nuances:70ivll");
+  for (const ok of ["pas que", "pas seulement", "pas uniquement"]) {
+    assert.equal(gradeWritten(d70, ok).result, "right", `70ivll must accept '${ok}'`);
+  }
+  const d1o8 = writtenDrillById(negPt, "negation:1o8aqu9");
+  for (const ok of [
+    "Non, je n'ai pas encore lu cet article.",
+    "Non, je ne l'ai pas encore lu.",
+    "Non, je n'ai toujours pas lu cet article.",
+    "Non, je ne l'ai toujours pas lu.",
+  ]) {
+    assert.equal(gradeWritten(d1o8, ok).result, "right", `1o8aqu9 must accept '${ok}'`);
+  }
+  const instr = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<
+    string,
+    { cue: string; starts?: string; tense?: string; compound?: boolean; source?: string }
+  >;
+  assert.ok(instr["negation:1o8aqu9"]?.starts === "Non, je", "1o8aqu9 must be registered in instructions.json");
+  assert.equal(gradeWritten(writtenDrillById(negPt, "negation:1m7u4r3"), "n'ouvraient pas").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(negPt, "negation:1aencvb"), "n'avait pas").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:1wcm73m"), "n'ont fait que").result, "right");
+  // R8 seq 2: 1xfxpag restricts to direct present indicative (excludes future/cond/imp) via h + instructions.json
+  const d1xf = writtenDrillById(restPt, "restriction:1xfxpag");
+  assert.equal(gradeWritten(d1xf, "n'avez qu'à").result, "right");
+  for (const excluded of ["n'aurez qu'à", "n'auriez qu'à", "n'aviez qu'à"]) {
+    assert.equal(gradeWritten(d1xf, excluded).result, "wrong", `1xfxpag must exclude '${excluded}' under present instruction`);
+  }
+  const i1xf = instr["restriction:1xfxpag"];
+  assert.ok(i1xf && i1xf.tense === "pres" && i1xf.compound === false, "1xfxpag must register present tense in instructions.json");
+  assert.ok((d1xf.h ?? "").includes(i1xf.cue), "1xfxpag h must contain registered instruction cue");
+  assert.match(d1xf.h ?? "", /非委婉设想|不用设想/u, "1xfxpag h must exclude conditional suggestion");
+  assert.match(d1xf.h ?? "", /往事/u, "1xfxpag h must exclude imperfect past");
+  assert.match(d1xf.h ?? "", /后续安排/u, "1xfxpag h must exclude future");
+  // R8 seq 2: transform drills with movable adverbials lock order via h + instructions.json starts (excluding concrete fronted forms)
+  for (const [pt, did, fronted] of [
+    [negPt, "negation:19bp1lp", "Devant la gare, je n'ai rencontré personne."],
+    [negPt, "negation:76logu", "Ce matin, elle n'a rien mangé."],
+    [negPt, "negation:p7jejk", "À la bibliothèque, je ne l'ai pas vu."],
+    [negPt, "negation:1aqv1wm", "Ce soir, je préfère ne pas rester à la maison."],
+    [nnPt, "negation-nuances:1gczmig", "Dans cette agence, elle ne travaille plus."],
+    [nnPt, "negation-nuances:z4pc6c", "Ce week-end, nous n'allons nulle part."],
+    [restPt, "restriction:3ivikr", "À Dijon, ce train ne s'arrête que."],
+    [restPt, "restriction:176e6g8", "À Lyon, il n'y a que mon frère qui habite encore."],
+  ] as const) {
+    const wd = writtenDrillById(pt, did);
+    assert.equal(wd.k, "x");
+    const rule = instr[did];
+    assert.ok(rule?.starts, `${did} must register starts in instructions.json`);
+    assert.match(wd.h ?? "", /其余成分保持原位/u, `${did} h must lock element order`);
+    assert.ok((wd.h ?? "").includes(rule.cue), `${did} h must include registered instruction cue`);
+    assert.equal(gradeWritten(wd, fronted).result, "wrong", `${did} must reject fronted variant '${fronted}'`);
+    assert.ok(
+      !normAnswer(fronted).startsWith(normAnswer(rule.starts) + " "),
+      `${did} instruction starts '${rule.starts}' must exclude '${fronted}'`,
+    );
+    assert.ok(
+      normAnswer(wd.a[0]).startsWith(normAnswer(rule.starts) + " "),
+      `${did} primary answer must satisfy instruction starts '${rule.starts}'`,
+    );
+  }
+  // R8 seq 2: 1umoct6 accepts swapped order & registers pas de...ni de instruction
+  const d1um = writtenDrillById(nnPt, "negation-nuances:1umoct6");
+  assert.equal(d1um.k, "x");
+  assert.equal(gradeWritten(d1um, "L'entreprise ne verse pas de prime ni d'indemnité de transport.").result, "right");
+  assert.equal(gradeWritten(d1um, "L'entreprise ne verse pas d'indemnité de transport ni de prime.").result, "right");
+  assert.ok(instr["negation-nuances:1umoct6"]?.starts === "L'entreprise ne verse pas", "1umoct6 must register instruction in instructions.json");
+
+  // R9: comma before second ni accepted on all ni...ni written/transform/fix drills
+  for (const [pt, did, accepted] of [
+    [restPt, "restriction:cigty8", [
+      "Ni Paul, ni Marie ne viendront.",
+      "Ni Paul, ni Marie ne viendra.",
+      "Ni Marie, ni Paul ne viendront.",
+      "Ni Marie, ni Paul ne viendra.",
+    ]],
+    [restPt, "restriction:1lbsnve", ["Il n'a ni temps, ni argent.", "Il n'a ni argent, ni temps."]],
+    [restPt, "restriction:uwkp4j", ["ni sa voix, ni son écriture", "ni son écriture, ni sa voix"]],
+    [restPt, "restriction:12t0n8s", ["Lucas n'aime ni le bruit, ni la foule.", "Lucas n'aime ni la foule, ni le bruit."]],
+    [restPt, "restriction:13sfcz9", ["ni sucre, ni lait", "ni lait, ni sucre"]],
+    [restPt, "restriction:193fzxj", ["ni de son projet, ni de ses résultats", "pas de son projet ni de ses résultats"]],
+    [nnPt, "negation-nuances:1adzedv", ["ni gare, ni bureau de poste"]],
+    [nnPt, "negation-nuances:gew641", ["ni repas, ni boisson"]],
+    [nnPt, "negation-nuances:110dmgs", ["Ce restaurant ne sert ni viande, ni poisson.", "Ce restaurant ne sert ni poisson, ni viande."]],
+  ] as const) {
+    const wd = writtenDrillById(pt, did);
+    for (const ans of accepted) {
+      assert.equal(gradeWritten(wd, ans).result, "right", `${did} must accept comma variant '${ans}'`);
+    }
+  }
+
+  // R10 seq 2: r3atii, 1qbpj01 (migrated) & ykf03o use delete-only h + instructions.json starts so legal repairs are unique
+  const dGuereNew = writtenDrillById(nnPt, findDrill(nnPt, "Je ne prends pas guère de café après seize heures.").id!);
+  assert.equal(dGuereNew.k, "f");
+  assert.equal(gradeWritten(dGuereNew, "guère de").result, "right");
+  for (const excluded of ["presque pas de", "pratiquement pas de", "quasiment pas de", "pas de"]) {
+    assert.equal(gradeWritten(dGuereNew, excluded).result, "wrong", `r3atii successor must reject '${excluded}' under delete-only h`);
+  }
+  const iGuereNew = instr[dGuereNew.id!];
+  assert.ok(iGuereNew?.starts === "guère", `${dGuereNew.id} must register starts='guère' in instructions.json`);
+  assert.match(dGuereNew.h ?? "", /只删不换/u);
+  assert.match(dGuereNew.h ?? "", /几乎不/u);
+  assert.ok((dGuereNew.h ?? "").includes(iGuereNew.cue));
+  assert.doesNotMatch(dGuereNew.y ?? "", /presque pas/u, "r3atii successor y must match r");
+  for (const excluded of ["presque pas de", "pratiquement pas de", "quasiment pas de", "pas de"]) {
+    assert.ok(!normAnswer(excluded).startsWith(normAnswer(iGuereNew.starts) + " "), `instruction starts must exclude '${excluded}'`);
+  }
+
+  const guerePubChange = changes6a.find((c) => c.from === "negation-nuances:1qbpj01");
+  assert.ok(guerePubChange && "to" in guerePubChange, "1qbpj01 must be migrated in drill-changes.json");
+  const dGuerePub = writtenDrillById(nnPt, guerePubChange.to);
+  assert.equal(dGuerePub.k, "f");
+  assert.ok(nnPt.drillAliases?.[guerePubChange.to]?.includes("negation-nuances:1qbpj01"), "1qbpj01 must be in drillAliases");
+  assert.equal(skipped(nnPt, dGuerePub, new Set(["negation-nuances:1qbpj01"])), true, "old gramSkip for 1qbpj01 must skip migrated drill");
+  assert.equal(gradeWritten(dGuerePub, "guère avancé").result, "right");
+  for (const excluded of ["presque pas avancé", "pratiquement pas avancé", "quasiment pas avancé", "pas avancé"]) {
+    assert.equal(gradeWritten(dGuerePub, excluded).result, "wrong", `1qbpj01 successor must reject '${excluded}' under delete-only h`);
+  }
+  const iGuerePub = instr[dGuerePub.id!];
+  assert.ok(iGuerePub?.starts === "guère", `${dGuerePub.id} must register starts='guère' in instructions.json`);
+  assert.match(dGuerePub.h ?? "", /只删不换/u);
+  assert.match(dGuerePub.h ?? "", /几乎不/u);
+  assert.ok((dGuerePub.h ?? "").includes(iGuerePub.cue));
+  assert.doesNotMatch(dGuerePub.y ?? "", /presque pas/u, "1qbpj01 successor y must match r");
+
+  const dYkf = writtenDrillById(nnPt, "negation-nuances:ykf03o");
+  assert.equal(dYkf.k, "f");
+  assert.equal(gradeWritten(dYkf, "trouvé aucun").result, "right");
+  for (const excluded of ["pas trouvé de", "pas trouvé un seul", "pas trouvé le moindre", "pas trouvé"]) {
+    assert.equal(gradeWritten(dYkf, excluded).result, "wrong", `ykf03o must reject '${excluded}' under delete-only h`);
+  }
+  const iYkf = instr["negation-nuances:ykf03o"];
+  assert.ok(iYkf?.starts === "trouvé", "ykf03o must register starts='trouvé' in instructions.json");
+  assert.match(dYkf.h ?? "", /只删不换/u);
+  assert.ok((dYkf.h ?? "").includes(iYkf.cue));
+  assert.doesNotMatch(dYkf.y ?? "", /pas trouvé de/u, "ykf03o y must match r");
+  for (const excluded of ["pas trouvé de", "pas trouvé un seul", "pas trouvé le moindre", "pas trouvé"]) {
+    assert.ok(!normAnswer(excluded).startsWith(normAnswer(iYkf.starts) + " "), `ykf03o instruction starts must exclude '${excluded}'`);
+  }
+
+  assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:t7hlci"), "ne connaît").result, "right");
+  assert.equal(gradeWritten(writtenDrillById(restPt, "restriction:3arxre"), "ouvre uniquement").result, "right");
+  const d12f = writtenDrillById(restPt, "restriction:12f24ee");
+  assert.equal(gradeWritten(d12f, "pas seulement des").result, "right");
+  assert.equal(gradeWritten(d12f, "pas uniquement des").result, "right");
+
+  // R8/R10: use independent learner answers, including punctuation combined with word order.
+  const gaps6a: string[] = [];
+  for (const [pt, id, answers] of [
+    [nnPt, "negation-nuances:1umoct6", [
+      "L'entreprise ne verse pas de prime, ni d'indemnité de transport.",
+      "L’entreprise ne verse pas d’indemnité de transport, ni de prime.",
+    ]],
+    [nnPt, "negation-nuances:z4pc6c", [
+      "Nous n'allons nulle part ce weekend.",
+      "Nous n’allons nulle part, ce weekend.",
+      "Nous n'allons nulle part, ce week-end.",
+    ]],
+    [nnPt, "negation-nuances:1adzedv", ["pas de gare, ni de bureau de poste"]],
+    [nnPt, "negation-nuances:gew641", ["pas de repas, ni de boisson"]],
+    [restPt, "restriction:193fzxj", ["pas de son projet, ni de ses résultats"]],
+    [restPt, "restriction:3arxre", ["ouvre exclusivement", "ouvre simplement"]],
+    [restPt, "restriction:12f24ee", ["pas exclusivement des", "pas simplement des", "pas juste des"]],
+    [nnPt, "negation-nuances:70ivll", ["pas exclusivement", "pas simplement", "pas juste"]],
+  ] as const) {
+    const d = writtenDrillById(pt, id);
+    for (const answer of answers) {
+      if (gradeWritten(d, answer).result !== "right") gaps6a.push(`${id} should accept ${answer}`);
+    }
+  }
+  // A correct French sentence can answer a different question. Check the visible constraint too.
+  for (const [pt, id, cue, correct, excluded] of [
+    [restPt, "restriction:3arxre", "只在周末", "n'ouvre que", ["n'ouvre pas seulement", "n'ouvre pas uniquement"]],
+    [negPt, "negation:f8ffvy", "否定变位动词 veux", "ne veux pas le", ["veux ne pas le"]],
+    [nnPt, "negation-nuances:kqk4yu", "不带时间变化", "ne sais pas", ["ne sais plus", "ne sais jamais"]],
+    [restPt, "restriction:1x1nidn", "保留 as", "n'as qu'à", ["n'auras qu'à", "n'aurais qu'à"]],
+    [restPt, "restriction:t7hlci", "保留原时态", "ne connaissent", ["ne connaissaient", "ne connaissent plus"]],
+    [nnPt, "negation-nuances:m2b7ty", "只补", "on n'a pas", ["on n'avait pas", "on n'a jamais"]],
+    [nnPt, "negation-nuances:pp0gxi", "只删一个词", "sans rien", ["sans"]],
+    [nnPt, "negation-nuances:1gczmig", "不再", "Elle ne travaille plus dans cette agence.", ["Elle ne travaille pas encore dans cette agence."]],
+    [nnPt, "negation-nuances:1a3cqe9", "两词", "ne rien", ["ne rien du tout"]],
+    [nnPt, "negation-nuances:ibeqni", "不用情态动词", "ne finisse pas", ["ne puisse pas finir"]],
+    [negPt, "negation:1o8aqu9", "保留宾语", "Non, je ne l'ai pas encore lu.", ["Non, je n'ai pas encore lu."]],
+  ] as const) {
+    const d = writtenDrillById(pt, id);
+    if (!d.h?.includes(cue) || !instr[id]?.cue.includes(cue) || !d.h.includes(instr[id].cue)) {
+      gaps6a.push(`${id} missing visible and registered constraint: ${cue}`);
+    }
+    assert.equal(gradeWritten(d, correct).result, "right", id);
+    for (const answer of excluded) assert.equal(gradeWritten(d, answer).result, "wrong", `${id}: ${answer}`);
+  }
+  assert.deepEqual(gaps6a, []);
+  assert.match(writtenDrillById(negPt, "negation:f8ffvy").y ?? "", /veux ne pas le/u);
+  assert.doesNotMatch(writtenDrillById(nnPt, "negation-nuances:kqk4yu").h ?? "", /\bpas\b/iu);
+
+  // R11: every form listed in claims has both example and drill; mis-cited error drills fixed
+  hasExAndDrill(covNeg, "neg-inf-preposed-core", /\bne jamais\b/i, "ne jamais");
+  hasExAndDrill(covNeg, "neg-inf-preposed-core", /\bne plus\b/i, "ne plus");
+  hasExAndDrill(covNeg, "neg-replies-verbless-elliptic", /\bRien\b/, "Rien short reply");
+  hasExAndDrill(covNeg, "neg-replies-verbless-elliptic", /\bJamais\b/, "Jamais short reply");
+  hasExAndDrill(covNeg, "neg-pronoun-clitic-frame", /\bn'y\b/i, "correct n'y");
+  hasExAndDrill(covNeg, "neg-pos-rien-vs-personne", /\bne voir personne\b/i, "infinitive + personne");
+  assert.ok(!itemOf(covNeg, "neg-pronoun-semiaux-error").drills.some((d) => d.s.includes("nous y n'allons jamais")));
+  assert.ok(!itemOf(covNeg, "neg-pos-personne-before-pp-error").drills.some((d) => d.s.includes("pas parlé à personne")));
+  hasExAndDrill(covNn, "nn-corr-temporal-indef", /\bquelque chose\b/i, "quelque chose / rien");
+  hasExAndDrill(covNn, "nn-corr-temporal-indef", /\bpas toujours\b/i, "pas toujours");
+  for (const [re, lbl] of [
+    [/\bplus du tout\b/i, "plus du tout"],
+    [/\babsolument pas\b/i, "absolument pas"],
+    [/\bpas un seul\b/i, "pas un seul"],
+    [/\bpresque pas\b/i, "presque pas"],
+    [/\bpresque jamais\b/i, "presque jamais"],
+  ] as const) {
+    hasExAndDrill(covNn, "nn-str-intensifiers-weakeners", re, lbl);
+  }
+  hasExAndDrill(covNn, "nn-str-toujours-pas-order", /\bpas toujours\b/i, "pas toujours contrast");
+  hasExAndDrill(covNn, "nn-chain-meaningful-reversal", /\bpas sans\b/i, "pas sans");
+  hasExAndDrill(covNn, "nn-sans-neg-words-inf-order", /\bsans jamais\b/i, "sans jamais");
+  // R11 seq 2 (1): arithmetic + stays in stable [plys]; de plus / en plus move to variable [plys]/[ply]; NO drill penalizes /ply/ on de plus / en plus
+  hasExAndDrill(covNn, "nn-plus-pron-stable", /\bQuatre plus deux font six\b/i, "arithmetic plus");
+  assert.doesNotMatch(itemOf(covNn, "nn-plus-pron-stable").claim, /en plus|de plus/i, "stable plus claim must not include en plus / de plus");
+  assert.match(itemOf(covNn, "nn-plus-pron-variable").claim, /en plus.*de plus|de plus.*en plus/i, "variable plus claim must include en plus / de plus");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\bde plus\b/i, "de plus variable");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\ben plus\b/i, "en plus variable");
+  for (const d of nnPt.drills) {
+    if (d.k === "c" && /\b(?:de|en)\s+plus\b/i.test(d.s) && /prononce|prononciation/i.test(d.s)) {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      assert.notEqual(ans, "/plys/", `${d.id}: de plus / en plus must not require /plys/ only`);
+      assert.ok(!d.o.includes("/ply/"), `${d.id}: de plus / en plus must not use /ply/ as distractor`);
+    }
+  }
+  const nnPlusRule = nnPt.rules.find((r) => r.id === "nn-plus-pronunciation")!;
+  assert.doesNotMatch(nnPlusRule.text, /稳定读\s*\[plys\][^；。]*(?:en plus|de plus)/u);
+  assert.match(nnPlusRule.text, /可变浮动语境[^。]*(?:en plus|de plus)/u);
+  const basePts = JSON.parse(readFileSync("data/grammar/points.json", "utf8")) as { points: { id: string; decide?: string[] }[] };
+  const baseNn = basePts.points.find((p) => p.id === "negation-nuances")!;
+  assert.doesNotMatch((baseNn.decide ?? []).join(" "), /en plus、de plus[^。]*发清音\s*\[plys\]/u);
+  assert.doesNotMatch(covNn.decisions.find((d) => d.id === "D-NN-04")!.ruling, /en\/de plus\s*\[plys\]/u);
+  // R11 seq 2 (2): neg-simple-cest-ilya-semiaux covers non-aller semi-auxiliary (devoir) with example and drill
+  hasExAndDrill(covNeg, "neg-simple-cest-ilya-semiaux", /\bdevrait\b/i, "non-aller semi-auxiliary devoir");
+  // R11 seq 2 (3): rest-ni-ni-coord-basic has both example & drill for predicate (表语) and object (宾语)
+  hasExAndDrill(covRest, "rest-ni-ni-coord-basic", /n'est ni trop grand ni trop cher/i, "ni...ni predicate");
+  hasExAndDrill(covRest, "rest-ni-ni-coord-basic", /n'aime ni le thé ni le café/i, "ni...ni object");
+  // R11 seq 2 (4): ne...plus seulement has positive example in rest-sans-ni-and-plus-que; blocker does not make unbacked sub-claim
+  assert.ok(
+    itemOf(covRest, "rest-sans-ni-and-plus-que").examples.some((ex) => /\bne\b[^.]*\bplus seulement\b/i.test(ex)),
+    "rest-sans-ni-and-plus-que must have a positive example for ne...plus seulement",
+  );
+  assert.doesNotMatch(itemOf(covRest, "rest-ne-que-no-seulement-blocker").claim, /plus seulement/i);
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus de dix\b/i, "plus de + digit");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus tu lis,\s*plus tu\b/i, "plus...plus before consonant");
+  hasExAndDrill(covNn, "nn-plus-pron-variable", /\bplus aucun\b/i, "negative plus before vowel");
+  hasExAndDrill(covNn, "nn-expletif-comp-optional", /\bmeilleur\b/i, "meilleur");
+  hasExAndDrill(covNn, "nn-expletif-comp-neg-eq-boundary", /\bautant\b/i, "autant...que");
+  hasExAndDrill(covNn, "nn-ne-alone-fixed-expressions", /\bdepuis que\b/i, "depuis que");
+  hasExAndDrill(covNn, "nn-literary-point-nullement-jamais", /\bjamais plus\b/i, "jamais plus");
+
+  // R12: discrimination drills require making the target distinction + vous & singular inversion covered
+  const dSeule = findDrill(restPt, "une femme seule");
+  assert.equal(dSeule.k, "c");
+  assert.ok(dSeule.o.includes("une seule femme") && dSeule.o.includes("une femme seule"), "seul drill must contrast preposed vs postposed");
+  const dMoiQui = findDrill(restPt, "il n'y a que moi qui sais");
+  assert.equal(dMoiQui.k, "c");
+  assert.ok(dMoiQui.o.filter((o) => o.startsWith("qui ")).length >= 3, "moi qui drill must test person agreement across qui options");
+  // R12 seq 2: il n'y a que + moi / toi / nous / vous + qui all have both example and drill
+  for (const pron of ["moi", "toi", "nous", "vous"] as const) {
+    hasExAndDrill(covRest, "rest-subject-il-ny-a-que-person", new RegExp(`il n'y a que ${pron} qui`, "i"), `il n'y a que ${pron} qui`);
+  }
+  const dVousQui = findDrill(restPt, "il n'y a que vous qui");
+  assert.equal(dVousQui.k, "c");
+  assert.ok(dVousQui.o.filter((o) => o.startsWith("qui ")).length >= 3, "vous qui drill must test person agreement across qui options");
+  const dCumul = writtenDrillById(restPt, findDrill(restPt, "Actuellement, ni Claire ni Julien ne souhaitent").id!);
+  assert.equal(gradeWritten(dCumul, "ne souhaitent").result, "right");
+  assert.equal(gradeWritten(dCumul, "ne souhaite").result, "right");
+  const dExcl = findDrill(restPt, "ni l'un ni l'autre ne sera élu président");
+  assert.equal(dExcl.k, "f");
+  assert.deepEqual(dExcl.r, []);
+  hasExAndDrill(covRest, "rest-inv-subject-literary", /\bne reste que quelques\b/i, "singular verb with plural inverted subject");
+
+  // R13: D-NEG-03 accurately records Neon=must and Opus=recognize for verbless/elliptic replies
+  const dNeg03 = covNeg.decisions.find((d) => d.id === "D-NEG-03")!;
+  assert.match(dNeg03.positions.neon, /省略.*must/u);
+  assert.match(dNeg03.positions.opus, /pas.*recognize/u);
 });

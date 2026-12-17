@@ -232,5 +232,180 @@
     "cue": "用 tout 的适当形式 + 定冠词",
     "starts": "tous",
     "source": "data/grammar/coverage/nombres-temps.json#nt-freq-tous-les-interval"
+  },
+  "negation:1o8aqu9": {
+    "cue": "以 Non, je 开头，沿用问句时态和动词，保留宾语（原词组或代词），在助动词与分词之间用两词表达「还没读」",
+    "starts": "Non, je",
+    "source": "data/grammar/coverage/negation.json#neg-chain-and-presupposition"
+  },
+  "negation-nuances:1rbd8ox": {
+    "cue": "以 Il a quitté la réunion 开头",
+    "starts": "Il a quitté la réunion",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-sans-neg-words-inf-order"
+  },
+  "negation-nuances:1helz9s": {
+    "cue": "用 encore 构成",
+    "starts": "pas",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "restriction:13sfcz9": {
+    "cue": "用 ni … ni …",
+    "starts": "ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-omit-indef-partitif"
+  },
+  "restriction:176e6g8": {
+    "cue": "用 il n'y a que … qui 改写（其余成分保持原位）",
+    "starts": "Il n'y a que",
+    "source": "data/grammar/coverage/restriction.json#rest-subject-il-ny-a-que-person"
+  },
+  "restriction:cigty8": {
+    "cue": "用 Ni … ni … 合并为一句",
+    "starts": "Ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-subject-cumulative-plural"
+  },
+  "restriction:uwkp4j": {
+    "cue": "用 ni … ni …",
+    "starts": "ni",
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-keep-def-poss-dem-prep"
+  },
+  "restriction:18s32x2": {
+    "cue": "用 plus 构成限制",
+    "starts": "plus",
+    "source": "data/grammar/coverage/restriction.json#rest-sans-ni-and-plus-que"
+  },
+  "restriction:1xfxpag": {
+    "cue": "直接陈述当前常规流程，不用设想、往事或后续安排口吻",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-verb-ne-faire-que-avoir-qua"
+  },
+  "restriction:3ivikr": {
+    "cue": "其余成分保持原位",
+    "starts": "Ce train ne s'arrête",
+    "source": "data/grammar/coverage/restriction.json#rest-ne-que-focus-compound"
+  },
+  "negation:19bp1lp": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je n'ai rencontré",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:76logu": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Elle n'a rien",
+    "source": "data/grammar/coverage/negation.json#neg-pos-rien-vs-personne"
+  },
+  "negation:p7jejk": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je ne l'ai pas",
+    "source": "data/grammar/coverage/negation.json#neg-pronoun-clitic-frame"
+  },
+  "negation:1aqv1wm": {
+    "cue": "其余成分保持原位，标点不变",
+    "starts": "Je préfère ne pas",
+    "source": "data/grammar/coverage/negation.json#neg-inf-preposed-core"
+  },
+  "negation-nuances:1gczmig": {
+    "cue": "把 encore 改为「不再」，其余成分保持原位，标点不变",
+    "starts": "Elle ne travaille plus",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:z4pc6c": {
+    "cue": "其余成分保持原位",
+    "starts": "Nous n'allons",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-corr-temporal-indef"
+  },
+  "negation-nuances:1umoct6": {
+    "cue": "用 pas de … ni de … 改写",
+    "starts": "L'entreprise ne verse pas",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-pas-de-ni-de-symmetry"
+  },
+  "negation-nuances:n703p1": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ppct1n": {
+    "cue": "句中多了一个否定词，只删不换（保留「几乎不」的弱否定义）",
+    "starts": "guère",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-str-guere-de"
+  },
+  "negation-nuances:ykf03o": {
+    "cue": "句中多了一个否定词，只删不换（不增改其余词）",
+    "starts": "trouvé",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-chain-redundant-pas-error"
+  },
+  "restriction:3arxre": {
+    "cue": "保留 ouvre 和「只在周末营业」之意",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ne-que-no-seulement-blocker"
+  },
+  "negation:f8ffvy": {
+    "cue": "否定变位动词 veux，只调整词序",
+    "starts": "ne veux",
+    "source": "data/grammar/coverage/negation.json#neg-pronoun-semiaux-error"
+  },
+  "negation-nuances:kqk4yu": {
+    "cue": "保留 sais，表达不带时间变化的单纯否定，用现代中性语体，只补一词",
+    "starts": "ne sais",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-ne-alone-blockers-error"
+  },
+  "restriction:t7hlci": {
+    "cue": "保留原时态，只调整否定和主谓配合，表示两人都不知道密码",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-coord-basic"
+  },
+  "restriction:1x1nidn": {
+    "cue": "保留 as，用 avoir 的固定结构表示「只需打电话」",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-verb-ne-faire-que-avoir-qua"
+  },
+  "negation-nuances:m2b7ty": {
+    "cue": "只补一个词，不改原有词语",
+    "starts": "on",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-register-formal-keep-ne"
+  },
+  "negation-nuances:pp0gxi": {
+    "cue": "只删一个词，保留「什么也没解释」之意",
+    "starts": "sans",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-sans-neg-words-inf-order"
+  },
+  "negation:lf5ejk": {
+    "cue": "只删一词，表示无人到场",
+    "starts": "personne",
+    "source": "data/grammar/coverage/negation.json#neg-subject-redundant-pas-error"
+  },
+  "negation:xtvrqe": {
+    "cue": "只删一词，保留「哪儿也没去」之意",
+    "starts": "nulle",
+    "source": "data/grammar/coverage/negation.json#neg-pos-nulle-part-form"
+  },
+  "negation-nuances:1a3cqe9": {
+    "cue": "在不定式 signer 前填两词",
+    "starts": "ne",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-chain-combos-order"
+  },
+  "negation-nuances:ibeqni": {
+    "cue": "直接否定 finir，不用情态动词，用现代中性语体",
+    "tense": "subj",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-expletif-subj-true-neg-error"
+  },
+  "negation-nuances:10t0ibp": {
+    "cue": "只给原句添加一词，用现代中性语体表达单纯否定",
+    "starts": "Je crains qu'elle ne revienne",
+    "source": "data/grammar/coverage/negation-nuances.json#nn-expletif-subj-true-neg-error"
+  },
+  "restriction:14pc7kv": {
+    "cue": "陈述眼下的停运状况，不预告后续安排",
+    "tense": "pres",
+    "compound": false,
+    "source": "data/grammar/coverage/restriction.json#rest-ni-ni-coord-basic"
+  },
+  "restriction:12f24ee": {
+    "cue": "表示「不只」，用两词，后接泛指复数的不定冠词",
+    "starts": "pas",
+    "source": "data/grammar/coverage/restriction.json#rest-combos-pas-que-link"
   }
 }

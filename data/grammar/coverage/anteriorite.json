@@ -902,7 +902,8 @@
         "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
-          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
         ]
       }
     },

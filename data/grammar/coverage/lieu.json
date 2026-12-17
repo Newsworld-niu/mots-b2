@@ -1101,7 +1101,14 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne … nulle part 构成、不定式与省略答语", "status": "unchecked" }
       ],
-      "from": ["F-L17"]
+      "from": ["F-L17"],
+      "cross": {
+        "topic": "nulle-part-negation",
+        "owner": { "point": "negation", "rule": "neg-personne-aucun-pos" },
+        "peers": [
+          { "point": "lieu", "rule": "lieu-nulle-part" }
+        ]
+      }
     },
     {
       "id": "lieu-nulle-part-pas-err",
@@ -1146,7 +1153,14 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "nulle part 在复合时态中的常规后置语序", "status": "unchecked" }
       ],
-      "from": ["F-L17", "A-L02", "O-L10"]
+      "from": ["F-L17", "A-L02", "O-L10"],
+      "cross": {
+        "topic": "nulle-part-compound-order",
+        "owner": { "point": "lieu", "rule": "lieu-nulle-part" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-chain-position" }
+        ]
+      }
     },
     {
       "id": "lieu-nulle-part-literary-mid",
@@ -1164,7 +1178,14 @@
       "refs": [
         { "source": "other", "title": "Vikner (1978), Revue Romane — Les auxiliaires négatifs : fonction et position", "topic": "书面长补语语境下 nulle part 的中置现象", "status": "unchecked" }
       ],
-      "from": ["A-L02", "O-L10"]
+      "from": ["A-L02", "O-L10"],
+      "cross": {
+        "topic": "nulle-part-compound-order",
+        "owner": { "point": "lieu", "rule": "lieu-nulle-part" },
+        "peers": [
+          { "point": "negation-nuances", "rule": "nn-chain-position" }
+        ]
+      }
     },
     {
       "id": "lieu-avenue-zero-address",
