@@ -1162,7 +1162,7 @@
       "cross": {
         "topic": "clock-il-est",
         "owner": { "point": "nombres-temps", "rule": "nt-clock-basic" },
-        "peers": [{ "point": "impersonnel", "rule": "imp-weather-time-ilya" }]
+        "peers": [{ "point": "impersonnel", "rule": "imp-weather-time-ilya" }, { "point": "cest-ilest", "rule": "ci-time-date" }]
       }
     },
     {

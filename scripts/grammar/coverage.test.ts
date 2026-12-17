@@ -6116,7 +6116,7 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     "an-annee-duration": ["mots-confondus#mc-an-jour-duree", "temps-expr#te-pendant-duree"],
     "an-jour-frequency": ["mots-confondus#mc-an-jour-duree", "nombres-temps#nt-frequency-tous-par"],
     "bounded-duration-pc": ["pc-imparfait#bounded-duration", "passe-compose#pc-uses", "temps-expr#te-pendant-duree"],
-    "clock-il-est": ["nombres-temps#nt-clock-basic", "impersonnel#imp-weather-time-ilya"],
+    "clock-il-est": ["nombres-temps#nt-clock-basic", "cest-ilest#ci-time-date", "impersonnel#imp-weather-time-ilya"],
     "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
     "depuis-imparfait": ["pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
     "depuis-negative-pc": ["temps-expr#te-depuis-neg-pc", "present#depuis"],
@@ -8018,7 +8018,7 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
   assert.ok((pointById("poss-dem").related ?? []).includes("cest-ilest"));
   assert.ok((pointById("poss-dem").related?.length ?? 0) <= 12);
 
-  // 4. Exact 17 cross-link signatures for batch 6b
+  // 4. Exact 18 cross-link signatures for batch 6b
   const expectedCross6b: Record<string, [string, ...string[]]> = {
     "cest-masc-sg-adjective": ["cest-ilest#ci-cest-comment", "adj-agree#adj-attribut-agree"],
     "cest-ce-sont-plural": ["cest-ilest#ci-cest-det-noun", "mise-en-relief#mr-ce-sont-register"],
@@ -8028,6 +8028,7 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
     "cest-bon-vs-bien": ["mots-confondus#mc-cest-bon-bien", "cest-ilest#ci-cest-comment"],
     "weather-feeling-object-contrast": ["cest-ilest#ci-weather-il-fait", "mots-confondus#mc-avoir-etats"],
     "cest-tonic-pronoun": ["toniques#ton-cest", "cest-ilest#ci-cest-det-noun"],
+    "clock-il-est": ["nombres-temps#nt-clock-basic", "cest-ilest#ci-time-date", "impersonnel#imp-weather-time-ilya"],
     "ce-sont-eux-elles-register": ["cest-ilest#ci-cest-det-noun", "toniques#ton-cest"],
     "neutral-ce-vs-ca-subject": ["poss-dem#dem-neutral-ceci-cela-ca", "cest-ilest#ci-tense-neg-neutral"],
     "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],

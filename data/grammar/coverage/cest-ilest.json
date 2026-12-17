@@ -371,7 +371,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称 il est 报时与 il est temps", "status": "unchecked" }
       ],
-      "from": ["A-10", "N-05", "O-03"]
+      "from": ["A-10", "N-05", "O-03"],
+      "cross": {
+        "topic": "clock-il-est",
+        "owner": { "point": "nombres-temps", "rule": "nt-clock-basic" },
+        "peers": [
+          { "point": "impersonnel", "rule": "imp-weather-time-ilya" },
+          { "point": "cest-ilest", "rule": "ci-time-date" }
+        ]
+      }
     },
     {
       "id": "ci-date-day-season-err",
