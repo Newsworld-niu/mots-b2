@@ -4806,6 +4806,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
   const dIsex = drillById(conn, "connecteurs:isexos");
   assert.equal(dIsex.k, "t");
   assert.equal(gradeWritten(dIsex, "Puisque").result, "right");
+  assert.equal(gradeWritten(dIsex, "Étant donné que").result, "right");
   assert.equal(gradeWritten(dIsex, "Comme").result, "right");
   assert.equal(gradeWritten(dIsex, "Vu que").result, "right");
   assert.equal(gradeWritten(dIsex, "Du fait que").result, "right");
@@ -4961,7 +4962,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
       ["Par voie de conséquence", "De fait", "Partant"],
       ["Car"],
     ],
-    [conn, "connecteurs:1s7i3lx", ["à tel point"], ["très"]],
+    [conn, "connecteurs:1s7i3lx", ["si", "tellement", "à tel point", "à ce point"], ["très"]],
     [conn, "connecteurs:nuzb8w", ["pour payer"], ["pour que je paie", "à seule fin de payer"]],
     [
       conn,
@@ -5156,7 +5157,35 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     /de crainte/i,
     "conn-but-de-peur claim/cue must not list unpracticed de crainte",
   );
-  checkForms(connCov, "conn-conseq-degree-err", [/\btant\b/i, /\btant de\b/i], [/\btant\b/i, /\btant de\b/i]);
+  checkForms(
+    connCov,
+    "conn-conseq-degree-err",
+    [
+      ...["si", "tellement", "à tel point", "à ce point"].map(
+        (form) => new RegExp(`(?:^| )${form} \\S+ qu(?:e\\b|['’])`, "im"),
+      ),
+      /\btellement que\b/i,
+      /\btant\b/i,
+      /\btant (?!de )\S+ que\b/i,
+      /\btant de\b/i,
+    ],
+    [/\bsi \S+ que\b/i, /\btellement que\b/i, /\btant\b/i, /\btant de\b/i],
+  );
+  checkForms(
+    connCov,
+    "conn-cause-err-car-front",
+    ["Parce que", "Comme", "Puisque", "Étant donné que"].map(
+      (form) => new RegExp(`(?:^| / )${form} [^,./]+, `, "m"),
+    ),
+    [/^Comme .+, /m, /^Puisque .+, /m],
+  );
+  // The alternatives above are accepted in these drills but do not appear in their sentence text.
+  for (const [itemId, drill] of [
+    ["conn-cause-err-car-front", dIsex],
+    ["conn-conseq-degree-err", drillById(conn, "connecteurs:1s7i3lx")],
+  ] as const) {
+    assert.ok(connCov.get(itemId)?.drills?.some(({ s }) => s === drill.s), `${itemId} must cite ${drill.id}`);
+  }
   checkForms(
     connCov,
     "conn-or-vs-ou-err",

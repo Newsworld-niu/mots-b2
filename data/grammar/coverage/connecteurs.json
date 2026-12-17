@@ -585,7 +585,7 @@
       "examples": [
         "Le comité rejette l'offre. Car le budget est encore flou.",
         "Puisque vous connaissez le dossier, parlez. / Vu que le temps est court, on abrège.",
-        "Comme il pleuvait, on reste. / Comme j'entrais, il est parti. / Il agit comme son père.",
+        "Comme il pleut, on reste ici. / Parce que la route est coupée, nous faisons un détour. / Comme j'entrais, il est parti. / Il agit comme son père.",
         "Étant donné que deux pièces sont absentes, l'examen attendra."
       ],
       "drills": [
@@ -683,7 +683,9 @@
       "claim": "car 不能引导前置的原因从句（不能写成 *Car A, B），前置原因可改用 comme / parce que / puisque / étant donné que。",
       "cue": "car 不引导前置原因从句",
       "examples": [
-        "Comme il pleuvait, on reste. / Comme j'entrais, il est parti. / Il agit comme son père."
+        "Comme il pleut, on reste ici. / Parce que la route est coupée, nous faisons un détour. / Comme j'entrais, il est parti. / Il agit comme son père.",
+        "Puisque vous connaissez le dossier, parlez. / Vu que le temps est court, on abrège.",
+        "Étant donné que deux pièces sont absentes, l'examen attendra."
       ],
       "wrong": [
         "Car le train était en retard, j'ai manqué la réunion."
@@ -694,6 +696,12 @@
         },
         {
           "s": "Car il était malade, il n'est pas venu."
+        },
+        {
+          "s": "Comme le nombre de candidats a doublé cette année, le jury prolonge les entretiens."
+        },
+        {
+          "s": "Puisque vous connaissez déjà le règlement, il est inutile de le relire."
         }
       ],
       "refs": [
@@ -952,7 +960,7 @@
       "claim": "si bien que 与表既成结果的 de sorte que 后接直陈式，区别于表目的接虚拟式的 de sorte que。",
       "cue": "引导结果从句用 si bien que、de sorte que + 直陈式",
       "examples": [
-        "Les travaux durent trois semaines, si bien que la route est fermée jusqu'à lundi.",
+        "La rivière a débordé, si bien que la route est fermée. / La rivière a débordé, d'où la fermeture de la route.",
         "Le chantier tarde, de sorte que la ligne est fermée. / Parle fort de sorte que chacun t'entende."
       ],
       "drills": [
@@ -1002,7 +1010,8 @@
       "claim": "程度结果从句修饰形容词或副词用 si / tellement / à tel point / à ce point … que，动词用 tellement / tant … que，名词用 tant de … que，不能误写 *très … que。",
       "cue": "不用 très … que",
       "examples": [
-        "L'article est si clair que chacun comprend. / Il a tant plu que la rue est inondée. / Il y a tant de bruit qu'on sort."
+        "L'article est si clair que chacun le comprend. / Elle parle tellement vite que je ne la suis plus. / Il est à tel point ému qu'il ne peut plus parler. / Le mur est à ce point fissuré que la maison est inhabitable.",
+        "Il neige tellement que le col est fermé. / Il a tant plu que la rue est inondée. / Il y a tant de bruit qu'on ne s'entend plus."
       ],
       "wrong": [
         "L'exposition est très populaire qu'il faut réserver tôt."
@@ -1010,6 +1019,12 @@
       "drills": [
         {
           "s": "L'exposition est très populaire qu'il faut réserver ses billets deux semaines à l'avance."
+        },
+        {
+          "s": "La procédure est si complexe que de nombreux candidats abandonnent en cours de route."
+        },
+        {
+          "s": "L'appartement était si bruyant que les locataires ont décidé de déménager."
         },
         {
           "s": "Il pleuvait tellement que nous sommes restés à la maison."
@@ -1134,7 +1149,7 @@
       "claim": "d'où 直接接名词短语（不带动词）引出结果（「由此导致」），区别于关系或疑问副词 d'où。",
       "cue": "直接接名词短语表「由此导致」",
       "examples": [
-        "Le pont subit une crue, d'où la fermeture immédiate de la route."
+        "La rivière a débordé, si bien que la route est fermée. / La rivière a débordé, d'où la fermeture de la route."
       ],
       "drills": [
         {

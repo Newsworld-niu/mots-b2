@@ -8932,9 +8932,9 @@
               "puisque 与 vu que 引出已知或正式前提，接直陈式"
             ],
             [
-              "{k:Comme} il pleuvait, on reste. / {k:Comme} j'entrais, il est parti. / Il agit {k:comme} son père.",
-              "因为当时下雨，我们留下。/ 正当我进门时，他离开了。/ 他行事像他父亲一样。",
-              "comme 表原因须放句首，亦兼表时间与比较"
+              "{k:Comme} il {v:pleut}, on reste ici. / {k:Parce que} la route {v:est} coupée, nous faisons un détour. / {k:Comme} j'{v:entrais}, il est parti. / Il agit {k:comme} son père.",
+              "因为下雨，我们留在这里。/ 因为道路中断，我们绕道走。/ 正当我进门时，他离开了。/ 他行事像他父亲一样。",
+              "前两句用 comme、parce que 引出前置原因从句，不能换成 car。后两句的 comme 分别表示时间和比较"
             ],
             [
               "{k:Étant donné que} deux pièces {v:sont} absentes, l'examen attendra.",
@@ -9028,24 +9028,24 @@
               "c'est pourquoi 后不加 que；同义 c'est pour cela que 带 que"
             ],
             [
-              "Les travaux durent trois semaines, {k:si bien que} la route {v:est} fermée jusqu'à lundi.",
-              "施工持续三周，结果这条路直到周一才恢复通行。",
-              "si bien que + 直陈式 est 引出自然结果"
+              "La rivière a débordé, {k:si bien que} la route {v:est} fermée. / La rivière a débordé, {k:d'où} la fermeture de la route.",
+              "河水漫出河岸，结果这条路处于封闭状态。/ 河水漫出河岸，导致道路封闭。",
+              "同一结果，si bien que 后接直陈式从句，d'où 后直接接名词短语"
             ],
             [
-              "L'article est {k:si} clair {k:que} chacun comprend. / Il a {k:tant} plu {k:que} la rue est inondée. / Il y a {k:tant de} bruit {k:qu'}on sort.",
-              "文章清晰得人人都能懂。/ 雨下得太大，街道都被淹了。/ 噪音太大，大家走出去。",
-              "形容词用 si … que，动词用 tant … que，名词用 tant de … que（不用 *très … que）"
+              "L'article est {k:si} clair {k:que} chacun le {v:comprend}. / Elle parle {k:tellement} vite {k:que} je ne la {v:suis} plus. / Il est {k:à tel point} ému {k:qu'}il ne {v:peut} plus parler. / Le mur est {k:à ce point} fissuré {k:que} la maison {v:est} inhabitable.",
+              "文章清晰得人人都看得懂。/ 她说得太快，我已经跟不上她的语速。/ 他激动得说不出话来。/ 墙体开裂严重，房子已无法居住。",
+              "si、tellement、à tel point、à ce point 放在形容词或副词前，再用 que 引出结果（不用 *très … que）"
+            ],
+            [
+              "Il neige {k:tellement} {k:que} le col {v:est} fermé. / Il a {k:tant} plu {k:que} la rue {v:est} inondée. / Il y a {k:tant de} bruit {k:qu'}on ne s'{v:entend} plus.",
+              "雪下得太大，山口无法通行。/ 雨下得太大，街道都被水淹没。/ 噪声太大，我们已经听不见彼此说话。",
+              "修饰动词用 tellement 或 tant，名词前用 tant de，再用 que 引出结果"
             ],
             [
               "Les dossiers abondent ; {k:aussi avons-nous} ouvert une session. / Les délais pressent ; {k:ainsi faut-il} décider vite.",
               "申请材料很多；因此我们加开了一场。/ 期限紧迫；因此必须迅速决定。",
               "句首表「因此」的 aussi 与 ainsi 正式书面可触发主谓倒装"
-            ],
-            [
-              "Le pont subit une crue, {k:d'où} la fermeture immédiate de la route.",
-              "桥梁遭遇洪水，由此导致道路立即封闭。",
-              "d'où 直接接名词短语表结果"
             ],
             [
               "Le chantier tarde, {k:de sorte que} la ligne {v:est} fermée. / Parle fort {k:de sorte que} chacun t'{v:entende}.",
