@@ -650,7 +650,7 @@ export type CardFetch =
  * `base` (each card as last in sync) follows the cards taken from the other tab; cards to fetch keep theirs (what
  * this tab changed is told from it). `resave`: this tab holds card content to write.
  * `unseen`: own words the other tab's copy lacks (this tab's, carried back by the merge): its index says nothing of
- * them, so their content stays, keeps its version here and is written again (a version above the other tab's rev).
+ * them. Verify stored content before announcing it above the other tab's rev.
  * A custom word can arrive before its content is indexed. The dataset revision alone cannot tell whether
  * this tab has seen that word's content.
  */
@@ -719,21 +719,20 @@ export function reattachCards(
         continue;
       }
       if (kind === "c" && unseen?.has(id)) {
-        // an own word the other tab has not seen yet: this tab's content stays; when in sync, its in-sync copy loses the
-        // content so the next write puts it all again (a version the other tabs' indexes cannot miss), its version
-        // kept meanwhile (a reload before that write still finds it listed)
+        // A missing word says nothing about its stored content. Keep the true
+        // base so a subsequent local clear still produces a field deletion.
         withLocal();
-        if (o !== undefined) nextIdx[id] = o;
-        if (localHeavy) {
-          resave = true;
-          if (!dirty && next[id]) kb.set(id, stripCardHeavy("c", next[id]));
-        }
+        if (localHeavy) resave = true;
+        if (!dirty && o !== undefined) fetch.push({ kind, id, verify: true });
+        else if (o !== undefined) nextIdx[id] = o;
         continue;
       }
-      // An unrelated write can advance either revision between the word and
-      // its index announcement. A missing entry can also mean a real clear.
+      // The first light copy may arrive after the content is already stored.
+      // An unrelated write can advance either revision before the index
+      // announcement. A missing entry can also mean a real clear.
       // Hold the fields and base, but publish no version until IndexedDB confirms it.
       if (kind === "c" && !dirty && (
+        (!local && t === undefined) ||
         (o === undefined && t !== undefined && t <= known.rev && !localHeavy) ||
         (t === undefined && o !== undefined && o <= index.rev)
       )) {
@@ -758,9 +757,10 @@ export function reattachCards(
         if (!dirty && local && next[id]) kb.set(id, next[id]);
         continue;
       }
-      if (localHeavy && dirty) {
-        // added or changed here and not saved yet
-        next[id] = { ...(light ?? {}), ...localHeavy } as WordEdit;
+      if (dirty && (localHeavy || kind === "c")) {
+        // A local clear is also an unsaved change. An incomplete index
+        // cannot acknowledge it on behalf of IndexedDB.
+        withLocal();
         continue;
       }
       if (t !== undefined) resave = true;
@@ -791,6 +791,7 @@ export function heavyChangesOf(
   bases: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>,
   p: Progress,
   pending?: ReadonlySet<string>,
+  unseenCustom?: ReadonlySet<string>,
 ): CardHeavyChange[] {
   const out: CardHeavyChange[] = [];
   for (const kind of ["e", "c"] as const) {
@@ -800,9 +801,11 @@ export function heavyChangesOf(
     const visit = (id: string) => {
       const item = cur[id];
       const b = base.get(id);
-      if (item !== undefined && b === item) return;
-      const f = extractCardHeavy(kind, item);
       const baseHv = listed[id];
+      const announce = kind === "c" && unseenCustom?.has(id) && baseHv !== undefined &&
+        baseHv <= index.rev && !pending?.has(`c:${id}`);
+      if (item !== undefined && b === item && !announce) return;
+      const f = extractCardHeavy(kind, item);
       const withBase = (c: CardHeavyChange): CardHeavyChange => (baseHv !== undefined ? { ...c, baseHv } : c);
       const unread = pending?.has(`${kind}:${id}`) ?? false;
       if (b === undefined && baseHv !== undefined) {
@@ -814,7 +817,12 @@ export function heavyChangesOf(
         return;
       }
       const d = diffCardHeavy(kind, extractCardHeavy(kind, b), f);
-      if (!d) return;
+      if (!d) {
+        // An empty patch bumps the version of the transaction's current
+        // record. Never replay fields read before a concurrent edit or clear.
+        if (announce && f) out.push({ kind, id, baseHv, set: {}, unset: [] });
+        return;
+      }
       const unset = unread ? [] : d.unset;
       if (Object.keys(d.set).length || unset.length) out.push(withBase({ kind, id, set: d.set, unset }));
     };

@@ -513,7 +513,7 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
     if (r.next) p = r.next;
   }
   const jobOp = job !== undefined ? job : replace && c.clearJob ? null : undefined;
-  const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()));
+  const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()), c.unseenCustom);
   if (!replace && !changes.length && jobOp === undefined) {
     if (c.pendingFetch.size) { scheduleHeavyRetry(); return "failed"; }
     setBaseFrom(c, p);
