@@ -923,7 +923,7 @@
         "x": [
           [
             "des",
-            "croire 后表示相信某物存在固定用 à + 定冠词（croire aux fantômes），不用 des"
+            "croire 后接 fantômes 表示相信存在须用 à + 定冠词（aux），不用 des"
           ],
           [
             "par",
@@ -934,7 +934,7 @@
             "croire 不搭配 pour 接 fantômes 表示相信其存在"
           ]
         ],
-        "y": "表示相信某事物存在或真实用 croire à（à + les → aux）：croire aux fantômes",
+        "y": "表示相信存在或属实用 croire à（接人或接物皆可，à + les → aux）：croire aux fantômes",
         "z": "小时候，只要风吹得地板嘎吱作响，他就相信有鬼。",
         "g": "prep-en-confiance-croire"
       },
@@ -943,7 +943,7 @@
         "s": "Pour réussir ce projet collectif, il faut d'abord croire [en] toi.",
         "a": [],
         "h": "croire 后接重读人称代词 toi 表示信赖时所用的介词",
-        "y": "表示对人产生深层信任固定用 croire en（croire en toi / en lui）",
+        "y": "对人或价值表达深层信赖与信心用 croire en（croire en toi / en lui；croire à 则用于相信存在或属实）",
         "z": "要做成这个集体项目，首先得相信你自己。",
         "g": "prep-en-confiance-croire"
       },
@@ -2527,7 +2527,7 @@
             "表示相信某人的话须直接及物用直宾 te，不能用间接宾语 lui"
           ]
         ],
-        "y": "croire + 直接宾语（人或陈述）表示「相信某人 / 相信某事属实」（区别于 croire à 存在与 croire en 信赖）",
+        "y": "croire + 直接宾语（人或陈述）表示「相信某人 / 相信某事属实」（区别于 croire à 相信存在或属实与 croire en 深层信赖）",
         "z": "你不用再反复强调了：我完全相信你的话。",
         "g": "vp-meaning-shift-prep"
       },
@@ -2547,7 +2547,7 @@
             "croire 后接 rumeurs infondées 表相信传言属实用 aux，不搭配 sur"
           ]
         ],
-        "y": "croire à qqch 多用于表示相信某事物存在或属实，遇复数定冠词 les 缩合为 aux（croire aux rumeurs），且介词 en 不能与 les 连用（接无 le / les 的抽象名词或部分消息时 croire à 与 croire en 存在重叠；接人称代词则须用 croire en）",
+        "y": "croire à 按语义用于表示相信存在或属实（接人或接物皆可），遇复数定冠词 les 缩合为 aux（croire aux rumeurs），且介词 en 不能与 les 连用（接无 le / les 的抽象名词或部分事物时 croire à 与 croire en 存在重叠；对人或价值表深层信赖时用 croire en）",
         "z": "看到证据后，再也没有人相信网上传播的这些毫无根据的谣言了。",
         "g": "vp-meaning-shift-prep"
       },
@@ -2556,7 +2556,7 @@
         "x": [
           [
             "à",
-            "后接指人的重读代词 elle 表示深层信赖，须用 croire en elle（不能说 *croire à elle）"
+            "句中 Même quand tout semble difficile, ses amis continuent de croire … elle 表达困境中对朋友的深层信赖，须用 croire en elle（croire à 用于相信存在或属实，与此句语境不合）"
           ],
           [
             "de",
@@ -2564,10 +2564,10 @@
           ],
           [
             "pour",
-            "croire 后接人称代词 elle 表示信赖固定用 en，不用 pour"
+            "句中 croire 后接人称代词 elle 表示深层信赖用 en，不搭配 pour"
           ]
         ],
-        "y": "对人表示深层信任与信心固定用 croire en + 人（croire en elle / en lui），不能用 croire à",
+        "y": "对人或价值表达深层信赖与信心用 croire en（croire en elle / en lui）；croire à 则用于相信存在或属实，与此句信赖语境不合",
         "z": "即便一切看似艰难，她的朋友们仍然信赖她。",
         "g": "vp-meaning-shift-prep"
       },

@@ -14894,7 +14894,7 @@
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
           "h": "换介词换义：penser / jouer / tenir / servir / croire（附 répondre / s'occuper）",
-          "text": "多组高频动词随直接宾语或不同介词立即切换词义：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……的看法）；{v:jouer} {p:à}（游戏、棋类、球类）vs {v:jouer} {p:de}（演奏乐器）vs jouer + 直宾（扮演角色、演出剧目：jouer un rôle）；{v:tenir} {p:à}（珍视、执意要；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈）vs tenir + 直宾（握持、信守：tenir sa promesse）；{v:servir} {p:à}（用来做）vs {v:servir} {p:de}（充当、用作：servir de guide）vs {v:se servir} {p:de}（使用工具）vs servir + 直宾（端上、服务）；{v:croire} {p:à}（多用于相信存在、属实或可行，遇 le / les 缩合为 au / aux，如 croire {p:aux} rumeurs，不连用 en les）vs {v:croire} {p:en}（接人称代词或人名表深层信赖须用 en，如 croire {p:en} elle；接不带 le / les 的抽象名词或部分消息事物时与 croire à 存在重叠，详见「五大介词与常用搭配」）vs croire + 直宾（相信某人或其陈述：Je te crois）。另注意次义对照：répondre {p:à}（回复）vs répondre {p:de}（为……担保）；s'occuper {p:de}（负责、照顾）vs s'occuper {p:à}（忙于消遣某事）。",
+          "text": "多组高频动词随直接宾语或不同介词立即切换词义：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……的看法）；{v:jouer} {p:à}（游戏、棋类、球类）vs {v:jouer} {p:de}（演奏乐器）vs jouer + 直宾（扮演角色、演出剧目：jouer un rôle）；{v:tenir} {p:à}（珍视、执意要；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈）vs tenir + 直宾（握持、信守：tenir sa promesse）；{v:servir} {p:à}（用来做）vs {v:servir} {p:de}（充当、用作：servir de guide）vs {v:se servir} {p:de}（使用工具）vs servir + 直宾（端上、服务）；{v:croire} {p:à}（按语义表相信存在、属实或可行，接人或接物皆可，遇 le / les 缩合为 au / aux，如 croire {p:aux} rumeurs，不连用 en les）vs {v:croire} {p:en}（表对人或价值的深层信赖，如 croire {p:en} elle；接不带 le / les 的抽象名词或部分事物时与 croire à 存在重叠，详见「五大介词与常用搭配」）vs croire + 直宾（相信某人或其陈述：Je te crois）。另注意次义对照：répondre {p:à}（回复）vs répondre {p:de}（为……担保）；s'occuper {p:de}（负责、照顾）vs s'occuper {p:à}（忙于消遣某事）。",
           "formula": [
             "penser {p:à} / {p:de} · jouer {p:à}（运动棋类）/ {p:de}（乐器）/ 直宾（角色）",
             "tenir {p:à}（珍视执意）/ {p:de}（随长辈）/ 直宾（握持遵守）· croire {p:à} / {p:en} / 直宾（相信某人）",
@@ -15218,8 +15218,8 @@
             ],
             [
               "{v:croire}",
-              "croire {p:à}（相信存在 / 可行）",
-              "croire {p:en}（信赖）/ croire + 直宾（相信某人或陈述）"
+              "croire {p:à}（相信存在 / 属实 / 可行）",
+              "croire {p:en}（深层信赖）/ croire + 直宾（相信某人或陈述）"
             ]
           ]
         },

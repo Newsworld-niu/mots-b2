@@ -16959,7 +16959,7 @@
         "说交通方式还是具体所在？ → 步行固定用 à pied，骑行正式书面推荐用 à（à vélo、à cheval、à moto；口语亦见 en vélo / en moto），封闭交通工具泛指用 en（en bus、en métro、en avion）；名词前加限定词指具体某一辆或某处时，封闭内部改用 dans（dans ma voiture、dans le train de 8 h），骑跨类改用 sur（sur son vélo）",
         "表达状态、穿着、变化、原因、方式或 sans 否定吗？ → 状态、穿着、分割、转化、身份与语言用 en（en panne、en noir、couper en deux、agir en ami、traduire en français）；方式用 à（à la main、à voix basse），神态语气用 d'un(e)（d'un ton sec）；生理 / 情绪原因用 de，主观动机或偶然用 par，客观事由或奖惩常用 pour（remercier / punir 亦可接 de）；sans 后泛指名词不加冠词（sans sucre），特指或强调时恢复限定词（sans un mot），接不定式可直接带 rien / personne",
         "表达经过、渠道、天气、分配、差额、单价或预计时长吗？ → 经过、渠道、天气、抓握、单位分配及 commencer / finir par 用 par；增减快慢差额用 de（avancer de cinq minutes、augmenter de 8 %）；重量长度单价用定冠词或 au（trois euros le kilo / au kilo，不说 *par le kilo）；同主语目的用 pour + 不定式，预计停留时长用 pour（partir pour trois jours），完整时间体系见「时间表达」",
-        "是来源动词、形容词、信赖或复合介词搭配吗？ → 「向 / 从某人那里借、买、拿、偷」用 à（emprunter / acheter / prendre / voler qqch à qqn；acheter à qqn 须靠语境分清买自还是买给，替人买推荐用 pour）；信赖人固定用 avoir confiance en（对定指事物可用 en / dans），faire confiance 配 à，croire à 表存在可行而 croire en 表深层信赖；par rapport à 与 quant à 遇定冠词须缩合，malgré 直接接名词（规范语体一般避免接 que，固定短语 malgré qu'il en ait 例外）",
+        "是来源动词、形容词、信赖或复合介词搭配吗？ → 「向 / 从某人那里借、买、拿、偷」用 à（emprunter / acheter / prendre / voler qqch à qqn；acheter à qqn 须靠语境分清买自还是买给，替人买推荐用 pour）；信赖人固定用 avoir confiance en（对定指事物可用 en / dans），faire confiance 配 à，croire à 表存在属实或可行而 croire en 表深层信赖；par rapport à 与 quant à 遇定冠词须缩合，malgré 直接接名词（规范语体一般避免接 que，固定短语 malgré qu'il en ait 例外）",
         "遇到 et / ou 连接并列补语时，检查 à / de / en 是否重复 → 独立并列名词前通常推荐重复（à Paul et à Marie、en France et en Allemagne），并列人称代词前必须重复（à lui et à elle），不可中途误换介词；同一指代对象（à mon amie et collègue）、固定整体、约数（de cinq ou six ans）与作品名不重复"
       ],
       "walk": {
@@ -17472,11 +17472,11 @@
           "tier": "advanced",
           "group": "高频搭配、复合介词与并列规则",
           "h": "信赖与信念：avoir / faire confiance、croire à / en / dans",
-          "text": "表达信任与信念时，各搭配有明确边界与重叠区：{v:avoir confiance} 接人称代词或人名时必须用 {p:en}（avoir confiance {p:en} toi / {p:en} Martin，不说 *avoir confiance dans toi 或 *avoir confiance à toi）；接带定冠词的抽象名词时，{p:en} 与 {p:dans} 均成立（avoir confiance {p:en} l'avenir / {p:dans} l'avenir，在 le / la / les 前用 dans 常更自然，而书面偶见的 avoir confiance à 读到能认）。近义短语 {v:faire confiance} 则固定配 {p:à}（faire confiance {p:à} qqn / qqch）。{v:croire} {p:à} 多用于相信某事存在、真实或可行（croire {p:aux} fantômes、croire {p:à} ce projet，遇 le / les 缩合为 au / aux）；{v:croire} {p:en} 接人称代词或人名表深层信赖时必用 en（croire {p:en} lui / {p:en} toi），接不带 le / les 的抽象名词或部分事物（如 croire {p:en} ses capacités、书面亦见 croire en une nouvelle）时与 croire à 存在重叠，新闻和当代书面语中也常见 {v:croire} {p:dans} + 事物（读到能认，详见「动词的介词搭配」）。",
+          "text": "表达信任与信念时，各搭配有明确边界与重叠区：{v:avoir confiance} 接人称代词或人名时必须用 {p:en}（avoir confiance {p:en} toi / {p:en} Martin，不说 *avoir confiance dans toi 或 *avoir confiance à toi）；接带定冠词的抽象名词时，{p:en} 与 {p:dans} 均成立（avoir confiance {p:en} l'avenir / {p:dans} l'avenir，在 le / la / les 前用 dans 常更自然，而书面偶见的 avoir confiance à 读到能认）。近义短语 {v:faire confiance} 则固定配 {p:à}（faire confiance {p:à} qqn / qqch）。{v:croire} {p:à} 按语义用于相信存在、属实或可行（接人或接物皆可，如 croire {p:aux} fantômes、croire {p:à} ce projet，遇 le / les 缩合为 au / aux）；{v:croire} {p:en} 表对人或价值的深层信赖（如 croire {p:en} lui / {p:en} toi / {p:en} ses capacités），接不带 le / les 的抽象名词或部分事物（书面亦见 croire en une nouvelle）时与 croire à 存在重叠，新闻和当代书面语中也常见 {v:croire} {p:dans} + 事物（读到能认，详见「动词的介词搭配」）。",
           "formula": [
             "{v:avoir confiance} {p:en} + 人 / 代词（必用 en）；+ 定指名词可用 {p:en} / {p:dans}",
             "{v:faire confiance} {p:à} qqn / qqch（固定配 à）",
-            "{v:croire} {p:à}（存在 / 可行）↔ {v:croire} {p:en}（深层信赖）；当代书面亦见 croire {p:dans} + 事物"
+            "{v:croire} {p:à}（存在 / 属实 / 可行）↔ {v:croire} {p:en}（深层信赖）；当代书面亦见 croire {p:dans} + 事物"
           ],
           "ex": [
             [

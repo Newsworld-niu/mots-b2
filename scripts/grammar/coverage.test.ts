@@ -6435,6 +6435,53 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   );
   const vpnrb22k = vpPt.drills.find((d) => d.id === "verbes-prep:nrb22k");
   assert.ok(vpnrb22k && vpnrb22k.k === "c" && !vpnrb22k.o.includes("en") && vpnrb22k.o.includes("en les") && !/只用于人或价值|用于对人或价值的深层信赖/.test(JSON.stringify(vpnrb22k)), "R25: croire à drill must not reject overlapping croire en");
+  // R32: croire à / en must be delineated semantically (existence/truth vs deep trust), never "croire en required for all persons".
+  const vpCovItems = (files.find((f) => f.file.endsWith("/verbes-prep.json"))?.data as { items: { id: string; claim: string }[] }).items;
+  const prepCovItems = (files.find((f) => f.file.endsWith("/prepositions.json"))?.data as { items: { id: string; claim: string }[] }).items;
+  const croireOwner = vpCovItems.find((it) => it.id === "vp-meaning-shift-croire-owner");
+  assert.ok(
+    croireOwner &&
+      !/接人(?:称代词|名)?(?:或人名)?(?:则)?(?:必用|须用)/u.test(croireOwner.claim) &&
+      croireOwner.claim.includes("相信存在或属实用 croire à") &&
+      croireOwner.claim.includes("深层信赖") &&
+      croireOwner.claim.includes("重叠"),
+    "R32: vp-meaning-shift-croire-owner claim must delineate croire à / en semantically without blanket person-requires-en",
+  );
+  const croirePeer = prepCovItems.find((it) => it.id === "prep-croire-a-en-boundary");
+  assert.ok(
+    croirePeer && !/接人(?:称代词|名)?(?:或人名)?(?:则)?(?:必用|须用)/u.test(croirePeer.claim),
+    "R32: prep-croire-a-en-boundary claim must not use blanket person-requires-en",
+  );
+  const vpShiftRule = vpPt.rules.find((r) => r.id === "vp-meaning-shift-prep")!;
+  const prepCroireRule = prepPt.rules.find((r) => r.id === "prep-en-confiance-croire")!;
+  const vpCroireText = vpShiftRule.text.slice(vpShiftRule.text.indexOf("croire"));
+  const prepCroireText = prepCroireRule.text.slice(prepCroireRule.text.indexOf("croire"));
+  for (const [label, txt] of [
+    ["vp-meaning-shift-prep", vpCroireText],
+    ["prep-en-confiance-croire", prepCroireText],
+  ] as const) {
+    assert.doesNotMatch(
+      txt,
+      /接人(?:称代词|名)?(?:或人名)?(?:表深层信赖)?(?:时|则)?(?:必用|须用)\s*(?:croire\s+)?en/u,
+      `R32: ${label} text must not state blanket person-requires-en for croire`,
+    );
+  }
+  assert.ok(
+    vpnrb22k.y.includes("深层信赖") && !/接人称代词(?:则)?(?:必用|须用)/u.test(vpnrb22k.y),
+    "R32: nrb22k y must qualify croire en by deep trust semantics",
+  );
+  for (const d of [
+    ...vpPt.drills.filter((x) => x.g === "vp-meaning-shift-prep"),
+    ...prepPt.drills.filter((x) => x.g === "prep-en-confiance-croire"),
+  ]) {
+    if (!/\bcroi/iu.test(d.s)) continue;
+    const joined = [d.h ?? "", d.y, ...(d.k === "c" ? Object.values(d.e ?? {}) : [])].join(" ");
+    assert.doesNotMatch(
+      joined,
+      /接人(?:称代词)?(?:则)?(?:必用|须用)\s*(?:croire\s+)?en|相信某物存在固定用|不能说\s*\*croire à elle/u,
+      `R32: croire drill ${d.id} must not overgeneralize croire à / en`,
+    );
+  }
   const p14wksy5 = prepPt.drills.find((d) => d.id === "prepositions:14wksy5");
   assert.ok(p14wksy5 && p14wksy5.k === "c" && p14wksy5.o.includes("sans") && p14wksy5.o.includes("sans de"), "R5: 3osjsh replaced with unambiguous choice drill 14wksy5");
   const vp1r31kgf = vpPt.drills.find((d) => d.id === "verbes-prep:1r31kgf");

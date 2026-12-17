@@ -731,8 +731,8 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "vp-meaning-shift-prep",
-      "claim": "croire + 直宾表相信某人或陈述（Je te crois），croire à 多用于相信存在或属实（遇 le / les 缩合为 au / aux），croire en 接人必用 en（接无 le / les 的抽象名词或部分消息与 croire à 有重叠）。",
-      "cue": "多用于相信存在、属实或可行",
+      "claim": "croire + 直宾表相信某人或陈述（Je te crois），按语义划界：相信存在或属实用 croire à（遇 le / les 缩合为 au / aux），对人或价值的深层信赖用 croire en（接无 le / les 的抽象名词或部分事物时与 croire à 有重叠）。",
+      "cue": "按语义表相信存在、属实或可行",
       "examples": [
         "Je te crois sur parole, ses amis croient en elle, mais personne ne croit aux rumeurs."
       ],
@@ -742,7 +742,8 @@
         { "s": "Même quand tout semble difficile, ses amis continuent de croire en elle." }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique — Croire à, croire en, croire dans", "topic": "croire 直接宾语与 croire à / en 词义分工", "status": "unchecked" }
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Croire à, croire en, croire dans", "topic": "croire 直接宾语与 croire à / en 词义分工", "status": "unchecked" },
+        { "source": "academie", "title": "Académie française — Croire à, Croire en", "topic": "croire à 表存在或属实与 croire en 表深层信赖的语义划界", "status": "unchecked" }
       ],
       "from": ["A-V10", "O-V10"],
       "cross": {
