@@ -6195,6 +6195,80 @@ test("C7 provenance: accepts only legacy and T1-new closed rosters with strict c
   );
 });
 
+test("syntax-6b R1: past dates alone cannot disqualify the narrative present", () => {
+  const past = /\b(?:hier|autrefois|ce matin|derni[eè]res?|derniers?|en \d{4})\b/iu;
+  const passive = /(?<![\p{L}'’])((?:a|ont|avait|avaient) (?:déjà )?été|fut|furent|était|étaient) (\p{L}+)/giu;
+  const conflicts: string[] = [];
+  for (const point of data.points.filter((p) => ["cest-ilest", "passif"].includes(p.id))) {
+    for (const d of point.drills) {
+      if (d.k !== "c" || !past.test(d.s)) continue;
+      const [start, end] = d.b;
+      const answer = d.s.slice(start, end);
+      const clauses = (option: string) => (d.s.slice(0, start) + option + d.s.slice(end)).split(/[;,.!?]|\b(?:et|mais|tandis que)\b/iu);
+      // Compare the same clause: "les invités sont sortis" is an active past
+      // alongside "les cartons ont été sortis" in the very same answer.
+      for (const [i, clause] of clauses(answer).entries()) {
+        for (const [, aux, participle] of clause.matchAll(passive)) {
+          const present = /^(ont |furent|avaient |étaient)/iu.test(aux) ? "sont" : "est";
+          const form = new RegExp("(?<!\\p{L})" + present + " " + participle + "(?!\\p{L})", "iu");
+          if (d.o.some((o) => o !== answer && form.test(clauses(o)[i])) && !/与 « .+ (?:a|ont) .+ » 保持同一时态/u.test(d.h ?? "")) {
+            conflicts.push(d.id + " " + present + " " + participle);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(conflicts, []);
+});
+
+test("syntax-6b R3: time restrictions must be visible before answering", () => {
+  const instructions = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<
+    string, { cue: string; tense?: string; compound?: boolean }
+  >;
+  const points = data.points.filter((p) => ["cest-ilest", "passif"].includes(p.id));
+  for (const d of points.flatMap((p) => p.drills)) {
+    if (!d.id || !instructions[d.id]) continue;
+    const rule = instructions[d.id];
+    assert.ok(d.h?.includes(rule.cue), d.id + " needs its registered cue in the hint");
+    if (d.k === "t" && rule.tense === "pres" && rule.compound === false) {
+      assert.match(rule.cue, /现行|当前|目前|现在|当下|与 .+ 同时态/u, d.id);
+    }
+  }
+  const meeting = points.flatMap((p) => p.drills).find((d) => d.id === "cest-ilest:8hbiy1");
+  assert.ok(meeting && meeting.k === "t" && meeting.id);
+  assert.match(instructions[meeting.id].cue, /现行.*与 « La réunion commence » 同时态/u);
+  assert.equal(gradeWritten(meeting, "C’est à").result, "right");
+  for (const alternative of ["ce sera à", "ça sera à", "cela sera à", "c'était à"]) {
+    assert.equal(gradeWritten(meeting, alternative).result, "wrong", alternative);
+  }
+});
+
+test("syntax-6b R10: the motion item maps both voices for each verb to actual answers", () => {
+  const coverage = JSON.parse(readFileSync("data/grammar/coverage/passif.json", "utf8")) as {
+    items: { id: string; rule: string; examples: string[]; drills: { s: string }[] }[];
+  };
+  const item = coverage.items.find((it) => it.id === "passif-motion-verbs-dual-valency");
+  assert.ok(item);
+  const point = data.points.find((p) => p.id === "passif");
+  assert.ok(point);
+  const examples = item.examples.map((fr) => fr.replace(/\{[a-z]:([^}]+)\}/g, "$1"));
+  const answers = item.drills.map(({ s }) => {
+    const d = point.drills.find((x) => x.g === item.rule && x.s === s);
+    assert.ok(d && (d.k === "c" || (d.k === "f" && !d.r.length)), s);
+    return d.s.slice(...d.b);
+  });
+  const missing: string[] = [];
+  for (const form of [
+    "sont montés", "ont été montées", "sont descendus", "ont été descendues",
+    "sont sortis", "ont été sortis", "est rentrée", "ont été rentrées", "est passée", "a été passé",
+  ]) {
+    const pattern = new RegExp("(?<!\\p{L})" + form + "(?!\\p{L})", "iu");
+    if (!examples.some((s) => pattern.test(s))) missing.push("example " + form);
+    if (!answers.some((s) => pattern.test(s))) missing.push("answer " + form);
+  }
+  assert.deepEqual(missing, []);
+});
+
 test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-new provenance, drills, tiers, cross, and ledgers", () => {
   const BATCH_6B = ["cest-ilest", "passif"] as const;
   const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是|\*\*|[①-⑩]|subjonctif)/u;
@@ -6817,22 +6891,22 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
       { cue: string; starts?: string; tense?: string; compound?: boolean; structure?: string; source: string }
     >;
 
-    // R1: Counterexample-free choice drills (xmedtr, 16yvov1, 9kip0c, 1yupq6y, 5mnsp6, gm6ntv, hnw7zv)
+    // R1: counterexample-free choice drills, including the paired motion clauses.
     const dCaAEte = ci.drills.find((d) => d.k === "c" && d.g === "ci-tense-neg-neutral" && d.s.includes("plus facile que prévu"));
     assert.ok(dCaAEte && dCaAEte.k === "c", "R1: missing ça a été choice drill");
     assert.ok(!dCaAEte.s.includes("examen oral"), "R1: ça a été drill must not have masculine singular antecedent examen oral");
 
     const dTables = ps.drills.find((d) => d.k === "c" && d.s.includes("les tables du jardin ont été rentrées"));
     assert.ok(dTables && dTables.k === "c");
-    assert.ok(!dTables.o.includes("sont rentrées et les cartons sont sortis"), "R1: 16yvov1 must not use present passive as distractor");
+    assert.ok(!dTables.o.some((o) => /tables du jardin sont rentrées|cartons sont sortis|sont rentrées et les cartons sont sortis/u.test(o)));
 
     const dScanner = ps.drills.find((d) => d.k === "c" && d.s.includes("au scanner par l'agent"));
     assert.ok(dScanner && dScanner.k === "c");
-    assert.ok(!dScanner.o.includes("est passé"), "R1: 9kip0c must not use historical present est passé as distractor");
+    assert.ok(!dScanner.o.some((o) => /(?:^|son sac )est passé$/u.test(o)));
 
     const dValises2 = ps.drills.find((d) => d.k === "c" && d.s.includes("nos valises ont été montées"));
     assert.ok(dValises2 && dValises2.k === "c");
-    assert.ok(!dValises2.o.includes("sont montées"), "R1: 1yupq6y must not use present passive sont montées as distractor");
+    assert.ok(!dValises2.o.some((o) => o.includes("sont montées")));
 
     const dDescendre = ps.drills.find((d) => d.k === "c" && d.g === "passif-vs-etre-pc" && d.s.includes("sont descendus"));
     assert.ok(dDescendre && dDescendre.k === "c");
@@ -6857,6 +6931,11 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
 
     const dSophie = ps.drills.find((d) => d.id === "passif:k2a2fu");
     assert.ok(dSophie && dSophie.k === "c", "R2: missing passif:k2a2fu");
+    assert.match(dSophie.h ?? "", /与 « On a invité Sophie » 保持同一时态/);
+    assert.equal(instrMap["passif:k2a2fu"].compound, true);
+    assert.match(dSophie.e?.["est invitée"] ?? "", /与提示中 On a invité Sophie 的时态不同/);
+    const letter = ps.drills.find((d) => d.id === "passif:1smgj23");
+    assert.ok(letter && letter.k === "c" && !letter.o.includes("est envoyée"));
     assert.match(dSophie.y, /日常叙述.*常用复合过去时被动/);
     assert.match(dSophie.e?.["est invitée"] ?? "", /日常叙述.*常用复合过去时被动/);
 

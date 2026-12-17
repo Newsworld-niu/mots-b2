@@ -6646,7 +6646,7 @@
           "tier": "advanced",
           "group": "施动者与易混结构",
           "h": "区分主动 être 复合过去时、被动事件与静态结果表语",
-          "text": "表面同为「est / sont + 过去分词」的结构有三类不同解读，须结合动词配价、时间锚与施动者判断：第一，arriver、partir、naître、mourir 等不及物动词以 être 构成主动复合过去时（Elle est arrivée，表过去）；第二，monter、descendre、sortir、rentrer、passer 既可作不及物移动动词（les passagers sont descendus 主动过去），带直接宾语时又可作及物动词变被动（nos valises ont été montées par le bagagiste 被动过去）；第三，一般及物动词的「est + 过去分词」既可表惯常现在时被动（Elle est invitée chaque année），也可表持续至今的静态结果表语（La librairie est ouverte depuis neuf heures）；而指过去某一具体被动事件时，日常叙述常用复合过去时被动 {v:a été} / {v:ont été} + 过去分词，书面叙事可用简单过去时（fut / furent + 过去分词），历史现在时另论（日常非历史叙述中不单用 est / sont 表过去事件，如 Hier à huit heures, les grilles ont été ouvertes par le gardien）。",
+          "text": "表面同为「est / sont + 过去分词」的结构有三类不同解读，须结合动词配价、时间锚与施动者判断：第一，arriver、partir、naître、mourir 等不及物动词以 être 构成主动复合过去时（Elle est arrivée，表过去）；第二，monter、descendre、sortir、rentrer、passer 既可作不及物移动动词（如 les passagers sont descendus，表示主动过去；passer 不及物时也可见 avoir，此时不按主语配合），带直接宾语时又可作及物动词变被动（nos valises ont été montées par le bagagiste 被动过去）；第三，一般及物动词的「est + 过去分词」既可表惯常现在时被动（Elle est invitée chaque année），也可表持续至今的静态结果表语（La librairie est ouverte depuis neuf heures）；而指过去某一具体被动事件时，日常叙述常用复合过去时被动 {v:a été} / {v:ont été} + 过去分词，书面叙事可用简单过去时（fut / furent + 过去分词），历史现在时另论（日常非历史叙述中不单用 est / sont 表过去事件，如 Hier à huit heures, les grilles ont été ouvertes par le gardien）。",
           "formula": [
             "不及物 être 动词：Elle {v:est} arriv{a:ée} / Les passagers {v:sont} descendu{a:s}（主动·复合过去时）",
             "及物移动 / 一般及物：La librairie {v:est} ouver{a:te} depuis 9 h（状态表语）↔ Hier, les grilles {v:ont été} ouver{a:tes} par…（日常叙述过去被动）"
@@ -6668,9 +6668,9 @@
               "常规现在时被动 → est invitée"
             ],
             [
-              "Les passagers {v:sont} descendu{a:s} sur le quai, et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
-              "乘客们走下了站台，我们的行李由行李员送上了楼。",
-              "descendre 不及物主动复合过去时 vs monter 及物被动复合过去时"
+              "Mes frères {v:sont} mont{a:és} à pied et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
+              "我的兄弟们步行上了楼，行李则由行李员搬了上去。",
+              "mes frères 自己上楼，monter 不带直宾；行李员搬行李，原来的直宾 nos valises 成为被动句主语。"
             ],
             [
               "La librairie {v:est} ouver{a:te} depuis neuf heures ; hier à huit heures, les grilles {v:ont été} ouver{a:tes} par le gardien.",
@@ -6678,18 +6678,18 @@
               "depuis 标明持续结果状态（est ouverte），时间点与施动者标明过去事件（日常叙述常用 ont été ouvertes）"
             ],
             [
-              "Après la fête, les tables {v:ont été} rentr{a:ées} au garage et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
-              "聚会结束后，桌子被志愿者搬回车库，纸箱也被搬了出去。",
-              "rentrer（搬入）与 sortir（搬出）作及物动词时均构成标准被动"
+              "Les invités {v:sont} sorti{a:s} de la salle et Clara {v:est} rentr{a:ée} chez elle. Les tables {v:ont été} rentr{a:ées} et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
+              "客人们走出了大厅，克拉拉回了家。志愿者把桌子搬了进来，把纸箱搬了出去。",
+              "人自己进出时用主动复合过去时。桌子和纸箱是搬运对象，作主语时用被动，分词分别配合 tables 和 cartons。"
             ],
             [
-              "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent.",
-              "昨天安检时，每件手提行李都由安检员送过了扫描仪。",
-              "passer 作及物动词（送过、处理）时可正常变被动，区别于不及物主动过去 est passé"
+              "Léa {v:est} pass{a:ée} sous le portique et son sac {v:a été} pass{a:é} au scanner par l'agent.",
+              "莱娅通过了安检门，安检员把她的包送过了扫描仪。",
+              "Léa 自己通过安检门，est passée 是主动复合过去时；安检员把包送过扫描仪，a été passé 是被动复合过去时。"
             ],
             [
               "À l'arrivée du train, les passagers {v:sont} descendu{a:s} seuls sur le quai, et les lourdes malles {v:ont été} descendu{a:es} par le bagagiste.",
-              "火车进站后，乘客们独自走下了站台，沉重的行李箱则由行李员搬了下来。",
+              "火车进站后，乘客们自行下车，走到站台上，沉重的行李箱则由行李员搬了下来。",
               "同一动词 descendre 既可作不及物主动过去（sont descendus），也可作及物被动（ont été descendues）"
             ]
           ]
@@ -7040,7 +7040,7 @@
         { "match": "Ce plat traditionnel se mange chaud, avec du pain frais.", "g": "passif-alternatives" },
         { "match": "Dans cette boutique, les vêtements se vendent très vite pendant les soldes.", "g": "passif-alternatives" },
         { "match": "La serrure est cassée : on a cambriolé l'appartement pendant notre absence !", "g": "passif-alternatives" },
-        { "match": "Ce fromage se conserve au frais pendant une semaine.", "g": "passif-alternatives", "h": "conserver（用代词式动词，表常规保存方式）" },
+        { "match": "Ce fromage se conserve au frais pendant une semaine.", "g": "passif-alternatives", "h": "conserver（用代词式动词，说明目前的常规保存方式）" },
         { "match": "Les billets de concert se réservent uniquement en ligne.", "g": "passif-alternatives" },
         { "match": "Hier soir, on a été annulé le concert en plein air à cause de l'orage.", "g": "passif-alternatives" },
         { "match": "Un nouveau pont a été construit près de la gare.", "g": "passif-alternatives" },
@@ -7048,7 +7048,7 @@
         { "match": "La tour Eiffel a été construite en 1889.", "g": "passif-pc-a-ete", "y": "复合过去时被动：a été + 过去分词；été 保持不变，后面的过去分词与阴性主语 la tour Eiffel 配合 → construite", "e": { "a étée construite": "主语 la tour Eiffel 配复合过去时被动，其中 été 保持阳性单数不变，不加阴性 -e", "a construit": "主语 La tour Eiffel 是被建造的受事，不能用主动式 a construit" } },
         { "match": "Ces maisons ont été vendues l'année dernière.", "g": "passif-pc-a-ete", "e": { "ont étées vendues": "主语 Ces maisons 配复合过去时被动，其中 été 保持阳性单数不变，不加 -es", "ont vendu": "主语 Ces maisons 是被出售的对象，需要用被动语态而非主动式 ont vendu" } },
         { "match": "Les blessés ont été transportés à l'hôpital.", "g": "passif-pc-a-ete", "e": { "ont étés transportés": "主语 Les blessés 配复合过去时被动，其中 été 保持阳性单数不变，不随复数主语加 -s", "ont transporté": "主语 Les blessés 是被送往 à l'hôpital 的受事，不能用主动式 ont transporté" } },
-        { "match": "Les deux candidates ont été reçues par la directrice ce matin.", "g": "passif-pc-a-ete", "h": "recevoir（被动，日常口语回顾今早已结束的一次会面，不用 venir de，注意配合）" },
+        { "match": "Les deux candidates ont été reçues par la directrice ce matin.", "g": "passif-pc-a-ete", "h": "recevoir（被动，日常口语回顾今早已结束的一次会面，不用 venir de，与 « La directrice les a reçues » 同时态）" },
         { "match": "Les victimes de l'incendie ont étées relogées dès le lendemain.", "g": "passif-pc-a-ete", "y": "复合时态被动里 été 保持阳性单数不变（不加 -es），与阴性复数主语配合的是后面的过去分词 relogées → ont été relogées" },
         { "match": "Hier soir, la pièce de théâtre a été applaudi pendant dix minutes.", "g": "passif-pc-a-ete" },
         { "match": "L'exposition de photographies a été prolongée jusqu'à la fin du mois.", "g": "passif-pc-a-ete" },
@@ -7056,15 +7056,15 @@
         { "match": "Je viens d'arriver dans le quartier : on m'a dit que cette boulangerie était excellente.", "g": "passif-no-coi" },
         { "match": "Pour le départ à la retraite de ma tante, on lui a offert une belle montre.", "g": "passif-no-coi" },
         { "match": "Claire attend toujours une réponse : on ne lui a pas encore répondu.", "g": "passif-no-coi" },
-        { "match": "À l'entrée du salon, on m'a demandé mon invitation.", "g": "passif-no-coi", "h": "demander（用 on 代替被动，日常口语述说入场时已完成的一次动作，不用 venir de，宾语为「我」）" },
+        { "match": "À l'entrée du salon, on m'a demandé mon invitation.", "g": "passif-no-coi", "h": "demander（用 on 代替被动，日常口语述说入场时已完成的一次动作，不用 venir de，宾语为「我」，与 « Je suis entré » 同时态）" },
         { "match": "À la fin du stage, nous avons été donné un certificat officiel.", "g": "passif-no-coi" },
         { "match": "Les habitants du quartier ont été prévenus dès l'aube par les pompiers.", "g": "passif-no-coi" },
         { "match": "La direction a accordé un jour de congé aux employés.", "g": "passif-no-coi", "y": "accorder qqch à qqn 中，由直接宾语 un jour de congé 作被动主语，间接宾语 aux employés 保留在后面（与 par la direction 两种先后语序皆可）" },
-        { "match": "Hier soir, Sophie a été invitée au dîner de l'ambassade.", "g": "passif-vs-etre-pc", "y": "不要把 est invitée 当成过去时（那是现在时被动）；搭配 hier soir 日常叙述过去被动事件常用复合过去时被动 a été invitée（书面叙事可用简单过去时 fut invitée，历史现在时另论）", "e": { "est invitée": "est invitée 是被动现在时，不是复合过去时；搭配 hier soir 日常叙述过去被动事件常用复合过去时被动 a été invitée（书面叙事可用简单过去时 fut invitée，历史现在时另论）", "est été invitée": "主语 Sophie 搭配 hier soir 构成被动复合过去时，être 的助动词是 avoir（a été），不是 être" } },
+        { "match": "Hier soir, Sophie a été invitée au dîner de l'ambassade.", "g": "passif-vs-etre-pc", "h": "改用被动，与 « On a invité Sophie » 保持同一时态", "y": "日常叙述过去事件常用复合过去时被动。按提示保留 a invité 的时态，être 变为 a été，invitée 与 Sophie 作阴性单数配合。", "e": { "est invitée": "日常叙述过去事件常用复合过去时被动。est invitée 可以用叙事现在时讲昨晚的事，但与提示中 On a invité Sophie 的时态不同。", "a invitée": "提示要求 Sophie 作被邀请的人，主动形式 a invité 缺少被动所需的 été，分词也不能随主动句主语 Sophie 加 e。", "est été invitée": "提示中 a invité 是复合过去时。改为被动时，être 要用 avoir 作助动词，Sophie 后接 a été，不能用 est été。" } },
         { "match": "Malgré la tempête, l'équipe de secours est arrivée avant la nuit.", "g": "passif-vs-etre-pc" },
         { "match": "L'an dernier, ma cousine est partie au Québec ; aujourd'hui, elle y est très appréciée de ses collègues.", "g": "passif-vs-etre-pc" },
-        { "match": "La délégation est arrivée ce matin et a été accueillie à l'aéroport par le maire.", "g": "passif-vs-etre-pc", "h": "accueillir（被动，日常口语承接前句完成动作，不用 venir de）" },
-        { "match": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat.", "g": "passif-vs-etre-pc", "h": "如有错，按日常口语叙述修改划线部分", "y": "est récompensée 是被动现在时，不是复合过去时；搭配过去时间 la semaine dernière 时，日常叙述常用复合过去时被动 a été récompensée（书面叙事可用简单过去时 fut récompensée，历史现在时另论）" },
+        { "match": "La délégation est arrivée ce matin et a été accueillie à l'aéroport par le maire.", "g": "passif-vs-etre-pc", "h": "accueillir（被动，日常口语承接前句完成动作，与 est arrivée 同时态，不用 venir de）" },
+        { "match": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat.", "g": "passif-vs-etre-pc", "h": "如有错，按日常口语叙述修改划线部分，保持被动，与 « Elle a reçu un prix » 同时态", "y": "est récompensée 是被动现在时，不是复合过去时；提示要求与 a reçu 同时态。回顾 la semaine dernière 时，日常叙述常用复合过去时被动 a été récompensée（书面叙事可用简单过去时 fut récompensée，历史现在时另论）" },
         { "match": "Hier après-midi, Clara est rentrée plus tôt que prévu à cause de la grève.", "g": "passif-vs-etre-pc" },
         { "match": "Ce gâteau te plaît ? C'est moi qui l'ai préparé ce matin.", "drop": true },
         { "match": "Ne cherche plus qui a préparé la fête : c'est nous qui avons tout organisé.", "drop": true },
@@ -7087,15 +7087,15 @@
         { "match": "Ce tableau a été peint par Monet en 1872.", "g": "passif-pc-a-ete", "h": "peindre（被动）" },
         { "match": "Le français se parle dans de nombreux pays.", "g": "passif-alternatives" },
         { "match": "Les candidats ont été convoqués par le jury à 9 heures.", "g": "passif-pc-a-ete" },
-        { "match": "Le suspect a été arrêté ce matin par la gendarmerie.", "g": "passif-pc-a-ete", "h": "arrêter（被动，日常口语回顾今早已结束的一次行动，不用 venir de）" },
+        { "match": "Le suspect a été arrêté ce matin par la gendarmerie.", "g": "passif-pc-a-ete", "h": "arrêter（被动，日常口语回顾今早已结束的一次行动，不用 venir de，与 « Les gendarmes ont agi » 同时态）" },
         { "match": "Ce projet doit être validé avant vendredi.", "g": "passif-modal-inf", "h": "devoir + valider（当前要求，被动不定式）" },
         { "match": "Hier soir, la décision a été prise à l'unanimité.", "g": "passif-pc-a-ete" },
         { "match": "J'ai été dit que la réunion était annulée.", "g": "passif-no-coi" },
         { "match": "Ce gâteau a été fait par moi.", "drop": true },
         { "match": "Les maisons ont été construites en 1950.", "g": "passif-pc-a-ete" },
         { "match": "Elle est invitée chaque année à ce festival.", "g": "passif-vs-etre-pc" },
-        { "match": "La police a arrêté deux suspects.", "g": "passif-pc-a-ete" },
-        { "match": "On a volé mon vélo devant la gare.", "g": "passif-alternatives" },
+        { "match": "La police a arrêté deux suspects.", "g": "passif-pc-a-ete", "h": "改写为被动语态，保留原时态和施动者，以 Deux suspects 开头" },
+        { "match": "On a volé mon vélo devant la gare.", "g": "passif-alternatives", "h": "改写为被动语态（不出现施动者，保留原时态，以 Mon vélo 开头，地点放句末）" },
         { "match": "Les résultats seront publiés la semaine prochaine.", "g": "passif-formation" },
         { "match": "Le cambrioleur a été arrêté par les gendarmes.", "g": "passif-agent-par", "h": "排成带施动者的被动句" },
         { "match": "Le directeur est respecté de tous.", "g": "passif-agent-de" },
@@ -7136,9 +7136,9 @@
         { "match": "La demande étant incomplète, votre dossier peut ne pas être retenu par la commission.", "g": "passif-modal-inf" },
         { "match": "Votre carte d'accès est prête : elle doit vous être remise en main propre à l'accueil.", "g": "passif-modal-inf" },
         { "match": "Depuis son ouverture, cette exposition semble être appréciée et son catalogue paraît être consulté par de nombreux visiteurs.", "g": "passif-modal-inf" },
-        { "match": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste.", "g": "passif-vs-etre-pc" },
-        { "match": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles.", "g": "passif-vs-etre-pc" },
-        { "match": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité.", "g": "passif-vs-etre-pc" },
+        { "match": "Hier soir à l'hôtel, mes frères sont montés à pied et nos valises ont été montées par le bagagiste.", "g": "passif-vs-etre-pc" },
+        { "match": "Après la fête d'hier, les invités sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles.", "g": "passif-vs-etre-pc" },
+        { "match": "Hier à l'aéroport, Léa est passée sous le portique et son sac a été passé au scanner par l'agent de sécurité.", "g": "passif-vs-etre-pc" },
         { "match": "À l'arrivée du train en gare, les passagers sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues par le bagagiste.", "g": "passif-vs-etre-pc" },
         { "match": "Regarde l'horaire : la librairie est ouverte depuis neuf heures ce matin.", "g": "passif-vs-etre-pc" },
         { "match": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée sont ouvertes par le gardien, puis nous sommes entrés.", "g": "passif-vs-etre-pc" },

@@ -449,22 +449,23 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "passif-vs-etre-pc",
-      "claim": "monter、descendre、sortir、rentrer、passer 不及物移动时以 être 作主动过去（sont descendus），带直接宾语作及物动词时可正常变被动（ont été montées par…）。",
+      "claim": "monter、descendre、sortir、rentrer、passer 表示自行移动时可用 être 构成主动复合过去时；表示搬运或送检时可带直接宾语，改成被动后由受事作主语。",
       "cue": "既可作不及物移动动词",
       "examples": [
-        "Les passagers {v:sont} descendu{a:s} sur le quai, et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
-        "Après la fête, les tables {v:ont été} rentr{a:ées} au garage et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
-        "Lors du contrôle d'hier, chaque bagage à main {v:a été} pass{a:é} au scanner par l'agent.",
+        "Mes frères {v:sont} mont{a:és} à pied et nos valises {v:ont été} mont{a:ées} par le bagagiste.",
+        "Les invités {v:sont} sorti{a:s} de la salle et Clara {v:est} rentr{a:ée} chez elle. Les tables {v:ont été} rentr{a:ées} et les cartons {v:ont été} sorti{a:s} par les bénévoles.",
+        "Léa {v:est} pass{a:ée} sous le portique et son sac {v:a été} pass{a:é} au scanner par l'agent.",
         "À l'arrivée du train, les passagers {v:sont} descendu{a:s} seuls sur le quai, et les lourdes malles {v:ont été} descendu{a:es} par le bagagiste."
       ],
       "drills": [
-        { "s": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises ont été montées directement dans la chambre par le bagagiste." },
-        { "s": "Après la fête d'hier soir, les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles." },
-        { "s": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main a été passé au scanner par l'agent de sécurité." },
+        { "s": "Hier soir à l'hôtel, mes frères sont montés à pied et nos valises ont été montées par le bagagiste." },
+        { "s": "Après la fête d'hier, les invités sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis par les bénévoles." },
+        { "s": "Hier après-midi, Clara est rentrée plus tôt que prévu à cause de la grève." },
+        { "s": "Hier à l'aéroport, Léa est passée sous le portique et son sac a été passé au scanner par l'agent de sécurité." },
         { "s": "À l'arrivée du train en gare, les passagers sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues par le bagagiste." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双向配价移动动词 monter/descendre 的助动词与被动", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "移动动词的助动词选择与及物用法的被动式", "status": "unchecked" }
       ],
       "from": ["N-08"]
     },

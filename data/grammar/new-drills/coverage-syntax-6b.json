@@ -561,9 +561,9 @@
         "k": "t",
         "s": "Chaque semaine, la réunion d'équipe, [c'est à] neuf heures précises.",
         "a": [],
-        "h": "话题前置后交代固定时间安排（用中性主语 + être + 介词 à）",
+        "h": "说明现行安排，用可省音的中性主语 + être + 介词 à，与 « La réunion commence » 同时态",
         "z": "每周的团队例会都安排在整整九点。",
-        "y": "话题前置后直接引出介词时间短语（à neuf heures précises）用中性主语 + être，且 Chaque semaine 表固定惯例，作 c'est à",
+        "y": "Chaque semaine 只表示每周重复。提示中的 commence 是现在时，所以 être 也用现在时。中性代词 ce 在 est 前省音，再接 à neuf heures précises，填 c'est à。",
         "g": "ci-cest-adv-prep"
       },
       {
@@ -893,7 +893,7 @@
         "k": "t",
         "s": "Bonne nouvelle : notre demande de visa [a déjà été] validée par le consulat tout à l'heure !",
         "a": ["a été déjà"],
-        "h": "用 avoir 作助动词的被动形式（加副词 déjà，日常口语表刚才已完成）",
+        "h": "用 avoir 作助动词的被动形式（加副词 déjà，日常口语表刚才已完成，与 « Nous avons reçu la réponse » 同时态）",
         "z": "好消息：我们的签证申请刚才已经获领事馆批准了！",
         "y": "短副词 déjà 在复合过去时被动中更常见于助动词与 été 之间（a déjà été），置于 été 后（a été déjà）亦偶见书证",
         "g": "passif-pc-a-ete"
@@ -1089,41 +1089,41 @@
         "g": "passif-modal-inf"
       },
       {
-        "s": "Quand nous sommes arrivés à l'hôtel hier soir, nos valises [ont été montées] directement dans la chambre par le bagagiste.",
-        "z": "昨晚我们一到酒店，行李就被行李员直接送进了房间。",
+        "s": "Hier soir à l'hôtel, mes frères [sont montés à pied et nos valises ont été montées] par le bagagiste.",
+        "z": "昨晚在酒店，我的兄弟们步行上了楼，行李由行李员搬了上去。",
         "x": [
-          ["sont été montées", "主语 nos valises 搭配 par le bagagiste 构成复合过去时被动，助动词须用 avoir（ont été），不能写作 *sont été"],
-          ["ont montées", "主语 nos valises 是被搬上去的对象且后有施动者 par le bagagiste，缺少 été 会错成主动形式"],
-          ["ont été montés", "主语 nos valises 为阴性复数名词，过去分词须配合阴性复数 montées"]
+          ["ont montés à pied et nos valises ont été montées", "mes frères 自己步行上楼，monter 没有直接宾语，这里用 être 构成主动复合过去时，不能写 ont montés。"],
+          ["sont montés à pied et nos valises ont monté", "par le bagagiste 点明搬运行李的人，行李是受事，主动形式 ont monté 缺少构成被动的 été。"],
+          ["sont montés à pied et nos valises ont été montés", "par le bagagiste 引出施动者，第二个分词须随被搬运的阴性复数主语 nos valises 写成 montées。"]
         ],
-        "y": "monter、descendre、sortir、rentrer、passer 作及物动词时可以变被动（带施动者或物主语），复合过去时被动用 avoir + été + 过去分词",
+        "y": "mes frères 自己上楼，用主动复合过去时 sont montés。行李员搬运行李（monter les valises），把行李提作主语后用被动复合过去时 ont été montées。",
         "g": "passif-vs-etre-pc"
       },
       {
-        "s": "Après la fête d'hier soir, les tables du jardin [ont été rentrées et les cartons ont été sortis] par les bénévoles.",
-        "z": "昨晚聚会结束后，花园里的桌子被志愿者搬回室内，纸箱也被搬了出来。",
+        "s": "Après la fête d'hier, les invités [sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis] par les bénévoles.",
+        "z": "昨天聚会结束后，客人们走出了大厅。志愿者把花园里的桌子搬了进来，把纸箱搬了出去。",
         "x": [
-          ["sont été rentrées et les cartons sont été sortis", "主语 les tables 与 les cartons 搭配 par les bénévoles 构成复合过去时被动，助动词须用 avoir（ont été），不能写作 *sont été"],
-          ["ont rentrées et les cartons ont sortis", "主语 les tables 与 les cartons 为动作承受者且后有施动者 par les bénévoles，缺少 été 会错成主动形式"],
-          ["ont été rentrés et les cartons ont été sorties", "les tables 为阴性复数配 rentrées，les cartons 为阳性复数配 sortis，此处阴阳性配合颠倒"]
+          ["ont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis", "les invités 自己离开大厅，de la salle 是地点补语，sortir 不带直宾，用 sont sortis，不能写 ont sortis。"],
+          ["sont sortis de la salle ; les tables du jardin ont rentré et les cartons ont été sortis", "par les bénévoles 点出搬运者，桌子被搬入，不能用缺少 été 的主动形式 ont rentré。"],
+          ["sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont sorti", "par les bénévoles 表明纸箱被志愿者搬出，须用被动 ont été sortis，主动形式 ont sorti 不能引出这个施动者。"]
         ],
-        "y": "rentrer（搬回室内）与 sortir（搬到室外）作及物动词时可构成被动，日常叙述过去事件常用 ont été + 配合过去分词",
+        "y": "les invités 自行离开，用 sont sortis。志愿者搬入桌子、搬出纸箱，rentrer les tables 和 sortir les cartons 都带直宾。改为被动后分别用 ont été rentrées 和 ont été sortis。",
         "g": "passif-vs-etre-pc"
       },
       {
-        "s": "Lors du contrôle d'hier à l'aéroport, chaque bagage à main [a été passé] au scanner par l'agent de sécurité.",
-        "z": "昨天在机场安检时，每件手提行李都由安检员送过了扫描仪。",
+        "s": "Hier à l'aéroport, Léa [est passée sous le portique et son sac a été passé] au scanner par l'agent de sécurité.",
+        "z": "昨天在机场，莱娅通过了安检门，安检员把她的包送过了扫描仪。",
         "x": [
-          ["est été passé", "主语 chaque bagage à main 搭配 par l'agent de sécurité 构成复合过去时被动，助动词须用 avoir（a été），不能写作 *est été"],
-          ["a passé", "主语 chaque bagage à main 是被送过扫描仪的受事且后有 par l'agent de sécurité，缺少 été 会错成主动形式"],
-          ["a été passée", "主语 chaque bagage（un bagage）为阳性单数，过去分词须用阳性单数 passé，不加阴性 -e"]
+          ["a passée sous le portique et son sac a été passé", "Léa 自己通过安检门，前面没有直接宾语。即使用 avoir，分词也不能随主语 Léa 加 e，故 a passée 不成立。"],
+          ["est passée sous le portique et son sac a passé", "par l'agent de sécurité 引出操作扫描仪的安检员，包是受事，须用 a été passé，主动形式 a passé 不能引出该施动者。"],
+          ["est passée sous le portique et son sac a été passée", "par l'agent de sécurité 引出施动者，被送检的主语是阳性单数 son sac，第二个分词应写 passé，不随 Léa 加 e。"]
         ],
-        "y": "passer 作及物动词（「送过、递过、通过处理」）时可正常变被动（a été passé au scanner），区别于不及物主动过去 est passé",
+        "y": "Léa 自行通过安检门，est passée 是主动复合过去时。passer 不及物时也有用 avoir 的情况，此时不能按主语配合。安检员把包送检（passer le sac au scanner），以包作主语用被动 a été passé。",
         "g": "passif-vs-etre-pc"
       },
       {
         "s": "À l'arrivée du train en gare, les passagers [sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues] par le bagagiste.",
-        "z": "火车进站停稳后，乘客们独自走下站台，而沉重的行李箱由行李员搬了下来。",
+        "z": "火车进站停稳后，乘客们自行下车，走到站台上，沉重的行李箱则由行李员搬了下来。",
         "x": [
           ["ont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues", "前句 les passagers 自行下车（sans aide sur le quai）无直接宾语，descendre 作不及物移动动词须以 être 作助动词（sont descendus），不用 avoir"],
           ["sont descendu sans aide sur le quai, tandis que les lourdes malles ont été descendus", "前句主语 les passagers 为阳性复数须作 descendus，后句主语 les lourdes malles 为阴性复数须作 descendues"],
@@ -1147,9 +1147,9 @@
         "k": "f",
         "s": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée {sont ouvertes} par le gardien, puis nous sommes entrés.",
         "r": ["ont été ouvertes"],
-        "h": "如有错，按日常对话语体修改划线部分",
+        "h": "如有错，按日常对话语体修改划线部分，保持被动，与 nous sommes entrés 同时态",
         "z": "——你昨天一早就进去了吗？——是的，八点整博物馆大门由看门人打开了，接着我们就进去了。",
-        "y": "前有过去问句 hier 与后续动作 puis nous sommes entrés，日常对话叙述过去被动事件常用复合过去时被动 ont été ouvertes（书面可用简单过去时 furent ouvertes，历史现在时另论），此处不用现在时 sont ouvertes",
+        "y": "提示要求与 nous sommes entrés 同时态。日常对话叙述过去被动事件常用复合过去时被动 ont été ouvertes。sont ouvertes 可以用来讲述往事，但不符合这里的时态要求。",
         "g": "passif-vs-etre-pc"
       },
       {
@@ -1338,7 +1338,7 @@
         "k": "f",
         "s": "L'appartement que nous visitons {est comporté de trois chambres} lumineuses.",
         "r": ["comporte trois chambres"],
-        "h": "如有错，保留动词 comporter 与原宾语改用主动语态修改划线部分",
+        "h": "如有错，保留动词 comporter、原时态和原宾语，改用主动语态修改划线部分",
         "z": "我们正在参观的这套公寓包含三间采光充足的卧室。",
         "y": "comporter（包含）不能构成标准被动语态，按提示保留动词 comporter 与原宾语改为主动式 comporte trois chambres（直接及物，不加 de）",
         "g": "passif-exceptions"
