@@ -128,6 +128,146 @@ class GateTest(unittest.TestCase):
         ]})
         self.assertIn("HEAD 变化", self.check("fail"))
 
+    def commit(self, name="work"):
+        for args in (["add", "-A"], ["-c", "user.email=test@example.org", "-c", "user.name=test",
+                                     "commit", "--allow-empty", "-qm", name]):
+            subprocess.run(["git", *args], cwd=self.root, check=True)
+
+    def set_base(self, ref="HEAD"):
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", ref], cwd=self.root, check=True)
+
+    def runs(self):
+        return len(self.counter.read_text().splitlines()) if self.counter.exists() else 0
+
+    def counted(self, code="", **kwargs):
+        """Declare and commit a check that records every real execution outside the work tree."""
+        self.set_base()
+        self.counter = self.root / ".git/count"
+        self.declare(self.python("open('.git/count','a').write('run\\n'); " + code, **kwargs))
+        self.commit()
+
+    def assert_runs_again(self, status="pass"):
+        before = self.runs()
+        self.assertNotIn("复用", self.check(status))
+        self.assertEqual(self.runs(), before + 1)
+
+    def test_reuses_local_pass(self):
+        self.counted()
+        self.assertNotIn("复用", self.check("pass", True))
+        report = self.check("pass")
+        self.assertEqual(self.runs(), 1)
+        self.assertIn("复用", report)
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        self.assertIn(head, report)
+        self.assertIn("01-check.log", report)
+        # An explicit local run is a reproduction and never reuses.
+        self.assertNotIn("复用", self.check("pass", True))
+        self.assertEqual(self.runs(), 2)
+
+    def test_no_reuse_after_content_change(self):
+        self.counted()
+        self.check("pass", True)
+        self.tracked.write_text("changed")
+        self.commit()
+        self.assert_runs_again()
+
+    def test_no_reuse_after_baseline_change(self):
+        self.counted()
+        self.check("pass", True)
+        self.set_base()
+        self.assert_runs_again()
+
+    def test_no_reuse_when_only_baseline_tip_moves(self):
+        self.counted()
+        self.check("pass", True)
+        tip = subprocess.check_output(["git", "-c", "user.email=test@example.org", "-c", "user.name=test",
+                                       "commit-tree", "-m", "other", "-p", "origin/main", "origin/main^{tree}"],
+                                      cwd=self.root, text=True).strip()
+        self.set_base(tip)
+        self.assert_runs_again()
+
+    def test_no_reuse_after_config_change(self):
+        self.counted()
+        self.check("pass", True)
+        config = json.loads(self.config.read_text())
+        config["gate"]["commands"][0]["timeout_s"] = 60
+        self.config.write_text(json.dumps(config))
+        self.assert_runs_again()
+        self.commit()
+        self.assert_runs_again()
+
+    def test_no_reuse_on_dirty_tree(self):
+        self.counted()
+        self.check("pass", True)
+        for name in ("tracked", "untracked"):
+            path = self.root / name
+            old = path.read_text() if path.exists() else None
+            path.write_text("dirty")
+            self.assert_runs_again()
+            path.write_text(old) if old else path.unlink()
+        self.assert_runs_again()
+
+    def test_dirty_pass_is_not_recorded(self):
+        self.counted()
+        self.tracked.write_text("dirty")
+        self.check("pass", True)
+        self.commit()
+        self.assert_runs_again()
+
+    def test_no_reuse_when_runner_or_settings_differ(self):
+        self.counted()
+        self.check("pass", True)
+        proof = self.root / ".git/paseo-gate/pass.json"
+        data = json.loads(proof.read_text())
+        for key, value in (("runner", "other"), ("env", {})):
+            changed = {**data, "subject": {**data["subject"], key: value}}
+            proof.write_text(json.dumps(changed))
+            self.assert_runs_again()
+
+    def test_no_reuse_without_baseline_or_logs(self):
+        self.counted()
+        self.check("pass", True)
+        for log in self.root.glob(".git/paseo-gate/test/*/01-check.log"):
+            log.unlink()
+        self.assert_runs_again()
+        proof = self.root / ".git/paseo-gate/pass.json"
+        proof.unlink()
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], cwd=self.root, check=True)
+        subprocess.run(["git", "branch", "-m", "work"], cwd=self.root, check=True)
+        self.check("pass", True)
+        self.assertFalse(proof.exists())
+
+    def test_only_pass_is_reused(self):
+        self.counted("exit(1)")
+        self.check("fail", True)
+        self.assertFalse((self.root / ".git/paseo-gate/pass.json").exists())
+        self.assert_runs_again("fail")
+        self.declare(self.python("open('.git/count','a').write('run\\n'); exit(3)", infra_exit_codes=[3]))
+        self.commit()
+        self.check("error", True)
+        self.assert_runs_again("error")
+        self.config.write_text('{"schema":"paseo-checks/1"}')
+        self.commit()
+        self.check("skipped", True)
+        self.assertNotIn("复用", self.check("skipped"))
+        self.assertFalse((self.root / ".git/paseo-gate/pass.json").exists())
+
+    def test_later_failure_revokes_pass(self):
+        self.counted("import os; exit(os.path.exists('.git/broken'))")
+        self.check("pass", True)
+        (self.root / ".git/broken").touch()
+        self.check("fail", True)
+        self.assert_runs_again("fail")
+
+    def test_forged_status_is_ignored(self):
+        self.counted()
+        self.check("pass", True)
+        proof = self.root / ".git/paseo-gate/pass.json"
+        proof.write_text(json.dumps({**json.loads(proof.read_text()), "status": "fail"}))
+        self.assert_runs_again()
+        proof.write_text("{")
+        self.assert_runs_again()
+
     def test_nested_cwd_and_no_shell(self):
         self.declare({"name": "literal", "run": [
             sys.executable, "-c", "import sys; print(sys.argv[1]); exit(1)", "$HOME",

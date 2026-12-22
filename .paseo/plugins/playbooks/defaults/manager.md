@@ -15,20 +15,25 @@
 - 每轮定稿及时记录等级、路由 chosen（首个命中来源）、原文、采纳记录及方案。重规划后只用新一轮步骤输出，最终 t1_decision 仅保留最近一轮。
 
 ### 实现与审查
-- t2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。
+- t2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。报告写「复用」表示同一提交和基线上已通过，没有重跑，属正常。
 - 全程以根因为中心：t1_finalize_plan 给出三方核验的 `root_cause`、`fix_type`（root_fix 根治 / workaround 治标）与 `lane`（判定理由写在 final_plan 开头）；脚本步骤 t2_shortcut_scan 机械扫描绕过式写法，结果交给 Tier 3；审查必查治本还是治标。不属于本次 lane 的步骤会被 `when` 自动跳过。
 - 分诊给出 changes_requested、escalate 或 limit_review 时，若由你 complete_step，summary 原样使用 fix_list 全文，保留 outcome 与【本轮路由】。完成本线返工时原样保留 handoff 和 work_mode。三种打回都回到本线；有升级时本线先处理其余条目，Fable 随后只处理升级条目。无升级时 Fable 显示 skipped。
 - replan 携带 fix_list 全文回到 t1_draft。重规划保留同线返工计数；换线时新线按自己的边计数，裁决额度全 run 累计。
 - 读取本线 summary、changed_files、test_report 的全部非空项：「首次实现」「末轮本线返工」「末轮升级返工（Fable）」「升级撤回」，本线与升级可能同时有值。以「本轮未改动：」开头的为空跑。完整文件清单取 git diff --name-only $(git merge-base HEAD origin/main)。deferred_issues 是跨轮遗留，rework_stats 是返工统计。
 
 ## quick
-- q2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。
+- q2_review_gate 同 t2_review_gate。
 - q1_plan 报 `use_t123` 或 q3_review 报 `use_t123` 时，run 以 outcome use_t123 结束：不要重试或续跑，汇报里给出建议改走 t123 及理由（见输出 `t123_advice` 或 `review_findings` 开头）。
 - q3_review 给出 `changes_requested` 时，若由你调用 complete_step，`summary` 必须原样使用该步骤 `fix_list` 输出的全文（含验证命令）。
 - 两轮后仍阻塞继续 changes_requested。use_t123 仅限原任务不适用、根因错误或超范围，收窄后不得借此转出。
 - 读输出 summary / changed_files / test_report：先看「返工」，是 (none) 或摘要以「本轮未改动：」开头时再看「首次实现」。
 
 - deferred_issues 为遗留问题，(none) 表示尚未进入审查。
+
+## 测试次数
+- 首次实现交稿前跑一次全量。返工和审查只跑相关测试与反例。高风险改动不减：改动实际碰到并发或异步时序、数据迁移、存储格式、持久化读写、同步或备份恢复，不论哪条线。
+- 流水线里没有收尾步骤。收尾者（开 PR 的 bot 或主代理）在合并前同步最新 origin/main，然后在同步后的提交上再跑一次全量，即定稿的全部验证命令加仓库 AGENTS.md 的全量门禁。没通过不得合并。你不改文件，也不代跑，只在汇报里交接。
+- 汇报写明最后一次全量验证的是哪个提交、之后有没有返工，提醒收尾者这部分还没经过全量。
 
 ## 结束汇报
 流水线结束后，用简洁中文汇报：修复性质 fix_type 与核验后的根因（workaround 时必须醒目说明理由与根治方案）；t123 还要写 lane 及判定理由与三方确认后的核心方案要点，quick 写方案要点或「建议改走 t123」的理由；修改文件清单；测试验证结果；审查结论（含「根因检查」结论与捷径扫描命中情况）；返工与重规划轮数（注明哪些条目升级给 Fable、Fable 跑了几轮，见 rework_stats）；满上限裁决（据 rework_stats 逐次列规则、加轮数、收窄、理由及实际生效情况）；各步骤实际使用的模型（以 run 记录为准，后备模型顶上时要写明）；以及任何遗留风险。

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Run optional repository checks without letting a failed check abort review."""
+"""Run optional repository checks without letting a failed check abort review.
+
+A pass on a clean commit is recorded in the git directory. The pipeline step reuses it when the commit,
+baseline, configuration, runner and check settings are all unchanged. `--local` always runs the checks.
+"""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -12,6 +16,8 @@ import sys
 import time
 
 CONFIG = ".paseo/checks.json"
+# Settings that change what the checks compare against or skip.
+CHECK_ENV = ("GITHUB_ACTIONS", "REVIEW_GATE_BASE", "LT_URL")
 LOCAL = "本地复现：python3 .paseo/plugins/playbooks/scripts/review_gate.py --local"
 
 
@@ -79,6 +85,54 @@ def snapshot(root):
         else:
             files[key] = "deleted"
     return head, files
+
+
+def git_dir(root):
+    return Path(os.fsdecode(git(root, "rev-parse", "--absolute-git-dir")).strip())
+
+
+def subject(root):
+    """What a pass proves: this commit, baseline, configuration and runner. None when it cannot be pinned."""
+    head, dirty = snapshot(root)
+    if dirty:
+        return None
+    for ref in ("origin/main", "main"):
+        found = subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+                               cwd=root, capture_output=True, text=True)
+        merge = subprocess.run(["git", "merge-base", "HEAD", ref], cwd=root, capture_output=True, text=True)
+        if found.returncode == 0 and merge.returncode == 0:
+            break
+    else:
+        return None
+    return {"head": head, "base_ref": ref, "base_tip": found.stdout.strip(), "merge_base": merge.stdout.strip(),
+            "config": hashlib.sha256((root / CONFIG).read_bytes()).hexdigest(),
+            "runner": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "env": {name: os.environ.get(name) for name in CHECK_ENV}}
+
+
+def reusable(path, now):
+    """The report lines of an earlier pass on exactly this subject, else None."""
+    if now is None or not path.is_file() or path.is_symlink():
+        return None
+    try:
+        proof = json.loads(path.read_text(encoding="utf-8"))
+        if proof["schema"] != "paseo-gate-pass/1" or proof["status"] != "pass" or proof["subject"] != now:
+            return None
+        if not proof["logs"] or not all(Path(log).is_file() for log in proof["logs"]):
+            return None
+        return [f"复用：{proof['at']} 已在同一提交 {now['head']} 上全部通过，本次未重跑。"
+                f"基线 {now['base_ref']} {now['merge_base']}，工作树干净。", *proof["lines"]]
+    except (ValueError, KeyError, TypeError):
+        # An unreadable proof proves nothing: run the checks.
+        return None
+
+
+def save_pass(path, now, lines, logs):
+    temp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    temp.write_text(json.dumps({"schema": "paseo-gate-pass/1", "status": "pass", "subject": now,
+                                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                "lines": lines, "logs": logs}, ensure_ascii=False), encoding="utf-8")
+    os.replace(temp, path)
 
 
 def stop_group(proc):
@@ -166,14 +220,21 @@ def main():
                     or os.fsdecode(git(".", "rev-parse", "--show-toplevel")).strip())
         items = commands(root / CONFIG)
         count = len(items)
-        if items:
+        proof = git_dir(root) / "paseo-gate" / "pass.json" if items else None
+        reused = reusable(proof, subject(root)) if items and "--local" not in sys.argv else None
+        if reused:
+            status, lines = "pass", reused
+        elif items:
             run = os.environ.get("PLAYBOOK_RUN_ID") or "local"
             if Path(run).name != run or run == "..":
                 raise ValueError("非法 PLAYBOOK_RUN_ID")
             stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-            dest = Path(os.fsdecode(git(root, "rev-parse", "--absolute-git-dir")).strip())
-            dest = dest / "paseo-gate" / run / f"{stamp}-{os.getpid()}"
+            dest = proof.parent / run / f"{stamp}-{os.getpid()}"
             dest.mkdir(parents=True)
+            # The latest real run decides: an earlier pass must not outlive a later failure.
+            proof.unlink(missing_ok=True)
+            start_subject = subject(root)
+            ran = []
             deadline = time.monotonic() + 2400
             head, before = snapshot(root)
             status = "pass"
@@ -183,6 +244,7 @@ def main():
                     log = dest / f"{i:02}-{name}.log"
                     start = time.monotonic()
                     state, code = execute(root, item, log, deadline - start)
+                    ran.append(str(log))
                     lines.append(f"{name} {state} 退出码={code} {time.monotonic()-start:.2f}s {log}")
                     if state != "pass":
                         if log.exists():
@@ -198,6 +260,9 @@ def main():
                 if changed:
                     status = "fail"
                     lines.append(f"工作树变动（{len(changed)}）：{', '.join(changed[:50])}")
+            # Commit first, then run: only a pass on a clean commit can be reused by the pipeline step.
+            if status == "pass" and start_subject and start_subject == subject(root):
+                save_pass(proof, start_subject, lines, ran)
         message = report(status, count, lines, logs)
     except Exception as exc:
         status = "error"
