@@ -33,10 +33,16 @@ def argv(value):
         isinstance(v, str) and v and "\0" not in v for v in value)
 
 
-def commands(path):
-    if not path.exists():
+def read_config(root):
+    """The configuration as bytes, so that the commands and the recorded identity come from the same read."""
+    path = root / CONFIG
+    return path.read_bytes() if path.exists() else None
+
+
+def commands(raw):
+    if raw is None:
         return []
-    cfg = json.loads(path.read_text(encoding="utf-8"))
+    cfg = json.loads(raw.decode("utf-8"))
     require(isinstance(cfg, dict) and cfg.keys() <= {"schema", "gate", "ui"}, "顶层字段")
     require(cfg.get("schema") == "paseo-checks/1", "schema")
     if "ui" in cfg:
@@ -89,7 +95,7 @@ def snapshot(root):
     return head, files
 
 
-def identity(root):
+def identity(root, raw):
     """Fingerprint of everything a pass is reused for, or None when any part is missing or the tree is not clean.
 
     Editing files inside an installed package by hand is not noticed: only the lock files and the size and time
@@ -102,9 +108,9 @@ def identity(root):
         if git(root, "status", "--porcelain", "--untracked-files=all"):
             return None
         modules = root / "node_modules"
-        files = [root / CONFIG, Path(__file__), root / "package-lock.json", modules / ".package-lock.json"]
+        files = [Path(__file__), root / "package-lock.json", modules / ".package-lock.json"]
         parts = [out("rev-parse", "HEAD"), out("rev-parse", BASE), out("merge-base", "HEAD", BASE),
-                 *[hashlib.sha256(path.read_bytes()).hexdigest() for path in files],
+                 *[hashlib.sha256(data).hexdigest() for data in (raw, *(path.read_bytes() for path in files))],
                  [os.environ.get(name) for name in CHECK_ENV]]
         for link in sorted((modules / ".bin").iterdir()):
             target = link.stat()
@@ -225,15 +231,18 @@ def main():
     try:
         root = Path(os.environ.get("PLAYBOOK_WORKSPACE")
                     or os.fsdecode(git(".", "rev-parse", "--show-toplevel")).strip())
-        items = commands(root / CONFIG)
-        count = len(items)
-        if items:
+        items = []
+        if commands(read_config(root)):
             deadline = time.monotonic() + 2400
             gate = Path(os.fsdecode(git(root, "rev-parse", "--absolute-git-dir")).strip()) / "paseo-gate"
             gate.mkdir(exist_ok=True)
             held = lock(gate / "lock", deadline)
             proof = gate / "pass.json"
-            start_identity = identity(root)
+            # Read again under the lock: the file may have changed while waiting.
+            raw = read_config(root)
+            items = commands(raw)
+            count = len(items)
+            start_identity = identity(root, raw)
             reused = None if "--local" in sys.argv else reusable(proof, start_identity, count)
         if items and reused:
             status, lines = "pass", reused
@@ -273,7 +282,7 @@ def main():
                     status = "fail"
                     lines.append(f"工作树变动（{len(changed)}）：{', '.join(changed[:50])}")
             # Commit first, then run: only a pass on a clean, unchanged state can be reused.
-            if status == "pass" and start_identity and start_identity == identity(root):
+            if status == "pass" and start_identity and start_identity == identity(root, read_config(root)):
                 temp = gate / "pass.tmp"
                 temp.write_text(json.dumps({"identity": start_identity, "lines": lines, "logs": ran,
                                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")},

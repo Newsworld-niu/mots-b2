@@ -17,7 +17,7 @@
 ### 实现与审查
 - t2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。报告写「复用」表示同一提交和基线上已通过，没有重跑，属正常。
 - 全程以根因为中心：t1_finalize_plan 给出三方核验的 `root_cause`、`fix_type`（root_fix 根治 / workaround 治标）与 `lane`（判定理由写在 final_plan 开头）；脚本步骤 t2_shortcut_scan 机械扫描绕过式写法，结果交给 Tier 3；审查必查治本还是治标。不属于本次 lane 的步骤会被 `when` 自动跳过。
-- 前端线的 t3_ui_critic 看截图挑刺，只在全 run 前两轮审查运行，跳过的轮次、别的线和重规划前的轮次都算数。没有界面改动或到第三轮时由脚本跳过并写明原因，属正常。critique 因代理失败、超时或额度等待用尽交到你手里时，不重试、不停线：complete_step 报 failure，outputs.notes 写「挑刺不可用：」加具体原因，流程会照常走到分诊。它不是审查票，不要据此批准或打回，交给分诊核实。
+- 前端线的 t3_ui_critic 看截图挑刺，只在全 run 前两轮审查运行，跳过的轮次、别的线和重规划前的轮次都算数。没有界面改动或到第三轮时由脚本跳过并写明原因，属正常。critique 因代理失败、超时或额度等待用尽交到你手里时，不重试、不停线：complete_step 报 unavailable，outputs.notes 写「挑刺不可用：」加具体原因，流程会照常走到分诊。只读、隔离或 gitlink 检查没过时按提示报 failure，流水线会停下，不得改报 unavailable。guard 报 violation 也是工作树被改动，同样停下，写明改了什么并交人。它不是审查票，不要据此批准或打回，交给分诊核实。
 - 分诊给出 changes_requested、escalate 或 limit_review 时，若由你 complete_step，summary 原样使用 fix_list 全文，保留 outcome 与【本轮路由】。完成本线返工时原样保留 handoff 和 work_mode。三种打回都回到本线；有升级时本线先处理其余条目，Fable 随后只处理升级条目。无升级时 Fable 显示 skipped。
 - replan 携带 fix_list 全文回到 t1_draft。重规划保留同线返工计数；换线时新线按自己的边计数，裁决额度全 run 累计。
 - 读取本线 summary、changed_files、test_report 的全部非空项：「首次实现」「末轮本线返工」「末轮升级返工（Fable）」「升级撤回」，本线与升级可能同时有值。以「本轮未改动：」开头的为空跑。完整文件清单取 git diff --name-only $(git merge-base HEAD origin/main)。deferred_issues 是跨轮遗留，rework_stats 是返工统计。

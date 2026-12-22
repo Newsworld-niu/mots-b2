@@ -1,3 +1,4 @@
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -335,6 +336,32 @@ class GateTest(unittest.TestCase):
         second.communicate(timeout=20)
         self.assertEqual((first.returncode, second.returncode), (0, 1))
         self.assert_runs_again("fail")
+
+    def test_r1_config_changed_while_waiting_for_lock(self):
+        self.counted()
+        env = {**os.environ, "PLAYBOOK_WORKSPACE": str(self.root), "PLAYBOOK_RUN_ID": "test"}
+        (self.root / ".git/paseo-gate").mkdir()
+        with (self.root / ".git/paseo-gate/lock").open("w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            waiting = subprocess.Popen([sys.executable, RUNNER, "--local"], env=env, stdout=subprocess.PIPE, text=True)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                waiting.wait(timeout=1)
+            self.declare(self.python("open('.git/count','a').write('run\\n'); exit(1)"))
+            self.commit()
+        waiting.communicate(timeout=20)
+        self.assertFalse(self.proof.exists())
+        self.assertEqual(waiting.returncode, 1)
+        self.assert_runs_again("fail")
+
+    def test_r1_config_changed_while_running_is_not_recorded(self):
+        self.counted()
+        change = {"schema": "paseo-checks/1", "gate": {"commands": [self.python("exit(1)")]}}
+        code = ("import subprocess; open('.paseo/checks.json','w').write(" + repr(json.dumps(change)) + "); "
+                "subprocess.run(['git','-c','user.email=t@e.org','-c','user.name=t','commit','-qam','x'],check=True)")
+        self.declare(self.python(code))
+        self.commit()
+        self.check("fail", True)
+        self.assertFalse(self.proof.exists())
 
     def test_b4_damaged_proof_is_discarded(self):
         self.counted()

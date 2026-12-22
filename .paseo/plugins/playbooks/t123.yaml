@@ -1402,16 +1402,46 @@ steps:
                                   and gate in ("pass", "skipped") and not any(
                                       previous_items.get(i, {}).get("was_blocking") for i in blocking))
             if row["critic_only"]:
-                require(route == "direct" and not blocking
-                        and not any(r.get("critic_only") for r in rounds[:-1]), "critic-only rework limit")
+                require(route == "direct" and not blocking, "critic-only rework limit")
             routing = dict(route=route, environment_only=environment_only, blocking_ids=blocking, gate_status=gate)
             d.update(routing)
             row.update(routing, gate_evidence=evidence)
             if rework:
                 row["digest"] = digest(d)
+            count_round(row["critic_only"])
             (directory / "history.next.json").write_text(json.dumps(h, ensure_ascii=False, indent=2))
             (directory / "dispatch.next.json").write_text(json.dumps(d, ensure_ascii=False, indent=2))
             return d
+
+        def count_round(critic_only):
+            # Same file and rules as load_counts() in ui_critic_scope.py. A rebuilt history does not reset it.
+            path = directory.parent.parent / "paseo-ui-critic" / directory.name / "counts.json"
+            counts = used_up = {"reviews": None, "open": False, "critic_only": "unknown", "triage": None}
+            try:
+                counts = json.loads(path.read_text())
+                if not (counts.keys() == used_up.keys() and type(counts["open"]) is bool and (
+                        counts["reviews"] is None or type(counts["reviews"]) is int and counts["reviews"] >= 0)):
+                    counts = used_up
+            except FileNotFoundError:
+                traces = [path.with_name("rounds.json"), history, previous, directory / "dispatch.json"]
+                if not any(p.exists() for p in traces) and not any(directory.glob("history.corrupt-*.json")):
+                    counts = {"reviews": 0, "open": False, "critic_only": None, "triage": None}
+            except (OSError, ValueError, AttributeError):
+                counts = used_up
+            now = [lane, int(loop)]
+            if critic_only:
+                require(counts["critic_only"] in (None, now), "critic-only rework limit")
+                counts["critic_only"] = now
+            elif counts["critic_only"] == now:
+                counts["critic_only"] = None
+            # A frontend round was counted when it opened. The same triage again is not a new round.
+            if not counts["open"] and counts["triage"] != now and counts["reviews"] is not None:
+                counts["reviews"] += 1
+            counts.update(open=False, triage=now)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temp = path.with_suffix(".tmp")
+            temp.write_text(json.dumps(counts))
+            os.replace(temp, path)
 
         history = directory / "history.json"
         previous = directory / "history.prev.json"
@@ -1476,7 +1506,7 @@ steps:
         - 审查者也报了同一问题：按审查者那条处理，截图作补充证据。
         - 只有挑刺提出、核实属实的明确界面缺陷（截断、重叠、溢出、看不清、状态缺失、与周边风格明显不一致）：进本线清单，blocking 记 false，requirement 写「来源：截图挑刺」。收口时只收返工造成的缺陷，这是「新问题只有阻塞才进清单」的例外。之后有审查者独立判为阻塞，再改按阻塞处理。
         - 个人口味归入遗留。核实不了的剔除并写明。
-        双审都 approved、只因挑刺条目打回时，全 run 只准一次，占用本线正常返工额度。提交脚本按双审结论自动认定，报「critic-only rework limit」就是已经用过、额度已满、已有闸门返工，或把挑刺条目记成了阻塞。前三种不再打回，属实的记遗留并报 approved。
+        双审都 approved、只因挑刺条目打回时，全 run 只准一次，占用本线正常返工额度。提交脚本按双审结论自动认定，报「critic-only rework limit」就是已经用过、次数记录损坏、额度已满、已有闸门返工，或把挑刺条目记成了阻塞。除最后一种外不再打回，属实的记遗留并报 approved。
         rework_stats 另写各轮挑刺意见的去向：采纳（Rn）、遗留或剔除。
     outputs: &triage_outputs
       fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；replan 时写新的根因证据与需要重新规划之处；approved 时填「无」；返工首行为定位行，随后列【本轮路由】【预算】【遗留】 }

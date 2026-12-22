@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+import test_arbiter
+
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = Path(__file__).with_name("ui_critic_scope.py").resolve()
 
@@ -22,6 +24,7 @@ class ScopeTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        self.loop = 0
         self.git("init", "-q")
         self.write("src/App.tsx", "base")
         self.commit()
@@ -40,10 +43,23 @@ class ScopeTest(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", "work")
 
-    def triaged(self, count):
-        path = self.root / ".git/paseo-rework/run_test/history.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"rounds": [{}] * count}))
+    def triage(self, lane="frontend_hard", verdicts="changes_requested", ok=True, **submit):
+        """One real triage decision: the prompt's own start and commit scripts."""
+        case = test_arbiter.Rework()
+        case.root, case.dir, case.lane, case.loop = self.root, self.root / ".git/paseo-rework/run_test", lane, self.loop
+        opened = case.run_code("RESTORED=1")
+        item = "R" + re.search(r"NEXT_ITEM=(\d+)", opened)[1]
+        run_code = case.run_code
+        votes = {"{{ inputs.verdict_a }}": verdicts, "{{ inputs.verdict_b }}": verdicts}
+        case.run_code = lambda token, ok=True, **values: run_code(token, ok, **values, **votes)
+        out = case.submit([item], ok=ok, **({"nonblocking": [item]} if verdicts == "approved" else {}), **submit)
+        if ok:
+            self.loop += 1
+        return out
+
+    @property
+    def history(self):
+        return self.root / ".git/paseo-rework/run_test/history.json"
 
     def run_step(self, step, **env):
         result = subprocess.run([sys.executable, SCOPE], capture_output=True, text=True, timeout=20,
@@ -51,7 +67,7 @@ class ScopeTest(unittest.TestCase):
                                      "PLAYBOOK_STEP_ID": "t3_ui_critic." + step, **env})
         self.assertEqual(result.returncode, 0, result.stderr)
         data = json.loads(result.stdout.splitlines()[-1])
-        self.assertEqual(data["outcome"], "success")
+        self.assertIn(data["outcome"], ("success", "violation") if step == "guard" else ("success",))
         return data
 
     def record(self, notes):
@@ -71,14 +87,13 @@ class ScopeTest(unittest.TestCase):
 
     def test_two_rounds_then_skips(self):
         for count in range(2):
-            self.triaged(count)
             self.write("src/App.tsx", f"round {count}")
             self.commit()
             out = self.scope("run")
             self.assertIn(f"第 {count + 1} 轮", out["note"])
             self.assertEqual(out["files"], "src/App.tsx")
             self.record(f"意见 {count + 1}")
-        self.triaged(2)
+            self.triage()
         self.write("src/App.tsx", "round 2")
         self.commit()
         out = self.scope("skip")
@@ -93,7 +108,7 @@ class ScopeTest(unittest.TestCase):
         first = self.scope("run")
         self.assertEqual(first, self.scope("run"))
         self.record("看过")
-        self.triaged(1)
+        self.triage()
         self.write("src/other.css", "new")
         self.commit()
         out = self.scope("run")
@@ -106,7 +121,7 @@ class ScopeTest(unittest.TestCase):
         self.commit()
         self.scope("run")
         self.record("看过")
-        self.triaged(1)
+        self.triage()
         self.write("docs/a.md", "x")
         self.commit()
         self.assertIn("没有界面改动", self.scope("skip")["note"])
@@ -116,7 +131,7 @@ class ScopeTest(unittest.TestCase):
         self.commit()
         self.scope("run")
         self.assertTrue(self.record("").startswith("挑刺不可用："))
-        self.triaged(1)
+        self.triage()
         self.write("docs/a.md", "x")
         self.commit()
         # Nobody has seen the first change yet, so the second round still covers it.
@@ -134,32 +149,130 @@ class ScopeTest(unittest.TestCase):
         self.commit()
         self.scope("run")
         self.record("看过")
-        self.triaged(1)
+        self.triage()
         self.write("docs/a.md", "x")
         self.commit()
         self.scope("skip")
-        self.triaged(2)
+        self.triage()
         self.write("src/App.tsx", "three")
         self.commit()
         self.assertIn("第 3 轮审查", self.scope("skip")["note"])
 
     def test_b5_rounds_on_another_lane_count(self):
-        self.triaged(2)
+        self.triage("backend_hard")
+        self.triage("backend_hard")
         self.write("src/App.tsx", "after replan")
         self.commit()
         self.scope("skip")
 
     def test_b5_rebuilt_history_does_not_restart_the_count(self):
         for count in range(2):
-            self.triaged(count)
             self.write("src/App.tsx", f"round {count}")
             self.commit()
             self.scope("run")
-        (self.root / ".git/paseo-rework/run_test/history.corrupt-1.json").touch()
-        self.triaged(1)
+            if count:
+                self.history.write_text("{")
+            self.triage()
         self.write("src/App.tsx", "round 3")
         self.commit()
         self.scope("skip")
+
+    def test_r3_history_damaged_before_scope(self):
+        """The reviewer's case: critique and critic-only rework, damaged history, then a third round."""
+        self.write("src/App.tsx", "one")
+        self.commit()
+        self.scope("run")
+        self.record("意见")
+        self.assertIn("OUTCOME changes_requested", self.triage(verdicts="approved"))
+        self.history.write_text("{")
+        self.write("src/App.tsx", "two")
+        self.commit()
+        self.run_step("scope")
+        self.triage()
+        self.assertTrue(list(self.history.parent.glob("history.corrupt-*.json")))
+        self.write("src/App.tsx", "three")
+        self.commit()
+        with self.subTest("third round"):
+            self.scope("skip")
+        with self.subTest("second critic-only rework"):
+            self.assertIn("critic-only rework limit", self.triage(verdicts="approved", ok=False))
+
+    def test_r3_other_lane_rounds_survive_a_rebuild(self):
+        self.triage("backend_hard")
+        self.history.write_text("{")
+        self.triage("backend_hard")
+        self.write("src/App.tsx", "after replan")
+        self.commit()
+        self.scope("skip")
+
+    def test_r3_missing_or_damaged_counts_are_used_up(self):
+        self.write("src/App.tsx", "one")
+        self.commit()
+        counts = self.root / ".git/paseo-ui-critic/run_test/counts.json"
+        self.assertFalse(counts.exists())
+        self.assertIn("第 1 轮", self.scope("run")["note"])  # A first run has no file yet.
+        self.record("意见")
+        self.triage()
+        for damage in (counts.unlink, lambda: counts.write_text("{"), lambda: counts.write_text("[]"),
+                       lambda: counts.write_text('{"reviews": -1, "open": false, "critic_only": null, "triage": null}')):
+            damage()
+            self.assertIn("按两轮已用完处理", self.scope("skip")["note"])
+            damage()
+            self.assertIn("critic-only rework limit", self.triage(verdicts="approved", ok=False))
+        # An ordinary rework still goes through, and does not make the counts trusted again.
+        self.assertIn("COMMIT OK", self.triage())
+        self.scope("skip")
+        self.assertIn("critic-only rework limit", self.triage(verdicts="approved", ok=False))
+
+    def test_r3_repeated_triage_counts_once(self):
+        self.write("src/App.tsx", "one")
+        self.commit()
+        self.scope("run")
+        for _ in range(2):  # The second one replaces the first, so its critic-only rework is still the only one.
+            self.assertIn("COMMIT OK", self.triage(verdicts="approved"))
+            self.loop = 0
+        self.loop = 1
+        self.write("src/App.tsx", "two")
+        self.commit()
+        self.assertIn("第 2 轮", self.scope("run")["note"])
+
+    def guard(self, scope):
+        return self.run_step("guard", PLAYBOOK_INPUT_CRITIC=scope["critic"], PLAYBOOK_INPUT_STATE=scope["state"])["outcome"]
+
+    def test_r2_guard_stops_on_a_changed_checkout(self):
+        def commit_nothing():
+            self.git("commit", "--allow-empty", "-qm", "by critic")
+
+        def stage_and_hide():
+            self.write("src/App.tsx", "staged")
+            self.git("add", "-A")
+            self.write("src/App.tsx", "new")
+
+        self.write("src/App.tsx", "new")
+        self.commit()
+        for change in (lambda: self.write("src/App.tsx", "by critic"), lambda: self.write("shot.png", "x"),
+                       stage_and_hide, commit_nothing):
+            scope = self.run_step("scope")["outputs"]
+            self.assertEqual(self.guard(scope), "success")
+            change()
+            self.assertEqual(self.guard(scope), "violation")
+            self.git("reset", "-q", "--hard")
+            self.git("clean", "-fdq")
+
+    def test_r2_guard_accepts_what_was_there_before(self):
+        self.write("src/App.tsx", "not committed")
+        self.write("notes.txt", "one")
+        scope = self.scope("run")
+        self.assertEqual(self.guard(scope), "success")
+        self.write("notes.txt", "two")
+        self.assertEqual(self.guard(scope), "violation")
+
+    def test_r2_guard_without_a_recorded_state(self):
+        # scope failed: no critique ran, so only a clean tree can be confirmed.
+        self.assertEqual(self.guard({"critic": "", "state": ""}), "success")
+        self.assertEqual(self.guard({"critic": "run", "state": ""}), "violation")
+        self.write("src/App.tsx", "changed")
+        self.assertEqual(self.guard({"critic": "", "state": ""}), "violation")
 
     def test_b6_rename_out_of_interface(self):
         (self.root / "docs").mkdir()
@@ -200,9 +313,15 @@ class Wiring(unittest.TestCase):
         self.assertIn("tier: opus_high", role)
         self.assertIn("没有参与这次编码", (ROOT / "roles/ui_critic/instructions.md").read_text())
 
-    def test_n1_no_step_can_fail_the_run(self):
+    def test_r2_only_unavailability_is_tolerated(self):
         child = (ROOT / "ui_critic.yaml").read_text()
-        for name in ("scope", "critique", "record"):
+        critique = step("critique", child)
+        self.assertIn("    outcomes: [success, unavailable, failure]\n    on: { unavailable: complete }\n    retries: 0\n", critique)
+        guard = step("guard", child)
+        self.assertNotIn("when:", guard)
+        self.assertIn("needs: [record]", guard)
+        self.assertIn("    outcomes: [success, violation, failure]\n    on: { violation: fail }\n", guard)
+        for name in ("scope", "record"):
             self.assertIn("    outcomes: [success, failure]\n    on: { failure: complete }\n", step(name, child))
 
     def test_n6_final_output_keeps_every_round(self):
