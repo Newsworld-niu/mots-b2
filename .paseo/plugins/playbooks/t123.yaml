@@ -1,5 +1,5 @@
 title: 软件开发三层流水线 (T1 三方确认 / T2 四线分流 / T3)
-description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.5 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.5 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）→ 由 Opus 5.5 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.5 XHigh。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
+description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.6 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.6 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）→ 由 Opus 5.6 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.6 High。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
 
 inputs:
   request:
@@ -140,7 +140,7 @@ steps:
           遗漏边界、补测试、措辞、命名、可直接采纳的局部纠错、同一路线内的取舍报 minor。无异议报 none。将依据写入评估意见。
 
   - id: t1_critique_opus
-    title: Tier 1b · Opus 5.5 独立评估（前端与交互）
+    title: Tier 1b · Opus 5.6 独立评估（前端与交互）
     needs: [t1_draft]
     role:
       name: planner_opus
@@ -165,7 +165,7 @@ steps:
         不涉及界面也必须执行，写明「未涉及界面」，照常完成第 1、2、4 项并逐项附证据，不得只回「不适用」。
     inputs: [request, constraints, draft_plan, draft_root_cause]
     outputs:
-      critique_opus: { type: string, description: Opus 5.5 独立评估意见（侧重前端与交互）与落地建议 }
+      critique_opus: { type: string, description: Opus 5.6 独立评估意见（侧重前端与交互）与落地建议 }
       opus_divergence: *review_scale
 
   - id: t1_arbitration
@@ -194,7 +194,7 @@ steps:
         【Neon 独立评估意见（技术可行性）】
         {{ inputs.critique_neon }}
 
-        【Opus 5.5 独立评估意见（侧重前端与交互）】
+        【Opus 5.6 独立评估意见（侧重前端与交互）】
         {{ inputs.critique_opus }}
 
         【三方等级】Astra={{ inputs.draft_divergence }}，Neon={{ inputs.neon_divergence }}，Opus={{ inputs.opus_divergence }}
@@ -222,12 +222,12 @@ steps:
         同时给出 `lane`（决定 Tier 2 由谁编码、Tier 3 由谁审查）。分线看「最容易出错、最需要强模型把关的难点是什么」，不看改动落在哪类文件；以下是判断原则，不是文件路径到 lane 的映射：
         - 难点在自然语言内容（讲解、例句、解析、文案、翻译等；即使这些内容存成 JSON 等数据文件，也按内容算，不算数据处理）→ `routine`（Neon XHigh 编码，Tier 3 由 Opus + Astra 审查）；难点不突出的常规改动（小功能、Bug 修复、配置、文档、脚本、简单重构等）同样归 `routine`；
         - 难点在代码逻辑、数据结构或迁移、接口/契约、并发（含异步与竞态）→ `backend_hard`（Astra Persistent 编码，Tier 3 由 Opus + Neon 审查）；
-        - 难点在前端交互、布局、视觉（含状态管理、组件架构、渲染与样式、浏览器兼容、前端性能）→ `frontend_hard`（Opus 5.5 High 编码，Tier 3 由 Astra + Neon 审查）；
+        - 难点在前端交互、布局、视觉（含状态管理、组件架构、渲染与样式、浏览器兼容、前端性能）→ `frontend_hard`（Opus 5.6 High 编码，Tier 3 由 Astra + Neon 审查）；
         - 跨前后端（两侧都有实质难点且相互耦合）、架构级改动（模块边界、核心数据流或核心抽象要调整）、疑难 bug（根因跨层、难以稳定复现、或此前定位反复失败）→ `complex`（Fable High 编码，返工也由 Fable，Tier 3 由 Astra + Opus 审查）。
         几样难点都有时，按主要难点归线；只有两侧难点相当且相互耦合时才选 complex。
         任务书（任务目标或补充约束）若已预设 lane，按预设执行；只有预设明显不合理时才改，并在方案开头写明为什么改。
         只能选一个值；无论是否预设，`final_plan` 开头第一句必须写明 lane 判定理由（主要难点是什么、为什么归这条线）。
-        frontend_hard / backend_hard / routine 三条线打回时，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。审查组合不变。四条线的审查结果都由 Opus 5.5 分诊。
+        frontend_hard / backend_hard / routine 三条线打回时，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。审查组合不变。四条线的审查结果都由 Opus 5.6 分诊。
     inputs: [request, constraints, draft_plan, draft_root_cause, critique_neon, critique_opus, draft_divergence, neon_divergence, opus_divergence, ruling]
     outputs:
       adoption: { type: string, description: T1 裁决触发来源、要点与落实位置，或「未触发」及轻微意见处理结果（≤1500 字符） }
@@ -243,10 +243,10 @@ steps:
     when: { approve_plan: true }
     gate:
       question: |
-        Tier 1 三方（Astra + Neon + Opus 5.5）方案已定稿，判定 lane = {{ steps.t1_finalize_plan.outputs.lane }}（判定理由见方案开头；分线看主要难点，不看文件类型）。
+        Tier 1 三方（Astra + Neon + Opus 5.6）方案已定稿，判定 lane = {{ steps.t1_finalize_plan.outputs.lane }}（判定理由见方案开头；分线看主要难点，不看文件类型）。
         任务书四条线统一为目标式，命名、结构和具体写法由实现者决定。
-        确认后按 lane 交由 Tier 2 动工：frontend_hard → Opus 5.5 High；backend_hard → Astra Persistent；routine → Neon XHigh；complex → Fable High。
-        Tier 3 审查避开编码模型（Fable 不参与审查）：frontend_hard → Astra + Neon；backend_hard → Opus + Neon；routine → Opus + Astra；complex → Astra + Opus；审查结果由 Opus 5.5 分诊。
+        确认后按 lane 交由 Tier 2 动工：frontend_hard → Opus 5.6 High；backend_hard → Astra Persistent；routine → Neon XHigh；complex → Fable High。
+        Tier 3 审查避开编码模型（Fable 不参与审查）：frontend_hard → Astra + Neon；backend_hard → Opus + Neon；routine → Opus + Astra；complex → Astra + Opus；审查结果由 Opus 5.6 分诊。
         前三条线打回时，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。审查组合不变。若 lane 判得不对，选「退回重规划」并在意见里写明应走哪条线。
 
         修复性质 fix_type = {{ steps.t1_finalize_plan.outputs.fix_type }}（root_fix 根治 / workaround 治标）。
@@ -273,7 +273,7 @@ steps:
   #   → 各线互斥的 Fable 升级修复或撤回 → shortcut_scan → review_gate → 本线双审。
   # 不属于本次 lane 的步骤会被 when 跳过，跳过即视为完成，不会拖慢流程。
   - id: t2_impl_frontend
-    title: Tier 2 · 前端难点线 · Opus 5.5 编码与自测
+    title: Tier 2 · 前端难点线 · Opus 5.6 编码与自测
     needs: [plan_gate]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard }
     role:
@@ -388,7 +388,7 @@ steps:
 
   # 两种打回共用 goto 计数与 Feedback；升级步骤由 handoff 触发。
   - id: t2_fix_frontend
-    title: Tier 2 · 前端难点线 · Opus 5.5 定点返工或撤回
+    title: Tier 2 · 前端难点线 · Opus 5.6 定点返工或撤回
     needs: [t2_impl_complex]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard, loop: ">=1" }
     role:
@@ -744,7 +744,7 @@ steps:
         - 若某条清单项说明定稿根因有误、需要超出清单的改动才能真正解决：这一条不要硬打补丁，在 `summary` 开头写「根因存疑：」并附证据，交给分诊决定是否退回 Tier 1。
         - 处理后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
         - 汇报 `summary`（逐条说明清单每一项如何处理，以及前几轮没修好的原因）、`changed_files`（本轮返工修改的文件）与 `test_report`（实际执行的命令与结果）。
-        - Fable 不参与 Tier 3 审查：本轮之后仍由本线两位审查模型审查你的改动，Opus 5.5 分诊。
+        - Fable 不参与 Tier 3 审查：本轮之后仍由本线两位审查模型审查你的改动，Opus 5.6 分诊。
     inputs:
       action: 按生效标记修复或跳过，禁止自行撤回
       expected: repair
@@ -971,7 +971,7 @@ steps:
     outputs: *review_outputs
 
   - id: t3_review_backend_opus
-    title: Tier 3 · 后端/数据/并发难点线 · Opus 5.5 审查
+    title: Tier 3 · 后端/数据/并发难点线 · Opus 5.6 审查
     needs: [t2_review_gate]
     when: { steps.t1_finalize_plan.outputs.lane: backend_hard }
     role:
@@ -1023,7 +1023,7 @@ steps:
     outputs: *review_outputs
 
   - id: t3_review_routine_opus
-    title: Tier 3 · 常规线 · Opus 5.5 审查
+    title: Tier 3 · 常规线 · Opus 5.6 审查
     needs: [t2_review_gate]
     when: { steps.t1_finalize_plan.outputs.lane: routine }
     role:
@@ -1054,7 +1054,7 @@ steps:
     outputs: *review_outputs
 
   - id: t3_review_complex_opus
-    title: Tier 3 · 复杂线 · Opus 5.5 审查
+    title: Tier 3 · 复杂线 · Opus 5.6 审查
     needs: [t2_review_gate]
     when: { steps.t1_finalize_plan.outputs.lane: complex }
     role:
@@ -1064,7 +1064,7 @@ steps:
     outputs: *review_outputs
 
   - id: t3_triage_frontend
-    title: Tier 3c · 前端难点线 · Opus 5.5 分诊
+    title: Tier 3c · 前端难点线 · Opus 5.6 分诊
     needs: [t3_review_frontend_codex, t3_review_frontend_neon]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard }
     role:
@@ -1428,7 +1428,7 @@ steps:
       verification_commands: ~
       root_cause: ~
       lane: ~
-      lane_note: "frontend_hard：首次实现与返工由 Opus 5.5 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。你是本线编码模型，核实审查意见只看证据。"
+      lane_note: "frontend_hard：首次实现与返工由 Opus 5.6 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。你是本线编码模型，核实审查意见只看证据。"
       reviewer_a: "Astra（reviewer_codex）"
       reviewer_b: "Neon（reviewer_neon）"
       verdict_a: "{{ steps.t3_review_frontend_codex.outputs.verdict }}"
@@ -1447,7 +1447,7 @@ steps:
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_backend
-    title: Tier 3c · 后端/数据/并发难点线 · Opus 5.5 分诊
+    title: Tier 3c · 后端/数据/并发难点线 · Opus 5.6 分诊
     needs: [t3_review_backend_opus, t3_review_backend_neon]
     when: { steps.t1_finalize_plan.outputs.lane: backend_hard }
     role:
@@ -1461,7 +1461,7 @@ steps:
       root_cause: ~
       lane: ~
       lane_note: "backend_hard：首次实现与返工由 Astra 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。"
-      reviewer_a: "Opus 5.5（reviewer_opus）"
+      reviewer_a: "Opus 5.6（reviewer_opus）"
       reviewer_b: "Neon（reviewer_neon）"
       verdict_a: "{{ steps.t3_review_backend_opus.outputs.verdict }}"
       findings_a: "{{ steps.t3_review_backend_opus.outputs.findings }}"
@@ -1476,7 +1476,7 @@ steps:
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_routine
-    title: Tier 3c · 常规线 · Opus 5.5 分诊
+    title: Tier 3c · 常规线 · Opus 5.6 分诊
     needs: [t3_review_routine_codex, t3_review_routine_opus]
     when: { steps.t1_finalize_plan.outputs.lane: routine }
     role:
@@ -1491,7 +1491,7 @@ steps:
       lane: ~
       lane_note: "routine：首次实现与返工由 Neon 编码。本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础 4 轮含 2 轮升级，满额由独立角色裁决加轮、撤回或转人。"
       reviewer_a: "Astra（reviewer_codex）"
-      reviewer_b: "Opus 5.5（reviewer_opus）"
+      reviewer_b: "Opus 5.6（reviewer_opus）"
       verdict_a: "{{ steps.t3_review_routine_codex.outputs.verdict }}"
       findings_a: "{{ steps.t3_review_routine_codex.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_routine_opus.outputs.verdict }}"
@@ -1505,7 +1505,7 @@ steps:
       replan: { goto: t1_draft, max_loops: 2 }
 
   - id: t3_triage_complex
-    title: Tier 3c · 复杂线 · Opus 5.5 分诊（Astra + Opus 审查 → Fable 返工）
+    title: Tier 3c · 复杂线 · Opus 5.6 分诊（Astra + Opus 审查 → Fable 返工）
     needs: [t3_review_complex_codex, t3_review_complex_opus]
     when: { steps.t1_finalize_plan.outputs.lane: complex }
     role:
@@ -1520,7 +1520,7 @@ steps:
       lane: ~
       lane_note: "complex：Tier 2 首次实现与全部返工都由 Fable 编码，没有升级；基础 3 轮，满额由 Astra 裁决加轮、撤回或转人。"
       reviewer_a: "Astra（reviewer_codex）"
-      reviewer_b: "Opus 5.5（reviewer_opus）"
+      reviewer_b: "Opus 5.6（reviewer_opus）"
       verdict_a: "{{ steps.t3_review_complex_codex.outputs.verdict }}"
       findings_a: "{{ steps.t3_review_complex_codex.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_complex_opus.outputs.verdict }}"

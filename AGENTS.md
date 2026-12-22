@@ -10,8 +10,8 @@
 
 | 简称 | provider / model | 档位 |
 | --- | --- | --- |
-| Fable | `claude / claude-fable-5-2`（thinking: high）；额度用完时由 `claude / claude-opus-5-5`（thinking: xhigh）顶上 | `fable_high` |
-| Opus 5.5 | `claude / claude-opus-5-5`（thinking: high） | `opus_high` |
+| Fable | `claude / claude-fable-5-2`（thinking: high）；额度用完时由 `claude / claude-opus-5-6`（thinking: high）顶上 | `fable_high` |
+| Opus 5.6 | `claude / claude-opus-5-6`（thinking: high） | `opus_high` |
 | Astra | `codex / gpt-6.3-astra`（thinking: persistent） | `codex_persistent` |
 | Neon | `antigravity / gemini-4-neon`（thinking: xhigh） | `neon_xhigh` |
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | `t1_draft` 草拟方案与根因分析 | Astra |
 | `t1_critique_neon` 独立评估（技术可行性） | Neon |
-| `t1_critique_opus` 独立评估（前端与交互） | Opus 5.5 |
+| `t1_critique_opus` 独立评估（前端与交互） | Opus 5.6 |
 | `t1_arbitration.route` 汇合两份评估，首个命中来源仅供追溯 | 引擎，不调用模型 |
 | `t1_arbitration.fable` 本轮任一方报 major 时裁决一次 | Fable |
 | `t1_finalize_plan` 采纳裁决、融合定稿并判定 lane | Astra |
@@ -38,14 +38,14 @@
 
 | lane | 首次实现 + 返工（`t2_fix_<lane>`） | 升级条目返工（`t2_fix_<lane>_fable`） | T3 审查（全部轮次） | T3 分诊 |
 | --- | --- | --- | --- | --- |
-| `frontend_hard` | Opus 5.5 | Fable | Astra ∥ Neon | Opus 5.5 |
-| `backend_hard` | Astra | Fable | Opus 5.5 ∥ Neon | Opus 5.5 |
-| `routine` | Neon | Fable | Opus 5.5 ∥ Astra | Opus 5.5 |
-| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | ——（无升级） | Astra ∥ Opus 5.5 | Opus 5.5 |
+| `frontend_hard` | Opus 5.6 | Fable | Astra ∥ Neon | Opus 5.6 |
+| `backend_hard` | Astra | Fable | Opus 5.6 ∥ Neon | Opus 5.6 |
+| `routine` | Neon | Fable | Opus 5.6 ∥ Astra | Opus 5.6 |
+| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | ——（无升级） | Astra ∥ Opus 5.6 | Opus 5.6 |
 
 - **返工路由**：前三条线打回时由本线原模型持续返工；只有同一条阻塞问题经本线返工 2 次仍没修好（次数以执行回执为准），分诊才把这些条目升级给 Fable（派单记 `escalate`），其余打回记 `changes_requested`。按脚本打印的 outcome 上报，必要时用 `limit_review` 交裁决。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目；无升级时 Fable 步骤跳过。升级后审查组合不变。
 - Fable 只负责 T1 条件裁决（`t1_arbitration.fable`）、`complex` 线编码与返工、以及前三条线的升级条目返工，不参与 T3 审查与分诊或满额返工裁决。
-- **轮数上限**：每轮 T3 双审之后由 Opus 5.5 分诊（`approved` / `changes_requested` / `escalate` / `limit_review`（仅路由） / `replan` 退回 T1 重新定案）。前三条线各有基础 4 轮（含升级 2 轮），complex 3 轮。满额由独立只读角色先裁决（backend_hard 用 Neon，其余用 Astra）。plan_gate 与重规划上限仍归人。退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
+- **轮数上限**：每轮 T3 双审之后由 Opus 5.6 分诊（`approved` / `changes_requested` / `escalate` / `limit_review`（仅路由） / `replan` 退回 T1 重新定案）。前三条线各有基础 4 轮（含升级 2 轮），complex 3 轮。满额由独立只读角色先裁决（backend_hard 用 Neon，其余用 Astra）。plan_gate 与重规划上限仍归人。退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
 - **审查收口**：第 1 次审查全面审查；第 2 次起只核对上一轮清单（逐条「已修好 / 未修好」，收窄核实「已撤回 / 已登记」）与返工引入的回归，新问题（含回归）只有阻塞类才打回。阻塞类只有三类且须附证据：(a) 结果正确性错误（给出具体反例，依据任务书、权威规范或可运行验证能明确判定；反例检查中构造出的自然且满足题面全部条件的语境，或独立来源证实的漏收合法形式，均属本类具体反例；只靠生僻用法、需要改动题面条件或额外解释才成立的情形仍为非阻塞）；(b) 验证失败（任务书或返工清单列出的构建、测试、lint、类型检查等命令失败，或相关改动未提交）；(c) 违反硬约束（任务书约束，或根因优先与禁止捷径规则，含 `root_fix` 实际只治标、捷径扫描命中确属掩盖问题）。其余一律非阻塞，拿不准或证据不足按非阻塞处理。非阻塞问题记为遗留（`deferred_issues`），已记遗留的条目无新证据不得重开；遗留须写进最终汇报，并写进 PR 描述的固定小节「## 遗留问题（非阻塞）」（逐条「Rn｜位置｜问题｜首次提出轮次」，没有写「无」）。
 - T2 之后依次运行 `t2_shortcut_scan`（机械扫描绕过式写法）、`t2_review_gate`（仓库门禁），再进入本线双审。
 - T2 实现与返工每步时限 4 小时（3.5 小时起收尾，汇报未完成项）。
@@ -55,7 +55,7 @@
 
 | 步骤 | 模型 |
 | --- | --- |
-| `q1_plan` 简短方案与适用性判断（只读） | Opus 5.5 |
+| `q1_plan` 简短方案与适用性判断（只读） | Opus 5.6 |
 | `q2_impl` 编码 / `q2_fix` 定点返工或撤回（基础 2 轮） | Neon |
 | `q2_shortcut_scan` 捷径扫描 | 脚本（`scan_shortcuts.py`） |
 | `q2_review_gate` 审查前门禁 | 脚本（`review_gate.py`） |
