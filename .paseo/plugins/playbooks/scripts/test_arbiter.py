@@ -105,6 +105,32 @@ class Rework(unittest.TestCase):
         self.loop += 1
         self.assertIn("COMMIT FAILED", self.submit(outcome="approved", unassigned=["R1"], ok=False))
 
+    def critic_only(self, item, ok=True):
+        return self.submit([item], nonblocking=[item], critic_only=True, ok=ok)
+
+    def test_critic_only_rework_once_per_run(self):
+        self.lane = "frontend_hard"
+        self.assertIn("OUTCOME changes_requested", self.critic_only("R1"))
+        self.receipt({"R1": "fixed"})
+        self.loop += 1
+        self.assertIn("critic-only rework limit", self.critic_only("R2", ok=False))
+        # The remaining opinion becomes a leftover and the run can end.
+        self.assertIn("OUTCOME approved", self.submit(outcome="approved", deferred=["R2"], nonblocking=["R2"]))
+
+    def test_critic_only_rework_never_exceeds_budget(self):
+        self.lane = "frontend_hard"
+        for seq in range(1, 5):
+            self.submit([f"R{seq}"])
+            self.receipt({f"R{seq}": "fixed"})
+            self.loop += 1
+        self.assertIn("critic-only rework limit", self.critic_only("R5", ok=False))
+
+    def test_critic_only_rework_excludes_blockers_and_other_lanes(self):
+        self.lane = "frontend_hard"
+        self.assertIn("critic-only rework limit", self.submit(["R1"], critic_only=True, ok=False))
+        self.lane = "backend_hard"
+        self.assertIn("critic-only rework limit", self.critic_only("R1", ok=False))
+
     def test_withdrawn_receipt(self):
         self.submit(["R1"])
         self.assertIn("withdrawn", script("quick.yaml", 'role="native"')[1])

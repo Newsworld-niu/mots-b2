@@ -1,5 +1,5 @@
 title: 软件开发三层流水线 (T1 三方确认 / T2 四线分流 / T3)
-description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.6 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.6 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）→ 由 Opus 5.6 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.6 High。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
+description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.6 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.6 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）；frontend_hard 另有一个没参与编码的 Opus 5.6 High 看截图挑刺，最多两轮，只提意见，不计入双审 → 由 Opus 5.6 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.6 High。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。全量测试只在编码交稿和收尾各跑一次，高风险改动除外。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
 
 inputs:
   request:
@@ -58,6 +58,9 @@ outputs:
       routine｜首次实现：{{ steps.t2_impl_routine.outputs.test_report }}｜末轮本线返工：{{ steps.t2_fix_routine.outputs.test_report }}｜末轮升级返工（Fable）：{{ steps.t2_fix_routine_fable.outputs.test_report }}｜升级撤回：{{ steps.t2_fix_routine_fable_withdraw.outputs.test_report }}
       complex｜首次实现：{{ steps.t2_impl_complex.outputs.test_report }}｜末轮返工（Fable）：{{ steps.t2_fix_complex.outputs.test_report }}
 
+  ui_critic:
+    type: string
+    value: "{{ steps.t3_ui_critic.outputs.status }}｜{{ steps.t3_ui_critic.outputs.notes }}"
   deferred_issues:
     type: string
     value: |-
@@ -977,6 +980,13 @@ steps:
     inputs: *review_inputs_frontend
     outputs: *review_outputs
 
+  # 没参与编码的只读代理看截图挑刺，不是审查票。when 与分诊相同，分诊才能读到「已跳过」的原因。
+  - id: t3_ui_critic
+    title: Tier 3 · 前端难点线 · 截图挑刺（最多两轮，不计入双审）
+    needs: [t2_review_gate]
+    when: { steps.t1_finalize_plan.outputs.lane: frontend_hard }
+    playbook: { name: ui_critic }
+
   - id: t3_review_backend_opus
     title: Tier 3 · 后端/数据/并发难点线 · Opus 5.6 审查
     needs: [t2_review_gate]
@@ -1072,7 +1082,7 @@ steps:
 
   - id: t3_triage_frontend
     title: Tier 3c · 前端难点线 · Opus 5.6 分诊
-    needs: [t3_review_frontend_codex, t3_review_frontend_neon]
+    needs: [t3_review_frontend_codex, t3_review_frontend_neon, t3_ui_critic]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard }
     role:
       name: triage_opus
@@ -1094,6 +1104,9 @@ steps:
         结论：{{ inputs.verdict_b }}
         意见：
         {{ inputs.findings_b }}
+
+        【截图挑刺】
+        {{ inputs.ui_notes }}
 
         【审查前门禁】{{ inputs.gate_status }}
         {{ inputs.gate_report }}
@@ -1207,7 +1220,7 @@ steps:
         生效收窄且回执 withdrawn、实际撤回并登记 open 才将原阻塞记 deferred，note 和 deferred 输出附实际 ID；收窄后仍有阻塞一律派单交裁决，不得用 replan 转出。其他情况收口逐条核验旧清单，已修好记 fixed，未修好继续返工；非阻塞旧条目本线已执行两次则记 deferred，note 写「本线两次未修好，非阻塞，转遗留」。新证据推翻原判记 rejected 并说明。新问题只有阻塞才进清单，其余记 deferred 和 new_deferred_ids。遗留没有新证据不得重开。
         同一实体或场景违反同一要求沿用 Rn，即使行号移动；同轮去重后 seen 加一。用 next_item 递增分配新号，永不复用。
         按 MODE 选择首次或收口。三条可升级线只把 blocking=true 且 native_done≥2 的未修好条目派入 fable_ids，其余待修项派入 native_ids；complex 全归本线。升级回执缺失且仍未修好则继续升级，写「升级未执行」。所有缺失回执标记「回执缺失：seq N native/fable，未计入返工次数」。
-        派单优先次序 replan（未收窄）、escalate（有升级）、changes_requested（有本线条目）、approved。双审都 approved 且均无未修好旧项或阻塞问题，只能 approved 并汇总遗留，不自行加项。唯一例外是上述门禁未通过。
+        派单优先次序 replan（未收窄）、escalate（有升级）、changes_requested（有本线条目）、approved。双审都 approved 且均无未修好旧项或阻塞问题，只能 approved 并汇总遗留，不自行加项。例外只有上述门禁未通过，以及【截图挑刺】一节允许的打回。
         以恢复后的 history.json 为前态。无历史时初始化如下（run_id 与 playbook 填实际值）：
         {
           "schema": "paseo-rework-history/1",
@@ -1381,6 +1394,9 @@ steps:
                     elif gate == "error" and blocking == [gate_item]:
                         route = "ask"
                         environment_only = not rebuilt
+            if row.get("critic_only"):
+                require(lane == "frontend_hard" and outcome == "changes_requested" and route == "direct"
+                        and not blocking and not any(r.get("critic_only") for r in rounds[:-1]), "critic-only rework limit")
             routing = dict(route=route, environment_only=environment_only, blocking_ids=blocking, gate_status=gate)
             d.update(routing)
             row.update(routing, gate_evidence=evidence)
@@ -1442,6 +1458,17 @@ steps:
       findings_a: "{{ steps.t3_review_frontend_codex.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_frontend_neon.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_frontend_neon.outputs.findings }}"
+      ui_notes: |-
+        状态：{{ steps.t3_ui_critic.outputs.status }}
+        意见：
+        {{ steps.t3_ui_critic.outputs.notes }}
+        这是旁证，不是第三张审查票。它不能单独批准或打回，也不能抵消或代替 Astra 和 Neon 的意见。你和挑刺者、编码者是同一型号，更要只看证据。
+        状态写「已跳过」时没有意见，照常分诊，在 summary 抄一句跳过原因。
+        有意见时逐条核实：打开截图，必要时自己重拍同一页面和视口。
+        - 审查者也报了同一问题：按审查者那条处理，截图作补充证据。
+        - 只有挑刺提出、核实属实的明确界面缺陷（截断、重叠、溢出、看不清、状态缺失、与周边风格明显不一致）：进本线清单，blocking 记 false，requirement 写「来源：截图挑刺」。收口时只收返工造成的缺陷，这是「新问题只有阻塞才进清单」的例外。之后有审查者独立判为阻塞，再改按阻塞处理。
+        - 个人口味归入遗留。核实不了的剔除并写明。
+        双审都 approved、只因挑刺条目打回时，本次 rounds 加 "critic_only": true。全 run 只准这样打回一次，占用本线正常返工额度。已经用过、额度已满或已有闸门返工时不再打回，属实的记遗留并报 approved。
     outputs: &triage_outputs
       fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；replan 时写新的根因证据与需要重新规划之处；approved 时填「无」；返工首行为定位行，随后列【本轮路由】【预算】【遗留】 }
       deferred: { type: string, description: 本 run 跨轮去重的遗留清单（编号、位置、问题、首次分诊序号、出现次数）；没有填「无」 }
@@ -1474,6 +1501,7 @@ steps:
       findings_a: "{{ steps.t3_review_backend_opus.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_backend_neon.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_backend_neon.outputs.findings }}"
+      ui_notes: &ui_notes_none 本线没有截图挑刺，忽略本节。
     outputs: *triage_outputs
     outcomes: [approved, changes_requested, escalate, limit_review, replan]
     on:
@@ -1503,6 +1531,7 @@ steps:
       findings_a: "{{ steps.t3_review_routine_codex.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_routine_opus.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_routine_opus.outputs.findings }}"
+      ui_notes: *ui_notes_none
     outputs: *triage_outputs
     outcomes: [approved, changes_requested, escalate, limit_review, replan]
     on:
@@ -1532,6 +1561,7 @@ steps:
       findings_a: "{{ steps.t3_review_complex_codex.outputs.findings }}"
       verdict_b: "{{ steps.t3_review_complex_opus.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_complex_opus.outputs.findings }}"
+      ui_notes: *ui_notes_none
     outputs: *triage_outputs
     outcomes: [approved, changes_requested, limit_review, replan]
     on:

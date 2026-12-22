@@ -43,6 +43,7 @@
 | `routine` | Neon | Fable | Opus 5.6 ∥ Astra | Opus 5.6 |
 | `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | ——（无升级） | Astra ∥ Opus 5.6 | Opus 5.6 |
 
+- **截图挑刺（只有 `frontend_hard`）**：`t3_ui_critic` 与双审并行，由没参与编码的 Opus 5.6 只读看截图，只挑界面问题。最多两轮，没有界面改动或满两轮时自动跳过并写明原因。它不是审查票，意见由分诊核实：属实的明确缺陷可进返工清单（非阻塞），个人口味归入遗留。双审都通过时，全 run 只准凭挑刺打回一次，占用正常返工额度。
 - **返工路由**：前三条线打回时由本线原模型持续返工；只有同一条阻塞问题经本线返工 2 次仍没修好（次数以执行回执为准），分诊才把这些条目升级给 Fable（派单记 `escalate`），其余打回记 `changes_requested`。按脚本打印的 outcome 上报，必要时用 `limit_review` 交裁决。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目；无升级时 Fable 步骤跳过。升级后审查组合不变。
 - Fable 只负责 T1 条件裁决（`t1_arbitration.fable`）、`complex` 线编码与返工、以及前三条线的升级条目返工，不参与 T3 审查与分诊或满额返工裁决。
 - **轮数上限**：每轮 T3 双审之后由 Opus 5.6 分诊（`approved` / `changes_requested` / `escalate` / `limit_review`（仅路由） / `replan` 退回 T1 重新定案）。前三条线各有基础 4 轮（含升级 2 轮），complex 3 轮。满额由独立只读角色先裁决（backend_hard 用 Neon，其余用 Astra）。plan_gate 与重规划上限仍归人。退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。

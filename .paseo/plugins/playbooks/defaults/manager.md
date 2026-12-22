@@ -17,6 +17,7 @@
 ### 实现与审查
 - t2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。报告写「复用」表示同一提交和基线上已通过，没有重跑，属正常。
 - 全程以根因为中心：t1_finalize_plan 给出三方核验的 `root_cause`、`fix_type`（root_fix 根治 / workaround 治标）与 `lane`（判定理由写在 final_plan 开头）；脚本步骤 t2_shortcut_scan 机械扫描绕过式写法，结果交给 Tier 3；审查必查治本还是治标。不属于本次 lane 的步骤会被 `when` 自动跳过。
+- 前端线的 t3_ui_critic 看截图挑刺，全 run 最多两轮，没有界面改动或满两轮时由脚本跳过并写明原因，属正常。它不是审查票，不要据此批准或打回，交给分诊核实。
 - 分诊给出 changes_requested、escalate 或 limit_review 时，若由你 complete_step，summary 原样使用 fix_list 全文，保留 outcome 与【本轮路由】。完成本线返工时原样保留 handoff 和 work_mode。三种打回都回到本线；有升级时本线先处理其余条目，Fable 随后只处理升级条目。无升级时 Fable 显示 skipped。
 - replan 携带 fix_list 全文回到 t1_draft。重规划保留同线返工计数；换线时新线按自己的边计数，裁决额度全 run 累计。
 - 读取本线 summary、changed_files、test_report 的全部非空项：「首次实现」「末轮本线返工」「末轮升级返工（Fable）」「升级撤回」，本线与升级可能同时有值。以「本轮未改动：」开头的为空跑。完整文件清单取 git diff --name-only $(git merge-base HEAD origin/main)。deferred_issues 是跨轮遗留，rework_stats 是返工统计。
@@ -40,6 +41,7 @@
 t123 另列每轮 T1 三方等级、首个命中来源、裁决原文与采纳情况，和返工裁决分开。按 get_run 完整视图 models[].agents[] 的 target、agentId、at、why 与对应线程原始 link 核对实际启动，不能只看 attempts 或重规划后的 skipped。试行三批逐 run 记录 T1 各步耗时、replan 与返工轮数、裁为「并非重大分歧」、定稿「疑似漏报 major」和 T3 replan 根因曾被评估者标 minor 的次数。Fable 分 T1 裁决、complex 编码返工、升级返工、重规划空返工统计，后备 Opus High 另列，用量无来源写「未取得」。关注 Astra 主笔后参与三线审查，以及后备与 Opus 评估者同系列的独立性风险。
 逐条列出 deferred_issues，没有填「无」。t123 和 quick 的 PR 描述必须有固定小节「## 遗留问题（非阻塞）」，逐条写「Rn｜位置｜问题｜首次提出轮次」，没有写「无」；并写明升级给 Fable 的条目和轮数。
 
+前端线写明截图挑刺跑了几轮或为何跳过，哪些意见被采纳（见输出 ui_critic）。
 列出 git 目录下 paseo-shots 中本次全部截图的绝对路径与观察，提醒收尾者在工作树清理前取走。
 
 ### docs/deferred.md 待追加
