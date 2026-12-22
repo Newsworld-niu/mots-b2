@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULT_MODELS, GRADING_RECOMMENDED_MODELS, getAiConfig } from "./config.ts";
+import { DEFAULT_MODELS, GRADING_RECOMMENDED_MODELS, getAiConfig, sanitizeAiConfig, sanitizeNonSensitiveAiConfig } from "./config.ts";
 import { aiJson, anthropicJsonWith, buildAnthropicBody, buildOpenAiChatBody, clearOpenAiCompatCache, openaiJsonWith, supportsTemperature, type JsonRequest } from "./clients.ts";
 import { AI_ERROR_CODES, AiError } from "./errors.ts";
+import { estimateUsd } from "./usage.ts";
 import { checkRewrite, explainDistractor, upgradeParagraph, UPGRADE_SYSTEM, DISTRACTOR_SYSTEM, buildRewritePayload, ESSAY_SCHEMA, ESSAY_SYSTEM, GRADE_SYSTEM, MODEL_SYSTEM, REWRITE_SYSTEM, SPEAK_SCHEMA, SPEAK_SYSTEM, TEXT_SYSTEM } from "./tasks.ts";
 
 const sampleReq: JsonRequest = {
@@ -168,7 +169,7 @@ test("anthropicJsonWith parses streamed SSE responses natively without SDK", asy
       ctrl.close();
     },
   });
-  const res = await anthropicJsonWith("claude-opus-5-5", sampleReq, {
+  const res = await anthropicJsonWith("claude-opus-5-6", sampleReq, {
     apiKey: "sk-ant-test",
     url: "https://mock.test/v1/messages",
     fetcher: async (_input, init) => {
@@ -180,6 +181,127 @@ test("anthropicJsonWith parses streamed SSE responses natively without SDK", asy
     },
   });
   assert.deepEqual(res, { ok: true });
+});
+
+test("Opus 5.6 requests ask for high effort, leave room for thinking and send no temperature", () => {
+  const body = buildAnthropicBody(DEFAULT_MODELS.anthropic, { ...sampleReq, maxTokens: 500, temperature: 0.6 });
+  assert.equal(body.model, "claude-opus-5-6");
+  assert.deepEqual(body.output_config, { format: { type: "json_schema", schema: sampleReq.schema }, effort: "high" });
+  assert.equal(body.max_tokens, 32_500);
+  // thinking is always on for this model: a `thinking` field is not needed, and turning it off is a 400
+  for (const field of ["temperature", "top_p", "top_k", "thinking"]) assert.equal(field in body, false, field);
+  // a refusal must not be answered by the retired model
+  assert.deepEqual(body.fallbacks, [{ model: "claude-opus-5" }, { model: "claude-opus-4-8" }]);
+
+  // the retry without a schema keeps the level
+  const retry = buildAnthropicBody("claude-opus-5-6", sampleReq, { omitOutputConfig: true });
+  assert.deepEqual(retry.output_config, { effort: "high" });
+  assert.equal(retry.max_tokens, 48_000);
+
+  const viaOpenRouter = buildOpenAiChatBody("openrouter", "anthropic/claude-opus-5.6", { ...sampleReq, maxTokens: 500 });
+  assert.equal(viaOpenRouter.reasoning_effort, "high");
+  assert.equal(viaOpenRouter.max_tokens, 32_500);
+  assert.equal("temperature" in viaOpenRouter, false);
+});
+
+test("other Claude models are sent no effort level; only those that think by default get the extra room", () => {
+  for (const [model, maxTokens, temperature] of [
+    ["claude-3-5-haiku-20241022", 500, 0],
+    ["claude-haiku-4-5-20251001", 500, 0],
+    ["claude-sonnet-4-20250514", 500, 0],
+    ["claude-opus-4-6", 500, 0],
+    ["claude-opus-4-8", 500, undefined],
+    ["claude-opus-5", 32_500, undefined],
+    ["claude-sonnet-5-6", 32_500, undefined],
+    ["claude-haiku-5-5", 32_500, undefined],
+    ["claude-fable-5-2", 32_500, undefined],
+  ] as const) {
+    const body = buildAnthropicBody(model, { ...sampleReq, maxTokens: 500 });
+    assert.deepEqual(body.output_config, { format: { type: "json_schema", schema: sampleReq.schema } }, model);
+    assert.equal(body.max_tokens, maxTokens, model);
+    assert.equal(body.temperature, temperature, model);
+    assert.equal("output_config" in buildAnthropicBody(model, sampleReq, { omitOutputConfig: true }), false, model);
+  }
+  assert.equal(buildAnthropicBody("claude-opus-5", sampleReq).fallbacks, "default");
+  assert.equal("fallbacks" in buildAnthropicBody("claude-sonnet-4-20250514", sampleReq), false);
+  assert.equal("reasoning_effort" in buildOpenAiChatBody("openrouter", "anthropic/claude-sonnet-4", sampleReq), false);
+});
+
+test("anthropicJsonWith ignores thinking blocks before the answer, streamed or not", async () => {
+  const opts = (res: () => Response) => ({ apiKey: "sk-ant-test", url: "https://mock.test/v1/messages", fetcher: (async () => res()) as typeof fetch });
+  const events = [
+    { type: "message_start", message: { usage: { input_tokens: 12 } } },
+    { type: "content_block_start", index: 0, content_block: { type: "thinking", thinking: "", signature: "" } },
+    { type: "ping" },
+    { type: "content_block_delta", index: 0, delta: { type: "thinking_delta", thinking: 'maybe {"ok":false}' } },
+    { type: "content_block_delta", index: 0, delta: { type: "signature_delta", signature: "c2ln" } },
+    { type: "content_block_stop", index: 0 },
+    { type: "content_block_start", index: 1, content_block: { type: "text", text: "" } },
+    { type: "content_block_delta", index: 1, delta: { type: "text_delta", text: '{"ok":true}' } },
+    { type: "content_block_stop", index: 1 },
+    { type: "message_delta", delta: { stop_reason: "end_turn" }, usage: { output_tokens: 90 } },
+    { type: "message_stop" },
+  ];
+  const sse = events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join("");
+  const deltas: string[] = [];
+  const streamed = await anthropicJsonWith(
+    "claude-opus-5-6",
+    { ...sampleReq, onDelta: (d) => deltas.push(d) },
+    opts(() => new Response(sse, { status: 200, headers: { "Content-Type": "text/event-stream" } })),
+  );
+  assert.deepEqual(streamed, { ok: true });
+  assert.deepEqual(deltas, ['{"ok":true}']);
+
+  const whole = await anthropicJsonWith(
+    "claude-opus-5-6",
+    sampleReq,
+    opts(() => Response.json({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: 'maybe {"ok":false}', signature: "c2ln" }, { type: "text", text: '{"ok":true}' }] })),
+  );
+  assert.deepEqual(whole, { ok: true });
+});
+
+test("anthropicJsonWith rejects an answer that never matched the schema, even when its text parses", async () => {
+  await assert.rejects(
+    anthropicJsonWith("claude-opus-5-6", sampleReq, {
+      apiKey: "sk-ant-test",
+      url: "https://mock.test/v1/messages",
+      fetcher: async () => Response.json({ stop_reason: "schema_enforcement_failed", content: [{ type: "text", text: '{"ok":true}' }] }),
+    }),
+    /没有按要求的格式返回/,
+  );
+});
+
+test("a retired Opus 5.5 in saved or synced settings moves to 5.6, and every other model stays", () => {
+  const saved = sanitizeAiConfig({
+    text: { provider: "anthropic", model: "claude-opus-5-5" },
+    vision: { provider: "openrouter", model: "anthropic/claude-opus-5.5" },
+    lastGoodModel: { anthropic: "claude-opus-5-5", openrouter: "anthropic/claude-opus-5.5", gemini: "gemini-2.5-pro" },
+  });
+  assert.equal(saved.text.model, "claude-opus-5-6");
+  assert.equal(saved.vision.model, "anthropic/claude-opus-5.6");
+  assert.deepEqual(saved.lastGoodModel, { anthropic: "claude-opus-5-6", openrouter: "anthropic/claude-opus-5.6", gemini: "gemini-2.5-pro" });
+  assert.deepEqual(sanitizeAiConfig(saved), saved);
+
+  const synced = sanitizeNonSensitiveAiConfig({ text: { provider: "anthropic", model: "claude-opus-5-5" } });
+  assert.equal(synced.text.model, "claude-opus-5-6");
+
+  for (const [provider, model] of [
+    ["anthropic", "claude-opus-5"],
+    ["anthropic", "claude-opus-4-5"],
+    ["anthropic", "claude-sonnet-5-5"],
+    ["anthropic", "claude-haiku-5-5"],
+    ["openrouter", "google/gemini-2.5-flash"],
+    // a name on the learner's own relay: only the relay knows which models it has
+    ["openai", "claude-opus-5-5"],
+  ] as const) {
+    assert.equal(sanitizeAiConfig({ text: { provider, model } }).text.model, model);
+  }
+});
+
+test("estimateUsd prices Opus 5.6 at $4 in and $20 out per million tokens", () => {
+  assert.equal(estimateUsd("anthropic", "claude-opus-5-6", 1_000_000, 1_000_000), 24);
+  assert.equal(estimateUsd("openrouter", "anthropic/claude-opus-5.6", 1_000_000, 1_000_000), 24);
+  assert.equal(estimateUsd("anthropic", "claude-sonnet-4-6", 1_000_000, 1_000_000), 18);
 });
 
 test("openaiJsonWith streams SSE with idle timeout reset on custom baseUrl and falls back cleanly if stream is rejected", async () => {

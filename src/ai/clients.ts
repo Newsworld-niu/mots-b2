@@ -110,10 +110,31 @@ export function isOpenAiReasoningModel(model: string): boolean {
   return /(?:^|\/)(?:o\d|gpt-5(?!-chat))/i.test(model.trim().toLowerCase());
 }
 
-/** Reasoning models (OpenAI o-series / gpt-5*, DeepSeek reasoner/R1, thinking variants) reject temperature != 1. */
+/** Generation of a Claude model id (`claude-opus-5-6`, `anthropic/claude-opus-5.6`); null for other or older names. */
+function claudeVersion(model: string): { major: number; minor: number } | null {
+  const m = /(?:^|\/)claude-(?:opus|sonnet|haiku|fable|mythos)-(\d{1,2})(?:[.-](\d{1,2}))?(?!\d)/i.exec(model.trim());
+  return m ? { major: Number(m[1]), minor: Number(m[2] ?? 0) } : null;
+}
+
+/** Claude 5 and later think unless told not to, and thinking counts toward `max_tokens` although it is not returned. */
+const claudeThinksByDefault = (model: string) => (claudeVersion(model)?.major ?? 0) >= 5;
+
+/** Room for that thinking on top of the answer each task asks for (a ceiling, not a spend). */
+const CLAUDE_THINKING_HEADROOM = 32_000;
+const withThinkingHeadroom = (model: string, answerTokens: number) => answerTokens + (claudeThinksByDefault(model) ? CLAUDE_THINKING_HEADROOM : 0);
+
+/** Opus 5.6 runs at `high` (its own default is `medium`); any other model keeps its default and is sent no level. */
+const claudeEffort = (model: string): "high" | undefined => (/(?:^|\/)claude-opus-5[.-]6(?!\d)/i.test(model.trim()) ? "high" : undefined);
+
+/**
+ * Reasoning models (OpenAI o-series / gpt-5*, DeepSeek reasoner/R1, thinking variants) reject temperature != 1, and so
+ * does Claude from 4.7 on.
+ */
 export function supportsTemperature(model: string): boolean {
   const m = model.trim().toLowerCase();
   if (isOpenAiReasoningModel(m)) return false;
+  const claude = claudeVersion(m);
+  if (claude && (claude.major > 4 || (claude.major === 4 && claude.minor >= 7))) return false;
   if (/reasoner|deepseek-r1|qwq|[-/:]thinking\b/i.test(m)) return false;
   return true;
 }
@@ -194,6 +215,7 @@ export function buildOpenAiChatBody(
         : mode === "json_object"
           ? { type: "json_object" }
           : undefined;
+    const effort = claudeEffort(model) ?? (mode === "strict" ? reasoningEffort : undefined);
     return {
       model,
       messages: [
@@ -201,9 +223,9 @@ export function buildOpenAiChatBody(
         { role: "user", content: parts.length > 1 ? parts : req.text },
       ],
       ...(responseFormat ? { response_format: responseFormat } : {}),
-      max_tokens: req.maxTokens ?? 16000,
+      max_tokens: withThinkingHeadroom(model, req.maxTokens ?? 16000),
       ...(temp !== undefined ? { temperature: temp } : {}),
-      ...(mode === "strict" && reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+      ...(effort ? { reasoning_effort: effort } : {}),
     };
   }
 
@@ -445,8 +467,14 @@ type AnthropicContentBlock =
   | { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png" | "image/webp"; data: string } }
   | { type: "document"; source: { type: "base64"; media_type: "application/pdf"; data: string } };
 
-/** Server-side fallback on a refusal: offered for the Opus 5 / 5.5, Fable 5.1 and Sonnet 5.5 models. */
-const hasFallback = (model: string) => /^claude-(opus-5|fable-5-1|sonnet-5-5)/.test(model);
+/**
+ * Server-side fallback on a refusal: offered for the Opus 5 generation, Fable 5.1 and Sonnet 5.5. For Opus 5.6 the
+ * targets are named, because Anthropic's own routing ("default") may pick the previous Opus, which this app retired.
+ */
+function fallbacksFor(model: string): "default" | Array<{ model: string }> | undefined {
+  if (/^claude-opus-5-6(?!\d)/.test(model)) return [{ model: "claude-opus-5" }, { model: "claude-opus-4-8" }];
+  return /^claude-(opus-5|fable-5-1|sonnet-5-5)/.test(model) ? "default" : undefined;
+}
 
 function anthropicHeaders(apiKey: string, betas?: string[]): Record<string, string> {
   const h: Record<string, string> = {
@@ -486,14 +514,20 @@ export function buildAnthropicBody(model: string, req: JsonRequest, opts?: { omi
   const system = opts?.omitOutputConfig
     ? `${req.system}\n\nAnswer with one JSON object only, following this JSON schema exactly:\n${JSON.stringify(req.schema)}`
     : req.system;
+  const effort = claudeEffort(model);
+  const outputConfig = {
+    ...(opts?.omitOutputConfig ? {} : { format: { type: "json_schema" as const, schema: req.schema } }),
+    ...(effort ? { effort } : {}),
+  };
+  const fallbacks = fallbacksFor(model);
   return {
     model,
-    max_tokens: req.maxTokens ?? 16000,
+    max_tokens: withThinkingHeadroom(model, req.maxTokens ?? 16000),
     system,
     messages: [{ role: "user" as const, content }],
-    ...(opts?.omitOutputConfig ? {} : { output_config: { format: { type: "json_schema" as const, schema: req.schema } } }),
+    ...(Object.keys(outputConfig).length ? { output_config: outputConfig } : {}),
     ...(temp !== undefined ? { temperature: temp } : {}),
-    ...(hasFallback(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+    ...(fallbacks ? { betas: ["server-side-fallback-2026-07-01"], fallbacks } : {}),
   };
 }
 
@@ -667,6 +701,8 @@ export async function anthropicJsonWith(
   recordAiUsage({ provider: "anthropic", model, promptTokens: parsed.inputTokens, completionTokens: parsed.outputTokens });
   if (parsed.stopReason === "refusal") throw new AiError("Anthropic 拒绝了这个请求");
   if (parsed.stopReason === "max_tokens") throw new AiError("Anthropic 的输出太长被截断了，试试少放一些内容");
+  // answered with 200, but the text never matched the schema and may be cut short: it must not be parsed
+  if (parsed.stopReason === "schema_enforcement_failed") throw new AiError("Anthropic 没有按要求的格式返回，请重试");
   return parseJson(parsed.text, "Anthropic");
 }
 

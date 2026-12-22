@@ -52,7 +52,7 @@ export interface AiConfig {
 export const DEFAULT_MODELS: Record<TextProvider, string> = {
   openai: "gpt-5-mini",
   deepseek: "deepseek-chat",
-  anthropic: "claude-opus-5-5",
+  anthropic: "claude-opus-5-6",
   gemini: "gemini-2.5-flash",
   // OpenRouter names models <maker>/<model>; multimodal + calibrated best for DELF B2 grading
   openrouter: "google/gemini-2.5-flash",
@@ -112,6 +112,19 @@ export const defaultAiConfig = (): AiConfig => ({
   lastGoodModel: {},
 });
 
+/**
+ * Model ids this app no longer uses, per service, with their replacement. Settings saved or synced with one move on
+ * when they are read. Which of them were typed by hand is not recorded, so all of them move; other names stay as is.
+ */
+const RETIRED_MODELS: Partial<Record<TextProvider, { from: string; to: string }>> = {
+  anthropic: { from: "claude-opus-5-5", to: "claude-opus-5-6" },
+  openrouter: { from: "anthropic/claude-opus-5.5", to: "anthropic/claude-opus-5.6" },
+};
+const currentModel = (provider: TextProvider, model: string) => {
+  const r = RETIRED_MODELS[provider];
+  return r && r.from === model ? r.to : model;
+};
+
 const KEY = "word-atlas:ai:v1";
 const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -133,7 +146,7 @@ export function sanitizeAiConfig(v: unknown): AiConfig {
   const lastGoodModel: Partial<Record<TextProvider, string>> = {};
   for (const p of TEXT_PROVIDERS) {
     const m = str(goodRaw[p], 80);
-    if (m) lastGoodModel[p] = m;
+    if (m) lastGoodModel[p] = currentModel(p, m);
   }
   return {
     keys: { openai: str(keys.openai), deepseek: str(keys.deepseek), anthropic: str(keys.anthropic), gemini: str(keys.gemini), openrouter: str(keys.openrouter), azure: str(keys.azure) },
@@ -149,8 +162,8 @@ export function sanitizeAiConfig(v: unknown): AiConfig {
     azureVoice: str(o.azureVoice, 80) || d.azureVoice,
     azureVoiceMale: str(o.azureVoiceMale, 80) || d.azureVoiceMale,
     tts: o.tts === true,
-    vision: { provider: vp, model: str(vision.model, 80) || DEFAULT_MODELS[vp] },
-    text: { provider: tp, model: str(text.model, 80) || DEFAULT_MODELS[tp] },
+    vision: { provider: vp, model: currentModel(vp, str(vision.model, 80)) || DEFAULT_MODELS[vp] },
+    text: { provider: tp, model: currentModel(tp, str(text.model, 80)) || DEFAULT_MODELS[tp] },
     image: { provider: ip, model: str(image.model, 80) || DEFAULT_IMAGE_MODELS[ip] },
     lastGoodModel,
   };
