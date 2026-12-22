@@ -1,5 +1,5 @@
 title: 软件开发三层流水线 (T1 三方确认 / T2 四线分流 / T3)
-description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.6 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.6 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）；frontend_hard 另有一个没参与编码的 Opus 5.6 High 看截图挑刺，最多两轮，只提意见，不计入双审 → 由 Opus 5.6 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.6 High。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。全量测试只在编码交稿和收尾各跑一次，高风险改动除外。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
+description: Tier 1 三方确认定案（Astra Persistent 草拟 → Neon XHigh（技术可行性）∥ Opus 5.6 High（前端与交互）并行独立评估 → 仅重大根因或路线分歧、架构级疑难决策由 Fable High 裁决 → Astra 融合定稿为任务书并判定 lane；四线统一目标式任务书）→ Tier 2 按 lane 四线分流编码，分线看主要难点、不看文件类型（frontend_hard：前端交互、布局、视觉 → Opus 5.6 High；backend_hard：代码逻辑、数据结构或迁移、接口/契约、并发 → Astra Persistent；routine：自然语言内容（讲解、例句、解析、文案、翻译，即使存成 JSON 等数据文件）及其余常规改动 → Neon XHigh；complex：跨前后端、架构级、疑难 bug → Fable High；任务书可预设 lane）→ Tier 3 按 lane 避开自审的双模型并行审查（frontend_hard：Astra ∥ Neon；backend_hard：Opus ∥ Neon；routine：Opus ∥ Astra；complex：Astra ∥ Opus；Fable 不参与审查）；frontend_hard 另有一个没参与编码的 Opus 5.6 High 看截图挑刺，只在全 run 前两轮审查，只提意见，不计入双审 → 由 Opus 5.6 High 分诊，本线原模型负责返工，只有同一条阻塞问题经本线返工 2 次仍未修好，分诊才把该条升级给 Fable。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目。基础额度每线 4 轮（含 Fable 升级 2 轮），complex 为 3 轮。满额由独立只读角色裁决（后端 Neon，其余 Astra）。有进展每次加一轮，全 run 最多加两轮；无进展或加轮用完只准最后一轮收窄撤回并登记 open。撤空目标、需改需求或放宽检查、降级规则、收窄后仍阻塞或无法确认时转人工。首次审查全面审查。从第 2 次审查起，只核对上一轮清单与返工引入的回归，新问题只有阻塞类才能打回。非阻塞新问题记为遗留，汇总进 deferred_issues 并写进 PR 描述，收窄当轮写入 docs/deferred.md，其余由收尾者去重追加。返工清单、历史与执行回执保存在工作树 git 目录下按 run 隔离的私有目录，不进提交。Fable 负责 T1 条件裁决、complex 编码返工和升级条目，后备是 Opus 5.6 High。全程以根因为中心：T1 必须给出三方核验的根因与修复性质（根治 / 治标），T2 之后由脚本机械扫描绕过式写法、运行仓库审查前门禁，T3 必查治本还是治标，并以是否达到任务书目标与验收标准为准（做法与任务书设想不同不算错），根因判断有误时退回 T1 重新定案。全量测试只在编码交稿和收尾各跑一次，高风险改动除外。T2 编码与返工每步时限 4 小时。原因清楚、只动一侧、不改接口/数据格式/依赖的小活可改走 quick 流程。
 
 inputs:
   request:
@@ -60,7 +60,10 @@ outputs:
 
   ui_critic:
     type: string
-    value: "{{ steps.t3_ui_critic.outputs.status }}｜{{ steps.t3_ui_critic.outputs.notes }}"
+    value: |-
+      之前各轮：{{ steps.t3_ui_critic.outputs.earlier }}
+      末轮状态：{{ steps.t3_ui_critic.outputs.status }}
+      末轮意见：{{ steps.t3_ui_critic.outputs.notes }}
   deferred_issues:
     type: string
     value: |-
@@ -301,7 +304,7 @@ steps:
 
         请按定稿方案完成代码实现并验证，如实汇报 `summary`、`changed_files` 与 `test_report`。
         - 任务书只写目标、根因、硬约束、验收标准和必要上下文。命名、结构和具体写法由你决定，必须达到目标、满足全部硬约束并通过验收标准。
-        - 编码中只跑相关测试。写完先提交，再在这个提交、工作树干净时跑一次全量，即上面全部验证命令。有失败就修好再提交，重跑失败的和受影响的命令。
+        - 编码中只跑相关测试。写完先提交，再在这个提交、工作树干净时跑一次全量，即上面全部验证命令。有失败就修好再提交，重跑失败的和受影响的命令，其余沿用原证据，在 `test_report` 写明原提交号和不受影响的理由。拿不准就重跑。
         - 仓库根 .paseo/checks.json 声明 gate 时，python3 .paseo/plugins/playbooks/scripts/review_gate.py --local 必须在最后一个提交上通过。通过记录绑定提交与基线，流水线核对完全一致才复用，否则自己再跑，失败按阻塞 (b) 打回。
         - `test_report` 逐条写命令、退出码、日志绝对路径和所验证的提交号。日志放 "$(git -C "{{ worktree }}" rev-parse --absolute-git-dir)/paseo-verify/{{ run.id }}/"，不进工作树。
         - 本步骤时限 4 小时，到 3.5 小时时开始收尾：提交已完成部分，并在汇报里写明未完成项。
@@ -924,7 +927,7 @@ steps:
         逐张打开，按页面/状态 × 视口记录布局、截断、重叠、横向溢出、文字可读性及与预期的差异。汇报列截图绝对路径，只有路径没有观察视为未核对。
 
         【验证范围】
-        不重跑全量。先核对编码者的全量证据：命令齐不齐、退出码、日志在不在、所验证的提交是不是交稿提交。之后的返工不要求再有全量证据。
+        不重跑全量。先核对编码者的全量证据：命令齐不齐、退出码、日志在不在、所验证的提交是不是交稿提交。沿用较早提交的证据，要有不受影响的理由且与 diff 相符。之后的返工不要求再有全量证据。
         你自己只跑与改动相关的测试和反例。证据缺失、对不上或可疑时，补跑对应的命令，以补跑结果为准。
         高风险改动例外，首审和复审都亲自跑全部验证命令：改动实际碰到并发或异步时序、数据迁移、存储格式、持久化读写、同步或备份恢复，不论哪条线。
 
@@ -982,7 +985,7 @@ steps:
 
   # 没参与编码的只读代理看截图挑刺，不是审查票。when 与分诊相同，分诊才能读到「已跳过」的原因。
   - id: t3_ui_critic
-    title: Tier 3 · 前端难点线 · 截图挑刺（最多两轮，不计入双审）
+    title: Tier 3 · 前端难点线 · 截图挑刺（只在前两轮审查，不计入双审）
     needs: [t2_review_gate]
     when: { steps.t1_finalize_plan.outputs.lane: frontend_hard }
     playbook: { name: ui_critic }
@@ -1236,7 +1239,7 @@ steps:
         写 history.next.json；dispatch.next.json 使用 schema=paseo-rework-dispatch/1，含 playbook、run_id、最后一条记录的 seq、epoch、lane、triage_loop、outcome、baseline_head、native_ids、fable_ids，kind 仅在返工时为 rework，否则 none。
         返工写 native-<seq>.md，逐条写编号、位置、问题、修复要求、验证命令，无本线条目时正文写「无本线条目」。仅有升级时写 fable-<seq>.md，只列升级条目和相应验证命令；重算时清理本序号已失效的清单。执行者只写自己的回执。
         以下提交脚本自动补 route、blocking_ids、门禁与摘要值。GATE_ITEM 填未通过的门禁阻塞编号，RERUN 仅原 error 时填重跑后的实际状态，EVIDENCE 填重跑命令、结果和证据位置，均无则空串。保留旧 items 和曾阻塞事实。只按 COMMIT OK 后打印的 OUTCOME 上报，勿把 limit_review 写进派单。
-        python3 - "$REWORK_DIR" t123 "{{ inputs.lane }}" "{{ loop }}" "{{ inputs.gate_status }}" "$GATE_ITEM" "$RERUN" "$EVIDENCE" <<'PY'
+        python3 - "$REWORK_DIR" t123 "{{ inputs.lane }}" "{{ loop }}" "{{ inputs.gate_status }}" "$GATE_ITEM" "$RERUN" "$EVIDENCE" "{{ inputs.verdict_a }}" "{{ inputs.verdict_b }}" <<'PY'
         import hashlib
         import json
         import os
@@ -1246,7 +1249,7 @@ steps:
         from collections import Counter
         from pathlib import Path
 
-        directory, playbook, lane, loop, original, gate_item, rerun, evidence = sys.argv[1:]
+        directory, playbook, lane, loop, original, gate_item, rerun, evidence, verdict_a, verdict_b = sys.argv[1:]
         directory = Path(directory)
 
         def receipt(row, role):
@@ -1394,9 +1397,13 @@ steps:
                     elif gate == "error" and blocking == [gate_item]:
                         route = "ask"
                         environment_only = not rebuilt
-            if row.get("critic_only"):
-                require(lane == "frontend_hard" and outcome == "changes_requested" and route == "direct"
-                        and not blocking and not any(r.get("critic_only") for r in rounds[:-1]), "critic-only rework limit")
+            # Both reviewers approved and no earlier blocker is left: only the screenshot critique can ask for this rework.
+            row["critic_only"] = (lane == "frontend_hard" and rework and verdict_a == verdict_b == "approved"
+                                  and gate in ("pass", "skipped") and not any(
+                                      previous_items.get(i, {}).get("was_blocking") for i in blocking))
+            if row["critic_only"]:
+                require(route == "direct" and not blocking
+                        and not any(r.get("critic_only") for r in rounds[:-1]), "critic-only rework limit")
             routing = dict(route=route, environment_only=environment_only, blocking_ids=blocking, gate_status=gate)
             d.update(routing)
             row.update(routing, gate_evidence=evidence)
@@ -1459,16 +1466,18 @@ steps:
       verdict_b: "{{ steps.t3_review_frontend_neon.outputs.verdict }}"
       findings_b: "{{ steps.t3_review_frontend_neon.outputs.findings }}"
       ui_notes: |-
-        状态：{{ steps.t3_ui_critic.outputs.status }}
-        意见：
+        之前各轮：{{ steps.t3_ui_critic.outputs.earlier }}
+        本轮状态：{{ steps.t3_ui_critic.outputs.status }}
+        本轮意见：
         {{ steps.t3_ui_critic.outputs.notes }}
         这是旁证，不是第三张审查票。它不能单独批准或打回，也不能抵消或代替 Astra 和 Neon 的意见。你和挑刺者、编码者是同一型号，更要只看证据。
-        状态写「已跳过」时没有意见，照常分诊，在 summary 抄一句跳过原因。
+        状态写「已跳过」，或意见为 (none)、以「挑刺不可用」开头时，没有意见可核实，照常分诊，在 summary 写一句原因。不要等它，也不要因此打回。
         有意见时逐条核实：打开截图，必要时自己重拍同一页面和视口。
         - 审查者也报了同一问题：按审查者那条处理，截图作补充证据。
         - 只有挑刺提出、核实属实的明确界面缺陷（截断、重叠、溢出、看不清、状态缺失、与周边风格明显不一致）：进本线清单，blocking 记 false，requirement 写「来源：截图挑刺」。收口时只收返工造成的缺陷，这是「新问题只有阻塞才进清单」的例外。之后有审查者独立判为阻塞，再改按阻塞处理。
         - 个人口味归入遗留。核实不了的剔除并写明。
-        双审都 approved、只因挑刺条目打回时，本次 rounds 加 "critic_only": true。全 run 只准这样打回一次，占用本线正常返工额度。已经用过、额度已满或已有闸门返工时不再打回，属实的记遗留并报 approved。
+        双审都 approved、只因挑刺条目打回时，全 run 只准一次，占用本线正常返工额度。提交脚本按双审结论自动认定，报「critic-only rework limit」就是已经用过、额度已满、已有闸门返工，或把挑刺条目记成了阻塞。前三种不再打回，属实的记遗留并报 approved。
+        rework_stats 另写各轮挑刺意见的去向：采纳（Rn）、遗留或剔除。
     outputs: &triage_outputs
       fix_list: { type: string, description: 合并去重后的逐条返工清单（含文件位置、修复要求与验证命令）；replan 时写新的根因证据与需要重新规划之处；approved 时填「无」；返工首行为定位行，随后列【本轮路由】【预算】【遗留】 }
       deferred: { type: string, description: 本 run 跨轮去重的遗留清单（编号、位置、问题、首次分诊序号、出现次数）；没有填「无」 }

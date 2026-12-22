@@ -5,18 +5,22 @@ inputs:
   request: { type: string, required: true }
   constraints: { type: string, default: "" }
   final_plan: { type: string, required: true }
-# 跳过时 notes 为 (none)，status 写明原因。
+# 跳过时 notes 为 (none)，status 写明原因。挑刺只是旁证：三步失败都按完成处理，不拖垮双审和分诊。
 outputs:
   status: { type: string, value: "{{ steps.scope.outputs.note }}" }
-  notes: { type: string, value: "{{ steps.critique.outputs.notes }}" }
+  notes: { type: string, value: "{{ steps.record.outputs.notes }}" }
+  earlier: { type: string, value: "{{ steps.scope.outputs.earlier }}" }
 steps:
   - id: scope
-    title: 判断是否需要截图挑刺（全 run 最多两轮）
+    title: 判断是否需要截图挑刺（全 run 只在前两轮审查）
     script: { run: ui_critic_scope.py }
     outputs:
       critic: { type: enum, values: [run, skip], description: 本轮是否挑刺 }
       note: { type: string, description: 第几轮，或「已跳过」及原因 }
       files: { type: string, description: 本轮涉及的界面文件 }
+      earlier: { type: string, description: 之前各轮审查的挑刺情况与意见原文 }
+    outcomes: [success, failure]
+    on: { failure: complete }
     timeout: 5m
   - id: critique
     title: Opus 5.6 看截图挑刺（只读，不是审查票）
@@ -47,7 +51,7 @@ steps:
            {{ run.id }} 目录下已有本轮改后的截图时可以直接用，先确认它对应当前提交。
         3. 逐张打开看：布局、截断、重叠、横向溢出、可读性、缺少的状态、与周边页面风格不一致。
         4. 每条写：截图绝对路径｜页面、状态、视口和位置｜看到的现象。能明确判断是缺陷的写「缺陷」，只是个人口味的写「口味」。
-        没有问题写「未发现界面问题」，并列出看过的截图。页面起不来或截不了图，写明原因和没看到的部分，不要猜。
+        没有问题写「未发现界面问题」，并列出看过的截图。页面起不来或截不了图，写明没看到的部分，不要猜。一张都没看到时 notes 以「挑刺不可用：」开头写原因，照常报 success。
     inputs:
       request: ~
       constraints: ~
@@ -56,5 +60,18 @@ steps:
       files: ~
     outputs:
       notes: { type: string, description: 逐条界面意见（截图路径、位置、现象），只提意见不下结论 }
-    retries: 1
+    outcomes: [success, failure]
+    on: { failure: complete }
     timeout: 1h
+  - id: record
+    title: 记录本轮挑刺意见，供后续轮次和最终汇报查阅
+    needs: [critique]
+    when: { steps.scope.outputs.critic: run }
+    script: { run: ui_critic_scope.py }
+    inputs:
+      notes: "{{ steps.critique.outputs.notes }}"
+    outputs:
+      notes: { type: string, description: 挑刺意见，或「挑刺不可用」及原因 }
+    outcomes: [success, failure]
+    on: { failure: complete }
+    timeout: 5m

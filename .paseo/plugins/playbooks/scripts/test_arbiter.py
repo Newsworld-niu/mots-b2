@@ -8,6 +8,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+import unittest.mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,12 +106,20 @@ class Rework(unittest.TestCase):
         self.loop += 1
         self.assertIn("COMMIT FAILED", self.submit(outcome="approved", unassigned=["R1"], ok=False))
 
+    def approved_twice(self, native, ok=True, **fields):
+        """A rework although both reviewers approved. The marker is never written by the model here."""
+        run_code = self.run_code
+        verdicts = {"{{ inputs.verdict_a }}": "approved", "{{ inputs.verdict_b }}": "approved"}
+        with unittest.mock.patch.object(self, "run_code", lambda token, ok=True, **values: run_code(token, ok, **values, **verdicts)):
+            return self.submit(native, ok=ok, **fields)
+
     def critic_only(self, item, ok=True):
-        return self.submit([item], nonblocking=[item], critic_only=True, ok=ok)
+        return self.approved_twice([item], nonblocking=[item], ok=ok)
 
     def test_critic_only_rework_once_per_run(self):
         self.lane = "frontend_hard"
         self.assertIn("OUTCOME changes_requested", self.critic_only("R1"))
+        self.assertIs(self.read("history.json")["rounds"][-1]["critic_only"], True)
         self.receipt({"R1": "fixed"})
         self.loop += 1
         self.assertIn("critic-only rework limit", self.critic_only("R2", ok=False))
@@ -125,11 +134,20 @@ class Rework(unittest.TestCase):
             self.loop += 1
         self.assertIn("critic-only rework limit", self.critic_only("R5", ok=False))
 
-    def test_critic_only_rework_excludes_blockers_and_other_lanes(self):
+    def test_critic_item_cannot_be_dressed_up_as_blocker(self):
         self.lane = "frontend_hard"
-        self.assertIn("critic-only rework limit", self.submit(["R1"], critic_only=True, ok=False))
-        self.lane = "backend_hard"
-        self.assertIn("critic-only rework limit", self.critic_only("R1", ok=False))
+        self.assertIn("critic-only rework limit", self.approved_twice(["R1"], ok=False))
+
+    def test_critic_marker_is_derived_not_trusted(self):
+        self.lane = "frontend_hard"
+        # A reviewer asked for changes, so a marker written by hand is corrected and uses nothing up.
+        self.submit(["R1"], critic_only=True)
+        self.assertIs(self.read("history.json")["rounds"][-1]["critic_only"], False)
+        self.receipt({"R1": "partial"})
+        self.loop += 1
+        # An unresolved earlier blocker is a normal rework even if both reviewers now approve.
+        self.approved_twice(["R1"])
+        self.assertIs(self.read("history.json")["rounds"][-1]["critic_only"], False)
 
     def test_withdrawn_receipt(self):
         self.submit(["R1"])

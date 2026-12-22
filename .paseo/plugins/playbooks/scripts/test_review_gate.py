@@ -4,7 +4,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import unittest.mock
 
 RUNNER = Path(__file__).with_name("review_gate.py").resolve()
 
@@ -18,7 +20,7 @@ class GateTest(unittest.TestCase):
         self.config.parent.mkdir()
         self.tracked = self.root / "tracked"
         self.tracked.write_text("initial")
-        (self.root / ".gitignore").write_text("cache/\n")
+        (self.root / ".gitignore").write_text("cache/\nnode_modules/\n")
         for args in (["init", "-q"], ["add", "tracked", ".gitignore"],
                      ["-c", "user.email=test@example.org", "-c", "user.name=test", "commit", "-qm", "init"]):
             subprocess.run(["git", *args], cwd=self.root, check=True)
@@ -142,9 +144,23 @@ class GateTest(unittest.TestCase):
     def counted(self, code="", **kwargs):
         """Declare and commit a check that records every real execution outside the work tree."""
         self.set_base()
+        self.install()
         self.counter = self.root / ".git/count"
         self.declare(self.python("open('.git/count','a').write('run\\n'); " + code, **kwargs))
         self.commit()
+
+    def install(self):
+        (self.root / "package-lock.json").write_text("{}")
+        (self.root / "node_modules/.bin").mkdir(parents=True, exist_ok=True)
+        (self.root / "node_modules/.package-lock.json").write_text("{}")
+        (self.root / "node_modules/tool.js").write_text("tool")
+        link = self.root / "node_modules/.bin/tool"
+        if not link.is_symlink():
+            link.symlink_to("../tool.js")
+
+    @property
+    def proof(self):
+        return self.root / ".git/paseo-gate/pass.json"
 
     def assert_runs_again(self, status="pass"):
         before = self.runs()
@@ -157,8 +173,7 @@ class GateTest(unittest.TestCase):
         report = self.check("pass")
         self.assertEqual(self.runs(), 1)
         self.assertIn("复用", report)
-        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
-        self.assertIn(head, report)
+        self.assertIn(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip(), report)
         self.assertIn("01-check.log", report)
         # An explicit local run is a reproduction and never reuses.
         self.assertNotIn("复用", self.check("pass", True))
@@ -214,14 +229,19 @@ class GateTest(unittest.TestCase):
         self.commit()
         self.assert_runs_again()
 
-    def test_no_reuse_when_runner_or_settings_differ(self):
+    def test_no_reuse_when_settings_differ(self):
         self.counted()
         self.check("pass", True)
-        proof = self.root / ".git/paseo-gate/pass.json"
-        data = json.loads(proof.read_text())
-        for key, value in (("runner", "other"), ("env", {})):
-            changed = {**data, "subject": {**data["subject"], key: value}}
-            proof.write_text(json.dumps(changed))
+        os.environ["LT_URL"] = "http://127.0.0.1:1"
+        self.addCleanup(os.environ.pop, "LT_URL", None)
+        self.assert_runs_again()
+
+    def test_no_reuse_when_runner_differs(self):
+        self.counted()
+        self.check("pass", True)
+        copy = self.root / ".git/review_gate.py"
+        copy.write_text(RUNNER.read_text() + "\n# changed\n")
+        with unittest.mock.patch(__name__ + ".RUNNER", copy):
             self.assert_runs_again()
 
     def test_no_reuse_without_baseline_or_logs(self):
@@ -230,17 +250,14 @@ class GateTest(unittest.TestCase):
         for log in self.root.glob(".git/paseo-gate/test/*/01-check.log"):
             log.unlink()
         self.assert_runs_again()
-        proof = self.root / ".git/paseo-gate/pass.json"
-        proof.unlink()
         subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], cwd=self.root, check=True)
-        subprocess.run(["git", "branch", "-m", "work"], cwd=self.root, check=True)
         self.check("pass", True)
-        self.assertFalse(proof.exists())
+        self.assertFalse(self.proof.exists())
 
     def test_only_pass_is_reused(self):
         self.counted("exit(1)")
         self.check("fail", True)
-        self.assertFalse((self.root / ".git/paseo-gate/pass.json").exists())
+        self.assertFalse(self.proof.exists())
         self.assert_runs_again("fail")
         self.declare(self.python("open('.git/count','a').write('run\\n'); exit(3)", infra_exit_codes=[3]))
         self.commit()
@@ -250,7 +267,88 @@ class GateTest(unittest.TestCase):
         self.commit()
         self.check("skipped", True)
         self.assertNotIn("复用", self.check("skipped"))
-        self.assertFalse((self.root / ".git/paseo-gate/pass.json").exists())
+        self.assertFalse(self.proof.exists())
+
+    def test_b1_dependency_change_prevents_reuse(self):
+        self.counted()
+        modules = self.root / "node_modules"
+        changes = {
+            "bin removed": lambda: (modules / ".bin/tool").unlink(),
+            "bin added": lambda: (modules / ".bin/other").symlink_to("../tool.js"),
+            "bin target changed": lambda: (modules / "tool.js").write_text("longer tool"),
+            "bin target touched": lambda: os.utime(modules / "tool.js", (1, 1)),
+            "installed lock changed": lambda: (modules / ".package-lock.json").write_text('{"a":1}'),
+            "installed lock missing": lambda: (modules / ".package-lock.json").unlink(),
+            "bin target missing": lambda: (modules / "tool.js").unlink(),
+        }
+        for name, change in changes.items():
+            with self.subTest(name):
+                self.install()
+                self.check("pass", True)
+                self.assertIn("复用", self.check("pass"))
+                change()
+                self.assert_runs_again()
+
+    def test_b1_no_reuse_without_dependencies(self):
+        self.counted()
+        (self.root / "node_modules/.package-lock.json").unlink()
+        self.check("pass", True)
+        self.assert_runs_again()
+
+    def test_b2_staged_change_hidden_by_worktree(self):
+        self.counted()
+        self.check("pass", True)
+        self.tracked.write_text("staged")
+        subprocess.run(["git", "add", "tracked"], cwd=self.root, check=True)
+        self.tracked.write_text("initial")
+        self.assert_runs_again()
+
+    def test_b2_ignores_repository_status_settings(self):
+        self.counted()
+        self.check("pass", True)
+        subprocess.run(["git", "config", "status.showUntrackedFiles", "no"], cwd=self.root, check=True)
+        (self.root / "new").mkdir()
+        (self.root / "new/file").write_text("x")
+        self.assert_runs_again()
+
+    def test_b3_older_pass_cannot_cover_newer_failure(self):
+        # The first execution waits for `release` and passes. Every later one fails.
+        self.counted("import os,time\nif len(open('.git/count').readlines()) > 1: exit(1)\n"
+                     "while not os.path.exists('.git/release'): time.sleep(0.02)")
+        env = {**os.environ, "PLAYBOOK_WORKSPACE": str(self.root), "PLAYBOOK_RUN_ID": "test"}
+
+        def start():
+            return subprocess.Popen([sys.executable, RUNNER, "--local"], env=env, stdout=subprocess.PIPE, text=True)
+
+        first = start()
+        deadline = time.monotonic() + 10
+        while self.runs() < 1 and time.monotonic() < deadline:
+            time.sleep(0.02)
+        self.assertEqual(self.runs(), 1)
+        second = start()
+        try:
+            second.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            pass  # Waiting for the first run to finish is the fixed behaviour.
+        (self.root / ".git/release").touch()
+        first.communicate(timeout=20)
+        second.communicate(timeout=20)
+        self.assertEqual((first.returncode, second.returncode), (0, 1))
+        self.assert_runs_again("fail")
+
+    def test_b4_damaged_proof_is_discarded(self):
+        self.counted()
+        self.check("pass", True)
+        good = json.loads(self.proof.read_text())
+        for field in good:
+            for value in (None, 0, "", [], [0], [""], {}, ["x"] * 3):
+                with self.subTest(field=field, value=value):
+                    self.proof.write_text(json.dumps({**good, field: value}))
+                    self.assert_runs_again()
+        for raw in ("{", "[]", "null", "1", json.dumps({**good, "extra": 1}), "\udcff"):
+            with self.subTest(raw=raw):
+                self.proof.write_bytes(raw.encode(errors="surrogateescape"))
+                self.assert_runs_again()
 
     def test_later_failure_revokes_pass(self):
         self.counted("import os; exit(os.path.exists('.git/broken'))")
@@ -258,15 +356,6 @@ class GateTest(unittest.TestCase):
         (self.root / ".git/broken").touch()
         self.check("fail", True)
         self.assert_runs_again("fail")
-
-    def test_forged_status_is_ignored(self):
-        self.counted()
-        self.check("pass", True)
-        proof = self.root / ".git/paseo-gate/pass.json"
-        proof.write_text(json.dumps({**json.loads(proof.read_text()), "status": "fail"}))
-        self.assert_runs_again()
-        proof.write_text("{")
-        self.assert_runs_again()
 
     def test_nested_cwd_and_no_shell(self):
         self.declare({"name": "literal", "run": [

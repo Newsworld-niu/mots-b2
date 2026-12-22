@@ -17,7 +17,7 @@
 ### 实现与审查
 - t2_review_gate 运行仓库声明的门禁，结果交给审查，fail 按阻塞 (b) 处理。报告写「复用」表示同一提交和基线上已通过，没有重跑，属正常。
 - 全程以根因为中心：t1_finalize_plan 给出三方核验的 `root_cause`、`fix_type`（root_fix 根治 / workaround 治标）与 `lane`（判定理由写在 final_plan 开头）；脚本步骤 t2_shortcut_scan 机械扫描绕过式写法，结果交给 Tier 3；审查必查治本还是治标。不属于本次 lane 的步骤会被 `when` 自动跳过。
-- 前端线的 t3_ui_critic 看截图挑刺，全 run 最多两轮，没有界面改动或满两轮时由脚本跳过并写明原因，属正常。它不是审查票，不要据此批准或打回，交给分诊核实。
+- 前端线的 t3_ui_critic 看截图挑刺，只在全 run 前两轮审查运行，跳过的轮次、别的线和重规划前的轮次都算数。没有界面改动或到第三轮时由脚本跳过并写明原因，属正常。critique 因代理失败、超时或额度等待用尽交到你手里时，不重试、不停线：complete_step 报 failure，outputs.notes 写「挑刺不可用：」加具体原因，流程会照常走到分诊。它不是审查票，不要据此批准或打回，交给分诊核实。
 - 分诊给出 changes_requested、escalate 或 limit_review 时，若由你 complete_step，summary 原样使用 fix_list 全文，保留 outcome 与【本轮路由】。完成本线返工时原样保留 handoff 和 work_mode。三种打回都回到本线；有升级时本线先处理其余条目，Fable 随后只处理升级条目。无升级时 Fable 显示 skipped。
 - replan 携带 fix_list 全文回到 t1_draft。重规划保留同线返工计数；换线时新线按自己的边计数，裁决额度全 run 累计。
 - 读取本线 summary、changed_files、test_report 的全部非空项：「首次实现」「末轮本线返工」「末轮升级返工（Fable）」「升级撤回」，本线与升级可能同时有值。以「本轮未改动：」开头的为空跑。完整文件清单取 git diff --name-only $(git merge-base HEAD origin/main)。deferred_issues 是跨轮遗留，rework_stats 是返工统计。
@@ -33,7 +33,7 @@
 
 ## 测试次数
 - 首次实现交稿前跑一次全量。返工和审查只跑相关测试与反例。高风险改动不减：改动实际碰到并发或异步时序、数据迁移、存储格式、持久化读写、同步或备份恢复，不论哪条线。
-- 流水线里没有收尾步骤。收尾者（开 PR 的 bot 或主代理）在合并前同步最新 origin/main，然后在同步后的提交上再跑一次全量，即定稿的全部验证命令加仓库 AGENTS.md 的全量门禁。没通过不得合并。你不改文件，也不代跑，只在汇报里交接。
+- 流水线里没有收尾步骤。收尾者（开 PR 的 bot 或主代理）在合并前同步最新 origin/main，然后在同步后的提交上再跑一次全量，即定稿的全部验证命令加仓库 AGENTS.md 的全量门禁，两边重复的命令只跑一次。没通过不得合并。你不改文件，也不代跑，只在汇报里交接。
 - 汇报写明最后一次全量验证的是哪个提交、之后有没有返工，提醒收尾者这部分还没经过全量。
 
 ## 结束汇报
@@ -41,7 +41,7 @@
 t123 另列每轮 T1 三方等级、首个命中来源、裁决原文与采纳情况，和返工裁决分开。按 get_run 完整视图 models[].agents[] 的 target、agentId、at、why 与对应线程原始 link 核对实际启动，不能只看 attempts 或重规划后的 skipped。试行三批逐 run 记录 T1 各步耗时、replan 与返工轮数、裁为「并非重大分歧」、定稿「疑似漏报 major」和 T3 replan 根因曾被评估者标 minor 的次数。Fable 分 T1 裁决、complex 编码返工、升级返工、重规划空返工统计，后备 Opus High 另列，用量无来源写「未取得」。关注 Astra 主笔后参与三线审查，以及后备与 Opus 评估者同系列的独立性风险。
 逐条列出 deferred_issues，没有填「无」。t123 和 quick 的 PR 描述必须有固定小节「## 遗留问题（非阻塞）」，逐条写「Rn｜位置｜问题｜首次提出轮次」，没有写「无」；并写明升级给 Fable 的条目和轮数。
 
-前端线写明截图挑刺跑了几轮或为何跳过，哪些意见被采纳（见输出 ui_critic）。
+前端线逐轮写明截图挑刺的意见或跳过、不可用的原因（见输出 ui_critic，含之前各轮），以及各条去向（见 rework_stats）。
 列出 git 目录下 paseo-shots 中本次全部截图的绝对路径与观察，提醒收尾者在工作树清理前取走。
 
 ### docs/deferred.md 待追加
