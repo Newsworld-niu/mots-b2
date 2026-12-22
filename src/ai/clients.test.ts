@@ -298,6 +298,66 @@ test("a retired Opus 5.5 in saved or synced settings moves to 5.6, and every oth
   }
 });
 
+test("every spelling of a retired Opus 5.5 moves to a valid 5.6 id: routing suffixes stay, dates and catalog variants go", () => {
+  for (const [provider, from, to] of [
+    ["openrouter", "anthropic/claude-opus-5.5:nitro", "anthropic/claude-opus-5.6:nitro"],
+    ["openrouter", "anthropic/claude-opus-5.5:floor", "anthropic/claude-opus-5.6:floor"],
+    ["openrouter", "anthropic/claude-opus-5.5:exacto", "anthropic/claude-opus-5.6:exacto"],
+    ["openrouter", "anthropic/claude-opus-5.5:online", "anthropic/claude-opus-5.6:online"],
+    ["openrouter", "anthropic/claude-opus-5.5-20260921", "anthropic/claude-opus-5.6"],
+    ["openrouter", "anthropic/claude-opus-5.5-20260921:nitro", "anthropic/claude-opus-5.6:nitro"],
+    ["openrouter", "Anthropic/Claude-Opus-5.5", "anthropic/claude-opus-5.6"],
+    // OpenRouter lists no such variant of 5.6
+    ["openrouter", "anthropic/claude-opus-5.5:batch", "anthropic/claude-opus-5.6"],
+    ["openrouter", "anthropic/claude-opus-5.5:thinking", "anthropic/claude-opus-5.6"],
+    ["anthropic", "claude-opus-5-5-20260921", "claude-opus-5-6"],
+    ["anthropic", "claude-opus-5.5", "claude-opus-5-6"],
+  ] as const) {
+    const raw = { text: { provider, model: from }, vision: { provider, model: from }, lastGoodModel: { [provider]: from } };
+    for (const read of [sanitizeAiConfig(raw), sanitizeNonSensitiveAiConfig(raw)]) {
+      assert.equal(read.text.model, to, from);
+      assert.equal(read.vision.model, to, from);
+      assert.equal(read.lastGoodModel?.[provider], to, from);
+    }
+  }
+  for (const model of ["anthropic/claude-opus-5:nitro", "anthropic/claude-opus-5-20260723", "anthropic/claude-opus-5.6:floor", "anthropic/claude-sonnet-5.5:nitro", "anthropic/claude-opus-4.5"]) {
+    assert.equal(sanitizeAiConfig({ text: { provider: "openrouter", model } }).text.model, model);
+  }
+});
+
+test("Opus 5.6 through OpenRouter may think past two minutes without streaming; other models keep the 120 s limit", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const start = (model: string, req = sampleReq) => {
+    let answer!: (r: Response) => void;
+    let state = "pending";
+    const run = openaiJsonWith("openrouter", model, req, { apiKey: "sk-or-test", fetcher: () => new Promise<Response>((r) => (answer = r)) });
+    run.then(
+      () => (state = "answered"),
+      (e: Error) => (state = e.message),
+    );
+    return { run, answer: () => answer(Response.json({ choices: [{ finish_reason: "stop", message: { content: '{"ok":true}' } }] })), state: () => state };
+  };
+  const settle = async () => {
+    for (let i = 0; i < 20; i++) await Promise.resolve();
+  };
+  const opus = start("anthropic/claude-opus-5.6:nitro");
+  const sonnet = start("anthropic/claude-sonnet-5.6");
+  const bounded = start("anthropic/claude-opus-5.6", { ...sampleReq, timeoutMs: 75_000 });
+  t.mock.timers.tick(120_000);
+  await settle();
+  assert.match(sonnet.state(), /请求超时/);
+  assert.match(bounded.state(), /请求超时/);
+  assert.equal(opus.state(), "pending");
+  opus.answer();
+  assert.deepEqual(await opus.run, { ok: true });
+
+  // still bounded, like the direct route
+  const stuck = start("anthropic/claude-opus-5.6");
+  t.mock.timers.tick(600_000);
+  await settle();
+  assert.match(stuck.state(), /请求超时/);
+});
+
 test("estimateUsd prices Opus 5.6 at $4 in and $20 out per million tokens", () => {
   assert.equal(estimateUsd("anthropic", "claude-opus-5-6", 1_000_000, 1_000_000), 24);
   assert.equal(estimateUsd("openrouter", "anthropic/claude-opus-5.6", 1_000_000, 1_000_000), 24);

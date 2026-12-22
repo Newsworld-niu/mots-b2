@@ -112,18 +112,22 @@ export const defaultAiConfig = (): AiConfig => ({
   lastGoodModel: {},
 });
 
+/** Claude Opus 5.5 in any spelling (dots or dashes, a maker prefix, a date, a `:variant`): this app no longer uses it. */
+export const isRetiredModel = (model: string) => /(?:^|[/.])claude-opus-5[.-]5(?![\da-z])/i.test(model.trim());
+
 /**
- * Model ids this app no longer uses, per service, with their replacement. Settings saved or synced with one move on
- * when they are read. Which of them were typed by hand is not recorded, so all of them move; other names stay as is.
+ * The model to use for a saved or synced one: a retired Opus 5.5 becomes 5.6 when the settings are read. Which of them
+ * were typed by hand is not recorded, so all of them move; other names stay as is, and so do names on the learner's own
+ * OpenAI-compatible relay (only the relay knows what it offers). OpenRouter's routing suffixes work on every model and
+ * are kept; its catalog variants (`:batch`, `:thinking`…) and dates belong to one model and do not exist for 5.6.
  */
-const RETIRED_MODELS: Partial<Record<TextProvider, { from: string; to: string }>> = {
-  anthropic: { from: "claude-opus-5-5", to: "claude-opus-5-6" },
-  openrouter: { from: "anthropic/claude-opus-5.5", to: "anthropic/claude-opus-5.6" },
-};
-const currentModel = (provider: TextProvider, model: string) => {
-  const r = RETIRED_MODELS[provider];
-  return r && r.from === model ? r.to : model;
-};
+function currentModel(provider: TextProvider, model: string): string {
+  if (!isRetiredModel(model)) return model;
+  if (provider === "anthropic") return "claude-opus-5-6";
+  if (provider !== "openrouter") return model;
+  const routing = /^[^:]*(:(?:nitro|floor|exacto|online))$/i.exec(model)?.[1] ?? "";
+  return `anthropic/claude-opus-5.6${routing.toLowerCase()}`;
+}
 
 const KEY = "word-atlas:ai:v1";
 const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");

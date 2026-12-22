@@ -6,7 +6,7 @@
  *  - Google Gemini: its native REST protocol (gemini.ts, loaded on demand)
  *  - Azure AI Speech: text to speech (SSML) and the voice list
  */
-import { DEFAULT_MODELS, assertEndpointTrustedForLocalKey, getAiConfig, setAiConfig, type AiConfig, type TextProvider } from "./config";
+import { DEFAULT_MODELS, assertEndpointTrustedForLocalKey, getAiConfig, isRetiredModel, setAiConfig, type AiConfig, type TextProvider } from "./config";
 import { AI_ERROR_CODES } from "./errors";
 import {
   AiError,
@@ -81,6 +81,8 @@ type ChatProvider = "openai" | "deepseek" | "openrouter";
 export type OpenAiCompatMode = "strict" | "json_object" | "text";
 /** Where each OpenAI-format service keeps its endpoints. */
 const CHAT_BASE: Record<ChatProvider, string> = { openai: "/v1", deepseek: "", openrouter: "/api/v1" };
+/** Longest a chat request may take in all, streamed or not. */
+const MAX_REQUEST_MS = 600_000;
 const compatModeCache = new Map<string, OpenAiCompatMode>();
 const noStreamOpenAiBases = new Set<string>();
 
@@ -367,8 +369,9 @@ export async function openaiJsonWith(
   };
 
   const fetcher = opts.fetcher ?? aiFetch;
-  const firstByteMs = req.timeoutMs ?? 120_000;
   const idleMs = req.idleTimeoutMs ?? 60_000;
+  // without streaming nothing arrives until the whole answer is done, and Opus 5.6 at `high` can think for minutes
+  const slowWithoutStream = provider === "openrouter" && claudeEffort(model) === "high";
   const baseStreamKey = `${provider}|${opts.openaiBaseUrl ?? ""}`;
   const canNegotiateStream = customBase || provider === "openrouter";
   let wantStream = Boolean(req.onDelta) && !(customBase && noStreamOpenAiBases.has(baseStreamKey));
@@ -379,7 +382,8 @@ export async function openaiJsonWith(
     const mode = chain[i];
     const baseBody = buildOpenAiChatBody(provider, model, req, { customBase, mode });
     const body = wantStream ? { ...baseBody, stream: true } : baseBody;
-    const dl = createRequestDeadline(req.signal, firstByteMs, NAMES[provider], { maxDurationMs: 600_000 });
+    const firstByteMs = req.timeoutMs ?? (slowWithoutStream && !wantStream ? MAX_REQUEST_MS : 120_000);
+    const dl = createRequestDeadline(req.signal, firstByteMs, NAMES[provider], { maxDurationMs: MAX_REQUEST_MS });
     try {
       const r = await dl.wrapRead(
         fetcher(url, {
@@ -668,7 +672,7 @@ export async function anthropicJsonWith(
   let parsed!: Awaited<ReturnType<typeof consumeAnthropicStream>>;
   for (let i = 0; i < attempts.length; i++) {
     const { betas, ...wireBody } = attempts[i];
-    const dl = createRequestDeadline(req.signal, firstByteMs, "Anthropic", { maxDurationMs: 600_000 });
+    const dl = createRequestDeadline(req.signal, firstByteMs, "Anthropic", { maxDurationMs: MAX_REQUEST_MS });
     try {
       const r = await dl.wrapRead(
         fetcher(url, {
@@ -847,8 +851,10 @@ export async function testTextProvider(
   const pickCatalogModel = (list: string[], preferred: string) => {
     if (!list.length || list.includes(preferred)) return preferred;
     if (rankGeminiTextModels) return rankGeminiTextModels(list)[0] ?? preferred;
-    const usable = list.find((m) => !/image|^imagen-|dall-e|tts|whisper|transcribe|embed|moderation|realtime|audio/i.test(m));
+    const text = list.filter((m) => !/image|^imagen-|dall-e|tts|whisper|transcribe|embed|moderation|realtime|audio/i.test(m));
+    const usable = text.find((m) => !isRetiredModel(m));
     if (usable) return usable;
+    if (text.length) throw new AiError(`${NAMES[provider]} 的模型列表里没有 ${preferred}，只有已停用、不会自动选用的 Claude Opus 5.5，请检查 Key 所属账户的权限，或在下方手动填写其他模型名`);
     throw new AiError(`${NAMES[provider]} 的模型列表里没有可用于文本生成的模型（只有图片 / 语音 / 向量模型），请检查 Key 所属账户或在下方手动填写模型名`);
   };
   const rawTarget = activeModel.trim() || DEFAULT_MODELS[provider];
