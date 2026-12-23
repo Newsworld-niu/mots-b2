@@ -440,7 +440,7 @@
       "cross": {
         "topic": "dautant-plus-cause",
         "owner": { "point": "comparaison-nuances", "rule": "cn-dautant-plus" },
-        "peers": [{ "point": "cause-consequence", "rule": "cc-cause-formal" }]
+        "peers": [{ "point": "cause-consequence", "rule": "cc-dautant-cause" }]
       }
     },
     {
@@ -462,7 +462,7 @@
       "from": ["F-N08", "A-N11", "O-N18"],
       "cross": {
         "topic": "dautant-que-cause",
-        "owner": { "point": "cause-consequence", "rule": "cc-cause-formal" },
+        "owner": { "point": "cause-consequence", "rule": "cc-dautant-cause" },
         "peers": [{ "point": "comparaison-nuances", "rule": "cn-dautant-plus" }]
       }
     },

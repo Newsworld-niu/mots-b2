@@ -173,23 +173,28 @@
     "starts": "tout",
     "source": "data/grammar/coverage/comparaison-nuances.json#cn-tout-aussi-autant-split"
   },
+  "cause-consequence:11l942h": {
+    "cue": "以 Il y a 开头",
+    "starts": "Il y a",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-degree-pos-and-compound"
+  },
+  "cause-consequence:aogcgh": {
+    "cue": "正式书面语采用主谓倒装",
+    "structure": "inversion",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-therefore-inv-and-other-uses"
+  },
+  "cause-consequence:n0gg2o": {
+    "cue": "c'est …，不加 que",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-conseq-register-formal-letter-must"
+  },
   "cause-consequence:jt35o3": {
     "cue": "保留句首 aussi 的书面倒装形式",
     "structure": "inversion",
     "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-inv-euphonic-t-must"
   },
-  "cause-consequence:1na32ia": {
-    "cue": "保留原句以 c'est 开头的结果表达",
-    "starts": "c'est",
-    "source": "data/grammar/coverage/cause-consequence.json#cc-cest-pourquoi-no-que-err"
-  },
-  "cause-consequence:1p5ue9x": {
-    "cue": "保留以 c'est 开头的结果表达",
-    "starts": "c'est",
-    "source": "data/grammar/coverage/cause-consequence.json#cc-conseq-register-formal-letter-must"
-  },
   "cause-consequence:doa39e": {
-    "cue": "以 en 开头的常见两词",
+    "cue": "以 en 开头",
     "starts": "en",
     "source": "data/grammar/coverage/cause-consequence.json#cc-en-effet-vs-en-fait-err"
   },

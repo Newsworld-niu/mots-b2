@@ -8598,11 +8598,13 @@
 {"id":"comparaison-nuances:4tv1e8","key":["","Autant","le premier acte captive le public autant le dénouement laisse une impression mitigée"]}
 {"id":"comparaison-nuances:4onwob","key":["Autant ce logiciel paraît complexe au début","autant","il se révèle pratique au quotidien"]}
 {"id":"comparaison-nuances:8xs3l7","key":["","Autant","l'architecture extérieure séduit les visiteurs autant l'aménagement intérieur déçoit"]}
+{"id":"cause-consequence:ql4er7","key":["Il a raté son train de huit heures","donc il","est arrivé en retard au bureau"]}
+{"id":"cause-consequence:1dl23ol","key":["Ce train dessert bien la gare de Dijon","En effet","il y marque un arrêt de cinq minutes"]}
 {"id":"cause-consequence:x2yd2e","key":["Il est parti tôt","à cause qu'il","était fatigué"]}
 {"id":"cause-consequence:1eyqtsd","key":["","Parce qu'","elle maîtrise déjà ce logiciel la cheffe de projet lui confie la formation"]}
-{"id":"cause-consequence:1a7j1c8","key":["Nous pouvons reporter la livraison à jeudi","puisque","le client n'ouvre son magasin que vendredi"]}
-{"id":"cause-consequence:162c89m","key":["Il a fermé le volet","comme","le vent se levait sur la terrasse ici comme exprime le temps simultané"]}
-{"id":"cause-consequence:bmnpme","key":["Elle réagit","comme","sa sœur face aux imprévus ici comme introduit une comparaison"]}
+{"id":"cause-consequence:fyjbj9","key":["Nous l'avons déjà noté ensemble nous pouvons reporter la livraison à jeudi","puisque","le client n'ouvre son magasin que vendredi"]}
+{"id":"cause-consequence:1sws1ax","key":["Le téléphone a sonné","comme","j'ouvrais la porte d'entrée"]}
+{"id":"cause-consequence:n24gxe","key":["Elle réagit exactement","comme","sa sœur face aux imprévus"]}
 {"id":"cause-consequence:1o4vyh7","key":["Le comité a suspendu les travaux","Car","les capteurs ont révélé une fissure sous la voûte"]}
 {"id":"cause-consequence:1g84afl","key":["Elle n'a pas changé de poste","parce que","l'équipe lui déplaisait mais parce qu'elle souhaitait se rapprocher de sa famille"]}
 {"id":"cause-consequence:1bd2oei","key":["J'allume le chauffage","parce que","la pièce est glaciale ce matin"]}
@@ -8611,7 +8613,7 @@
 {"id":"cause-consequence:q2dsxt","key":["Faute","du","temps le technicien n'a pas pu inspecter le dernier étage"]}
 {"id":"cause-consequence:1eu8g0y","key":["Claire a manqué son rendez-vous","parce que","la panne de métro"]}
 {"id":"cause-consequence:np9d2p","key":["Le dossier est complet il a","donc","été approuvé dès la première séance"]}
-{"id":"cause-consequence:1na32ia","key":["Les billets partent très vite","c'est pourquoi que","je réserve dès ce soir"]}
+{"id":"cause-consequence:107vubo","key":["Les billets partent très vite c'est pourquoi","que je","vais réserver dès ce soir"]}
 {"id":"cause-consequence:6z5zqf","key":["Le réseau électrique a sauté pendant l'orage","voilà pourquoi","les feux sont éteints"]}
 {"id":"cause-consequence:nro3f3","key":["Le loyer a augmenté de vingt pour cent","c'est pour cela que","la librairie déménage"]}
 {"id":"cause-consequence:spnybb","key":["Les horaires de bus ont été réduits","c'est pour cette raison que","nous venons à vélo"]}
@@ -8620,7 +8622,7 @@
 {"id":"cause-consequence:1505j8a","key":["Elle a","tant","marché dans la vieille ville qu'elle n'en peut plus"]}
 {"id":"cause-consequence:lx2saz","key":["Ce dossier demande","tellement de","vérifications que l'équipe travaille jusqu'à vingt heures"]}
 {"id":"cause-consequence:1kv43oh","key":["Elle a fait","de tels","progrès en six mois qu'elle anime déjà des réunions en français"]}
-{"id":"cause-consequence:1swgp3","key":["La tempête a causé","des telles","pertes que le port reste fermé toute la semaine"]}
+{"id":"cause-consequence:1yw3ate","key":["La tempête a causé","des","telles pertes que le port reste fermé toute la semaine"]}
 {"id":"cause-consequence:15jg1af","key":["Ces conditions","étant données","le conseil municipal reporte le vote à mardi"]}
 {"id":"cause-consequence:m18xyw","key":["Le chantier ralentit","du fait que","les fournisseurs livrent le bois en retard"]}
 {"id":"cause-consequence:3lqpdo","key":["Elle connaît","d'autant mieux","ce quartier qu'elle y a grandi"]}
@@ -8648,19 +8650,19 @@
 {"id":"cause-consequence:1ors2gd","key":["Il n'est pas si naïf qu'il ne","voie","le piège derrière cette offre"]}
 {"id":"cause-consequence:1tfbse9","key":["Il n'y avait plus de pain à la boulangerie","alors","j'ai acheté des biscottes"]}
 {"id":"cause-consequence:ptu603","key":["Les subventions régionales ont été supprimées","en conséquence","le festival réduit sa programmation"]}
-{"id":"cause-consequence:xxfhpe","key":["Monsieur le Directeur nos coûts augmentent","c'est la raison pour lequel","nous ajustons nos tarifs"]}
-{"id":"cause-consequence:1p5ue9x","key":["Monsieur le Directeur nos coûts de transport ont augmenté","c'est pour ça que","nous révisons nos tarifs"]}
+{"id":"cause-consequence:jkr5fd","key":["Monsieur le Directeur nos coûts augmentent c'est la raison pour","lequel","nous ajustons nos tarifs"]}
+{"id":"cause-consequence:1b84dc1","key":["Monsieur le Directeur nos coûts de transport ont augmenté c'est pour","ça","que nous révisons nos tarifs"]}
 {"id":"cause-consequence:o1xy14","key":["La ligne ferroviaire a été modernisée","de ce fait","le temps de trajet diminue de quinze minutes"]}
 {"id":"cause-consequence:1bv6ep9","key":["L'accord a été ratifié par les deux parties","dès lors","les travaux peuvent démarrer lundi"]}
-{"id":"cause-consequence:10krvj3","key":["Le budget a été réduit","par conséquent","la mairie reporte l'inauguration à l'automne"]}
+{"id":"cause-consequence:1izo9ul","key":["Le budget a été réduit","donc par conséquent","la mairie reporte l'inauguration à l'automne"]}
 {"id":"cause-consequence:1xsv3nw","key":["Cette mesure a simplifié les démarches","de fait","le nombre de dossiers incomplets a chuté"]}
 {"id":"cause-consequence:cifzm0","key":["Nous avons terminé l'ordre du jour","au fait","as-tu pensé à réserver le projecteur pour demain"]}
 {"id":"cause-consequence:1bgm3ni","key":["Le vol est retardé","en effet","un brouillard épais bloque la piste depuis l'aube"]}
 {"id":"cause-consequence:kgii38","key":["Comme le vent fraîchit","et comme","la nuit tombe vite nous rentrons au refuge"]}
-{"id":"cause-consequence:cbk0uq","key":["Voici le village","d'où","vient ma grand-mère ici d'où introduit l'origine géographique"]}
+{"id":"cause-consequence:13tgngz","key":["Voici le village","d'où","vient ma grand-mère"]}
 {"id":"cause-consequence:jt35o3","key":["Le témoin a changé deux fois de version aussi","a-il été","convoqué une seconde fois"]}
-{"id":"cause-consequence:66mo9n","key":["Elle maîtrise l'anglais et elle parle","aussi","italien placé après le verbe aussi marque l'addition"]}
-{"id":"cause-consequence:b78ta1","key":["Ce nouveau modèle est","aussi","silencieux que le précédent devant un adjectif suivi de que aussi exprime la comparaison"]}
+{"id":"cause-consequence:34i9d2","key":["Elle joue du violoncelle et elle pratique","aussi","l'aviron le week-end"]}
+{"id":"cause-consequence:1bphgma","key":["Ce nouveau modèle est","aussi","silencieux que le précédent"]}
 {"id":"cause-consequence:1fv188a","key":["Je décline cette offre","non que","le poste me déplaise mais parce que je pars à l'étranger"]}
 {"id":"cause-consequence:48ilfm","key":["Il a quitté la capitale","non pas qu'","il craigne le bruit mais pour se rapprocher de la mer"]}
 {"id":"cause-consequence:gyy6g1","key":["Elle hésite à signer non qu'elle","veuille","quitter l'équipe mais parce que le calendrier est trop serré"]}
@@ -8674,7 +8676,24 @@
 {"id":"cause-consequence:1hrjhlp","key":["Le délai était trop court","aussi le comité a reporté","sa décision à la séance suivante"]}
 {"id":"cause-consequence:1avi667","key":["","Par suite d'","un incident sur la caténaire la circulation ferroviaire reste interrompue"]}
 {"id":"cause-consequence:19emcig","key":["Il a argumenté avec calme","tant et si bien que","l'assemblée a adopté sa proposition"]}
+{"id":"cause-consequence:k88o6e","key":["Le quartier s'est transformé","grâce aux","initiatives des habitants"]}
+{"id":"cause-consequence:1apgg4l","key":["","Compte tenu de","la météo incertaine la sortie en montagne est reportée"]}
+{"id":"cause-consequence:14g4dr7","key":["Ce projet mérite","d'autant plus de","soutien qu'il associe les écoles du quartier"]}
+{"id":"cause-consequence:17soir9","key":["","Faute d'un","accord écrit entre les deux parties le chantier reste suspendu"]}
+{"id":"cause-consequence:1iaj3cg","key":["","À force d'un","travail patient et méthodique elle a réussi à restaurer cette fresque"]}
+{"id":"cause-consequence:jzcp98","key":["Si cette ligne fermait en hiver les voyageurs feraient un détour si bien que le trajet","prendrait","une heure de plus"]}
+{"id":"cause-consequence:1xjbcrz","key":["Le conférencier a rencontré","un tel","succès que la salle s'est révélée trop petite"]}
+{"id":"cause-consequence:16m9kth","key":["Après cette longue étape en plein soleil le cycliste avait","tellement","soif qu'il a vidé sa gourde d'un trait"]}
+{"id":"cause-consequence:15ag7dt","key":["Est-il si pressé qu'il ne","puisse","attendre cinq minutes devant la porte"]}
+{"id":"cause-consequence:1s20ms8","key":["Elle n'a pas tellement de retard qu'elle ne","puisse","rejoindre le groupe au musée"]}
+{"id":"cause-consequence:179vbjd","key":["J'ai oublié mon parapluie chez moi","c'est pour ça que","je suis trempé"]}
+{"id":"cause-consequence:1696xwf","key":["On imaginait ce quartier très calme","en réalité","les livraisons commencent dès cinq heures du matin"]}
+{"id":"cause-consequence:bplm5v","key":["Cette exposition retrace l'histoire du port","en fait","elle rassemble surtout des cartes et des journaux de bord"]}
+{"id":"but:4ytzjm","key":["Elle a fermé la fenêtre de peur que le chat","ne s'enfuie",""]}
+{"id":"but:vhmy3y","key":["Il court dix kilomètres chaque dimanche","afin de","le plaisir de courir sans chercher la performance"]}
 {"id":"but:nga901","key":["Le panneau est tombé dans le couloir de sorte que tout le monde l'","a entendu",""]}
+{"id":"but:1tyw3ki","key":["Je vous explique la règle afin que vous","compreniez","chaque étape"]}
+{"id":"but:9zti40","key":["Elle économise chaque mois dans le but","de","s'acheter une voiture"]}
 {"id":"but:pbq8zi","key":["Nous notons chaque étape afin de","ne jamais nous tromper","lors du montage"]}
 {"id":"but:5723x1","key":["Nous relisons la notice afin de","ne nous pas tromper","lors du montage"]}
 {"id":"but:1ds0k9p","key":["J'ai laissé les clés sur la table","pour que","mon voisin puisse arroser les plantes"]}
@@ -8682,24 +8701,24 @@
 {"id":"but:jqasp2","key":["Elle a envoyé le programme une semaine à l'avance afin que chacun","puisse","préparer ses questions"]}
 {"id":"but:3h3iv7","key":["Les candidats suivent un stage intensif","en vue de","l'examen d'entrée en septembre"]}
 {"id":"but:gupbrt","key":["La mairie publie ce livret","dans un but de","prévention auprès des jeunes conducteurs"]}
-{"id":"but:h22hsd","key":["J'ai préparé ce gâteau au chocolat","pour","mes collègues ici pour indique le destinataire"]}
-{"id":"but:mae5x0","key":["Elle part à Bordeaux","pour","trois jours ici pour marque la durée prévue du séjour"]}
-{"id":"but:1k6wy6l","key":["Cet athlète a été suspendu","pour avoir enfreint","le règlement ici pour exprime la cause passée"]}
-{"id":"but:1chr26t","key":["Pour réussir cet examen oral","il faut pratiquer","à voix haute chaque matin"]}
-{"id":"but:1y5kzfh","key":["Pour limiter le bruit dans le quartier","le conseil municipal a réduit","la vitesse à trente kilomètres-heure"]}
+{"id":"but:tak8xg","key":["J'ai préparé ce gâteau au chocolat","pour","mes collègues du bureau"]}
+{"id":"but:6dsty4","key":["Elle part en déplacement à Bordeaux","pour","trois jours"]}
+{"id":"but:1b4k8k7","key":["Cet athlète a été suspendu trois mois","pour avoir enfreint","le règlement lors de la finale"]}
+{"id":"but:y34rh2","key":["Pour réussir cet examen oral","il faut s'entraîner à voix haute chaque matin",""]}
+{"id":"but:1it2nnu","key":["Pour limiter le bruit dans le quartier","la mairie a réduit la vitesse à trente kilomètres-heure",""]}
 {"id":"but:roqlw7","key":["","Pour éviter","les embouteillages du matin il faut partir avant sept heures"]}
 {"id":"but:1h9i59p","key":["Cette passerelle a été construite","pour sécuriser","la traversée des écoliers"]}
-{"id":"but:frkpwg","key":["Je t'ai transmis ces fiches","pour t'aider","à préparer ton entretien de demain"]}
+{"id":"but:15i481b","key":["La mairie a engagé une architecte","pour rénover","la médiathèque avant l'automne"]}
 {"id":"but:1kudmfm","key":["Je révise chaque soir","pour que moi aussi je réussisse","à ce concours"]}
 {"id":"but:90gh9h","key":["Ferme bien la fenêtre de peur que l'humidité","ne vienne","abîmer les livres"]}
-{"id":"but:7kkjw6","key":["Elle a appelé le transporteur dès lundi de peur que le colis","ne soit pas","livré avant vendredi"]}
+{"id":"but:1f8l8jd","key":["Elle a besoin de ce matériel samedi matin elle a appelé le transporteur dès lundi de peur que le colis","ne soit pas","livré avant vendredi"]}
 {"id":"but:135uwl8","key":["Les organisateurs ont déplacé le spectacle dans la salle","de peur d'","un orage en soirée"]}
 {"id":"but:7j50ox","key":["Elle vérifie deux fois le virement","de crainte d'","une erreur de compte"]}
 {"id":"but:nes1dl","key":["Expliquez le règlement pas à pas de façon que chaque bénévole","sache","comment intervenir"]}
 {"id":"but:16yktxh","key":["Nous aménageons les horaires","de manière à ce que","chaque étudiant puisse assister à l'atelier"]}
 {"id":"but:z2vp8o","key":["Le responsable clarifie les consignes","de façon à ce que","le dossier soit complet dès lundi"]}
 {"id":"but:128dz2w","key":["Notez bien les étapes de façon que votre collègue","puisse","reprendre le dossier sans hésiter"]}
-{"id":"but:1frvpth","key":["Le gel a frappé les vergers pendant dix nuits de façon que la récolte","a été","réduite de moitié"]}
+{"id":"but:86l094","key":["Dans une chronique du siècle dernier le gel a frappé les vergers pendant dix nuits de façon que la récolte","a été","réduite de moitié"]}
 {"id":"but:16qlvqc","key":["Il faut installer des rampes de manière que les personnes âgées","puissent","monter sans difficulté"]}
 {"id":"but:cko2o2","key":["Le vent a dissipé le brouillard à l'aube de manière que le premier vol","a pu","décoller à l'heure"]}
 {"id":"but:12gaol7","key":["La mairie rénove la place","de sorte que","les habitants puissent s'y retrouver dès cet été"]}
@@ -8729,3 +8748,8 @@
 {"id":"but:1re720b","key":["Dans un acte juridique le conseil signe une convention","à l'effet de","réviser les statuts"]}
 {"id":"but:lfj9no","key":["Dans un courrier administratif le rapport est transmis au comité","aux fins d'","évaluation"]}
 {"id":"but:11d5x3h","key":["Dans un roman du XIXe siècle Il parla à voix basse afin qu'on ne l'","entendît","pas"]}
+{"id":"but:1n8xpua","key":["Le laboratoire","cherche","une solution durable pour réduire la consommation d'énergie"]}
+{"id":"but:iaci2w","key":["Ce chantier est trop vaste","pour qu'","une seule équipe puisse le mener avant l'hiver"]}
+{"id":"but:15z5616","key":["Elle a pratiqué assez longtemps","pour","maîtriser les gestes techniques sans hésitation"]}
+{"id":"but:arf84a","key":["Dans ce communiqué officiel le comité convoque les partenaires","afin de","valider le calendrier annuel"]}
+{"id":"but:6qakqh","key":["Ce projet","pour","être modeste n'en reste pas moins utile aux habitants du quartier"]}

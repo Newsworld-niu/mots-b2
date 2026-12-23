@@ -14,39 +14,39 @@
         "g": "cc-cause-clause"
       },
       {
-        "s": "Nous pouvons reporter la livraison à jeudi, [puisque] le client n'ouvre son magasin que vendredi.",
+        "s": "Nous l'avons déjà noté ensemble : nous pouvons reporter la livraison à jeudi, [puisque] le client n'ouvre son magasin que vendredi.",
         "x": [
           ["comme", "空位位于主句之后，comme 表原因常规置于句首，不放后半句引出原因从句"],
-          ["donc", "后半句 le client n'ouvre son magasin que vendredi 是已知前提原因，不是结果，不能用 donc"],
+          ["donc", "后半句 le client n'ouvre son magasin que vendredi 是双方已记下的已知前提原因，不是结果，不能用 donc"],
           ["en raison de", "空位后是带主语 le client 和动词 ouvre 的完整句子，en raison de 仅接名词短语"]
         ],
         "h": "",
-        "z": "我们可以把交货推迟到周四，既然客户周五才开店。",
-        "y": "puisque 既可置于句首，也可置于主句后，引出对方已知或显而易见的理由",
+        "z": "我们之前已经一起记下了：我们可以把交货推迟到周四，既然客户周五才开店。",
+        "y": "前文 Nous l'avons déjà noté ensemble 明示双方已知前提，puisque 既可放句首也可放主句后引出已知理由",
         "g": "cc-cause-clause"
       },
       {
-        "s": "Il a fermé le volet [comme] le vent se levait sur la terrasse : ici, « comme » exprime le temps simultané.",
+        "s": "Le téléphone a sonné [comme] j'ouvrais la porte d'entrée.",
         "x": [
-          ["car", "提示与后文 exprime le temps simultané 说明这里表达时间同时，car 仅用于解释原因，不表时间"],
-          ["puisque", "后文 exprime le temps simultané 说明此处表示「正当……时」，puisque 只表已知原因，不表时间"],
-          ["donc", "后文 exprime le temps simultané 标明时间从句，donc 引出结果，不能引导时间从句"]
+          ["car", "j'ouvrais la porte d'entrée 并不是 Le téléphone a sonné 的原因，两件事只是同时发生，car 仅引出原因"],
+          ["puisque", "j'ouvrais la porte d'entrée 与 Le téléphone a sonné 不存在已知因果前提，puisque 仅引出已知原因，不表时间同时"],
+          ["donc", "j'ouvrais 为未完成过去时背景动作而非电话响造成的结果，donc 表结果与语境不符"]
         ],
-        "h": "",
-        "z": "正当露台上起风时，他关上了百叶窗：此处 comme 表示时间同时。",
-        "y": "comme 放句中常表时间（「正当……时」）或比较（「像……一样」），表原因时通常置于句首",
+        "h": "表时间同时（「正当……时」）",
+        "z": "正当我在开大门时，电话响了。",
+        "y": "comme 放句中配未完成过去时常表时间同时（「正当……时」），区别于放句首表原因的用法",
         "g": "cc-cause-clause"
       },
       {
-        "s": "Elle réagit [comme] sa sœur face aux imprévus : ici, « comme » introduit une comparaison.",
+        "s": "Elle réagit exactement [comme] sa sœur face aux imprévus.",
         "x": [
-          ["car", "后文 introduit une comparaison 且空位后仅有名词短语 sa sœur，car 仅引出原因句子"],
-          ["puisque", "空位后仅有名词短语 sa sœur、无动词，且句意表比较，不能用原因连词 puisque"],
+          ["car", "空位后仅有名词短语 sa sœur、无变位动词，car 须引导完整原因句子"],
+          ["puisque", "空位后仅有名词短语 sa sœur、无动词，且前文 exactement 引出比较，不能用原因连词 puisque"],
           ["donc", "donc 表结果且不能连接动词 réagit 与比较对象 sa sœur"]
         ],
         "h": "",
-        "z": "面对突发情况时，她的反应和姐姐一样：此处 comme 引出比较。",
-        "y": "comme 置于句中接名词或从句常表比较（「像……一样」），区别于放句首表原因的用法",
+        "z": "面对突发情况时，她的反应和姐姐完全一样。",
+        "y": "comme 置于句中接名词短语常表比较（「像……一样」），区别于放句首表原因的用法",
         "g": "cc-cause-clause"
       },
       {
@@ -90,7 +90,7 @@
         "x": [
           ["faute de", "空位后 ton retard 带主有形容词且句首 Bravo 带反讽语气，faute de 意为「缺少」，代入与「迟到四十分钟」矛盾"],
           ["parce que", "空位后 ton retard de quarante minutes 是名词短语、无变位动词，不能用连词 parce que"],
-          ["à force de", "à force de 表长期反复做某事，且后接不定式或无冠词名词，不能直接接带限定词的 ton retard"]
+          ["à force de", "à force de 表长期反复累积的原因，而 ton retard de quarante minutes 是单次迟到，语义不符"]
         ],
         "h": "注意句首 Bravo 的反讽语气",
         "z": "好样的，多亏你迟到了四十分钟，我们错过了换乘列车！",
@@ -118,10 +118,10 @@
       {
         "k": "f",
         "s": "Claire a manqué son rendez-vous {parce que} la panne de métro.",
-        "r": ["à cause de", "en raison de", "du fait de", "étant donné", "vu", "à la suite de", "suite à"],
-        "h": "通用至书面客观陈述（非反讽、不用公文套语），判断划线部分是否有误",
+        "r": ["à cause de", "en raison de", "du fait de", "compte tenu de", "étant donné", "étant donnée", "à la suite de", "suite à", "par suite de", "vu"],
+        "h": "客观陈述原因（非反讽，不用法律套语），判断划线部分是否有误",
         "z": "克莱尔因地铁故障错过了预约。",
-        "y": "la panne de métro 是名词短语、无变位动词，不能用接从句的 parce que，须换用原因介词短语（à cause de / en raison de / du fait de / étant donné / vu / à la suite de / suite à）",
+        "y": "la panne de métro 是名词短语、无变位动词，不能用接从句的 parce que，须换用原因介词短语（à cause de / en raison de / du fait de / compte tenu de / étant donné(e) / à la suite de / suite à / par suite de / vu）",
         "g": "cc-cause-prep"
       },
       {
@@ -138,11 +138,11 @@
       },
       {
         "k": "f",
-        "s": "Les billets partent très vite ; {c'est pourquoi que} je réserve dès ce soir.",
-        "r": ["c'est pourquoi", "c'est pour cela que", "c'est pour ça que", "c'est la raison pour laquelle", "c'est pour cette raison que"],
-        "h": "保留原句以 c'est 开头的结果表达进行修正（有错则改）",
-        "z": "票卖得很快；所以我今晚就预订。",
-        "y": "c'est pourquoi 后直接接主语不加 que；带 que 的对应写法为 c'est pour cela que / c'est pour ça que / c'est pour cette raison que，或 c'est la raison pour laquelle",
+        "s": "Les billets partent très vite ; c'est pourquoi {que je} vais réserver dès ce soir.",
+        "r": ["je"],
+        "h": "",
+        "z": "票卖得很快；所以我今晚就要预订。",
+        "y": "c'est pourquoi 后面直接接主语 je，不能多加 que（带 que 的对应写法如 c'est pour cela que / c'est pour cette raison que 见进阶规则）→ 改为 je",
         "g": "cc-conseq-basic"
       },
       {
@@ -167,7 +167,7 @@
         "h": "",
         "z": "房租涨了百分之二十；正因如此，这家书店要搬迁。",
         "y": "c'est pour cela que（与 c'est pour cette raison que）后接完整从句须保留 que",
-        "g": "cc-conseq-basic"
+        "g": "cc-cest-pourquoi-family"
       },
       {
         "s": "Les horaires de bus ont été réduits ; [c'est pour cette raison que] nous venons à vélo.",
@@ -179,18 +179,18 @@
         "h": "",
         "z": "公交班次减少了；正因如此我们骑车来。",
         "y": "c'est pour cette raison que 后接完整从句须带 que，表结果",
-        "g": "cc-conseq-basic"
+        "g": "cc-cest-pourquoi-family"
       },
       {
         "s": "L'orage a coupé les lignes téléphoniques, si bien que le refuge [est] injoignable depuis midi.",
         "x": [
-          ["soit", "si bien que 只引出客观发生的实际结果，不接虚拟式 soit，且 depuis midi 陈述当前既成状态"],
+          ["soit", "这里陈述暴风雨已造成的客观结果（depuis midi），si bien que 不接虚拟式表目的"],
           ["ait été", "si bien que 不表主观目的，不能用虚拟式过去时 ait été"],
           ["être", "si bien que 后有主语 le refuge，须接直陈式变位动词，不能用不定式 être"]
         ],
         "h": "être",
         "z": "暴风雨切断了电话线，以致避难所从中午起就联系不上。",
-        "y": "si bien que 仅引出客观结果、接直陈式（depuis midi 标示持续至今的状态 → est）",
+        "y": "si bien que 陈述既成客观结果时接直陈式（depuis midi 标示持续至今的状态 → est；假设语境可接条件式，不接虚拟式）",
         "g": "cc-conseq-basic"
       },
       {
@@ -239,16 +239,16 @@
         "h": "",
         "z": "她在六个月里进步如此之大，现在已经能用法语主持会议了。",
         "y": "复数名词前用 de tels / de telles + 名词 + que（progrès 阳性复数 → de tels，不写 des tels）",
-        "g": "cc-degree-result"
+        "g": "cc-degree-tel"
       },
       {
         "k": "f",
-        "s": "La tempête a causé {des telles} pertes que le port reste fermé toute la semaine.",
-        "r": ["de telles", "tant de", "tellement de"],
-        "h": "用程度结果结构修正（有错则改）",
+        "s": "La tempête a causé {des} telles pertes que le port reste fermé toute la semaine.",
+        "r": ["de"],
+        "h": "",
         "z": "暴风雨造成了如此惨重的损失，港口整周都保持关闭。",
-        "y": "复数名词 pertes（阴性复数）前不写 *des telles，须改为 de telles（或改用 tant de / tellement de）",
-        "g": "cc-degree-result"
+        "y": "复数形容词 telles 前的不定冠词须用 de（de telles pertes），不写 *des telles → 改为 de",
+        "g": "cc-degree-tel"
       },
       {
         "k": "f",
@@ -264,7 +264,7 @@
         "x": [
           ["du fait de", "空位后是带主语 les fournisseurs 和动词 livrent 的完整从句，du fait de 只能接名词短语"],
           ["d'où", "d'où 引出结果且仅接名词短语，而供应商延迟交货是工地放缓的原因且为完整从句"],
-          ["grâce au fait que", "前句 Le chantier ralentit 是工程延误的不利情况，不适用常规表有利结果的 grâce au fait que"]
+          ["faute de", "空位后是带主语 les fournisseurs 和动词 livrent 的完整从句，faute de 仅接名词或不定式"]
         ],
         "h": "",
         "z": "由于供应商延迟交付木材，工地进度放缓。",
@@ -281,7 +281,7 @@
         "h": "",
         "z": "她对这个街区格外熟悉，尤其因为她就在这里长大。",
         "y": "d'autant mieux … que + 直陈式表示因后文原因而「更加（好地）……」",
-        "g": "cc-cause-formal"
+        "g": "cc-dautant-cause"
       },
       {
         "s": "Ce délai paraît [d'autant moins] réaliste que l'équipe compte deux absents cette semaine.",
@@ -293,7 +293,7 @@
         "h": "",
         "z": "这个期限显得更不现实，尤其因为团队本周有两人缺席。",
         "y": "d'autant moins + 形容词 + que + 直陈式表示因追加原因而程度更低",
-        "g": "cc-cause-formal"
+        "g": "cc-dautant-cause"
       },
       {
         "s": "Nous préférons partir avant huit heures, [d'autant que] la route est glissante ce matin.",
@@ -305,7 +305,7 @@
         "h": "",
         "z": "我们宁愿八点前出发，何况今天早上路面很滑。",
         "y": "不带 plus / moins 的 d'autant que 直接引出直陈式补充原因从句（「何况、尤其因为」）",
-        "g": "cc-cause-formal"
+        "g": "cc-dautant-cause"
       },
       {
         "s": "[Vu] l'heure tardive, le comité remet l'examen du dernier dossier à demain.",
@@ -323,7 +323,7 @@
         "s": "[Vu que] les places sont numérotées, nous n'avons pas besoin d'arriver une heure en avance.",
         "x": [
           ["Vu", "空位后 les places sont numérotées 是带变位动词的完整从句，不能只用接名词的 vu"],
-          ["Faute de", "faute de 接无冠词名词或不定式，不能接完整从句 les places sont numérotées"],
+          ["Faute de", "faute de 接名词或不定式，不能接完整从句 les places sont numérotées"],
           ["Car", "空位位于句首引导前置原因从句，car 不能放在句首引导前置从句"]
         ],
         "h": "",
@@ -444,12 +444,12 @@
         "x": [
           ["en raison de les", "de 与 les 不可分开写，且 travaux 在 pour cause de 后不带冠词"],
           ["parce que", "空位后仅接无冠词名词 travaux、无动词，不能用连词 parce que"],
-          ["grâce à", "公告客观说明闭馆施工且 travaux 无冠词，grâce à 须接带限定词名词且常规表有利结果"]
+          ["grâce à", "空位后 travaux 为无冠词名词，grâce à 不能直接接无冠词名词 travaux（且公告惯用 pour cause de）"]
         ],
         "h": "",
         "z": "参观须知：市政图书馆因施工闭馆至 5 月 10 日。",
         "y": "pour cause de + 无冠词名词常用于正式告示与公告（如 pour cause de travaux / maladie）",
-        "g": "cc-cause-other-preps"
+        "g": "cc-cause-formal"
       },
       {
         "k": "f",
@@ -458,13 +458,13 @@
         "h": "正式书面报道，判断划线部分是否有误",
         "z": "因一起技术故障，音乐会推迟了二十分钟开始。",
         "y": "正式书面语引出事件引发的后果或原因推荐使用 à la suite de + 名词，原句正确",
-        "g": "cc-cause-other-preps"
+        "g": "cc-cause-formal"
       },
       {
         "s": "Après cette randonnée de six heures, il avait [une telle] faim qu'il a commandé deux plats.",
         "x": [
           ["un tel", "faim 是阴性单数名词，须配合为阴性 une telle，不能用阳性 un tel"],
-          ["tellement de", "avoir faim 作固定短语直接用 si / tellement faim，或带冠词写 une telle faim，不说 tellement de faim"],
+          ["tellement de", "avoir faim 作固定状态短语直接用 si / tellement faim，或带冠词写 une telle faim，常规不加 de"],
           ["telle", "单数名词 faim 前带程度形容词 telle 时须配不定冠词 une（une telle faim），不能省去 une"]
         ],
         "h": "",
@@ -561,21 +561,21 @@
       },
       {
         "k": "f",
-        "s": "Monsieur le Directeur, nos coûts augmentent ; {c'est la raison pour lequel} nous ajustons nos tarifs.",
-        "r": ["c'est la raison pour laquelle"],
-        "h": "保留正式公函中的原句型，修正语法错误（有错则改）",
+        "s": "Monsieur le Directeur, nos coûts augmentent ; c'est la raison pour {lequel} nous ajustons nos tarifs.",
+        "r": ["laquelle"],
+        "h": "",
         "z": "总经理您好，我们的成本在上涨；这就是我们调整价格的原因。",
         "y": "la raison 是阴性单数名词，复合关系代词须配合为 laquelle → c'est la raison pour laquelle",
-        "g": "cc-conseq-register"
+        "g": "cc-cest-pourquoi-family"
       },
       {
         "k": "f",
-        "s": "Monsieur le Directeur, nos coûts de transport ont augmenté ; {c'est pour ça que} nous révisons nos tarifs.",
-        "r": ["c'est pourquoi", "c'est pour cela que", "c'est pour cette raison que", "c'est la raison pour laquelle"],
-        "h": "正式公函中，保留以 c'est 开头的结果表达修正口语用词（有错则改）",
+        "s": "Monsieur le Directeur, nos coûts de transport ont augmenté ; c'est pour {ça} que nous révisons nos tarifs.",
+        "r": ["cela"],
+        "h": "正式公函中，把口语中性指示代词换成对应的正式中性指示代词（有错则改）",
         "z": "总经理您好，我们的运输成本上涨了；因此我们正在调整价格。",
-        "y": "正式公函语体避开口语 ça，以 c'est 开头可改用 c'est pourquoi / c'est pour cela que / c'est pour cette raison que / c'est la raison pour laquelle",
-        "g": "cc-conseq-register"
+        "y": "正式公函语体避开口语指示代词 ça，换用对应的正式中性指示代词 cela → c'est pour cela que",
+        "g": "cc-cest-pourquoi-family"
       },
       {
         "s": "La ligne ferroviaire a été modernisée ; [de ce fait], le temps de trajet diminue de quinze minutes.",
@@ -603,11 +603,11 @@
       },
       {
         "k": "f",
-        "s": "Le budget a été réduit ; {par conséquent}, la mairie reporte l'inauguration à l'automne.",
-        "r": [],
-        "h": "检查是否叠用重复结果连接词，判断原句是否有误",
+        "s": "Le budget a été réduit ; {donc par conséquent}, la mairie reporte l'inauguration à l'automne.",
+        "r": ["par conséquent", "donc", "en conséquence", "de ce fait", "dès lors", "ainsi", "par suite"],
+        "h": "正式书面语中判断划线部分是否有误（仅用单个正式结果副词）",
         "z": "预算被削减了；因此，市政府将落成典礼推迟至秋季。",
-        "y": "单独使用一个正式结果连接词 par conséquent 清晰得体（避免叠写 donc par conséquent），原句正确",
+        "y": "donc 与 par conséquent 语义重叠、不宜叠写在一起；正式书面语只保留单一结果副词（如 par conséquent / donc / en conséquence / de ce fait / dès lors / ainsi / par suite）",
         "g": "cc-conseq-register"
       },
       {
@@ -638,9 +638,9 @@
         "k": "f",
         "s": "Le vol est retardé : {en effet}, un brouillard épais bloque la piste depuis l'aube.",
         "r": [],
-        "h": "检查是否出现因果连接词叠用，判断原句是否有误",
+        "h": "判断划线部分的因果表达是否有误",
         "z": "航班延误了：确实，自黎明起浓雾就封住了跑道。",
-        "y": "en effet 本身已含证实与解释因果的作用，单独使用清晰自然（避免与 car / parce que 叠用），原句正确",
+        "y": "en effet 本身已含证实与解释因果的作用，单独使用清晰自然，原句正确",
         "g": "cc-en-effet-vs-fait"
       },
       {
@@ -653,14 +653,14 @@
         "g": "cc-coord-et-que"
       },
       {
-        "s": "Voici le village [d'où] vient ma grand-mère : ici, « d'où » introduit l'origine géographique.",
+        "s": "Voici le village [d'où] vient ma grand-mère.",
         "x": [
           ["donc", "空位位于先行词 le village 之后引导关系从句，donc 是结果连接词，不能引导地点来源关系从句"],
           ["par conséquent", "par conséquent 连接独立分句表结果，不能修饰地点名词 le village 引导来源从句"],
           ["en raison de", "en raison de 是原因介词，后接名词短语，不能连接先行词 le village 与动词 vient"]
         ],
         "h": "",
-        "z": "这就是我祖母来自的村庄：此处 d'où 引出地理来源。",
+        "z": "这就是我祖母来自的村庄。",
         "y": "d'où + 完整动词从句作关系代词表来源（venir de），区别于逗号后 d'où + 无动词名词短语表结果",
         "g": "cc-dou-aussi-inv"
       },
@@ -674,26 +674,26 @@
         "g": "cc-dou-aussi-inv"
       },
       {
-        "s": "Elle maîtrise l'anglais et elle parle [aussi] italien : placé après le verbe, « aussi » marque l'addition.",
+        "s": "Elle joue du violoncelle et elle pratique [aussi] l'aviron le week-end.",
         "x": [
-          ["donc", "后文 marque l'addition 与两个语言并列说明这里表「也」，donc 表因果推论"],
-          ["d'où", "d'où 位于逗号后接结果名词，不能插在动词 parle 与宾语 italien 之间表「也」"],
-          ["par conséquent", "后文 marque l'addition 说明此处表补充「也」，不是因果推论 par conséquent"]
+          ["donc", "joue du violoncelle 与 pratique l'aviron 是两项并列爱好而非因果推论，不适用表推论的 donc"],
+          ["d'où", "d'où 位于逗号后接结果名词，不能插在动词 pratique 与直接宾语 l'aviron 之间表「也」"],
+          ["par conséquent", "joue du violoncelle 与 pratique l'aviron 不存在因果推论关系，不适用 par conséquent"]
         ],
-        "h": "",
-        "z": "她精通英语，也说意大利语：置于动词后的 aussi 表示添加义「也」。",
+        "h": "表添加义（「也」）",
+        "z": "她拉大提琴，周末也练赛艇。",
         "y": "aussi 放动词后表「也」，配形容词/副词 + que 表比较「同样」，仅放分句首（书面常倒装）才表「因此」",
         "g": "cc-dou-aussi-inv"
       },
       {
-        "s": "Ce nouveau modèle est [aussi] silencieux que le précédent : devant un adjectif suivi de « que », « aussi » exprime la comparaison.",
+        "s": "Ce nouveau modèle est [aussi] silencieux que le précédent.",
         "x": [
-          ["donc", "后文 suivi de « que » 与 exprime la comparaison 表明构成同级比较，donc 不修饰形容词构成比较"],
+          ["donc", "空位位于形容词 silencieux 与比较连词 que 之间，donc 不修饰形容词构成同级比较"],
           ["d'où", "d'où 仅用于逗号后引出结果名词，不能修饰形容词 silencieux 构成比较"],
-          ["si", "肯定陈述句中与 que 构成「和……同样……」同级比较用 aussi … que，si … que 表程度结果"]
+          ["si", "肯定陈述句中与 que + 比较对象 le précédent 构成同级比较用 aussi … que，si … que 引导程度结果从句"]
         ],
         "h": "",
-        "z": "这款新型号和上一代一样安静：在形容词前配 que 时，aussi 表示同级比较。",
+        "z": "这款新型号和上一代一样安静。",
         "y": "aussi + 形容词/副词 + que 表同级比较（「同样」），区别于句首表推论的 aussi",
         "g": "cc-dou-aussi-inv"
       },
@@ -754,9 +754,9 @@
       {
         "s": "[Ce n'est pas que] cette solution soit mauvaise, mais elle dépasse notre budget annuel.",
         "x": [
-          ["Ce n'est pas parce que", "从句动词 soit 为虚拟式；ce n'est pas parce que 后常规接直陈式且常配 que 从句"],
+          ["C'est parce que", "从句动词 soit 为虚拟式，且后文 mais elle dépasse 构成排假立真，肯定的 c'est parce que 须接直陈式并肯定该原因"],
           ["Parce que", "从句动词 soit 为虚拟式，parce que 接直陈式陈述原因"],
-          ["Si bien que", "si bien que 接直陈式引出结果，不能接虚拟式 soit 缓和否定原因"]
+          ["Si bien que", "si bien que 接直陈式或条件式引出结果，不能接虚拟式 soit 缓和否定原因"]
         ],
         "h": "",
         "z": "并不是说这个方案不好，而是它超出了我们的年度预算。",
@@ -820,9 +820,9 @@
       {
         "s": "[Par suite d']un incident sur la caténaire, la circulation ferroviaire reste interrompue.",
         "x": [
-          ["Par suite que", "空位后 un incident sur la caténaire 是名词短语、无动词，且无 par suite que 接名词用法"],
+          ["Par suite que", "空位后 un incident sur la caténaire 是名词短语、无动词，且无 *par suite que 接名词用法"],
           ["Parce qu'", "parce que 是从属连词，后须接完整句子，不能接名词短语 un incident"],
-          ["Grâce à", "后句 la circulation ferroviaire reste interrompue 是交通中断的不利公告，不适用常规表有利结果的 grâce à"]
+          ["Afin d'", "空位后 un incident 是名词短语而非不定式，afin de 仅接动词不定式且表目的"]
         ],
         "h": "正式行政通告语体",
         "z": "由于接触网发生故障，铁路交通目前仍然中断。",
@@ -840,6 +840,153 @@
         "z": "他冷静地反复陈词，结果大会终于采纳了他的提议。",
         "y": "tant et si bien que + 直陈式为较书面或生动表达，强调持续动作最终促成的既成结果，读到能认",
         "g": "cc-conseq-literary-recog"
+      },
+      {
+        "s": "Le quartier s'est transformé [grâce aux] initiatives des habitants.",
+        "x": [
+          ["grâce à les", "空位后 initiatives des habitants 为复数名词，介词 à 与复数定冠词 les 须缩合为 aux，不能分开写 *grâce à les"],
+          ["parce que les", "空位后 initiatives des habitants 是名词短语、无变位动词，不能用从句连词 parce que"],
+          ["faute des", "faute de 意为「因缺少」且泛指时常规不加定冠词，与前句街区焕然一新 s'est transformé 语义相反"]
+        ],
+        "h": "",
+        "z": "多亏居民们的倡议，这个街区焕然一新。",
+        "y": "grâce à 后接复数定冠词 les 时缩合为 grâce aux（grâce aux initiatives）",
+        "g": "cc-cause-prep"
+      },
+      {
+        "s": "[Compte tenu de] la météo incertaine, la sortie en montagne est reportée.",
+        "x": [
+          ["Compte tenu que", "现代标准法语中 compte tenu de 仅作介词短语接名词，不用 *compte tenu que 引导从句，且后文 la météo incertaine 无动词"],
+          ["Parce que", "空位后 la météo incertaine 是名词短语、没有动词，不能用连词 parce que"],
+          ["D'où", "d'où 表结果且位于逗号后，不能置于句首接 la météo incertaine 引出 la sortie en montagne est reportée 的原因"]
+        ],
+        "h": "",
+        "z": "考虑到天气不稳定，登山出行推迟举行。",
+        "y": "compte tenu de + 名词短语表示「考虑到、鉴于」，与 étant donné 同属正式客观原因介词（不接 *compte tenu que）",
+        "g": "cc-cause-formal"
+      },
+      {
+        "s": "Ce projet mérite [d'autant plus de] soutien qu'il associe les écoles du quartier.",
+        "x": [
+          ["d'autant plus", "空位后 soutien 是不可数抽象名词，表示数量程度追加原因须带介词 de（d'autant plus de soutien）"],
+          ["autant plus de", "固定追加原因结构与后文 qu'il associe 呼应时不可省去句首缩音 d'（须写 d'autant plus de）"],
+          ["si plus de", "空位后 soutien 前的比较级 plus de 不能用程度副词 si 修饰，与 qu'il associe 呼应须用 d'autant plus de"]
+        ],
+        "h": "",
+        "z": "这个项目更值得支持，尤其因为它让街区里的学校共同参与。",
+        "y": "d'autant plus de / d'autant moins de + 无冠词名词 + que + 直陈式表示因追加原因而数量程度更高或更低",
+        "g": "cc-dautant-cause"
+      },
+      {
+        "k": "f",
+        "s": "{Faute d'un} accord écrit entre les deux parties, le chantier reste suspendu.",
+        "r": [],
+        "h": "accord 带有具体修饰成分 écrit，判断划线部分是否有误",
+        "z": "由于双方缺少一份书面协议，工地仍然停工。",
+        "y": "faute de 接泛指抽象名词常规不加冠词（faute de temps），但名词被具体限定或修饰时（un accord écrit）可带不定冠词，原句正确",
+        "g": "cc-cause-other-preps"
+      },
+      {
+        "k": "f",
+        "s": "{À force d'un} travail patient et méthodique, elle a réussi à restaurer cette fresque.",
+        "r": [],
+        "h": "travail 带有具体定语修饰，判断书面语中划线部分是否有误",
+        "z": "凭借持之以恒、有条不紊的细致工作，她成功修复了这幅壁画。",
+        "y": "à force de 接泛指名词常规无冠词（à force de patience），但名词带具体修饰语作个体化限定时（un travail patient）书面语允许带限定词，原句正确",
+        "g": "cc-cause-other-preps"
+      },
+      {
+        "s": "Si cette ligne fermait en hiver, les voyageurs feraient un détour, si bien que le trajet [prendrait] une heure de plus.",
+        "x": [
+          ["prenne", "si bien que 仅引出结果而非主观目的，不能接虚拟式 prenne"],
+          ["prend", "主句 Si cette ligne fermait … feraient 为假设语境，假设推演结果用条件式 prendrait，不用直陈式现在时 prend"],
+          ["prendre", "si bien que 后有主语 le trajet，须接变位动词，不能用不定式 prendre"]
+        ],
+        "h": "prendre",
+        "z": "如果这条线路冬季关闭，旅客就得绕路，以致行程会多花一小时。",
+        "y": "si bien que 除接直陈式陈述既成事实外，在假设语境下也可接条件式（prendrait）引出推演结果，但不接虚拟式表目的",
+        "g": "cc-conseq-basic"
+      },
+      {
+        "s": "Le conférencier a rencontré [un tel] succès que la salle s'est révélée trop petite.",
+        "x": [
+          ["une telle", "succès 是阳性单数名词，须配阳性单数 un tel，不能用阴性 une telle"],
+          ["un tellement", "tellement 修饰名词须写成 tellement de + 无冠词名词，不能插在冠词 un 与名词 succès 之间"],
+          ["de tels", "succès 在句中为单数名词，不能配复数 de tels"]
+        ],
+        "h": "",
+        "z": "主讲人获得了如此巨大的成功，礼堂都显得太小了。",
+        "y": "阳性单数名词前用 un tel + 名词 + que（un tel succès）引出程度结果",
+        "g": "cc-degree-tel"
+      },
+      {
+        "s": "Après cette longue étape en plein soleil, le cycliste avait [tellement] soif qu'il a vidé sa gourde d'un trait.",
+        "x": [
+          ["tellement de", "avoir soif 属无冠词固定状态短语，引出结果从句直接用 tellement 或 si，不加 de"],
+          ["tant de", "avoir soif 在结果从句中不用纯数量名词的 tant de，直接写 tellement soif 或 si soif"],
+          ["très", "后文有 qu'il a vidé 结果从句，très 不能引导结果从句，须用 tellement / si"]
+        ],
+        "h": "",
+        "z": "在烈日下骑完漫长赛段后，骑手渴得一口气喝光了水壶。",
+        "y": "avoir soif 与 avoir faim / froid / peur / sommeil / envie 同类，引出 que 结果从句直接用 tellement / si，不加 de",
+        "g": "cc-degree-avoir-state"
+      },
+      {
+        "s": "Est-il si pressé qu'il ne [puisse] attendre cinq minutes devant la porte ?",
+        "x": [
+          ["pouvoir", "从句前有主语 il，须接变位动词，不能用不定式 pouvoir"],
+          ["pourra", "主句为疑问句 Est-il si pressé，结果未成既定事实，书面语从句不用简单将来时 pourra"],
+          ["pouvait", "主句为现在时 Est-il，未完成过去时 pouvait 与当前语境时态冲突"]
+        ],
+        "h": "pouvoir",
+        "z": "他真赶时间到连在门前等五分钟都不行吗？",
+        "y": "当 si … que 主句为疑问句且结果尚未落实时，书面语从句常改用虚拟式（puisse），读到能认",
+        "g": "cc-au-point-mood"
+      },
+      {
+        "s": "Elle n'a pas tellement de retard qu'elle ne [puisse] rejoindre le groupe au musée.",
+        "x": [
+          ["pouvoir", "从句前有主语 elle，须接变位动词，不能用不定式 pouvoir"],
+          ["pourra", "否定主句 Elle n'a pas tellement de retard 否定该极端后果，书面语从句不用简单将来时 pourra"],
+          ["pouvait", "主句为现在时 n'a pas，未完成过去时 pouvait 与当前时态不符"]
+        ],
+        "h": "pouvoir",
+        "z": "她并没有迟到太多，还不至于赶不上在博物馆集合的队伍。",
+        "y": "否定主句搭配 tellement … que 否定极端结果时，书面语从句同样可用虚拟式（puisse），读到能认",
+        "g": "cc-au-point-mood"
+      },
+      {
+        "s": "— J'ai oublié mon parapluie chez moi, [c'est pour ça que] je suis trempé !",
+        "x": [
+          ["c'est pour ça", "空位后 je suis trempé 是带主语和动词的完整句子，口语表达不可漏掉 que"],
+          ["c'est pourquoi que", "c'est pourquoi 后直接接主语，不能多加 que"],
+          ["d'où", "d'où 表结果仅接名词短语且偏书面，不能接完整句子 je suis trempé"]
+        ],
+        "h": "日常口语对话",
+        "z": "——我把伞忘在家里了，所以我浑身都湿透了！",
+        "y": "日常口语中常用 c'est pour ça que + 完整从句引出结果（须保留 que；正式公函改用 c'est pourquoi / c'est pour cela que）",
+        "g": "cc-cest-pourquoi-family"
+      },
+      {
+        "s": "On imaginait ce quartier très calme ; [en réalité], les livraisons commencent dès cinq heures du matin.",
+        "x": [
+          ["en effet", "前句 On imaginait ce quartier très calme 与后句凌晨五点开始送货构成纠偏反差，en effet 用于证实而非纠正"],
+          ["par conséquent", "后句 les livraisons commencent dès cinq heures du matin 并非前句 On imaginait ce quartier très calme 的结果，par conséquent 因果错位"],
+          ["au fait", "后句 les livraisons commencent 紧扣前句 ce quartier très calme 纠正预期，au fait 用于突然转换新话题"]
+        ],
+        "h": "",
+        "z": "人们原以为这个街区非常安静；实际上，清晨五点就开始卸货送货了。",
+        "y": "en réalité 与 en fait 一样用于纠正前文想象或误解、说出真实情况",
+        "g": "cc-en-effet-vs-fait"
+      },
+      {
+        "k": "f",
+        "s": "Cette exposition retrace l'histoire du port ; {en fait}, elle rassemble surtout des cartes et des journaux de bord.",
+        "r": [],
+        "h": "后句对前文内容作进一步具体说明，判断划线部分是否有误",
+        "z": "这场展览追溯港口历史；具体来说，它主要汇集海图和航海日志。",
+        "y": "en fait 除纠正误解外，在法语中也常用来对前句进行具体化补充说明（précision），原句正确",
+        "g": "cc-en-effet-vs-fait"
       }
     ],
     "but": [
@@ -883,7 +1030,7 @@
           ["sera livré", "afin que 表目的不接简单将来时 sera livré，须用虚拟式"],
           ["était livré", "afin que 表目的不接未完成过去时 était livré，须用虚拟式"]
         ],
-        "h": "livrer（强调在截止期前已完成）",
+        "h": "livrer",
         "z": "工地主任三月就下了订单，好让设备在夏天前已经送达。",
         "y": "目的从句强调动作在某一节点（avant l'été）之前已完成时，可用虚拟式过去时（ait été livré）",
         "g": "but-diff-subject-subj"
@@ -922,63 +1069,63 @@
         "g": "but-pour-noun"
       },
       {
-        "s": "J'ai préparé ce gâteau au chocolat [pour] mes collègues : ici, « pour » indique le destinataire.",
+        "s": "J'ai préparé ce gâteau au chocolat [pour] mes collègues du bureau.",
         "x": [
-          ["afin de", "空位后 mes collègues 是表示受益人的名词短语，afin de 仅接动词不定式"],
-          ["en vue de", "后文 indique le destinataire 说明这里表受益对象「给同事们」，en vue de 表筹备目标而非受益人"],
-          ["de peur de", "de peur de 表示想要避免的事，与「给同事做蛋糕」及 destinataire 语义矛盾"]
+          ["afin de", "空位后 mes collègues du bureau 是名词短语而非动词不定式，afin de 仅接动词不定式"],
+          ["en vue de", "前句 J'ai préparé ce gâteau au chocolat 表给同事做蛋糕的受益对象，en vue de 表筹备事件目标而非受益人"],
+          ["de peur de", "de peur de 表示想要避免的风险，与前句 J'ai préparé ce gâteau au chocolat 给 mes collègues 语义矛盾"]
         ],
         "h": "",
-        "z": "我给同事们做了这个巧克力蛋糕：此处 pour 表示受益对象。",
+        "z": "我给办公室的同事们做了这个巧克力蛋糕。",
         "y": "pour + 人称名词常表受益者或对象（destinataire），与单纯表示动作目的区分开",
         "g": "but-pour-noun"
       },
       {
-        "s": "Elle part à Bordeaux [pour] trois jours : ici, « pour » marque la durée prévue du séjour.",
+        "s": "Elle part en déplacement à Bordeaux [pour] trois jours.",
         "x": [
           ["afin de", "空位后 trois jours 是时长名词短语，afin de 只能接动词不定式"],
-          ["en vue de", "后文 marque la durée prévue 说明这里表预计停留时长，en vue de 不表示时间长度"],
+          ["en vue de", "空位后 trois jours 表示预计出差停留时长，en vue de 不表示时间长度"],
           ["de manière à", "de manière à 仅接动词不定式，不能接时长短语 trois jours"]
         ],
         "h": "",
-        "z": "她去波尔多待三天：此处 pour 表示预计停留时长。",
+        "z": "她去波尔多出差三天。",
         "y": "pour + 时间段（pour trois jours）表示预计持续的时间，不是目的介词用法",
         "g": "but-pour-noun"
       },
       {
-        "s": "Cet athlète a été suspendu [pour avoir enfreint] le règlement : ici, « pour » exprime la cause passée.",
+        "s": "Cet athlète a été suspendu trois mois [pour avoir enfreint] le règlement lors de la finale.",
         "x": [
-          ["pour enfreindre", "后文 exprime la cause passée 且前句 a été suspendu（被停赛）针对已发生的违规，不能用表目的的现在不定式"],
-          ["afin d'enfreindre", "afin de 仅表主观目的，代入变成「被停赛是为了违规」，与句意及 cause passée 矛盾"],
-          ["en vue d'enfreindre", "前句 a été suspendu 与后文 exprime la cause passée 标明受罚过去原因，en vue de 表筹备目的与句意矛盾"]
+          ["pour enfreindre", "前句 a été suspendu trois mois 与后文 lors de la finale 针对已发生的违规行为，不能用表目的的现在不定式"],
+          ["afin d'enfreindre", "afin de 仅表主观目的，代入变成「被停赛是为了违规」，与 a été suspendu 语义矛盾"],
+          ["en vue d'enfreindre", "前句 a été suspendu 标明处罚针对已发生的违规原因，en vue de 表筹备目的与句意矛盾"]
         ],
         "h": "",
-        "z": "这名运动员因违反规定被停赛：此处 pour + 完成不定式表示过去的原因。",
+        "z": "这名运动员因在决赛中违反规定被停赛三个月。",
         "y": "pour + 不定式过去时（avoir / être + 过去分词）表达导致奖惩的过去原因，区别于 pour + 现在不定式表目的",
         "g": "but-pour-noun"
       },
       {
-        "s": "Pour réussir cet examen oral, [il faut pratiquer] à voix haute chaque matin.",
+        "s": "Pour réussir cet examen oral, [il faut s'entraîner à voix haute chaque matin].",
         "x": [
-          ["la régularité est utile", "句首 Pour réussir 的隐含施事是应考者，主句主语 la régularité 不是行为施事，会构成悬垂不定式"],
-          ["les exercices comptent beaucoup", "les exercices 不是 réussir cet examen 的行为施事，与句首不定式逻辑主语脱节"],
-          ["la méthode aide bien", "抽象名词 la méthode 无法充当 réussir 的逻辑主语，规范写作改用人称主语或泛指无人称 il faut"]
+          ["la régularité quotidienne est indispensable", "正式规范书面语中，句首 Pour réussir 的逻辑施事是考生，主句主语 la régularité 不是行为施事，构成悬垂不定式"],
+          ["un entraînement régulier devient essentiel", "正式规范书面语中，un entraînement régulier 是抽象事物而非 réussir 的施事者，主从句逻辑主语脱节"],
+          ["la méthode orale joue un rôle décisif", "正式规范书面语中，la méthode orale 无法充当 réussir cet examen 的施事主语，宜用人称主语或泛指无人称 il faut"]
         ],
-        "h": "",
+        "h": "正式规范书面语（避免悬垂不定式）",
         "z": "为了通过这场口试，每天早上都得大声练习。",
-        "y": "句首 Pour + 不定式须与主句逻辑施事衔接，主句用人称主语或泛指无人称 il faut，避免抽象名词主语造成悬垂不定式",
+        "y": "正式规范书面语中，句首 Pour + 不定式推荐与主句施事主语或泛指无人称 il faut 衔接（口语或无歧义时宽容度较高）",
         "g": "but-subject-control"
       },
       {
-        "s": "Pour limiter le bruit dans le quartier, [le conseil municipal a réduit] la vitesse à trente kilomètres-heure.",
+        "s": "Pour limiter le bruit dans le quartier, [la mairie a réduit la vitesse à trente kilomètres-heure].",
         "x": [
-          ["la vitesse a été lente", "句首 Pour limiter 的隐含施事是制定措施的人，以无生命静态主语 la vitesse a été lente 衔接会造成逻辑主语悬垂"],
-          ["le calme est devenu meilleur", "句首 Pour limiter 的施事是行动者，le calme 不是实施降噪动作的主体，构成悬垂不定式"],
-          ["les rues sont silencieuses", "les rues 无法充当 limiter le bruit 的施事者，主从句逻辑主语脱节"]
+          ["le trafic nocturne a nettement baissé dans le centre", "正式规范书面语中，句首不定式 Pour limiter 的逻辑施事是采取措施的主体，主语 le trafic nocturne 并非施事者，构成悬垂不定式"],
+          ["la limite de vitesse est passée à trente kilomètres-heure", "正式规范书面语中，la limite de vitesse 是抽象数值而非实施 limiter le bruit 的施事主语，与句首不定式主语脱节"],
+          ["les rues résidentielles sont devenues plus calmes la nuit", "正式规范书面语中，无生命主语 les rues résidentielles 无法充当 limiter le bruit 的施事者，正式写作须改用施事主语 la mairie"]
         ],
-        "h": "",
-        "z": "为了降低街区噪音，市议会将限速调至每小时三十公里。",
-        "y": "句首 pour + 不定式的隐含逻辑主语须与主句施事主语一致（le conseil municipal），避免悬垂结构",
+        "h": "正式规范书面语（避免悬垂不定式）",
+        "z": "为了降低街区噪音，市政府将限速调至每小时三十公里。",
+        "y": "正式规范书面语中，句首 pour + 不定式的隐含逻辑主语推荐与主句施事主语一致（la mairie），避免悬垂结构",
         "g": "but-subject-control"
       },
       {
@@ -1000,15 +1147,15 @@
         "g": "but-subject-control"
       },
       {
-        "s": "Je t'ai transmis ces fiches [pour t'aider] à préparer ton entretien de demain.",
+        "s": "La mairie a engagé une architecte [pour rénover] la médiathèque avant l'automne.",
         "x": [
-          ["pour que tu t'aides", "发资料帮助对方的是主语 je（aider qqn），写成 pour que tu t'aides 意思变成「让你自己帮自己」，偏离原意"],
-          ["pour que t'aider", "pour que 后须接带独立主语的虚拟式从句，不能直接接动词不定式 t'aider"],
-          ["de peur de t'aider", "前句 Je t'ai transmis ces fiches 表提供帮助的目的，de peur de 表想要避免的事，与 t'aider 语义相反"]
+          ["pour qu'elle rénover", "空位后接 la médiathèque，pour que 后须接虚拟式变位动词（rénove），不能直接接不定式 rénover"],
+          ["afin de qu'elle rénove", "前句 a engagé une architecte 后法语不存在 *afin de que 的写法，接虚拟式从句须用 afin que"],
+          ["de peur de rénover", "前句 a engagé une architecte 表聘请建筑师翻修的目的，de peur de 表想要避免的事，与句意相反"]
         ],
         "h": "",
-        "z": "我把这些复习卡片发给了你，好帮你准备明天的面试。",
-        "y": "主句施事 je 同时是 aider 的逻辑主语，宾语代词 t' 置于不定式前 → pour t'aider",
+        "z": "市政府聘请了一位建筑师，在秋天前翻修多媒体图书馆。",
+        "y": "宾语控制：主句宾语 une architecte 充当 pour rénover 的逻辑施事，直接用 pour + 不定式表达委托目的",
         "g": "but-subject-control"
       },
       {
@@ -1024,20 +1171,20 @@
         "k": "t",
         "s": "Ferme bien la fenêtre de peur que l'humidité [ne vienne] abîmer les livres.",
         "a": ["vienne"],
-        "h": "venir（可保留或省略赘词）",
+        "h": "venir",
         "z": "把窗户关严，免得湿气进来损坏书本。",
         "y": "de peur que 后接虚拟式（vienne），赘词 ne 可保留也可省略 → ne vienne 或 vienne 均正确",
         "g": "but-de-peur-crainte"
       },
       {
-        "s": "Elle a appelé le transporteur dès lundi de peur que le colis [ne soit pas] livré avant vendredi.",
+        "s": "Elle a besoin de ce matériel samedi matin : elle a appelé le transporteur dès lundi de peur que le colis [ne soit pas] livré avant vendredi.",
         "x": [
-          ["ne soit", "de peur que 后单写 ne 不表否定，代入变成「怕包裹在周五前送到」，与提前联系承运商催促送达相反"],
+          ["ne soit", "前文 Elle a besoin de ce matériel samedi matin 说明她希望包裹周五前送到；单写 ne 不表否定，代入变成「怕包裹送到」，语义相反"],
           ["n'est pas", "de peur que 后须接虚拟式，不能用直陈式 n'est pas"],
           ["ne sera pas", "de peur que 表避险担忧不接简单将来时 ne sera pas，须用虚拟式"]
         ],
-        "h": "être（担心某事未能按时完成）",
-        "z": "她周一就联系了承运商，生怕包裹周五前没送到。",
+        "h": "être",
+        "z": "她周六早上需要这批设备：她周一就联系了承运商，生怕包裹周五前没送到。",
         "y": "表示「生怕某事不发生 / 未能达成」时，须在 de peur que 后用完整真否定 ne … pas + 虚拟式（ne soit pas）",
         "g": "but-de-peur-crainte"
       },
@@ -1082,7 +1229,7 @@
         "x": [
           ["de manière à", "空位后有独立主语 chaque étudiant 和虚拟式 puisse，de manière à 仅接不定式，不能接从句"],
           ["de manière de", "法语中不存在 *de manière de 的固定搭配，且后接完整从句须用含 que 的连词"],
-          ["si bien que", "从句动词 puisse 为虚拟式且句意表安排课表的目的，si bien que 只接直陈式表结果"]
+          ["si bien que", "从句动词 puisse 为虚拟式且句意表安排课表的目的，si bien que 仅表结果（接直陈式或条件式），不接虚拟式表目的"]
         ],
         "h": "",
         "z": "我们调整课程时间，以便每位学生都能参加工作坊。",
@@ -1111,15 +1258,15 @@
         "g": "but-de-sorte-mood"
       },
       {
-        "s": "Le gel a frappé les vergers pendant dix nuits, de façon que la récolte [a été] réduite de moitié.",
+        "s": "Dans une chronique du siècle dernier, le gel a frappé les vergers pendant dix nuits, de façon que la récolte [a été] réduite de moitié.",
         "x": [
           ["ait été", "前句 Le gel a frappé 是自然灾害造成的客观结果而非主观目的，de façon que 后用直陈式，不用虚拟式过去时"],
           ["soit", "寒潮冻害导致减产是既成客观结果，de façon que 后用直陈式，不用虚拟式现在时"],
           ["être", "de façon que 后有主语 la récolte，须接变位动词，不能用不定式 être"]
         ],
-        "h": "être（被动过去）",
-        "z": "霜冻连续十夜袭击果园，结果收成减半。",
-        "y": "自然灾害引发的既成结果用 de façon que + 直陈式（a été réduite），区别于表目的时的虚拟式",
+        "h": "être",
+        "z": "在上世纪的一则纪事中，霜冻连续十夜袭击果园，结果收成减半。",
+        "y": "自然灾害引发的既成结果用 de façon que + 直陈式（a été réduite）；注意现代法语中 de façon que + 直陈式偏少见/陈旧（OQLF 标为 rare ou vieilli），当代更常用 de sorte que / si bien que",
         "g": "but-de-sorte-mood"
       },
       {
@@ -1149,13 +1296,13 @@
       {
         "s": "La mairie rénove la place [de sorte que] les habitants puissent s'y retrouver dès cet été.",
         "x": [
-          ["si bien que", "从句动词 puissent 为虚拟式，si bien que 只接直陈式表事实结果，不能接虚拟式表目的"],
+          ["si bien que", "从句动词 puissent 为虚拟式，si bien que 仅表结果（接直陈式或条件式），不能接虚拟式表目的"],
           ["au point que", "从句动词 puissent 为虚拟式表改造目的，au point que 常规接直陈式表极端结果"],
           ["parce que", "从句动词 puissent 为虚拟式且句意表目的，parce que 表原因须接直陈式"]
         ],
         "h": "",
         "z": "市政府翻修这座广场，以便居民从今年夏天起就能在此相聚。",
-        "y": "de sorte que 后接虚拟式（puissent）表目的；si bien que 只表结果接直陈式，不能表目的",
+        "y": "de sorte que 后接虚拟式（puissent）表目的；si bien que 仅表结果（直陈式或条件式），不表目的",
         "g": "but-de-sorte-mood"
       },
       {
@@ -1182,37 +1329,37 @@
       {
         "s": "Ce plan pluriannuel [vise] un objectif précis : réduire de moitié les émissions locales.",
         "x": [
-          ["vise à", "空位后 un objectif précis 是直接宾语名词，表达「以某目标为瞄准对象」时 viser 直接及物，不加 à"],
-          ["vise de", "空位后 un objectif précis 是直接宾语名词，viser 不与 de 搭配，接目标名词直接及物"],
+          ["vise pour", "空位后 un objectif précis 是目标名词，viser 不接介词 pour 引出目标对象"],
+          ["vise de", "空位后 un objectif précis 是目标名词，viser 不与介词 de 搭配"],
           ["cherche à", "空位后 un objectif précis 是名词而非不定式，chercher 接名词直接及物，不加 à"]
         ],
         "h": "",
         "z": "这项多年期计划瞄准一个明确目标：将本地排放量减半。",
-        "y": "viser 后接不定式用 viser à + 不定式，直接接目标名词时作直接及物动词（viser un objectif）",
+        "y": "viser 后接不定式用 viser à + 不定式；接目标名词时常用直接及物（viser un objectif），正式书面亦见 viser à + 名词（如 viser à la sobriété）",
         "g": "but-verbs-viser-faire"
       },
       {
         "s": "Le directeur tâche [de] réunir l'ensemble du personnel avant la fin du mois.",
         "x": [
-          ["à", "前句动词 tâche 后接不定式 réunir 固定用介词 de，不用 à"],
-          ["pour", "前句动词 tâche 后接不定式 réunir 固定用 de，不能用 pour 替代"],
+          ["en", "前句动词 tâche 后接不定式 réunir 不与介词 en 搭配，现代常用 tâcher de"],
+          ["pour", "前句动词 tâche 后接不定式 réunir 现代常用 de，不能用 pour 替代"],
           ["que", "空位后直接是动词不定式 réunir、无主语，不能接连词 que"]
         ],
         "h": "",
         "z": "主任尽力在月底前把全体员工召集起来。",
-        "y": "固定搭配 tâcher de + 不定式，表示「尽力、设法做到」",
+        "y": "现代法语常用 tâcher de + 不定式表示「尽力、设法做到」（tâcher à 属偏书面或文学变体）",
         "g": "but-verbs-viser-faire"
       },
       {
         "s": "Ces artisans s'efforcent [de] préserver un savoir-faire transmis depuis trois siècles.",
         "x": [
-          ["à", "前句动词 s'efforcent 后接不定式 préserver 在现代标准法语中固定用介词 de，不用 à"],
-          ["pour", "前句动词 s'efforcent 后接不定式 préserver 固定用 de，不能用 pour"],
+          ["en", "前句动词 s'efforcent 后接不定式 préserver 不与介词 en 搭配，现代常用 s'efforcer de"],
+          ["pour", "前句动词 s'efforcent 后接不定式 préserver 现代常用 de，不能用 pour"],
           ["que", "空位后直接是动词不定式 préserver、没有主语，不能用连词 que"]
         ],
         "h": "",
         "z": "这些手工艺人努力保护传承了三个世纪的技艺。",
-        "y": "固定搭配 s'efforcer de + 不定式，表示「努力、竭力……」",
+        "y": "现代法语常用 s'efforcer de + 不定式表示「努力、竭力……」（s'efforcer à 属偏书面或文学变体）",
         "g": "but-verbs-viser-faire"
       },
       {
@@ -1220,7 +1367,7 @@
         "x": [
           ["à", "空位后有独立主语 chaque intervenant 和动词 dispose，veiller à 仅接名词或不定式，接从句须用 à ce que"],
           ["de ce que", "veiller 固定搭配介词 à，引导目的/确保从句须用 veiller à ce que，不用 de ce que"],
-          ["pour que", "前句动词 veille 后接 chaque intervenant dispose 须配固定框架 veiller à ce que，不替换为 pour que"]
+          ["que", "动词 veille 引导从句不能省略 à ce 直接写 *veiller que，须配 veiller à ce que"]
         ],
         "h": "",
         "z": "协调人确保每位发言人享有同等发言时间。",
@@ -1248,10 +1395,10 @@
       {
         "k": "f",
         "s": "Le guide répète la consigne pour que chacun suive le sentier et {que personne ne se perd}.",
-        "r": ["que personne ne se perde"],
+        "r": ["que personne ne se perde", "pour que personne ne se perde", "afin que personne ne se perde"],
         "h": "保留 et 后的并列从句结构修正（有错则改）",
         "z": "向导重复指令，好让每个人都沿着小路走，且没有人迷路。",
-        "y": "并列第二个目的从句 et que 承接 pour que，动词仍须使用虚拟式，不能退回直陈式 perd → perde",
+        "y": "并列第二个目的从句常用 et que（重复 pour que / afin que 亦合法），动词仍须用虚拟式，不能退回直陈式 perd → perde",
         "g": "but-coord-et-que"
       },
       {
@@ -1278,10 +1425,10 @@
       {
         "k": "f",
         "s": "Mon voisin est passé {à déposer} les clés chez le gardien avant de partir.",
-        "r": ["déposer", "pour déposer"],
+        "r": ["déposer", "pour déposer", "afin de déposer", "dans le but de déposer", "en vue de déposer", "dans l'intention de déposer", "dans l'objectif de déposer"],
         "h": "修正运动动词后接不定式的错误介词（有错则改）",
         "z": "我邻居临走前顺路把钥匙交给了门房。",
-        "y": "运动动词 passer 后表目的不加介词 à，可直接接不定式 déposer（或加 pour 强调目的：pour déposer）",
+        "y": "运动动词 passer 后表目的不加介词 à，可直接接不定式 déposer（或加 pour / afin de / dans le but de / en vue de / dans l'intention de / dans l'objectif de 等目的介词）",
         "g": "but-motion-degree"
       },
       {
@@ -1399,15 +1546,12 @@
         "g": "but-literary-admin-recog"
       },
       {
-        "s": "Il ajuste l'éclairage [de sorte à ce que] l'écran soit lisible depuis le fond de la salle.",
-        "x": [
-          ["de sorte à", "空位后有独立主语 l'écran 和虚拟式 soit，de sorte à 后不接带主语的完整从句"],
-          ["afin de", "afin de 仅接动词不定式，不能接带主语 l'écran 的从句"],
-          ["pour", "pour 后接不定式或名词，不能引导带主语 l'écran 的完整从句"]
-        ],
-        "h": "",
+        "k": "f",
+        "s": "Il ajuste l'éclairage {de sorte à ce que} l'écran soit lisible depuis le fond de la salle.",
+        "r": [],
+        "h": "辨认现代口语与报刊中可见但受法兰西学术院批评的变体，判断是否可读懂（不考正式首选）",
         "z": "他调整了灯光，以便从教室后排也能看清屏幕。",
-        "y": "de sorte à ce que + 虚拟式在现代用法中可见（简洁书面语更推荐 de sorte que），读到能认",
+        "y": "de sorte à ce que + 虚拟式虽见于当代用法，但受法兰西学术院批评为冗余不规范；正式写作推荐改用 de sorte que，阅读时能认即可，原句按辨认层不判硬错",
         "g": "but-literary-admin-recog"
       },
       {
@@ -1441,9 +1585,69 @@
           ["entendra", "afin que 后须用虚拟式，不能用简单将来时 entendra"],
           ["entendre", "afin que 后有主语 on，须接变位动词，不能用不定式 entendre"]
         ],
-        "h": "entendre（文学经典时态配合）",
+        "h": "entendre",
         "z": "十九世纪小说例句：「他压低声音说话，免得被人听见。」",
         "y": "古典文学作品在过去主句（parla）后使用虚拟式未完成过去时（entendît），现代法语改用虚拟式现在时 entende，读到能认",
+        "g": "but-literary-admin-recog"
+      },
+      {
+        "s": "Le laboratoire [cherche] une solution durable pour réduire la consommation d'énergie.",
+        "x": [
+          ["cherche à", "空位后 une solution durable 是直接宾语名词短语而非动词不定式，chercher 接名词直接及物，不加 à"],
+          ["cherche de", "空位后 une solution durable 为直接宾语名词，chercher 接名词直接及物，不与介词 de 搭配"],
+          ["cherche pour", "空位后 une solution durable 为直接宾语名词，chercher 不接介词 pour 引出寻找对象"]
+        ],
+        "h": "",
+        "z": "该实验室正在寻找减少能耗的可持续方案。",
+        "y": "chercher 接不定式表「力图做某事」用 chercher à + 不定式；直接接寻找对象名词时作直接及物动词（chercher une solution）",
+        "g": "but-verbs-viser-faire"
+      },
+      {
+        "s": "Ce chantier est trop vaste [pour qu']une seule équipe puisse le mener avant l'hiver.",
+        "x": [
+          ["pour", "空位后有独立主语 une seule équipe 和虚拟式 puisse，不能用仅接不定式的 pour"],
+          ["si bien qu'", "从句动词 puisse 为虚拟式且前文有 trop vaste 呼应，si bien que 不接虚拟式也不与 trop 呼应"],
+          ["parce qu'", "从句动词 puisse 为虚拟式，parce que 表原因接直陈式，不与 trop 构成程度结构"]
+        ],
+        "h": "",
+        "z": "这项工程规模太大，单靠一支团队无法在入冬前完成。",
+        "y": "异主语程度过度结构用 trop + 形容词/副词 + pour que + 虚拟式（puisse）",
+        "g": "but-motion-degree"
+      },
+      {
+        "s": "Elle a pratiqué assez longtemps [pour] maîtriser les gestes techniques sans hésitation.",
+        "x": [
+          ["pour que", "前后主语均为 elle 且空位后是不定式 maîtriser、无独立主语，不能用接从句的 pour que"],
+          ["de", "前文 assez longtemps 引出同主语不定式结果固定用 assez … pour + 不定式，不用 de"],
+          ["afin que", "空位后是不定式 maîtriser、无主语，不能用接虚拟式从句的 afin que"]
+        ],
+        "h": "",
+        "z": "她练习了足够长的时间，能够毫不犹豫地掌握这些技术动作。",
+        "y": "同主语程度足够结构用 assez + 形容词/副词 + pour + 不定式",
+        "g": "but-motion-degree"
+      },
+      {
+        "s": "Dans ce communiqué officiel, le comité convoque les partenaires [afin de] valider le calendrier annuel.",
+        "x": [
+          ["histoire de", "前文 Dans ce communiqué officiel 标明官方公报语体，不适用轻松口语 histoire de"],
+          ["afin que", "空位后直接是不定式 valider、没有独立主语，不能用接虚拟式从句的 afin que"],
+          ["pour que", "空位后是不定式 valider、无独立主语，不能用接从句的 pour que"]
+        ],
+        "h": "正式公报语体",
+        "z": "在这份官方公报中，委员会召集各合作方以核准年度日程。",
+        "y": "正式公报、报告与公函推荐使用 afin de / en vue de / dans le but de + 不定式，避开口语 histoire de",
+        "g": "but-register-histoire"
+      },
+      {
+        "s": "Ce projet, [pour] être modeste, n'en reste pas moins utile aux habitants du quartier.",
+        "x": [
+          ["afin d'", "后半句 n'en reste pas moins utile 构成让步转折（「尽管规模不大，却依然有用」），afin de 仅表目的不表让步"],
+          ["de peur d'", "de peur de 表避险目的，不能与 n'en reste pas moins 构成书面让步结构"],
+          ["en vue d'", "en vue de 表筹备目标，不能与 n'en reste pas moins 呼应表让步"]
+        ],
+        "h": "书面让步辨认（「尽管……」；区分 pour 表目的）",
+        "z": "这个项目尽管规模不大，对街区居民却依然大有用处。",
+        "y": "书面语中 pour + 不定式（常与 n'en … pas moins 呼应）或 pour + 形容词 + que + 虚拟式可表让步「尽管……」，属于阅读辨认边界，注意与 pour 表目的区分",
         "g": "but-literary-admin-recog"
       }
     ]

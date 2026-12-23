@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { drillId, drillTier, orderRight } from "../../src/lib/grammar.ts";
-import { gradeWritten } from "../../src/lib/grammar-scoring.ts";
+import { gradeSlot, gradeWritten, slotContextsFor } from "../../src/lib/grammar-scoring.ts";
+import { DISCOURSE_EXERCISES } from "../../src/lib/grammar-discourse.ts";
 import { countMatchingDrills, pickDrills } from "../../src/store/grammar.ts";
 import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
@@ -5494,8 +5495,8 @@ test("clause-9c coverage batch (comparatif, comparaison-nuances): contracts, loc
     "comparatif-multiples": ["proportion#prop-multiples", "comparaison-nuances#cn-multiples"],
     "comparative-que-tonic": ["toniques#ton-comparative", "comparatif#comp-adj-adv"],
     "davantage-comparatif": ["adverbes#adv-plutot-quelquefois", "comparatif#comp-lexical-davantage"],
-    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-cause-formal"],
-    "dautant-que-cause": ["cause-consequence#cc-cause-formal", "comparaison-nuances#cn-dautant-plus"],
+    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-dautant-cause"],
+    "dautant-que-cause": ["cause-consequence#cc-dautant-cause", "comparaison-nuances#cn-dautant-plus"],
     "ne-expletif-comparatif": ["comparaison-nuances#cn-ne-expletif-le", "subj-indicatif#mood-ne-expletif"],
     "on-dirait": ["comparaison-nuances#cn-appear-on-dirait", "conditionnel#cond-on-dirait"],
     "plus-de-number": ["comparatif#comp-plus-de-num", "comparaison-nuances#cn-plus-de-num", "proportion#prop-approx-words"],
@@ -6025,12 +6026,13 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
 
   // 1. Current roster (astra/neon/opus), locked candidate pools, all kinds & strengths, must > 50%
   const expectedPools: Record<(typeof BATCH_9A)[number], { a: number; n: number; o: number; rules: number; retained: number; newCount: number }> = {
-    "cause-consequence": { a: 15, n: 12, o: 8, rules: 16, retained: 160, newCount: 75 },
-    but: { a: 12, n: 9, o: 8, rules: 12, retained: 136, newCount: 54 },
+    "cause-consequence": { a: 15, n: 12, o: 8, rules: 19, retained: 173, newCount: 88 },
+    but: { a: 12, n: 10, o: 8, rules: 12, retained: 141, newCount: 59 },
   };
   const newDrills9a = JSON.parse(readFileSync("data/grammar/new-drills/coverage-clause-9a.json", "utf8")) as {
-    drills: Record<string, { k?: string; s: string; q?: string; r?: string[] }[]>;
+    drills: Record<string, { k?: string; s?: string; q?: string; r?: string[] }[]>;
   };
+  assert.ok(newDrills9a.drills["cause-consequence"].length + newDrills9a.drills.but.length <= 150, "9a new drills total must stay <= 150");
   const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
 
   for (const id of BATCH_9A) {
@@ -6094,6 +6096,16 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
       const rDrills = pt.drills.filter((d) => d.g === r.id);
       assert.ok(rDrills.length >= 3, `${id}#${r.id}: drill count ${rDrills.length} < 3`);
     }
+    // Every MC drill in the built atlas has non-empty distractor explanations for every distractor
+    for (const d of pt.drills) {
+      if (d.k !== "c") continue;
+      assert.ok(d.e, `${id} ${d.id}: missing e map`);
+      const distractors = d.o.slice(1);
+      assert.equal(Object.keys(d.e).length, distractors.length, `${id} ${d.id}: distractor explanation count mismatch`);
+      for (const opt of distractors) {
+        assert.ok((d.e[opt] ?? "").trim().length > 0, `${id} ${d.id}: empty distractor explanation for ${opt}`);
+      }
+    }
     // No ABS_RE anywhere in rule text, pitfalls, tables, or drill hints/explanations
     const blob = JSON.stringify({
       rules: pt.rules,
@@ -6104,6 +6116,114 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.doesNotMatch(blob, ABS_RE, `${id}: must not contain ABS_RE`);
   }
 
+  // 1b. Source deduplication & drillPatches conservation (retained = patches - drops, drops <= 10% of base)
+  const rawDrills = JSON.parse(readFileSync("data/grammar/drills.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; q?: string }[]>;
+  };
+  const rawBoost = JSON.parse(readFileSync("data/grammar/new-drills/boost-drills.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; q?: string }[]>;
+  };
+  const rawB1 = JSON.parse(readFileSync("data/grammar/enrich/b1.json", "utf8")) as {
+    points: Record<string, { drillPatches: { match: string; drop?: boolean }[] }>;
+  };
+  const stripMarks = (s: string) => s.replace(/[\[\]{}]/g, "").trim();
+  for (const id of BATCH_9A) {
+    const baseCount = rawDrills.drills[id].length + rawBoost.drills[id].length;
+    const allSources = [...rawDrills.drills[id], ...rawBoost.drills[id], ...newDrills9a.drills[id]];
+    const seen = new Set<string>();
+    for (const src of allSources) {
+      const kind = src.k ?? "c";
+      const key = `${kind}|${stripMarks(kind === "x" ? (src.q ?? "") : (src.s ?? ""))}`;
+      assert.ok(!seen.has(key), `${id}: duplicate source drill key ${key}`);
+      seen.add(key);
+    }
+    const patches = rawB1.points[id].drillPatches;
+    const drops = patches.filter((p) => p.drop).length;
+    assert.equal(patches.length, allSources.length, `${id}: every source drill must match a drillPatch`);
+    assert.equal(pointById(id).drills.length, patches.length - drops, `${id}: retained must equal patches - drops`);
+    assert.ok(drops <= Math.floor(baseCount * 0.1), `${id}: drops ${drops} exceeds 10% of base ${baseCount}`);
+  }
+
+  // 1c. Independent per-form example + drill coverage checklist (written independently of claim / accepted sets)
+  const formChecklist: { point: (typeof BATCH_9A)[number]; rule: string; label: string; pattern: RegExp }[] = [
+    { point: "cause-consequence", rule: "cc-cause-clause", label: "parce que", pattern: /\bparce qu(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-cause-clause", label: "puisque", pattern: /\bpuisqu(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-cause-clause", label: "comme", pattern: /\bcomme\b/i },
+    { point: "cause-consequence", rule: "cc-cause-clause", label: "car", pattern: /\bcar\b/i },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "grâce à/au", pattern: /\bgrâce (?:à(?=$|[^\p{L}])|au\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "grâce aux", pattern: /\bgrâce aux\b/i },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "à cause de", pattern: /(?:^|[^\p{L}])à cause d(?:'|e\b|u\b|es\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "en raison de", pattern: /\ben raison d(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "faute de", pattern: /\bfaute d(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "étant donné", pattern: /(?:^|[^\p{L}])étant donné(?:e|es|s)?(?=$|[^\p{L}])/iu },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "du fait de", pattern: /\bdu fait d(?:'|e\b|u\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "du fait que", pattern: /\bdu fait qu(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "compte tenu de", pattern: /\bcompte tenu d(?:'|e\b|u\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "à la suite de", pattern: /(?:^|[^\p{L}])à la suite d(?:'|e\b|u\b)/iu },
+    { point: "cause-consequence", rule: "cc-dautant-cause", label: "d'autant plus que", pattern: /\bd'autant plus qu(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-dautant-cause", label: "d'autant moins", pattern: /\bd'autant moins\b/iu },
+    { point: "cause-consequence", rule: "cc-dautant-cause", label: "d'autant mieux", pattern: /\bd'autant mieux\b/iu },
+    { point: "cause-consequence", rule: "cc-dautant-cause", label: "d'autant plus de", pattern: /\bd'autant plus de\b/iu },
+    { point: "cause-consequence", rule: "cc-dautant-cause", label: "d'autant que", pattern: /\bd'autant qu(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-other-preps", label: "à force de", pattern: /(?:^|[^\p{L}])à force d(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-cause-other-preps", label: "faute d'un", pattern: /\bfaute d'un\b/iu },
+    { point: "cause-consequence", rule: "cc-cause-other-preps", label: "à force d'un", pattern: /(?:^|[^\p{L}])à force d'un\b/iu },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "si bien que + ind", pattern: /\bsi bien que\b/i },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "si bien que + cond", pattern: /\bsi bien que\b.*(?:rait|raient)\b/i },
+    { point: "cause-consequence", rule: "cc-degree-tel", label: "un tel", pattern: /\bun tel\b/i },
+    { point: "cause-consequence", rule: "cc-degree-tel", label: "une telle", pattern: /\bune telle\b/i },
+    { point: "cause-consequence", rule: "cc-degree-tel", label: "de tels/telles", pattern: /\bde tels?\b|\bde telles\b/i },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "faim", pattern: /\bfaim\b/i },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "soif + que", pattern: /\bsoif qu/i },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "froid", pattern: /\bfroid\b/i },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "sommeil", pattern: /\bsommeil\b/i },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "peur", pattern: /\bpeur\b/i },
+    { point: "cause-consequence", rule: "cc-au-point-mood", label: "au point de", pattern: /\bau point d(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-au-point-mood", label: "au point que", pattern: /\bau point qu(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-au-point-mood", label: "interrogative si...que subj", pattern: /\?$/ },
+    { point: "cause-consequence", rule: "cc-au-point-mood", label: "tellement...que subj", pattern: /\btellement\b.*\bpuisse\b/i },
+    { point: "cause-consequence", rule: "cc-cest-pourquoi-family", label: "c'est pourquoi", pattern: /\bc'est pourquoi\b/i },
+    { point: "cause-consequence", rule: "cc-cest-pourquoi-family", label: "c'est pour cela que", pattern: /\bc'est pour cela que\b/i },
+    { point: "cause-consequence", rule: "cc-cest-pourquoi-family", label: "c'est pour ça que", pattern: /\bc'est pour ça que\b/i },
+    { point: "cause-consequence", rule: "cc-cest-pourquoi-family", label: "c'est la raison pour laquelle", pattern: /\bc'est la raison pour laquelle\b/i },
+    { point: "cause-consequence", rule: "cc-en-effet-vs-fait", label: "en effet", pattern: /\ben effet\b/i },
+    { point: "cause-consequence", rule: "cc-en-effet-vs-fait", label: "en fait", pattern: /\ben fait\b/i },
+    { point: "cause-consequence", rule: "cc-en-effet-vs-fait", label: "en réalité", pattern: /\ben réalité(?=$|[^\p{L}])/iu },
+    { point: "but", rule: "but-subject-control", label: "object control", pattern: /\b(?:envoyé|engagé)(?=$|[^\p{L}])/iu },
+    { point: "but", rule: "but-de-peur-crainte", label: "de peur de", pattern: /\bde peur d(?:'|e\b)/iu },
+    { point: "but", rule: "but-de-peur-crainte", label: "de crainte de", pattern: /\bde crainte d(?:'|e\b)/iu },
+    { point: "but", rule: "but-de-peur-crainte", label: "de peur que", pattern: /\bde peur qu(?:'|e\b)/iu },
+    { point: "but", rule: "but-de-peur-crainte", label: "de crainte que", pattern: /\bde crainte qu(?:'|e\b)/iu },
+    { point: "but", rule: "but-maniere-facon-sorte", label: "de manière à", pattern: /\bde manière à(?=$|[^\p{L}])/iu },
+    { point: "but", rule: "but-maniere-facon-sorte", label: "de façon à", pattern: /\bde façon à(?=$|[^\p{L}])/iu },
+    { point: "but", rule: "but-maniere-facon-sorte", label: "de sorte à", pattern: /\bde sorte à(?=$|[^\p{L}])/iu },
+    { point: "but", rule: "but-maniere-facon-sorte", label: "de façon à ce que", pattern: /\bde façon à ce qu(?:'|e\b)/iu },
+    { point: "but", rule: "but-verbs-viser-faire", label: "chercher + noun", pattern: /\bcherche\s+une\b/iu },
+    { point: "but", rule: "but-verbs-viser-faire", label: "tâcher de", pattern: /\btâch\p{L}*\s+de\b/iu },
+    { point: "but", rule: "but-verbs-viser-faire", label: "s'efforcer de", pattern: /\befforc\p{L}*\s+de\b/iu },
+    { point: "but", rule: "but-verbs-viser-faire", label: "veiller à ce que", pattern: /\bveill\p{L}*\s+à ce qu/iu },
+    { point: "but", rule: "but-motion-degree", label: "trop...pour + inf", pattern: /\btrop\b.*\bpour\b(?!\s+qu)/i },
+    { point: "but", rule: "but-motion-degree", label: "trop...pour que", pattern: /\btrop\b.*\bpour qu/i },
+    { point: "but", rule: "but-motion-degree", label: "assez...pour + inf", pattern: /\bassez\b.*\bpour\b(?!\s+qu)/i },
+    { point: "but", rule: "but-motion-degree", label: "assez...pour que", pattern: /\bassez\b.*\bpour qu/i },
+    { point: "but", rule: "but-register-histoire", label: "histoire de", pattern: /\bhistoire d(?:'|e\b)/i },
+    { point: "but", rule: "but-register-histoire", label: "afin de", pattern: /\bafin d(?:'|e\b)/i },
+    { point: "but", rule: "but-literary-admin-recog", label: "pour concessive", pattern: /\bpour\b.*\bn'en\b/i },
+  ];
+  for (const row of formChecklist) {
+    const pt = pointById(row.point);
+    const rule = pt.rules.find((r) => r.id === row.rule);
+    assert.ok(rule, `missing rule ${row.point}#${row.rule}`);
+    const hasEx = rule.ex.some(([fr]) => row.pattern.test(normCoverageText(fr)));
+    assert.ok(hasEx, `missing example for ${row.point}#${row.rule} [${row.label}]`);
+    const hasDrill = pt.drills.some((d) => {
+      if (d.g !== row.rule) return false;
+      const text = d.k === "x" ? `${d.q} ${d.a.join(" ")}` : d.k === "f" ? `${d.s} ${d.r.join(" ")}` : d.k === "t" ? `${d.s} ${d.a.join(" ")}` : d.s;
+      return row.pattern.test(text);
+    });
+    assert.ok(hasDrill, `missing drill for ${row.point}#${row.rule} [${row.label}]`);
+  }
+
   // 2. Exact cross-topic signatures across all 12 9a topics + related limits
   const expectedCross9a: Record<string, [string, ...string[]]> = {
     "aussi-therefore": ["registre-inversion#ri-aussi-therefore", "adverbes#adv-front-inversion", "cause-consequence#cc-dou-aussi-inv"],
@@ -6111,8 +6231,8 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     "cause-prep-noun": ["cause-consequence#cc-cause-prep", "nominalisation#nom-negation-connectors"],
     "cest-pourquoi-connector": ["cause-consequence#cc-conseq-basic", "mise-en-relief#mr-cest-parce-que"],
     "conj-vs-prep-infinitive": ["infinitif#inf-conj-pairs", "but#but-diff-subject-subj", "but#but-same-subject-inf"],
-    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-cause-formal"],
-    "dautant-que-cause": ["cause-consequence#cc-cause-formal", "comparaison-nuances#cn-dautant-plus"],
+    "dautant-plus-cause": ["comparaison-nuances#cn-dautant-plus", "cause-consequence#cc-dautant-cause"],
+    "dautant-que-cause": ["cause-consequence#cc-dautant-cause", "comparaison-nuances#cn-dautant-plus"],
     "de-sorte-que-mood": ["but#but-de-sorte-mood", "cause-consequence#cc-conseq-basic", "subj-indicatif#mood-de-sorte-que"],
     "dou-noun-result": ["cause-consequence#cc-dou-aussi-inv", "relatifs-composes#rc-ou-ext"],
     "non-que-cause-subj": ["cause-consequence#cc-non-que-subj", "subj-indicatif#mood-subj-conjs"],
@@ -6146,18 +6266,21 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
   assert.ok((pointById("relatifs-composes").related ?? []).includes("cause-consequence"));
   assert.ok((pointById("subj-indicatif").related ?? []).includes("cause-consequence"));
 
-  // 3. Frozen hits & LT baseline reduced to 0 for both points + pv3 discourse absolutism removed
+  // 3. Frozen hits & LT baseline reduced to 0 for both points + 4 discourse slots + pv3/ft4 wording
   const frozen = JSON.parse(readFileSync("data/grammar/checks/frozen.json", "utf8")) as { id: string }[];
   const batchFrozen = frozen.filter(
-    (f) => f.id.startsWith("cause-consequence:") || f.id.startsWith("but:") || f.id === "discourse:disc-passif:pv3",
+    (f) =>
+      f.id.startsWith("cause-consequence:") ||
+      f.id.startsWith("but:") ||
+      ["discourse:disc-passif:pv3", "discourse:disc-futur:ft4", "discourse:disc-lexical-nominalisation:nm2", "discourse:disc-lexical-nominalisation:nm4"].includes(f.id),
   );
-  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9a + pv3, got ${batchFrozen.length}`);
+  assert.equal(batchFrozen.length, 0, `expected 0 frozen hits for 9a + discourse slots, got ${batchFrozen.length}`);
   const ltBase = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as { entries: { point: string }[] };
   assert.equal(ltBase.entries.filter((e) => e.point === "cause-consequence" || e.point === "but").length, 0);
   const discourseSrc = readFileSync("src/lib/grammar-discourse.ts", "utf8");
   assert.doesNotMatch(discourseSrc, /grâce à 只用于积极原因/u, "pv3 must not claim grâce à is only for positive causes");
 
-  // 4. Preserve but.drills[42] lock & spotlight independent gradeWritten probes
+  // 4. Preserve but.drills[42] lock & all 12 BASE drill-changes.json migrations
   assert.equal(butPt.drills[42].id, "but:1lf9vsq");
   assert.equal(butPt.drills[42].s, "Nous sommes partis une heure plus tôt de peur de rater notre correspondance.");
   assert.equal(butPt.drills[42].g, "but-de-peur-crainte");
@@ -6167,15 +6290,20 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.ok(hit && (hit.k === "t" || hit.k === "f" || hit.k === "x"), `expected written drill ${did}`);
     return hit;
   };
-  // zehs42, 134xcwm, 1xj4deu, 1w9ikca, 1gd13b, 10loxns replaced and migrated in drill-changes.json
   const changes = JSON.parse(readFileSync("data/grammar/drill-changes.json", "utf8")) as { from: string; to?: string }[];
   const expectedMoves: [string, string, GrammarPoint][] = [
     ["cause-consequence:zehs42", "cause-consequence:jt35o3", ccPt],
-    ["cause-consequence:134xcwm", "cause-consequence:1na32ia", ccPt],
-    ["cause-consequence:1xj4deu", "cause-consequence:1p5ue9x", ccPt],
+    ["cause-consequence:134xcwm", "cause-consequence:107vubo", ccPt],
+    ["cause-consequence:1xj4deu", "cause-consequence:1b84dc1", ccPt],
     ["cause-consequence:1w9ikca", "cause-consequence:1eu8g0y", ccPt],
     ["cause-consequence:1gd13b", "cause-consequence:x2yd2e", ccPt],
+    ["cause-consequence:i766kp", "cause-consequence:ql4er7", ccPt],
+    ["cause-consequence:1av6hp", "cause-consequence:1dl23ol", ccPt],
     ["but:10loxns", "but:nga901", butPt],
+    ["but:nkmzvh", "but:4ytzjm", butPt],
+    ["but:196mnmh", "but:vhmy3y", butPt],
+    ["but:1ghrl8j", "but:1tyw3ki", butPt],
+    ["but:19p8ktx", "but:9zti40", butPt],
   ];
   for (const [from, to, pt] of expectedMoves) {
     assert.equal(pt.drills.some((d) => d.id === from), false, `${from} must be replaced`);
@@ -6188,32 +6316,134 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.ok(!picked.some((d) => drillId(pt.id, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
   }
 
+  // Non-homophonous mood check for but:4ytzjm (replaces nkmzvh): s'enfuit (ind) !== s'enfuie (subj)
+  const enfuir = conjugate("enfuir");
+  assert.ok(enfuir && enfuir.forms.pres[2] !== enfuir.forms.subj[2]);
+  const d4ytzjm = butPt.drills.find((d) => d.id === "but:4ytzjm");
+  assert.ok(d4ytzjm && d4ytzjm.k === "c" && d4ytzjm.o[0] === "ne s'enfuie");
+
   // ozuji4 non-absolutist
   const ozuji4 = ccPt.drills.find((d) => d.id === "cause-consequence:ozuji4");
   assert.ok(ozuji4 && ozuji4.k === "c");
   assert.doesNotMatch(Object.values(ozuji4.e ?? {}).join(" "), /绝对|只能/u);
 
-  // Spotlight gradeWritten checks
-  const d14tui0 = writtenById(ccPt, "cause-consequence:14tui0");
-  assert.equal(gradeWritten(d14tui0, "à cause de").result, "right");
-  assert.equal(gradeWritten(d14tui0, "en raison de").result, "right");
-  assert.equal(gradeWritten(d14tui0, "parce que").result, "wrong");
-
-  const d1na = writtenById(ccPt, "cause-consequence:1na32ia");
-  for (const ok of ["c'est pourquoi", "c'est pour cela que", "c'est pour ça que", "c'est pour cette raison que", "c'est la raison pour laquelle"]) {
-    assert.equal(gradeWritten(d1na, ok).result, "right", `1na32ia must accept ${ok}`);
+  // 5. Independent R1 gradeWritten counterexample regressions (all R1-reported inputs + negatives)
+  for (const did of ["cause-consequence:14tui0", "cause-consequence:1eu8g0y"]) {
+    const d = writtenById(ccPt, did);
+    for (const ok of ["à cause de", "en raison de", "compte tenu de", "étant donnée", "étant donné", "par suite de", "vu"]) {
+      assert.equal(gradeWritten(d, ok).result, "right", `${did} must accept ${ok}`);
+    }
+    assert.equal(gradeWritten(d, "parce que").result, "wrong");
   }
-  assert.equal(gradeWritten(d1na, "c'est pourquoi que").result, "wrong");
-
-  const dx2y = writtenById(ccPt, "cause-consequence:x2yd2e");
-  for (const ok of ["parce qu'il", "car il", "puisqu'il", "étant donné qu'il", "vu qu'il", "du fait qu'il"]) {
-    assert.equal(gradeWritten(dx2y, ok).result, "right", `x2yd2e must accept ${ok}`);
+  for (const [pt, did, oks, bad] of [
+    [ccPt, "cause-consequence:hstq09", ["Puisque", "Dès lors que", "Du moment que", "Comme"], "Car"],
+    [ccPt, "cause-consequence:ne1izo", ["Comme", "Dès lors que", "Du moment que", "Puisque"], "Car"],
+    [ccPt, "cause-consequence:pa7vgu", ["Comme il", "Dès lors qu'il", "Du moment qu'il", "Puisqu'il"], "Car il"],
+    [ccPt, "cause-consequence:f9pbh3", ["car", "parce que", "dès lors que", "du moment que"], "comme"],
+    [ccPt, "cause-consequence:x2yd2e", ["parce qu'il", "car il", "dès lors qu'il", "du moment qu'il"], "à cause qu'il"],
+    [butPt, "but:glc68p", ["parce que", "car", "dès lors que", "du moment que"], "pour que"],
+  ] as [GrammarPoint, string, string[], string][]) {
+    const d = writtenById(pt, did);
+    for (const ok of oks) assert.equal(gradeWritten(d, ok).result, "right", `${did} must accept ${ok}`);
+    assert.equal(gradeWritten(d, bad).result, "wrong", `${did} must reject ${bad}`);
   }
-  assert.equal(gradeWritten(dx2y, "à cause qu'il").result, "wrong");
+
+  const d11l = writtenById(ccPt, "cause-consequence:11l942h");
+  for (const ok of [
+    "Il y a un tel brouillard sur la côte qu'on ne distingue même plus le phare.",
+    "Il y a un tel brouillard sur la côte que l'on ne distingue même plus le phare.",
+    "Il y a tant de brouillard sur la côte qu'on ne distingue même plus le phare.",
+    "Il y a tellement de brouillard sur la côte que l'on ne distingue même plus le phare.",
+  ]) {
+    assert.equal(gradeWritten(d11l, ok).result, "right", `11l942h must accept ${ok}`);
+  }
+
+  // Narrowed single-token error fixes replacing open-ended 1na32ia / 1p5ue9x / 1swgp3
+  const d107 = writtenById(ccPt, "cause-consequence:107vubo");
+  assert.equal(gradeWritten(d107, "je").result, "right");
+  assert.equal(gradeWritten(d107, "que je").result, "wrong");
+  const d1b8 = writtenById(ccPt, "cause-consequence:1b84dc1");
+  assert.equal(gradeWritten(d1b8, "cela").result, "right");
+  assert.equal(gradeWritten(d1b8, "ça").result, "wrong");
+  const d1yw = writtenById(ccPt, "cause-consequence:1yw3ate");
+  assert.equal(gradeWritten(d1yw, "de").result, "right");
+  assert.equal(gradeWritten(d1yw, "des").result, "wrong");
+
+  const dDoa = writtenById(ccPt, "cause-consequence:doa39e");
+  for (const ok of ["en fait", "en réalité", "en vérité"]) {
+    assert.equal(gradeWritten(dDoa, ok).result, "right", `doa39e must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(dDoa, "en effet").result, "wrong");
+
+  const dIzo = writtenById(ccPt, "cause-consequence:1izo9ul");
+  for (const ok of ["par conséquent", "donc", "en conséquence", "de ce fait", "dès lors", "ainsi", "par suite"]) {
+    assert.equal(gradeWritten(dIzo, ok).result, "right", `1izo9ul must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(dIzo, "donc par conséquent").result, "wrong");
 
   const djt = writtenById(ccPt, "cause-consequence:jt35o3");
   assert.equal(gradeWritten(djt, "a-t-il été").result, "right");
   assert.equal(gradeWritten(djt, "a-il été").result, "wrong");
+
+  const d7yy = writtenById(butPt, "but:7yy9y9");
+  for (const ok of ["de manière à", "de façon à", "de sorte à"]) {
+    assert.equal(gradeWritten(d7yy, ok).result, "right", `7yy9y9 must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(d7yy, "de manière de").result, "wrong");
+
+  // Closed replacements for 1ghrl8j / 19p8ktx / 196mnmh
+  assert.equal(gradeWritten(writtenById(butPt, "but:1tyw3ki"), "compreniez").result, "right");
+  assert.equal(gradeWritten(writtenById(butPt, "but:1tyw3ki"), "comprenez").result, "wrong");
+  assert.equal(gradeWritten(writtenById(butPt, "but:9zti40"), "de").result, "right");
+  assert.equal(gradeWritten(writtenById(butPt, "but:9zti40"), "à").result, "wrong");
+  assert.equal(gradeWritten(writtenById(butPt, "but:vhmy3y"), "pour").result, "right");
+  assert.equal(gradeWritten(writtenById(butPt, "but:vhmy3y"), "afin de").result, "wrong");
+
+  for (const [did, verb, elided] of [
+    ["but:1fzz9sg", "réussir", false],
+    ["but:1rf2uks", "arriver", true],
+    ["but:1qfl1h8", "rester", false],
+  ] as [string, string, boolean][]) {
+    const d = writtenById(butPt, did);
+    const prep = elided ? "d'" : "de ";
+    for (const ok of [
+      `dans l'intention ${prep}${verb}`,
+      `dans l'objectif ${prep}${verb}`,
+      `de sorte à ${verb}`,
+      `pour ${verb}`,
+    ]) {
+      assert.equal(gradeWritten(d, ok).result, "right", `${did} must accept ${ok}`);
+    }
+  }
+
+  const dc1w = writtenById(butPt, "but:c1w87i");
+  for (const ok of ["déposer", "pour déposer", "afin de déposer", "dans l'intention de déposer", "dans le but de déposer"]) {
+    assert.equal(gradeWritten(dc1w, ok).result, "right", `c1w87i must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(dc1w, "à déposer").result, "wrong");
+
+  const dkew = writtenById(butPt, "but:kew60q");
+  for (const ok of ["que personne ne se perde", "pour que personne ne se perde", "afin que personne ne se perde"]) {
+    assert.equal(gradeWritten(dkew, ok).result, "right", `kew60q must accept ${ok}`);
+  }
+  assert.equal(gradeWritten(dkew, "que personne ne se perd").result, "wrong");
+
+  const dwp = writtenById(butPt, "but:wp091l");
+  for (const ok of [
+    "Le musée propose des audioguides pour que la visite devienne plus vivante et que chacun comprenne les œuvres.",
+    "Pour que la visite devienne plus vivante et que chacun comprenne les œuvres, le musée propose des audioguides.",
+  ]) {
+    assert.equal(gradeWritten(dwp, ok).result, "right", `wp091l must accept swapped order: ${ok}`);
+  }
+
+  const d1x9 = writtenById(butPt, "but:1x98eb");
+  for (const ok of [
+    "Pendant un an, j'ai économisé pour financer mon voyage au Canada.",
+    "J'ai économisé pendant un an pour financer mon voyage au Canada.",
+    "Pour financer mon voyage au Canada, j'ai économisé pendant un an.",
+  ]) {
+    assert.equal(gradeWritten(d1x9, ok).result, "right", `1x98eb must accept ${ok}`);
+  }
 
   const qw3 = writtenById(butPt, "but:qw3z3k");
   for (const ok of [
@@ -6229,4 +6459,32 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
   const y87 = writtenById(butPt, "but:y87mn2");
   assert.equal(gradeWritten(y87, "ne soit").result, "right");
   assert.equal(gradeWritten(y87, "ne soit pas").result, "wrong");
+
+  // 6. Real slotContextsFor + gradeSlot R2 discourse regressions (pv3, ft4, nm2, nm4)
+  const checkDiscourseSlot = (exId: string, slotId: string, oks: string[], bads: string[]) => {
+    const ex = DISCOURSE_EXERCISES.find((e) => e.id === exId);
+    if (!ex) assert.fail(`missing discourse exercise ${exId}`);
+    const slot = ex.slots.find((s) => s.id === slotId);
+    if (!slot) assert.fail(`missing slot ${exId}:${slotId}`);
+    const parts = ex.text.split(/(\{\{\d+\}\})/g);
+    for (const ok of oks) {
+      const slotCtx: { before: string; after: string } = slotContextsFor(parts, ex.slots, { [slotId]: ok })[slotId];
+      assert.equal(gradeSlot(slot, ok, slotCtx), "right", `${exId}:${slotId} must accept ${ok}`);
+    }
+    for (const bad of bads) {
+      const slotCtx: { before: string; after: string } = slotContextsFor(parts, ex.slots, { [slotId]: bad })[slotId];
+      assert.equal(gradeSlot(slot, bad, slotCtx), "wrong", `${exId}:${slotId} must reject ${bad}`);
+    }
+    return slot;
+  };
+  checkDiscourseSlot("disc-passif", "pv3", ["par suite de", "compte tenu de", "étant donnée", "en raison de", "à cause de"], ["grâce à", "parce que"]);
+  const ft4Slot = checkDiscourseSlot(
+    "disc-futur",
+    "ft4",
+    ["de manière que", "de façon que", "de sorte que", "pour que", "afin que", "de manière à ce que", "de façon à ce que"],
+    ["afin de", "parce que"],
+  );
+  assert.ok(ft4Slot.why.includes("pour que") && ft4Slot.why.includes("afin que"), "ft4.why must cover pour que as well as afin que");
+  checkDiscourseSlot("disc-lexical-nominalisation", "nm2", ["étant donnés", "étant donné", "vu"], ["compte tenu de", "grâce à"]);
+  checkDiscourseSlot("disc-lexical-nominalisation", "nm4", ["vu", "étant donné", "par suite de", "du fait de", "compte tenu de"], ["faute de", "en vue de"]);
 });

@@ -28,12 +28,13 @@
     { "id": "N-07", "by": "neon", "text": "tâcher de、s'efforcer de、veiller à ce que" },
     { "id": "N-08", "by": "neon", "text": "运动动词区分 venir de 与 assez / trop 程度目的" },
     { "id": "N-09", "by": "neon", "text": "histoire que、dans le but que 与公文套语" },
+    { "id": "N-10", "by": "neon", "text": "pour + 不定式或形容词表让步辨认" },
     { "id": "O-01", "by": "opus", "text": "普通同主语规范与对比强调例外" },
     { "id": "O-02", "by": "opus", "text": "无人称与宾语控制下的同主语判断" },
     { "id": "O-03", "by": "opus", "text": "过去主句现代与文学分层、名词补语与受益时长" },
     { "id": "O-04", "by": "opus", "text": "赘词 ne 可省与真否定 ne … pas 区分" },
     { "id": "O-05", "by": "opus", "text": "方式型 à ce que、de sorte à ce que 与三种双读法" },
-    { "id": "O-06", "by": "opus", "text": "faire en sorte 两结构与 viser 名词不定式" },
+    { "id": "O-06", "by": "opus", "text": "faire en sorte 两结构与 viser/chercher 名词不定式" },
     { "id": "O-07", "by": "opus", "text": "并列重复省略、运动动词可选 pour 与程度目的" },
     { "id": "O-08", "by": "opus", "text": "histoire 两接法与 dans le but que 规范定位" }
   ],
@@ -200,7 +201,7 @@
         { "s": "Elle joue du piano uniquement pour le plaisir, sans jamais participer à des concours." },
         { "s": "Les candidats suivent un stage intensif en vue de l'examen d'entrée en septembre." },
         { "s": "La mairie publie ce livret dans un but de prévention auprès des jeunes conducteurs." },
-        { "s": "Il court dix kilomètres chaque dimanche afin de sa santé, sans chercher la performance." }
+        { "s": "Il court dix kilomètres chaque dimanche afin de le plaisir de courir, sans chercher la performance." }
       ],
       "refs": [
         {
@@ -226,9 +227,9 @@
         "Cet athlète a été suspendu {p:pour avoir enfreint} le règlement."
       ],
       "drills": [
-        { "s": "J'ai préparé ce gâteau au chocolat pour mes collègues : ici, « pour » indique le destinataire." },
-        { "s": "Elle part à Bordeaux pour trois jours : ici, « pour » marque la durée prévue du séjour." },
-        { "s": "Cet athlète a été suspendu pour avoir enfreint le règlement : ici, « pour » exprime la cause passée." }
+        { "s": "J'ai préparé ce gâteau au chocolat pour mes collègues du bureau." },
+        { "s": "Elle part en déplacement à Bordeaux pour trois jours." },
+        { "s": "Cet athlète a été suspendu trois mois pour avoir enfreint le règlement lors de la finale." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "pour 表受益者、时长与过去原因的语义边界", "status": "unchecked" }
@@ -240,8 +241,8 @@
       "kind": "error",
       "strength": "must",
       "rule": "but-subject-control",
-      "claim": "句首 pour + 不定式的隐含施事须与主句施事衔接，避免接抽象静态主语构成悬垂不定式（如 *Pour réussir, la régularité est utile）。",
-      "cue": "避免接抽象静态主语造成悬垂不定式",
+      "claim": "正式书面语中，句首 pour + 不定式的隐含施事推荐与主句施事衔接，避免接抽象静态主语构成悬垂不定式（如 *Pour réussir, la régularité est utile；口语或无歧义时常见宽容用法）。",
+      "cue": "正式书面推荐遵守，口语或无歧义时常见",
       "wrong": [
         "Pour réussir cet examen, la régularité est utile.",
         "Pour réussir, la régularité est utile"
@@ -250,11 +251,17 @@
         "{p:Pour} limiter le bruit, le conseil municipal a réduit la vitesse."
       ],
       "drills": [
-        { "s": "Pour réussir cet examen oral, il faut pratiquer à voix haute chaque matin." },
-        { "s": "Pour limiter le bruit dans le quartier, le conseil municipal a réduit la vitesse à trente kilomètres-heure." }
+        { "s": "Pour réussir cet examen oral, il faut s'entraîner à voix haute chaque matin." },
+        { "s": "Pour limiter le bruit dans le quartier, la mairie a réduit la vitesse à trente kilomètres-heure." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "句首目的不定式的逻辑主语控制与悬垂规避", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Sujet de l'infinitif complément de phrase",
+          "topic": "句首目的不定式逻辑主语控制规范与口语/无歧义宽容度",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24711/la-syntaxe/les-subordonnees/sujet-de-linfinitif-complement-de-phrase"
+        }
       ],
       "from": ["A-06", "N-04"]
     },
@@ -263,20 +270,20 @@
       "kind": "condition",
       "strength": "must",
       "rule": "but-subject-control",
-      "claim": "泛指无人称主句（il faut）、隐含施事被动句（a été construite pour）以及不定式带宾语代词（pour t'aider）均构成合法的逻辑主语控制。",
-      "cue": "逻辑控制自然成立",
+      "claim": "泛指无人称主句（il faut）、隐含施事被动句（a été construite pour）以及由主句宾语充当不定式逻辑施事的宾语控制（engager une architecte pour rénover）均构成合法的逻辑主语控制。",
+      "cue": "逻辑控制均自然成立",
       "examples": [
         "{p:Pour} éviter les bouchons, {k:il faut} partir avant sept heures.",
         "Cette passerelle a été construite {p:pour} sécuriser la traversée.",
-        "Je t'envoie ces fiches {p:pour t'aider} à préparer l'entretien."
+        "La mairie a engagé une architecte {p:pour} rénover la médiathèque."
       ],
       "drills": [
         { "s": "Pour éviter les embouteillages du matin, il faut partir avant sept heures." },
         { "s": "Cette passerelle a été construite pour sécuriser la traversée des écoliers." },
-        { "s": "Je t'ai transmis ces fiches pour t'aider à préparer ton entretien de demain." }
+        { "s": "La mairie a engagé une architecte pour rénover la médiathèque avant l'automne." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称、被动隐含施事与宾语代词不定式控制", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称、被动隐含施事与宾语控制（engager qqn pour + inf）", "status": "unchecked" }
       ],
       "from": ["A-06", "N-04", "O-02"]
     },
@@ -307,15 +314,18 @@
       "cue": "不定式或直接接名词短语",
       "examples": [
         "Il a noté l'adresse {k:de peur de} l'oublier.",
+        "Les randonneurs rentrent tôt {k:de crainte de} se perdre dans le brouillard.",
         "Le concert passe en salle {k:de peur d'}un orage.",
         "Elle vérifie le virement {k:de crainte d'}une erreur.",
-        "Elle ferme la fenêtre {k:de peur que} le chat ({k:ne}) {v:s'échappe}.",
+        "Elle ferme la fenêtre {k:de peur que} le chat ({k:ne}) {v:s'enfuie}.",
         "Parle doucement, {k:de crainte qu'}on {k:ne} t'{v:entende}."
       ],
       "drills": [
         { "s": "Nous sommes partis une heure plus tôt de peur de rater notre correspondance." },
+        { "s": "Les randonneurs sont rentrés tôt de crainte de se perdre dans le brouillard." },
         { "s": "Les organisateurs ont déplacé le spectacle dans la salle de peur d'un orage en soirée." },
         { "s": "Elle vérifie deux fois le virement de crainte d'une erreur de compte." },
+        { "s": "Elle a fermé la fenêtre de peur que le chat ne s'enfuie." },
         { "s": "Ferme bien la fenêtre de peur que l'humidité ne vienne abîmer les livres." },
         { "s": "Nous avons emporté une lampe de poche de peur que le courant ne soit coupé." }
       ],
@@ -339,7 +349,7 @@
       ],
       "drills": [
         { "s": "Il a caché le cadeau dans le placard de peur que sa fille ne le voie pas avant son anniversaire." },
-        { "s": "Elle a appelé le transporteur dès lundi de peur que le colis ne soit pas livré avant vendredi." }
+        { "s": "Elle a besoin de ce matériel samedi matin : elle a appelé le transporteur dès lundi de peur que le colis ne soit pas livré avant vendredi." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "de peur que 后赘词 ne 与真否定 ne … pas 语义对立", "status": "unchecked" }
@@ -351,7 +361,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "but-maniere-facon-sorte",
-      "claim": "同主语方式目的固定用 de manière à / de façon à + 不定式，不可受 afin de 影响误写介词 de（不写 *de manière de）。",
+      "claim": "同主语方式目的固定用 de manière à / de façon à / de sorte à + 不定式，不可受 afin de 影响误写介词 de（不写 *de manière de）。",
       "cue": "固定用介词 {p:à}，不写",
       "wrong": [
         "Il a adapté son horaire de manière de suivre ce cours.",
@@ -359,15 +369,17 @@
       ],
       "examples": [
         "Range tes affaires {k:de manière à} tout retrouver facilement.",
-        "Organisez vos notes {k:de façon à} répondre vite aux questions."
+        "Organisez vos notes {k:de façon à} répondre vite aux questions.",
+        "Ajustez le micro {k:de sorte à} être entendu de la salle."
       ],
       "drills": [
         { "s": "Range tes affaires de manière à tout retrouver facilement." },
         { "s": "Organisez vos notes de façon à répondre rapidement aux questions du jury." },
+        { "s": "Parlez lentement de manière à être bien compris." },
         { "s": "Il a adapté son emploi du temps de manière de suivre ce cours du soir." }
       ],
       "refs": [
-        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "de manière à / de façon à + 不定式固定介词 à", "status": "unchecked" }
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "de manière à / de façon à / de sorte à + 不定式固定介词 à", "status": "unchecked" }
       ],
       "from": ["A-08"]
     },
@@ -381,7 +393,8 @@
       "examples": [
         "Il divise la classe en groupes {k:de manière que} chacun {v:puisse} parler.",
         "Il explique les règles {k:de façon que} chaque bénévole {v:sache} agir.",
-        "Nous ajustons les horaires {k:de manière à ce que} chacun {v:puisse} venir."
+        "Nous ajustons les horaires {k:de manière à ce que} chacun {v:puisse} venir.",
+        "Il précise les consignes {k:de façon à ce que} le dossier {v:soit} complet."
       ],
       "drills": [
         { "s": "Il faut diviser la classe en petits groupes de manière que chaque étudiant puisse s'exprimer." },
@@ -405,7 +418,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "but-de-sorte-mood",
-      "claim": "de sorte que、de façon que 与 de manière que 均按语境区分语式：主观目的用虚拟式，客观既成结果用直陈式（对比仅表结果的 si bien que），归本点主讲并与「虚拟式还是直陈式」「原因和结果」互链。",
+      "claim": "de sorte que、de façon que 与 de manière que 均按语境区分语式：主观目的用虚拟式，客观结果用直陈式（de façon que + 直陈式现代偏少见/陈旧；对比仅表结果的 si bien que，含条件式假设），归本点主讲并与「虚拟式还是直陈式」「原因和结果」互链。",
       "cue": "均兼具目的与结果两重读法",
       "examples": [
         "Parle fort, {k:de sorte que} tout le monde t'{v:entende}.",
@@ -419,7 +432,7 @@
         { "s": "Parle plus fort, de sorte que tout le monde puisse t'entendre." },
         { "s": "Le panneau est tombé dans le couloir, de sorte que tout le monde l'a entendu." },
         { "s": "Notez bien les étapes de façon que votre collègue puisse reprendre le dossier sans hésiter." },
-        { "s": "Le gel a frappé les vergers pendant dix nuits, de façon que la récolte a été réduite de moitié." },
+        { "s": "Dans une chronique du siècle dernier, le gel a frappé les vergers pendant dix nuits, de façon que la récolte a été réduite de moitié." },
         { "s": "Il faut installer des rampes de manière que les personnes âgées puissent monter sans difficulté." },
         { "s": "Le vent a dissipé le brouillard à l'aube, de manière que le premier vol a pu décoller à l'heure." },
         { "s": "La mairie rénove la place de sorte que les habitants puissent s'y retrouver dès cet été." }
@@ -475,7 +488,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "but-verbs-viser-faire",
-      "claim": "掌握目的动词搭配：faire en sorte de + 不定式 / que + 虚拟式，viser à + 不定式但直接及物 viser + 目标名词，chercher à / tâcher de / s'efforcer de + 不定式，veiller à ce que + 虚拟式。",
+      "claim": "掌握目的动词搭配：faire en sorte de + 不定式 / que + 虚拟式，viser à / chercher à + 不定式（viser 接目标名词常用直接及物、亦见 viser à + 名词；chercher 直接及物接名词），现代常用 tâcher de / s'efforcer de + 不定式（接 à 偏书面或文学），veiller à ce que + 虚拟式。",
       "cue": "法语常用以下六组动词短语表达目的与努力方向",
       "examples": [
         "{k:Fais en sorte que} tout {v:soit} prêt à huit heures.",
@@ -483,6 +496,7 @@
         "Cette réforme {v:vise} {p:à} réduire les inégalités.",
         "Ce plan {v:vise} un objectif précis dès cette année.",
         "L'association {v:cherche} {p:à} sensibiliser le public.",
+        "Le laboratoire {v:cherche} une solution durable contre la sécheresse.",
         "Le directeur {v:tâche} {p:de} réunir son équipe, qui {v:s'efforce} {p:de} finir à temps.",
         "Elle {v:veille} {p:à ce que} chaque intervenant {v:dispose} du même temps."
       ],
@@ -492,12 +506,13 @@
         { "s": "Cette nouvelle loi vise à protéger les consommateurs contre les arnaques en ligne." },
         { "s": "Ce plan pluriannuel vise un objectif précis : réduire de moitié les émissions locales." },
         { "s": "Depuis des années, cette association cherche à sensibiliser le public au tri des déchets." },
+        { "s": "Le laboratoire cherche une solution durable pour réduire la consommation d'énergie." },
         { "s": "Le directeur tâche de réunir l'ensemble du personnel avant la fin du mois." },
         { "s": "Ces artisans s'efforcent de préserver un savoir-faire transmis depuis trois siècles." },
         { "s": "La coordinatrice veille à ce que chaque intervenant dispose du même temps de parole." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire en sorte de/que、viser (à)、tâcher/s'efforcer de、veiller à ce que", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire en sorte de/que、viser (à)、chercher (à)、tâcher/s'efforcer de (ou à)、veiller à ce que", "status": "unchecked" }
       ],
       "from": ["A-10", "N-06", "N-07", "O-06"]
     },
@@ -583,10 +598,14 @@
       "cue": "表示程度过度或足够以致能否完成某事时",
       "examples": [
         "Le médecin est {k:trop} fatigué {p:pour} reprendre la route seul.",
+        "Ce projet est {k:trop} vaste {k:pour qu'}une seule équipe {v:puisse} le mener.",
+        "Elle a travaillé {k:assez} longtemps {p:pour} maîtriser cette technique.",
         "La consigne est {k:assez} claire {k:pour que} chacun {v:puisse} remplir la fiche."
       ],
       "drills": [
         { "s": "Après cette garde de nuit, le médecin est trop fatigué pour reprendre la route seul." },
+        { "s": "Ce chantier est trop vaste pour qu'une seule équipe puisse le mener avant l'hiver." },
+        { "s": "Elle a pratiqué assez longtemps pour maîtriser les gestes techniques sans hésitation." },
         { "s": "Les explications sont assez claires pour que chaque participant puisse remplir le formulaire seul." }
       ],
       "refs": [
@@ -604,13 +623,15 @@
       "examples": [
         "On fait une pause, {k:histoire de} prendre l'air cinq minutes ?",
         "Nous soumettons ce rapport {p:en vue de} préparer la prochaine session.",
-        "La ville crée un fonds {p:dans le but de} soutenir les jeunes artisans."
+        "La ville crée un fonds {p:dans le but de} soutenir les jeunes artisans.",
+        "Le comité réunit les partenaires {p:afin de} valider le calendrier."
       ],
       "drills": [
         { "s": "On fait une petite pause, histoire de prendre l'air cinq minutes ?" },
         { "s": "— Tu viens marcher dix minutes au parc, histoire de te changer les idées ?" },
         { "s": "Madame la Ministre, nous soumettons ce rapport en vue de préparer la prochaine session." },
-        { "s": "La fondation lance une bourse annuelle dans le but de soutenir les jeunes chercheurs." }
+        { "s": "La fondation lance une bourse annuelle dans le but de soutenir les jeunes chercheurs." },
+        { "s": "Dans ce communiqué officiel, le comité convoque les partenaires afin de valider le calendrier annuel." }
       ],
       "refs": [
         { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "histoire de 口语语体与正式目的替换", "status": "unchecked" }
@@ -622,7 +643,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "but-literary-admin-recog",
-      "claim": "口语 histoire que、词典收录但书面有争议的 dans le but que、现代变体 de sorte à ce que、法律公文 à l'effet de / aux fins de 以及古典文学虚拟式未完成过去时均归细节层，读到能认。",
+      "claim": "口语 histoire que、词典收录但书面有争议的 dans le but que、当代可见但受法兰西学术院批评为不规范的 de sorte à ce que、法律公文 à l'effet de / aux fins de 以及古典文学虚拟式未完成过去时均归细节层，读到能认。",
       "cue": "均属「读到能认」层",
       "examples": [
         "Je baisse la musique, {k:histoire que} tu {v:puisses} finir ton appel.",
@@ -644,20 +665,37 @@
         {
           "source": "other",
           "title": "Dictionnaire Larousse : but",
-          "topic": "dans le but que 词典收录与规范争议",
+          "topic": "dans le but de 推荐替换（dans l'intention de / afin de）与 dans le but que 词典收录",
           "status": "checked",
           "url": "https://www.larousse.fr/dictionnaires/francais/but/11768"
         },
         {
-          "source": "oqlf",
-          "title": "Subjonctif ou indicatif après les subordonnants composés",
-          "topic": "de sorte à ce que 与目的复合连词变体",
-          "status": "checked",
-          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24238/la-grammaire/le-verbe/modes/subjonctif/subjonctif-ou-indicatif-apres-les-subordonnants-composes"
+          "source": "academie",
+          "title": "Dire, Ne pas dire : De sorte à ce que",
+          "topic": "法兰西学术院认定 de sorte à + 不定式成立、de sorte à ce que 冗余不规范",
+          "status": "unchecked"
         },
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "histoire que、à l'effet de / aux fins de 与文学虚拟式未完成过去时", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "histoire que、dans le but que 规范争议、à l'effet de / aux fins de 与文学虚拟式未完成过去时", "status": "unchecked" }
       ],
       "from": ["N-02", "N-09", "O-03", "O-05", "O-08"]
+    },
+    {
+      "id": "but-pour-concession-recog",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "but-literary-admin-recog",
+      "claim": "书面语中 pour + 不定式（常与 n'en … pas moins 呼应）可表让步「尽管……」，属于阅读辨认边界，注意与 pour 表目的区分。",
+      "cue": "书面让步结构",
+      "examples": [
+        "Ce projet, {p:pour} être modeste, n'en reste pas moins utile."
+      ],
+      "drills": [
+        { "s": "Ce projet, pour être modeste, n'en reste pas moins utile aux habitants du quartier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pour + 不定式（或形容词 + que）表让步", "status": "unchecked" }
+      ],
+      "from": ["N-10"]
     },
     {
       "id": "but-same-subject-blocker-from-clause",
@@ -701,10 +739,10 @@
         "neon": "提名 N-09，提出收录口语 histoire que、争议 dans le but que 与法律公文 à l'effet de / aux fins de。",
         "opus": "提名 O-05 与 O-08，核查 OQLF 与 Larousse 词条，确认上述变体均有词典或实际用例，主张分清简洁推荐形式与阅读辨认层，不笼统判错。"
       },
-      "ruling": "在 but-maniere-facon-sorte 中以 preferred 推荐简洁 de manière / façon que + 虚拟式，同时肯定 de manière / façon à ce que 合法；将口语 histoire que、有规范争议的 dans le but que、de sorte à ce que 及公文与文学时态收录至细节层 but-literary-admin-recog（recognize）。",
-      "reason": "OQLF 肯定 de manière / façon à ce que 存在且建议简洁用 que，Larousse 明确收录 dans le but que 并注明争议；分层讲清推荐写法与可辨认变体符合词典依据。",
-      "items": ["but-maniere-facon-que-vs-a-ce-que-pref", "but-literary-admin-and-variants-recog"],
-      "candidates": ["A-08", "A-12", "N-09", "O-05", "O-08"]
+      "ruling": "在 but-maniere-facon-sorte 中以 preferred 推荐简洁 de manière / façon que + 虚拟式（肯定 de manière / façon à ce que 合法，并收入法兰西学术院认可的 de sorte à + 不定式）；将口语 histoire que、有规范争议的 dans le but que、受法兰西学术院批评的 de sorte à ce que、公文套语、pour 让步辨认及文学时态收录至细节层 but-literary-admin-recog（recognize）。",
+      "reason": "OQLF 24238 肯定 de manière / façon à ce que 并指出 de façon que + 直陈式偏少见/陈旧；法兰西学术院《Dire, Ne pas dire》肯定 de sorte à + 不定式但评 de sorte à ce que 为冗余不规范；Larousse but 条针对 dans le but de 推荐 dans l'intention de / afin de，亦收录 dans le but que；分层标清推荐与辨认符合权威依据。",
+      "items": ["but-maniere-facon-que-vs-a-ce-que-pref", "but-literary-admin-and-variants-recog", "but-pour-concession-recog"],
+      "candidates": ["A-08", "A-12", "N-09", "N-10", "O-05", "O-08"]
     },
     {
       "id": "dec-but-de-sorte-volitional-fix-and-cross",

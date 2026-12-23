@@ -220,7 +220,7 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence (9a: r0 cc-cause-clause, r1 cc-cause-prep, r2 cc-conseq-basic, r3 cc-degree-result, r7 cc-degree-avoir-state), opposition-concession r5 oc-quel-que-soit, but (9a: r0 but-same-subject-inf, r2 but-pour-noun, r3 but-subject-control, r5 but-maniere-facon-sorte, r7 but-verbs-viser-faire)
+  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence (9a: r0 cc-cause-clause, r1 cc-cause-prep, r2 cc-conseq-basic, r8 cc-degree-tel, r9 cc-degree-avoir-state), opposition-concession r5 oc-quel-que-soit, but (9a: r0 but-same-subject-inf, r2 but-pour-noun, r3 but-subject-control, r5 but-maniere-facon-sorte, r7 but-verbs-viser-faire)
   "adverbes r0 *aiséement",
   "adverbes r1 *prudentement",
   "adverbes r1 *lentemment",
@@ -232,8 +232,8 @@ const LOCKED_WRONG = [
   "cause-consequence r0 *à cause que",
   "cause-consequence r1 *faute du temps",
   "cause-consequence r2 *c'est pourquoi que",
-  "cause-consequence r3 *des tels",
-  "cause-consequence r7 *tellement de faim",
+  "cause-consequence r8 *des tels",
+  "cause-consequence r9 *tellement de faim",
   "opposition-concession r5 *quelque soit",
   "but r0 *ne nous pas tromper",
   "but r2 *afin de sa santé",

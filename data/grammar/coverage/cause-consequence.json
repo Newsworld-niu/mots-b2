@@ -77,7 +77,7 @@
       ],
       "drills": [
         { "s": "Puisque tu es là, aide-moi à porter ça." },
-        { "s": "Nous pouvons reporter la livraison à jeudi, puisque le client n'ouvre son magasin que vendredi." }
+        { "s": "Nous l'avons déjà noté ensemble : nous pouvons reporter la livraison à jeudi, puisque le client n'ouvre son magasin que vendredi." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "puisque 已知前提原因从句", "status": "unchecked" }
@@ -98,8 +98,8 @@
       ],
       "drills": [
         { "s": "Comme il n'y avait plus de train, nous avons pris un taxi." },
-        { "s": "Il a fermé le volet comme le vent se levait sur la terrasse : ici, « comme » exprime le temps simultané." },
-        { "s": "Elle réagit comme sa sœur face aux imprévus : ici, « comme » introduit une comparaison." },
+        { "s": "Le téléphone a sonné comme j'ouvrais la porte d'entrée." },
+        { "s": "Elle réagit exactement comme sa sœur face aux imprévus." },
         { "s": "Nous avons pris le train de nuit, comme les vols du matin étaient tous complets." }
       ],
       "refs": [
@@ -183,12 +183,14 @@
       "examples": [
         "Le match a été annulé {p:à cause de} la pluie.",
         "La pianiste a progressé {p:grâce au} soutien de sa professeure.",
+        "Le quartier s'anime {p:grâce aux} initiatives des habitants.",
         "Bravo, {p:grâce à} ton retard, nous avons raté la correspondance !",
         "Ils ont choisi ce studio {p:à cause de} sa proximité avec la gare.",
         "Le vol est retardé {p:en raison de} la grève."
       ],
       "drills": [
         { "s": "La jeune pianiste a gagné le premier prix grâce au soutien de ses professeurs." },
+        { "s": "Le quartier s'est transformé grâce aux initiatives des habitants." },
         { "s": "Bravo, grâce à ton retard de quarante minutes, nous avons manqué la correspondance !" },
         { "s": "Ils ont choisi cet appartement à cause de sa proximité avec la gare." },
         { "s": "Le vol est annulé en raison d'une grève." }
@@ -203,8 +205,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cc-cause-prep",
-      "claim": "faute de（「因缺少」）直接接无冠词泛指抽象名词或动词不定式。",
-      "cue": "直接接无冠词泛指抽象名词",
+      "claim": "faute de（「因缺少」）接泛指抽象名词常规不加冠词，或直接接动词不定式。",
+      "cue": "接泛指抽象名词常规无冠词",
       "examples": [
         "{p:Faute de} temps, je n'ai pas pu terminer ce rapport.",
         "{p:Faute de} trouver un logement proche, il habite en banlieue."
@@ -254,24 +256,20 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cc-conseq-basic",
-      "claim": "donc 可置于分句之间或变位动词/助动词之后；voilà pourquoi 不加 que，c'est pour cela que 与 c'est pour cette raison que 须保留 que。",
+      "claim": "donc 可置于分句之间或变位动词/助动词之后；voilà pourquoi 与 c'est pourquoi 一样后直接接主语、不加 que。",
       "cue": "既可放分句之间也可插在变位动词或助动词之后",
       "examples": [
         "Il a raté son train, {k:donc} il arrive en retard.",
         "Le dossier est complet ; il a {k:donc} été validé dès mardi.",
-        "Le réseau a sauté ; {k:voilà pourquoi} les feux restent éteints.",
-        "Le loyer a augmenté ; {k:c'est pour cela que} la boutique déménage.",
-        "Les bus passent moins souvent ; {k:c'est pour cette raison que} nous venons à vélo."
+        "Le réseau a sauté ; {k:voilà pourquoi} les feux restent éteints."
       ],
       "drills": [
-        { "s": "Il a raté son train, donc il est arrivé en retard." },
+        { "s": "Il a raté son train de huit heures, donc il est arrivé en retard au bureau." },
         { "s": "Le dossier est complet ; il a donc été approuvé dès la première séance." },
-        { "s": "Le réseau électrique a sauté pendant l'orage ; voilà pourquoi les feux sont éteints." },
-        { "s": "Le loyer a augmenté de vingt pour cent ; c'est pour cela que la librairie déménage." },
-        { "s": "Les horaires de bus ont été réduits ; c'est pour cette raison que nous venons à vélo." }
+        { "s": "Le réseau électrique a sauté pendant l'orage ; voilà pourquoi les feux sont éteints." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "donc 句内位置与结果连接短语变体", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "donc 句内位置与 voilà pourquoi 结构", "status": "unchecked" }
       ],
       "from": ["A-09", "N-08", "O-05"]
     },
@@ -290,7 +288,7 @@
         "Le pont est fermé ; {k:c'est pourquoi} le bus change d'itinéraire."
       ],
       "drills": [
-        { "s": "Les billets partent très vite ; c'est pourquoi que je réserve dès ce soir." }
+        { "s": "Les billets partent très vite ; c'est pourquoi que je vais réserver dès ce soir." }
       ],
       "cross": {
         "topic": "cest-pourquoi-connector",
@@ -307,14 +305,16 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "cc-conseq-basic",
-      "claim": "si bien que 仅引出事实结果、接直陈式不表目的；de sorte que 接直陈式表客观结果，其与目的虚拟式的语式分工归「目的」主讲。",
-      "cue": "仅引出客观发生的事实结果、接直陈式，不表目的",
+      "claim": "si bien que 仅引出结果、不表目的：陈述既成事实接直陈式，假设语境可接条件式引出推演结果；de sorte que 接直陈式表客观结果，其与目的虚拟式的语式分工归「目的」主讲。",
+      "cue": "陈述既成事实时接直陈式，在假设语境下则可接条件式",
       "examples": [
         "Il a plu toute la nuit, {k:si bien que} la route {v:est} fermée.",
+        "Si cette ligne fermait, les voyageurs feraient un détour, {k:si bien que} le trajet {v:prendrait} une heure de plus.",
         "L'incendie a coupé les câbles, {k:de sorte que} le quartier {v:est} sans courant."
       ],
       "drills": [
         { "s": "L'orage a coupé les lignes téléphoniques, si bien que le refuge est injoignable depuis midi." },
+        { "s": "Si cette ligne fermait en hiver, les voyageurs feraient un détour, si bien que le trajet prendrait une heure de plus." },
         { "s": "L'incendie a endommagé les câbles, de sorte que le quartier est privé d'électricité depuis ce matin." },
         { "s": "Les vents ont soufflé toute la journée, de sorte que plusieurs navires sont restés au port." }
       ],
@@ -330,7 +330,7 @@
         {
           "source": "oqlf",
           "title": "Subjonctif ou indicatif après les subordonnants composés",
-          "topic": "si bien que 直陈式与 de sorte que 语式分工",
+          "topic": "si bien que 直陈式/条件式与 de sorte que 语式分工",
           "status": "checked",
           "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24238/la-grammaire/le-verbe/modes/subjonctif/subjonctif-ou-indicatif-apres-les-subordonnants-composes"
         }
@@ -342,7 +342,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cc-degree-result",
-      "claim": "程度结果按词性分工：形容词/副词用 si / tellement … que，动词用 tant / tellement … que（复合时态置助动词后），名词用 tant de / tellement de 或性数配合的 un(e) tel(le) / de tel(le)s … que。",
+      "claim": "程度结果按词性分工：形容词/副词用 si / tellement … que，动词用 tant / tellement … que（复合时态置助动词后），名词用 tant de / tellement de + 无冠词名词 + que。",
       "cue": "须严格按被修饰成分选词",
       "examples": [
         "Elle était {k:si} fatiguée {k:qu'}elle s'est endormie dans le bus.",
@@ -350,47 +350,67 @@
         "Il travaille {k:tellement} {k:qu'}il n'a plus de temps libre.",
         "Elle a {k:tant} marché dans la ville {k:qu'}elle n'en peut plus.",
         "Il y avait {k:tant de} monde {k:qu'}on ne pouvait pas entrer.",
-        "Ce dossier demande {k:tellement de} vérifications {k:qu'}on finit tard.",
-        "Il y avait {k:une telle} foule {k:qu'}on avançait à peine.",
-        "Elle a fait {k:de tels} progrès {k:qu'}elle anime déjà les réunions."
+        "Ce dossier demande {k:tellement de} vérifications {k:qu'}on finit tard."
       ],
       "drills": [
         { "s": "Elle était si fatiguée qu'elle s'est endormie dans le bus." },
         { "s": "Ce train roule tellement vite qu'on rejoint Lyon en deux heures." },
         { "s": "Il travaille tellement qu'il n'a plus de vie sociale." },
         { "s": "Elle a tant marché dans la vieille ville qu'elle n'en peut plus." },
-        { "s": "Ce dossier demande tellement de vérifications que l'équipe travaille jusqu'à vingt heures." },
-        { "s": "Il y avait une telle foule qu'on ne pouvait plus avancer." },
-        { "s": "Elle a fait de tels progrès en six mois qu'elle anime déjà des réunions en français." }
+        { "s": "Ce dossier demande tellement de vérifications que l'équipe travaille jusqu'à vingt heures." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度结果从句词性分工与 tel 配合", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度结果从句词性分工与复合时态位置", "status": "unchecked" }
       ],
-      "from": ["A-12", "N-10", "O-06"]
+      "from": ["A-12", "O-06"]
     },
     {
-      "id": "cc-degree-err-pos-and-des-tels",
+      "id": "cc-degree-err-pos",
       "kind": "error",
       "strength": "must",
       "rule": "cc-degree-result",
-      "claim": "避免词性错配（如 *si de + 名词、*tant + 形容词、*si + 动词）以及复数名词前误写 *des tels / *des telles（须写 de tels / de telles）。",
+      "claim": "避免程度副词与词性错配（如 *si de + 名词、*tant + 形容词、*si + 动词）。",
       "cue": "把修饰形容词的 si 错用到名词前",
       "wrong": [
-        "Il y avait si de monde qu'on est partis.",
+        "Il y avait si de monde qu'on est partis."
+      ],
+      "examples": [
+        "Il y avait {k:tant de} monde {k:qu'}on ne pouvait pas entrer."
+      ],
+      "drills": [
+        { "s": "Il a si neigé cette nuit que les routes de montagne sont impraticables." },
+        { "s": "Ce quartier est devenu tant cher que beaucoup d'étudiants doivent déménager." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "si / tant / tellement 词性错配纠正", "status": "unchecked" }
+      ],
+      "from": ["A-12", "O-06"]
+    },
+    {
+      "id": "cc-degree-tel-agreement-and-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cc-degree-tel",
+      "claim": "程度形容词 tel 随名词性数配合为 un tel / une telle / de tels / de telles … que，复数名词前须写 de tels / de telles（不写 *des tels）。",
+      "cue": "还可用程度形容词 tel 随名词性数配合引出结果从句",
+      "wrong": [
         "La tempête a causé des telles pertes que le port reste fermé.",
         "des tels"
       ],
       "examples": [
-        "Il y avait {k:tant de} monde {k:qu'}on ne pouvait pas entrer.",
-        "Elle a fait {k:de tels} progrès {k:qu'}elle anime déjà les réunions."
+        "Le conférencier a rencontré {k:un tel} succès {k:que} la salle était pleine.",
+        "Il y avait {k:une telle} foule {k:qu'}on avançait à peine.",
+        "Elle a fait {k:de tels} progrès {k:qu'}elle anime déjà les réunions.",
+        "La tempête a causé {k:de telles} pertes {k:que} le port reste fermé."
       ],
       "drills": [
-        { "s": "Il a si neigé cette nuit que les routes de montagne sont impraticables." },
-        { "s": "Ce quartier est devenu tant cher que beaucoup d'étudiants doivent déménager." },
+        { "s": "Le conférencier a rencontré un tel succès que la salle s'est révélée trop petite." },
+        { "s": "Il y avait une telle foule qu'on ne pouvait plus avancer." },
+        { "s": "Elle a fait de tels progrès en six mois qu'elle anime déjà des réunions en français." },
         { "s": "La tempête a causé des telles pertes que le port reste fermé toute la semaine." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de tels / de telles 复数前缩合规则", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un tel / une telle / de tels / de telles 性数配合与复数前 de", "status": "unchecked" }
       ],
       "from": ["A-12", "N-10", "O-06"]
     },
@@ -399,17 +419,19 @@
       "kind": "exception",
       "strength": "preferred",
       "rule": "cc-cause-formal",
-      "claim": "étant donné 置于名词前通常不变形（亦有配合用例，推荐不变形），置于名词后须随名词性数配合；接完整从句用 étant donné que + 直陈式。",
+      "claim": "étant donné 置于名词前通常不变形（亦有配合用例，推荐不变形），置于名词后须随名词性数配合；接完整从句用 étant donné que + 直陈式；compte tenu de 仅作介词短语接名词。",
       "cue": "置于名词前通常不变形（亦有配合用例，推荐不变形），置于名词后须随名词性数配合",
       "examples": [
         "{k:Étant donné} les circonstances, la réunion est reportée.",
         "Ces conditions {k:étant données}, le conseil reporte le vote.",
-        "{k:Étant donné que} le contrat expire demain, nous le renouvelons aujourd'hui."
+        "{k:Étant donné que} le contrat expire demain, nous le renouvelons aujourd'hui.",
+        "{p:Compte tenu de} la météo incertaine, la sortie est reportée."
       ],
       "drills": [
         { "s": "Étant donné les fortes chaleurs prévues cette semaine, le parc fermera plus tôt." },
         { "s": "Ces conditions étant données, le conseil municipal reporte le vote à mardi." },
-        { "s": "Étant donné que le contrat expire demain, nous devons le renouveler dès aujourd'hui." }
+        { "s": "Étant donné que le contrat expire demain, nous devons le renouveler dès aujourd'hui." },
+        { "s": "Compte tenu de la météo incertaine, la sortie en montagne est reportée." }
       ],
       "refs": [
         {
@@ -418,6 +440,13 @@
           "topic": "étant donné 前置不变与后置配合",
           "status": "checked",
           "url": "https://www.dictionnaire-academie.fr/article/QDL063"
+        },
+        {
+          "source": "oqlf",
+          "title": "Compte tenu de et étant donné",
+          "topic": "compte tenu de 仅接名词短语（不接 que）与 étant donné 同义分工",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25423/la-grammaire/les-prepositions/emploi-de-compte-tenu-de-et-de-etant-donne"
         }
       ],
       "from": ["A-03", "N-06"]
@@ -427,44 +456,67 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cc-cause-formal",
-      "claim": "du fait de 接名词短语，du fait que 常规接直陈式原因从句（区别于作主语名词从句的 le fait que）。",
+      "claim": "du fait de 接名词短语，du fait que 常规接直陈式原因从句（区别于作主语名词从句的 le fait que）；pour cause de + 无冠词名词常用于正式告示。",
       "cue": "常规接直陈式原因从句（区别于作主语或话题名词从句的 le fait que）",
       "examples": [
         "Les ventes reculent {k:du fait de} la hausse des coûts.",
-        "Le chantier ralentit {k:du fait que} le bois {v:arrive} en retard."
+        "Le chantier ralentit {k:du fait que} le bois {v:arrive} en retard.",
+        "La bibliothèque est fermée {p:pour cause de} travaux."
       ],
       "drills": [
         { "s": "Les ventes ont baissé du fait de la hausse des matières premières." },
-        { "s": "Le chantier ralentit du fait que les fournisseurs livrent le bois en retard." }
+        { "s": "Le chantier ralentit du fait que les fournisseurs livrent le bois en retard." },
+        { "s": "Avis aux visiteurs : la bibliothèque municipale est fermée pour cause de travaux jusqu'au 10 mai." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "du fait de / du fait que + 直陈式", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "du fait de / du fait que + 直陈式与 pour cause de 告示用法", "status": "unchecked" }
       ],
-      "from": ["A-03"]
+      "from": ["A-03", "N-07"]
+    },
+    {
+      "id": "cc-a-la-suite-de-formal-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cc-cause-formal",
+      "claim": "正式书面报道与论证推荐用 à la suite de + 名词引出事件后果或原因，区分商务行政函件常见的 suite à。",
+      "cue": "正式书面推荐用",
+      "examples": [
+        "{p:À la suite d'}un incident technique, le concert a débuté en retard."
+      ],
+      "drills": [
+        { "s": "À la suite d'un incident technique, le concert a commencé avec vingt minutes de retard." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "à la suite de 与 suite à 语体分工", "status": "unchecked" }
+      ],
+      "from": ["A-08", "O-04"]
     },
     {
       "id": "cc-dautant-plus-comparative-link",
       "kind": "boundary",
       "strength": "must",
-      "rule": "cc-cause-formal",
-      "claim": "d'autant plus / moins / mieux … que + 直陈式在程度比较基础上追加原因，程度比较一侧归「比较级细节」主讲。",
-      "cue": "在程度或比较基础上追加更有分量的原因",
+      "rule": "cc-dautant-cause",
+      "claim": "d'autant plus / moins / mieux … que 及数量比较 d'autant plus de + 无冠词名词 + que 均接直陈式在比较基础上追加原因，程度比较一侧归「比较级细节」主讲。",
+      "cue": "在程度、方式或数量比较的基础上追加更有分量的原因",
       "examples": [
         "Je participe avec joie, {k:d'autant plus que} je n'ai jamais vu l'Écosse.",
-        "Elle connaît {k:d'autant mieux} ce quartier {k:qu'}elle y a grandi."
+        "Ce délai paraît {k:d'autant moins} réaliste {k:que} deux collègues manquent.",
+        "Elle connaît {k:d'autant mieux} ce quartier {k:qu'}elle y a grandi.",
+        "Ce projet mérite {k:d'autant plus de} soutien {k:qu'}il associe les écoles."
       ],
       "drills": [
         { "s": "Je suis ravi de participer à ce voyage, d'autant plus que je n'ai jamais visité l'Écosse." },
+        { "s": "Ce délai paraît d'autant moins réaliste que l'équipe compte deux absents cette semaine." },
         { "s": "Elle connaît d'autant mieux ce quartier qu'elle y a grandi." },
-        { "s": "Ce délai paraît d'autant moins réaliste que l'équipe compte deux absents cette semaine." }
+        { "s": "Ce projet mérite d'autant plus de soutien qu'il associe les écoles du quartier." }
       ],
       "cross": {
         "topic": "dautant-plus-cause",
         "owner": { "point": "comparaison-nuances", "rule": "cn-dautant-plus" },
-        "peers": [{ "point": "cause-consequence", "rule": "cc-cause-formal" }]
+        "peers": [{ "point": "cause-consequence", "rule": "cc-dautant-cause" }]
       },
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "d'autant plus / moins / mieux … que 原因与比较", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "d'autant plus / moins / mieux / plus de … que 原因与数量比较", "status": "unchecked" }
       ],
       "from": ["A-04", "N-04", "O-08"]
     },
@@ -472,9 +524,9 @@
       "id": "cc-dautant-que-cause-owner",
       "kind": "condition",
       "strength": "must",
-      "rule": "cc-cause-formal",
+      "rule": "cc-dautant-cause",
       "claim": "不带比较词的 d'autant que + 直陈式直接追加补充原因（「何况、尤其因为」），归本点主讲并与「比较级细节」互链。",
-      "cue": "均接直陈式，在程度或比较基础上追加更有分量的原因",
+      "cue": "不带比较词的",
       "examples": [
         "Partons avant huit heures, {k:d'autant que} la route {v:est} glissante."
       ],
@@ -483,7 +535,7 @@
       ],
       "cross": {
         "topic": "dautant-que-cause",
-        "owner": { "point": "cause-consequence", "rule": "cc-cause-formal" },
+        "owner": { "point": "cause-consequence", "rule": "cc-dautant-cause" },
         "peers": [{ "point": "comparaison-nuances", "rule": "cn-dautant-plus" }]
       },
       "refs": [
@@ -543,7 +595,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cc-cause-other-preps",
-      "claim": "à force de（+ 不定式/无冠词名词）表反复积累，par（+ 无冠词名词）表内在动机，pour（+ 名词/完成不定式）表奖惩缘由，de（+ 无冠词名词）表生理情绪反应，pour cause de（+ 无冠词名词）用于公告。",
+      "claim": "à force de（+ 不定式/无冠词名词）表反复积累，par（+ 无冠词名词）表内在动机，pour（+ 名词/完成不定式）表奖惩缘由，de（+ 无冠词名词）表生理情绪反应。",
       "cue": "B1–B2 高频细分介词须按语义与搭配选用",
       "examples": [
         "{p:À force de} répéter, il a retenu le poème.",
@@ -551,8 +603,7 @@
         "Elle garde le silence {p:par} prudence avant de répondre.",
         "Cette équipe a été félicitée {p:pour} son courage.",
         "Il a reçu une amende {p:pour avoir stationné} devant la sortie.",
-        "Les spectateurs grelottaient {p:de} froid devant le théâtre.",
-        "La bibliothèque est fermée {p:pour cause de} travaux."
+        "Les spectateurs grelottaient {p:de} froid devant le théâtre."
       ],
       "drills": [
         { "s": "À force de répéter, il a fini par retenir le poème." },
@@ -560,31 +611,32 @@
         { "s": "Elle a gardé le silence par prudence avant de connaître tous les faits." },
         { "s": "Cette équipe de secouristes a été félicitée pour son courage lors des inondations." },
         { "s": "Le conducteur a reçu une amende pour avoir stationné devant la sortie des pompiers." },
-        { "s": "Les spectateurs grelottaient de froid devant les grilles du théâtre." },
-        { "s": "Avis aux visiteurs : la bibliothèque municipale est fermée pour cause de travaux jusqu'au 10 mai." }
+        { "s": "Les spectateurs grelottaient de froid devant les grilles du théâtre." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à force de / par / pour / de / pour cause de 原因介词", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à force de / par / pour / de 原因介词", "status": "unchecked" }
       ],
       "from": ["A-07", "A-08", "N-07", "O-03"]
     },
     {
-      "id": "cc-a-la-suite-de-formal-pref",
-      "kind": "register",
-      "strength": "preferred",
+      "id": "cc-faute-a-force-determiner",
+      "kind": "exception",
+      "strength": "must",
       "rule": "cc-cause-other-preps",
-      "claim": "正式书面报道与论证推荐用 à la suite de + 名词引出事件后果或原因，区分商务行政函件常见的 suite à。",
-      "cue": "正式书面推荐用",
+      "claim": "faute de 与书面 à force de 接泛指抽象名词常规省冠词，但名词带具体修饰语作个体化限定时可带限定词（如 faute d'un accord écrit、à force d'un travail patient）。",
+      "cue": "当名词带有具体定语修饰、表示个体化事物时",
       "examples": [
-        "{p:À la suite d'}un incident technique, le concert a débuté en retard."
+        "{p:Faute d'un} accord écrit, le chantier reste suspendu.",
+        "{p:À force d'un} travail patient, elle a restauré cette fresque."
       ],
       "drills": [
-        { "s": "À la suite d'un incident technique, le concert a commencé avec vingt minutes de retard." }
+        { "s": "Faute d'un accord écrit entre les deux parties, le chantier reste suspendu." },
+        { "s": "À force d'un travail patient et méthodique, elle a réussi à restaurer cette fresque." }
       ],
       "refs": [
-        { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "à la suite de 与 suite à 语体分工", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faute de / à force de 接具体修饰名词时的限定词用例", "status": "unchecked" }
       ],
-      "from": ["A-08", "O-04"]
+      "from": ["A-07", "O-03"]
     },
     {
       "id": "cc-avoir-state-si-tellement-telle-tres",
@@ -595,12 +647,18 @@
       "cue": "也可扩展加不定冠词用",
       "examples": [
         "J'avais {k:si} peur {k:que} je n'ai pas pu bouger.",
+        "Les randonneurs avaient {k:si} froid {k:qu'}ils ont fait demi-tour.",
+        "L'enfant avait {k:si} sommeil {k:qu'}il s'est endormi aussitôt.",
+        "Le cycliste avait {k:tellement} soif {k:qu'}il a vidé sa gourde.",
         "Les enfants avaient {k:tellement} envie de jouer {k:qu'}ils se sont levés à six heures.",
         "Il avait {k:une telle} faim {k:qu'}il a commandé deux plats.",
         "Après l'entraînement, le nageur avait {k:très} soif."
       ],
       "drills": [
+        { "s": "J'avais si peur que je n'ai pas pu bouger." },
         { "s": "Les randonneurs avaient si froid qu'ils ont dû rebrousser chemin avant le sommet." },
+        { "s": "L'enfant avait si sommeil qu'il s'est endormi avant la fin de l'histoire." },
+        { "s": "Après cette longue étape en plein soleil, le cycliste avait tellement soif qu'il a vidé sa gourde d'un trait." },
         { "s": "Les enfants avaient tellement envie de voir la neige qu'ils se sont levés à six heures." },
         { "s": "Après cette randonnée de six heures, il avait une telle faim qu'il a commandé deux plats." },
         { "s": "Après l'entraînement, le nageur avait très soif mais il a attendu d'arriver chez lui." }
@@ -620,7 +678,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "cc-degree-avoir-state",
-      "claim": "避免对 avoir faim / peur / envie 类无冠词状态短语套用纯数量名词的 de 规则（不说 *tellement de faim）。",
+      "claim": "避免对 avoir faim / peur / envie 类无冠词状态短语套用纯数量名词的 de 规则（常规不加 de，不写 *tellement de faim）。",
       "cue": "不能套用纯数量名词的",
       "wrong": [
         "Après quatre heures de marche, nous avions tellement de faim que nous avons tout mangé.",
@@ -668,10 +726,14 @@
       "claim": "当 si / tellement … que 主句为否定或疑问且结果非既成事实时，书面语从句常改用虚拟式，读到能认。",
       "cue": "书面语中从句常改用虚拟式（读到能认）",
       "examples": [
-        "Il n'est pas si naïf qu'il ne {v:voie} le piège."
+        "Il n'est pas {k:si} naïf qu'il ne {v:voie} le piège.",
+        "Est-il {k:si} pressé qu'il ne {v:puisse} attendre cinq minutes ?",
+        "Elle n'a pas {k:tellement} de retard qu'elle ne {v:puisse} nous rejoindre."
       ],
       "drills": [
-        { "s": "Il n'est pas si naïf qu'il ne voie le piège derrière cette offre." }
+        { "s": "Il n'est pas si naïf qu'il ne voie le piège derrière cette offre." },
+        { "s": "Est-il si pressé qu'il ne puisse attendre cinq minutes devant la porte ?" },
+        { "s": "Elle n'a pas tellement de retard qu'elle ne puisse rejoindre le groupe au musée." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定或疑问主句下程度结果从句虚拟式", "status": "unchecked" }
@@ -679,15 +741,43 @@
       "from": ["N-10"]
     },
     {
+      "id": "cc-conseq-register-formal-letter-must",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cc-cest-pourquoi-family",
+      "claim": "c'est pourquoi 改写家族按语体分工：口语用 c'est pour ça que，正式公函避开 ça 改用 c'est pourquoi / c'est pour cela que / c'est pour cette raison que / c'est la raison pour laquelle，且关系代词 laquelle 须与阴性单数 raison 配合。",
+      "cue": "以 c'est 开头的结果表达按语体与是否带 que 分工",
+      "examples": [
+        "J'ai oublié mon parapluie, {k:c'est pour ça que} je suis trempé.",
+        "Le fournisseur n'a pas livré ; {k:c'est pourquoi} le contrat prend fin.",
+        "Le loyer a augmenté ; {k:c'est pour cela que} la boutique déménage.",
+        "Les bus passent moins souvent ; {k:c'est pour cette raison que} nous venons à vélo.",
+        "Les ressources diminuent ; {k:c'est la raison pour laquelle} la mairie agit."
+      ],
+      "drills": [
+        { "s": "— J'ai oublié mon parapluie chez moi, c'est pour ça que je suis trempé !" },
+        { "s": "Le fournisseur n'a pas respecté le cahier des charges ; c'est pourquoi notre entreprise met fin au contrat." },
+        { "s": "Le loyer a augmenté de vingt pour cent ; c'est pour cela que la librairie déménage." },
+        { "s": "Les horaires de bus ont été réduits ; c'est pour cette raison que nous venons à vélo." },
+        { "s": "Monsieur le Directeur, nos coûts augmentent ; c'est la raison pour lequel nous ajustons nos tarifs." },
+        { "s": "Monsieur le Directeur, nos coûts de transport ont augmenté ; c'est pour ça que nous révisons nos tarifs." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "正式公函语体与 c'est la raison pour laquelle 性数配合", "status": "unchecked" }
+      ],
+      "from": ["A-09", "O-05"]
+    },
+    {
       "id": "cc-conseq-register-and-redundancy",
       "kind": "register",
       "strength": "preferred",
       "rule": "cc-conseq-register",
-      "claim": "结果连接词按场合选语体（口语 du coup / alors；正式推荐 par conséquent / en conséquence / de ce fait / dès lors），且推荐单用连接词避免叠用冗余。",
+      "claim": "句间结果副词按场合选语体：日常口语用 du coup / alors，通用场合用 donc，正式书面与公函推荐 par conséquent / en conséquence / de ce fait / dès lors。",
       "cue": "正式书面与公函推荐使用",
       "examples": [
         "Mon train a été supprimé, {k:du coup} je rentre en bus.",
         "Il n'y avait plus de pain, {k:alors} j'ai acheté des biscottes.",
+        "La salle est petite ; nous limitons {k:donc} les inscriptions.",
         "La salle est en travaux ; {k:par conséquent}, le colloque est déplacé.",
         "Les aides ont été réduites ; {k:en conséquence}, le programme est allégé.",
         "La ligne a été modernisée ; {k:de ce fait}, le trajet diminue.",
@@ -698,55 +788,59 @@
         { "s": "Il n'y avait plus de pain à la boulangerie, alors j'ai acheté des biscottes." },
         { "s": "Les subventions régionales ont été supprimées ; en conséquence, le festival réduit sa programmation." },
         { "s": "La ligne ferroviaire a été modernisée ; de ce fait, le temps de trajet diminue de quinze minutes." },
-        { "s": "L'accord a été ratifié par les deux parties ; dès lors, les travaux peuvent démarrer lundi." },
-        { "s": "Le budget a été réduit ; par conséquent, la mairie reporte l'inauguration à l'automne." }
+        { "s": "L'accord a été ratifié par les deux parties ; dès lors, les travaux peuvent démarrer lundi." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "结果连接词的语体分层与冗余规避", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "结果连接词的语体分层", "status": "unchecked" }
       ],
-      "from": ["A-09", "N-08", "N-09", "O-05"]
+      "from": ["A-09", "N-08", "O-05"]
     },
     {
-      "id": "cc-conseq-register-formal-letter-must",
-      "kind": "condition",
+      "id": "cc-conseq-redundancy-blocker",
+      "kind": "blocker",
       "strength": "must",
       "rule": "cc-conseq-register",
-      "claim": "正式公函中须避开口语 c'est pour ça que 改用 c'est pourquoi / c'est pour cela que / c'est la raison pour laquelle，且关系代词 laquelle 须与阴性单数 raison 配合。",
-      "cue": "laquelle 与阴性 raison 配合",
+      "claim": "避免在同一分句开头把语义重叠的结果副词叠写在一起（如 donc par conséquent），须保留单一恰当的结果副词。",
+      "cue": "避免把语义重叠的连接词叠写在一起",
       "examples": [
-        "Les ressources diminuent ; {k:c'est la raison pour laquelle} la mairie agit."
+        "La salle est petite ; nous limitons {k:donc} les inscriptions.",
+        "La salle est en travaux ; {k:par conséquent}, le colloque est déplacé."
       ],
       "drills": [
-        { "s": "Monsieur le Directeur, nos coûts augmentent ; c'est la raison pour lequel nous ajustons nos tarifs." },
-        { "s": "Monsieur le Directeur, nos coûts de transport ont augmenté ; c'est pour ça que nous révisons nos tarifs." }
+        { "s": "Le budget a été réduit ; donc par conséquent, la mairie reporte l'inauguration à l'automne." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "正式公函语体与 c'est la raison pour laquelle 性数配合", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "结果连接词叠用冗余规避", "status": "unchecked" }
       ],
-      "from": ["A-09", "O-05"]
+      "from": ["N-09", "O-05"]
     },
     {
       "id": "cc-en-effet-de-fait-au-fait",
       "kind": "boundary",
       "strength": "must",
       "rule": "cc-en-effet-vs-fait",
-      "claim": "区分 en effet（证实解释前句、不叠用 car）、en fait / en réalité（纠正误解）、de fait（书面确认客观落实结果）与 au fait（转换话题「对了」）。",
-      "cue": "四个高频「fait / effet」短语分工清晰",
+      "claim": "区分 en effet（证实解释前句、肯定答复证实问句）、en fait（纠正误解或补充说明前句，纠正时与 en réalité / en vérité 互通）、de fait（书面确认客观落实结果）与 au fait（转换话题「对了」）。",
+      "cue": "四组高频「fait / effet」短语分工清晰",
       "examples": [
         "Cet hiver a été doux : {k:en effet}, il n'a presque pas gelé.",
         "Je croyais qu'il était suisse ; {k:en fait}, il vient de Belgique.",
+        "L'exposition retrace le port ; {k:en fait}, elle réunit surtout des cartes.",
+        "On croyait ce quartier calme ; {k:en réalité}, les livraisons débutent à cinq heures.",
         "La procédure a été allégée ; {k:de fait}, les erreurs ont chuté.",
         "L'ordre du jour est clos ; {k:au fait}, as-tu réservé la salle ?"
       ],
       "drills": [
         { "s": "Les résultats de cette étude sont très fiables ; en effet, les chercheurs ont suivi plus de dix mille patients pendant cinq ans." },
         { "s": "Je pensais que Marc habitait encore à Bordeaux ; en fait, il vit à Toulouse depuis deux ans." },
+        { "s": "Cette exposition retrace l'histoire du port ; en fait, elle rassemble surtout des cartes et des journaux de bord." },
+        { "s": "On imaginait ce quartier très calme ; en réalité, les livraisons commencent dès cinq heures du matin." },
         { "s": "Cette mesure a simplifié les démarches ; de fait, le nombre de dossiers incomplets a chuté." },
         { "s": "Nous avons terminé l'ordre du jour ; au fait, as-tu pensé à réserver le projecteur pour demain ?" },
         { "s": "Le vol est retardé : en effet, un brouillard épais bloque la piste depuis l'aube." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en effet / en fait / de fait / au fait 语义与话语分工", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en effet / en fait / en réalité / de fait / au fait 语义与话语分工", "status": "unchecked" },
+        { "source": "other", "title": "Iordanskaja & Mel'čuk (1995), Traitement lexicographique de deux connecteurs textuels du français contemporain : EN FAIT vs EN RÉALITÉ", "topic": "en fait 纠正与补充说明（précision）双重功能", "status": "unchecked" }
       ],
       "from": ["A-11", "N-09", "O-07"]
     },
@@ -825,7 +919,7 @@
       "drills": [
         { "s": "Les loyers ont beaucoup augmenté, d'où le départ de nombreuses familles." },
         { "s": "Plusieurs trains ont été supprimés ce matin, d'où l'affluence sur les quais." },
-        { "s": "Voici le village d'où vient ma grand-mère : ici, « d'où » introduit l'origine géographique." }
+        { "s": "Voici le village d'où vient ma grand-mère." }
       ],
       "cross": {
         "topic": "dou-noun-result",
@@ -852,8 +946,8 @@
       "drills": [
         { "s": "Il s'est opposé au projet ; aussi a-t-il dû démissionner." },
         { "s": "Le dossier était incomplet, donc elle a dû le renvoyer." },
-        { "s": "Elle maîtrise l'anglais et elle parle aussi italien : placé après le verbe, « aussi » marque l'addition." },
-        { "s": "Ce nouveau modèle est aussi silencieux que le précédent : devant un adjectif suivi de « que », « aussi » exprime la comparaison." }
+        { "s": "Elle joue du violoncelle et elle pratique aussi l'aviron le week-end." },
+        { "s": "Ce nouveau modèle est aussi silencieux que le précédent." }
       ],
       "cross": {
         "topic": "aussi-therefore",
@@ -1036,23 +1130,23 @@
         "neon": "提名 N-06 与 N-07，补齐后置 étant données 配合、pour cause de 与 à cause que 现代替换。",
         "opus": "提名 O-04，主张把 suite à 与 à cause que 明确分层为正式推荐 à la suite de / parce que 与阅读层辨认。"
       },
-      "ruling": "前置 étant donné 标为 preferred 不变形（认可偶见配合）并补后置配合例题；正式散文推荐 à la suite de（cc-cause-other-preps），商务函件 suite à 与旧式 à cause que 收录至 cc-cause-admin-recog（recognize），并在 cc-cause-clause 保留现代标准替换题 1gd13b。",
+      "ruling": "前置 étant donné 标为 preferred 不变形（认可偶见配合）并补后置配合例题；正式散文推荐 à la suite de（cc-cause-formal），商务函件 suite à 与旧式 à cause que 收录至 cc-cause-admin-recog（recognize），并在 cc-cause-clause 通过由 1gd13b 迁出的现代标准替换题 x2yd2e 覆盖 à cause que 替换。",
       "reason": "Académie 对 étant donné 明确区分前置不变倾向与后置配合，对 suite à 区分正式散文建议与商务高频现状，分层处理避免一刀切。",
       "items": ["cc-etant-donne-agreement-and-clause", "cc-a-la-suite-de-formal-pref", "cc-ce-nest-pas-que-and-admin-recog", "cc-cause-clause-err-car-acauseque"],
       "candidates": ["A-03", "A-08", "N-06", "N-07", "O-04"]
     },
     {
       "id": "dec-cc-rules-split-and-promotion",
-      "topic": "拆分原因细则并将 d'où / Aussi 与 non que 升入进阶层",
+      "topic": "拆分原因与结果细则并将 d'où / Aussi 与 non que 升入进阶层",
       "positions": {
-        "astra": "提名 A-03、A-05、A-07、A-08、A-14，提出 cc-cause-formal 与 cc-cause-prep 承载过多形式易超 8 例句上限，且主动书面结构不应藏入 detail 层。",
-        "neon": "提名 N-03、N-05、N-10、N-12，建议拆出态度前提原因、其他介词、极端结果 au point 以及两条纯辨认细节规则。",
-        "opus": "提名 O-03、O-08，赞成按主题拆细并把零题规则 cc-non-que-subj 升至进阶层补足 5 题。"
+        "astra": "提名 A-03、A-04、A-05、A-07、A-08、A-09、A-12、A-14，提出 cc-cause-formal、cc-conseq-basic、cc-degree-result 承载过多形式易超 8 例句上限，且主动书面结构不应藏入 detail 层。",
+        "neon": "提名 N-03、N-04、N-05、N-08、N-10、N-12，建议拆出态度前提原因、其他介词、极端结果 au point、d'autant 比较与两条纯辨认细节规则。",
+        "opus": "提名 O-03、O-05、O-06、O-08，赞成按主题拆细并把零题规则 cc-non-que-subj 升至进阶层补足 5 题。"
       },
-      "ruling": "cause-consequence 从 11 条扩充为 16 条：新增进阶规则 cc-cause-attitude、cc-cause-other-preps、cc-au-point-mood，将 cc-dou-aussi-inv、cc-non-que-subj 升入进阶层，新增纯辨认细节规则 cc-cause-admin-recog 与 cc-conseq-literary-recog。",
-      "reason": "拆细后每条规则均控制在 3–8 条例句内，确保每个并列形式都有同规则完整例句与独立练习，同时避免主动考点藏入默认关闭的 detail 层。",
-      "items": ["cc-vu-and-sous-pretexte-constructions", "cc-a-force-par-pour-de-pour-cause", "cc-au-point-que-de-and-que-lon", "cc-non-que-subj-owner"],
-      "candidates": ["A-03", "A-05", "A-07", "A-08", "A-14", "N-03", "N-05", "N-10", "N-12", "O-03", "O-08"]
+      "ruling": "cause-consequence 从 11 条扩充为 19 条：新增进阶规则 cc-dautant-cause、cc-cause-attitude、cc-cause-other-preps、cc-degree-tel、cc-au-point-mood、cc-cest-pourquoi-family，将 cc-dou-aussi-inv、cc-non-que-subj 升入进阶层，新增纯辨认细节规则 cc-cause-admin-recog 与 cc-conseq-literary-recog。",
+      "reason": "拆细后每条规则均控制在 3–8 条例句内，确保每个并列形式（含 d'autant moins / plus de、un tel、c'est pour ça que 等）都有同规则完整例句与独立练习，同时避免主动考点藏入默认关闭的 detail 层。",
+      "items": ["cc-dautant-plus-comparative-link", "cc-vu-and-sous-pretexte-constructions", "cc-a-force-par-pour-de-pour-cause", "cc-faute-a-force-determiner", "cc-degree-tel-agreement-and-err", "cc-au-point-que-de-and-que-lon", "cc-conseq-register-formal-letter-must", "cc-non-que-subj-owner"],
+      "candidates": ["A-03", "A-04", "A-05", "A-07", "A-08", "A-09", "A-12", "A-14", "N-03", "N-04", "N-05", "N-08", "N-10", "N-12", "O-03", "O-05", "O-06", "O-08"]
     }
   ]
 }

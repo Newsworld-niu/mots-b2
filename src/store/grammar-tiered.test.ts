@@ -1924,7 +1924,7 @@ test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overla
     anteriorite: 14,
     "cause-consequence": 8,
     "opposition-concession": 7,
-    but: 6,
+    but: 7,
     "discours-indirect": 5,
     connecteurs: 3,
     "comparaison-nuances": 13,
