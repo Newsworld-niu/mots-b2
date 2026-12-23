@@ -225,11 +225,12 @@
         "g": "prep-en-generic-state"
       },
       {
-        "k": "t",
-        "s": "Grâce aux ateliers de lecture, son aisance à l'oral progresse de jour [en] jour.",
-        "a": [],
-        "h": "固定递进短语 de jour … jour 中间所用的介词",
-        "y": "表示逐日递进的固定搭配用 en：de jour en jour",
+        "k": "f",
+        "s": "Grâce aux ateliers de lecture, son aisance à l'oral progresse de jour {à} jour.",
+        "r": [
+          "en"
+        ],
+        "y": "表示逐日递进的固定搭配是 de jour en jour，两个 jour 之间用 en，不用 à",
         "z": "得益于阅读工作坊，她的口语流利度日渐提高。",
         "g": "prep-en-generic-state"
       },
@@ -448,11 +449,12 @@
         "g": "prep-de-cause-diff-adj"
       },
       {
-        "k": "t",
-        "s": "L'horloge du salon retarde [de] dix minutes par rapport à l'heure officielle.",
-        "a": [],
-        "h": "表示钟表慢了多少时间差额用的介词",
-        "y": "钟表快慢（avancer / retarder）的差额固定用 de：retarder de dix minutes",
+        "k": "f",
+        "s": "L'horloge du salon retarde {par} dix minutes par rapport à l'heure officielle.",
+        "r": [
+          "de"
+        ],
+        "y": "钟表快慢（avancer / retarder）的差额用 de 引出，不用 par：retarder de dix minutes",
         "z": "客厅的挂钟比标准时间慢十分钟。",
         "g": "prep-de-cause-diff-adj"
       },
@@ -554,26 +556,39 @@
         "g": "prep-par-core"
       },
       {
-        "k": "f",
-        "s": "Comme la signature originale est exigée, nous envoyons le contrat au client {en} la poste dès aujourd'hui.",
-        "r": [
-          "par",
-          "via"
+        "s": "Comme la signature originale est exigée, nous envoyons le contrat au client [par] la poste dès aujourd'hui.",
+        "x": [
+          [
+            "en",
+            "en 引出寄送或交通方式时接无冠词名词（en avion），题干名词带定冠词 la poste，不能用 en"
+          ],
+          [
+            "sur",
+            "sur 表示位置或话题，不能在 envoyons 后引出寄送合同所经的渠道 la poste"
+          ]
         ],
-        "h": "表示「通过邮局」的寄送渠道（非发件地点），判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不写短语）",
-        "y": "表示寄送渠道不能用 en 接带定冠词的 la poste；按提示仅表寄送渠道且用单个简单介词，常用 par（par la poste）或当代常用 via（via la poste）（depuis / de 表发件地点，par l'intermédiaire de 属多词短语，均不合提示范围）",
+        "y": "表示寄送渠道用 par：envoyer qqch par la poste（当代也见 via la poste）",
         "z": "由于需要亲笔原件签名，我们今天就通过邮局把合同寄给客户。",
         "g": "prep-par-core"
       },
       {
-        "k": "f",
-        "s": "Le billet d'entrée du musée coûte douze euros {pour} personne.",
-        "r": [
-          "par"
+        "s": "Ce gîte se loue quatre-vingts euros la nuit, plus dix euros [par] personne supplémentaire.",
+        "x": [
+          [
+            "pour",
+            "pour 后的可数名词须带限定词，题干 personne supplémentaire 前没有限定词；按人头加收 dix euros 须用 par"
+          ],
+          [
+            "à",
+            "à 引出计价单位时须带定冠词（au kilo、à la pièce），题干 personne supplémentaire 前没有冠词，不能用 à"
+          ],
+          [
+            "de",
+            "de 不能在金额 dix euros 与计价单位 personne supplémentaire 之间表示按人头分配"
+          ]
         ],
-        "h": "表示「每人」按人头分配，判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不写冠词、限定词或短语）",
-        "y": "pour 不能直接接无冠词 personne 表每人单价（pour personne 意为「不为任何人」），按提示改用单个简单介词作 par personne（若不限词类，语境中也可见定冠词 la personne 或短语 pour une / pour chaque / à chaque personne）",
-        "z": "博物馆门票每人十二欧元。",
+        "y": "按人头或单位分配用 par + 无冠词名词：dix euros par personne supplémentaire",
+        "z": "这间乡村民宿每晚八十欧元，每多一人加收十欧元。",
         "g": "prep-par-core"
       },
       {
@@ -628,36 +643,102 @@
         "g": "prep-pour-core"
       },
       {
-        "k": "f",
-        "s": "Cet élève a été puni {par avoir} menti sur la date du devoir.",
-        "r": [
-          "pour avoir",
-          "d'avoir"
+        "s": "Cet élève a été puni [pour] avoir menti sur la date du devoir.",
+        "x": [
+          [
+            "par",
+            "par 在被动式 a été puni 后引出施罚者，不能接不定式过去时 avoir menti 说明受罚原因"
+          ],
+          [
+            "à",
+            "puni 不接 à + 不定式；avoir menti 是已完成的受罚原因，不是要去做的事"
+          ],
+          [
+            "en",
+            "介词 en 后不能接不定式 avoir menti"
+          ]
         ],
-        "h": "表示受罚原因（不改作时间先后），判断画线处是否有错；若有错，请改为「单个简单介词 + avoir」",
-        "y": "因已完成动作受罚不用 par，按提示表示受罚原因改为「单个简单介词 + avoir」时，常用 pour avoir（puni pour avoir menti），punir / remercier 亦可配 de 省音作 d'avoir（puni d'avoir menti）",
+        "y": "因已完成的动作受罚常用 pour + 不定式过去时：puni pour avoir menti（亦可说 puni d'avoir menti）",
         "z": "这名学生因为谎报作业日期而受到惩罚。",
         "g": "prep-pour-core"
       },
       {
-        "k": "t",
-        "s": "Après le concert, la mairie a remercié les techniciens [pour avoir] installé la scène sous la pluie.",
-        "a": [
-          "d'avoir"
+        "s": "À la maison, Hugo a été puni [d'avoir] caché le cahier de sa sœur.",
+        "x": [
+          [
+            "à avoir",
+            "puni 不接 à + 不定式；avoir caché 是已完成的受罚原因，不是要去做的事"
+          ],
+          [
+            "par avoir",
+            "par 在被动式 a été puni 后引出施罚者，不能接不定式过去时 avoir caché 说明受罚原因"
+          ],
+          [
+            "en avoir",
+            "介词 en 后不能接不定式 avoir caché"
+          ]
         ],
-        "h": "表示致谢的原因（不改作时间先后），填「单个简单介词 + avoir」",
-        "y": "remercier qqn 因已完成动作致谢常用 pour + 不定式过去时（pour avoir installé），亦可配 de + 不定式过去时（d'avoir installé）",
+        "y": "punir 的已完成原因除 pour + 不定式过去时外，亦可配 de（元音前省音作 d'）：puni d'avoir caché",
+        "z": "在家里，雨果因为把妹妹的练习本藏起来而受罚。",
+        "g": "prep-pour-core"
+      },
+      {
+        "s": "Après le concert, la mairie a remercié les techniciens [pour] avoir installé la scène sous la pluie.",
+        "x": [
+          [
+            "par",
+            "par 引出施动者或途径，不能接不定式过去时 avoir installé 说明 remercié 的致谢原因"
+          ],
+          [
+            "à",
+            "remercié 不接 à + 不定式；avoir installé 是已完成的致谢原因，不是要去做的事"
+          ],
+          [
+            "en",
+            "介词 en 后不能接不定式 avoir installé"
+          ]
+        ],
+        "y": "因已完成的动作致谢常用 pour + 不定式过去时：remercier qqn pour avoir installé（亦可说 remercier qqn d'avoir installé）",
         "z": "音乐会结束后，市政厅感谢技术人员冒雨搭建舞台。",
         "g": "prep-pour-core"
       },
       {
-        "k": "f",
-        "s": "L'exposition est temporairement fermée {par} rénovation jusqu'au 20 juin.",
-        "r": [
-          "pour"
+        "s": "Dans son discours, la directrice a remercié les bénévoles [d'avoir] distribué les repas tout l'hiver.",
+        "x": [
+          [
+            "à avoir",
+            "remercié 不接 à + 不定式；avoir distribué 是已完成的致谢原因，不是要去做的事"
+          ],
+          [
+            "par avoir",
+            "par 引出施动者或途径，不能接不定式过去时 avoir distribué 说明 remercié 的致谢原因"
+          ],
+          [
+            "en avoir",
+            "介词 en 后不能接不定式 avoir distribué"
+          ]
         ],
-        "h": "表示暂时关闭的原因，判断画线处是否有错；若有错，请改为单个简单介词（只写一个词，不加冠词或短语）",
-        "y": "场馆因施工、翻修暂时关闭不用 par，按提示改用单个简单介词接无冠词名词作 pour（fermée pour rénovation；若不限词数，pour cause de / en raison de 等短语亦可表达原因）",
+        "y": "remercier 的已完成原因除 pour + 不定式过去时外，亦可配 de（元音前省音作 d'）：remercier qqn d'avoir distribué",
+        "z": "校长在讲话中感谢志愿者整个冬天分发餐食。",
+        "g": "prep-pour-core"
+      },
+      {
+        "s": "L'exposition est temporairement fermée [pour] rénovation jusqu'au 20 juin.",
+        "x": [
+          [
+            "par",
+            "par 在被动式 est fermée 后引出施动者，不能接无冠词的 rénovation 说明暂时关闭的缘由"
+          ],
+          [
+            "à",
+            "à 在 fermée 后引出对象（fermée au public），rénovation 是暂时关闭的缘由，不能用 à"
+          ],
+          [
+            "de",
+            "fermée 不用 de 引出停业缘由；说明暂时关闭的原因 rénovation 须用 pour"
+          ]
+        ],
+        "y": "场馆因施工、翻修等客观缘由暂时关闭用 pour + 无冠词名词：fermée pour rénovation",
         "z": "展览因翻修暂时关闭至 6 月 20 日。",
         "g": "prep-pour-core"
       },
@@ -690,14 +771,19 @@
         "g": "prep-repeat-coord"
       },
       {
-        "k": "t",
-        "s": "En cas de litige, les consommateurs peuvent s'adresser à l'association locale [ou à] la mairie.",
-        "a": [
-          "ou"
+        "s": "En cas de litige, les consommateurs peuvent s'adresser au médiateur [ou à] l'association locale.",
+        "x": [
+          [
+            "ou de",
+            "s'adresser 支配 à（前项 au médiateur 即 à + le），并列的第二项 l'association 前不能中途换成 de"
+          ],
+          [
+            "ou en",
+            "s'adresser 不搭配 en，并列的第二项 l'association 前须与 au médiateur 一样保持 à"
+          ]
         ],
-        "h": "用表示选择的单个连词 ou 连接两个独立机构（不加副词，不改换介词种类）",
-        "y": "ou 连接两个独立名词补语时，规范书面语推荐重复单音节介词（ou à la mairie），日常省略第二处介词（ou la mairie）亦可接受，不可中途误换介词",
-        "z": "如遇纠纷，消费者可以联系当地协会或市政厅。",
+        "y": "ou 连接两个独立名词补语时，规范书面语推荐重复介词：au médiateur ou à l'association（日常省略第二处 à 亦可接受，但不可中途误换介词）",
+        "z": "如遇纠纷，消费者可以联系调解员或当地协会。",
         "g": "prep-repeat-coord"
       },
       {
@@ -913,7 +999,7 @@
         "a": [
           "en"
         ],
-        "h": "现代标准法语中，avoir confiance 接带定冠词抽象名词 la solidité 所用的单个简单介词",
+        "h": "avoir confiance 后接带定冠词的抽象名词 la solidité 所用的介词",
         "y": "avoir confiance 后接带定冠词的抽象名词（la solidité）时，dans 与 en 均成立（le / la / les 前用 dans 常更自然）",
         "z": "经过这次独立审计后，股东们对这家银行的稳健性抱有信心。",
         "g": "prep-en-confiance-croire"
@@ -1169,10 +1255,11 @@
         "g": "prep-sans-compound"
       },
       {
-        "k": "t",
-        "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport [au] trimestre précédent.",
-        "a": [],
-        "h": "par rapport à 遇阳性单数定冠词 le 时的缩合形式",
+        "k": "f",
+        "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport {à le} trimestre précédent.",
+        "r": [
+          "au"
+        ],
         "y": "复合介词 par rapport à 遇阳性单数定冠词 le 必须缩合为 au → par rapport au trimestre",
         "z": "第一季度铁路客运量比上一季度增长了 6%。",
         "g": "prep-sans-compound"

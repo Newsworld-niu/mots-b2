@@ -6233,7 +6233,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
 
   // 1. Provenance (T1-new closed roster), item/candidate/decision/kind/strength/rule/pitfall/drill coverage.
   const expectedCounts = {
-    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 174, detail: 5, newDrills: 89 },
+    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 176, detail: 5, newDrills: 91 },
     "verbes-prep": { items: 33, must: 27, preferred: 3, recognize: 3, rules: 14, pitfalls: 13, drills: 188, detail: 8, newDrills: 104 },
   } as const;
   const newDrillsRaw = JSON.parse(
@@ -6241,8 +6241,8 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   ) as { drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[] }[]> };
   assert.equal(
     (newDrillsRaw.drills.prepositions?.length ?? 0) + (newDrillsRaw.drills["verbes-prep"]?.length ?? 0),
-    193,
-    "batch 8a total new drills must match budgeted 193 (<= 200 ceiling)",
+    195,
+    "batch 8a total new drills must match budgeted 195 (<= 200 ceiling)",
   );
 
   const allCrossEndpoints = new Set<string>();
@@ -6561,21 +6561,81 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   );
   expectWritten8a(prepPt, "prepositions:nvchdy", ["dans", "à bord de"], ["en", "sur"]);
   expectWritten8a(prepPt, "prepositions:ehkjz0", ["dans", "en"], ["à", "de"]);
-  expectWritten8a(prepPt, "prepositions:175pxa3", ["dans", "en"], ["à", "de", "pour"]);
+  expectWritten8a(prepPt, "prepositions:175pxa3", ["dans", "en"], ["de", "pour"]);
   expectWritten8a(prepPt, "prepositions:10m6fc4", ["le", "au", "par"], ["par le", "du"]);
   expectWritten8a(prepPt, "prepositions:1eijo5e", ["le", "au", "par"], ["par le", "du"]);
   expectWritten8a(prepPt, "prepositions:1tgeh8q", ["pour", "à"], ["en", "de"]);
-  expectWritten8a(prepPt, "prepositions:1o5yhya", ["par", "via"], ["en", "de", "depuis", "par l'intermédiaire de", "par l’intermédiaire de"]);
-  expectWritten8a(prepPt, "prepositions:18cib1k", ["par"], ["pour", "la", "chaque", "pour une", "pour chaque", "à chaque"]);
-  expectWritten8a(prepPt, "prepositions:9qte9o", ["pour avoir", "d'avoir", "d’avoir"], ["par avoir", "en avoir", "après avoir", "de avoir"]);
-  expectWritten8a(prepPt, "prepositions:1mrlvtu", ["pour avoir", "d'avoir", "d’avoir"], ["par avoir", "de avoir", "après avoir"]);
-  expectWritten8a(prepPt, "prepositions:1n6z2d9", ["pour"], ["par", "de", "en", "pour cause de", "en raison de", "en raison d'une", "pour travaux de"]);
   expectWritten8a(prepPt, "prepositions:11fxae9", ["et à", "et"], ["et de", "et en"]);
   expectWritten8a(prepPt, "prepositions:7zfxq2", ["et de", "et"], ["et à", "et en"]);
-  expectWritten8a(prepPt, "prepositions:15sa4pf", ["ou à", "ou"], ["ou de", "ou en", "ou bien à", "ou bien", "et à"]);
-  for (const boundedId of ["prepositions:1o5yhya", "prepositions:18cib1k", "prepositions:9qte9o", "prepositions:1n6z2d9"]) {
-    const bd = prepPt.drills.find((d) => d.id === boundedId);
-    assert.ok(bd && (bd.h ?? "").includes("判断画线处是否有错"), `R5: ${boundedId} must carry neutral visible scope hint`);
+  // R5 (escalated): the slots below admit an open family of legitimate fillers (avec / via la poste, la personne,
+  // en raison de, après avoir, qui ont, ou bien à …), so they are closed choice drills. The answer is the only
+  // right option, no hint narrows the task, and no legitimate filler may be offered as a distractor.
+  const expectClosedChoice8a = (id: string, stem: string, answer: string, legitimate: string[]) => {
+    const d = prepPt.drills.find((x) => x.id === id);
+    assert.ok(d && d.k === "c", `R5: ${id} must be a closed choice drill`);
+    assert.equal(d.s, stem, `R5: ${id} stem`);
+    assert.equal(d.s.slice(d.b[0], d.b[1]), answer, `R5: ${id} answer`);
+    assert.equal((d.h ?? "").trim(), "", `R5: ${id} must not narrow the task with a hint`);
+    assert.ok(d.o.length >= 3 && new Set(d.o).size === d.o.length && d.o.includes(answer), `R5: ${id} options`);
+    for (const form of legitimate)
+      assert.ok(!d.o.includes(form), `R5: ${id} must not offer the legitimate "${form}" as a distractor`);
+  };
+  expectClosedChoice8a(
+    "prepositions:1bn508j",
+    "Comme la signature originale est exigée, nous envoyons le contrat au client par la poste dès aujourd'hui.",
+    "par",
+    ["via", "avec", "depuis", "de", "à", "par l'intermédiaire de"],
+  );
+  expectClosedChoice8a(
+    "prepositions:1suvmy2",
+    "Ce gîte se loue quatre-vingts euros la nuit, plus dix euros par personne supplémentaire.",
+    "par",
+    ["la", "chaque", "pour une", "pour chaque"],
+  );
+  expectClosedChoice8a(
+    "prepositions:svt7c1",
+    "L'exposition est temporairement fermée pour rénovation jusqu'au 20 juin.",
+    "pour",
+    ["pour cause de", "en raison de", "en"],
+  );
+  expectClosedChoice8a("prepositions:106qd11", "Cet élève a été puni pour avoir menti sur la date du devoir.", "pour", [
+    "de",
+    "d'",
+    "après",
+  ]);
+  expectClosedChoice8a("prepositions:4vef02", "À la maison, Hugo a été puni d'avoir caché le cahier de sa sœur.", "d'avoir", [
+    "pour avoir",
+    "après avoir",
+  ]);
+  expectClosedChoice8a(
+    "prepositions:1q3k9nh",
+    "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie.",
+    "pour",
+    ["de", "d'", "après"],
+  );
+  expectClosedChoice8a(
+    "prepositions:18gitf9",
+    "Dans son discours, la directrice a remercié les bénévoles d'avoir distribué les repas tout l'hiver.",
+    "d'avoir",
+    ["pour avoir", "après avoir", "qui ont"],
+  );
+  expectClosedChoice8a(
+    "prepositions:1f7qwyz",
+    "En cas de litige, les consommateurs peuvent s'adresser au médiateur ou à l'association locale.",
+    "ou à",
+    ["ou", "ou bien à", "ou bien"],
+  );
+  // The fix drills that keep the r=[] ratio inside its budget correct a fixed phrase or a contraction:
+  // the sentence itself leaves one correction, so nothing is excluded by instruction.
+  expectWritten8a(prepPt, "prepositions:f9bcjj", ["en"], ["à", "par", "pour"]);
+  expectWritten8a(prepPt, "prepositions:oji8ln", ["de"], ["par", "à", "pour"]);
+  expectWritten8a(prepPt, "prepositions:1gnnyd0", ["au"], ["à le", "à la", "aux"]);
+  // A written prepositions drill whose hint rules answers out by instruction must be declared in instructions.json.
+  const declared8a = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<string, unknown>;
+  for (const d of prepPt.drills) {
+    if (d.k !== "t" && d.k !== "f" && d.k !== "x") continue;
+    if (/不写|不加|不改作|不改换|只写一个词|单个简单介词|现代标准法语/u.test(d.h ?? ""))
+      assert.ok(Object.hasOwn(declared8a, d.id!), `R5: ${d.id} excludes answers by hint without a declared instruction`);
   }
   expectWritten8a(vpPt, "verbes-prep:1yamct5", ["partir de"], ["partir", "partir pour", "partir à", "quitter", "sortir de", "m'en aller de", "m’en aller de"]);
   assert.ok((vpPt.drills.find((d) => d.id === "verbes-prep:1yamct5")?.h ?? "").includes("保留动词 partir"), "R6: 1yamct5 must bound verb scope visibly");

@@ -304,7 +304,7 @@
       ],
       "drills": [
         { "s": "Si je te donne ce conseil franc, c'est que je te parle en ami." },
-        { "s": "Grâce aux ateliers de lecture, son aisance à l'oral progresse de jour en jour." }
+        { "s": "Grâce aux ateliers de lecture, son aisance à l'oral progresse de jour à jour." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en 表身份功能与 de … en … 递进", "status": "unchecked" }
@@ -477,7 +477,7 @@
       ],
       "drills": [
         { "s": "Ma montre avance de cinq minutes." },
-        { "s": "L'horloge du salon retarde de dix minutes par rapport à l'heure officielle." },
+        { "s": "L'horloge du salon retarde par dix minutes par rapport à l'heure officielle." },
         { "s": "En un an, le prix de l'électricité a augmenté de 8 %." },
         { "s": "La fréquentation du musée a baissé par 15 % cet hiver." },
         { "s": "Il tremblait de peur." },
@@ -544,12 +544,12 @@
         { "s": "Bien qu'il soit débutant, ce musicien passe pour un spécialiste auprès du public." },
         { "s": "Je vous enverrai la confirmation par courriel dès demain." },
         { "s": "J'ai envoyé ce colis par avion pour qu'il arrive avant Noël." },
-        { "s": "Comme la signature originale est exigée, nous envoyons le contrat au client en la poste dès aujourd'hui." },
+        { "s": "Comme la signature originale est exigée, nous envoyons le contrat au client par la poste dès aujourd'hui." },
         { "s": "J'ai ouvert la lettre par curiosité." },
         { "s": "Nous nous sommes rencontrés tout à fait par hasard dans le train." },
         { "s": "Excusez-moi, j'ai ouvert votre enveloppe par erreur en triant le courrier." },
         { "s": "Il fait du sport deux fois par semaine." },
-        { "s": "Le billet d'entrée du musée coûte douze euros pour personne." }
+        { "s": "Ce gîte se loue quatre-vingts euros la nuit, plus dix euros par personne supplémentaire." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "par 表路径、寄送渠道、动机与单位分配", "status": "unchecked" }
@@ -646,12 +646,14 @@
       ],
       "drills": [
         { "s": "Le musée est fermé pour travaux." },
-        { "s": "L'exposition est temporairement fermée par rénovation jusqu'au 20 juin." },
+        { "s": "L'exposition est temporairement fermée pour rénovation jusqu'au 20 juin." },
         { "s": "Cette région est connue dans le monde entier pour ses vins." },
         { "s": "Cet homme a été condamné pour vol à six mois de prison avec sursis." },
         { "s": "L'athlète a été disqualifié pour avoir franchi la ligne avant le signal sonore." },
-        { "s": "Cet élève a été puni par avoir menti sur la date du devoir." },
-        { "s": "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie." }
+        { "s": "Cet élève a été puni pour avoir menti sur la date du devoir." },
+        { "s": "À la maison, Hugo a été puni d'avoir caché le cahier de sa sœur." },
+        { "s": "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie." },
+        { "s": "Dans son discours, la directrice a remercié les bénévoles d'avoir distribué les repas tout l'hiver." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pour + 客观事由名词与 pour + 不定式过去时", "status": "unchecked" }
@@ -672,7 +674,7 @@
       ],
       "drills": [
         { "s": "Dans son roman, l'autrice parle de son enfance et de ses voyages." },
-        { "s": "En cas de litige, les consommateurs peuvent s'adresser à l'association locale ou à la mairie." },
+        { "s": "En cas de litige, les consommateurs peuvent s'adresser au médiateur ou à l'association locale." },
         { "s": "Cette année, l'orchestre se produit en France et en Belgique." },
         { "s": "N'oublie pas d'envoyer le compte rendu à ta collègue et à ton directeur." },
         { "s": "Dans son éditorial, le journaliste a parlé de l'économie et de l'environnement." },
@@ -950,7 +952,7 @@
         "Les ventes ont progressé de 10 % par rapport au trimestre précédent et de 15 % par rapport aux prévisions."
       ],
       "drills": [
-        { "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport au trimestre précédent." },
+        { "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport à le trimestre précédent." },
         { "s": "Cette année, les inscriptions ont augmenté de 12 % par rapport aux chiffres de l'an dernier." }
       ],
       "refs": [

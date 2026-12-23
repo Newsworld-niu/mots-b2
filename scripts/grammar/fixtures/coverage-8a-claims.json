@@ -64,7 +64,7 @@
     ],
     "prep-en-capacity-progression": [
       { "form": "parler en ami", "example": "Je te parle en ami", "drill": "prepositions:5mbmkn", "shows": "je te parle en ami" },
-      { "form": "de jour en jour", "example": "change de jour en jour", "drill": "prepositions:108fqa1", "shows": "de jour en jour" }
+      { "form": "de jour en jour", "example": "change de jour en jour", "drill": "prepositions:f9bcjj", "shows": "de jour en jour" }
     ],
     "prep-en-vs-dans-generic-vs-determined": [
       { "form": "en ville", "example": "nous allons en ville", "drill": "prepositions:l63f37", "shows": "en ville" },
@@ -104,7 +104,7 @@
       { "form": "trembler de peur", "example": "l'enfant tremble de peur", "drill": "prepositions:m04883", "shows": "tremblait de peur" },
       { "form": "pleurer de joie", "example": "elle a pleuré de joie", "drill": "prepositions:1hii26y", "shows": "pleuré de joie" },
       { "form": "avancer de", "example": "Ma montre avance de cinq minutes", "drill": "prepositions:2ubh2l", "shows": "avance de cinq minutes" },
-      { "form": "retarder de", "example": "l'horloge retarde de dix minutes", "drill": "prepositions:u8lac7", "shows": "retarde de dix minutes" },
+      { "form": "retarder de", "example": "l'horloge retarde de dix minutes", "drill": "prepositions:oji8ln", "shows": "retarde de dix minutes" },
       { "form": "augmenter de", "example": "les prix ont augmenté de 8 %", "drill": "prepositions:13nqldq", "shows": "augmenté de 8 %" },
       { "form": "baisser de", "example": "a baissé de 15 %", "drill": "prepositions:1gmgmxe", "shows": "baissé par 15 %" },
       { "form": "d'un ton sec", "example": "d'un ton sec", "drill": "prepositions:1r66r3h", "shows": "d'un ton sec" },
@@ -123,13 +123,13 @@
       { "form": "regarder par la fenêtre", "example": "regarder les sommets par la fenêtre du grenier", "drill": "prepositions:9zi50l", "shows": "regardé par la fenêtre" },
       { "form": "passer pour", "example": "passe pour le plus calme", "drill": "prepositions:1j267cw", "shows": "passe pour" },
       { "form": "par courriel", "example": "la facture par courriel", "drill": "prepositions:m3oxut", "shows": "par courriel" },
-      { "form": "par la poste", "example": "par la poste", "drill": "prepositions:1o5yhya", "shows": "en la poste" },
+      { "form": "par la poste", "example": "par la poste", "drill": "prepositions:1bn508j", "shows": "par la poste" },
       { "form": "par avion", "example": "envoyé le colis par avion", "drill": "prepositions:1763vz8", "shows": "colis par avion" },
       { "form": "par curiosité", "example": "je l'ai lu par curiosité", "drill": "prepositions:1h5jjd", "shows": "par curiosité" },
       { "form": "par hasard", "example": "ton adresse par hasard", "drill": "prepositions:1fcb9lw", "shows": "par hasard" },
       { "form": "par erreur", "example": "ouvert ce pli par erreur", "drill": "prepositions:71w7dq", "shows": "par erreur" },
       { "form": "par semaine", "example": "deux fois par semaine", "drill": "prepositions:1rbjx81", "shows": "par semaine" },
-      { "form": "par personne", "example": "dix euros par personne", "drill": "prepositions:18cib1k", "shows": "pour personne" }
+      { "form": "par personne", "example": "dix euros par personne", "drill": "prepositions:1suvmy2", "shows": "par personne" }
     ],
     "prep-par-weather-grip": [
       { "form": "par ce froid", "example": "Par ce froid", "drill": "prepositions:1br7zmv", "shows": "Par ce froid" },
@@ -151,14 +151,14 @@
       { "form": "fermé pour travaux", "example": "est fermé pour travaux", "drill": "prepositions:blo8d2", "shows": "fermé pour travaux" },
       { "form": "condamné pour vol", "example": "condamné pour vol", "drill": "prepositions:11ae40o", "shows": "condamné pour vol" },
       { "form": "connu pour ses vins", "example": "est connue pour ses vins", "drill": "prepositions:lyqq3e", "shows": "pour ses vins" },
-      { "form": "puni pour avoir menti", "example": "a été puni pour avoir menti", "drill": "prepositions:9qte9o", "shows": "puni pour avoir menti" },
-      { "form": "punir de + 不定式过去时", "example": "a été puni d'avoir menti", "drill": "prepositions:9qte9o", "shows": "puni d'avoir menti" },
-      { "form": "remercier pour + 不定式过去时", "example": "l'a remerciée pour avoir organisé", "drill": "prepositions:1mrlvtu", "shows": "remercié les techniciens pour avoir" },
-      { "form": "remercier de + 不定式过去时", "example": "a remercié l'équipe d'avoir répondu", "drill": "prepositions:1mrlvtu", "shows": "remercié les techniciens d'avoir" }
+      { "form": "puni pour avoir menti", "example": "a été puni pour avoir menti", "drill": "prepositions:106qd11", "shows": "puni pour avoir menti" },
+      { "form": "punir de + 不定式过去时", "example": "a été puni d'avoir menti", "drill": "prepositions:4vef02", "shows": "puni d'avoir caché" },
+      { "form": "remercier pour + 不定式过去时", "example": "l'a remerciée pour avoir organisé", "drill": "prepositions:1q3k9nh", "shows": "remercié les techniciens pour avoir" },
+      { "form": "remercier de + 不定式过去时", "example": "a remercié l'équipe d'avoir répondu", "drill": "prepositions:18gitf9", "shows": "remercié les bénévoles d'avoir" }
     ],
     "prep-repeat-coord-preferred": [
       { "form": "et 并列重复 à", "example": "à ses clients et à ses fournisseurs", "drill": "prepositions:11fxae9", "shows": "et à" },
-      { "form": "ou 并列重复 à", "example": "à la mairie ou à la préfecture", "drill": "prepositions:15sa4pf", "shows": "ou à" },
+      { "form": "ou 并列重复 à", "example": "à la mairie ou à la préfecture", "drill": "prepositions:1f7qwyz", "shows": "ou à" },
       { "form": "并列重复 de", "example": "de ce voyage et de cette rencontre", "drill": "prepositions:7zfxq2", "shows": "et de" },
       { "form": "并列重复 en", "example": "en France et en Allemagne", "drill": "prepositions:1rcpln4", "shows": "et en" }
     ],
@@ -212,7 +212,7 @@
       { "form": "sans prévenir personne", "example": "sans prévenir personne", "drill": "prepositions:rjt3e8", "shows": "sans prévenir personne" }
     ],
     "prep-par-rapport-a-compare": [
-      { "form": "par rapport à → par rapport au（互链 comparaison-nuances）", "example": "par rapport au trimestre", "drill": "prepositions:iu7wrt", "shows": "par rapport au" },
+      { "form": "par rapport à → par rapport au（互链 comparaison-nuances）", "example": "par rapport au trimestre", "drill": "prepositions:1gnnyd0", "shows": "par rapport au" },
       { "form": "par rapport aux", "example": "par rapport aux prévisions", "drill": "prepositions:1ogx32b", "shows": "par rapport aux" }
     ],
     "prep-compound-quant-cause-malgre": [
