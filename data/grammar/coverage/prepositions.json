@@ -554,7 +554,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "par 表路径、寄送渠道、动机与单位分配", "status": "unchecked" }
       ],
-      "from": ["A-P09", "N-P09", "N-P12", "O-P11", "O-P12"]
+      "from": ["A-P09", "N-P09", "N-P12", "O-P11", "O-P12"],
+      "cross": {
+        "topic": "freq-par-zero-article",
+        "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }, { "point": "prepositions", "rule": "prep-par-core" }]
+      }
     },
     {
       "id": "prep-par-weather-grip",
@@ -628,7 +633,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "pour 表目的、目的地、对象、交换对价与预计时长", "status": "unchecked" }
       ],
-      "from": ["A-P10", "N-P13", "O-P13"]
+      "from": ["A-P10", "N-P13", "O-P13"],
+      "cross": {
+        "topic": "pour-planned-duration",
+        "owner": { "point": "temps-expr", "rule": "te-pour-prevu" },
+        "peers": [{ "point": "prepositions", "rule": "prep-pour-core" }]
+      }
     },
     {
       "id": "prep-pour-objective-cause-past-inf",
@@ -919,7 +929,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans 后泛指省冠词与特指保留限定词", "status": "unchecked" }
       ],
-      "from": ["A-P14", "N-P17", "O-P17"]
+      "from": ["A-P14", "N-P17", "O-P17"],
+      "cross": {
+        "topic": "sans-article-exceptions",
+        "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
+        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }, { "point": "prepositions", "rule": "prep-sans-compound" }]
+      }
     },
     {
       "id": "prep-sans-infinitive-neg",
@@ -989,7 +1004,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "quant à、grâce à、à cause de、faute de 与 malgré 的形式边界", "status": "unchecked" }
       ],
-      "from": ["N-P18"]
+      "from": ["N-P18"],
+      "cross": {
+        "topic": "concession-prep-and-adverbs",
+        "owner": { "point": "opposition-concession", "rule": "oc-malgre-adverbs" },
+        "peers": [{ "point": "connecteurs", "rule": "conn-concess-prep-adv" }, { "point": "prepositions", "rule": "prep-sans-compound" }]
+      }
     },
     {
       "id": "prep-en-determiner-idioms",

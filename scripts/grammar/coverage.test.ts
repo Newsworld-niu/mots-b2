@@ -1198,7 +1198,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       "contraction#place-names-contract",
     ],
     "demi-agreement": ["nombres-temps#nt-demi-agree", "adj-agree#adj-demi-nu"],
-    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures", "prepositions#prep-par-core"],
     "number-forms-invariable": ["nombres-temps#nt-vingt-cent-mille", "pluriel#pl-regular-sxz"],
     "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
     "mon-amie-hidden-gender": ["poss-dem#poss-adj-vowel-mon", "art-gender#hidden-gender-l"],
@@ -1216,7 +1216,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "superlatif-adj-position": ["adj-place#adj-before-bags", "comparatif#comp-superlatif-basic"],
     "superlatif-possible-des-plus": ["adj-agree#adj-agree-edge-cases", "comparatif#comp-superlatif-ext"],
     "ni-ni-definite-keep": ["restriction#rest-ni-ni-article", "articles-nuances#art-ni-definite-keep"],
-    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg"],
+    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg", "prepositions#prep-sans-compound"],
     "zero-article-profession-identity": ["cest-ilest#ci-ilest-adj-job", "partitif#zero-article-fixed"],
     "job-modified-cest-article": ["cest-ilest#ci-job-modified", "articles-nuances#art-titles-names"],
     "unit-price-definite-article": ["articles-nuances#art-body-and-price", "prepositions#prep-unit-price-le"],
@@ -6150,13 +6150,14 @@ test("preposition-8c coverage batch (temps-expr, nombres-temps): contracts, lock
     "depuis-present": ["temps-expr#te-depuis-present", "present#depuis"],
     "duree-que": ["temps-expr#te-ca-fait-voila-que", "impersonnel#imp-il-y-a-forms", "mise-en-relief#mr-voila-duree"],
     "duree-que-past-frame": ["mise-en-relief#mr-voila-duree", "pc-imparfait#depuis-imparfait", "temps-expr#te-depuis-imparfait"],
-    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures", "prepositions#prep-par-core"],
     "il-y-a-time-ago": ["temps-expr#te-ilya-dans", "impersonnel#imp-il-y-a-forms", "passe-compose#pc-uses"],
     "jusqua-noun-vs-clause": ["anteriorite#ant-jusqua-depuis", "temps-expr#te-a-partir-durant"],
     "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
     "negative-duration-past": ["plus-que-parfait#pqp-before-past", "temps-expr#te-depuis-imparfait"],
     "number-forms-invariable": ["nombres-temps#nt-vingt-cent-mille", "pluriel#pl-regular-sxz"],
     "ordinal-vingt-cent-no-s": ["nombres-temps#nt-num-as-ordinal-invar", "proportion#prop-vingt-cent-s"],
+    "pour-planned-duration": ["temps-expr#te-pour-prevu", "prepositions#prep-pour-core"],
     "start-end-space-time": ["temps-expr#te-a-partir-durant", "lieu#lieu-route-direction"],
     "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
   };
@@ -7230,7 +7231,7 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     "register-keep-ne": ["negation-nuances#nn-register-ne", "registre-inversion#ri-register-upgrade"],
     "restrictive-relative-mood": ["restriction#rest-il-ny-a-que-mood", "relatifs#rel-mood-boundary", "subj-indicatif#mood-relative-subj"],
     "rien-personne-compound-pos": ["negation#neg-personne-aucun-pos", "indefinis#indef-neg-position-combos"],
-    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg"],
+    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg", "prepositions#prep-sans-compound"],
     "sans-plus-infinitive": ["negation#neg-infinitive", "negation-nuances#nn-sans-neg"],
     "sans-que-expletive-ne": [
       "subj-indicatif#mood-ne-expletif",
@@ -8053,6 +8054,8 @@ test("syntax-6b coverage batch (cest-ilest, passif + pilot gaps): contracts, T1-
   const expectedCross6b: Record<string, [string, ...string[]]> = {
     "cest-masc-sg-adjective": ["cest-ilest#ci-cest-comment", "adj-agree#adj-attribut-agree"],
     "cest-ce-sont-plural": ["cest-ilest#ci-cest-det-noun", "mise-en-relief#mr-ce-sont-register"],
+    "dative-person-no-passive": ["passif#passif-no-coi", "verbes-prep#vp-coi-person-pronoun"],
+    "demander-person-no-passive": ["passif#passif-no-coi", "verbes-prep#vp-demander-obliger-switch"],
     "identity-questions": ["interrogation#int-identity-questions", "cest-ilest#ci-questions-singular"],
     "zero-article-profession-identity": ["cest-ilest#ci-ilest-adj-job", "partitif#zero-article-fixed"],
     "job-modified-cest-article": ["cest-ilest#ci-job-modified", "articles-nuances#art-titles-names"],
@@ -9541,6 +9544,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
     "concession-prep-and-adverbs": [
       "opposition-concession#oc-malgre-adverbs",
       "connecteurs#conn-concess-prep-adv",
+      "prepositions#prep-sans-compound",
     ],
     "concession-register-en-revanche": [
       "opposition-concession#oc-register-contrast",
@@ -10285,7 +10289,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     assert.ok(!picked.some((d) => drillId(pid, d) === to), `pickDrills must exclude ${to} when ${from} is skipped`);
   }
 
-  // 7. Exact 19 cross-topic signatures and 6 approved related additions (all <= 12 and backed by cross topics).
+  // 7. Exact cross-topic signatures and approved related additions (all <= 12 and backed by cross topics); 6 topics were joined at closeout once 6a/6b/8c/9b were on main.
   const expectedCross8a: Record<string, [string, ...string[]]> = {
     "adj-prep-a-boundary": ["prepositions#prep-a-from-person-adj", "verbes-prep#vp-adj-noun-phrases"],
     "adj-prep-de-boundary": ["prepositions#prep-de-cause-diff-adj", "verbes-prep#vp-adj-noun-phrases"],
@@ -10298,11 +10302,20 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     "commencer-finir-par-sequence": ["verbes-prep#vp-commencer-finir-decider", "prepositions#prep-par-core"],
     "commencer-finir-prepositions": ["verbes-prep#vp-commencer-finir-decider", "modaux#periphrases-more"],
     "compare-par-rapport-a": ["comparaison-nuances#cn-compare-choice", "prepositions#prep-sans-compound"],
+    "concession-prep-and-adverbs": [
+      "opposition-concession#oc-malgre-adverbs",
+      "connecteurs#conn-concess-prep-adv",
+      "prepositions#prep-sans-compound",
+    ],
     "croire-a-en-nuance": ["verbes-prep#vp-meaning-shift-prep", "prepositions#prep-en-confiance-croire"],
+    "dative-person-no-passive": ["passif#passif-no-coi", "verbes-prep#vp-coi-person-pronoun"],
+    "demander-person-no-passive": ["passif#passif-no-coi", "verbes-prep#vp-demander-obliger-switch"],
     "en-vs-dans-enclosed-determiner": ["lieu#lieu-dans-sur-a", "prepositions#prep-en-vs-dans"],
     "etre-oblige-de-agree": ["verbes-prep#vp-demander-obliger-switch", "modaux#permission-ability-phrases"],
+    "freq-par-zero-article": ["nombres-temps#nt-frequency-tous-par", "articles-nuances#art-zero-structures", "prepositions#prep-par-core"],
     "manquer-a-inversion": ["pronoms-objet#obj-coi-special-verbs", "verbes-prep#vp-manquer-pairs"],
     "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
+    "pour-planned-duration": ["temps-expr#te-pour-prevu", "prepositions#prep-pour-core"],
     "pronominal-prep-person-tonic": [
       "toniques#ton-after-prep",
       "pronominaux#pron-imperatif",
@@ -10310,6 +10323,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
       "verbes-prep#vp-coi-person-pronoun",
     ],
     "pronominal-y-en-idioms": ["pronominaux#pron-sen-aller-imp", "verbes-prep#vp-pronominal-idioms"],
+    "sans-article-exceptions": ["articles-nuances#art-sans-modified", "negation-nuances#nn-sans-neg", "prepositions#prep-sans-compound"],
     "transport-en-vs-dans": ["prepositions#prep-transport", "lieu#lieu-transport-dans"],
     "unit-price-definite-article": ["articles-nuances#art-body-and-price", "prepositions#prep-unit-price-le"],
     "verb-a-infinitive": ["verbes-prep#vp-verb-a-inf", "modaux#permission-ability-phrases"],
@@ -10320,8 +10334,12 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   assert.deepEqual(actualCross8a, expectedCross8a);
 
   for (const [pid, added] of [
-    ["prepositions", ["comparaison-nuances"]],
-    ["verbes-prep", ["toniques", "mots-confondus", "place-prep"]],
+    ["prepositions", ["comparaison-nuances", "negation-nuances", "opposition-concession", "connecteurs", "nombres-temps"]],
+    ["verbes-prep", ["toniques", "mots-confondus", "place-prep", "passif"]],
+    ["negation-nuances", ["prepositions"]],
+    ["opposition-concession", ["prepositions"]],
+    ["connecteurs", ["prepositions"]],
+    ["passif", ["verbes-prep"]],
     ["pronoms-objet", ["mots-confondus"]],
     ["mots-confondus", ["pronoms-objet"]],
     ["pronominaux", ["verbes-prep"]],
@@ -10333,10 +10351,10 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
       assert.ok(rel.includes(target), `${pid}: missing approved related ${target}`);
     }
   }
-  for (const target of ["comparaison-nuances"]) {
+  for (const target of ["comparaison-nuances", "negation-nuances", "opposition-concession", "connecteurs", "nombres-temps"]) {
     assert.ok(allCrossEndpoints.has(`prepositions->${target}`), `unused prepositions related ${target}`);
   }
-  for (const target of ["toniques", "mots-confondus", "place-prep"]) {
+  for (const target of ["toniques", "mots-confondus", "place-prep", "passif"]) {
     assert.ok(allCrossEndpoints.has(`verbes-prep->${target}`), `unused verbes-prep related ${target}`);
   }
 

@@ -8844,7 +8844,8 @@
         "nominalisation",
         "registre-inversion",
         "adverbes",
-        "mise-en-relief"
+        "mise-en-relief",
+        "prepositions"
       ],
       "intro": "这里是 B2 篇章逻辑连接词总览点，聚焦「按意义选词、分清后接从句 / 名词 / 不定式 / 独立句」以及议论文篇章功能（四大关系的语义与语式细讲见「原因和结果」「对立和让步」「目的：pour、afin de、pour que、de peur que」）。核心层建立句法选词总框架并总览原因、结果、目的的选词与接续；进阶层掌握让步接续选择、donc 语序、推理词 or、en effet / en fait / de fait / au fait 辨析及议论文篇章组织词；细节层辨认高阶让步句型的接续特征。",
       "motto": "先判逻辑再看接法：连词接句，介词接名，副词连句；car 不前置，or 引前提",
@@ -15401,7 +15402,8 @@
         "impersonnel",
         "toniques",
         "mots-confondus",
-        "place-prep"
+        "place-prep",
+        "passif"
       ],
       "intro": "法语动词后面接 à、接 de 还是直接接宾语，不能靠中文或英语直译，必须连同动词一起记；所带介词同时决定代词（le / lui / à lui / y / en）、关系代词（que / auquel / dont）以及国名前是否保留定冠词。核心层先掌握接 à / de / 无介词不定式、直接及物陷阱以及接 à / de + 名词主干；进阶层攻克两类 à + 人代词分工、se souvenir / se rappeler 与含 y / en 代动词习语、commencer / finir / décider、manquer 五类构式、换介词换义、形容词与名词短语后接不定式、同异主语与主被动介词切换以及 à ce que / de ce que 从句；细节层补充书面与旧式不定式介词变体供阅读辨认。",
       "motto": "espérer 直连不定式，attendre 无介词；commencer à，finir de；prêt/mal 用 à",
@@ -23046,7 +23048,8 @@
         "lieu",
         "participe-present",
         "comparatif",
-        "opposition-concession"
+        "opposition-concession",
+        "prepositions"
       ],
       "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应与全称部分否定、语气的强弱与不耐烦表达、多个否定词（含翻转双重否定与 nulle part 语序）及 sans 的连用边界、pas de … ni de 与 pas que、口语与书面语体区分、plus 的稳定与浮动读音，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词及固定套语单用 ne 却仍表否定。",
       "motto": "déjà→pas encore，encore→plus；连用无pas；赘词ne非否定；四动词省pas；书面留ne",

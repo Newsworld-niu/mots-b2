@@ -411,7 +411,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接宾语人称代词 lui / leur 的适用动词", "status": "unchecked" }
       ],
-      "from": ["A-V06", "O-V06"]
+      "from": ["A-V06", "O-V06"],
+      "cross": {
+        "topic": "dative-person-no-passive",
+        "owner": { "point": "passif", "rule": "passif-no-coi" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-coi-person-pronoun" }]
+      }
     },
     {
       "id": "vp-coi-penser-tonic-person",
@@ -857,7 +862,12 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Demander à ou demander de", "topic": "demander 同主语用 à 与异主语用 de", "status": "unchecked" }
       ],
-      "from": ["A-V12", "O-V13"]
+      "from": ["A-V12", "O-V13"],
+      "cross": {
+        "topic": "demander-person-no-passive",
+        "owner": { "point": "passif", "rule": "passif-no-coi" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-demander-obliger-switch" }]
+      }
     },
     {
       "id": "vp-obliger-active-preferred-passive-de",

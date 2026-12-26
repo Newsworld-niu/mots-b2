@@ -462,7 +462,7 @@
       "cross": {
         "topic": "freq-par-zero-article",
         "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
-        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }, { "point": "prepositions", "rule": "prep-par-core" }]
       }
     },
     {
@@ -1668,7 +1668,8 @@
         "topic": "sans-article-exceptions",
         "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
         "peers": [
-          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+          { "point": "negation-nuances", "rule": "nn-sans-neg" },
+          { "point": "prepositions", "rule": "prep-sans-compound" }
         ]
       }
     },
@@ -1694,7 +1695,8 @@
         "topic": "sans-article-exceptions",
         "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
         "peers": [
-          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+          { "point": "negation-nuances", "rule": "nn-sans-neg" },
+          { "point": "prepositions", "rule": "prep-sans-compound" }
         ]
       }
     },

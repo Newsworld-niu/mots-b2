@@ -373,7 +373,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pour + durée prévue", "status": "unchecked" }
       ],
-      "from": ["F-T08", "A-T14"]
+      "from": ["F-T08", "A-T14"],
+      "cross": {
+        "topic": "pour-planned-duration",
+        "owner": { "point": "temps-expr", "rule": "te-pour-prevu" },
+        "peers": [{ "point": "prepositions", "rule": "prep-pour-core" }]
+      }
     },
     {
       "id": "te-en-avoir-pour",

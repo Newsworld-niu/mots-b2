@@ -368,7 +368,7 @@
       "cross": {
         "topic": "sans-article-exceptions",
         "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
-        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }]
+        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }, { "point": "prepositions", "rule": "prep-sans-compound" }]
       },
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "Déterminant après la préposition sans (défini et un emphatique)", "status": "unchecked" }

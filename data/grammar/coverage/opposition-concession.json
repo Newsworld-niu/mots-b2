@@ -1197,6 +1197,10 @@
           {
             "point": "connecteurs",
             "rule": "conn-concess-prep-adv"
+          },
+          {
+            "point": "prepositions",
+            "rule": "prep-sans-compound"
           }
         ]
       }

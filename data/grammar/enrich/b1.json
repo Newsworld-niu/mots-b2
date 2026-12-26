@@ -6370,7 +6370,8 @@
         "mise-en-relief",
         "modaux",
         "nominalisation",
-        "impersonnel"
+        "impersonnel",
+        "verbes-prep"
       ],
       "intro": "被动语态把动作的承受者放在主语位置上，结构是「{v:être}（承担人称与时态）+ 过去分词（与主语性数配合）」。被动主语通常来自主动句的直接宾语（极少数带 à 的历史例外见进阶层）。具体动作或原因的施动者用 {p:par} 引出，情感、认知或静态状态常用 {p:de}（部分动词视动静两可）。施动者不明、人称代词作施动者或原句为间接宾语时，法语往往改用 {c:on} + 主动式、代动式被动或强调句。",
       "motto": "直宾作被动主语，时态归 être，分词配主语，été 不变；动作 par 情感 de，间宾改主动",
@@ -15327,7 +15328,8 @@
         "subj-passe",
         "futur",
         "anteriorite",
-        "negation-nuances"
+        "negation-nuances",
+        "prepositions"
       ],
       "intro": "对立把两件不同的事实并列对比，让步则表达「虽然有 A，却未出现预期结果」（连接词跨类选词与篇章总览细讲见「逻辑连接词：原因、结果、让步、目的」）。核心层先分清对立结构、bien que / quoique 与 même si 的语式与假设分工、malgré 与句间转折词以及 sans / sans que；进阶层掌握 avoir beau、quel que soit、quoi que / qui que / où que、语体对照、quand même 责备语气、il n'empêche que 一族、si / aussi / tout … que、que … ou que 与 tout en / sauf que；细节层辨认 encore que 与 Pour … n'en … pas moins。",
       "motto": "对立直陈；bien que 虚拟，même si 常规直陈；malgré 接名，avoir beau 不加 mais",
@@ -18740,7 +18742,11 @@
         "articles-nuances",
         "but",
         "y-en",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "negation-nuances",
+        "opposition-concession",
+        "connecteurs",
+        "nombres-temps"
       ],
       "intro": "à、de、en、par、pour 五个高频介词以及 sans、par rapport à 等常见搭配各自承担明确分工，选错介词往往改变整句语义。核心层先掌握 à 的用途特征、de 的内容数量类别、交通方式与限定切换、en 的无冠词泛指用法以及 en 与 dans 的功能分工；进阶层补齐来源方向与形容词配 à、de 表生理情绪原因差额神态、par 与 pour 的多维分工、并列补语重复介词、信赖搭配、单价定冠词与 sans 及复合介词边界；细节层补充 en 后带限定词的固定表达与材料 de 的书面辨认用法。",
       "motto": "用途 à 内容 de，材料状态 en，途经分配 par，对象预计 pour；en 泛 dans 实，à/de 常重复",
