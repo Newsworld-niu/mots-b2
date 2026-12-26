@@ -1432,7 +1432,8 @@
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
           { "point": "subjonctif", "rule": "subj-b2-conjs" },
-          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" },
+          { "point": "but", "rule": "but-de-peur-crainte" }
         ]
       }
     },

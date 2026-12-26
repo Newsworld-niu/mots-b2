@@ -333,7 +333,17 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "de peur / de crainte 接不定式、名词与可选赘词 ne", "status": "unchecked" }
       ],
-      "from": ["A-07", "N-05", "O-04"]
+      "from": ["A-07", "N-05", "O-04"],
+      "cross": {
+        "topic": "ne-expletif-subj",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
+          { "point": "subjonctif", "rule": "subj-b2-conjs" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" },
+          { "point": "but", "rule": "but-de-peur-crainte" }
+        ]
+      }
     },
     {
       "id": "but-de-peur-true-negation-and-err",

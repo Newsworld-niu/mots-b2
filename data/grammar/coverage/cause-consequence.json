@@ -841,7 +841,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "en effet / en fait / en réalité / de fait / au fait 语义与话语分工", "status": "unchecked" },
         { "source": "other", "title": "Iordanskaja & Mel'čuk (1995), Traitement lexicographique de deux connecteurs textuels du français contemporain : EN FAIT vs EN RÉALITÉ", "topic": "en fait 纠正与补充说明（précision）双重功能", "status": "unchecked" }
       ],
-      "from": ["A-11", "N-09", "O-07"]
+      "from": ["A-11", "N-09", "O-07"],
+      "cross": {
+        "topic": "en-effet-vs-en-fait",
+        "owner": { "point": "connecteurs", "rule": "conn-en-effet-en-fait" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-en-effet-vs-fait" }]
+      }
     },
     {
       "id": "cc-en-effet-vs-en-fait-err",
@@ -862,7 +867,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "en effet 与 en fait 误用纠正", "status": "unchecked" }
       ],
-      "from": ["A-11", "O-07"]
+      "from": ["A-11", "O-07"],
+      "cross": {
+        "topic": "en-effet-vs-en-fait",
+        "owner": { "point": "connecteurs", "rule": "conn-en-effet-en-fait" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-en-effet-vs-fait" }]
+      }
     },
     {
       "id": "cc-coord-et-que-blocker-bare-et",

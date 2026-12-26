@@ -9094,7 +9094,8 @@
         "gerondif",
         "negation-nuances",
         "passe-simple",
-        "opposition-concession"
+        "opposition-concession",
+        "but"
       ],
       "intro": "表达两件事的先后与同时，先看接名词还是接动作，再看两个动作的主语是否相同：核心层掌握 avant、après + 不定式过去时、同时连词以及 jusqu'à / depuis que；进阶层攻克代动词不定式过去时、après que 规范直陈式、先完成时态配对、其他直陈连词、avant que 赘词 ne 与 après manger / dîner 固定说法；细节层补充 une fois / aussitôt 过去分词压缩、à peine 倒装、d'ici (à ce) que、文学先过去时与超复合过去时。",
       "motto": "同主语 avant de / après + 不定式过去时；avant que 虚拟，après que 直陈",
@@ -17464,6 +17465,15 @@
     "but": {
       "format": "tiered",
       "category": "clause",
+      "related": [
+        "cause-consequence",
+        "opposition-concession",
+        "subj-indicatif",
+        "infinitif",
+        "connecteurs",
+        "negation-nuances",
+        "anteriorite"
+      ],
       "intro": "表达目的先看后接名词还是动作，再判断逻辑主语是否一致：核心层掌握同主语介词 + 不定式、异主语连词 + 虚拟式（含过去主句与 parce que 区分）及名词目的与 pour 非目的边界；进阶层攻克主语控制与悬垂不定式、避险 de peur / de crainte（含接名词与真否定）、方式目的与 de sorte que 双读法、目的动词群、并列目的、运动动词与程度目的、以及语体 histoire de；细节层收录口语/争议变体、公文套语与古典虚拟式供阅读辨认。",
       "motto": "同主语介词配不定式，异主语连词配虚拟式；de sorte que 虚拟表目的直陈表结果",
       "decide": [

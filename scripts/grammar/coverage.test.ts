@@ -7214,6 +7214,7 @@ test("syntax-6a coverage batch (negation, negation-nuances, restriction): T1-new
     "ne-expletif-subj": [
       "subj-indicatif#mood-ne-expletif",
       "anteriorite#ant-avant-ne-expletif",
+      "but#but-de-peur-crainte",
       "negation-nuances#nn-ne-expletif-subj",
       "subjonctif#subj-b2-conjs",
     ],
@@ -9565,6 +9566,7 @@ test("9b coverage batch (opposition-concession, connecteurs): contracts, pools, 
       "connecteurs#conn-or-reasoning",
       "opposition-concession#oc-il-nempeche-or",
     ],
+    "en-effet-vs-en-fait": ["connecteurs#conn-en-effet-en-fait", "cause-consequence#cc-en-effet-vs-fait"],
     "formal-connector-register": [
       "registre-inversion#ri-register-upgrade",
       "connecteurs#conn-consequence",
@@ -10968,7 +10970,7 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
   assert.ok(registerDrills.some((d) => d.k === "c" && d.o.includes("donc par conséquent")));
   assert.ok(registerDrills.every((d) => !keyedAnswers(d).some((a) => /\bdonc par conséquent\b/i.test(a))));
 
-  // 2. Exact cross-topic signatures across all 11 9a topics + related limits (non-que-cause-subj and the de-sorte-que-mood end wait: subj-indicatif.related is full at 12)
+  // 2. Exact cross-topic signatures across all 13 9a topics + related limits (non-que-cause-subj and the de-sorte-que-mood end wait: subj-indicatif.related is full at 12)
   const expectedCross9a: Record<string, [string, ...string[]]> = {
     "aussi-therefore": ["registre-inversion#ri-aussi-therefore", "adverbes#adv-front-inversion", "cause-consequence#cc-dou-aussi-inv", "connecteurs#conn-consequence"],
     "avoir-state-intensifiers": ["mots-confondus#mc-avoir-tres-etats", "cause-consequence#cc-degree-avoir-state"],
@@ -10979,6 +10981,8 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     "dautant-que-cause": ["cause-consequence#cc-dautant-cause", "comparaison-nuances#cn-dautant-plus"],
     "de-sorte-que-mood": ["but#but-de-sorte-mood", "subj-indicatif#mood-de-sorte-que"],
     "dou-noun-result": ["cause-consequence#cc-dou-aussi-inv", "relatifs-composes#rc-ou-ext"],
+    "en-effet-vs-en-fait": ["connecteurs#conn-en-effet-en-fait", "cause-consequence#cc-en-effet-vs-fait"],
+    "ne-expletif-subj": ["subj-indicatif#mood-ne-expletif", "anteriorite#ant-avant-ne-expletif", "but#but-de-peur-crainte", "negation-nuances#nn-ne-expletif-subj", "subjonctif#subj-b2-conjs"],
     "parce-que-vs-pour-que": ["but#but-diff-subject-subj", "cause-consequence#cc-cause-clause"],
     "subjonctif-conjunctions": ["subjonctif#subj-conjs", "but#but-diff-subject-subj", "opposition-concession#oc-bien-que-meme-si", "subj-indicatif#mood-subj-conjs"],
   };
@@ -11003,7 +11007,7 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
   assert.deepEqual(actualCross9a, expectedCross9a);
 
   assert.equal((ccPt.related ?? []).length, 12, "cause-consequence related must be exactly 12");
-  assert.equal((butPt.related ?? []).length, 6, "but related must remain unchanged (6)");
+  assert.deepEqual(butPt.related, ["cause-consequence", "opposition-concession", "subj-indicatif", "infinitif", "connecteurs", "negation-nuances", "anteriorite"], "but related adds only anteriorite (ne-expletif-subj)");
   const mcRel = pointById("mots-confondus").related ?? [];
   assert.ok(mcRel.length <= 12 && mcRel.includes("cause-consequence"), "mots-confondus related must include cause-consequence");
   assert.deepEqual(mcRel.slice(-2), ["partitif", "pronoms-objet"], "mots-confondus related must preserve its tail");
