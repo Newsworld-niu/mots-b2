@@ -1,0 +1,959 @@
+{
+  "v": 1,
+  "point": "negation",
+  "listers": [
+    { "model": "astra", "mode": "draft-author" },
+    { "model": "neon", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "A-01", "by": "astra", "text": "简单时态 ne…pas 框架、省音、c'est 与最近将来时" },
+    { "id": "A-02", "by": "astra", "text": "简单时态否定与程度副词 beaucoup 的辖域" },
+    { "id": "A-03", "by": "astra", "text": "复合时态助动词夹框（含 avoir / être / 代动）" },
+    { "id": "A-04", "by": "astra", "text": "否定后直接宾语不定/部分冠词变 de 及保留例外" },
+    { "id": "A-05", "by": "astra", "text": "不定式前置 ne pas / plus / jamais / rien" },
+    { "id": "A-06", "by": "astra", "text": "宾语与自反代词群（含 y / en）及半助动词否定语序" },
+    { "id": "A-07", "by": "astra", "text": "否定命令式代词前置与弱式 me / te" },
+    { "id": "A-08", "by": "astra", "text": "personne / aucun / nulle part 与 rien 分化" },
+    { "id": "A-09", "by": "astra", "text": "Personne / Rien / Aucun + 名词作主语不加 pas" },
+    { "id": "A-10", "by": "astra", "text": "否定词连用不加 pas 及 pas encore / plus 预设" },
+    { "id": "A-11", "by": "astra", "text": "口语省略 ne 与正式书面保留 ne（含 on n'a pas）" },
+    { "id": "A-12", "by": "astra", "text": "ne…que 与 ni…ni 入门辨认引桥" },
+    { "id": "A-13", "by": "astra", "text": "否定应答极性（si / non / moi non plus / si）" },
+    { "id": "A-14", "by": "astra", "text": "rien / personne + de + 阳性单数形容词" },
+    { "id": "A-15", "by": "astra", "text": "书面可选赘词 ne 辨认引桥" },
+    { "id": "N-01", "by": "neon", "text": "元音哑音 h 省音与嘘音 h 阻断省音" },
+    { "id": "N-02", "by": "neon", "text": "指示式 ce n'est pas、存在式 il n'y a pas 与半助动词" },
+    { "id": "N-03", "by": "neon", "text": "两助动词及代词式复合时态否定夹框" },
+    { "id": "N-04", "by": "neon", "text": "宾语与自反代词群含 y / en 与否定命令弱式代词" },
+    { "id": "N-05", "by": "neon", "text": "不定式前置 pas/plus/rien 与后置 personne/aucun" },
+    { "id": "N-06", "by": "neon", "text": "否定副词作用域（pas beaucoup / ne pas bien）" },
+    { "id": "N-07", "by": "neon", "text": "复合不定式合并前置（推荐）与书面分离式（辨认）" },
+    { "id": "N-08", "by": "neon", "text": "介词支配 rien（penser à rien）与 aucun 性数配合" },
+    { "id": "N-09", "by": "neon", "text": "否定冠词 de/d' 与 être、定指、对比、介词缩合、限制例外" },
+    { "id": "N-10", "by": "neon", "text": "nulle part 形态不加 à 及常规后置" },
+    { "id": "N-11", "by": "neon", "text": "四种否定应答（si / non / non plus）与省略短答" },
+    { "id": "N-12", "by": "neon", "text": "rien/personne + de + 形容词及 une personne" },
+    { "id": "N-13", "by": "neon", "text": "否定连用排斥 pas 及 pas encore / plus 预设" },
+    { "id": "N-14", "by": "neon", "text": "明示书面要求保留 ne 与 on n'a pas 联诵漏写" },
+    { "id": "N-15", "by": "neon", "text": "口语省略 ne、ne…que / ni…ni 与赘词 ne 作辨认" },
+    { "id": "O-01", "by": "opus", "text": "si / non 命题极性与 moi non plus / moi si" },
+    { "id": "O-02", "by": "opus", "text": "rien / personne + de + 阳性单数形容词" },
+    { "id": "O-03", "by": "opus", "text": "aucun(e) 阴阳性配合与作主语三单" },
+    { "id": "O-04", "by": "opus", "text": "不定式前否定、代词顺序及复合不定式合并推荐" },
+    { "id": "O-05", "by": "opus", "text": "pouvoir 内外否定辖域对立（can't vs can not）" },
+    { "id": "O-06", "by": "opus", "text": "ne…plus 与 pas encore 时间预设对立" },
+    { "id": "O-07", "by": "opus", "text": "正式书写保留 ne 推荐，口语省略不判错" },
+    { "id": "O-08", "by": "opus", "text": "礼貌否定问句保留不定冠词与强调对比保留原冠词" },
+    { "id": "O-09", "by": "opus", "text": "pas 独立否定无动词成分（Pas moi / Pas encore）" },
+    { "id": "O-10", "by": "opus", "text": "带较长修饰或关系从句补语的 rien 书面后置（辨认）" }
+  ],
+  "items": [
+    {
+      "id": "neg-simple-frame-elision",
+      "rule": "neg-simple-tense",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "简单时态由 ne … pas 夹住变位动词，元音或哑音 h 前 ne 省音为 n'",
+      "cue": "简单时态里，ne 放在变位动词前",
+      "examples": [
+        "Je ne parle pas anglais.",
+        "Il n'aime pas le café."
+      ],
+      "drills": [
+        { "s": "Ma sœur n'habite pas à Marseille, elle vit à Toulouse." },
+        { "s": "Ce soir, j'ai ne pas envie de cuisiner." }
+      ],
+      "from": ["A-01", "N-01"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "La phrase négative : ne … pas", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-simple-h-aspire-blocker",
+      "rule": "neg-simple-tense",
+      "kind": "blocker",
+      "strength": "must",
+      "claim": "以嘘音 h 开头的动词（如 haïr）前阻断省音，保留 ne",
+      "cue": "嘘音 h 开头时阻断省音",
+      "examples": [
+        "Je ne hais personne dans cette entreprise."
+      ],
+      "drills": [
+        { "s": "Je ne hais personne dans cette entreprise." }
+      ],
+      "from": ["A-01", "N-01"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Élision de ne devant h aspiré", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-simple-cest-ilya-semiaux",
+      "rule": "neg-simple-tense",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "c'est 否定还原为 ce n'est pas，il y a 写作 il n'y a pas，最近将来时与半助动词夹住变位动词",
+      "cue": "c'est 变否定时还原为 ce n'est pas",
+      "examples": [
+        "Ce n'est pas mon manteau.",
+        "En août, il n'y a pas de permanence le samedi.",
+        "Nos voisins ne vont pas partir demain.",
+        "On ne devrait jamais mépriser le travail des autres."
+      ],
+      "drills": [
+        { "s": "Non, ce n'est pas mon manteau, le mien est bleu." },
+        { "s": "En août, il n'y a pas de permanence le samedi après-midi." },
+        { "s": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève." },
+        { "s": "On ne devrait jamais mépriser le travail des autres." }
+      ],
+      "from": ["A-01", "N-02"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Négation avec c'est, il y a et semi-auxiliaires", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-simple-adverb-scope",
+      "rule": "neg-simple-tense",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "简单时态中程度副词 beaucoup 置于 pas 之后（ne sort pas beaucoup）表部分否定作用域",
+      "cue": "程度副词 beaucoup 放在 pas 之后",
+      "examples": [
+        "En hiver, il ne sort pas beaucoup après vingt heures."
+      ],
+      "drills": [
+        { "s": "En hiver, il ne sort pas beaucoup après vingt heures." }
+      ],
+      "from": ["A-02", "N-06"],
+      "cross": {
+        "topic": "adv-neg-simple-scope",
+        "owner": { "point": "adverbes", "rule": "adv-position-inf-neg" },
+        "peers": [{ "point": "negation", "rule": "neg-simple-tense" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Portée de la négation et adverbes", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-compound-aux-pronominal",
+      "rule": "neg-compound-tense",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "复合时态（含 avoir / être 助动词及代词式动词）由 ne … pas 夹住「(自反代词+)助动词」，过去分词居后",
+      "cue": "夹住的是助动词 avoir 或 être",
+      "examples": [
+        "Je n'ai pas compris votre question.",
+        "Elle n'est jamais venue à Lyon.",
+        "Il n'avait pas fermé la fenêtre avant de partir.",
+        "Les techniciens ne se sont pas arrêtés avant minuit.",
+        "Quand nous arriverons, les invités ne seront pas encore partis."
+      ],
+      "drills": [
+        { "s": "Nous n'avons pas reçu votre confirmation par courriel." },
+        { "s": "Hier soir, Claire n'est pas sortie parce qu'elle avait de la fièvre." },
+        { "s": "Après la panne, les techniciens ne se sont pas arrêtés avant minuit." },
+        { "s": "Quand nous arriverons, les invités ne seront pas encore partis." }
+      ],
+      "from": ["A-03", "N-03"],
+      "cross": {
+        "topic": "neg-compound-tense",
+        "owner": { "point": "negation", "rule": "neg-compound-tense" },
+        "peers": [{ "point": "passe-compose", "rule": "pc-word-order" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Place de la négation aux temps composés", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-article-indef-partitif-to-de",
+      "rule": "neg-article-de",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "一般动词否定后的直接宾语及 il y a 后的不定冠词和部分冠词改用 de / d'",
+      "cue": "不定冠词（un、une、des）和部分冠词",
+      "examples": [
+        "Nous n'avons pas de voiture.",
+        "Cet immeuble n'a pas d'ascenseur."
+      ],
+      "drills": [
+        { "s": "En juillet, il n'y a jamais de neige dans cette vallée." },
+        { "s": "Cet immeuble est ancien : il n'a pas d'ascenseur." },
+        { "s": "Tu n'as pas de chance !" }
+      ],
+      "from": ["A-04", "N-09"],
+      "cross": {
+        "topic": "neg-article-de-negation",
+        "owner": { "point": "partitif", "rule": "negation-de" },
+        "peers": [{ "point": "negation", "rule": "neg-article-de" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Réduction de l'article indéfini et partitif à de après négation", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-article-de-error-keep-un",
+      "rule": "neg-article-de",
+      "kind": "error",
+      "strength": "must",
+      "claim": "非对比否定语境中不能照肯定句在一般动词后保留不定冠词或部分冠词",
+      "cue": "在非对比否定语境里照肯定句保留了不定冠词 une",
+      "wrong": [
+        "Je vais au travail en métro chaque matin, car je n'ai pas une voiture."
+      ],
+      "examples": [
+        "Nous n'avons pas de voiture."
+      ],
+      "drills": [
+        { "s": "Je vais au travail en métro chaque matin, car je n'ai pas une voiture." },
+        { "s": "Hors saison, il n'y a pas des vols directs vers cette île." }
+      ],
+      "from": ["A-04", "N-09"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Déterminant après la négation", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-article-keep-exceptions",
+      "rule": "neg-article-de",
+      "kind": "exception",
+      "strength": "must",
+      "claim": "être 表语、定冠词、更正对比 pas…mais 及动词自带介词 de 的缩合（parler du film）在否定后保留原冠词",
+      "cue": "常见例外保留原冠词不变",
+      "examples": [
+        "Ce n'est pas un problème.",
+        "Mes enfants n'aiment pas les épinards.",
+        "Je ne bois pas du vin rouge, mais du vin blanc.",
+        "Claire ne parle pas du film qu'elle a vu hier."
+      ],
+      "drills": [
+        { "s": "Ne vous inquiétez pas, ce n'est pas une urgence." },
+        { "s": "Mes enfants n'aiment pas les épinards." },
+        { "s": "Je ne prends pas du thé, mais du café le matin." },
+        { "s": "Dans son exposé, Claire ne parle pas du film qu'elle a vu hier." }
+      ],
+      "from": ["A-04", "N-09", "O-08"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Maintien de l'article après être, opposition et préposition de", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-article-polite-question-keep",
+      "rule": "neg-article-de",
+      "kind": "exception",
+      "strength": "recognize",
+      "claim": "礼貌否定问句或期待肯定回答时可保留不定冠词 un / une（读到能认）",
+      "cue": "礼貌否定问句或期待肯定回答时",
+      "examples": [
+        "N'avez-vous pas un stylo à me prêter ?"
+      ],
+      "drills": [
+        { "s": "Dans la question polie « N'avez-vous pas un stylo à me prêter ? », l'article indéfini est conservé." }
+      ],
+      "from": ["O-08"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Maintien de l'article indéfini en interrogation négative orientée", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-preposed-core",
+      "rule": "neg-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "否定一般不定式时 ne pas / ne plus / ne jamais / ne rien 并拢置于不定式前",
+      "cue": "两部分并拢，一起放在不定式前面",
+      "examples": [
+        "Je préfère ne pas sortir ce soir.",
+        "Il m'a demandé de ne rien dire.",
+        "Elle a promis de ne plus mentir à ses parents.",
+        "Il m'a conseillé de ne jamais signer sans lire."
+      ],
+      "drills": [
+        { "s": "Le médecin lui a conseillé de ne pas fumer pendant deux semaines." },
+        { "s": "Il vaut mieux ne rien dire avant de connaître toute l'histoire." },
+        { "s": "Elle a promis de ne plus mentir à ses parents." },
+        { "s": "Il m'a conseillé de ne jamais signer un document sans le relire." }
+      ],
+      "from": ["A-05", "N-05", "O-04"],
+      "cross": {
+        "topic": "sans-plus-infinitive",
+        "owner": { "point": "negation", "rule": "neg-infinitive" },
+        "peers": [{ "point": "negation-nuances", "rule": "nn-sans-neg" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Négation de l'infinitif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-error-split",
+      "rule": "neg-infinitive",
+      "kind": "error",
+      "strength": "must",
+      "claim": "否定简单不定式不能照变位动词将 ne … pas 夹在不定式两侧",
+      "cue": "照变位动词的语序把 pas 放到不定式后面",
+      "wrong": [
+        "Je préfère ne sortir pas ce soir."
+      ],
+      "examples": [
+        "Je préfère ne pas sortir ce soir."
+      ],
+      "drills": [
+        { "s": "J'ai mis un rappel sur mon téléphone pour ne oublier pas mon rendez-vous chez le dentiste." }
+      ],
+      "from": ["A-05", "N-05", "O-04"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Place de ne pas devant l'infinitif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-adverb-order",
+      "rule": "neg-infinitive",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "否定不定式带短副词 bien 时保持 ne pas 并拢，副词放 ne pas 与不定式之间",
+      "cue": "带短副词 bien 时置于 ne pas 与不定式之间",
+      "examples": [
+        "J'ai peur de ne pas bien comprendre ce contrat."
+      ],
+      "drills": [
+        { "s": "J'ai peur de ne pas bien comprendre ce contrat sans aide juridique." }
+      ],
+      "from": ["N-06"],
+      "cross": {
+        "topic": "adv-neg-inf-order",
+        "owner": { "point": "adverbes", "rule": "adv-position-inf-neg" },
+        "peers": [{ "point": "negation", "rule": "neg-infinitive" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Place des adverbes courts avec l'infinitif négatif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-modal-scope",
+      "rule": "neg-infinitive",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "半助动词 pouvoir 的内外否定语义不同：ne peux pas venir 表不能，peux ne pas venir 表可以不",
+      "cue": "半助动词辖域差异",
+      "examples": [
+        "Cette séance est facultative : tu peux ne pas venir."
+      ],
+      "drills": [
+        { "s": "Cette séance est facultative : tu peux ne pas venir si tu es fatigué." }
+      ],
+      "from": ["O-05"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Portée de la négation avec pouvoir + infinitif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-compound-merged",
+      "rule": "neg-infinitive",
+      "kind": "condition",
+      "strength": "preferred",
+      "claim": "复合不定式现代用法更推荐将 ne pas 并拢置于助动词前（de ne pas avoir appelé）",
+      "cue": "复合不定式现代用法更推荐并拢前置",
+      "examples": [
+        "Je regrette de ne pas avoir appelé plus tôt."
+      ],
+      "drills": [
+        { "s": "Je regrette de ne pas avoir répondu plus vite à votre courriel." }
+      ],
+      "from": ["N-07", "O-04"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Négation de l'infinitif passé : ne pas avoir vs n'avoir pas", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-inf-compound-literary-split",
+      "rule": "neg-infinitive",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "正式书面语中复合不定式偶见 n'avoir pas + 过去分词的分离语序（读到能认）",
+      "cue": "正式书面语偶见分置助动词两侧",
+      "examples": [
+        "Dans ce roman, il s'excuse de n'avoir pas répondu à la lettre."
+      ],
+      "drills": [
+        { "s": "Dans ce roman classique, le héros s'excuse de n'avoir pas répondu à la lettre." }
+      ],
+      "from": ["N-07"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Infinitif passé négatif soutenu : n'avoir pas", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pronoun-clitic-frame",
+      "rule": "neg-pronoun-order",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "否定词从外侧包住「代词群（含 y / en）+ 动词/助动词」，否定不定式按 ne pas + 代词群 + 不定式排列",
+      "cue": "否定词从外侧把「代词群 + 动词」整体包住",
+      "examples": [
+        "Je ne le connais pas.",
+        "Elle ne s'est pas réveillée à temps.",
+        "Je ne t'en parlerai pas devant eux.",
+        "Il vaut mieux ne pas le lui révéler maintenant.",
+        "Je préfère ne pas le déranger.",
+        "Ce musée est loin : nous n'y allons jamais en semaine."
+      ],
+      "drills": [
+        { "s": "Cette actrice est très connue, mais je ne la connais pas." },
+        { "s": "J'adore les cerises, mais cet été je n'en ai pas mangé." },
+        { "s": "Ce dossier est confidentiel, je ne t'en parlerai pas devant eux." },
+        { "s": "Ce secret est fragile : il vaut mieux ne pas le lui révéler maintenant." },
+        { "s": "Ce musée est loin du centre : nous n'y allons jamais en semaine." }
+      ],
+      "from": ["A-06", "N-04", "O-04"],
+      "cross": {
+        "topic": "negation-clitic-order",
+        "owner": { "point": "negation", "rule": "neg-pronoun-order" },
+        "peers": [
+          { "point": "pronoms-objet", "rule": "obj-place-simple-compound" },
+          { "point": "y-en", "rule": "yen-position-neg" }
+        ]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Place des pronoms clitiques dans la phrase négative", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pronoun-semiaux-error",
+      "rule": "neg-pronoun-order",
+      "kind": "error",
+      "strength": "must",
+      "claim": "半助动词加不定式结构中，宾语代词须贴近不定式，不能插在半助动词前的 ne … pas 中间",
+      "cue": "把代词 le 塞进了 ne … pas 中间",
+      "wrong": [
+        "Je ne veux le pas voir."
+      ],
+      "examples": [
+        "Claire ne peut pas lui faire confiance."
+      ],
+      "drills": [
+        { "s": "Claire ne peut pas lui faire confiance." },
+        { "s": "Ce document est confidentiel : je ne veux le pas montrer au public." }
+      ],
+      "from": ["A-06", "N-04"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Pronom complément avec semi-auxiliaire négatif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-imperative-weak-preposed",
+      "rule": "neg-imperative",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "否定命令式代词回到动词前并按陈述句顺位排列，me / te 保持弱式不变 moi / toi",
+      "cue": "代词不再放在动词后，而是回到动词前面",
+      "examples": [
+        "Ne le jette pas, c'est important !",
+        "Ne t'inquiète pas, tout va bien se passer.",
+        "Ne me le répète pas !",
+        "Nous sommes en avance : ne te dépêche pas !"
+      ],
+      "drills": [
+        { "s": "Ce ticket de caisse est important : ne le jette pas !" },
+        { "s": "Nous sommes en avance : ne te dépêche pas !" },
+        { "s": "Cette nouvelle est déjà connue : ne me la répète pas !" },
+        { "s": "Ne gaspille pas l'eau !" }
+      ],
+      "from": ["A-07", "N-04"],
+      "cross": {
+        "topic": "imperatif-neg-pronouns",
+        "owner": { "point": "imperatif", "rule": "neg-pronoun" },
+        "peers": [
+          { "point": "negation", "rule": "neg-imperative" },
+          { "point": "double-pronoms", "rule": "dp-imperatif-neg" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Impératif négatif et place des pronoms conjoints", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pos-rien-vs-personne",
+      "rule": "neg-personne-aucun-pos",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "复合时态与不定式中直接宾语 rien 靠前、personne 靠后；受介词支配的 rien 留在介词后",
+      "cue": "rien（单独作直宾）、jamais、plus 与 pas 靠前",
+      "examples": [
+        "Je n'ai rien vu, mais je n'ai entendu personne.",
+        "Je préfère ne voir personne ce soir.",
+        "Ce soir, je ne pense à rien de précis."
+      ],
+      "drills": [
+        { "s": "J'ai cherché partout dans le bureau, mais je n'ai trouvé personne." },
+        { "s": "Ne t'inquiète pas, tu n'as rien cassé." },
+        { "s": "Ce soir, je ne pense à rien de précis." },
+        { "s": "Après cette longue semaine, je préfère ne voir personne ce soir." }
+      ],
+      "from": ["A-08", "N-05", "N-08"],
+      "cross": {
+        "topic": "rien-personne-compound-pos",
+        "owner": { "point": "negation", "rule": "neg-personne-aucun-pos" },
+        "peers": [{ "point": "indefinis", "rule": "indef-neg-position-combos" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Place de rien et personne aux temps composés et avec préposition", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pos-personne-before-pp-error",
+      "rule": "neg-personne-aucun-pos",
+      "kind": "error",
+      "strength": "must",
+      "claim": "复合时态中不能把 personne 放在助动词与过去分词之间",
+      "cue": "误以为每个否定词都和 pas 一样放在助动词后",
+      "wrong": [
+        "Je n'ai personne vu."
+      ],
+      "examples": [
+        "Je n'ai rien vu, mais je n'ai entendu personne."
+      ],
+      "drills": [
+        { "s": "Je n'ai personne vu à la réunion." }
+      ],
+      "from": ["A-08", "N-05"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Position de personne après le participe passé", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pos-aucun-agree",
+      "rule": "neg-personne-aucun-pos",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "限定词 aucun(e) 随单数名词阴阳性配合，放在过去分词之后且不与 pas 叠用",
+      "cue": "aucun(e) + 单数名词（随名词阴阳性配合）",
+      "examples": [
+        "Les policiers n'ont découvert aucun indice.",
+        "La journaliste n'a reçu aucune réponse officielle."
+      ],
+      "drills": [
+        { "s": "Malgré les recherches, les policiers n'ont découvert aucun indice." },
+        { "s": "Pendant son enquête, la journaliste n'a reçu aucune réponse officielle." }
+      ],
+      "from": ["A-08", "N-08", "O-03"],
+      "cross": {
+        "topic": "aucun-indef-neg-det",
+        "owner": { "point": "indefinis", "rule": "indef-aucun-personne-rien" },
+        "peers": [{ "point": "negation", "rule": "neg-personne-aucun-pos" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Accord et emploi négatif de aucun", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pos-nulle-part-form",
+      "rule": "neg-personne-aucun-pos",
+      "kind": "blocker",
+      "strength": "must",
+      "claim": "nulle part 本身作地点副词使用，与 ne 连用时不加 pas 且前不加介词 à",
+      "cue": "nulle part（本身为地点副词，不加介词 à）",
+      "examples": [
+        "Cet été, nous ne sommes allés nulle part."
+      ],
+      "drills": [
+        { "s": "Hier après-midi, nous ne sommes allés à nulle part à cause de l'orage." }
+      ],
+      "from": ["A-08", "N-10"],
+      "cross": {
+        "topic": "nulle-part-negation",
+        "owner": { "point": "negation", "rule": "neg-personne-aucun-pos" },
+        "peers": [{ "point": "lieu", "rule": "lieu-nulle-part" }]
+      },
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Nulle part sans préposition à", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-pos-rien-heavy-postposed",
+      "rule": "neg-personne-aucun-pos",
+      "kind": "exception",
+      "strength": "recognize",
+      "claim": "带较长修饰语或关系从句补语的 rien 在书面语中可整组后置于过去分词之后（读到能认）",
+      "cue": "带修饰语的 rien 整组后置",
+      "examples": [
+        "Le voyageur n'a découvert rien qui puisse expliquer ce mystère."
+      ],
+      "drills": [
+        { "s": "Dans ce récit littéraire, le voyageur n'a découvert rien qui puisse expliquer ce mystère." }
+      ],
+      "from": ["O-10"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Postposition de rien suivi d'une expansion", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-subject-frame",
+      "rule": "neg-subject-neg",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "Personne / Rien / Aucun(e) + 单数名词作主语置句首，动词前留 ne、用三单、不加 pas",
+      "cue": "可以直接作主语放在句首",
+      "examples": [
+        "Personne n'a répondu au téléphone ce matin.",
+        "Rien ne marche depuis la coupure de courant.",
+        "Aucun train ne part avant six heures.",
+        "Aucune solution n'a été retenue lors de la réunion."
+      ],
+      "drills": [
+        { "s": "C'est étrange : personne n'a répondu au téléphone ce matin." },
+        { "s": "Dans cette pièce, rien ne marche depuis la coupure de courant." },
+        { "s": "Aucune solution n'a été retenue lors de la réunion d'hier." }
+      ],
+      "from": ["A-09", "O-03"],
+      "cross": {
+        "topic": "personne-rien-subject-neg",
+        "owner": { "point": "negation", "rule": "neg-subject-neg" },
+        "peers": [{ "point": "indefinis", "rule": "indef-aucun-personne-rien" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Pronoms et déterminants négatifs en fonction sujet", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-subject-redundant-pas-error",
+      "rule": "neg-subject-neg",
+      "kind": "error",
+      "strength": "must",
+      "claim": "否定主语 Personne / Rien / Aucun 已构成否定，常规语境中不能再叠加 pas",
+      "cue": "在 personne 作主语时又补了一个 pas",
+      "wrong": [
+        "La salle est complètement vide : personne n'est pas venu."
+      ],
+      "examples": [
+        "Personne n'a répondu au téléphone ce matin."
+      ],
+      "drills": [
+        { "s": "La salle est complètement vide : personne n'est pas venu à la conférence." }
+      ],
+      "from": ["A-09", "N-13"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Absence de pas avec personne sujet", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-chain-and-presupposition",
+      "rule": "neg-chain-and-encore",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "多否定词连用不加 pas；否定 déjà 用 pas encore（未开始），否定 encore 用 ne…plus（已停止）",
+      "cue": "多个否定词可以连用",
+      "examples": [
+        "Il ne dit plus jamais rien.",
+        "Attends deux minutes, je n'ai pas encore fini.",
+        "— Habitez-vous encore à Lyon ? — Non, nous n'y habitons plus.",
+        "Depuis son départ, je ne vois plus personne de son équipe."
+      ],
+      "drills": [
+        { "s": "Après cet accident, elle ne veut plus jamais conduire la nuit." },
+        { "s": "— Habitez-vous encore à Lyon ? — Non, nous n'y habitons plus depuis deux ans." },
+        { "s": "Tu as déjà lu cet article ? (Non, ...)" },
+        { "s": "Depuis sa démission, il ne voit pas plus personne de l'entreprise." }
+      ],
+      "from": ["A-10", "N-13", "O-06"],
+      "cross": {
+        "topic": "negation-chain-combos",
+        "owner": { "point": "negation-nuances", "rule": "nn-chain-position" },
+        "peers": [{ "point": "negation", "rule": "neg-chain-and-encore" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Cumul de forclusifs et présupposition de plus / pas encore", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-register-formal-keep-on",
+      "rule": "neg-register-ne",
+      "kind": "register",
+      "strength": "preferred",
+      "claim": "正式书面语与考试写作推荐写全 ne / n'，尤其警惕 on n'a pas 联诵同音漏写 n'",
+      "cue": "正式书面语、邮件、报告和考试写作中推荐完整写全 ne / n'",
+      "examples": [
+        "Dans ce courriel, nous écrivons : « Nous n'avons pas reçu votre dossier. »",
+        "Dans son article, le journaliste souligne qu'on n'a pas encore trouvé de solution."
+      ],
+      "drills": [
+        { "s": "Dans un courriel officiel, on écrit : « Nous n'avons pas reçu votre dossier. »" },
+        { "s": "Dans son article, le journaliste souligne qu'on n'a pas encore trouvé de solution." }
+      ],
+      "from": ["A-11", "N-14", "O-07"],
+      "cross": {
+        "topic": "spoken-ne-omission-bridge",
+        "owner": { "point": "negation-nuances", "rule": "nn-register-ne" },
+        "peers": [{ "point": "negation", "rule": "neg-register-ne" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Maintien de ne à l'écrit et confusion on n'a / on a", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-register-spoken-drop-recog",
+      "rule": "neg-register-ne",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "日常口语省略 ne 属于自然语体特征而非语法错误，读到能认",
+      "cue": "属于自然口语语体（读到能认），并非口语错误",
+      "examples": [
+        "À l'oral : « Je sais pas » ; à l'écrit : « Je ne sais pas »."
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier entre amis, « Je sais pas où il est » est une tournure orale courante." }
+      ],
+      "from": ["A-11", "N-15", "O-07"],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Omission de ne dans la langue orale familière", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-bridge-ne-que",
+      "rule": "neg-que-ni-bridge",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "入门辨别 ne … que 表肯定限定「只」而非否定，不定/部分冠词保持不变（不改 de）",
+      "cue": "ne … que 虽然带 ne，却不是否定",
+      "examples": [
+        "On ne sert que des plats sans viande ici."
+      ],
+      "drills": [
+        { "s": "Dans ce restaurant végétarien, on ne sert que des plats sans viande." }
+      ],
+      "from": ["A-12", "N-15"],
+      "cross": {
+        "topic": "ne-que-restriction-bridge",
+        "owner": { "point": "restriction", "rule": "rest-ne-que-pos" },
+        "peers": [{ "point": "negation", "rule": "neg-que-ni-bridge" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Tournure restrictive ne … que", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-bridge-ni-ni",
+      "rule": "neg-que-ni-bridge",
+      "kind": "boundary",
+      "strength": "recognize",
+      "claim": "入门引桥辨认 ni … ni 并列否定不加 pas 且省去不定/部分冠词",
+      "cue": "ni … ni 用来同时否定两项",
+      "examples": [
+        "Mon grand-père ne boit ni café ni thé.",
+        "Ni Lucas ni Emma ne sont venus à la fête."
+      ],
+      "drills": [
+        { "s": "Le matin, mon grand-père ne boit ni café ni thé, seulement de l'eau chaude." }
+      ],
+      "from": ["A-12", "N-15"],
+      "cross": {
+        "topic": "ni-ni-double-negation-bridge",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-basic" },
+        "peers": [{ "point": "negation", "rule": "neg-que-ni-bridge" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Coordination négative ni … ni", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-replies-four-way-polarity",
+      "rule": "neg-replies-si-nonplus",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "否定问句用 si 反驳、non 同意；否定陈述用 moi non plus 附和、moi si 反驳",
+      "cue": "按答案本身的命题极性选词",
+      "examples": [
+        "— Tu ne viens pas avec nous ? — Si, je viens !",
+        "— Vous n'avez pas reçu mon colis ? — Non, rien n'est arrivé.",
+        "— Je n'aime pas le bruit. — Moi non plus.",
+        "— Je ne bois jamais de café le soir. — Moi si, ça ne m'empêche pas de dormir."
+      ],
+      "drills": [
+        { "s": "— Vous n'avez pas reçu mon colis ? — Non, rien n'est arrivé pour l'instant." },
+        { "s": "— Je n'aime pas voyager en hiver. — Moi non plus, je préfère le printemps." },
+        { "s": "— Moi, je ne bois jamais de café le soir. — Moi si, ça ne m'empêche pas de dormir." },
+        { "s": "— Il n'a pas répondu à ton message ? — Si, il m'a appelé ce matin !" }
+      ],
+      "from": ["A-13", "N-11", "O-01"],
+      "cross": {
+        "topic": "neg-question-si",
+        "owner": { "point": "negation", "rule": "neg-replies-si-nonplus" },
+        "peers": [{ "point": "interrogation", "rule": "int-neg-question-si" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Réponses oui, non, si et moi non plus / moi si", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-replies-oui-error",
+      "rule": "neg-replies-si-nonplus",
+      "kind": "error",
+      "strength": "must",
+      "claim": "反驳否定问句并给出肯定回答时不能用 Oui 代替 Si",
+      "cue": "反驳否定问句并给出肯定回答须用 Si，不用 Oui",
+      "wrong": [
+        "— Tu ne manges pas de fromage ? — Oui, j'en mange volontiers !"
+      ],
+      "examples": [
+        "— Tu ne viens pas avec nous ? — Si, je viens !"
+      ],
+      "drills": [
+        { "s": "— Tu ne manges pas de fromage ? — Oui, j'en mange volontiers !" }
+      ],
+      "from": ["A-13", "N-11", "O-01"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Emploi de si en réponse à une question négative", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-replies-verbless-elliptic",
+      "rule": "neg-replies-si-nonplus",
+      "kind": "exception",
+      "strength": "recognize",
+      "claim": "无变位动词时 pas、personne、rien、jamais 可不带 ne 独立作否定短答（读到能认）",
+      "cue": "可不带 ne 独立作短答",
+      "examples": [
+        "— Qui a laissé la fenêtre ouverte ? — Pas moi !",
+        "— Tu as croisé quelqu'un dans l'escalier ? — Personne !",
+        "— Qu'est-ce que tu as trouvé dans ce tiroir ? — Rien !",
+        "— Tu as déjà visité ce musée ? — Jamais !"
+      ],
+      "drills": [
+        { "s": "— Qui a laissé la fenêtre ouverte ? — Pas moi, je n'étais pas dans cette salle." },
+        { "s": "— Tu as croisé quelqu'un dans l'escalier ? — Personne !" },
+        { "s": "— Qu'est-ce que tu as trouvé dans ce vieux tiroir ? — Rien, il est complètement vide !" },
+        { "s": "— Tu as déjà visité ce musée ? — Jamais !" }
+      ],
+      "from": ["A-13", "N-11", "O-09"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Négation sans verbe et réponses elliptiques", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-rien-personne-de-masc",
+      "rule": "neg-rien-personne-de-adj",
+      "kind": "condition",
+      "strength": "must",
+      "claim": "否定代词 rien / personne 后接形容词修饰时须加 de / d'，且形容词保持阳性单数不变",
+      "cue": "中间须加介词 de（元音或哑音 h 前省音为 d'）",
+      "examples": [
+        "Il n'y a rien d'intéressant à la télévision ce soir.",
+        "Il n'y avait personne de disponible au bureau."
+      ],
+      "drills": [
+        { "s": "Ce soir, il n'y a rien d'intéressant à la télévision." },
+        { "s": "Au guichet, il n'y avait personne de disponible pour nous renseigner." },
+        { "s": "Malgré ses recherches, il n'a rien trouvé de nouveau dans ces archives." }
+      ],
+      "from": ["A-14", "N-12", "O-02"],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Rien / personne + de + adjectif au masculin singulier", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-rien-personne-noun-boundary",
+      "rule": "neg-rien-personne-de-adj",
+      "kind": "boundary",
+      "strength": "must",
+      "claim": "普通阴性名词 une personne 直接接配合的阴性形容词，不加 de",
+      "cue": "带冠词的普通阴性名词 une personne 区分",
+      "examples": [
+        "Dans ce club, j'ai rencontré une personne très intéressante."
+      ],
+      "drills": [
+        { "s": "Dans ce club, j'ai rencontré une personne très intéressante." }
+      ],
+      "from": ["N-12"],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "Accord avec le nom personne vs le pronom personne", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-rien-missing-de-error",
+      "rule": "neg-rien-personne-de-adj",
+      "kind": "error",
+      "strength": "must",
+      "claim": "rien / personne 后直接接形容词不能漏掉介词 de / d'",
+      "cue": "漏掉了形容词前的介词 de / d'",
+      "wrong": [
+        "Il n'y a rien intéressant dans ce journal."
+      ],
+      "examples": [
+        "Il n'y a rien d'intéressant à la télévision ce soir."
+      ],
+      "drills": [
+        { "s": "Il n'y a rien intéressant dans ce journal aujourd'hui." }
+      ],
+      "from": ["A-14", "N-12", "O-02"],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La grammaire pour tous", "topic": "Préposition de entre rien / personne et l'adjectif", "status": "unchecked" }
+      ]
+    },
+    {
+      "id": "neg-expletif-bridge-recog",
+      "rule": "neg-expletif-bridge",
+      "kind": "register",
+      "strength": "recognize",
+      "claim": "书面语 avoir peur / craindre / avant / à moins que 从句中的可选赘词 ne 不表否定，写与省皆成立",
+      "cue": "属于可选书面用法（读到能认），写与省皆成立",
+      "examples": [
+        "Prends un parapluie, j'ai peur qu'il ne pleuve cet après-midi.",
+        "Partons vite avant qu'il ne fasse nuit.",
+        "Nous irons randonner demain, à moins que la tempête ne bloque la route."
+      ],
+      "drills": [
+        { "s": "Je crains qu'il ne fasse trop froid pour pique-niquer ; prenons des manteaux." },
+        { "s": "Nous irons randonner demain, à moins que la tempête ne bloque la route." },
+        { "s": "J'ai peur que le train arrive en retard à cause de la neige." }
+      ],
+      "from": ["A-15", "N-15"],
+      "cross": {
+        "topic": "ne-expletif-bridge-link",
+        "owner": { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" },
+        "peers": [{ "point": "negation", "rule": "neg-expletif-bridge" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Le ne explétif facultatif en langue soutenue", "status": "unchecked" }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-NEG-01",
+      "topic": "口语省略 ne 与正式书面保留 ne 的层级与强度分工",
+      "positions": {
+        "astra": "口语省 ne 为自然语体辨认，主讲放 negation-nuances，negation 仅作入门语体区分并另建双端引桥",
+        "neon": "强调明示正式书面与 on n'a pas 联诵漏写应作为主动掌握项，口语省略放辨认",
+        "opus": "普通书面推荐完整式（preferred），避免未明示书面语体就判口语省 ne 错"
+      },
+      "ruling": "书面保留 ne 定为 preferred（明示书面任务才判错），口语省略 ne 定为 recognize；neg-register-ne 与 nn-register-ne 另建双端 topic spoken-ne-omission-bridge，不并入 register-keep-ne",
+      "reason": "避免把日常口语特征误判为语法错误，同时防止三方 topic 跨点耦合失衡（依 T1 裁决）",
+      "items": ["neg-register-formal-keep-on", "neg-register-spoken-drop-recog"],
+      "candidates": ["A-11", "N-14", "N-15", "O-07"]
+    },
+    {
+      "id": "D-NEG-02",
+      "topic": "rien 受介词支配与带长补语后置的条件分化",
+      "positions": {
+        "astra": "基本位置分前后两组，详细连用归 negation-nuances",
+        "neon": "介词支配 rien（penser à rien）属常见必会条件（must）",
+        "opus": "带较长修饰或关系从句补语的 rien 后置于过去分词属书面辨认（recognize）"
+      },
+      "ruling": "两条按条件分开建项：penser à rien 归入 must 位置项，带长补语后置 rien 归入 recognize 例外项",
+      "reason": "区分常规配价句法要求与书面语修饰语后置倾向，避免把书面变体与必会规则混为一谈",
+      "items": ["neg-pos-rien-vs-personne", "neg-pos-rien-heavy-postposed"],
+      "candidates": ["A-08", "N-08", "O-10"]
+    },
+    {
+      "id": "D-NEG-03",
+      "topic": "否定应答与 rien/personne + de + 形容词层级提升及省略短答强度",
+      "positions": {
+        "astra": "补齐零题考点并纳入默认学习路径",
+        "neon": "四种否定应答（si / non / moi non plus / moi si）、无动词 pas 与省略否定答语，以及 rien/personne + de + 形容词和 une personne 对比均为 must",
+        "opus": "si / non 命题极性、moi non plus / moi si 及 rien/personne + de + 阳性单数形容词为 must；无动词独立 pas 否定成分归 recognize"
+      },
+      "ruling": "将 neg-replies-si-nonplus 与 neg-rien-personne-de-adj 移出 detail 升入 advanced；主动应答与 de+阳单形容词标 must，无动词 pas 与省略否定短答按 Opus 意见标 recognize",
+      "reason": "高频交际易错的主动应答与 de + 形容词须在默认层训练；无动词 pas 与省略短答（Pas moi / Personne / Rien / Jamais）在日常阅读与对话中只需能辨认不带 ne 的合法性，不必在 A1 核心层作为必会产出强制考核",
+      "items": ["neg-replies-four-way-polarity", "neg-replies-verbless-elliptic", "neg-rien-personne-de-masc"],
+      "candidates": ["A-13", "A-14", "N-11", "N-12", "O-01", "O-02", "O-09"]
+    }
+  ]
+}

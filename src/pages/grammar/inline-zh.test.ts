@@ -151,9 +151,8 @@ const LOCKED_WRONG = [
   "mots-confondus r10 *toute la jour",
   "mots-confondus r14 *Je pars la maison",
   "mots-confondus r17 *demander une question",
+  // preposition-8c: nt-frequency-tous-par removed overly strict inline *chaque deux jours and *trois fois dans une semaine
   "nombres-temps r2 *le deuxième mai",
-  "nombres-temps r8 *chaque deux jours",
-  "nombres-temps r8 *trois fois dans une semaine",
   // subjonctif is a tiered point (rules by id): r1 subj-etre-avoir
   "subjonctif r1 *soyions",
   "subjonctif r1 *ayiez",
@@ -178,18 +177,17 @@ const LOCKED_WRONG = [
   "double-pronoms r5 *toi-en",
   "double-pronoms r6 *il en y a",
   "double-pronoms r7 *présente-moi-lui",
-  // syntax-1 batch (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi, r10 passif-exceptions
+  // syntax-1 / syntax-6b (tiered point): passif r1 passif-pc-a-ete, r4 passif-agent-de, r7 passif-no-coi (duplicate *Vous êtes demandé de… on r10 passif-exceptions deduplicated in 6b D3)
   "passif r1 *étée",
   "passif r1 *étés",
   "passif r4 *entouré des arbres",
   "passif r7 *Je suis dit",
   "passif r7 *J'ai été offert",
   "passif r7 *Vous êtes demandé de…",
-  "passif r10 *Vous êtes demandé de…",
   // pc-imparfait: r11 et-si-suggest
   "pc-imparfait r11 *Et si tu prendrais",
-  // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4
-  "temps-expr r9 *depuis maintenant",
+  // preposition batch (tiered point): temps-expr r10 te-desormais-dorenavant (shifted r9 -> r10 in 8c when te-depuis-imparfait moved to advanced), decide1, pf4
+  "temps-expr r10 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
   // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis (r10 *après finir removed when ant-passe-anterieur-idioms was split in 3a)
@@ -220,7 +218,7 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r5 oc-quel-que-soit, but r4 but-maniere-facon-sorte
+  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r6 oc-quel-que-soit (shifted +1 in 9b after splitting oc-meme-si), but r4 but-maniere-facon-sorte
   "adverbes r0 *aiséement",
   "adverbes r1 *prudentement",
   "adverbes r1 *lentemment",
@@ -230,7 +228,7 @@ const LOCKED_WRONG = [
   "adverbes r7 *ne bien pas comprendre",
   "adverbes r10 *très plus grand",
   "cause-consequence r5 *tellement de faim",
-  "opposition-concession r5 *quelque soit",
+  "opposition-concession r6 *quelque soit",
   "but r4 *de manière de",
   // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r6 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
@@ -449,9 +447,17 @@ const LOCKED_IPA = [
   "negation-nuances r6 [ply]",
   "negation-nuances r6 [plyz]",
   "negation-nuances r6 [plys]",
+  "negation-nuances r6 [plys]",
+  "negation-nuances r6 [ply]",
+  "negation-nuances r6 [plyz]",
+  "negation-nuances r6 [ply]",
   "negation-nuances decide5 [ply]",
   "negation-nuances decide5 [plyz]",
   "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [plys]",
+  "negation-nuances decide5 [ply]",
+  "negation-nuances decide5 [plyz]",
+  "negation-nuances decide5 [ply]",
   // syntax-2 batch (tiered point): registre-inversion r3 ri-t-euphonique
   "registre-inversion r3 [t]",
 ];

@@ -167,3 +167,42 @@ test("tombstones: the new strict keys are accepted, malformed ones are not", () 
   const p = markTombstone(emptyProgress("t"), "gramDeck:gd-abcd1234", Date.now());
   assert.ok(p.tombstones?.["gramDeck:gd-abcd1234"]);
 });
+
+test("large journey keeps every member and unknown flag on reload", () => {
+  const ids = Array.from({ length: 2000 }, (_, i) => "w" + i);
+  const session = { id: "large", started: 1, index: 1000, steps: ids.map(id => ({ id, kind: "intro" })), graded: {}, newIds: ids, unknown: ids, reviewIds: [] };
+  const restored = sanitizeProgress({ ...emptyProgress("t"), session }, "t");
+  assert.equal(restored.session?.newIds.length, 2000);
+  assert.deepEqual(restored.session, session);
+});
+
+test("zero and single-digit review limits survive settings reload", () => {
+  for (const dailyReviewCap of [0, 1, 5, 9, 10, 300, null]) {
+    assert.equal(sanitizeSettings({ dailyReviewCap }).dailyReviewCap, dailyReviewCap);
+  }
+});
+
+test("dropping corrupt steps preserves position and cannot attach old feedback to a different question", () => {
+  const broken = { id: "bad id", kind: "meaning" };
+  const current = { id: "chat", kind: "meaning" };
+  const after = { id: "maison", kind: "meaning" };
+  const pending = { value: "chat", correct: true, grade: 3 };
+  const load = (steps: unknown[]) => sanitizeProgress({
+    ...emptyProgress("t"),
+    session: { id: "old", started: 12, index: 1, steps, graded: { chat: 3 }, reviewIds: ["chat", "maison"], pending },
+  }, "t").session!;
+  const kept = load([broken, current, after]);
+  assert.equal(kept.steps[kept.index].id, "chat");
+  assert.deepEqual(kept.pending, pending);
+  const removed = load([current, broken, after]);
+  assert.equal(removed.steps[removed.index].id, "maison");
+  assert.equal(removed.pending, undefined);
+  assert.equal(load([current, { kind: "intro", id: "maison" }]).pending, undefined);
+});
+
+test("missing review defaults remain distinct from explicit unlimited and zero after a settings roundtrip", () => {
+  for (const cap of [undefined, null, 0]) {
+    const loaded = sanitizeSettings(JSON.parse(JSON.stringify(sanitizeSettings({ dailyReviewCap: cap }))));
+    assert.equal(loaded.dailyReviewCap, cap);
+  }
+});

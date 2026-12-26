@@ -657,7 +657,8 @@
         "modaux",
         "hypothese-systeme",
         "futur-anterieur",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "opposition-concession"
       ],
       "intro": "条件式过去时用来表达过去本来可能发生、实际上没有发生的事，常用于与过去事实相反的假设、遗憾与责备，以及新闻中尚未证实的过去消息。先掌握核心层：助动词条件式构成与配合、si + 愈过去时 → 条件式过去时、si 三搭配与间接疑问边界、遗憾与责备；进阶层展开未证实过去消息、aurais dû 与 ai dû 辨析、跨时间轴混合假设、au cas où / à condition que / sans 等其他条件结构，以及委婉请求、预期落空与 comme si 边界；细节层补充并列 si 改 et que、间接引语退格、On aurait dit… 与文学第二形式。",
       "motto": "条件 si 后不用条件式；愈过去配条件过去，au cas où 规范接条件，aurais dû 表本该",
@@ -3394,7 +3395,10 @@
         "modaux",
         "impersonnel",
         "comparatif",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "negation-nuances",
+        "restriction",
+        "relatifs"
       ],
       "intro": "在 que 引导的从句里选直陈式还是虚拟式，关键看主句或连词表达的是确定陈述，还是意愿、情感、怀疑与评价。先掌握核心层：直陈式与虚拟式的主句及连词触发器，以及同主语改不定式的优先原则；进阶层展开看法动词否定与倒装疑问、espérer / souhaiter、probable / possible 与 il semble que、après que / avant que、trouver 看法与评价、同词异语式异义、主句过去时不做退格，以及关系从句、de sorte que、le fait que、句首 Que 与并列从句；细节层补充书面赘词 ne、文学虚拟式未完成过去时与固定虚拟表达。",
       "motto": "确定陈述用直陈，意愿情感怀疑用虚拟；看法否定看断言立场，同主语优先不定式",
@@ -8831,14 +8835,25 @@
     "connecteurs": {
       "format": "tiered",
       "category": "clause",
-      "intro": "这里是 B2 篇章逻辑连接词总览点，梳理四大逻辑关系与议论文谋篇布局（专项细讲详见 B1「原因和结果」「对立和让步」「目的」）。核心层总览原因连词、原因介词色彩、结果表达与目的主语分工；进阶层汇总让步/对比连词语式、让步介词与句间副词以及议论文篇章组织词；细节层补充高阶让步句型、donc 语序与推理词 or 以及 en effet / en fait 辨析。",
-      "motto": "先辨逻辑再看接法：comme 首 car 后，malgré 接名，bien que 虚拟，同主语用不定式",
+      "related": [
+        "cause-consequence",
+        "opposition-concession",
+        "but",
+        "subj-indicatif",
+        "infinitif",
+        "nominalisation",
+        "registre-inversion",
+        "adverbes",
+        "mise-en-relief"
+      ],
+      "intro": "这里是 B2 篇章逻辑连接词总览点，聚焦「按意义选词、分清后接从句 / 名词 / 不定式 / 独立句」以及议论文篇章功能（四大关系的语义与语式细讲见「原因和结果」「对立和让步」「目的：pour、afin de、pour que、de peur que」）。核心层建立句法选词总框架并总览原因、结果、目的的选词与接续；进阶层掌握让步接续选择、donc 语序、推理词 or、en effet / en fait / de fait / au fait 辨析及议论文篇章组织词；细节层辨认高阶让步句型的接续特征。",
+      "motto": "先判逻辑再看接法：连词接句，介词接名，副词连句；car 不前置，or 引前提",
       "decide": [
-        "先判逻辑关系 → 交代原因看原因组；推导结果看结果组；与预期相反或并列对比看让步对比组；表达意图看目的组；组织段落层次看篇章连接词",
-        "再看连接词后接什么成分 → 接名词：原因用 grâce à / à cause de / en raison de，让步用 malgré / en dépit de；接不定式：同主语目的用 pour / afin de；接完整句子进入下一步",
-        "核对句中位置与标点 → 放句首表原因用 comme 或 puisque（car 不放句首）；放后半句表原因用 parce que / car / puisque（comme 表原因不放后半句）；独立句间用 donc / par conséquent / pourtant / cependant / néanmoins / en revanche",
-        "核对主语与从句语式 → 目的同主语用 pour / afin de + 不定式，异主语用 pour que / afin que + 虚拟式；让步 bien que / quoique + 虚拟式，même si 与对比 alors que / tandis que + 直陈式；原因连词接直陈式",
-        "检查语义色彩与程度搭配 → 好结果用 grâce à，坏结果用 à cause de，正式中性用 en raison de；程度结果用 si / tellement + 形副 + que（不用 très … que）"
+        "先判逻辑或篇章功能 → 原因、结果、让步/对比、目的、论证推进（or）、证实/纠正（en effet / en fait），还是篇章排序、补充、举例、改述、切换话题与总结",
+        "再看连接词后接什么成分 → 接名词短语选介词（grâce à / à cause de / en raison de / faute de / malgré / en dépit de / quant à / d'où）；接不定式选同主语介词（pour / afin de / de peur de / faute de / sous prétexte de）；连接两个独立句选句间副词或并列连词；引导从句进入下一步",
+        "核对句中位置与标点 → 放句首前置原因从句用 comme、puisque、étant donné que（car 不引导前置原因从句，置于结果之后或另起一句解释上文；comme 表原因不放后半句）；从属连词紧接从句，不孤立置于分号和逗号之间；句首表结果的 aussi / ainsi 正式书面常触发主谓倒装",
+        "核对主语与从句语式 → 常规同主语目的用 pour / afin de / de peur de + 不定式，异主语用 pour que / afin que / de peur que + 虚拟式；让步 bien que / quoique + 虚拟式，même si 与对比 alors que / tandis que + 直陈式；原因连词除 non que（+ 虚拟式）外接直陈式",
+        "最后核对语义色彩、语体与防冗余 → 有利结果用 grâce à，不利或中性原因用 à cause de，中性正式用 en raison de / du fait de；正式报告推荐 par conséquent、en revanche、En conclusion 替代口语 du coup、par contre、Bref；避免 car … en effet、puis ensuite 等语义冗余"
       ],
       "walk": {
         "s": "Comme la sécheresse s'est prolongée, les récoltes sont si faibles que les prix montent ; la région verse donc une aide d'urgence afin que les agriculteurs puissent tenir, malgré un budget déjà serré.",
@@ -8846,7 +8861,7 @@
         "steps": [
           [
             "句首为什么用 Comme，不能换成 Car？",
-            "这里交代原因且放在句首 → 用 comme + 直陈式（s'est prolongée）；car 仅放后半句，不放句首"
+            "这里引导句首前置原因从句 → 用 comme + 直陈式（s'est prolongée）；car 不引导前置原因从句（置于结果之后或另起一句解释上文）"
           ],
           [
             "si faibles que 和 donc 各自引出什么关系？",
@@ -8868,159 +8883,273 @@
       },
       "rules": [
         {
-          "id": "conn-cause-clause",
+          "id": "conn-syntax-framework",
           "tier": "core",
-          "group": "四大逻辑核心总览",
-          "h": "原因连词 + 直陈式：parce que、car、puisque、comme 位置分工",
-          "text": "引出原因从句的核心连词均接直陈式（细讲见 B1「原因和结果」）：{k:parce que} 回答 pourquoi、交代新原因；{k:puisque} 引出对方已知理由；{k:comme} 表原因时仅放句首；{k:car} 偏书面、仅放后半句；较正式场合还常用 {k:étant donné que}、{k:du fait que}。",
+          "group": "连接词句法框架与四大逻辑",
+          "h": "选词总框架：先判关系，再分从属连词 / 介词 / 句间副词与跨类换句",
+          "text": "选用连接词分两步：先判断前后语义逻辑，再检查后面接的是完整从句、名词短语、不定式，还是独立分句。三类词的句法位与标点各司其职：从属连词（alors que、bien que、parce que）须紧接带主语和变位动词的从句，不能孤立置于分号和逗号之间；介词（malgré、en raison de）后接名词短语，不能直接接句子；句间副词（pourtant、néanmoins、par conséquent）连接两个独立句子，常置于句首或分号后配逗号，不能直接充当介词带名词。跨类换句（从句 ↔ 名词短语）时须同步替换连接词类别并核对冠词缩合（如 comme + 从句 ↔ en raison de + 名词短语）。",
           "formula": [
-            "{k:parce que} / {k:puisque} / {k:étant donné que} + 直陈式",
-            "句首：{k:Comme} + 原因 , 结果 · 后半句：结果 , {k:car} + 原因"
+            "从属连词 + 主语 + 变位动词 · 介词 + 名词 / 不定式 · 句间副词 ; / , 独立句",
+            "跨类换句：从句（comme / bien que）↔ 名词短语（en raison de / malgré）"
           ],
           "ex": [
             [
-              "{k:Comme} il pleuvait, nous sommes restés à la maison.",
-              "因为下雨，我们留在家里了。",
-              "comme 表原因放句首"
+              "Le comité valide le budget ; {k:pourtant}, certains élus {v:restent} prudents.",
+              "委员会批准预算；然而，部分议员依然谨慎。",
+              "分号与逗号间连接两个独立句 → 句间副词 pourtant"
             ],
             [
-              "Le comité rejette l'offre, {k:car} le budget reste flou.",
-              "委员会否决这项报价，因为预算仍不明确。",
-              "car 置于后半句，接直陈式"
+              "{p:Malgré} la baisse des tarifs, la fréquentation stagne.",
+              "尽管票价下调，客流量依然停滞。",
+              "后接名词短语（无变位动词）→ 介词 malgré"
             ],
             [
-              "{k:Puisque} vous connaissez le dossier, présentez-le au jury.",
-              "既然您熟悉这份材料，就向评审团介绍一下吧。",
-              "puisque 引出已知前提"
+              "{p:En raison des} pluies abondantes, la route reste fermée.",
+              "由于雨水充沛，道路继续封闭。",
+              "从句转名词短语，改用介词短语并缩合 de + les → des"
+            ]
+          ]
+        },
+        {
+          "id": "conn-cause-clause",
+          "tier": "core",
+          "group": "连接词句法框架与四大逻辑",
+          "h": "原因连词的选词与句法：parce que、car、puisque、comme、non que、sous prétexte que",
+          "text": "原因从句的语义层次细讲见「原因和结果」，本条聚焦选词与句法位：{k:parce que} 交代新原因、直接回答 pourquoi，并可进入强调框架 {k:c'est parce que} … {k:que}；并列连词 {k:car} 置于结果之后或另起一句解释上文，不引导前置原因从句也不单独回答 pourquoi；{k:puisque} 引出对方已知前提（「既然」）；{k:comme} 表原因时须放句首（注意区分 comme 表时间「当……时」与比较「像……一样」的三义边界）；较正式书面常用 {k:étant donné que}、{k:vu que}、{k:du fait que} + 直陈式。先否定一个原因再引出真因用 {k:non que}（或 ce n'est pas que）+ 虚拟式；表示存疑借口用 {k:sous prétexte que} + 直陈式（同主语用 sous prétexte de + 不定式）。并列两个由 comme、parce que 等引导的原因从句时，第二个从句可用 {k:et que} 代替重复连词并保留直陈式。",
+          "formula": [
+            "回答 / 强调：{k:parce que} / {k:c'est parce que … que} · 句首前置：{k:Comme} / {k:Puisque} / {k:Étant donné que}",
+            "后置或另起一句：{k:car} · 否因：{k:non que} + 虚拟式 · 借口：{k:sous prétexte que} · 并列：{k:et que}"
+          ],
+          "ex": [
+            [
+              "{k:C'est parce que} la demande monte {k:que} l'atelier recrute.",
+              "正是因为需求上升，车间才招人。",
+              "parce que 进入 c'est … que 强调框架"
+            ],
+            [
+              "Le comité rejette l'offre. {k:Car} le budget {v:est} encore flou.",
+              "委员会否决这项报价。因为预算依然不明确。",
+              "car 可置于结果之后或另起一句解释上文，接直陈式 est"
+            ],
+            [
+              "{k:Puisque} vous {v:connaissez} le dossier, parlez. / {k:Vu que} le temps {v:est} court, on abrège.",
+              "既然您熟悉这份材料，就介绍一下吧。/ 鉴于时间紧迫，我们精简流程。",
+              "puisque 与 vu que 引出已知或正式前提，接直陈式"
+            ],
+            [
+              "{k:Comme} il {v:pleut}, on reste ici. / {k:Parce que} la route {v:est} coupée, nous faisons un détour. / {k:Comme} j'{v:entrais}, il est parti. / Il agit {k:comme} son père.",
+              "因为下雨，我们留在这里。/ 因为道路中断，我们绕道走。/ 正当我进门时，他离开了。/ 他行事像他父亲一样。",
+              "前两句用 comme、parce que 引出前置原因从句，不能换成 car。后两句的 comme 分别表示时间和比较"
+            ],
+            [
+              "{k:Étant donné que} deux pièces {v:sont} absentes, l'examen attendra.",
+              "鉴于缺少两份材料，审核将延后。",
+              "正式书面原因连词 étant donné que + 直陈式 sont"
+            ],
+            [
+              "Elle refuse ce poste, {k:non qu'}il {v:soit} mal payé, mais pour la distance.",
+              "她拒绝这个职位，倒不是因为薪水低，而是因为距离远。",
+              "non que + 虚拟式 soit 否定次因"
+            ],
+            [
+              "Il annule la séance {k:sous prétexte qu'}un papier {v:fait} défaut. / Il part {k:sous prétexte d'}aller voir un client.",
+              "他借口少一份文件取消会议。/ 他借口去见客户而离开。",
+              "sous prétexte que + 直陈式 fait 表存疑借口；同主语用 sous prétexte de + 不定式"
+            ],
+            [
+              "{k:Comme} le train tarde {k:et que} la batterie faiblit, il écrit vite.",
+              "因为火车晚点而且电量告急，他赶紧发消息。",
+              "et que 代替重复的原因连词 comme"
             ]
           ]
         },
         {
           "id": "conn-cause-noun",
           "tier": "core",
-          "group": "四大逻辑核心总览",
-          "h": "原因介词 + 名词：grâce à、à cause de、en raison de、faute de",
-          "text": "原因后接名词短语时，改用原因介词并按结果色彩区分（细讲见 B1「原因和结果」）：带来好结果用 {p:grâce à}；带来坏结果用 {p:à cause de}；客观正式的公告与报道用 {p:en raison de} 或 {p:du fait de}；表示缺少用 {p:faute de}（可接无冠词名词或不定式）。",
+          "group": "连接词句法框架与四大逻辑",
+          "h": "原因介词的色彩与接续：grâce à、à cause de、en raison de、faute de",
+          "text": "原因后接名词短语须改用原因介词（与原因从句连词不混接；色彩与名词化转换细讲见「原因和结果」与「名词化：把动词和形容词变成名词」）：{p:grâce à} 用于带来明确有利成果的原因（反讽语境除外）；{p:à cause de} 用于不利或中性原因；客观正式的公告与报道常用 {p:en raison de} 或 {p:du fait de}；表示「因缺少……」用 {p:faute de}，接泛指名词常不加冠词，名词有限定时可带限定词（如 faute d'un accord entre les États），同主语也可直接接不定式或复合不定式。注意 à / de 与定冠词的缩合（grâce au / aux，à cause du / des）。",
           "formula": [
-            "{p:grâce à}（好）/ {p:à cause de}（坏）/ {p:en raison de}（中性正式）/ {p:faute de}（缺少）+ 名词"
+            "{p:grâce à}（有利）/ {p:à cause de}（不利或中性）/ {p:en raison de}（正式中性）+ 名词",
+            "{p:faute de} + 名词（泛指常无冠词，有限定可带限定词）/ 不定式"
           ],
           "ex": [
             [
               "{p:Grâce à} votre soutien, ce projet voit le jour.",
               "多亏您的支持，这个项目得以落地。",
-              "好结果 + 名词 → grâce à"
-            ],
-            [
-              "La circulation s'arrête {p:en raison de} travaux nocturnes.",
-              "由于夜间施工，交通中断。",
-              "客观正式公告 → en raison de"
+              "明确有利成果 + 名词 → grâce à"
             ],
             [
               "Le vol est annulé {p:à cause de} la tempête.",
               "航班因暴风雨取消。",
-              "不利结果 + 名词 → à cause de"
+              "不利或中性原因 + 名词 → à cause de"
+            ],
+            [
+              "La circulation s'arrête {p:en raison de} travaux. / Le vol est retardé {p:du fait du} brouillard.",
+              "由于施工，交通中断。/ 由于大雾，航班延误。",
+              "客观正式公告常用 en raison de 或 du fait de"
+            ],
+            [
+              "Le festival reste suspendu {p:faute de} financements suffisants.",
+              "由于缺乏足够资金，艺术节暂缓举办。",
+              "faute de 接泛指名词 financements 时常不加冠词"
+            ],
+            [
+              "Il abandonne la course {p:faute d'}avoir préparé l'épreuve tôt.",
+              "因为没能尽早备赛，他退出比赛。",
+              "faute de + 复合不定式（元音前省音 faute d'）"
+            ],
+            [
+              "Les négociations échouent {p:faute d'}un accord entre les États membres.",
+              "由于各成员国之间未能达成协议，谈判破裂。",
+              "名词有限定时，faute de 后可带限定词"
             ]
           ]
         },
         {
           "id": "conn-consequence",
           "tier": "core",
-          "group": "四大逻辑核心总览",
-          "h": "结果连接词、结果从句与程度结果",
-          "text": "表示结果的连接手段分三类（细讲见 B1「原因和结果」）：句间连接词 {k:donc}（通用）、{k:c'est pourquoi}（不加 que）、{k:par conséquent} / {k:ainsi}（正式）、{k:alors} / {k:du coup}（口语）；结果从句 {k:si bien que}、{k:de sorte que} + 直陈式；程度结果 {k:si} / {k:tellement} + 形容词或副词 + {k:que}（不用 très … que）、动词 + {k:tellement / tant} + {k:que}、{k:tant de} + 名词 + {k:que}。",
+          "group": "连接词句法框架与四大逻辑",
+          "h": "结果连接词、结果从句与语体句法",
+          "text": "结果表达的语义细讲见「原因和结果」，本条聚焦句法与语体分工：句间连接词 {k:donc} 通用，{k:alors} / {k:du coup} 偏口语，正式报告与议论文推荐用 {k:par conséquent} / {k:en conséquence} / {k:de ce fait} 替代口语 du coup（正式语体升级细讲见「句首倒装与语体升级：Peut-être、Aussi、À peine 与正式写作」）；{k:c'est pourquoi} 后面不加 que（区别于 c'est pour cela que，细讲见「强调句：c'est … qui / que，ce qui … c'est」）。引导结果从句用 {k:si bien que}、{k:de sorte que} + 直陈式（de sorte que 接虚拟式表目的，细讲见「目的：pour、afin de、pour que、de peur que」与「虚拟式还是直陈式」）。程度结果用 {k:si} / {k:tellement}（也可用 {k:à tel point} / {k:à ce point}）+ 形副 + {k:que}（不用 très … que）、动词 + {k:tellement / tant} + {k:que}、{k:tant de} + 名词 + {k:que}。正式书面中置于分句句首表「因此」的 {k:aussi}、{k:ainsi} 常触发主谓倒装（句首 ainsi 可选倒装读到能认；细讲见「句首倒装与语体升级：Peut-être、Aussi、À peine 与正式写作」与「-ment 副词和副词的位置」）。直接接名词短语表「由此导致」（无变位动词）用 {k:d'où}。",
           "formula": [
-            "句间：{k:donc} / {k:c'est pourquoi} / {k:par conséquent} / {k:alors}",
-            "从句：{k:si bien que} / {k:de sorte que} + 直陈式 · {k:si / tellement} + 形副 + {k:que}"
+            "句间：{k:donc} / {k:par conséquent} / {k:c'est pourquoi}（不加 que）· 句首倒装：{k:aussi} / {k:ainsi} + 动词-主语",
+            "从句：{k:si bien que} / {k:de sorte que} + 直陈式 · {k:si / tellement} + 形副 + {k:que} · {k:d'où} + 名词"
           ],
           "ex": [
             [
-              "Il était malade, {k:donc} il n'est pas venu.",
-              "他病了，所以没来。",
-              "donc 引出结果"
+              "Il pleut, {k:donc} on reste. / Il ferme tôt, {k:alors} viens vite ! / Il neige, {k:du coup} je prends le bus.",
+              "外面在下雨，所以我们留下。/ 那家店关门早，所以快来！/ 正在下雪，所以我坐公交。",
+              "donc 通用，alors / du coup 偏口语"
             ],
             [
-              "Le train était en retard ; {k:par conséquent}, j'ai manqué la réunion.",
-              "火车晚点了，因此我错过了会议。",
-              "正式书面用 par conséquent"
+              "Le train tarde ; {k:par conséquent}, je manque le vol. / {k:En conséquence}, la séance est reportée. / {k:De ce fait}, les délais s'allongent.",
+              "火车晚点；因此我错过航班。/ 因此，会议延期。/ 由此，时限被拉长。",
+              "正式书面推荐用 par conséquent、en conséquence 或 de ce fait"
             ],
             [
-              "L'article est {k:si} clair {k:que} chacun saisit l'enjeu.",
-              "这篇文章非常清晰，以至于每个人都抓住核心问题。",
-              "si + 形容词 + que（不用 très … que）"
+              "Le dossier manquait ; {k:c'est pourquoi} on attend. / Il gèle : {k:c'est pour cela qu'}on reste.",
+              "材料缺失；因此大家等待。/ 外面结冰：正因如此我们留下。",
+              "c'est pourquoi 后不加 que；同义 c'est pour cela que 带 que"
+            ],
+            [
+              "La rivière a débordé, {k:si bien que} la route {v:est} fermée. / La rivière a débordé, {k:d'où} la fermeture de la route.",
+              "河水漫出河岸，结果这条路处于封闭状态。/ 河水漫出河岸，导致道路封闭。",
+              "同一结果，si bien que 后接直陈式从句，d'où 后直接接名词短语"
+            ],
+            [
+              "L'article est {k:si} clair {k:que} chacun le {v:comprend}. / Elle parle {k:tellement} vite {k:que} je ne la {v:suis} plus. / Il est {k:à tel point} ému {k:qu'}il ne {v:peut} plus parler. / Le mur est {k:à ce point} fissuré {k:que} la maison {v:est} inhabitable.",
+              "文章清晰得人人都看得懂。/ 她说得太快，我已经跟不上她的语速。/ 他激动得说不出话来。/ 墙体开裂严重，房子已无法居住。",
+              "si、tellement、à tel point、à ce point 放在形容词或副词前，再用 que 引出结果（不用 *très … que）"
+            ],
+            [
+              "Il neige {k:tellement} {k:que} le col {v:est} fermé. / Il a {k:tant} plu {k:que} la rue {v:est} inondée. / Il y a {k:tant de} bruit {k:qu'}on ne s'{v:entend} plus.",
+              "雪下得太大，山口无法通行。/ 雨下得太大，街道都被水淹没。/ 噪声太大，我们已经听不见彼此说话。",
+              "修饰动词用 tellement 或 tant，名词前用 tant de，再用 que 引出结果"
+            ],
+            [
+              "Les dossiers abondent ; {k:aussi avons-nous} ouvert une session. / Les délais pressent ; {k:ainsi faut-il} décider vite.",
+              "申请材料很多；因此我们加开了一场。/ 期限紧迫；因此必须迅速决定。",
+              "句首表「因此」的 aussi 与 ainsi 正式书面可触发主谓倒装"
+            ],
+            [
+              "Le chantier tarde, {k:de sorte que} la ligne {v:est} fermée. / Parle fort {k:de sorte que} chacun t'{v:entende}.",
+              "工期延误，以致线路关闭。/ 说大声点，好让每个人都听见你。",
+              "de sorte que 表既成结果接直陈式 est，表目的接虚拟式 entende"
             ]
           ]
         },
         {
           "id": "conn-but-subject",
           "tier": "core",
-          "group": "四大逻辑核心总览",
-          "h": "目的连接词：同主语不定式 vs 异主语虚拟式",
-          "text": "表达目的先核对前后主语是否一致（细讲见 B1「目的」）：前后主语相同用 {p:pour}、{p:afin de}、{p:en vue de} + 不定式（避险用 {k:de peur de} + 不定式）；前后主语不同用 {k:pour que}、{k:afin que} + 虚拟式（避险用 {k:de peur que} + (ne) + 虚拟式）。",
+          "group": "连接词句法框架与四大逻辑",
+          "h": "目的连接词的主语分工与避险结构",
+          "text": "目的表达的语义细讲见「目的：pour、afin de、pour que、de peur que」，本条核对主语与接续分工：常规同主语、无对比强调时用 {p:pour}、{p:afin de}、{p:en vue de} + 不定式（避险用 {k:de peur de} / {k:de crainte de} + 不定式，不接从句）；前后主语不同时改用 {k:pour que}、{k:afin que} + 虚拟式（避险用 {k:de peur que} / {k:de crainte que} + (ne) + 虚拟式）。",
           "formula": [
-            "同主语：{p:pour} / {p:afin de} / {p:en vue de} / {k:de peur de} + 不定式",
-            "异主语：{k:pour que} / {k:afin que} / {k:de peur que} + 虚拟式"
+            "常规同主语：{p:pour} / {p:afin de} / {p:en vue de} / {k:de peur de} + 不定式",
+            "异主语：{k:pour que} / {k:afin que} / {k:de peur que} + (ne) + 虚拟式"
           ],
           "ex": [
             [
               "Je travaille {p:pour} réussir ce concours.",
               "我努力备考，为了通过这次选拔考试。",
-              "主语相同 → pour + 不定式"
+              "常规同主语 → pour + 不定式"
             ],
             [
               "Je vous explique la règle {k:afin que} chacun la {v:comprenne}.",
               "我向大家讲解这条规则，好让每个人都明白。",
-              "主语不同 → afin que + 虚拟式"
+              "异主语 → afin que + 虚拟式 comprenne"
             ],
             [
               "Il prend des notes {k:de peur d'}oublier un détail.",
               "他记笔记，生怕漏掉一个细节。",
               "同主语避险 → de peur de + 不定式"
+            ],
+            [
+              "Elle ferme les dossiers {k:de peur qu'}un visiteur ne les {v:voie}.",
+              "她锁好档案，生怕有访客看见。",
+              "异主语避险 → de peur que + (ne) + 虚拟式 voie"
+            ],
+            [
+              "Elle vérifie ses clés {k:de crainte d'}être bloquée. / Il baisse la voix {k:de crainte qu'}on ne l'{v:entende}.",
+              "她检查钥匙，生怕被锁在外面。/ 他压低声音，生怕被人听见。",
+              "较书面避险表达：同主语 de crainte de + 不定式，异主语 de crainte que + (ne) + 虚拟式"
             ]
           ]
         },
         {
           "id": "conn-concess-clause",
           "tier": "advanced",
-          "group": "让步对比与议论文衔接",
-          "h": "让步与对比连词的语式分工",
-          "text": "引导让步或对比从句时须严守语式分工（细讲见 B1「对立和让步」与 B2「虚拟式还是直陈式」）：让步连词 {k:bien que}、{k:quoique}（连写 = 尽管）后接虚拟式；假设或事实让步 {k:même si}（即使）以及并列对比 {k:alors que}、{k:tandis que}（而）后接直陈式。",
+          "group": "让步接续与逻辑细辨",
+          "h": "让步与对比从句的选词与句法分工",
+          "text": "让步与对立的语气、语式及结构细讲见「对立和让步」，本条聚焦篇章中按后接语式与句法位选词：从句用虚拟式且表让步选 {k:bien que} / {k:quoique}；从句用直陈式且表让步选 {k:même si}，表并列对比选 {k:alors que} / {k:tandis que}。同时分清从属连词与句间副词的标点边界：{k:alors que} 须紧接从句，不能孤立置于分号和逗号之间；两个独立分句之间表转折须改用 {k:pourtant} / {k:cependant}。",
           "formula": [
-            "让步虚拟：{k:bien que} / {k:quoique} + 虚拟式",
-            "让步 / 对比直陈：{k:même si} / {k:alors que} / {k:tandis que} + 直陈式"
+            "虚拟式从句：{k:bien que} / {k:quoique} · 直陈式从句：{k:même si}（让步）/ {k:alors que}（对比）",
+            "独立分句之间（分号 + 逗号）：不用从属连词，改用 {k:pourtant} / {k:cependant}"
           ],
           "ex": [
             [
               "{k:Bien qu'}il {v:soit} riche, il mène une vie sobre.",
               "尽管他很富有，却过着简朴的生活。",
-              "bien que + 虚拟式 soit"
+              "从句为虚拟式 soit → bien que"
             ],
             [
-              "Paul adore la mer, {k:alors que} sa sœur {v:préfère} la montagne.",
-              "保罗喜欢海，而他妹妹更喜欢山。",
-              "alors que 表对比 + 直陈式"
+              "{k:Même si} elle {v:connaît} ce quartier, elle consulte le plan.",
+              "即使她熟悉这个街区，依然查看地图。",
+              "从句为直陈式 connaît → même si"
+            ],
+            [
+              "Paul adore la mer, {k:alors que} sa sœur {v:choisit} la montagne.",
+              "保罗喜欢海，而他妹妹选择高山。",
+              "alors que 紧接直陈式从句表对比"
             ],
             [
               "{k:Quoique} ce plan {v:soit} ambitieux, il reste réaliste.",
               "尽管这项计划宏大，但依然切实可行。",
-              "quoique + 虚拟式"
+              "quoique + 虚拟式 soit"
             ]
           ]
         },
         {
           "id": "conn-concess-prep-adv",
           "tier": "advanced",
-          "group": "让步对比与议论文衔接",
-          "h": "让步介词 malgré / en dépit de 与句间转折副词",
-          "text": "让步后接名词短语用介词 {p:malgré}（不加 de）或较书面的 {p:en dépit de}；口语中常见 malgré que + 虚拟式，但正式书面语与 DELF / TCF 考试应避免（书面通常只保留文学固定表达 {k:malgré qu'il en ait}「不管他愿不愿意」），接从句宜改用 bien que / quoique + 虚拟式（与 B1「对立和让步」口径一致）。连接两个独立句子表转折或对比用 {k:pourtant}、{k:cependant}、{k:néanmoins}、{k:toutefois}，以及正式对比词 {k:en revanche}。",
+          "group": "让步接续与逻辑细辨",
+          "h": "让步介词、句间副词与从句名词化换句",
+          "text": "让步后接名词短语选介词 {p:malgré}（不加 de）或较书面的 {p:en dépit de}（从句改名词短语换句细讲见「名词化：把动词和形容词变成名词」，让步语气与结构细讲见「对立和让步」）。口语和部分作品中可见 malgré que + 虚拟式，书面保留固定表达 {k:malgré qu'il en ait}（「不管他愿不愿意」），读到能认；正式书面与考试接从句推荐改用 bien que / quoique + 虚拟式。连接两个独立句子表转折用 {k:pourtant}、{k:cependant}、{k:néanmoins}、{k:toutefois}，正式书面对比推荐用 {k:en revanche}（日常口语可用 par contre）。",
           "formula": [
-            "{p:malgré} / {p:en dépit de} + 名词短语（接从句用 bien que + 虚拟式）",
-            "句间转折：{k:pourtant} / {k:cependant} / {k:néanmoins} / {k:toutefois} · 对比：{k:en revanche}"
+            "名词短语：{p:malgré} / {p:en dépit de} + 名词（从句换名同步换词类）",
+            "句间独立分句：{k:pourtant} / {k:cependant} / {k:néanmoins} / {k:toutefois} · 正式对比：{k:en revanche}"
           ],
           "ex": [
             [
               "{p:Malgré} le froid, il sort courir chaque matin.",
               "尽管天冷，他每天早上还是出去跑步。",
               "malgré 直接接名词短语"
+            ],
+            [
+              "{p:En dépit des} obstacles, l'association ouvre son accueil.",
+              "尽管面临障碍，协会依然开放接待点。",
+              "en dépit de + les → en dépit des"
             ],
             [
               "Le budget baisse ; {k:néanmoins}, le festival maintient sa programmation.",
@@ -9030,103 +9159,313 @@
             [
               "Les ventes reculent en magasin ; {k:en revanche}, la boutique en ligne progresse.",
               "门店销量回落；相反，网店业务在增长。",
-              "正式书面对比首选 en revanche"
+              "正式书面对比推荐用 en revanche"
+            ],
+            [
+              "{k:Malgré qu'}elle {v:soit} très occupée, elle répond toujours.",
+              "（口语偶见）尽管她非常忙碌，还是总能回复。",
+              "口语可见 malgré que + 虚拟式 soit（读到能认；正式书面推荐改用 bien que）"
+            ],
+            [
+              "Il accepte cette décision, {k:malgré qu'il en ait}.",
+              "不管他愿不愿意，他都接受这项决定。",
+              "书面保留固定表达 malgré qu'il en ait（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "conn-donc-position",
+          "tier": "advanced",
+          "group": "让步接续与逻辑细辨",
+          "h": "donc 的句中位置与情感加强语气",
+          "text": "表推论的 {k:donc} 放句首与放句中均完全合语法；但在书面语中把 donc 紧放在变位动词或助动词后面（le tribunal rejette donc / nous avons donc demandé）往往更自然流畅，推荐议论文优先采用。此外，{k:donc} 用在疑问句（Où es-tu donc passé ?）或命令句（Entre donc !）中时脱离因果推论，用来加强焦急、惊讶、催促或邀请语气（「到底……」「快……吧」），读到能认。",
+          "formula": [
+            "书面推荐位置：主语 + 变位动词 / 助动词 + {k:donc} + 后续成分（放句首亦合语法）",
+            "语气加强：疑问句 / 命令式 + {k:donc}（脱离因果义，读到能认）"
+          ],
+          "ex": [
+            [
+              "Le dossier était incomplet ; nous avons {k:donc} demandé un délai.",
+              "材料当时不完整；因此我们申请了延期。",
+              "donc 置于助动词 avons 后，书面更自然"
+            ],
+            [
+              "Les preuves manquent : le tribunal rejette {k:donc} cette demande.",
+              "证据不足：因此法庭驳回这项请求。",
+              "简单时态中 donc 紧跟变位动词 rejette 后"
+            ],
+            [
+              "Les travaux sont terminés. {k:Donc}, la ligne reprend dès demain.",
+              "施工已经结束。因此，该线路明天起恢复运营。",
+              "donc 置于句首同样合语法"
+            ],
+            [
+              "Mais où es-tu {k:donc} passé depuis ce matin ?",
+              "从今早起你到底跑到哪儿去了？",
+              "疑问句中 donc 加强焦急催问语气（读到能认）"
+            ],
+            [
+              "Entre {k:donc} te réchauffer, il gèle dehors !",
+              "快进来暖和一下吧，外面天寒地冻！",
+              "命令式后 donc 加强邀请催促语气（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "conn-or-reasoning",
+          "tier": "advanced",
+          "group": "让步接续与逻辑细辨",
+          "h": "推理推进词 or：引入小前提及与 mais / donc / ou 之别",
+          "text": "并列连词 {k:or} 是议论与推理的推进词，用于在已知规则或大前提之后引入一个关键新事实或小前提，把论证推向后续结论（经典三段论：大前提 → {k:Or}, 小前提 → {k:donc} 结论），并不等同于简单的「然而」（在「对立和让步」的让步语境中也可见到它）。注意四词分工：{k:or} 引入推进推理的新事实；{k:mais} 表一般直接转折；{k:donc} 引出推论结论；{k:ou} 表并列选择「或者」。or 置于句首或分号后，后面加或不加逗号均可。",
+          "formula": [
+            "推理推进：大前提。{k:Or}(,) 新事实 / 小前提 ; 结论（{k:donc}）",
+            "四词分工：{k:or}（引小前提）≠ {k:mais}（直接转折）≠ {k:donc}（结论）≠ {k:ou}（或者）"
+          ],
+          "ex": [
+            [
+              "Tout contrat exige deux signatures. {k:Or}, ce papier n'en porte qu'une.",
+              "任何合同要求双方签署。而这份文件仅有一个签名。",
+              "or 引入与大前提对照的小前提事实"
+            ],
+            [
+              "Le texte prévoit une hausse ; {k:or}, les chiffres montrent le contraire.",
+              "文本预计出现增长；而数据显示恰好相反。",
+              "or 推进论证反驳前句判断"
+            ],
+            [
+              "Le délai est de quinze jours. {k:Or}, cet achat date d'un mois ; le retour est {k:donc} refusé.",
+              "期限为十五天。而这次购买已过一个月；因此退货被拒。",
+              "大前提 + Or（小前提）+ donc（结论）"
+            ],
+            [
+              "Vous pouvez choisir le train {k:ou} l'avion pour aller à Marseille.",
+              "您可以选择乘火车或坐飞机前往马赛。",
+              "并列选择用 ou，区别于推理词 or"
+            ],
+            [
+              "Le chantier n'est pas annulé, {k:mais} simplement reporté.",
+              "工程并未取消，而只是推迟。",
+              "mais 表直接转折更正，可连接词组；区别于引独立小前提分句的 or"
+            ]
+          ]
+        },
+        {
+          "id": "conn-en-effet-en-fait",
+          "tier": "advanced",
+          "group": "让步接续与逻辑细辨",
+          "h": "en effet、en fait、de fait、au fait 辨析与防冗余",
+          "text": "四个外形相近的短语功能截然不同：{k:en effet} 用来证实并解释前句判断（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）常用来纠正前文误解或预期、揭示实情（「其实、实际上」），有时也可进一步点明实情，但直接证实前句因果依据时首选 en effet；{k:de fait} 表示「事实上、结果确实如此」，承接前文说明客观落实现象；{k:au fait} 表示「对了、顺便一提」，用于切换话题或突然想起某事，切勿与 en fait 混淆。另外，{k:en effet} 本身已含解释因果的作用，推荐单独使用（避免写成 car … en effet 或 parce que … en effet 造成语义冗余，单留其一更自然）。",
+          "formula": [
+            "{k:en effet}（证实解释，同向）≠ {k:en fait}（纠正误解，反差）",
+            "{k:de fait}（客观落地结果）≠ {k:au fait}（对了，切换话题）"
+          ],
+          "ex": [
+            [
+              "La ligne est saturée : {k:en effet}, le trafic a doublé en dix ans.",
+              "这条线路趋于饱和：确实，客流量在十年间翻了一番。",
+              "en effet 用具体事实证实前句"
+            ],
+            [
+              "On pensait l'accord signé ; {k:en fait}, les discussions se poursuivent.",
+              "大家当时以为协议已签；其实讨论仍在进行。",
+              "en fait 纠正前文误判"
+            ],
+            [
+              "La loi autorise le télétravail. {k:De fait}, la moitié des équipes travaille chez soi.",
+              "法律允许远程办公。事实上，半数团队居家工作。",
+              "de fait 承接前文说明客观落实现象"
+            ],
+            [
+              "Nous avons fini l'ordre du jour. {k:Au fait}, as-tu réservé la salle ?",
+              "我们敲定了议程。对了，你预订会议室了吗？",
+              "au fait 切换话题提出新问题"
+            ],
+            [
+              "La séance reste ajournée : {k:en effet}, le quorum n'était pas atteint.",
+              "会议暂定延期：因为当时未达到法定人数。",
+              "单独用 en effet 解释原因，避免与 car 叠用冗余"
+            ],
+            [
+              "Nous pensions qu'il vivait à Nantes ; {k:en réalité}, il habite à Bordeaux.",
+              "我们以为他住在南特；实际上，他住在波尔多。",
+              "en réalité 与 en fait 同类，用来纠正前文误判"
             ]
           ]
         },
         {
           "id": "conn-discourse-markers",
           "tier": "advanced",
-          "group": "让步对比与议论文衔接",
-          "h": "议论文篇章组织连接词：引入、推进、补充、举例、换言之与总结",
-          "text": "除了四大逻辑关系，DELF B2 议论文还靠篇章组织词搭出清晰结构：引入用 {k:Tout d'abord} / {k:Premièrement}；递进列举用 {k:Ensuite} / {k:Puis} / {k:Enfin}；同向补充论据用 {k:De plus} / {k:En outre} / {k:Par ailleurs}；举例用 {k:Par exemple} / {k:Notamment}；重述解释用 {k:Autrement dit} / {k:C'est-à-dire}；收束全文用 {k:En somme} / {k:En conclusion} / {k:Pour conclure}。",
+          "group": "议论文篇章组织连接词",
+          "h": "排序、双边呼应与收束进程：Tout d'abord、d'une part、non seulement、enfin / finalement",
+          "text": "组织 DELF B2 议论文段落先搭好主干顺序：开篇引入用 {k:Tout d'abord} / {k:Premièrement} / {k:Pour commencer}，推进用 {k:Ensuite} / {k:Puis}（puis 与 ensuite 语义重复，避免叠写成 puis ensuite），列举末项常用 {k:Enfin}（{k:Finalement} 也能收束列举）。分两点对称展开用固定双边呼应 {k:d'une part} … {k:d'autre part}；同向递进强化用 {k:non seulement} … {k:mais} … {k:aussi} / {k:mais encore}（置句首不省 non）。注意辨析 {k:enfin} 与 {k:finalement}：列举末项常用 enfin，finalement 也能收束列举；此外 {k:enfin} 可表期盼后的「终于」，而 {k:finalement} 还常强调经过波折或改变原计划后的最终结果。",
           "formula": [
-            "引入 {k:Tout d'abord} → 推进 {k:Ensuite} → 补充 {k:En outre} / {k:Par ailleurs} → 总结 {k:En conclusion}"
+            "排序：{k:Tout d'abord} → {k:Ensuite} / {k:Puis}（不叠用）→ {k:Enfin} / {k:Finalement}",
+            "双边：{k:d'une part} … {k:d'autre part} · 递进：{k:non seulement} … {k:mais} … {k:aussi}"
           ],
           "ex": [
             [
               "{k:Tout d'abord}, il convient d'examiner les causes de cette crise.",
               "首先，有必要审视这场危机的成因。",
-              "文章开篇引入第一个论点"
+              "开篇引入第一个论点"
             ],
             [
-              "{k:Par ailleurs}, certains pays, {k:notamment} la Suède, testent ce modèle.",
-              "此外，部分国家，尤其是瑞典，正在试行这种模式。",
-              "par ailleurs 补充，notamment 举例"
+              "Ce plan a deux atouts : {k:d'une part}, il réduit les coûts ; {k:d'autre part}, il limite les déchets.",
+              "这项方案有两大优势：一方面降低成本；另一方面减少废弃物。",
+              "d'une part 与 d'autre part 成对呼应"
+            ],
+            [
+              "{k:Non seulement} ce programme forme les jeunes, {k:mais} il finance {k:aussi} leurs stages.",
+              "这个项目不仅培养青年，而且资助他们的实习。",
+              "non seulement … mais … aussi 递进配对"
+            ],
+            [
+              "Après trois heures de débat, les élus ont {k:finalement} adopté le texte.",
+              "经过三小时辩论，议员们最终通过了文本。",
+              "finalement 强调经过波折或权衡后的最终结果"
+            ],
+            [
+              "Ce plan a trois étapes : d'abord l'audit, {k:puis} la formation, {k:enfin} le bilan.",
+              "这项计划分三步：首先审计，然后培训，最后总结。",
+              "enfin 常用作列举末项（该位亦可用 finalement），并示范单用 puis"
+            ],
+            [
+              "Nous présenterons d'abord les chiffres clés, {k:ensuite} nous détaillerons les solutions.",
+              "我们先展示核心数据，然后详述方案。",
+              "puis 与 ensuite 单留其一，避免叠写成 *puis ensuite"
+            ]
+          ]
+        },
+        {
+          "id": "conn-discourse-addition",
+          "tier": "advanced",
+          "group": "议论文篇章组织连接词",
+          "h": "补充论据与举例：de plus、en outre、par ailleurs、d'ailleurs、notamment、ainsi",
+          "text": "在同一论证方向上累加新论据用 {k:de plus}、{k:en outre}、{k:de surcroît}；若要另起一个独立侧面或新维度，常用 {k:par ailleurs}（「此外、另一方面」）；{k:d'ailleurs} 则偏向顺带补充一条旁证或附带说明（「况且、顺便说一句」）。举例时，{k:notamment}（「尤其是」）从集合中点出最有代表性的特例，常紧置于名词短语前、不孤立成句；{k:par exemple} 通用且位置灵活。置于句首加逗号的 {k:ainsi} 在篇章中也常起举例示范作用（「例如、比方说」），区别于句首倒装表结果的 ainsi。",
+          "formula": [
+            "同向累加：{k:de plus} / {k:en outre} · 另起维度：{k:par ailleurs} · 顺带旁证：{k:d'ailleurs}",
+            "重点特例：{k:notamment} + 名词 · 通用举例：{k:par exemple} · 句首例证：{k:Ainsi}, …"
+          ],
+          "ex": [
+            [
+              "Le train de nuit pollue peu. {k:En outre}, il arrive en centre-ville dès le matin.",
+              "夜间列车污染少。此外，它一早就抵达市中心。",
+              "en outre 同向累加一条新论据"
+            ],
+            [
+              "{k:Par ailleurs}, l'étude examine la situation des communes rurales.",
+              "另一方面，这项研究也考察乡村市镇的处境。",
+              "par ailleurs 另起一个独立维度"
+            ],
+            [
+              "Je ne peux pas venir jeudi. {k:D'ailleurs}, je suis en mission à Lyon.",
+              "周四我无法出席。况且，我正好在里昂出差。",
+              "d'ailleurs 顺带补充旁证"
+            ],
+            [
+              "Plusieurs pays, {k:notamment} la Suède, testent ce modèle.",
+              "多个国家，尤其是瑞典，正在试行这种模式。",
+              "notamment 紧置名词前标出重点特例"
+            ],
+            [
+              "De nombreuses villes encouragent le vélo : à Strasbourg, {k:par exemple}, le réseau s'étend.",
+              "许多城市鼓励骑行：例如在斯特拉斯堡，路网不断延伸。",
+              "par exemple 位置灵活作通用举例"
+            ],
+            [
+              "Les habitudes changent vite. {k:Ainsi}, les livres audio attirent les jeunes actifs.",
+              "阅读习惯变化很快。例如，有声书吸引着年轻上班族。",
+              "句首 Ainsi, 作篇章举例"
+            ],
+            [
+              "Cette réforme réduit les délais. {k:De plus}, elle simplifie les démarches en ligne.",
+              "这项改革缩短时限。此外，它简化在线手续。",
+              "de plus 同向累加一条新论据"
+            ]
+          ]
+        },
+        {
+          "id": "conn-discourse-reformulate",
+          "tier": "advanced",
+          "group": "议论文篇章组织连接词",
+          "h": "改述阐释、切换话题与总结语体：Autrement dit、Quant à、En conclusion",
+          "text": "用更直白的话重述或界定前文概念，用 {k:autrement dit}、{k:c'est-à-dire}（注意连字符）或 {k:en d'autres termes}。切换或聚焦到某个新话题（「至于……」）用介词短语 {k:quant à} + 名词或重读代词（末尾字母为 t，切勿误写成表时间的 quand；与定冠词缩合为 {p:quant au} / {p:quant aux}）。收束全文时注意语体分工：正式议论文与报告推荐用 {k:En conclusion}、{k:Pour conclure}、{k:En somme}；{k:Bref}、{k:En bref} 偏简短口语收束。",
+          "formula": [
+            "改述：{k:Autrement dit} / {k:c'est-à-dire} / {k:En d'autres termes}",
+            "转话题：{k:Quant à}（au / aux）+ 名词 · 正式总结推荐：{k:En conclusion} / {k:En somme}"
+          ],
+          "ex": [
+            [
+              "Le contrat prévoit une révision annuelle. {k:Autrement dit}, le loyer suit l'indice officiel.",
+              "合同设有年度修订条款。换言之，房租随官方指数调整。",
+              "autrement dit 重述解释前句"
+            ],
+            [
+              "Cette aide vise les foyers modestes, {k:c'est-à-dire} sous le seuil fixé.",
+              "这项补助面向低收入家庭，也就是说低于规定门槛的家庭。",
+              "c'est-à-dire 带连字符作精确界定"
+            ],
+            [
+              "Le rail progresse vite ; {k:quant aux} bus ruraux, ils attendent un budget.",
+              "铁路发展迅速；至于乡村公交，它们仍在等待预算。",
+              "quant à + les → quant aux（末尾为 t）"
             ],
             [
               "{k:En conclusion}, une réforme progressive semble préférable.",
               "综上所述，循序渐进的改革似乎更为可取。",
-              "收束全文引出结论"
+              "正式议论文收束全文推荐用 En conclusion"
+            ],
+            [
+              "Les règles changent dès juin. {k:En d'autres termes}, chaque dossier devra être numérisé.",
+              "六月起规则调整。换句话说，每份材料都须数字化。",
+              "en d'autres termes 换一种说法解释前句"
+            ],
+            [
+              "{k:Pour conclure}, ce dispositif répond aux enjeux. / {k:En somme}, le bilan reste positif.",
+              "最后总结，该机制回应核心挑战。/ 总而言之，总体评价依然积极。",
+              "正式议论文收束全文推荐用 Pour conclure / En somme / En conclusion"
+            ],
+            [
+              "Nous avons manqué le train et perdu nos bagages ; {k:bref}, la journée a été pénible.",
+              "我们误了火车又丢了行李；总之，这一天糟透了。",
+              "bref 偏简短口语收束"
             ]
           ]
         },
         {
           "id": "conn-concess-idioms",
           "tier": "detail",
-          "group": "高阶表达与语序细辨",
-          "h": "高阶让步句型：il n'en demeure pas moins que、avoir beau 与 quel que soit",
-          "text": "B2 正式议论文中常用的高阶让步结构除 {k:avoir beau} + 不定式（不加 mais）、{k:quel(le)(s) que soi(en)t} + 名词、分写 {k:quoi que} + 虚拟式（细讲见 B1「对立和让步」）外，还有书面高频句型 {k:il n'en demeure pas moins que} / {k:il n'en reste pas moins que}（「尽管如此，……依然是不争的事实」），后面通常接直陈式。",
+          "group": "高阶让步句型接续辨认",
+          "h": "高阶让步句型的接续辨认：il n'en demeure pas moins que、avoir beau、quel que soit",
+          "text": "在正式议论文阅读中遇到高阶让步句型时，按后接成分快速辨认即可（语气、配合与结构细讲见「对立和让步」）：{k:il n'en demeure pas moins que} 与 {k:il n'en reste pas moins que} 后接直陈式从句；{k:avoir beau} 紧接不定式且后半句不加 mais；{k:quel(le)(s) que soi(en)t} 后接名词短语；分写 {k:quoi que} 后接虚拟式从句。本条按接续识别，读到能认即可。",
           "formula": [
-            "{k:il n'en demeure pas moins que} / {k:il n'en reste pas moins que} + 直陈式（书面高频让步）",
-            "{k:avoir beau} + 不定式 , 结果 · {k:quel(le)(s) que soi(en)t} + 名词"
+            "{k:il n'en demeure / reste pas moins que} + 直陈式从句 · {k:avoir beau} + 不定式",
+            "{k:quel(le)(s) que soi(en)t} + 名词短语 · {k:quoi que}（分写）+ 虚拟式从句"
           ],
           "ex": [
             [
-              "Cette mesure comporte des limites ; {k:il n'en demeure pas moins qu'}elle {v:marque} un progrès.",
-              "这项措施存在局限；尽管如此，它仍标志着一项进步。",
-              "il n'en demeure pas moins que + 直陈式"
+              "Cette mesure a des limites ; {k:il n'en demeure pas moins qu'}elle {v:fait} progresser le droit.",
+              "这项措施存在局限；尽管如此，它仍推动法律进步。",
+              "il n'en demeure pas moins que + 直陈式 fait"
+            ],
+            [
+              "La discussion était tendue ; {k:il n'en reste pas moins que} l'accord {v:répond} aux besoins.",
+              "讨论当时很紧张；尽管如此，协议依然回应需求。",
+              "il n'en reste pas moins que + 直陈式从句"
+            ],
+            [
+              "Cette firme {k:a beau} lancer des offres, ses ventes stagnent.",
+              "这家企业怎么推出优惠，销量依然停滞。",
+              "avoir beau + 不定式，逗号接主句"
+            ],
+            [
+              "{k:Quelle que} {v:soit} l'issue du vote, le dialogue continue.",
+              "无论投票结果如何，对话都会继续。",
+              "quel que soit 后接名词短语 l'issue du vote"
             ],
             [
               "{k:Quoi qu'}il {v:dise}, je ne changerai pas d'avis.",
               "无论他说什么，我都不会改变主意。",
-              "分写 quoi que 表「无论什么」+ 虚拟式"
-            ]
-          ]
-        },
-        {
-          "id": "conn-donc-position",
-          "tier": "detail",
-          "group": "高阶表达与语序细辨",
-          "h": "donc 置动词后的自然语序 与 推理转折词 or",
-          "text": "书面语中 {k:donc} 不必每次都放在句首；把 donc 紧放在变位动词或助动词后面（Il était donc absent / Nous devons donc agir）往往更流畅自然。另外，推理中出现 {k:or} 时表示「然而、可是」，引出推进论证的关键转折事实，不要误读成表选择的 ou。",
-          "formula": [
-            "自然语序：主语 + 变位动词 / 助动词 + {k:donc} + 后续成分",
-            "推理转折：大前提。{k:Or}, 关键事实 → 结论"
-          ],
-          "ex": [
-            [
-              "Le dossier était incomplet ; nous avons {k:donc} demandé un délai.",
-              "材料不完整；因此我们申请了延期。",
-              "donc 置于助动词 avons 后，语气流畅"
-            ],
-            [
-              "Le texte prévoit une hausse ; {k:or}, les chiffres montrent le contraire.",
-              "文本预计会出现增长；然而数据显示恰好相反。",
-              "or 引出反驳前文的关键事实"
-            ]
-          ]
-        },
-        {
-          "id": "conn-en-effet-en-fait",
-          "tier": "detail",
-          "group": "高阶表达与语序细辨",
-          "h": "篇章证实 en effet vs 纠正实情 en fait",
-          "text": "{k:en effet} 用来证实、解释前一句话为什么成立（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）用来纠正前文误解或揭示真实情况（「其实、事实上」），前后常带转折对比（口径与 B1「原因和结果」完全一致）。",
-          "formula": [
-            "{k:en effet} = 证实、解释前文（「确实、因为」）",
-            "{k:en fait} = 纠正误解、说出实情（「其实、事实上」）"
-          ],
-          "ex": [
-            [
-              "La ligne est saturée : {k:en effet}, le trafic a doublé en dix ans.",
-              "这条线路已趋饱和：确实，客流量在十年间翻了一番。",
-              "en effet 证实前句判断"
-            ],
-            [
-              "On pensait l'accord signé ; {k:en fait}, les discussions se poursuivent.",
-              "人们以为协议已经签署；其实讨论仍在进行。",
-              "en fait 纠正前文误判"
+              "分写 quoi que 后接虚拟式从句"
             ]
           ]
         }
@@ -9141,12 +9480,12 @@
             "连词 + 直陈式",
             "连词 + 虚拟式",
             "介词 + 名词 / 不定式",
-            "句间副词"
+            "句间副词 / 并列词"
           ],
           "rows": [
             [
               "原因",
-              "{k:parce que}、{k:car}、{k:comme}、{k:puisque}",
+              "{k:parce que}、{k:car}（不前置）、{k:comme}（句首）、{k:puisque}",
               "{k:non que}（否认）",
               "{p:grâce à}、{p:à cause de}、{p:en raison de}、{p:faute de}",
               "{k:en effet}"
@@ -9156,14 +9495,14 @@
               "{k:si bien que}、{k:de sorte que}、{k:si … que}",
               "—",
               "{k:d'où} + 名词",
-              "{k:donc}、{k:c'est pourquoi}、{k:par conséquent}"
+              "{k:donc}、{k:c'est pourquoi}、{k:par conséquent}、{k:aussi}（倒装）"
             ],
             [
               "让步 / 对比",
               "{k:même si}、{k:alors que}、{k:tandis que}",
               "{k:bien que}、{k:quoique}",
               "{p:malgré}、{p:en dépit de}",
-              "{k:pourtant}、{k:cependant}、{k:néanmoins}、{k:en revanche}"
+              "{k:pourtant}、{k:cependant}、{k:néanmoins}、{k:en revanche}、{k:or}"
             ],
             [
               "目的",
@@ -9171,6 +9510,42 @@
               "{k:pour que}、{k:afin que}、{k:de peur que}",
               "{p:pour}、{p:afin de}、{k:de peur de} + 不定式",
               "—"
+            ]
+          ]
+        },
+        {
+          "title": "en effet / en fait / de fait / au fait 辨析表",
+          "tag": "conn-en-effet-en-fait",
+          "headers": [
+            "短语",
+            "核心功能",
+            "与前句关系",
+            "例句"
+          ],
+          "rows": [
+            [
+              "{k:en effet}",
+              "证实并解释前文",
+              "同向佐证（不与 car 叠用）",
+              "La ligne sature : {k:en effet}, le trafic double."
+            ],
+            [
+              "{k:en fait}",
+              "纠正误解、说出实情",
+              "反差转折",
+              "On le croyait parti ; {k:en fait}, il reste."
+            ],
+            [
+              "{k:de fait}",
+              "客观落地结果（「事实上」）",
+              "承接前文实效",
+              "Le télétravail est légal. {k:De fait}, la moitié des salariés y recourt."
+            ],
+            [
+              "{k:au fait}",
+              "突然切换话题（「对了」）",
+              "开启新话题",
+              "L'ordre du jour est prêt. {k:Au fait}, où est la clé ?"
             ]
           ]
         },
@@ -9191,12 +9566,12 @@
             ],
             [
               "列举、推进",
-              "{k:Ensuite}、{k:Puis}、{k:Deuxièmement}、{k:Enfin}",
+              "{k:Ensuite}、{k:Puis}、{k:D'une part … d'autre part}、{k:Enfin}",
               "{k:Ensuite}, examinons les conséquences."
             ],
             [
               "补充",
-              "{k:De plus}、{k:En outre}、{k:Par ailleurs}、{k:De surcroît}",
+              "{k:De plus}、{k:En outre}、{k:Par ailleurs}、{k:D'ailleurs}",
               "{k:En outre}, ce projet coûte cher."
             ],
             [
@@ -9205,12 +9580,12 @@
               "Certains pays, {k:notamment} la Suède, …"
             ],
             [
-              "换言之",
-              "{k:Autrement dit}、{k:C'est-à-dire}、{k:En d'autres termes}",
+              "换言之 / 转话题",
+              "{k:Autrement dit}、{k:C'est-à-dire}、{k:Quant à}",
               "{k:Autrement dit}, rien n'a changé."
             ],
             [
-              "转折",
+              "转折 / 推理",
               "{k:Cependant}、{k:Toutefois}、{k:Néanmoins}、{k:Or}",
               "{k:Or}, les chiffres montrent le contraire."
             ],
@@ -9225,54 +9600,102 @@
       ],
       "pitfalls": [
         {
+          "wrong": "Alors que son manque de temps, elle reste calme.",
+          "right": "{p:Malgré} son manque de temps, elle reste calme.",
+          "why": "把引导从句的从属连词 alors que 直接接在名词短语前。名词短语无变位动词，须改用介词 malgré。",
+          "tag": "conn-syntax-framework"
+        },
+        {
+          "wrong": "Car le train était en retard, j'ai manqué la réunion.",
+          "right": "{k:Comme} le train était en retard, j'ai manqué la réunion.",
+          "why": "car 不引导前置原因从句（只能置于结果之后或另起一句解释上文）；原因从句放句首应改用 comme（或 puisque / étant donné que）。",
+          "tag": "conn-cause-clause"
+        },
+        {
+          "wrong": "Grâce à la tempête, les vols ont été annulés.",
+          "right": "{p:À cause de} la tempête, les vols ont été annulés.",
+          "why": "中文「由于」不分评价色彩。grâce à 用于有利结果的原因；不利或中性原因用 à cause de，中性正式用 en raison de。",
+          "tag": "conn-cause-noun"
+        },
+        {
+          "wrong": "L'exposition est très populaire qu'il faut réserver tôt.",
+          "right": "L'exposition est {k:si} populaire {k:qu'}il faut réserver tôt.",
+          "why": "按中文「很……以至于……」误写 très … que。引导程度结果从句修饰形容词须用 si … que 或 tellement … que。",
+          "tag": "conn-consequence"
+        },
+        {
+          "wrong": "Je fais des économies pour que je puisse voyager.",
+          "right": "Je fais des économies {p:pour} {v:pouvoir} voyager.",
+          "why": "常规主从句主语相同（都是 je）、无对比强调时，目的结构改用 pour / afin de + 不定式，不重复用 que 从句。",
+          "tag": "conn-but-subject"
+        },
+        {
           "wrong": "Bien que la fatigue, les étudiants ont réussi leurs examens.",
           "right": "{p:Malgré} la fatigue, les étudiants ont réussi leurs examens.",
           "why": "把引导从句的 bien que 直接接在了名词短语前。名词短语无变位动词，须改用介词 malgré（或 en dépit de）。",
           "tag": "conn-concess-prep-adv"
         },
         {
-          "wrong": "Car le train était en retard, j'ai manqué la réunion.",
-          "right": "{k:Comme} le train était en retard, j'ai manqué la réunion.",
-          "why": "car 只能放在后半句；原因从句放在句首应改用 comme（或 puisque / étant donné que）。",
-          "tag": "conn-cause-clause"
+          "wrong": "L'accord promettait un envoi rapide ; ou, les colis arrivent tard.",
+          "right": "L'accord promettait un envoi rapide ; {k:or}, les colis arrivent tard.",
+          "why": "把推理推进词 or 误拼成表选择的 ou。分号后引入与前文对照的论证新事实须用 or。",
+          "tag": "conn-or-reasoning"
         },
         {
-          "wrong": "Grâce à la tempête, les vols ont été annulés.",
-          "right": "{p:À cause de} la tempête, les vols ont été annulés.",
-          "why": "中文「由于」不分好坏。grâce à 用于带来好结果的原因；坏结果用 à cause de，中性正式用 en raison de。",
-          "tag": "conn-cause-noun"
+          "wrong": "Nous pensions qu'il vivait à Nantes ; en effet, il vit à Bordeaux.",
+          "right": "Nous pensions qu'il vivait à Nantes ; {k:en fait}, il vit à Bordeaux.",
+          "why": "把 en effet 误当作「实际上」来纠正前文误解。en effet 表证实解释，纠正前句误判应改用 en fait。",
+          "tag": "conn-en-effet-en-fait"
         },
         {
-          "wrong": "Je fais des économies pour que je puisse voyager.",
-          "right": "Je fais des économies {p:pour} {v:pouvoir} voyager.",
-          "why": "主从句主语相同（都是 je）时不用 que 从句，改用 pour / afin de + 不定式。",
-          "tag": "conn-but-subject"
+          "wrong": "Nous lirons d'abord le rapport, puis ensuite nous voterons.",
+          "right": "Nous lirons d'abord le rapport, {k:puis} nous voterons.",
+          "why": "把两个同义排序词 puis 和 ensuite 叠在一起造成语义冗余，保留其一即可。",
+          "tag": "conn-discourse-markers"
+        },
+        {
+          "wrong": "Quand au budget annuel, le conseil vote mardi.",
+          "right": "{k:Quant au} budget annuel, le conseil vote mardi.",
+          "why": "因同音把表「至于……」的 quant à 误写成时间词 quand。话题短语末尾为 t，缩合为 quant au / quant aux。",
+          "tag": "conn-discourse-reformulate"
         }
       ],
       "pairs": [
         {
           "a": "Comme le budget a été réduit, le projet est reporté.",
           "b": "Le projet est reporté, car le budget a été réduit.",
-          "d": "都接直陈式表原因：comme 表原因放句首，car 放后半句、不放句首",
+          "d": "都接直陈式表原因：comme 表原因须放句首，car 不引导前置原因从句",
           "tag": "conn-cause-clause"
         },
         {
           "a": "Grâce à la pluie, les récoltes ont été sauvées.",
           "b": "À cause de la pluie, la cérémonie a été annulée.",
-          "d": "同样接名词 la pluie 表原因：带来好结果用 grâce à，带来坏结果用 à cause de",
+          "d": "同样接名词 la pluie 表原因：明确有利成果用 grâce à，不利或中性原因用 à cause de",
           "tag": "conn-cause-noun"
         },
         {
           "a": "Malgré le coût élevé des travaux, la mairie maintient le chantier.",
           "b": "Bien que les travaux soient coûteux, la mairie maintient le chantier.",
-          "d": "接名词短语用 malgré；接完整从句在正式书面与考试中用 bien que + 虚拟式（避免口语的 malgré que）",
+          "d": "接名词短语用 malgré；接完整从句在正式书面与考试中推荐用 bien que + 虚拟式",
           "tag": "conn-concess-prep-adv"
         },
         {
           "a": "Nous publions ce rapport afin d'informer les citoyens.",
           "b": "Nous publions ce rapport afin que les citoyens soient informés.",
-          "d": "目的前后主语相同用 afin de + 不定式；主语不同改用 afin que + 虚拟式",
+          "d": "常规目的前后主语相同用 afin de + 不定式；主语不同改用 afin que + 虚拟式",
           "tag": "conn-but-subject"
+        },
+        {
+          "a": "Toutes les pièces semblent prêtes ; or, la signature manque encore.",
+          "b": "Le dossier est complet ; donc, le service peut le valider.",
+          "d": "or 引入与前文对照的论证新事实（小前提）；donc 直接引出推论结论",
+          "tag": "conn-or-reasoning"
+        },
+        {
+          "a": "Le trafic augmente : en effet, deux nouvelles lignes ont ouvert.",
+          "b": "On croyait le trafic stable ; en fait, il augmente nettement.",
+          "d": "en effet 证实前句判断（同向）；en fait 纠正前句误解（反差）",
+          "tag": "conn-en-effet-en-fait"
         }
       ],
       "tagAliases": {
@@ -9286,100 +9709,674 @@
         "t3": "conn-but-subject"
       },
       "drillPatches": [
-        { "match": "Je ne sors pas ce soir, car je dois me lever tôt demain.", "g": "conn-cause-clause" },
-        { "match": "Puisque tu connais déjà la réponse, pourquoi me poses-tu la question ?", "g": "conn-cause-clause" },
-        { "match": "La circulation sur le boulevard est interrompue en raison de travaux sur la chaussée.", "g": "conn-cause-noun" },
-        { "match": "— Pourquoi la mairie a-t-elle fermé la piscine municipale ? — Parce que le système de chauffage est en panne.", "g": "conn-cause-clause" },
-        { "match": "Puisque vous connaissez déjà le règlement, il est inutile de le relire.", "g": "conn-cause-clause" },
-        { "match": "Le projet est retardé parce que le financement soit encore insuffisant.", "g": "conn-cause-clause" },
-        { "match": "La compagnie ferroviaire a annulé plusieurs départs en raison d'une alerte météo.", "g": "conn-cause-noun" },
-        { "match": "La réunion a été reportée parce qu'il y avait une panne d'électricité.", "g": "conn-cause-noun" },
-        { "match": "Il pleuvait très fort, donc nous sommes restés à la maison.", "g": "conn-consequence" },
-        { "match": "Il était tellement fatigué qu'il s'est endormi dans le métro.", "g": "conn-consequence" },
-        { "match": "Elle a raté son train, c'est pourquoi elle est arrivée en retard à la réunion.", "g": "conn-consequence" },
-        { "match": "Les ressources en eau diminuent chaque été ; par conséquent, la préfecture restreint l'arrosage des jardins.", "g": "conn-consequence" },
-        { "match": "La procédure est si complexe que de nombreux candidats abandonnent en cours de route.", "g": "conn-consequence", "z": "这项程序如此复杂，以至于许多申请者中途放弃。" },
-        { "match": "Les magasins ferment dans dix minutes, alors dépêche-toi !", "g": "conn-consequence" },
-        { "match": "L'appartement était si bruyant que les locataires ont décidé de déménager.", "g": "conn-consequence" },
-        { "match": "Le budget a été voté tardivement. Par conséquent, le chantier commencera en octobre.", "g": "conn-consequence" },
-        { "match": "L'exposition est très populaire qu'il faut réserver ses billets deux semaines à l'avance.", "g": "conn-consequence" },
-        { "match": "Le dossier était incomplet ; c'est pourquoi la préfecture a demandé de nouvelles pièces.", "g": "conn-consequence" },
-        { "match": "Ce médicament est très efficace. Les symptômes disparaissent en une heure.", "g": "conn-consequence", "z": "这种药如此有效，以至于症状一小时内就会消失。" },
-        { "match": "Il a beaucoup travaillé ; pourtant, il a échoué.", "g": "conn-concess-prep-adv" },
-        { "match": "Mon frère adore le sport, alors que moi, je préfère lire.", "g": "conn-concess-clause" },
-        { "match": "Il fait très froid. Cependant, les enfants veulent aller jouer dehors.", "g": "conn-concess-prep-adv" },
-        { "match": "Quoique ce quartier soit très recherché, les loyers y restent raisonnables.", "g": "conn-concess-clause" },
-        { "match": "Les exportations de ce secteur ont progressé, tandis que la demande intérieure a reculé.", "g": "conn-concess-clause" },
-        { "match": "Ce projet comporte plusieurs risques financiers ; néanmoins, le conseil d'administration a voté en sa faveur.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien que les négociations soient actuellement tendues, les deux parties gardent espoir.", "g": "conn-concess-clause" },
-        { "match": "Quoique cet immeuble ait plus d'un siècle, sa structure reste solide.", "g": "conn-concess-clause" },
-        { "match": "Bien que ce médicament fait parfois dormir, il reste le traitement le plus efficace.", "g": "conn-concess-clause" },
-        { "match": "Le nord de la région manque d'eau, tandis que le sud a connu des pluies abondantes.", "g": "conn-concess-clause" },
-        { "match": "Ce quartier est excentré. Il attire de nombreuses familles.", "g": "conn-concess-clause", "z": "尽管这个街区位置偏远，它还是吸引着许多家庭。" },
-        { "match": "Elle économise afin de pouvoir voyager cet été.", "g": "conn-but-subject" },
-        { "match": "Parle plus fort pour que tout le monde t'entende.", "g": "conn-but-subject" },
-        { "match": "La municipalité a aménagé des pistes cyclables afin que les élèves puissent se rendre au collège en sécurité.", "g": "conn-but-subject" },
-        { "match": "Les chercheurs publient leurs données en accès libre pour favoriser les avancées médicales.", "g": "conn-but-subject" },
-        { "match": "Le service juridique a simplifié le contrat afin que chaque client le comprenne sans difficulté.", "g": "conn-but-subject" },
-        { "match": "Nous avons envoyé l'ordre du jour la veille pour que tous les participants puissent préparer leurs questions.", "g": "conn-but-subject" },
-        { "match": "L'association organise des ateliers gratuits pour que les personnes âgées savent utiliser les services en ligne.", "g": "conn-but-subject" },
-        { "match": "Le ministère lance une campagne de prévention afin que les jeunes conducteurs soient plus prudents.", "g": "conn-but-subject", "z": "主管部门发起一项预防宣传活动，以便年轻驾驶者更加谨慎。" },
-        { "match": "La médiathèque élargit ses horaires. Les salariés peuvent venir après le travail.", "g": "conn-but-subject", "z": "多媒体图书馆延长开放时间，好让上班族下班后也能来。" },
-        { "match": "Malgré la pluie, ils sont sortis se promener.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien qu'il pleuve, ils sortent se promener.", "g": "conn-concess-clause" },
-        { "match": "Malgré ses nombreux diplômes, il peine à trouver un premier emploi stable.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien que les tarifs aient augmenté, le train reste très fréquenté.", "g": "conn-concess-clause", "tier": "detail" },
-        { "match": "Malgré le manque de moyens, l'hôpital continue d'assurer tous les services d'urgence.", "g": "conn-concess-prep-adv" },
-        { "match": "Malgré qu'elle soit très expérimentée, elle prépare toujours chaque entretien avec soin.", "g": "conn-concess-prep-adv", "tier": "detail" },
-        { "match": "Bien que la fatigue accumulée pendant le trimestre, les étudiants ont réussi leurs partiels.", "g": "conn-concess-prep-adv" },
-        { "match": "Malgré une météo très défavorable, le festival de musique a accueilli dix mille spectateurs.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien que le loyer soit élevé, nous gardons cet appartement.", "g": "conn-concess-prep-adv" },
-        { "match": "Comme il n'y avait plus de train, nous avons pris un taxi.", "g": "conn-cause-clause" },
-        { "match": "Comme le nombre de candidats a doublé cette année, le jury prolonge les entretiens.", "g": "conn-cause-clause", "z": "由于今年候选人数翻了一番，评审团延长面试时间。" },
-        { "match": "Le comité a rejeté la proposition, car le coût total n'était pas précisé.", "g": "conn-cause-clause" },
-        { "match": "Comme le directeur est en déplacement toute la semaine, la signature attendra lundi.", "g": "conn-cause-clause" },
-        { "match": "Car la neige bloquait les routes, les écoles du département sont restées fermées.", "g": "conn-cause-clause" },
-        { "match": "Le vol a été dérouté vers Lyon, comme la piste de Genève était fermée.", "g": "conn-cause-clause" },
-        { "match": "Le musée restera ouvert jusqu'à vingt-deux heures, car la nocturne attire beaucoup de visiteurs.", "g": "conn-cause-clause", "z": "博物馆将开放到晚上十点，因为夜场吸引着许多参观者。" },
-        { "match": "Nous avons reporté le voyage, car les vols étaient complets.", "g": "conn-cause-clause" },
-        { "match": "Grâce à ton aide, j'ai réussi mon examen.", "g": "conn-cause-noun" },
-        { "match": "Le match a été annulé à cause de la pluie.", "g": "conn-cause-noun" },
-        { "match": "La start-up a doublé son chiffre d'affaires grâce au lancement de sa nouvelle application.", "g": "conn-cause-noun" },
-        { "match": "Plusieurs villages ont été privés d'électricité à cause des vents violents.", "g": "conn-cause-noun" },
-        { "match": "Le quartier est devenu beaucoup plus calme grâce à la création de la zone piétonne.", "g": "conn-cause-noun" },
-        { "match": "Le chantier a pris trois mois de retard à cause du manque de matériaux.", "g": "conn-cause-noun" },
-        { "match": "Des milliers de voyageurs sont restés bloqués en gare grâce à la panne de signalisation de ce matin.", "g": "conn-cause-noun" },
-        { "match": "L'équipe a remporté la finale à cause de la solidarité de tous les joueurs.", "g": "conn-cause-noun" },
-        { "match": "Grâce aux énergies renouvelables, la commune a réduit sa facture d'électricité.", "g": "conn-cause-noun" },
-        { "match": "L'association a pu ouvrir un refuge parce que les habitants ont été généreux.", "g": "conn-cause-noun" },
-        { "match": "J'ai suivi ce stage intensif afin d'apprendre à coder en quelques mois.", "g": "conn-but-subject" },
-        { "match": "Vous suivez des cours du soir pour obtenir votre diplôme de comptabilité.", "g": "conn-but-subject" },
-        { "match": "Nous prenons des notes pendant la réunion afin de ne pas oublier les décisions importantes.", "g": "conn-but-subject" },
-        { "match": "J'ai réservé mes billets un mois à l'avance pour payer moins cher.", "g": "conn-but-subject" },
-        { "match": "Nous avons réduit nos dépenses d'énergie pour que nous fassions des économies.", "g": "conn-but-subject" },
-        { "match": "Tu dois relire ton rapport afin que tu corriges les erreurs de chiffres.", "g": "conn-but-subject" },
-        { "match": "Le journaliste interroge plusieurs témoins pour que son article soit plus équilibré.", "g": "conn-but-subject", "z": "记者采访多位目击者，好让他的文章更客观平衡。" },
-        { "match": "Karim vend sa voiture. Il veut financer son tour du monde.", "g": "conn-but-subject" },
-        { "match": "Malgré la pluie, le match a eu lieu comme prévu.", "g": "conn-concess-prep-adv" },
-        { "match": "Nous avons atteint nos objectifs grâce à votre soutien.", "g": "conn-cause-noun" },
-        { "match": "Comme il faisait beau, nous avons déjeuné en terrasse.", "g": "conn-cause-clause" },
-        { "match": "Il a énormément travaillé ; pourtant, il a échoué à l'examen.", "g": "conn-concess-prep-adv" },
-        { "match": "Je vous écris afin de vous informer de mon changement d'adresse.", "g": "conn-but-subject" },
-        { "match": "Il pleuvait tellement que nous sommes restés à la maison.", "g": "conn-consequence" },
-        { "match": "J'ai pris un taxi car j'étais très en retard.", "g": "conn-cause-clause" },
-        { "match": "Je parle lentement pour que tu comprennes bien.", "g": "conn-but-subject" },
-        { "match": "Bien que le projet soit ambitieux, il reste réalisable.", "g": "conn-concess-clause" },
-        { "match": "Le magasin était fermé ; c'est pourquoi nous sommes rentrés.", "g": "conn-consequence" },
-        { "match": "Le vol a été annulé à cause de la tempête.", "g": "conn-cause-noun" },
-        { "match": "Car il était malade, il n'est pas venu.", "g": "conn-cause-clause" },
-        { "match": "Malgré qu'il pleuve, nous sortirons.", "g": "conn-concess-prep-adv", "tier": "detail" },
-        { "match": "Je travaille dur pour réussir mes examens.", "g": "conn-but-subject" },
-        { "match": "Il était fatigué. Il est allé se coucher tôt.", "g": "conn-cause-clause" }
+        {
+          "match": "Je ne sors pas ce soir, car je dois me lever tôt demain.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Puisque tu connais déjà la réponse, pourquoi me poses-tu la question ?",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "La circulation sur le boulevard est interrompue en raison de travaux sur la chaussée.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "— Pourquoi la mairie a-t-elle fermé la piscine municipale ? — Parce que le système de chauffage est en panne.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Puisque vous connaissez déjà le règlement, il est inutile de le relire.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Le projet est retardé parce que le financement soit encore insuffisant.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "La compagnie ferroviaire a annulé plusieurs départs en raison d'une alerte météo.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "La réunion a été reportée parce qu'il y avait une panne d'électricité.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Il pleuvait très fort, donc nous sommes restés à la maison.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Il était tellement fatigué qu'il s'est endormi dans le métro.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Elle a raté son train, c'est pourquoi elle est arrivée en retard à la réunion.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Les ressources en eau diminuent chaque été ; par conséquent, la préfecture restreint l'arrosage des jardins.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "La procédure est si complexe que de nombreux candidats abandonnent en cours de route.",
+          "g": "conn-consequence",
+          "z": "这项程序如此复杂，以至于许多申请者中途放弃。"
+        },
+        {
+          "match": "Les magasins ferment dans dix minutes, alors dépêche-toi !",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "L'appartement était si bruyant que les locataires ont décidé de déménager.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Le budget a été voté tardivement. Par conséquent, le chantier commencera en octobre.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "L'exposition est très populaire qu'il faut réserver ses billets deux semaines à l'avance.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Le dossier était incomplet ; c'est pourquoi la préfecture a demandé de nouvelles pièces.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Ce médicament est très efficace. Les symptômes disparaissent en une heure.",
+          "g": "conn-consequence",
+          "z": "这种药如此有效，以至于症状一小时内就会消失。"
+        },
+        {
+          "match": "Il a beaucoup travaillé ; pourtant, il a échoué.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Mon frère adore le sport, alors que moi, je préfère lire.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Il fait très froid. Cependant, les enfants veulent aller jouer dehors.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Quoique ce quartier soit très recherché, les loyers y restent raisonnables.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Les exportations de ce secteur ont progressé, tandis que la demande intérieure a reculé.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Ce projet comporte plusieurs risques financiers ; néanmoins, le conseil d'administration a voté en sa faveur.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Bien que les négociations soient actuellement tendues, les deux parties gardent espoir.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Quoique cet immeuble ait plus d'un siècle, sa structure reste solide.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Bien que ce médicament fait parfois dormir, il reste le traitement le plus efficace.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Le nord de la région manque d'eau, tandis que le sud a connu des pluies abondantes.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Ce quartier est excentré. Il attire de nombreuses familles.",
+          "g": "conn-concess-clause",
+          "z": "尽管这个街区位置偏远，它还是吸引着许多家庭。"
+        },
+        {
+          "match": "Elle économise afin de pouvoir voyager cet été.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Parle plus fort pour que tout le monde t'entende.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "La municipalité a aménagé des pistes cyclables afin que les élèves puissent se rendre au collège en sécurité.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Les chercheurs publient leurs données en accès libre pour favoriser les avancées médicales.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Le service juridique a simplifié le contrat afin que chaque client le comprenne sans difficulté.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Nous avons envoyé l'ordre du jour la veille pour que tous les participants puissent préparer leurs questions.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "L'association organise des ateliers gratuits pour que les personnes âgées savent utiliser les services en ligne.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Le ministère lance une campagne de prévention afin que les jeunes conducteurs soient plus prudents.",
+          "g": "conn-but-subject",
+          "z": "主管部门发起一项预防宣传活动，以便年轻驾驶者更加谨慎。"
+        },
+        {
+          "match": "La médiathèque élargit ses horaires. Les salariés peuvent venir après le travail.",
+          "g": "conn-but-subject",
+          "z": "多媒体图书馆延长开放时间，好让上班族下班后也能来。"
+        },
+        {
+          "match": "Malgré la pluie, ils sont sortis se promener.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Bien qu'il pleuve, ils sortent se promener.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Malgré ses nombreux diplômes, il peine à trouver un premier emploi stable.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Bien que les tarifs aient augmenté, le train reste très fréquenté.",
+          "g": "conn-concess-clause",
+          "tier": "detail"
+        },
+        {
+          "match": "Malgré le manque de moyens, l'hôpital continue d'assurer tous les services d'urgence.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Malgré qu'elle soit très expérimentée, elle prépare toujours chaque entretien avec soin.",
+          "g": "conn-concess-prep-adv",
+          "tier": "detail"
+        },
+        {
+          "match": "Bien que la fatigue accumulée pendant le trimestre, les étudiants ont réussi leurs partiels.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Malgré une météo très défavorable, le festival de musique a accueilli dix mille spectateurs.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Bien que le loyer soit élevé, nous gardons cet appartement.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Comme il n'y avait plus de train, nous avons pris un taxi.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Comme le nombre de candidats a doublé cette année, le jury prolonge les entretiens.",
+          "g": "conn-cause-clause",
+          "z": "由于今年候选人数翻了一番，评审团延长面试时间。"
+        },
+        {
+          "match": "Le comité a rejeté la proposition, car le coût total n'était pas précisé.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Comme le directeur est en déplacement toute la semaine, la signature attendra lundi.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Car la neige bloquait les routes, les écoles du département sont restées fermées.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Le vol a été dérouté vers Lyon, comme la piste de Genève était fermée.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Le musée restera ouvert jusqu'à vingt-deux heures, car la nocturne attire beaucoup de visiteurs.",
+          "g": "conn-cause-clause",
+          "z": "博物馆将开放到晚上十点，因为夜场吸引着许多参观者。"
+        },
+        {
+          "match": "Nous avons reporté le voyage, car les vols étaient complets.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Grâce à ton aide, j'ai réussi mon examen.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Le match a été annulé à cause de la pluie.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "La start-up a doublé son chiffre d'affaires grâce au lancement de sa nouvelle application.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Plusieurs villages ont été privés d'électricité à cause des vents violents.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Le quartier est devenu beaucoup plus calme grâce à la création de la zone piétonne.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Le chantier a pris trois mois de retard à cause du manque de matériaux.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Des milliers de voyageurs sont restés bloqués en gare grâce à la panne de signalisation de ce matin.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "L'équipe a remporté la finale à cause de la solidarité de tous les joueurs.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Grâce aux énergies renouvelables, la commune a réduit sa facture d'électricité.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "L'association a pu ouvrir un refuge parce que les habitants ont été généreux.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "J'ai suivi ce stage intensif afin d'apprendre à coder en quelques mois.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Vous suivez des cours du soir pour obtenir votre diplôme de comptabilité.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Nous prenons des notes pendant la réunion afin de ne pas oublier les décisions importantes.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "J'ai réservé mes billets un mois à l'avance pour payer moins cher.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Nous avons réduit nos dépenses d'énergie pour que nous fassions des économies.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Tu dois relire ton rapport afin que tu corriges les erreurs de chiffres.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Le journaliste interroge plusieurs témoins pour que son article soit plus équilibré.",
+          "g": "conn-but-subject",
+          "z": "记者采访多位目击者，好让他的文章更客观平衡。"
+        },
+        {
+          "match": "Karim vend sa voiture. Il veut financer son tour du monde.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Malgré la pluie, le match a eu lieu comme prévu.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Nous avons atteint nos objectifs grâce à votre soutien.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Comme il faisait beau, nous avons déjeuné en terrasse.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Il a énormément travaillé ; pourtant, il a échoué à l'examen.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Je vous écris afin de vous informer de mon changement d'adresse.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Il pleuvait tellement que nous sommes restés à la maison.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "J'ai pris un taxi car j'étais très en retard.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Je parle lentement pour que tu comprennes bien.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Bien que le projet soit ambitieux, il reste réalisable.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Le magasin était fermé ; c'est pourquoi nous sommes rentrés.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Le vol a été annulé à cause de la tempête.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Car il était malade, il n'est pas venu.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Malgré qu'il pleuve, nous sortirons.",
+          "g": "conn-concess-prep-adv",
+          "tier": "detail"
+        },
+        {
+          "match": "Je travaille dur pour réussir mes examens.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Il était fatigué. Il est allé se coucher tôt.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Le comité a validé le budget ; pourtant, certains élus restent sceptiques.",
+          "g": "conn-syntax-framework"
+        },
+        {
+          "match": "Malgré la baisse des tarifs, la fréquentation stagne.",
+          "g": "conn-syntax-framework"
+        },
+        {
+          "match": "Alors que son manque d'expérience, elle dirige l'équipe avec assurance.",
+          "g": "conn-syntax-framework"
+        },
+        {
+          "match": "Le dossier est complet ; néanmoins, la commission souhaite entendre le porteur du projet.",
+          "g": "conn-syntax-framework"
+        },
+        {
+          "match": "Comme les pluies ont été abondantes, la route est coupée.",
+          "g": "conn-syntax-framework"
+        },
+        {
+          "match": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir.",
+          "g": "conn-cause-clause"
+        },
+        {
+          "match": "Le projet a été suspendu faute de financements ; il a ensuite été abandonné faute d'avoir obtenu l'accord du conseil.",
+          "g": "conn-cause-noun"
+        },
+        {
+          "match": "Dans un rapport officiel, pour introduire une conséquence de façon soutenue, on écrit : « La nappe phréatique baisse ; par conséquent, les prélèvements sont limités. »",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier ; la mairie a toutefois ouvert une déviation de sorte que les habitants puissent circuler.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Le chantier a pris deux mois de retard, de sorte que la ligne est encore fermée en ce moment.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Il a tant plu cette nuit que les routes sont inondées ; il y a tant de brouillard que les vols sont retardés.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Le pont a été endommagé par la crue, d'où la fermeture immédiate de la route.",
+          "g": "conn-consequence"
+        },
+        {
+          "match": "Elle vérifie deux fois son passeport de peur d'oublier un document, puis elle range les dossiers sous clé de peur qu'un visiteur ne les voie.",
+          "g": "conn-but-subject"
+        },
+        {
+          "match": "Même si nous connaissons bien ce quartier, nous préférons consulter le plan avant de partir.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Les deux équipes disposent du même budget ; pourtant, leurs résultats diffèrent nettement.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "Ce musée est petit. Pourtant, il attire des milliers de visiteurs.",
+          "g": "conn-concess-clause"
+        },
+        {
+          "match": "En dépit des obstacles administratifs, l'association a ouvert son centre d'accueil.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Les abonnements papier reculent ; en revanche, la version numérique progresse fortement.",
+          "g": "conn-concess-prep-adv"
+        },
+        {
+          "match": "Les preuves manquent : le tribunal rejette donc cette demande.",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Le train avait une heure de retard ; nous avons donc prévenu l'hôtel.",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Les travaux sont terminés. Donc, la ligne reprendra son service normal dès demain.",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Mais où es-tu donc passé depuis ce matin ? On t'a cherché partout !",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Entre donc te réchauffer, il gèle dehors !",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Les délais étaient serrés. Donc, nous avons renforcé l'équipe.",
+          "g": "conn-donc-position"
+        },
+        {
+          "match": "Tout contrat doit être signé par les deux parties. Or, le document présenté ne porte qu'une seule signature.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Le règlement autorise un remboursement sous quinze jours. Or, vous avez acheté cet article il y a un mois ; nous ne pouvons donc pas le reprendre.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Vous pouvez choisir le train ou l'avion pour rejoindre Marseille.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Le chantier n'est pas annulé, mais simplement reporté à l'automne.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Le candidat affirme maîtriser cet outil ; or, il n'a pas su répondre à la première question technique.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Dans ce tournoi, on tire à pile or face pour désigner l'équipe qui commence.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Le devis devait rester fixe ; or le prix des matériaux a doublé entre-temps.",
+          "g": "conn-or-reasoning"
+        },
+        {
+          "match": "Cette bibliothèque est très fréquentée par les étudiants. En effet, les trois cents places sont occupées dès neuf heures du matin.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Les voisins croyaient que cette boutique avait fermé définitivement. En fait, elle a simplement déménagé dans la rue voisine.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "La loi autorise le télétravail depuis deux ans. De fait, près de la moitié des salariés travaillent chez eux deux jours par semaine.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Nous avons bouclé l'ordre du jour pour lundi. Au fait, as-tu pensé à réserver le vidéoprojecteur ?",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Tout le monde pensait que le débat serait tendu. En fait, les échanges ont été remarquablement calmes et constructifs.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Le réseau ferré doit se moderniser : en effet, le nombre de passagers a crû de trente pour cent en cinq ans.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Nous pensions qu'il habitait encore à Nantes. En réalité, il s'est installé à Bordeaux dès 2022.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "La séance a été ajournée : en effet, le quorum n'était pas atteint.",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Pour éviter une redondance dans un compte rendu, on préfère écrire : « Le projet est suspendu : en effet, les crédits manquent encore. »",
+          "g": "conn-en-effet-en-fait"
+        },
+        {
+          "match": "Tout d'abord, il convient de rappeler le contexte historique de cette loi. Ensuite, nous en analyserons les effets.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "La ville a évalué ce nouveau réseau de chauffage pendant un an. Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "L'université renforce cette année son soutien aux jeunes doctorants. Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Nous rêvions de nous installer à Marseille cet été. Faute de logement abordable, nous sommes finalement restés à Lille, à notre grand regret.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Ce rapport annuel s'organise en trois volets clairement distincts. Il présente premièrement le bilan financier, deuxièmement les risques opérationnels, et enfin les priorités pour l'an prochain.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Le rapport distingue deux priorités : d'une part, la formation des équipes ; d'autre part, le renouvellement du matériel.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Nous présenterons d'abord les chiffres clés de l'année écoulée. Ensuite, nous détaillerons les solutions proposées. Enfin, nous ouvrirons un temps d'échange avec la salle.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Cette réforme allège les démarches. Elle accélère aussi le traitement des dossiers.",
+          "g": "conn-discourse-markers"
+        },
+        {
+          "match": "Le train de nuit limite les émissions de carbone. En outre, il permet aux voyageurs d'arriver en centre-ville dès le matin.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "Cette mesure diminue les coûts de transport. De plus, elle réduit les émissions locales.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "L'étude souligne les progrès réalisés dans les grandes villes. Par ailleurs, elle examine la situation très différente des communes rurales.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "Je ne pourrai pas venir à la réunion de jeudi. D'ailleurs, je serai en déplacement à Lyon toute la semaine.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "La protection des côtes atlantiques mobilise aujourd'hui de nombreux acteurs locaux. Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "De nombreuses villes encouragent le vélo : à Strasbourg, par exemple, le réseau cyclable dépasse six cents kilomètres.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "Les habitudes de lecture évoluent rapidement. Ainsi, les livres audio séduisent de plus en plus de jeunes actifs.",
+          "g": "conn-discourse-addition"
+        },
+        {
+          "match": "Le contrat prévoit une clause de révision annuelle. Autrement dit, le loyer pourra être ajusté chaque année selon l'indice officiel.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Le décret impose une mise aux normes avant septembre. En d'autres termes, les anciens appareils ne pourront plus être vendus après l'été.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Les transports ferroviaires progressent vite depuis cinq ans. Quant aux lignes de bus rurales, elles attendent encore des financements.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « Les analyses précédentes montrent l'ampleur des enjeux climatiques. En conclusion, une action coordonnée reste indispensable pour relever ce défi. »",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Dans la synthèse finale d'un rapport, on préfère écrire : « Les délais ont été respectés et les coûts sont restés maîtrisés. En somme, l'expérimentation a atteint ses principaux objectifs. »",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "La mesure concerne les ménages modestes, c'est-à-dire ceux dont le revenu reste inférieur au seuil fixé.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Les autres membres ont déjà voté ; quand à moi, je préfère relire le rapport complet avant de décider.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Pour ce qui est du financement, le conseil votera en juin.",
+          "g": "conn-discourse-reformulate"
+        },
+        {
+          "match": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il permet une avancée majeure.",
+          "g": "conn-concess-idioms"
+        },
+        {
+          "match": "La négociation a été difficile ; il n'en reste pas moins que l'accord répond aux demandes essentielles.",
+          "g": "conn-concess-idioms"
+        },
+        {
+          "match": "Cette entreprise a beau multiplier les campagnes publicitaires, ses ventes ne décollent pas.",
+          "g": "conn-concess-idioms"
+        },
+        {
+          "match": "Quelle que soit l'issue du vote, le dialogue social devra se poursuivre.",
+          "g": "conn-concess-idioms"
+        },
+        {
+          "match": "Quoi qu'il choisisse finalement, le conseil respectera la procédure prévue.",
+          "g": "conn-concess-idioms"
+        }
       ]
     },
     "participe-present": {
       "format": "tiered",
       "category": "tense",
+      "related": [
+        "relatifs",
+        "accord-pp",
+        "cause-consequence",
+        "anteriorite",
+        "infinitif",
+        "negation-nuances"
+      ],
       "intro": "以 -ant 结尾的形式在法语里有三种主要身份：作动词用的现在分词（不随名词做性数配合）、作形容词用的动形容词（随名词性数配合）以及带 en 的副动词。先掌握核心层：现在分词的构成与高频不规则、定语与状语核心用法、与动形容词的联合判据，以及主动/代动/被动复合分词；进阶层展开逻辑主语与感知动词、拼写差异词对与不变反例、与副动词对照、书面独立分词从句、否定代词语序、口语改写及招聘公文句式；细节层补充固化为介词/名词的 -ant 词、书信边界与施事非发出者的动形容词辨认。",
       "motto": "动词性分词不配合，动形容词随名词配；分清拼写对与主语，先完成用 ayant/étant",
       "decide": [
@@ -10754,7 +11751,9 @@
         "impersonnel",
         "present",
         "pc-imparfait",
-        "registre-inversion"
+        "registre-inversion",
+        "restriction",
+        "connecteurs"
       ],
       "intro": "法语不靠重读把某个词说重，而是借助强调句型把目标成分单拎出来。掌握「{c:c'est} … {c:qui} / {c:que}」分裂句、「{c:ce qui} / {c:ce que} / {c:ce dont} / {c:ce à quoi} …, {c:c'est} …」悬念揭晓句、口语脱位复指，以及「{k:voilà} / {k:ça fait} + 时长 + {k:que}」，口头表达和议论文都能准确聚焦重点。",
       "motto": "主语 qui 配人称，其余用 que 不换 où/dont；介词前置，ce dont 后光杆名词保 de",
@@ -17526,6 +18525,7 @@
         "mise-en-relief",
         "temps-expr",
         "passe-compose",
+        "nombres-temps",
         "pronominaux"
       ],
       "intro": "无人称结构里的形式主语 {c:il} 不指代任何人或物，动词和过去分词恒保持第三人称阳性单数。除了天气与时间，B2 书面语和议论文还高频使用它来表达必要性、客观评价、存在数量以及正式无人称被动。",
@@ -21135,7 +22135,7 @@
     "articles-nuances": {
       "format": "tiered",
       "category": "determiner",
-      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","pronominaux","place-prep"],
+      "related": ["proportion","restriction","adj-place","verbes-prep","prepositions","negation-nuances","poss-dem","nombres-temps","cest-ilest","pronominaux","place-prep"],
       "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [
@@ -22035,15 +23035,28 @@
     "negation-nuances": {
       "format": "tiered",
       "category": "syntax",
-      "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应、语气的强弱与不耐烦表达、多个否定词及 sans 的连用语序，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词单用 ne 却仍表否定。",
+      "related": [
+        "subj-indicatif",
+        "comparaison-nuances",
+        "anteriorite",
+        "but",
+        "partitif",
+        "registre-inversion",
+        "articles-nuances",
+        "lieu",
+        "participe-present",
+        "comparatif",
+        "opposition-concession"
+      ],
+      "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应与全称部分否定、语气的强弱与不耐烦表达、多个否定词（含翻转双重否定与 nulle part 语序）及 sans 的连用边界、pas de … ni de 与 pas que、口语与书面语体区分、plus 的稳定与浮动读音，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词及固定套语单用 ne 却仍表否定。",
       "motto": "déjà→pas encore，encore→plus；连用无pas；赘词ne非否定；四动词省pas；书面留ne",
       "decide": [
-        "先看句意与肯定词对应：否定 déjà 用 pas encore（还没，打算做）或 jamais（从未）；否定 encore / toujours（仍然）用 ne … plus；quelqu'un / quelque chose / quelque part 分别对应 personne / rien / nulle part；加强、减弱或不耐烦选用 pas du tout / absolument pas / pas un seul / presque pas / pas grand-chose / ne … guère / toujours pas",
-        "多个否定词或 sans 连用时检查语序：plus、jamais、rien、personne、aucun 可以组合（如 plus jamais、jamais rien、plus personne、plus aucun），不再加 pas；否定不定式时 ne pas / ne plus / ne jamais / ne rien 前置，personne / aucun / nulle part 放不定式或过去分词后；sans 后直接接 rien / jamais / personne / aucun，不加 ne 也不加 pas",
-        "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de）；若前项已用 pas de X，后项对称接 ni de Y（pas de X ni de Y），不要混成 *pas ni 或 *ni de",
-        "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也正确；从句要表达真否定须加上 pas",
-        "书面语里 pouvoir、savoir、oser、cesser（及条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词在书面语不能省 pas，也不能在正式文本里省略 ne",
-        "区分 plus 的读音：表示否定（ne … plus、non plus）在句末或辅音前读 [ply]（遇元音联诵读 [plyz]）；表示「更多、此外」（J'en veux plus、en plus）时读 [plys]"
+        "先看句意与肯定词对应：否定 déjà 用 pas encore（还没，打算做）或 jamais（从未）；否定 encore / toujours（仍然）用 ne … plus；部分否定全称用 pas tous / pas tout（区别于 personne / rien）；加强、减弱或不耐烦选用 pas du tout / absolument pas / pas le moins du monde / pas un seul / presque pas / pas grand-chose / ne … guère (de) / toujours pas",
+        "多个否定词或 sans 连用时检查语序：plus、jamais、rien、personne、aucun 可以组合（如 plus jamais、jamais rien、plus personne、plus aucun），常规不再加 pas（ce n'est pas rien、non sans 属有义翻转）；否定不定式时 ne pas / ne plus / ne jamais / ne rien 前置，personne / aucun 放不定式或过去分词后，nulle part 常规推荐放不定式或过去分词后（正式书面带长补语偶见插在助动词与分词之间，读到能认）；sans 后直接接 rien / jamais / personne / aucun / nulle part，不加 ne 也不加 pas",
+        "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de，但动词自带介词 de 如 parler de 须保留）；若前项已用 pas de X，后项对称接 ni de Y 更稳妥（pas de X ni de Y），不要混成 *pas ni 或直接宾语无 pas 的 *ni de",
+        "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que、ne pas douter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也成立；从句要表达真否定须加上 pas；否定担心主句（je ne crains pas que）一般不加赘词 ne 但仍触发虚拟式",
+        "书面语里 pouvoir、savoir、oser、cesser（后接不定式或 savoir 接间接问句，以及表委婉能力否定的条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词（如 comprendre）及 savoir 接具体名词宾语不能省 pas；正式书面语不可按口语省去 ne",
+        "区分 plus 的读音（勿单凭 s 发不发音判肯否）：否定句末与辅音前、以及比较级辅音形副前均稳定读 [ply]；比较级元音或哑音 h 前稳定联诵读 [plyz]；句末肯定「更多」与算术「加」稳定读 [plys]；en plus / de plus、plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定元音前存在 [plyz] 与 [ply] 两读"
       ],
       "walk": {
         "s": "Bien que le directeur n'ait toujours pas répondu, je crains qu'il ne prenne cette décision sans consulter personne, et je n'ose le déranger.",
@@ -22072,12 +23085,12 @@
           "id": "nn-correlatives",
           "tier": "core",
           "group": "肯定与否定对应",
-          "h": "déjà、encore、toujours 与 quelqu'un / quelque chose 的精确否定",
-          "text": "法语肯定词与否定词成对对应：déjà（已经）对应 {k:ne} … {k:pas encore}（还没，打算做）或 {k:ne} … {k:jamais}（从未）；encore 和表「仍然」的 toujours 对应 {k:ne} … {k:plus}（不再、没有了）；quelqu'un / quelque chose / quelque part 分别对应 {k:personne} / {k:rien} / {k:nulle part}。尤其要分清 toujours 的三种否定：Il n'est {k:pas toujours} là（不总在，部分否定）、Il n'est {k:jamais} là（从不在，否定频率）、Il n'est {k:plus} là（不再在，否定「仍然」）。",
+          "h": "déjà、encore、toujours、全称词与不定词的精确否定",
+          "text": "法语肯定词与否定词成对对应：déjà（已经）对应 {k:ne} … {k:pas encore}（还没，打算做）或 {k:ne} … {k:jamais}（从未）；encore 和表「仍然」的 toujours 对应 {k:ne} … {k:plus}（不再、没有了）；quelqu'un / quelque chose / quelque part 分别对应 {k:personne} / {k:rien} / {k:nulle part}。尤其要分清 toujours 的三种否定：Il n'est {k:pas toujours} là（不总在，部分否定）、Il n'est {k:jamais} là（从不在，否定频率）、Il n'est {k:plus} là（不再在，否定「仍然」）；以及全称词的部分否定（{k:pas tous} / {k:pas tout} = 不是全都）与完全否定（personne / rien）的边界。",
           "formula": [
             "déjà → {k:pas encore} / {k:jamais}；encore / toujours（仍然）→ {k:ne} … {k:plus}",
             "toujours 三分：{k:pas toujours}（不总）/ {k:jamais}（从不）/ {k:plus}（不再）",
-            "quelqu'un → {k:personne}；quelque chose → {k:rien}；quelque part → {k:nulle part}"
+            "全称部分否定：{k:pas tous} / {k:pas tout}（不是全都）≠ {k:personne} / {k:rien}（完全否定）"
           ],
           "ex": [
             [
@@ -22099,6 +23112,26 @@
               "Nous {k:ne} partons {k:nulle part} cet été.",
               "今年夏天我们哪儿也不去。",
               "quelque part → ne … nulle part（不加 pas）"
+            ],
+            [
+              "— Tous les invités sont venus ? — Non, {k:pas tous}, deux collègues étaient absents.",
+              "——客人们全都来了吗？——没有，不是全都来了，有两位同事缺席。",
+              "全称 tous 的部分否定用 pas tous，区别于完全否定 personne"
+            ],
+            [
+              "Il se souvient des règles principales, mais il {k:n'}a {k:pas tout} retenu.",
+              "他记得主要规则，但没有全都记住。",
+              "全称 tout 的部分否定用 ne … pas tout，区别于完全否定 rien"
+            ],
+            [
+              "— Il s'est passé quelque chose ? — Non, il {k:ne} s'est {k:rien} passé.",
+              "——发生什么事了吗？——没有，什么也没发生。",
+              "quelque chose → ne … rien（复合时态置于助动词与分词之间）"
+            ],
+            [
+              "— Tu viens toujours en métro ? — Non, {k:pas toujours}, parfois je marche.",
+              "——你每次都坐地铁来吗？——不，不总这样，有时我走路。",
+              "表频率的 toujours 的部分否定用 pas toujours"
             ]
           ]
         },
@@ -22106,23 +23139,28 @@
           "id": "nn-strengthen-weaken",
           "tier": "core",
           "group": "语气强弱与不耐烦",
-          "h": "加强、减弱否定与 toujours pas（还是没有）",
-          "text": "加强否定常用 {k:pas du tout}、{k:plus du tout}、{k:absolument pas}、{k:pas le moins du monde}，以及表「连一个也没有」的 {k:pas un seul}、{k:aucun}(e)。减弱否定常用 {k:presque pas}、{k:presque jamais}、{k:pas grand-chose}（没多少，grand 不变阴性且不加 de）和书面语 {k:ne} … {k:guère}（不太、几乎不，不加 pas）。注意词序对立：{k:toujours pas} 表示「还是没有」（带焦急或不耐烦语气），不同于部分否定 {k:pas toujours}。",
+          "h": "加强、减弱否定（含 guère de）与 toujours pas（还是没有）",
+          "text": "加强否定常用 {k:pas du tout}、{k:plus du tout}、{k:absolument pas}、{k:pas le moins du monde}（丝毫不），以及表「连一个也没有」的 {k:pas un seul}、{k:aucun}(e)。减弱否定常用 {k:presque pas}、{k:presque jamais}、{k:pas grand-chose}（没多少，grand 不变阴性且不加 de）和书面语 {k:ne} … {k:guère}（不太、几乎不，不加 pas，后接名词写作 {k:guère de} + 无冠词名词）。注意词序对立：{k:toujours pas} 表示「还是没有」（带焦急或不耐烦语气），不同于部分否定 {k:pas toujours}。",
           "formula": [
-            "加强：{k:pas du tout} / {k:plus du tout} / {k:absolument pas} / {k:pas un seul} / {k:aucun}(e)",
-            "减弱：{k:presque pas} / {k:presque jamais} / {k:pas grand-chose} / {k:ne} … {k:guère}",
+            "加强：{k:pas du tout} / {k:plus du tout} / {k:absolument pas} / {k:pas le moins du monde} / {k:pas un seul}",
+            "减弱：{k:presque pas} / {k:presque jamais} / {k:pas grand-chose} / {k:ne} … {k:guère} ({k:guère de} + 名词)",
             "{k:toujours pas}（还是没有）≠ {k:pas toujours}（不总）"
           ],
           "ex": [
             [
-              "Je {k:ne} comprends {k:pas du tout} cette explication.",
-              "我完全听不懂这个解释。",
-              "pas du tout 加强否定"
+              "Je {k:ne} comprends {k:pas du tout} ce texte et je {k:ne} lis {k:plus du tout} ce journal.",
+              "我完全看不懂这篇文章，也不再看这份报纸了。",
+              "pas du tout 与 plus du tout 加强否定"
             ],
             [
-              "Il {k:n'}a {k:toujours pas} répondu à mon message.",
-              "他还是没回复我的消息。",
-              "toujours pas 夹在助动词与分词之间，带不耐烦语气"
+              "Cette proposition {k:ne} me convainc {k:pas le moins du monde}.",
+              "这项提议丝毫没有说服我。",
+              "加强否定固定短语 pas le moins du monde"
+            ],
+            [
+              "Il {k:n'}a {k:toujours pas} répondu : il {k:ne} lit {k:pas toujours} ses courriels le matin.",
+              "他还是没回复：他并不总在早上看邮件。",
+              "toujours pas（还是没）对比部分否定 pas toujours（不总）"
             ],
             [
               "Cette réforme {k:n'}a {k:guère} convaincu les économistes.",
@@ -22130,9 +23168,24 @@
               "书面减弱 ne … guère，不加 pas"
             ],
             [
+              "Dans ce village isolé, il {k:n'}y a {k:guère de} transports en commun.",
+              "在这个偏僻的村子里，几乎没有什么公共交通。",
+              "guère 后接名词用 guère de（不加冠词也不加 pas）"
+            ],
+            [
               "Nous {k:n'}avons {k:pas grand-chose} à ajouter.",
               "我们没什么可补充的。",
               "pas grand-chose 固定不变，不加 de"
+            ],
+            [
+              "Je {k:ne} suis {k:absolument pas} inquiet : il {k:n'}y a {k:pas un seul} nuage dans le ciel.",
+              "我一点也不担心：天上一片云也没有。",
+              "absolument pas 与 pas un seul 加强否定"
+            ],
+            [
+              "En été, il {k:ne} pleut {k:presque jamais} ici et on {k:n'}a {k:presque pas} de vent.",
+              "夏天这里几乎从不下雨，也几乎没有风。",
+              "presque jamais 与 presque pas 减弱否定"
             ]
           ]
         },
@@ -22140,11 +23193,12 @@
           "id": "nn-chain-position",
           "tier": "core",
           "group": "连用与语序",
-          "h": "否定词连用顺序与复合时态 / 不定式两分位置",
-          "text": "plus、jamais、rien、personne、aucun、nulle part 可以组合连用，如 {k:plus jamais}、{k:jamais rien}、{k:plus personne}、{k:plus aucun}，常见顺序为 plus → jamais → rien / personne / aucun，且不再加 pas。在复合时态和不定式中仍分两类：ne pas / ne plus / ne jamais / ne rien（及 ne jamais rien）靠前放在助动词后或不定式前；personne、aucun + 名词、nulle part 靠后放在过去分词或不定式之后。",
+          "h": "否定词连用、翻转例外、nulle part 语序与 aucuns 复数",
+          "text": "plus、jamais、rien、personne、aucun、nulle part 可以组合连用（如 {k:plus jamais}、{k:jamais rien}、{k:plus personne}、{k:plus aucun}），常规不再加 pas。但有义双重否定翻转可合法保留 pas / non：{k:ce n'est pas rien}（并非小事）、{k:non sans} / {k:pas sans}（并非没有，读到能认）。在复合时态和不定式中：ne pas / ne plus / ne jamais / ne rien 靠前；personne、aucun + 名词靠后；{k:nulle part}（不加介词 à）常规推荐放在过去分词或不定式之后，正式书面带较长补语时偶见插在助动词与过去分词之间（读到能认，见「地点与方向」）。搭配仅用复数的阳性名词（如 frais）时，aucun 取复数 {k:aucuns}（读到能认；详见「不定词」）。",
           "formula": [
-            "{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne} / {k:plus aucun}（不加 pas）",
-            "靠前：{k:ne jamais rien} + 不定式；靠后：{k:ne} + 不定式 / 过去分词 + {k:personne} / {k:aucun} / {k:nulle part}"
+            "连用：{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne} / {k:plus aucun}（常规不加 pas）",
+            "有义翻转（读到能认）：{k:ce n'est pas rien} · {k:non sans} / {k:pas sans}",
+            "nulle part：常规放分词后（推荐），书面长补语偶见插助动词与分词间（读到能认）；仅复数名词如 frais 配 {k:aucuns}"
           ],
           "ex": [
             [
@@ -22166,6 +23220,26 @@
               "Ce village {k:n'}a {k:plus aucun} commerce.",
               "这个村子不再有任何商铺。",
               "plus aucun 连用，不加 pas"
+            ],
+            [
+              "Réussir ce concours {k:n'}est {k:pas rien} : ce succès {k:n'}est {k:pas sans} mérite et s'est fait {k:non sans} effort.",
+              "通过这项选拔绝非小事：这份成功并非毫无功劳，也并非毫不费力。",
+              "pas rien、pas sans 与 non sans 均属有义双重否定翻转（读到能认）"
+            ],
+            [
+              "Pendant toute l'après-midi, nous {k:ne} sommes allés {k:nulle part}.",
+              "整个下午我们哪儿也没去。",
+              "复合时态中 nulle part 常规推荐放过去分词后，不加 à"
+            ],
+            [
+              "Dans cet arrêt, la cour {k:n'}a {k:nulle part} mentionné la demande déposée en mars.",
+              "在这份判决书中，法院在任何地方都没有提及三月提交的请求。",
+              "正式书面带较长补语时偶见插入式 nulle part（读到能认）"
+            ],
+            [
+              "Le contrat stipule que l'inscription {k:n'}entraîne {k:aucuns} frais supplémentaires.",
+              "合同规定报名不产生任何额外费用。",
+              "frais 为仅用复数名词，配复数 aucuns（读到能认）"
             ]
           ]
         },
@@ -22173,11 +23247,12 @@
           "id": "nn-sans-neg",
           "tier": "core",
           "group": "连用与语序",
-          "h": "sans 直接接 rien / jamais / personne / aucun",
-          "text": "介词 {k:sans} 本身已含否定意义，后面可以直接搭配 {k:rien}、{k:jamais}、{k:personne}、{k:aucun}(e)，既不加 ne 也不加 pas。接不定式时语序与否定不定式一致：rien / jamais 放在不定式前（sans rien dire、sans jamais se plaindre），personne 放在不定式后（sans prévenir personne）。",
+          "h": "sans 接否定词、冠词例外与 sans que 从句边界",
+          "text": "介词 {k:sans} 本身已含否定意义，可直接搭配 {k:rien}、{k:jamais}、{k:personne}、{k:aucun}(e)、{k:nulle part}，既不加 ne 也不加 pas。接不定式时语序与否定不定式一致：rien / jamais 前置（sans rien dire、sans jamais se plaindre），personne / nulle part 后置（sans prévenir personne、sans s'arrêter nulle part；见 A1「否定句」）。sans 后一般接零冠词名词，但遇明确特指修饰保留定冠词（sans l'aide précieuse que les bénévoles ont apportée），强调「连一次也没有」时可保留不定冠词 un / une（sans une hésitation，读到能认；见「冠词细节」）。连词 {k:sans que} 引导虚拟式从句，本身含否定意味，常直接配 personne / rien（书面偶见有争议的赘词 ne，如 sans qu'un seul incident ne vienne，读到能认）。",
           "formula": [
-            "{k:sans} + {k:rien} / {k:jamais} + 不定式（不加 ne / pas）",
-            "{k:sans} + 不定式 + {k:personne}；{k:sans} + {k:aucun}(e) + 单数名词"
+            "{k:sans} + {k:rien} / {k:jamais} + 不定式；{k:sans} + 不定式 + {k:personne} / {k:nulle part}（不加 ne / pas）",
+            "{k:sans} + 零冠词名词（特指保留定冠词，强调可留 un / une）",
+            "{k:sans que} + (personne / rien) + 虚拟式（书面偶见有争议赘词 ne，读到能认）"
           ],
           "ex": [
             [
@@ -22191,9 +23266,34 @@
               "personne 放在不定式 prévenir 后面"
             ],
             [
+              "Il a traversé toute la région {k:sans} s'arrêter {k:nulle part}.",
+              "他穿过了整个大区，途中哪儿也没停。",
+              "nulle part 放在 sans + 不定式之后，不加 ne / pas"
+            ],
+            [
               "Le conseil a adopté le budget {k:sans aucune} opposition.",
               "委员会在没有任何反对意见的情况下通过了预算。",
               "sans + aucune + 阴性单数名词"
+            ],
+            [
+              "Ce projet n'aurait pas abouti {k:sans} l'aide précieuse que les bénévoles ont apportée.",
+              "没有志愿者们提供的宝贵帮助，这个项目不会成功。",
+              "名词带明确特指限定时，sans 后保留定冠词 l'"
+            ],
+            [
+              "Il a répondu {k:sans} une hésitation devant tout le jury.",
+              "面对全体评委，他毫不犹豫地作出了回答。",
+              "强调「丝毫没有」时 sans 后可保留不定冠词 une（读到能认）"
+            ],
+            [
+              "Elle est sortie de la salle {k:sans que} {k:personne} s'en aperçoive.",
+              "她走出大厅，没有任何人察觉。",
+              "sans que 引导虚拟式从句，直接配 personne，不加 pas"
+            ],
+            [
+              "Elle travaille dans cet hôpital depuis vingt ans {k:sans jamais} se plaindre.",
+              "她在这家医院工作了二十年，从未抱怨过。",
+              "sans + jamais + 不定式，jamais 置于不定式前，不加 ne / pas"
             ]
           ]
         },
@@ -22201,16 +23301,17 @@
           "id": "nn-pas-de-ni-de",
           "tier": "advanced",
           "group": "并列否定与语体",
-          "h": "pas de X ni de Y 与 ni X ni Y 的等价转换",
-          "text": "并列否定两个不定或不可数名词时，法语有两种等价结构：{k:pas de} X {k:ni de} Y（两项都带否定后的 de / d'）与 {k:ni} X {k:ni} Y（不加 pas，且省去冠词和 de）。两套写法意思相同，但不能混杂：不要把 pas 和 ni … ni 叠用（不说 *pas ni X ni Y），也不要在无 pas 的 ni 后加否定 de（不说 *ne propose ni de repas ni de boisson）。",
+          "h": "pas de X ni de Y 与 ni X ni Y 的等价转换（及动词支配介词 de）",
+          "text": "并列否定两个不定或不可数直接宾语时，法语有两种等价结构：{k:pas de} X {k:ni de} Y（两项对称带否定后的 de / d'，更稳妥清晰）与 {k:ni} X {k:ni} Y（不加 pas，且省去冠词和 de；主讲见 B1「ne … que 和 ni … ni」）。切忌混杂成 *pas ni X ni Y，也不要在直接宾语无 pas 的 ni 后乱加否定 de（不说 *ne propose ni de repas ni de boisson）。注意区分动词本身支配介词 de 的情况（如 parler de、se souvenir de）：此时 de 属于动词配价，在无 pas 的 ni … ni 中必须保留（ne parle ni de son budget ni de ses délais）。",
           "formula": [
-            "{k:ne} + 动词 + {k:pas de} X {k:ni de} Y = {k:ne} + 动词 + {k:ni} X {k:ni} Y"
+            "直接宾语：{k:ne} + 动词 + {k:pas de} X {k:ni de} Y = {k:ne} + 动词 + {k:ni} X {k:ni} Y",
+            "动词自带介词 de：{k:ne} + parler + {k:ni de} X {k:ni de} Y（必须保留动词介词 de）"
           ],
           "ex": [
             [
               "Elle {k:ne} met {k:pas de} lait {k:ni de} beurre dans cette pâte.",
               "她在这块面团里既不放牛奶也不放黄油。",
-              "pas de X ni de Y：两项前对称带 de"
+              "pas de X ni de Y：两项前对称带 de（推荐稳妥写法）"
             ],
             [
               "Ce studio {k:n'}a {k:ni} balcon {k:ni} ascenseur.",
@@ -22221,6 +23322,11 @@
               "Il {k:n'}y avait {k:pas de} chauffage {k:ni d'}eau chaude.",
               "当时既没有暖气也没有热水。",
               "元音开头前 de 省音为 d'"
+            ],
+            [
+              "En réunion, ce responsable {k:ne} parle {k:ni} {p:de} son budget {k:ni} {p:de} ses délais.",
+              "在会议上，这位负责人既不谈他的预算也不谈他的工期。",
+              "parler de 自带支配介词 de，在无 pas 的 ni 后照常保留"
             ]
           ]
         },
@@ -22228,10 +23334,11 @@
           "id": "nn-register-ne",
           "tier": "advanced",
           "group": "并列否定与语体",
-          "h": "口语省略 ne 与正式书面保留 ne",
-          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas d'erreur），属于口语语体特征，并非语法错误。但在公文、报告、求职信和正式写作中必须完整写出 ne / n'，包括含 aucun、rien、plus 等其他否定词的句子。尤其是 {k:on n'a pas}、{k:il n'y a pas}、{k:ce n'est pas}，书写时切勿按口语读音漏写 ne / n'。",
+          "h": "口语省略 ne、正式书面保留 ne 与书面否定词约束",
+          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas de place），属于自然口语语体特征（读到能认），并非口语错误。但在公文、报告、求职信和正式写作中推荐并按规范保留 ne / n'，包括含 aucun、rien、plus 等否定词的句子（对齐「语体与倒装」与 A1「否定句」引桥）。特别注意 {k:on} + 元音开头动词因联诵与省 ne 的口语形式同音（如 {k:on n'a pas} 与口语 on a pas 同音，{k:on n'entend rien} 与口语 on entend rien 同音），书面最易漏写 n'；口语常省 ne 的 il y a pas、c'est pas 在正式书面同样须还原为 {k:il n'y a pas}、{k:ce n'est pas}。此外，guère、point、aucunement、nullement 等偏书面否定词在实际用法中极少省略 ne（读到能认）。",
           "formula": [
-            "正式书面：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas} / {k:il n'y a aucune}…"
+            "口语常省 ne（读到能认）；正式书面保留：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas}",
+            "偏书面否定词（guère / point / aucunement / nullement）极少省略 {k:ne}"
           ],
           "ex": [
             [
@@ -22248,6 +23355,11 @@
               "Dans une lettre formelle, on écrit « {k:Ce n'est pas} possible ».",
               "在正式信函里应写「Ce n'est pas possible」。",
               "书面将口语 C'est pas 还原为 Ce n'est pas"
+            ],
+            [
+              "Cette hypothèse {k:ne} convainc {k:guère} les spécialistes.",
+              "这一假设几乎无法说服专家。",
+              "偏书面否定词 guère 在正式文本中极少省略 ne（读到能认）"
             ]
           ]
         },
@@ -22255,27 +23367,53 @@
           "id": "nn-plus-pronunciation",
           "tier": "advanced",
           "group": "读音辨义",
-          "h": "plus 的读音三辨：[ply]、[plyz] 与 [plys]",
-          "text": "plus 的末尾 s 发不发音直接区分肯定与否定：表示否定「不再 / 不要了 / 也不」（ne … plus、non plus）时，在句末或辅音前 s 不发音，读 [ply]；后接元音开头词联诵时可读 [plyz]（如 il n'y a plus aucun billet）。表示肯定「更多、此外、加」（J'en veux plus、en plus、de plus）时，s 发清音，读 [plys]。",
+          "h": "plus 的稳定读音与可变语境：[ply]、[plyz] 与 [plys]",
+          "text": "不能单凭 plus 末尾 s 发不发音机械判断肯否，须区分稳定语境与浮动语境（与「比较级与最高级」完全对齐）：一、稳定读 [ply]（s 不发音）：否定句末或辅音前（Je n'en veux plus、moi non plus），以及比较级辅音开头形容词/副词前（Cette veste est plus légère）；二、稳定联诵读 [plyz]：比较级元音或哑音 h 开头形容词/副词前（Ce roman est plus utile）；三、稳定读 [plys]：句末肯定表「更多」（J'en veux plus !）与算术加号（Quatre plus deux font six）；四、可变浮动语境（当代法语两读并存，不可判错）：en plus / de plus、plus de + 名词 / 数字、动词后 plus que、辅音前 plus … plus 存在 [plys] 与 [ply] 两读，否定 ne … plus 后接元音开头词（如 plus aucun）则存在联诵 [plyz] 与不联诵 [ply] 两读（读到能认）。",
           "formula": [
-            "否定（ne … plus / non plus）：句末或辅音前 [ply]，元音前联诵 [plyz]",
-            "肯定「更多 / 此外」（j'en veux plus / en plus）：[plys]"
+            "稳定 [ply]：否定句末/辅音前 · 比较级辅音形副前；稳定 [plyz]：比较级元音/哑音 h 前",
+            "稳定 [plys]：句末肯定「更多」· 算术「加」",
+            "浮动（两读皆合法）：en plus / de plus · plus de + 名词/数字 · 动词后 plus que · 辅音前 plus … plus（[plys] 或 [ply]）· 否定元音前（[plyz] 或 [ply]）"
           ],
           "ex": [
             [
               "Je {k:n'}en veux {k:plus}.",
               "我不要了。",
-              "否定句末 → plus 读 [ply]"
+              "否定句末 → plus 稳定读 [ply]"
+            ],
+            [
+              "Cette veste est {k:plus} légère que ce manteau.",
+              "这件夹克比这件大衣更轻。",
+              "肯定比较级在辅音开头形容词前仍稳定读 [ply]（勿仅凭 s 不发音判否定）"
+            ],
+            [
+              "Ce roman est {k:plus} utile que ce manuel.",
+              "这本小说比这本手册更有用。",
+              "比较级在元音开头形容词前稳定联诵读 [plyz]"
             ],
             [
               "Ce gâteau est délicieux, j'en veux {k:plus} !",
               "这蛋糕真好吃，我还要多来点！",
-              "肯定句表「更多」→ plus 读 [plys]"
+              "肯定句末表「更多」→ plus 稳定读 [plys]"
             ],
             [
-              "{k:En plus}, la réunion a été reportée à lundi.",
-              "此外，会议推迟到了星期一。",
-              "en plus 表「此外」→ plus 读 [plys]"
+              "Quatre {k:plus} deux font six.",
+              "四加二等于六。",
+              "算术加号 plus 稳定读 [plys]"
+            ],
+            [
+              "Il a {k:plus} de temps libre et il lit {k:plus} que son frère ; {k:en plus}, il prend des notes.",
+              "他空闲时间更多，读的书也比他哥哥多；而且他还做笔记。",
+              "plus de + 名词、动词后 plus que 与 en plus 均存在 [plys] 与 [ply] 两读（读到能认）"
+            ],
+            [
+              "{k:De plus}, il y a {k:plus} de dix inscrits ; {k:plus} tu lis, {k:plus} tu progresses.",
+              "此外，还有十多位报名者；你读得越多，进步越快。",
+              "de plus、plus de + 数字与辅音前 plus … plus 均存在 [plys] 与 [ply] 两读（读到能认）"
+            ],
+            [
+              "Depuis ce déménagement, je {k:n'}ai {k:plus} aucun doute.",
+              "搬家以后，我不再有任何疑虑。",
+              "否定 ne … plus 后接元音开头词（aucun）存在联诵 [plyz] 与不联诵 [ply] 两读（读到能认）"
             ]
           ]
         },
@@ -22283,23 +23421,23 @@
           "id": "nn-ne-expletif-subj",
           "tier": "advanced",
           "group": "书面语特殊的 ne",
-          "h": "虚拟式从句中的赘词 ne（可选书面用法，三类触发器）",
-          "text": "书面语的虚拟式从句里常出现不表否定的赘词 {k:ne}（ne explétif），它属于可选书面用法，在日常法语中省略完全正确；若从句要表达真否定，仍须加 pas。按主句极性分清三类触发器：一、表担心的 craindre que、avoir peur que、redouter que 仅在肯定主句时带赘词 ne（否定主句如 je ne crains pas que 一般不加）；二、连词 avant que、à moins que、de peur que、de crainte que 不依赖主句极性，书面常带赘词 ne；三、阻止或怀疑动词 empêcher que、éviter que，以及否定/疑问形式的 ne pas douter que、ne pas nier que 后也可见赘词 ne（对齐「虚拟式」与「虚拟式还是直陈式」）。",
+          "h": "虚拟式从句中的赘词 ne（可选书面用法，三类触发器与主句极性）",
+          "text": "书面语的虚拟式从句里常出现不表否定的赘词 {k:ne}（ne explétif），它属于可选书面用法（读到能认），写与省皆成立，不能单独判错；若从句要表达真否定，仍须加 pas。按主句极性分清三类触发器：一、表担心的 craindre que、avoir peur que、redouter que 在肯定主句时可带赘词 ne，主句为否定时（如 je ne crains pas que ce projet soit retardé）一般不加赘词 ne，但从句仍由语义触发虚拟式（赘词与语式触发相互独立）；二、连词 avant que、à moins que、de peur que、de crainte que 书面常带赘词 ne；三、阻止动词 empêcher que、éviter que，以及否定/疑问怀疑动词 ne pas douter que、ne pas nier que 后也可见赘词 ne（主讲见「虚拟式还是直陈式」，协同「虚拟式」「时间先时」与 A1「否定句」引桥）。",
           "formula": [
-            "肯定主句：craindre / avoir peur / redouter {k:que} + ({k:ne}) + 虚拟式（可选）",
-            "连词：{k:avant que} / {k:à moins que} / {k:de peur que} + ({k:ne}) + 虚拟式（可选）",
-            "真否定必须加 pas：Je crains qu'il {k:ne} vienne {k:pas}（我怕他不来）"
+            "肯定主句：craindre / avoir peur / redouter {k:que} + ({k:ne}) + 虚拟式（否定主句一般不加 ne，仍用虚拟式）",
+            "连词与阻止/否定怀疑：{k:avant que} / {k:à moins que} / empêcher / éviter / {k:ne pas douter que} + ({k:ne}) + 虚拟式",
+            "真否定须加 pas：Je crains qu'il {k:ne} vienne {k:pas}（我怕他不来）"
           ],
           "ex": [
             [
               "Je crains qu'il {k:ne} {v:soit} trop tard.",
               "我怕已经太晚了。",
-              "肯定主句 craindre que + 赘词 ne（无否定意义）"
+              "肯定主句 craindre que + 可选赘词 ne（无否定意义）"
             ],
             [
               "Le projet sera lancé, {k:à moins que} le conseil {k:ne} {v:prenne} une décision contraire.",
               "该项目将会启动，除非委员会作出相反的决定。",
-              "à moins que + 赘词 ne + 虚拟式"
+              "à moins que + 可选赘词 ne + 虚拟式"
             ],
             [
               "Signons cet accord {k:avant que} les conditions ({k:ne}) {v:changent}.",
@@ -22307,9 +23445,19 @@
               "赘词 ne 可选，写成 ne changent 或 changent 均正确"
             ],
             [
-              "Je crains qu'il {k:ne} {v:vienne} {k:pas} ce soir.",
-              "我怕他今晚不来了。",
-              "表达真正否定必须加 pas"
+              "La direction évite que cette fuite {k:ne} {v:compromette} les négociations.",
+              "管理层设法避免这次泄露危及谈判。",
+              "阻止/避免类动词 éviter que / empêcher que 书面可带可选赘词 ne"
+            ],
+            [
+              "Je ne doute pas que ce candidat {k:ne} {v:réussisse} à convaincre le jury.",
+              "我毫不怀疑这位候选人能说服评审团。",
+              "否定怀疑 ne pas douter que 书面偶见可选赘词 ne + 虚拟式（读到能认）"
+            ],
+            [
+              "Je ne crains pas que ce projet {v:soit} retardé, et je crains qu'il {k:ne} {v:vienne} {k:pas} ce soir.",
+              "我不怕项目延期，却怕他今晚不来。",
+              "否定主句一般不加赘词 ne 仍用虚拟式；真否定从句须加 pas"
             ]
           ]
         },
@@ -22317,11 +23465,12 @@
           "id": "nn-ne-alone",
           "tier": "advanced",
           "group": "书面语特殊的 ne",
-          "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定",
-          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可以只用 {k:ne}、省去 pas 而仍表示否定（例如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式也是高频正式委婉否定（「实在无法……」，固定不加 pas）；{k:ne savoir que} + 不定式见细节层。一般动词（如 comprendre、vouloir）不可照搬省去 pas。",
+          "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定与禁用边界",
+          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可只用 {k:ne}、省去 pas 而仍表示否定（加 pas 同样正确；详见「现在分词」书面省 pas 协同），如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure；savoir 接间接问句（Je ne sais s'il reviendra）在书面亦可见省 pas（读到能认）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式为高频正式委婉能力否定，意为「无法 / 不能」（= je ne pourrais pas），区别于「不知道」。注意禁用边界：savoir 接具体名词宾语（je ne sais pas cette adresse）以及一般动词（如 comprendre、vouloir）不可省略 pas。",
           "formula": [
-            "{k:ne} + cesser de / savoir / pouvoir / oser + 不定式（书面，可省 pas）",
-            "{k:je ne saurais} / {k:ils ne sauraient} + 不定式（委婉正式「无法……」，不加 pas）"
+            "书面省 pas（读到能认）：{k:ne} + cesser de / savoir / pouvoir / oser + 不定式；savoir + 间接问句",
+            "能力否定：{k:je ne saurais} / {k:ils ne sauraient} + 不定式（= 无法……，区别于不知道）",
+            "阻断（须加 pas）：savoir + 具体名词宾语 · 一般动词（comprendre / vouloir 等）"
           ],
           "ex": [
             [
@@ -22336,13 +23485,23 @@
             ],
             [
               "Je {k:ne} saurais vous dire à quelle heure il arrivera.",
-              "我实在说不准他几点到。",
-              "je ne saurais + 不定式，正式委婉否定，不加 pas"
+              "我实在无法告诉您他几点到。",
+              "je ne saurais + 不定式，正式委婉能力否定（= 无法）"
             ],
             [
               "Sans l'accord écrit des propriétaires, l'agence {k:ne} peut conclure la vente.",
               "没有房主的书面同意，中介机构无法成交这笔买卖。",
               "pouvoir + 不定式在书面语可省 pas"
+            ],
+            [
+              "Je {k:ne} sais s'il reviendra cet automne.",
+              "我不知道他今年秋天是否会回来。",
+              "savoir 接间接问句在正式书面偶见省 pas（读到能认）"
+            ],
+            [
+              "Désolé, je {k:ne} sais {k:pas} cette adresse par cœur.",
+              "抱歉，我记不住这个地址。",
+              "savoir 后接具体名词宾语须保留 pas（不可省）"
             ]
           ]
         },
@@ -22350,10 +23509,11 @@
           "id": "nn-pas-que",
           "tier": "advanced",
           "group": "语气补充",
-          "h": "ne … pas que（不只、不仅仅）与冠词保留",
-          "text": "在限制结构 ne … que（「只」）中加入 pas，构成 {k:ne} … {k:pas que}，意思是「不只、不仅仅」。它否定的是「仅仅」，并未把数量归零，因此后面的不定冠词和部分冠词与 ne … que 一样保持不变（关于 si 反驳否定问句、non plus 附和否定句，见 A1「否定句」细节层）。",
+          "h": "ne … pas que（不只、不仅仅）、冠词保留与 non seulement",
+          "text": "在限制结构 ne … que（「只」）中加入 pas，构成 {k:ne} … {k:pas que}，意思是「不只、不仅仅」（主讲，与 B1「ne … que 和 ni … ni」互链）。它否定的是「仅仅」，并未把数量归零，因此后面的不定冠词（un、une、des）和部分冠词（du、de la、de l'）保持原形不变，不改 de。在较正式的书面论述中，连接两项递进优势更推荐关联结构 {k:non seulement} … {k:mais aussi}（ne … pas que 在日常与通用书面同样合法）。",
           "formula": [
-            "{k:ne} + 动词 + {k:pas que} + 成分（= 不只……；不定/部分冠词不变）"
+            "{k:ne} + 动词 + {k:pas que} + 成分（= 不只……；不定/部分冠词不变）",
+            "正式书面关联（推荐）：{k:non seulement} A, {k:mais aussi} B"
           ],
           "ex": [
             [
@@ -22365,6 +23525,16 @@
               "Il {k:ne} boit {k:pas que} {p:du} thé, il aime aussi le café.",
               "他不只喝茶，也喜欢咖啡。",
               "pas que 后部分冠词 du 保持不变"
+            ],
+            [
+              "Les enfants {k:ne} mangent {k:pas que} {a:des} légumes ; ils adorent aussi les pâtes.",
+              "孩子们不只吃蔬菜，他们也很爱吃意大利面。",
+              "不定冠词复数 des 在 pas que 后不变 de"
+            ],
+            [
+              "Ce plan réduit {k:non seulement} les coûts, {k:mais} améliore {k:aussi} la sécurité.",
+              "这项计划不仅降低成本，还提升了安全性。",
+              "正式书面表达「不仅……而且……」更推荐 non seulement … mais aussi"
             ]
           ]
         },
@@ -22372,21 +23542,47 @@
           "id": "nn-ne-expletif-comp-bound",
           "tier": "detail",
           "group": "书面细节与固定搭配",
-          "h": "比较从句里的赘词 ne 与否定主句边界",
-          "text": "书面语中，当主句为肯定不等比较（plus … que、moins … que、meilleur … que、autre … que）时，从句动词前可加不表否定的可选赘词 {k:ne}（仍用直陈式）。若主句本身已是否定（如 Il n'est pas plus grand qu'il était），从句通常不再加赘词 ne。",
+          "h": "比较从句里的赘词 ne 与否定 / 等比边界（读到能认）",
+          "text": "书面语中，当主句为肯定不等比较（plus … que、moins … que、meilleur … que、autre … que）时，从句动词前可加不表否定的可选赘词 {k:ne}（仍用直陈式，省略同样正确，读到能认；主讲见「比较的细节」与「虚拟式还是直陈式」）。当主句本身已是否定（如 Ce parcours n'est pas plus difficile qu'on le disait）时，现代标准通常不加赘词 ne；等比比较（aussi … que、autant … que）从句中不加赘词 ne。",
           "formula": [
-            "肯定主句：plus / moins / autre … {k:que} + 主语 + ({k:ne}) + 直陈式动词（可选书面）"
+            "肯定不等比较：plus / moins / meilleur / autre … {k:que} + 主语 + ({k:ne}) + 直陈式（可选书面）",
+            "否定比较主句与等比比较（aussi / autant … que）：通常不加赘词 ne"
           ],
           "ex": [
             [
               "Le chantier s'est achevé plus rapidement que les habitants {k:ne} l'espéraient.",
               "这项工程比居民们期望的更快完工了。",
-              "肯定比较从句 + 可选赘词 ne + 直陈式"
+              "肯定比较从句 + 可选赘词 ne + 直陈式（读到能认）"
             ],
             [
               "La procédure a été moins longue que les candidats {k:ne} le craignaient.",
               "流程没有考生们担心的那么冗长。",
-              "moins … que 从句里的赘词 ne 不表否定"
+              "moins … que 从句里的赘词 ne 不表否定（读到能认）"
+            ],
+            [
+              "Le résultat final est autre que nous {k:ne} l'avions imaginé.",
+              "最终结果与我们原本想象的不一样。",
+              "autre que 肯定比较从句亦可带可选赘词 ne + 直陈式（读到能认）"
+            ],
+            [
+              "Ce parcours n'est pas plus difficile qu'on le disait au départ.",
+              "这条路线并不比一开始大家说的更难。",
+              "主句已是否定，比较从句通常不加赘词 ne（读到能认）"
+            ],
+            [
+              "Cette salle est aussi spacieuse que nous l'espérions.",
+              "这个大厅和我们期望的一样宽敞。",
+              "等比比较 aussi … que 从句不加赘词 ne（读到能认）"
+            ],
+            [
+              "Ce film est {k:meilleur} que les critiques {k:ne} l'avaient annoncé.",
+              "这部电影比影评人预告的更好看。",
+              "meilleur … que 肯定不等比较从句书面可带可选赘词 ne（读到能认）"
+            ],
+            [
+              "Cet atelier demande {k:autant} de soin que nous l'avions prévu.",
+              "这个工坊需要和我们预想的一样多的细心。",
+              "等比比较 autant … que 从句不加赘词 ne（读到能认）"
             ]
           ]
         },
@@ -22394,32 +23590,91 @@
           "id": "nn-ne-alone-fixed",
           "tier": "detail",
           "group": "书面细节与固定搭配",
-          "h": "je ne puis、je ne sais que faire 与固定省 pas 套语",
-          "text": "书面的 {k:je ne puis}（pouvoir 雅语第一人称）固定单用 ne 不加 pas；若要加 pas，应换回日常形 je ne peux pas。{k:je ne sais que faire} 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）。此外，一批固定套语也保留了省 pas 的古旧写法，如 n'importe（不要紧 / 无论）、qu'à cela ne tienne（这有什么关系）、si je ne me trompe（如果我没记错）。",
+          "h": "je ne puis、je ne sais que faire、固定套语与时间式单用 ne（读到能认）",
+          "text": "书面的 {k:je ne puis}（pouvoir 雅语第一人称）常单用 ne，加 pas 也合法（如 Je ne puis pas y aller，日常多用 je ne peux pas，读到能认）。{k:je ne sais que faire} 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）。一批固定套语保留了省 pas 的古旧写法，如 {k:n'importe}（不要紧 / 无论）、{k:qu'à cela ne tienne}（这有什么关系）、{k:si je ne me trompe}（如果我没记错，加 pas 亦合法）。此外，在 {k:il y a … que} / {k:depuis que} + 复合过去时的正式书面句里，也偶见单用 ne 省 pas 表示「多久没做某事」（读到能认）。",
           "formula": [
-            "书面：{k:je ne puis} + 不定式 ↔ 标准：je {k:ne} peux {k:pas} + 不定式",
-            "书面：{k:je ne sais que} + 不定式 ↔ 标准：je {k:ne} sais {k:pas quoi} + 不定式"
+            "书面：{k:je ne puis} + 不定式（常单用 ne，加 pas 也合法；日常常用 je {k:ne} peux {k:pas}）",
+            "书面：{k:je ne sais que} + 不定式 ↔ 标准：je {k:ne} sais {k:pas quoi} + 不定式",
+            "固定套语与时间式：{k:n'importe} · {k:qu'à cela ne tienne} · {k:si je ne me trompe} · {k:il y a … que} / {k:depuis que} + {k:ne} + 复合过去时"
           ],
           "ex": [
             [
               "Je {k:ne} puis accepter une telle offre.",
               "我无法接受这样的提议。",
-              "雅语 je ne puis 不加 pas；加 pas 时改说 je ne peux pas"
+              "雅语 je ne puis 常单用 ne，加 pas 也合法（读到能认）"
             ],
             [
               "Si je {k:ne} me trompe, la séance commence à quinze heures.",
               "如果我没记错，会议十五点开始。",
-              "固定书面套语 si je ne me trompe，省略 pas"
+              "固定书面套语 si je ne me trompe，省略 pas（读到能认）"
             ],
             [
               "Vous préférez reporter la date ? Qu'à cela {k:ne} tienne !",
               "您想推迟日期？这没关系！",
-              "固定习语 qu'à cela ne tienne"
+              "固定习语 qu'à cela ne tienne（读到能认）"
             ],
             [
               "Je {k:ne} sais que faire.",
               "我不知道该怎么办。",
               "ne savoir que + 不定式，书面省 pas；加 pas 时改用 quoi（je ne sais pas quoi faire）"
+            ],
+            [
+              "Vous pouvez choisir {k:n'}importe quel créneau entre neuf heures et midi.",
+              "您可以在九点到十二点之间任选一个时段。",
+              "固定搭配 n'importe 保留单用 ne 省 pas（读到能认）"
+            ],
+            [
+              "Il y a bien cinq ans que je {k:ne} l'ai vu dans ce quartier.",
+              "我足足有五年没在这个街区见过他了。",
+              "il y a … que + 复合过去时书面偶见单用 ne 省 pas（读到能认）"
+            ],
+            [
+              "Bien des années ont passé {k:depuis que} je {k:ne} l'ai revu.",
+              "自从上次见到他以来已经过去许多年了。",
+              "depuis que + 复合过去时正式书面偶见单用 ne 省 pas（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "nn-literary-negators",
+          "tier": "detail",
+          "group": "书面细节与固定搭配",
+          "h": "书面高雅否定词（point / nullement / aucunement / jamais plus）与非否定义 jamais（读到能认）",
+          "text": "正式书面与文学文本中常见强否定词替代 pas（读到能认）：{k:ne} … {k:point}（古雅强否定）、{k:ne} … {k:nullement} 与 {k:ne} … {k:aucunement}（丝毫不、绝非），以及书面连用 {k:ne} … {k:jamais plus}（与 plus jamais 同义）。这些词本身已构成否定，不与 pas 叠用，且极少省去 ne。另须辨认不带否定意义的 {k:jamais}：在肯定条件或比较语境中的 {k:si jamais}（万一）、{k:plus que jamais}（比以往任何时候都）里，jamais 不表否定，不加 ne / pas。",
+          "formula": [
+            "书面强否定：{k:ne} + 动词 + {k:point} / {k:nullement} / {k:aucunement} / {k:jamais plus}（不加 pas）",
+            "非否定义 jamais：{k:si jamais}（万一）· {k:plus que jamais}（比以往都）"
+          ],
+          "ex": [
+            [
+              "Ce projet {k:ne} manque {k:point} d'ambition.",
+              "这项计划一点也不缺乏雄心。",
+              "ne … point 为书面/古雅否定，不加 pas（读到能认）"
+            ],
+            [
+              "Cette mesure {k:n'}affecte {k:nullement} les petites entreprises.",
+              "这项措施丝毫不影响小企业。",
+              "书面强否定副词 nullement，不与 pas 叠用（读到能认）"
+            ],
+            [
+              "L'auteure précise qu'elle {k:ne} remet {k:aucunement} en cause ces résultats.",
+              "女作者说明她丝毫不质疑这些结果。",
+              "书面强否定副词 aucunement 修饰动词，不加 pas（读到能认）"
+            ],
+            [
+              "Si {k:jamais} tu passes par Lyon, appelle-moi sans hésiter !",
+              "万一你路过里昂，别犹豫，给我打电话！",
+              "肯定条件语境中的 si jamais 意为「万一」，不表否定（读到能认）"
+            ],
+            [
+              "Après cette expérience, nous sommes {k:plus que jamais} déterminés à réussir.",
+              "经历此事之后，我们比以往任何时候都更有决心成功。",
+              "plus que jamais 中的 jamais 不带否定意义（读到能认）"
+            ],
+            [
+              "Dans ce récit, le narrateur promet qu'il {k:ne} reviendra {k:jamais plus} dans cette vallée.",
+              "在这篇故事中，叙述者发誓他再也不会回到这座山谷。",
+              "书面连用 ne … jamais plus 与 plus jamais 同义，不加 pas（读到能认）"
             ]
           ]
         }
@@ -22521,9 +23776,9 @@
       ],
       "pitfalls": [
         {
-          "wrong": "Je n'ai pas déjà fini mon rapport.",
-          "right": "Je {k:n'}ai {k:pas encore} fini mon rapport.",
-          "why": "按「还没有」把 déjà 留在否定句里。déjà 的否定要换成 pas encore（还没，打算做）或 jamais（从未）。",
+          "wrong": "— Tu as déjà fini ton rapport ? — Non, je n'ai pas déjà fini mon rapport, il me reste deux pages.",
+          "right": "— Tu as déjà fini ton rapport ? — Non, je {k:n'}ai {k:pas encore} fini mon rapport, il me reste deux pages.",
+          "why": "在回答「还没有写完」的语境里照搬了肯定词 déjà。常规否定 déjà 表「尚未完成」须换成 pas encore（或表「从未」用 jamais）。",
           "tag": "nn-correlatives"
         },
         {
@@ -22668,7 +23923,7 @@
         { "match": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Il ne travaille plus dans cette banque », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "Dans « Tu ne viens pas ? Moi non plus », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
-        { "match": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « En plus, la réunion a été reportée à lundi ; de plus, la salle change », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
         { "match": "À cause de ses allergies, elle ne met pas de lait ni de beurre dans cette pâte.", "g": "nn-pas-de-ni-de" },
         { "match": "Ce studio est très simple : il n'a ni balcon ni ascenseur.", "g": "nn-pas-de-ni-de" },
         { "match": "Pendant la panne de courant, il n'y avait pas de chauffage ni d'eau chaude dans l'immeuble.", "g": "nn-pas-de-ni-de" },
@@ -22689,7 +23944,65 @@
         { "match": "Je crains qu'il ne vienne pas.", "g": "nn-ne-expletif-subj" },
         { "match": "Je ne prends pas de fromage ni de dessert.", "g": "nn-pas-de-ni-de" },
         { "match": "Il est dix heures : il n'a pas encore envoyé son dossier, mais il le finira avant midi.", "g": "nn-correlatives" },
-        { "match": "Je ne saurais vous dire à quelle heure il arrivera.", "g": "nn-ne-alone" }
+        { "match": "Je ne saurais vous dire à quelle heure il arrivera.", "g": "nn-ne-alone" },
+        { "match": "Tous les invités sont venus ? — Non, pas tous, deux collègues étaient en déplacement.", "g": "nn-correlatives" },
+        { "match": "Il se souvient des règles principales, mais il n'a pas tout retenu.", "g": "nn-correlatives" },
+        { "match": "— Tu vas souvent à la piscine ? — Non, je n'y vais pas toujours : seulement quand j'ai le temps.", "g": "nn-correlatives" },
+        { "match": "Cette proposition ne me convainc pas le moins du monde.", "g": "nn-strengthen-weaken" },
+        { "match": "Dans ce village isolé, il n'y a guère de transports en commun le dimanche.", "g": "nn-strengthen-weaken" },
+        { "match": "Il est midi passé et le livreur n'est toujours pas arrivé !", "g": "nn-strengthen-weaken" },
+        { "match": "Il arrive parfois en retard, mais il n'est pas toujours en retard : ce matin il était là à l'heure.", "g": "nn-strengthen-weaken" },
+        { "match": "Vingt ans de travail acharné pour bâtir ce laboratoire : ce n'est pas rien !", "g": "nn-chain-position" },
+        { "match": "Elle a accepté cette mission délicate, non sans hésitation.", "g": "nn-chain-position" },
+        { "match": "Je ne prends pas guère de café après seize heures.", "g": "nn-strengthen-weaken" },
+        { "match": "Elle a tout vérifié, mais elle n'a pas trouvé aucun défaut sur la pièce.", "g": "nn-chain-position" },
+        { "match": "Dans cet arrêt, la cour n'a nulle part mentionné la demande déposée par l'association en mars.", "g": "nn-chain-position" },
+        { "match": "Malgré les assurances données, cette réforme n'est pas sans conséquence pour les communes.", "g": "nn-chain-position" },
+        { "match": "Le contrat stipule que l'inscription n'entraîne aucuns frais supplémentaires.", "g": "nn-chain-position" },
+        { "match": "Il a traversé toute la région sans s'arrêter nulle part.", "g": "nn-sans-neg" },
+        { "match": "Ce projet n'aurait pas abouti sans l'aide précieuse que les bénévoles ont apportée.", "g": "nn-sans-neg" },
+        { "match": "Il a répondu sans une hésitation devant tout le jury.", "g": "nn-sans-neg" },
+        { "match": "Elle est sortie de la salle sans que personne s'en aperçoive.", "g": "nn-sans-neg" },
+        { "match": "Le directeur est parti sans ne rien expliquer aux journalistes.", "g": "nn-sans-neg" },
+        { "match": "Dans ce récit soutenu, « Cet écrivain a traversé l'époque sans qu'un seul incident ne vienne troubler sa retraite » emploie un « ne » explétif littéraire.", "g": "nn-sans-neg" },
+        { "match": "En réunion, ce responsable ne parle ni de son budget ni de ses délais.", "g": "nn-pas-de-ni-de" },
+        { "match": "Cet atelier demande autant de soin que nous l'avions prévu.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "La salle est complète : dans un dialogue familier, « Il y a plus de place » est courant ; dans un compte rendu, on écrit « Il n'y a plus de place ».", "g": "nn-register-ne" },
+        { "match": "Dans un essai soutenu contenant « guère », on écrit : « Cette hypothèse ne convainc guère les spécialistes. »", "g": "nn-register-ne" },
+        { "match": "Dans « Ce roman est plus utile que ce manuel », le mot « plus » se prononce /plyz/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Cette veste est plus légère que ce manteau », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Quatre plus deux font six », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Il a plus de temps libre et il lit plus que son frère », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Il y a plus de dix inscrits : plus tu lis, plus tu progresses », la prononciation de « plus » est /plys/ ou /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Depuis ce déménagement, je n'ai plus aucun doute », la prononciation de « plus » devant « aucun » est /plyz/ ou /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "La direction évite que cette fuite d'informations ne compromette les négociations.", "g": "nn-ne-expletif-subj" },
+        { "match": "Son dossier est remarquable : je ne doute pas que ce candidat ne réussisse à convaincre le jury.", "g": "nn-ne-expletif-subj" },
+        { "match": "Je ne crains pas que ce projet soit retardé, car l'équipe est très expérimentée.", "g": "nn-ne-expletif-subj" },
+        { "match": "Dans un rapport officiel, pour écrire poliment « je ne peux pas affirmer qu'il a tort », on utilise : « Je ne saurais affirmer qu'il a tort. »", "g": "nn-ne-alone" },
+        { "match": "Dans sa correspondance, l'auteur écrit : « Je ne sais s'il reviendra cet automne. »", "g": "nn-ne-alone" },
+        { "match": "Désolé, je ne sais cette adresse par cœur.", "g": "nn-ne-alone" },
+        { "match": "Ce festival ne propose pas que des concerts : il organise aussi des ateliers gratuits.", "g": "nn-pas-que" },
+        { "match": "À la cantine, les enfants ne mangent pas que des légumes ; ils adorent aussi les pâtes.", "g": "nn-pas-que" },
+        { "match": "Ce métier ne demande pas que de la rigueur : il exige aussi de l'imagination.", "g": "nn-pas-que" },
+        { "match": "Il n'y a pas que de travail dans la vie, il faut aussi prendre du temps pour ses proches.", "g": "nn-pas-que" },
+        { "match": "Dans un rapport officiel, pour lier deux avantages, on préfère : « Ce plan réduit non seulement les coûts, mais améliore aussi la sécurité. »", "g": "nn-pas-que" },
+        { "match": "Le résultat final est autre que nous ne l'avions imaginé.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Ce film est meilleur que les critiques ne l'avaient annoncé.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Ce parcours n'est pas plus difficile qu'on le disait au départ.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Cette salle est aussi spacieuse que nous l'espérions.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Dans un texte soutenu, on rencontre « Je ne puis accéder à votre demande. »", "g": "nn-ne-alone-fixed" },
+        { "match": "Face à ce dilemme, je ne sais que faire.", "g": "nn-ne-alone-fixed" },
+        { "match": "Si je ne me trompe, la séance débute à quatorze heures.", "g": "nn-ne-alone-fixed" },
+        { "match": "Vous souhaitez avancer l'horaire ? Qu'à cela ne tienne !", "g": "nn-ne-alone-fixed" },
+        { "match": "Vous pouvez choisir n'importe quel créneau entre neuf heures et midi.", "g": "nn-ne-alone-fixed" },
+        { "match": "Il y a bien cinq ans que je ne l'ai vu dans ce quartier.", "g": "nn-ne-alone-fixed" },
+        { "match": "Bien des années ont passé depuis que je ne l'ai revu dans cette ville.", "g": "nn-ne-alone-fixed" },
+        { "match": "Dans un essai littéraire, « Ce projet ne manque point d'ambition » exprime une négation soutenue.", "g": "nn-literary-negators" },
+        { "match": "Le rapport conclut que cette mesure n'affecte nullement les petites entreprises.", "g": "nn-literary-negators" },
+        { "match": "Dans cette préface, l'auteure précise qu'elle ne remet aucunement en cause les résultats initiaux.", "g": "nn-literary-negators" },
+        { "match": "Si jamais tu passes par Lyon, appelle-moi sans hésiter !", "g": "nn-literary-negators" },
+        { "match": "Après cette expérience, nous sommes plus que jamais déterminés à réussir.", "g": "nn-literary-negators" },
+        { "match": "Dans ce récit littéraire, le narrateur promet qu'il ne reviendra jamais plus dans cette vallée.", "g": "nn-literary-negators" }
       ]
     },
     "causatif": {
@@ -23987,7 +25300,7 @@
           "tier": "detail",
           "group": "文学倒装与公函套语",
           "h": "祝愿、让步与假设倒装",
-          "text": "读到能认：Puisse-t-il + 不定式 用虚拟式表达祝愿；fût-il 或 serait-il 等可引出让步假设；ne serait-ce que 表示「哪怕只是」。这些陈述与祝愿不用按疑问句来翻译。",
+          "text": "读到能认：Puisse-t-il + 不定式 用虚拟式表达祝愿；fût-il 或 serait-il 等可引出让步假设；ne serait-ce que 及更书面的虚拟式未完成过去时变体 ne fût-ce que 均表示「哪怕只是」。这些陈述与祝愿不用按疑问句来翻译。",
           "ex": [
             [
               "Puisse-t-il réussir !",
@@ -24000,6 +25313,10 @@
             [
               "Je voudrais revenir, ne serait-ce que pour quelques jours.",
               "我想再回来，哪怕只待几天。"
+            ],
+            [
+              "Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates.",
+              "这篇文本值得重读，哪怕只为核对日期。"
             ]
           ]
         },
@@ -24383,7 +25700,9 @@
         {"match": "Ça me paraît pas utile.", "g": "ri-register-upgrade"},
         {"match": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, Madame la Directrice, mes salutations distinguées.", "g": "ri-formal-letter-formulas"},
         {"match": "Peut-être viendront-ils demain.", "g": "ri-adverb-inv-basic"},
-        {"match": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.", "g": "ri-formal-letter-formulas"}
+        {"match": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.", "g": "ri-formal-letter-formulas"},
+        {"match": "Dans un essai soutenu : « Il convient de relire ce texte, ne fût-ce que pour en vérifier les dates. » Cette locution signifie « même si ce n'est que ».", "g": "ri-concessive-hypothetical-inv"},
+        {"match": "Dans la phrase littéraire « J'aimerais le revoir, ne fût-ce que cinq minutes », la locution « ne fût-ce que » équivaut en français courant soutenu à « ne serait-ce que ».", "g": "ri-concessive-hypothetical-inv"}
       ],
       "related": [
         "connecteurs",

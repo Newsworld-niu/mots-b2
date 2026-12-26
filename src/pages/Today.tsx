@@ -1,4 +1,6 @@
-import { POS_OPTIONS } from "../lib/pos";
+import { effectivePlan, parseTotal } from "../store/daily";
+import { journeyGuard, type WordScope } from "../store/store";
+import { runJourney, saveDefaults, startDaily, useDueClock, usePlanEditor } from "../ui/journey";
 import { ArrowRight, BookMarked, BookOpen, Calendar, Check, Compass, Download, Flame, GraduationCap, Headphones, Keyboard, Layers, MessageSquareQuote, Mic, SlidersHorizontal, Sparkles, Sprout, Target } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
@@ -6,15 +8,14 @@ import { useGrammarMeta } from "../atlas/grammar";
 import { cloudSyncHealthy, downloadBackupFile, isBackupSnoozedToday, snoozeBackupToday } from "../lib/backup";
 import { DRILL_QUESTIONS_COUNT } from "../lib/drill-schema";
 import { EXPRESSIONS_COUNT } from "../lib/expr-schema";
-import { useFamilies } from "../lib/families";
+import { requestFamilies, useFamilyStatus } from "../lib/families";
 import { go, href, openWord } from "../lib/router";
 import { cue } from "../lib/sound";
 import { buildPrepSchedule, reconcileDailyTasks, type PrepKind } from "../lib/study-plan";
 import { hashSeed } from "../lib/text";
 import { dueGrammarCountFromMeta, untouchedGrammarErrorCount, useMistakeDue } from "../store/grammar-due";
-import { buildSession, isTaughtReady, masteredCount, todayPlan } from "../store/session";
+import { buildSession, needsFamilies, isTaughtReady, masteredCount, todayPlan } from "../store/session";
 import { isMastered } from "../store/srs";
-import { CORE_NAME, studyRange } from "../store/decks";
 import { latestLoungeResume } from "../lib/lounge-resume";
 import { dayKey, MAX_DAILY_NEW, needsBackupReminder, store, useStore, useStoreShallow } from "../store/store";
 import { unifiedStreakOf, unifiedWeek } from "../lib/activity";
@@ -27,11 +28,10 @@ import { toast } from "../ui/Toast";
 
 const LazyGalaxy = lazy(() => import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })));
 const LazyHomeDictionary = lazy(() => import("../ui/HomeDictionary").then((m) => ({ default: m.HomeDictionary })));
-const LazyFamilyPicker = lazy(() => import("../ui/FamilyPicker").then((m) => ({ default: m.FamilyPicker })));
 const LazyPlacementTest = lazy(() => import("../ui/PlacementTest").then((m) => ({ default: m.PlacementTest })));
 const LazyCockpitInsights = lazy(() => import("../ui/CockpitInsights").then((m) => ({ default: m.CockpitInsights })));
 
-const BRAND = `${import.meta.env.BASE_URL}brand`;
+const BRAND = `${import.meta.env?.BASE_URL ?? "/"}brand`;
 /** Topics without their own tile art borrow a related one. */
 const TOPIC_ART: Record<string, string> = { people: "society" };
 
@@ -43,6 +43,14 @@ const activateOn = (fn: () => void) => (e: ReactKeyboardEvent) => {
     fn();
   }
 };
+
+function scopeLabel(scope: WordScope) {
+  return [
+    scope.studyDecks && `${scope.studyDecks.length} 个卡组`,
+    scope.studyPos && `${scope.studyPos.length} 种词性`,
+    scope.studyFamilies && `${scope.studyFamilies.length} 个词族`,
+  ].filter(Boolean).join(" · ");
+}
 
 type Goal = "everyday" | "exam";
 
@@ -93,6 +101,9 @@ export function Today() {
     cards: s.progress.cards,
     days: s.progress.days,
     session: s.progress.session,
+    vocab: s.progress.vocab,
+    today: s.progress.today,
+    journey: s.progress.journey,
     decks: s.progress.decks,
     hidden: s.progress.hidden,
     coreMigrated: s.progress.coreMigrated,
@@ -123,12 +134,15 @@ export function Today() {
     mistakes: s.progress.mistakes,
   }));
   const settings = useStore((s) => s.settings);
-  const baseFamilies = useFamilies(Boolean(settings.studyFamilies?.length));
-  // todayPlan reads the word families from their module cache; baseFamilies changes once they have loaded.
+  const { day, show, editor } = usePlanEditor();
+  const target = useMemo(() => effectivePlan(progress, settings, day), [progress, settings, day]);
+  const family = useFamilyStatus(needsFamilies(target) || !!target.reviewScope.studyFamilies?.length);
+  const clock = useDueClock(progress.cards, day);
   const plan = useMemo(() => {
-    void baseFamilies;
-    return todayPlan(atlas, progress, settings);
-  }, [atlas, progress, settings, baseFamilies]);
+    void family;
+    void clock;
+    return todayPlan(atlas, progress, settings, target);
+  }, [atlas, progress, settings, target, family, clock]);
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
   useEffect(() => {
@@ -139,16 +153,31 @@ export function Today() {
   const now = new Date();
   const today = progress.days[dayKey()];
   const streak = unifiedStreakOf(progress, now);
-  const active = progress.session && !progress.session.finished ? progress.session : null;
+  const active = progress.session && !progress.session.finished && progress.session.index < progress.session.steps.length ? progress.session : null;
+  const carry = active && dayKey(new Date(active.started)) !== day;
+  const selected = active?.source === "selection";
+  const guard = journeyGuard();
   const total = plan.due.length + plan.fresh.length;
   const doneToday = today?.r ?? 0;
-  const remaining = plan.fresh.length + Math.min(plan.due.length, 60);
-  const goal = doneToday + remaining;
+  const stopped = target.mode === "stop";
+  const gap = plan.newShort + plan.reviewShort;
+  const applicable = (plan.newOn && plan.learned > 0) || (plan.reviewOn && plan.reviewed > 0);
+  const scheduled = plan.newOn || plan.reviewOn;
+  const achieved = !stopped && !plan.blocked && !gap && !total && applicable;
+  const newScope = [scopeLabel(target.newScope), atlas.topics?.find(([id]) => id === target.focusTopic)?.[1]].filter(Boolean).join(" · ");
+  const reviewScope = scopeLabel(target.reviewScope);
+  const status = stopped ? "今天已暂停" : plan.blocked ? family === "error" ? "词族加载失败" : "正在加载词族…" :
+    !scheduled ? "今日未安排" : gap ? "候选不足" : achieved ? "今日已达标" : active ? "旅程进行中" : !total ? "暂无到期词" : "今日旅程";
+  const completed = plan.learned + plan.reviewed;
+  const goal = (plan.newOn ? Math.max(plan.learned, target.dailyNew) : plan.learned) +
+    (plan.reviewOn ? Math.max(plan.reviewed, target.dailyReviewCap ?? plan.reviewed + plan.due.length) : plan.reviewed);
+  const canStart = !!active || (!plan.blocked && total > 0);
+  const detail = status + (active ? ` · 还剩 ${active.steps.length - active.index} 步` : "") +
+    (!plan.blocked && total ? ` · 待学 ${plan.fresh.length} · 待复习 ${plan.due.length}` : "");
 
   const goalMode: Goal = settings.goal === "exam" ? "exam" : "everyday";
   const examMode = goalMode === "exam";
   const [more, setMore] = useState("");
-  const [emptyRange, setEmptyRange] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(() => !Object.keys(progress.cards).length && !settings.examDate);
   const [icebreakerDismissed, setIcebreakerDismissed] = useState(() => {
@@ -161,23 +190,22 @@ export function Today() {
   const sync = useSyncState();
   const [backupDismissed, setBackupDismissed] = useState(isBackupSnoozedToday);
   const backupDue = useStoreShallow((s) => needsBackupReminder(s.progress, s.settings.lastBackupAt));
-  const moreN = Math.min(MAX_DAILY_NEW, Math.max(0, Math.round(Number(more) || 0)));
-  const start = (opts?: { reviewOnly?: boolean; extra?: number }) => {
-    if (!active) {
-      const full = store.get().progress;
-      const s = buildSession(atlas, full, opts?.extra ? { ...settings, dailyNew: (today?.n ?? 0) + opts.extra } : settings, { reviewOnly: opts?.reviewOnly });
-      if (!s.steps.length) {
-        // Nothing to learn or review in the current range: say so instead of doing nothing.
-        setEmptyRange(true);
-        toast("当前筛选范围内暂无待学/待复习词卡，可放宽范围或浏览词库", "warn");
-        return;
-      }
-      setEmptyRange(false);
-      store.progress((p) => ({ ...p, session: s }));
-    }
-    if (settings.sfx) void cue("start");
-    go({ page: "learn" });
+  const moreN = parseTotal(more, MAX_DAILY_NEW - plan.learned);
+  const start = () => {
+    if (!canStart) return show();
+    void startDaily(atlas, guard, !!active, () => {
+      if (settings.sfx) void cue("start");
+      go({ page: "learn" });
+    });
   };
+  const practiceAgain = () => {
+    void runJourney(guard, "replace", () => {
+      const { progress: latest, settings: current } = store.get();
+      const ids = todayPlan(atlas, latest, current, target).again;
+      if (ids.length) store.progress(p => ({ ...p, session: buildSession(atlas, p, { ...current, studyDecks: target.reviewScope.studyDecks }, { ids }) }));
+    }, () => go({ page: "learn" }));
+  };
+  const extra = (n: number) => show({ mode: target.mode === "review" ? "both" : stopped ? "new" : target.mode }, n);
 
   const { data: grammar } = useGrammarMeta();
   const grammarDueCount = useMemo(() => dueGrammarCountFromMeta(grammar?.points, progress), [grammar, progress]);
@@ -202,19 +230,12 @@ export function Today() {
     if (kind === "essay") return go({ page: "essay" });
     if (kind === "speak") return go({ page: "speak" });
     if (kind === "grammar") return go({ page: "grammar" });
-    if (active || total > 0) start();
-    else go({ page: "practice" });
+    start();
   };
 
   const week = unifiedWeek(progress, now);
 
-  const dailyStatus = useMemo(() => reconcileDailyTasks(prep.tasks, progress, new Date()), [prep.tasks, progress]);
-  const narrowed = Boolean(settings.studyPos?.length || settings.studyFamilies?.length || settings.focusTopic || settings.studyDecks);
-  const resetRange = () => {
-    store.settings({ studyPos: null, studyFamilies: null, focusTopic: null, studyDecks: null });
-    setEmptyRange(false);
-    toast("已恢复为全部卡组、全部词性与学习路线", "ok");
-  };
+  const dailyStatus = reconcileDailyTasks(prep.tasks, progress, now, { done: achieved, detail });
   const dk = dayKey(now);
   const microDone = dailyStatus.listen.done || dailyStatus.read.done || dailyStatus.speak.done || (progress.loungeDays?.[dk] ?? 0) > 0;
 
@@ -223,7 +244,7 @@ export function Today() {
   const mastered = masteredCount(progress);
   const mistakeDue = useMistakeDue(progress);
   const loungeResume = useMemo(() => latestLoungeResume(progress), [progress]);
-  const teaser = (active ? active.newIds : plan.fresh).slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
+  const teaser = (active ? active.newIds.filter(id => !(id in active.graded)) : plan.fresh).slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
 
   return (
     <div className="page today">
@@ -284,81 +305,30 @@ export function Today() {
       <section className={`journey ${total === 0 && !active ? "is-clear" : ""}`}>
         <img className="journey-art" src={`${BRAND}/hero.webp`} alt="" fetchPriority="high" />
         <div className="journey-body">
-          {active ? (
-            <>
-              <p className="eyebrow eyebrow-light">旅程进行中</p>
-              <h2>
-                还剩 <b>{active.steps.length - active.index}</b> 步
-              </h2>
-              <p className="journey-lede">进度已保存，随时接着走。</p>
-            </>
-          ) : total > 0 ? (
-            <>
-              <p className="eyebrow eyebrow-light">今日旅程</p>
-              <h2>
-                {plan.due.length > 0 && (
-                  <>
-                    复习 <b>{plan.due.length}</b>
-                  </>
-                )}
-                {plan.due.length > 0 && plan.fresh.length > 0 && <i> · </i>}
-                {plan.fresh.length > 0 && (
-                  <>
-                    新词 <b>{plan.fresh.length}</b>
-                  </>
-                )}
-              </h2>
-              <p className="journey-lede">约 {plan.minutes} 分钟。先温故，再知新。</p>
-              <FocusNote />
-              <RangeNote otherDue={plan.otherDue} />
-              {plan.overflowDue > 0 && (
-                <p className="muted small">已按每日复习上限展示，另有 {plan.overflowDue} 个到期词自动延至明日</p>
-              )}
-            </>
-          ) : (
-            <>
-              <p className="eyebrow eyebrow-light">今日已完成</p>
-              <h2>今天的星，都亮了。</h2>
-              <p className="journey-lede">记忆需要一点留白。想多走一段，也可以。</p>
-              <RangeNote otherDue={plan.otherDue} />
-            </>
-          )}
-          {emptyRange && !active && total === 0 && (
-            <div className="journey-empty" role="status">
-              <span>当前筛选范围内暂无待学/待复习词卡。</span>
-              <div className="journey-empty-actions">
-                {narrowed && (
-                  <button type="button" className="btn btn-glass btn-sm" onClick={resetRange}>
-                    放宽到全部范围
-                  </button>
-                )}
-                <button type="button" className="btn btn-glass btn-sm" onClick={() => go({ page: "atlas" })}>
-                  浏览词库 <ArrowRight size={14} />
-                </button>
-              </div>
+          <div className="journey-heading">
+            <p className="eyebrow eyebrow-light">{status}</p>
+            <button className="btn btn-glass btn-sm" onClick={() => show()}><SlidersHorizontal size={16} /> 调整今日计划</button>
+          </div>
+          <div className="journey-totals">
+            <div><h2>新词 <b>{plan.learned}</b>/{target.dailyNew}</h2>
+              <span>{!plan.newOn ? target.dailyNew ? "已暂停" : "目标为零" : plan.newRange.loading ? "等待词族" : `可学 ${plan.fresh.length}`}
+                {plan.newShort > 0 && ` · 缺 ${plan.newShort}`}</span>
+              {newScope && <span>{newScope}</span>}
             </div>
-          )}
-          <details className="journey-filters">
-            <summary>
-              <SlidersHorizontal size={15} /> 学习范围设置
-              <small>{settings.studyPos?.length ? `词性 ${settings.studyPos.length} 项` : "全部词性"} · {settings.studyFamilies?.length ? `词族 ${settings.studyFamilies.length} 个` : "全部词族"}</small>
-            </summary>
-            <div className="study-pos-row">
-              <span id="study-pos-label">按词性学习：</span>
-              <div className="study-pos-options" role="group" aria-labelledby="study-pos-label">
-                <button className={!settings.studyPos?.length ? "is-on" : ""} aria-pressed={!settings.studyPos?.length} onClick={() => store.settings({ studyPos: null })}>全部</button>
-                {POS_OPTIONS.map(([key, label]) => {
-                  const selected = settings.studyPos?.includes(key) ?? false;
-                  return <button key={key} className={selected ? "is-on" : ""} aria-pressed={selected} onClick={() => {
-                    const next = selected ? settings.studyPos!.filter((p) => p !== key) : [...(settings.studyPos ?? []), key];
-                    store.settings({ studyPos: next.length && next.length < POS_OPTIONS.length ? next : null });
-                  }}>{label}</button>;
-                })}
-              </div>
-              <small>{active ? "下次旅程生效，当前旅程继续原来的词" : "可多选 · 新词和复习包含任一所选词性"}</small>
+            <div><h2>复习 <b>{plan.reviewed}</b>/{target.dailyReviewCap ?? "不限"}</h2>
+              <span>{!plan.reviewOn ? target.dailyReviewCap === 0 ? "目标为零" : "已暂停" : plan.reviewRange.loading ? "等待词族" : `范围内剩余 ${plan.due.length}`}
+                {plan.reviewShort > 0 && ` · 缺 ${plan.reviewShort}`}</span>
+              {reviewScope && <span>{reviewScope}</span>}
             </div>
-            <div className="study-family-row"><span>按词族学习：</span><Suspense fallback={null}><LazyFamilyPicker study value={settings.studyFamilies} onChange={(ids, scope) => store.settings({ studyFamilies: ids.length ? ids : null, ...(scope && scope !== "study" ? { studyDecks: scope === "all" ? null : [scope] } : {}) })} /></Suspense></div>
-          </details>
+          </div>
+          {(active || (!plan.blocked && total > 0)) && <p className="journey-lede">
+            {active && <>{carry ? "往日" : ""}{selected ? "自选旅程" : active.source ? "学习旅程" : "旧版旅程"} · 还剩 {active.steps.length - active.index} 步</>}
+            {!plan.blocked && total > 0 && <>{active && " · "}{active && !selected && !carry ? "" : "今日计划剩余"}约 {plan.minutes} 分钟</>}
+          </p>}
+          {(plan.blocked || plan.reviewRange.loading) && family === "error" && <button className="btn btn-glass btn-sm" onClick={requestFamilies}>重试加载词族</button>}
+          {(plan.newRange.invalid || plan.invalidTopic || plan.reviewRange.invalid) &&
+            <p className="journey-lede">{[(plan.newRange.invalid || plan.invalidTopic) && "新词", plan.reviewRange.invalid && "复习"].filter(Boolean).join("、")}范围有失效项，请重新选择。</p>}
+          {!!(plan.overflowDue || plan.otherDue) && <p className="journey-lede">范围内另有 {plan.overflowDue} 个到期待排 · 范围外 {plan.otherDue} 个到期</p>}
           {teaser.length > 0 && (
             <div className="teaser" aria-label="今天将遇见的新词">
               {teaser.map((w, i) => (
@@ -368,47 +338,26 @@ export function Today() {
             </div>
           )}
           <div className="journey-actions">
-            {active || total > 0 ? (
-              <button className="btn btn-primary btn-xl" onClick={() => start()}>
-                {active ? "继续旅程" : "开始今天的旅程"} <ArrowRight size={20} />
-              </button>
-            ) : (
-              <button className="btn btn-primary btn-xl" onClick={() => start({ extra: 5 })}>
-                再认识 5 个新词 <Sparkles size={18} />
-              </button>
-            )}
-            {!active && plan.due.length > 0 && plan.fresh.length > 0 && (
-              <button className="btn btn-glass" onClick={() => start({ reviewOnly: true })}>
-                只复习
-              </button>
-            )}
-            {!active && (
-              <form
-                className="journey-more"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (moreN > 0) start({ extra: moreN });
-                }}
-              >
-                <label>
-                  今天{(today?.n ?? 0) > 0 ? "再" : ""}学
-                  <input type="text" inputMode="numeric" pattern="[0-9]*" value={more} placeholder={String(settings.dailyNew)} onChange={(e) => setMore(e.target.value.replace(/\D/g, "").slice(0, 4))} aria-label="今天要学的新词数" />
-                  个新词
-                </label>
-                <button className="btn btn-glass" disabled={moreN === 0}>
-                  就学这么多
-                </button>
-                {moreN >= 50 && <small>约 {Math.round(moreN * 0.9)} 分钟；可以中途停下，进度会保存。</small>}
-              </form>
-            )}
-            {!active && total === 0 && (
-              <button className="btn btn-glass" onClick={() => go({ page: "practice" })}>
-                <Keyboard size={18} /> 打字练习
-              </button>
-            )}
+            {canStart && <button className="btn btn-primary btn-xl" onClick={start}>
+              {active ? "继续旅程" : "开始今天的旅程"} <ArrowRight size={20} />
+            </button>}
+            {!active && !!plan.again.length && <button className="btn btn-glass" onClick={practiceAgain}>再练今日已做的 {plan.again.length} 个到期词</button>}
+            {!active && !total && <button className="btn btn-glass" onClick={() => go({ page: "practice" })}>
+              <Keyboard size={18} /> 打字练习
+            </button>}
+            {!active && plan.learned < MAX_DAILY_NEW && <form className="journey-more" noValidate onSubmit={e => {
+              e.preventDefault();
+              if (moreN) extra(moreN);
+            }}>
+              <label>今天追加<input type="text" inputMode="numeric" value={more} onChange={e => setMore(e.target.value)}
+                placeholder="5" aria-label="今天要学的新词数" />个新词</label>
+              <button className="btn btn-glass" disabled={!moreN}>预览总量{moreN ? " " + (plan.learned + moreN) : ""}</button>
+              {more && !moreN && <small role="alert">请输入 1–{MAX_DAILY_NEW - plan.learned} 的整数</small>}
+            </form>}
           </div>
         </div>
       </section>
+      {editor}
 
       {!icebreakerDismissed && learned < 5 && !(progress.examLog?.length) && (
         <section className="panel today-icebreaker" aria-label={beginnerIce ? "3 分钟快速上手" : "3 分钟快速体验 DELF B2"}>
@@ -435,10 +384,10 @@ export function Today() {
           <div className="today-icebreaker-steps">
             {beginnerIce ? (
               <>
-                <button type="button" className="icebreaker-step" onClick={() => start({ extra: 5 })}>
+                <button type="button" className="icebreaker-step" onClick={() => extra(5)}>
                   <span className="chip">第 1 步 · 1 分钟</span>
                   <b>完成第一组核心词卡</b>
-                  <small>看图、听音、认义，点亮最常用的 5 个词</small>
+                  <small>预览今天再学 5 个新词的安排</small>
                 </button>
                 <button type="button" className="icebreaker-step" onClick={() => go({ page: "conj" })}>
                   <span className="chip">第 2 步 · 1 分钟</span>
@@ -453,10 +402,10 @@ export function Today() {
               </>
             ) : (
               <>
-                <button type="button" className="icebreaker-step" onClick={() => start({ extra: 5 })}>
+                <button type="button" className="icebreaker-step" onClick={() => extra(5)}>
                   <span className="chip">第 1 步 · 1 分钟</span>
                   <b>5 词快速热身</b>
-                  <small>按 FSRS 记忆卡点亮前 5 颗核心词汇</small>
+                  <small>预览今天再学 5 个新词的安排</small>
                 </button>
                 <button type="button" className="icebreaker-step" onClick={() => go({ page: "read" })}>
                   <span className="chip">第 2 步 · 1 分钟</span>
@@ -494,18 +443,12 @@ export function Today() {
                 <div className="prep-task-body">
                   <div className="prep-task-top">
                     <b>词汇记忆</b>
-                    <span className="prep-task-time">约 {plan.minutes} 分钟</span>
+                    {!!total && !plan.blocked && <span className="prep-task-time">约 {plan.minutes} 分钟</span>}
                   </div>
-                  <small className="muted">
-                    {dailyStatus.vocab.done
-                      ? dailyStatus.vocab.detail
-                      : total > 0
-                        ? `复习 ${plan.due.length} · 新词 ${plan.fresh.length}，先温故再知新`
-                        : "今天的词卡都完成了，可以再认识几个新词"}
-                  </small>
+                  <small className="muted">{detail}</small>
                 </div>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => (active || total > 0 ? start() : start({ extra: 5 }))}>
-                  {active ? "继续" : total > 0 ? "去背词" : "再学 5 个"} <ArrowRight size={14} />
+                <button type="button" className="btn btn-ghost btn-sm" onClick={start}>
+                  {active ? "继续" : canStart ? "去背词" : "调整计划"} <ArrowRight size={14} />
                 </button>
               </li>
               <li className={`prep-task is-grammar${dailyStatus.grammar.done ? " is-done" : ""}`}>
@@ -609,12 +552,9 @@ export function Today() {
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    store.settings({ dailyNew: prep.suggestedDailyNew });
-                    toast(`已将每日新词调为 ${prep.suggestedDailyNew} 个（背词控制在 ${prep.vocabCapPct}% 以内）`, "ok");
-                  }}
+                  onClick={() => show({ dailyNew: prep.suggestedDailyNew })}
                 >
-                  调为每日 {prep.suggestedDailyNew} 新词
+                  预览今日新词总量 {prep.suggestedDailyNew}
                 </button>
               </div>
             )}
@@ -635,12 +575,11 @@ export function Today() {
                         </span>
                       </div>
                       <small className="muted">
-                        {st?.done ? `${st.detail} · ` : ""}
-                        {t.reason}
+                        {t.kind === "vocab" ? detail : (st?.done ? `${st.detail} · ` : "") + t.reason}
                       </small>
                     </div>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => launchPrepTask(t.kind)}>
-                      {st?.done ? "再练一次" : t.cta} <ArrowRight size={14} />
+                      {t.kind === "vocab" ? active ? "继续旅程学习" : canStart ? "去背词" : "调整计划" : st?.done ? "再练一次" : t.cta} <ArrowRight size={14} />
                     </button>
                   </li>
                 );
@@ -657,9 +596,9 @@ export function Today() {
               </span>
             </div>
             <div className="streak-body">
-              <Ring value={goal ? doneToday / goal : 0} size={112} stroke={8} tone="terra">
-                <b>{doneToday}</b>
-                <small>今日答题</small>
+              <Ring value={goal && scheduled && !plan.blocked ? Math.min(1, completed / goal) : 0} size={112} stroke={8} tone="terra">
+                <b>{completed}</b>
+                <small>{stopped ? "已暂停" : !scheduled ? "未安排" : achieved ? "已达标" : gap ? "候选不足" : "已做词数"}</small>
               </Ring>
               <ol className="week">
                 {week.map((d) => (
@@ -720,7 +659,7 @@ export function Today() {
           <div>
             <p className="eyebrow">漫游 · 书影音馆 · Flânerie</p>
             <p>
-              {total > 0 || active
+              {!achieved
                 ? "脑子转不动了？去翻两页法语故事或看支短片，不计分、不催复习 →"
                 : `${examMode ? "今日备考收工" : "今日学习收工"} · 去漫游馆听场雨声读篇睡前法语 →`}
             </p>
@@ -787,9 +726,10 @@ export function Today() {
               onCancel={() => setPlaceOpen(false)}
               onApply={(res) => {
                 store.progress((p) => ({ ...p, placement: res }));
-                store.settings({ startLevel: res.level });
+                void saveDefaults({ startLevel: res.level }).then(saved => {
+                  if (saved) toast(`已定级为 ${atlas.cefr[res.level] ?? "B1"}，已更新每日新词起点`, "ok");
+                });
                 setPlaceOpen(false);
-                toast(`已定级为 ${atlas.cefr[res.level] ?? "B1"}，备考任务已更新`, "ok");
               }}
             />
           </Suspense>
@@ -920,7 +860,7 @@ function LevelPath() {
                   {l.seen}
                   <small>/{l.total}</small>
                 </span>
-                {i === start && <span className="station-flag">起点</span>}
+                {i === start && <span className="station-flag">每日起点</span>}
               </button>
             </li>
           );
@@ -953,55 +893,13 @@ function Topics() {
               <img src={`${BRAND}/topic-${TOPIC_ART[key] ?? key}.webp`} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
               <span>
                 <b>{name}</b>
-                <small>{focus === key ? "正在学 · " : ""}{counts[i]} 个词</small>
+                <small>{focus === key ? "每日新词 · " : ""}{counts[i]} 个词</small>
               </span>
             </button>
           </li>
         ))}
       </ul>
     </section>
-  );
-}
-
-/** Shows the chosen topic (按主题学) with a way back to the whole learning path. */
-function FocusNote() {
-  const atlas = useAtlas();
-  const focus = useStore((s) => s.settings.focusTopic);
-  const name = focus ? atlas.topics.find((t) => t[0] === focus)?.[1] : null;
-  if (!name) return null;
-  return (
-    <p className="focus-note">
-      新词主题：<b>{name}</b>
-      <button className="link" onClick={() => store.settings({ focusTopic: null })}>
-        改回按学习路线
-      </button>
-    </p>
-  );
-}
-
-/** 学习范围: which decks today's words come from, and due words waiting in the other decks. */
-function RangeNote({ otherDue }: { otherDue: number }) {
-  const rangeSlice = useStoreShallow((s) => ({
-    decks: s.progress.decks,
-    coreMigrated: s.progress.coreMigrated,
-  }));
-  const studyDecks = useStore((s) => s.settings.studyDecks);
-  const range = studyRange(rangeSlice, { studyDecks });
-  const names = [...(range.core ? [CORE_NAME] : []), ...range.decks.map((d) => d.name)];
-
-  return (
-    <p className="focus-note range-note">
-      学习范围：<b>{range.all ? "全部卡组" : names.slice(0, 3).join("、") + (names.length > 3 ? ` 等 ${names.length} 个` : "")}</b>
-      {otherDue > 0 && <span className="range-other">当前范围外还有 {otherDue} 个到期</span>}
-      <button className="link" onClick={() => go({ page: "decks" })}>
-        {range.all ? "管理卡组" : "修改"}
-      </button>
-      {!range.all && (
-        <button className="link" onClick={() => store.settings({ studyDecks: null })}>
-          全部
-        </button>
-      )}
-    </p>
   );
 }
 

@@ -526,11 +526,11 @@
         "x": [
           [
             "pas toujours",
-            "pas toujours = 不总是，说的是频率，不是「还没有」"
+            "pas toujours 意为「并非一向如此」，说的是频率，与前文 Il est dix heures 及后文 mais il le finira avant midi 的单次未完成语境不符"
           ],
           [
             "plus",
-            "ne … plus = 不再，暗示以前发过，和「中午前会弄完」矛盾"
+            "ne … plus 意为「不再」，暗示此前做过，与后文 mais il le finira avant midi 矛盾"
           ]
         ],
         "y": "还没做、但预计会做 → pas encore",
@@ -1066,18 +1066,18 @@
         "x": [
           [
             "millions habitants",
-            "million 是名词，后面接名词要加 de"
+            "La ville compte deux ___ 中 million 是名词，直接接名词 habitants 须加 de / d'"
           ],
           [
             "million d'habitants",
-            "两百万：million 是名词，复数要加 s"
+            "前面是数词 deux（≥ 2），名词 million 须加复数 s → millions d'habitants"
           ],
           [
             "millions des habitants",
-            "泛指数量，de 后面不加定冠词"
+            "La ville compte deux ___ 表示泛指居民总数，million 后用 de / d' 接无冠词名词，不加定冠词 les 缩合成 des"
           ]
         ],
-        "y": "million 是名词：加 s + de + 名词",
+        "y": "million 是名词：≥ 2 加 s，直连名词加 de / d'",
         "g": "r0"
       },
       {
@@ -1086,11 +1086,11 @@
         "x": [
           [
             "deuxième",
-            "日期只有一号用序数词，其余用基数词"
+            "具体日期 le ___ mai 仅每月 1 号用序数词 premier，2–31 号用基数词 → le deux mai"
           ],
           [
             "second",
-            "日期只有一号用序数词 premier"
+            "具体日期 le ___ mai 仅每月 1 号用序数词 premier，2–31 号用基数词 → le deux mai"
           ]
         ],
         "y": "2–31 号用基数词 → le deux mai",
@@ -1102,14 +1102,14 @@
         "x": [
           [
             "demi",
-            "heure 是阴性，放在名词后的 demi 要配成阴性 demie（midi 是阳性才写 demi）"
+            "trois heures et ___ 中 heure 是阴性名词，放在名词后的 demi 须配成阴性 demie（区别于前文阳性 midi et demi）"
           ],
           [
             "demies",
-            "demi 放在名词后只配阴阳，不加 s"
+            "trois heures et ___ 中后置 demi 只配合阴阳性，不加复数 s"
           ]
         ],
-        "y": "trois heures（阴性）et demie；对比 midi（阳性）et demi",
+        "y": "trois heures（阴性）et demie，不加 s；对比前文阳性 midi et demi",
         "g": "r3"
       }
     ]

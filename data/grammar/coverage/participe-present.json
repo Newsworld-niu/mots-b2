@@ -659,7 +659,14 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvoir 等动词否定式省 pas 的书面语体", "status": "unchecked" }
       ],
-      "from": ["O-03"]
+      "from": ["O-03"],
+      "cross": {
+        "topic": "literary-ne-without-pas",
+        "owner": { "point": "negation-nuances", "rule": "nn-ne-alone" },
+        "peers": [
+          { "point": "participe-present", "rule": "ppres-neg-pronouns" }
+        ]
+      }
     },
     {
       "id": "ppres-oral-rewrite-pref",

@@ -316,3 +316,155 @@ test("shownNow: a copy of an atlas card kept while it loads again is read with t
   assert.deepEqual(shownNow(focused, now()).senses.map((s) => [s.pos, s.zh, s.en]), [["n.m.", "场所", "place"]]);
   resetProgress();
 });
+
+test("daily queue stays empty after deletion of the sole selected deck", () => {
+  const p = due(emptyProgress("t"), ["chat"]);
+  const session = buildSession(atlas, p, { ...settings, studyDecks: ["d-gone1"] });
+  assert.deepEqual(session.steps, []);
+});
+
+test("independent scopes choose the corresponding deck sense for each class and never fill a shortfall across sides", () => {
+  const p = due(emptyProgress("t"), ["pain", "chat"]);
+  p.decks = [
+    deck("d-test1", ["avocat", "chat", "pain"], { sense: { avocat: 1 } }),
+    deck("d-test2", ["pain", "avocat"], { sense: { pain: 2 } }),
+  ];
+  const defaults = sanitizeSettings({ dailyNew: 2, dailyReviewCap: 3, studyDecks: ["d-test1"], reviewScope: { studyDecks: ["d-test2"] } });
+  const session = buildSession(atlas, p, defaults);
+  assert.deepEqual(session.newIds, ["avocat"]);
+  assert.deepEqual(session.reviewIds, ["pain"]);
+  for (const step of session.steps) {
+    assert.ok("sense" in step);
+    assert.equal(step.sense, step.id === "pain" ? 2 : 1);
+  }
+  const plan = todayPlan(atlas, p, defaults);
+  assert.deepEqual([plan.newShort, plan.reviewShort, plan.otherDue], [1, 2, 1]);
+  const explicitAll = sanitizeSettings({ ...defaults, newScope: { studyDecks: null } });
+  assert.deepEqual(buildSession(atlas, p, explicitAll).newIds, ["avocat", "chien"]);
+  assert.deepEqual(buildSession(atlas, p, explicitAll).reviewIds, ["pain"]);
+});
+
+import { dropWordsFromSession } from "./custom-merge.ts";
+import { sessionStats } from "./session.ts";
+
+test("removing a word prunes tasks, choices and affected pairings but retains scored categories in the summary", () => {
+  const gone = (id: string) => id === "u-removed" || id === "u-unseen";
+  const session = dropWordsFromSession({
+    id: "s", started: 1, index: 1, graded: { "u-removed": 3 }, unknown: ["u-unseen"],
+    newIds: ["u-unseen", "u-removed"], reviewIds: ["chat"],
+    steps: [
+      { id: "u-removed", kind: "intro" },
+      { id: "chat", kind: "meaning", options: ["u-removed", "chat", "chien"] },
+      { id: "chat", kind: "pairing", ids: ["chat", "u-removed"], matched: ["chat"] },
+      { id: "u-unseen", kind: "intro" },
+    ],
+  }, gone);
+  assert.ok(session);
+  assert.deepEqual(sessionStats(session), { fresh: 1, reviewed: 0, total: 1, correct: 1, accuracy: 100 });
+  assert.equal(session.index, 0);
+  assert.deepEqual(session.unknown, []);
+  assert.deepEqual(session.steps, [{ id: "chat", kind: "meaning", options: ["chat", "chien"] }]);
+  assert.equal(dropWordsFromSession(session, gone), session);
+  assert.equal(dropWordsFromSession(session, id => id === "chat"), null);
+});
+
+import { dailyDefaults } from "./daily.ts";
+import { rearrange } from "./session.ts";
+
+test("a compatible retry follows the newly selected deck sense while original feedback keeps its meaning", () => {
+  const p = due(emptyProgress("t"), ["avocat", "pain"]);
+  p.decks = [
+    deck("d-left1", ["avocat", "pain"], { sense: { avocat: 1 } }),
+    deck("d-right", ["avocat", "pain"], { sense: { avocat: 2 } }),
+  ];
+  const today = dailyDefaults(settings);
+  today.dailyNew = 0;
+  today.reviewScope.studyDecks = ["d-right"];
+  const now = Date.now();
+  p.cards.avocat = review(p.cards.avocat, Rating.Again, now);
+  p.session = {
+    started: now, id: "review", source: "daily", newIds: [], reviewIds: ["avocat", "pain"], index: 0,
+    steps: [
+      { kind: "meaning", id: "avocat", sense: 1 },
+      { kind: "meaning", id: "pain" },
+      { kind: "cloze", id: "avocat", sense: 1, retry: true },
+    ],
+    graded: { avocat: 1 }, pending: { correct: false, value: "pain", grade: 1 },
+  };
+  const s = rearrange(atlas, p, settings, today).session!;
+  assert.deepEqual(s.steps[s.index], p.session.steps[0]);
+  assert.deepEqual(s.pending, p.session.pending);
+  const retry = s.steps.find(st => "retry" in st && st.retry);
+  assert.ok(retry && "sense" in retry);
+  assert.equal(retry.sense, 2);
+});
+
+test("deleting the only chosen deck and a scored custom card preserves facts and cannot silently open the core path", async () => {
+  const { store } = await import("./store.ts");
+  const { deleteCustomWord, deleteDeck } = await import("./decks.ts");
+  const { counts, wordDay } = await import("./daily.ts");
+  const chosen = "d-rare1";
+  const id = "u-test01";
+  const defaults = sanitizeSettings({ dailyNew: 3, dailyReviewCap: 2, studyDecks: [chosen], reviewScope: { studyDecks: [chosen] } });
+  const plan = dailyDefaults(defaults);
+  const now = Date.now();
+  const p = due(emptyProgress("t"), ["pain"]);
+  p.cards[id] = review(undefined, Rating.Good, now);
+  store.settings(defaults);
+  store.progress(() => ({
+    ...p, decks: [deck(chosen, [id, "chat", "pain"])], today: plan,
+    custom: { [id]: { w: "voyager", zh: "旅行", pos: "v.", created: now - 1 } },
+  }));
+  deleteCustomWord(id);
+  deleteDeck(chosen);
+  const current = store.get();
+  const restored = sanitizeProgress(JSON.parse(JSON.stringify(current.progress)), "t");
+  const restoredSettings = sanitizeSettings(JSON.parse(JSON.stringify(current.settings)));
+  assert.deepEqual(counts(wordDay(restored)), { learned: 1, reviewed: 0 });
+  assert.deepEqual(restored.today, plan);
+  for (const target of [restored.today!, dailyDefaults(restoredSettings)]) {
+    const result = todayPlan(atlas, restored, restoredSettings, target);
+    assert.equal(result.newRange.invalid, true);
+    assert.equal(result.reviewRange.invalid, true);
+    assert.deepEqual([result.newShort, result.reviewShort, result.otherDue], [2, 2, 1]);
+    assert.deepEqual(result.fresh, []);
+    assert.deepEqual(result.due, []);
+  }
+});
+
+test("removing daily membership prunes queued work on that side without changing scores or a legacy queue", async () => {
+  const { store } = await import("./store.ts");
+  const { deleteDeck, removeFromDeck } = await import("./decks.ts");
+  const { suspendLeech } = await import("./session.ts");
+  const first = "d-only1", second = "d-only2";
+  const p = due(emptyProgress("t"), ["pain", "lait"]);
+  p.decks = [deck(first, ["chat", "chien", "pain"]), deck(second, ["pain", "lait", "chat"])];
+  const defaults = sanitizeSettings({ dailyNew: 2, dailyReviewCap: 2, newScope: { studyDecks: [first] }, reviewScope: { studyDecks: [second] } });
+  const target = dailyDefaults(defaults);
+  const planned = rearrange(atlas, p, defaults, target);
+  const initial = planned.session!;
+  assert.deepEqual(initial.newIds, ["chat", "chien"]);
+  assert.equal(initial.reviewIds.length, 2);
+  store.progress(() => planned);
+  removeFromDeck(first, "chat");
+  const afterRemoval = store.get().progress.session!;
+  assert.deepEqual(afterRemoval.newIds, ["chien"]);
+  assert.deepEqual(afterRemoval.reviewIds, initial.reviewIds);
+  assert.equal(afterRemoval.steps.some(st => st.id === "chat"), false);
+  deleteDeck(first);
+  const remaining = store.get().progress.session!;
+  assert.deepEqual(remaining.newIds, []);
+  assert.deepEqual(remaining.steps.map(st => st.id), initial.reviewIds);
+  suspendLeech("lait");
+  assert.deepEqual(store.get().progress.session?.reviewIds, ["pain"]);
+  deleteDeck(second);
+  const empty = store.get().progress;
+  assert.equal(empty.session, null);
+  assert.deepEqual(empty.today, target);
+  assert.deepEqual(empty.cards, p.cards);
+  assert.deepEqual(empty.days, p.days);
+  const legacy = { ...initial, source: undefined };
+  store.progress(() => ({ ...p, session: legacy }));
+  deleteDeck(first);
+  assert.deepEqual(store.get().progress.session, legacy);
+});

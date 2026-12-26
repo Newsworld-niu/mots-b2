@@ -731,7 +731,10 @@
       "cross": {
         "topic": "duree-que-past-frame",
         "owner": { "point": "mise-en-relief", "rule": "mr-voila-duree" },
-        "peers": [{ "point": "pc-imparfait", "rule": "depuis-imparfait" }]
+        "peers": [
+          { "point": "pc-imparfait", "rule": "depuis-imparfait" },
+          { "point": "temps-expr", "rule": "te-depuis-imparfait" }
+        ]
       }
     },
     {
@@ -821,15 +824,44 @@
       "rule": "mr-cest-parce-que",
       "claim": "c'est pourquoi 引出结果时直接接主语和动词，后面不能加 que。",
       "cue": "直接接主语和动词，后面不加 que",
-      "examples": ["Le délai était trop court ; {k:c'est pourquoi} j'{v:ai refusé}."],
-      "wrong": ["C'est pourquoi que j'ai refusé."],
-      "drills": [{ "s": "Les tarifs ont doublé ; c'est pourquoi que nous avons changé de fournisseur." }],
-      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est pourquoi 后不加 que", "status": "unchecked" }],
-      "from": ["F-40"],
+      "examples": [
+        "Le délai était trop court ; {k:c'est pourquoi} j'{v:ai refusé}."
+      ],
+      "wrong": [
+        "C'est pourquoi que j'ai refusé."
+      ],
+      "drills": [
+        {
+          "s": "Les tarifs ont doublé ; c'est pourquoi que nous avons changé de fournisseur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "bescherelle",
+          "title": "La grammaire pour tous",
+          "topic": "c'est pourquoi 后不加 que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-40"
+      ],
       "cross": {
         "topic": "cest-pourquoi-connector",
-        "owner": { "point": "cause-consequence", "rule": "cc-conseq-basic" },
-        "peers": [{ "point": "mise-en-relief", "rule": "mr-cest-parce-que" }]
+        "owner": {
+          "point": "cause-consequence",
+          "rule": "cc-conseq-basic"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          },
+          {
+            "point": "mise-en-relief",
+            "rule": "mr-cest-parce-que"
+          }
+        ]
       }
     },
     {
@@ -987,7 +1019,14 @@
       "examples": ["{k:Il n'y a que} Marc {c:qui} {v:connaisse} ce code."],
       "drills": [{ "s": "Il n'y a que cette salle qui puisse accueillir deux cents personnes." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "限制聚焦句 il n'y a que … qui", "status": "unchecked" }],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "il-ny-a-que-qui-focus",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-other-focus" }
+        ]
+      }
     },
     {
       "id": "meme-seul",
@@ -999,7 +1038,14 @@
       "examples": ["La directrice {c:elle-même} {v:a accueilli} les invités."],
       "drills": [{ "s": "Le maire lui-même a remis les clés aux nouveaux habitants." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词 -même 与形容词 seul 的聚焦功能", "status": "unchecked" }],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "seul-focus-emphasis",
+        "owner": { "point": "restriction", "rule": "rest-subject-seul" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-other-focus" }
+        ]
+      }
     },
     {
       "id": "il-y-a-qui-presentative",

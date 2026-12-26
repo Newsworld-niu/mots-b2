@@ -871,7 +871,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "Les syndicats redoutent que la fusion des deux services ____ entraîne des suppressions de postes.",
     options: ["n'en", "ne pas", "n'", "pas"],
     answer: 2,
-    why: "redouter que（担心……会发生）后接虚拟式并加无否定含义的赘词 ne，元音前省音为 n'entraîne。",
+    why: "肯定主句 redouter que（担心……会发生）后接虚拟式，书面语常带无否定意义的赘词 ne（可选，省略同样正确），在元音开头的 entraîne 前省音为 n'。",
   },
   {
     id: "gs-73",
@@ -882,7 +882,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "Sans garanties écrites sur les salaires, les représentants du personnel ____ sauraient signer ce protocole.",
     options: ["n'en", "ne pas", "point", "ne"],
     answer: 3,
-    why: "条件式 saurait / sauraient 单用 ne（不加 pas）接不定式是典雅书面否定 ne sauraient signer（绝不能签署）。",
+    why: "正式书面语中条件式 ne saurait / ne sauraient 单用 ne（不加 pas）接不定式表示能力否定「无法 / 不能」（相当于 ne pourraient pas），而非「不知道」。",
   },
   {
     id: "gs-74",

@@ -1,0 +1,2307 @@
+{
+  "point": "connecteurs",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "先判逻辑关系再看后接句法成分"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "从属连词介词与句间副词的标点位"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "从句与名词短语跨类换句及缩合"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "parce que 回答 pourquoi 与强调句"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "car 不前置可放结果后或另起一句"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "puisque 引出对方已知前提原因"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "comme 表原因须置句首"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "étant donné que / vu que / du fait que"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "grâce à / à cause de / en raison de 色彩"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "faute de 接无冠词名词或不定式"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "原因名词短语与原因从句的接续界限"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "donc / alors / du coup / par conséquent"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "c'est pourquoi 后不加 que"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "si bien que 与 de sorte que + 直陈式"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "程度结果 si / tellement / tant … que"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "句首 aussi 与 ainsi 表结果的书面倒装"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "d'où 直接接名词短语引出结果"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "目的连接词常规同主语不定式与异主语虚拟"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "避险目的 de peur de 与 de peur que"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "让步从句选词与主讲归属指路"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "按语式区分 même si 与 bien que / quoique"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "按标点区分从属连词 alors que 与 pourtant"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "让步名词短语 malgré 与从句换句"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "议论文排序 Tout d'abord / Ensuite / Enfin"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "d'une part 双边呼应与 non seulement"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "同向累加 de plus / en outre 与 par ailleurs"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "顺带旁证 d'ailleurs 与另起维度 par ailleurs"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "重点特例 notamment 与通用举例 par exemple"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "句首 ainsi 加逗号作篇章举例"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "改述解释 Autrement dit 与 c'est-à-dire"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "正式总结 En conclusion 与口语 Bref 语体"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "enfin 与 finalement 收束列举与终局辨析"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "quant à 话题切换拼写与缩合"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "donc 句首与变位动词后自然位置"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "推理词 or 引入小前提推进三段论"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "or 与 mais / donc / ou 句法语义分工"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "en effet 证实解释前句方向一致"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "en fait / en réalité 纠正误解揭示实情"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "de fait 承接前文说明客观落实现象"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "避免 car / parce que 与 en effet 叠用冗余"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "逻辑连接词高频语法与接续典型错误"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "选词框架按后接成分机械排除误类"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "puisque 句首前提与同义原因连词开放接受"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "car 可另起一句解释前文并非禁用句首"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "à cause de 可中性仅明示评价时排 grâce à"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "faute de 后泛指名词省略冠词"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "de sorte que 接直陈表结果与虚拟表目的"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "très 不可与 que 搭配引出程度结果"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "d'où 后无变位动词区别于关系疑问副词"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "常规同主语无对比强调时目的改用不定式"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "句间转折副词同槽位互换与 en revanche 语体"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "donc 放句首与放动词后均合语法"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "or 独立拆规则并主讲三段论前提推进"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "ainsi 篇章举例义区别于结果倒装义"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "句首 aussi / ainsi 倒装与正序边界"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "en effet 与 en fait 须给双句以上语境"
+    },
+    {
+      "id": "A-16",
+      "by": "astra",
+      "text": "non seulement 置句首不省 non 且配 mais aussi"
+    },
+    {
+      "id": "A-17",
+      "by": "astra",
+      "text": "避免 puis ensuite 同义叠用冗余"
+    },
+    {
+      "id": "A-18",
+      "by": "astra",
+      "text": "c'est-à-dire 固定连字符拼写"
+    },
+    {
+      "id": "A-19",
+      "by": "astra",
+      "text": "正式书面用 par conséquent 替代口语 du coup"
+    },
+    {
+      "id": "A-20",
+      "by": "astra",
+      "text": "高阶让步句型按后接成分辨认归 detail"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "从属连词不能孤立置于分号和逗号之间"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "从句改名词短语同步核对 de + les 缩合"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "c'est parce que … que 不可换 c'est car"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "comme 兼表原因时间与比较三义辨别"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "si bien que 与目的连词 afin que 事实对照"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "non que + 虚拟式先否定次因再引真因"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "sous prétexte que 接从句与 de 接不定式"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "faute de + 复合不定式省音 faute d'"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "d'où + 名词短语在新闻总结中的高频用法"
+    },
+    {
+      "id": "O-10",
+      "by": "opus",
+      "text": "en raison de 客观正式中立评价用法"
+    },
+    {
+      "id": "O-11",
+      "by": "opus",
+      "text": "d'une part 固定配 d'autre part 勿混 côté"
+    },
+    {
+      "id": "O-12",
+      "by": "opus",
+      "text": "non seulement 配 mais … aussi 合并复句"
+    },
+    {
+      "id": "O-13",
+      "by": "opus",
+      "text": "notamment 紧置名词前不独立成句"
+    },
+    {
+      "id": "O-14",
+      "by": "opus",
+      "text": "d'ailleurs 顺带旁证语气贴近对话衔接"
+    },
+    {
+      "id": "O-15",
+      "by": "opus",
+      "text": "en fait 纠正预期与 en effet 佐证对比"
+    },
+    {
+      "id": "O-16",
+      "by": "opus",
+      "text": "de fait 承接前文实效区别于纠正义 en fait"
+    },
+    {
+      "id": "O-17",
+      "by": "opus",
+      "text": "au fait 切换话题「对了」勿混 en fait"
+    },
+    {
+      "id": "O-18",
+      "by": "opus",
+      "text": "finalement 经波折谈判后的最终结果"
+    },
+    {
+      "id": "O-19",
+      "by": "opus",
+      "text": "or 后分句加或不加逗号均成立"
+    },
+    {
+      "id": "O-20",
+      "by": "opus",
+      "text": "donc 用于疑问句与命令式加强情感语气"
+    },
+    {
+      "id": "O-21",
+      "by": "opus",
+      "text": "并列原因从句用 et que 代替重复连词"
+    },
+    {
+      "id": "O-22",
+      "by": "opus",
+      "text": "c'est pourquoi 与 c'est pour cela que 辨析"
+    }
+  ],
+  "items": [
+    {
+      "id": "conn-fw-three-classes",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-syntax-framework",
+      "claim": "选用连接词先判逻辑关系再看后接成分：从属连词接完整从句不孤立，介词接名词短语，句间副词连接独立分句。",
+      "cue": "先判断前后语义逻辑，再检查后面接的是",
+      "examples": [
+        "Le comité valide le budget ; pourtant, certains élus restent prudents.",
+        "Malgré la baisse des tarifs, la fréquentation stagne."
+      ],
+      "drills": [
+        {
+          "s": "Le comité a validé le budget ; pourtant, certains élus restent sceptiques."
+        },
+        {
+          "s": "Malgré la baisse des tarifs, la fréquentation stagne."
+        },
+        {
+          "s": "Le dossier est complet ; néanmoins, la commission souhaite entendre le porteur du projet."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Classification syntaxique des connecteurs",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Connecteurs logiques",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-01",
+        "A-01",
+        "F-02",
+        "O-01"
+      ]
+    },
+    {
+      "id": "conn-fw-cross-class-rewrite",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-syntax-framework",
+      "claim": "从句与名词短语跨类换句时须同步更换连词与介词，并核对冠词缩合（如 comme + 从句 ↔ en raison des + 名词）。",
+      "cue": "跨类换句（从句 ↔ 名词短语）时须同步替换",
+      "examples": [
+        "En raison des pluies abondantes, la route reste fermée."
+      ],
+      "drills": [
+        {
+          "s": "Comme les pluies ont été abondantes, la route est coupée."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Nominalisation des circonstancielles",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-03",
+        "O-02"
+      ]
+    },
+    {
+      "id": "conn-fw-err-conj-noun",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-syntax-framework",
+      "claim": "不可把从属连词（如 alors que）直接放在名词短语前替代介词（如 malgré）。",
+      "cue": "名词短语无变位动词，须改用介词 malgré",
+      "examples": [
+        "Malgré la baisse des tarifs, la fréquentation stagne."
+      ],
+      "wrong": [
+        "Alors que son manque de temps, elle reste calme."
+      ],
+      "drills": [
+        {
+          "s": "Alors que son manque d'expérience, elle dirige l'équipe avec assurance."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Alors que et malgré",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-02",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-cause-parce-que-focus",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-cause-clause",
+      "claim": "parce que 交代新原因并直接回答 pourquoi，且可进入强调框架 c'est parce que … que（car / comme 不可替代）。",
+      "cue": "直接回答 pourquoi，并可进入强调框架",
+      "examples": [
+        "C'est parce que la demande monte que l'atelier recrute."
+      ],
+      "drills": [
+        {
+          "s": "— Pourquoi la mairie a-t-elle fermé la piscine municipale ? — Parce que le système de chauffage est en panne."
+        },
+        {
+          "s": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région."
+        },
+        {
+          "s": "Le projet est retardé parce que le financement soit encore insuffisant."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Parce que et c'est parce que",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Subordonnées de cause",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-04",
+        "O-03"
+      ]
+    },
+    {
+      "id": "conn-cause-car-comme-puisque",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "conn-cause-clause",
+      "claim": "car 置于结果后或另起一句解释上文（不引导前置原因从句）；comme 表原因须置句首（兼有时间、比较义）；puisque、étant donné que、vu que 引出已知或正式前提。",
+      "cue": "不引导前置原因从句也不单独回答 pourquoi",
+      "examples": [
+        "Le comité rejette l'offre. Car le budget est encore flou.",
+        "Puisque vous connaissez le dossier, parlez. / Vu que le temps est court, on abrège.",
+        "Comme il pleut, on reste ici. / Parce que la route est coupée, nous faisons un détour. / Comme j'entrais, il est parti. / Il agit comme son père.",
+        "Étant donné que deux pièces sont absentes, l'examen attendra."
+      ],
+      "drills": [
+        {
+          "s": "Je ne sors pas ce soir, car je dois me lever tôt demain."
+        },
+        {
+          "s": "Puisque vous connaissez déjà le règlement, il est inutile de le relire."
+        },
+        {
+          "s": "Comme il n'y avait plus de train, nous avons pris un taxi."
+        },
+        {
+          "s": "Le vol a été dérouté vers Lyon, comme la piste de Genève était fermée."
+        },
+        {
+          "s": "C'est parce que la demande a doublé que cet atelier recrute trois techniciens, comme les autres usines de la région."
+        },
+        {
+          "s": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire."
+        },
+        {
+          "s": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document."
+        },
+        {
+          "s": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Car, comme, parce que et puisque",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Conjonctions causales",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05",
+        "A-03",
+        "F-06",
+        "A-02",
+        "F-07",
+        "O-04",
+        "F-08"
+      ]
+    },
+    {
+      "id": "conn-cause-non-que-pretexte-et-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-cause-clause",
+      "claim": "non que + 虚拟式先否次因再引真因；sous prétexte que + 直陈式表存疑借口（同主语用 de + 不定式）；并列原因从句用 et que 代替重复连词。",
+      "cue": "先否定一个原因再引出真因用 non que",
+      "examples": [
+        "Elle refuse ce poste, non qu'il soit mal payé, mais pour la distance.",
+        "Il annule la séance sous prétexte qu'un papier fait défaut. / Il part sous prétexte d'aller voir un client.",
+        "Comme le train tarde et que la batterie faiblit, il écrit vite."
+      ],
+      "drills": [
+        {
+          "s": "Elle refuse ce poste, non qu'il soit mal payé, mais parce qu'il exige trop de déplacements. Car ses deux enfants commencent tout juste l'école primaire."
+        },
+        {
+          "s": "Comme nous entrions dans la salle, il est parti sous prétexte d'aller voir un client, puis il a annulé la réunion sous prétexte qu'il manquait un document."
+        },
+        {
+          "s": "Vu que le train avait du retard et que le téléphone n'avait plus de batterie, il n'a pas pu prévenir."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Non que + subjonctif ; sous prétexte que ; que remplaçant une conjonction",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-06",
+        "O-07",
+        "O-21"
+      ]
+    },
+    {
+      "id": "conn-cause-err-car-front",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-cause-clause",
+      "claim": "car 不能引导前置的原因从句（不能写成 *Car A, B），前置原因可改用 comme / parce que / puisque / étant donné que。",
+      "cue": "car 不引导前置原因从句",
+      "examples": [
+        "Comme il pleut, on reste ici. / Parce que la route est coupée, nous faisons un détour. / Comme j'entrais, il est parti. / Il agit comme son père.",
+        "Puisque vous connaissez le dossier, parlez. / Vu que le temps est court, on abrège.",
+        "Étant donné que deux pièces sont absentes, l'examen attendra."
+      ],
+      "wrong": [
+        "Car le train était en retard, j'ai manqué la réunion."
+      ],
+      "drills": [
+        {
+          "s": "Car la neige bloquait les routes, les écoles du département sont restées fermées."
+        },
+        {
+          "s": "Car il était malade, il n'est pas venu."
+        },
+        {
+          "s": "Comme le nombre de candidats a doublé cette année, le jury prolonge les entretiens."
+        },
+        {
+          "s": "Puisque vous connaissez déjà le règlement, il est inutile de le relire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Emploi de car",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-05",
+        "A-03",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-cause-noun-polarity",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-cause-noun",
+      "claim": "原因后接名词短语按评价选用 grâce à（明确有利）、à cause de（不利或中性）、en raison de（客观中性正式，同类 du fait de 见讲义与例句），不与从属连词混接。",
+      "cue": "grâce à 用于带来明确有利成果的原因",
+      "examples": [
+        "Grâce à votre soutien, ce projet voit le jour.",
+        "Le vol est annulé à cause de la tempête.",
+        "La circulation s'arrête en raison de travaux. / Le vol est retardé du fait du brouillard."
+      ],
+      "drills": [
+        {
+          "s": "Grâce à ton aide, j'ai réussi mon examen."
+        },
+        {
+          "s": "Le match a été annulé à cause de la pluie."
+        },
+        {
+          "s": "La circulation sur le boulevard est interrompue en raison de travaux sur la chaussée."
+        },
+        {
+          "s": "La réunion a été reportée parce qu'il y avait une panne d'électricité."
+        },
+        {
+          "s": "Le vol a été annulé à cause de la tempête."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "À cause de, grâce à et en raison de",
+          "status": "unchecked"
+        },
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Grâce à / à cause de",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09",
+        "A-04",
+        "O-10",
+        "F-11"
+      ],
+      "cross": {
+        "topic": "cause-prep-noun",
+        "owner": {
+          "point": "cause-consequence",
+          "rule": "cc-cause-prep"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-cause-noun"
+          },
+          {
+            "point": "nominalisation",
+            "rule": "nom-negation-connectors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-cause-faute-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-cause-noun",
+      "claim": "faute de 表「因缺少……」，接泛指名词常不加冠词（名词有限定时可带限定词），同主语也可直接接不定式或复合不定式（元音前省音 faute d'）。",
+      "cue": "接泛指名词常不加冠词，名词有限定时可带限定词",
+      "examples": [
+        "Le festival reste suspendu faute de financements suffisants.",
+        "Il abandonne la course faute d'avoir préparé l'épreuve tôt.",
+        "Les négociations échouent faute d'un accord entre les États membres."
+      ],
+      "drills": [
+        {
+          "s": "Le projet a été suspendu faute de financements ; il a ensuite été abandonné faute d'avoir obtenu l'accord du conseil."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Faute de + nom sans déterminant",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-10",
+        "A-05",
+        "O-08"
+      ]
+    },
+    {
+      "id": "conn-cause-err-grace-bad",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-cause-noun",
+      "claim": "不可把表有利归因的 grâce à 用于明显不利结果的非反讽句中（如 *Grâce à la tempête, les vols ont été annulés）。",
+      "cue": "grâce à 用于有利结果的原因",
+      "examples": [
+        "Le vol est annulé à cause de la tempête."
+      ],
+      "wrong": [
+        "Grâce à la tempête, les vols ont été annulés."
+      ],
+      "drills": [
+        {
+          "s": "Des milliers de voyageurs sont restés bloqués en gare grâce à la panne de signalisation de ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Grâce à",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-09",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-conseq-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "conn-consequence",
+      "claim": "donc 通用，alors / du coup 偏口语，正式报告与议论文推荐用 par conséquent 等正式连接词替代口语 du coup（同组 en conséquence / de ce fait 见讲义与例句）。",
+      "cue": "正式报告与议论文推荐用 par conséquent",
+      "examples": [
+        "Il pleut, donc on reste. / Il ferme tôt, alors viens vite ! / Il neige, du coup je prends le bus.",
+        "Le train tarde ; par conséquent, je manque le vol. / En conséquence, la séance est reportée. / De ce fait, les délais s'allongent."
+      ],
+      "drills": [
+        {
+          "s": "Il pleuvait très fort, donc nous sommes restés à la maison."
+        },
+        {
+          "s": "Les magasins ferment dans dix minutes, alors dépêche-toi !"
+        },
+        {
+          "s": "Dans un rapport officiel, pour introduire une conséquence de façon soutenue, on écrit : « La nappe phréatique baisse ; par conséquent, les prélèvements sont limités. »"
+        },
+        {
+          "s": "Le budget a été voté tardivement. Par conséquent, le chantier commencera en octobre."
+        },
+        {
+          "s": "Les ressources en eau diminuent chaque été ; par conséquent, la préfecture restreint l'arrosage des jardins."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Du coup et par conséquent",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-12",
+        "A-19"
+      ],
+      "cross": {
+        "topic": "formal-connector-register",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-register-upgrade"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-conseq-cest-pourquoi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-consequence",
+      "claim": "c'est pourquoi 引出结果时直接接主语和动词、后面不加 que，区别于带 que 的 c'est pour cela que。",
+      "cue": "c'est pourquoi 后面不加 que",
+      "examples": [
+        "Le dossier manquait ; c'est pourquoi on attend. / Il gèle : c'est pour cela qu'on reste."
+      ],
+      "drills": [
+        {
+          "s": "Elle a raté son train, c'est pourquoi elle est arrivée en retard à la réunion."
+        },
+        {
+          "s": "Le dossier était incomplet ; c'est pourquoi la préfecture a demandé de nouvelles pièces."
+        },
+        {
+          "s": "Le magasin était fermé ; c'est pourquoi nous sommes rentrés."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "C'est pourquoi sans que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-13",
+        "O-22"
+      ],
+      "cross": {
+        "topic": "cest-pourquoi-connector",
+        "owner": {
+          "point": "cause-consequence",
+          "rule": "cc-conseq-basic"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          },
+          {
+            "point": "mise-en-relief",
+            "rule": "mr-cest-parce-que"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-conseq-clause-mood",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-consequence",
+      "claim": "si bien que 与表既成结果的 de sorte que 后接直陈式，区别于表目的接虚拟式的 de sorte que。",
+      "cue": "引导结果从句用 si bien que、de sorte que + 直陈式",
+      "examples": [
+        "La rivière a débordé, si bien que la route est fermée. / La rivière a débordé, d'où la fermeture de la route.",
+        "Le chantier tarde, de sorte que la ligne est fermée. / Parle fort de sorte que chacun t'entende."
+      ],
+      "drills": [
+        {
+          "s": "Les travaux ont duré trois semaines, si bien que la route n'a rouvert que lundi dernier ; la mairie a toutefois ouvert une déviation de sorte que les habitants puissent circuler."
+        },
+        {
+          "s": "Le chantier a pris deux mois de retard, de sorte que la ligne est encore fermée en ce moment."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Si bien que et de sorte que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-14",
+        "A-06",
+        "O-05"
+      ]
+    },
+    {
+      "id": "conn-conseq-degree-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-consequence",
+      "claim": "程度结果从句修饰形容词或副词用 si / tellement / à tel point / à ce point … que，动词用 tellement / tant … que，名词用 tant de … que，不能误写 *très … que。",
+      "cue": "不用 très … que",
+      "examples": [
+        "L'article est si clair que chacun le comprend. / Elle parle tellement vite que je ne la suis plus. / Il est à tel point ému qu'il ne peut plus parler. / Le mur est à ce point fissuré que la maison est inhabitable.",
+        "Il neige tellement que le col est fermé. / Il a tant plu que la rue est inondée. / Il y a tant de bruit qu'on ne s'entend plus."
+      ],
+      "wrong": [
+        "L'exposition est très populaire qu'il faut réserver tôt."
+      ],
+      "drills": [
+        {
+          "s": "L'exposition est très populaire qu'il faut réserver ses billets deux semaines à l'avance."
+        },
+        {
+          "s": "La procédure est si complexe que de nombreux candidats abandonnent en cours de route."
+        },
+        {
+          "s": "L'appartement était si bruyant que les locataires ont décidé de déménager."
+        },
+        {
+          "s": "Il pleuvait tellement que nous sommes restés à la maison."
+        },
+        {
+          "s": "Il a tant plu cette nuit que les routes sont inondées ; il y a tant de brouillard que les vols sont retardés."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Si … que, tellement … que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15",
+        "A-07",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-conseq-aussi-inv",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-consequence",
+      "claim": "正式书面中分句句首表「因此」的 aussi 常触发主谓倒装，后不加 que。",
+      "cue": "置于分句句首表「因此」的 aussi、ainsi 常触发主谓倒装",
+      "examples": [
+        "Les dossiers abondent ; aussi avons-nous ouvert une session. / Les délais pressent ; ainsi faut-il décider vite."
+      ],
+      "drills": [
+        {
+          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Inversion après aussi de conséquence",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-16",
+        "A-14"
+      ],
+      "cross": {
+        "topic": "aussi-therefore",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-aussi-therefore"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-front-inversion"
+          },
+          {
+            "point": "cause-consequence",
+            "rule": "cc-dou-aussi-inv"
+          },
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-conseq-ainsi-inv",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "conn-consequence",
+      "claim": "正式书面中句首表结果推导的 ainsi 可触发主谓倒装（也可用普通语序加逗号），读到能认。",
+      "cue": "aussi、ainsi 常触发主谓倒装",
+      "examples": [
+        "Les dossiers abondent ; aussi avons-nous ouvert une session. / Les délais pressent ; ainsi faut-il décider vite."
+      ],
+      "drills": [
+        {
+          "s": "Les candidatures ont dépassé nos prévisions ; aussi avons-nous ouvert une seconde session. Les dossiers affluent encore ; ainsi faut-il prévoir un jury supplémentaire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Inversion facultative après ainsi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-16",
+        "A-14"
+      ],
+      "cross": {
+        "topic": "ainsi-fronted-inversion",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-optional-inv-adverbs"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-sense-shifts"
+          },
+          {
+            "point": "connecteurs",
+            "rule": "conn-consequence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-conseq-dou-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-consequence",
+      "claim": "d'où 直接接名词短语（不带动词）引出结果（「由此导致」），区别于关系或疑问副词 d'où。",
+      "cue": "直接接名词短语表「由此导致」",
+      "examples": [
+        "La rivière a débordé, si bien que la route est fermée. / La rivière a débordé, d'où la fermeture de la route."
+      ],
+      "drills": [
+        {
+          "s": "Le pont a été endommagé par la crue, d'où la fermeture immédiate de la route."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "D'où introduisant une conséquence",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-17",
+        "A-08",
+        "O-09"
+      ]
+    },
+    {
+      "id": "conn-but-same-diff-subj",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-but-subject",
+      "claim": "常规同主语、无对比强调时目的用 pour / afin de + 不定式（不重复 pour que 从句）；异主语用 pour que / afin que + 虚拟式。",
+      "cue": "常规同主语、无对比强调时用 pour",
+      "examples": [
+        "Je travaille pour réussir ce concours.",
+        "Je vous explique la règle afin que chacun la comprenne."
+      ],
+      "wrong": [
+        "Je fais des économies pour que je puisse voyager."
+      ],
+      "drills": [
+        {
+          "s": "Nous avons réduit nos dépenses d'énergie pour que nous fassions des économies."
+        },
+        {
+          "s": "La municipalité a aménagé des pistes cyclables afin que les élèves puissent se rendre au collège en sécurité."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Finales : infinitif vs subjonctif",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Pour que et pour",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-18",
+        "A-09",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-but-de-peur",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-but-subject",
+      "claim": "避险目的同主语用 de peur de + 不定式，异主语用 de peur que + (ne) + 虚拟式。",
+      "cue": "避险用 de peur de",
+      "examples": [
+        "Il prend des notes de peur d'oublier un détail.",
+        "Elle ferme les dossiers de peur qu'un visiteur ne les voie.",
+        "Elle vérifie ses clés de crainte d'être bloquée. / Il baisse la voix de crainte qu'on ne l'entende."
+      ],
+      "drills": [
+        {
+          "s": "Elle vérifie deux fois son passeport de peur d'oublier un document, puis elle range les dossiers sous clé de peur qu'un visiteur ne les voie."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "De peur de et de peur que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "conn-concess-clause-mood",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-concess-clause",
+      "claim": "按从句语式选让步连词：虚拟式从句选 bien que / quoique，直陈式让步选 même si，直陈式对比选 alors que / tandis que。",
+      "cue": "从句用虚拟式且表让步选 bien que",
+      "examples": [
+        "Bien qu'il soit riche, il mène une vie sobre.",
+        "Même si elle connaît ce quartier, elle consulte le plan.",
+        "Quoique ce plan soit ambitieux, il reste réaliste."
+      ],
+      "drills": [
+        {
+          "s": "Bien qu'il pleuve, ils sortent se promener."
+        },
+        {
+          "s": "Même si nous connaissons bien ce quartier, nous préférons consulter le plan avant de partir."
+        },
+        {
+          "s": "Ce musée est petit. Pourtant, il attire des milliers de visiteurs."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Conjonctions concessives : choix du mode",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-20",
+        "F-21"
+      ],
+      "cross": {
+        "topic": "concession-clause-mood-syntax",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-bien-que-meme-si"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-clause"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-concess-alors-vs-pourtant",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "conn-concess-clause",
+      "claim": "从属连词 alors que 须紧接从句，不能孤立置于分号和逗号之间；两个独立分句之间转折须用句间副词 pourtant / cependant。",
+      "cue": "alors que 须紧接从句，不能孤立置于分号和逗号之间",
+      "examples": [
+        "Paul adore la mer, alors que sa sœur choisit la montagne."
+      ],
+      "drills": [
+        {
+          "s": "Les deux équipes disposent du même budget ; pourtant, leurs résultats diffèrent nettement."
+        },
+        {
+          "s": "Mon frère adore le sport, alors que moi, je préfère lire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Alors que vs pourtant",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "conn-concess-prep-choice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-concess-prep-adv",
+      "claim": "让步后接名词短语选 malgré（不加 de）或 en dépit de；从句与名词短语转换须同步替换词类。",
+      "cue": "让步后接名词短语选介词 malgré",
+      "examples": [
+        "Malgré le froid, il sort courir chaque matin.",
+        "En dépit des obstacles, l'association ouvre son accueil."
+      ],
+      "drills": [
+        {
+          "s": "Malgré la pluie, ils sont sortis se promener."
+        },
+        {
+          "s": "En dépit des obstacles administratifs, l'association a ouvert son centre d'accueil."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Malgré et en dépit de",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23"
+      ],
+      "cross": {
+        "topic": "concession-prep-and-adverbs",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-malgre-adverbs"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-concess-nominalisation-cross",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-concess-prep-adv",
+      "claim": "将 bien que 让步从句压缩为名词短语时，须改用介词 malgré（或 en dépit de）。",
+      "cue": "从句改名词短语换句细讲见",
+      "examples": [
+        "Malgré le froid, il sort courir chaque matin."
+      ],
+      "drills": [
+        {
+          "s": "Bien que le loyer soit élevé, nous gardons cet appartement."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Nominalisation avec malgré",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23"
+      ],
+      "cross": {
+        "topic": "concession-clause-to-prep",
+        "owner": {
+          "point": "nominalisation",
+          "rule": "nom-negation-connectors"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-concess-adv-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "conn-concess-prep-adv",
+      "claim": "独立分句之间用 pourtant / cependant / néanmoins / toutefois 表转折，正式书面对比推荐用 en revanche 替代口语 par contre。",
+      "cue": "正式书面对比推荐用 en revanche",
+      "examples": [
+        "Le budget baisse ; néanmoins, le festival maintient sa programmation.",
+        "Les ventes reculent en magasin ; en revanche, la boutique en ligne progresse."
+      ],
+      "drills": [
+        {
+          "s": "Il a beaucoup travaillé ; pourtant, il a échoué."
+        },
+        {
+          "s": "Les abonnements papier reculent ; en revanche, la version numérique progresse fortement."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "En revanche et par contre",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-10"
+      ],
+      "cross": {
+        "topic": "concession-register-en-revanche",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-register-contrast"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-concess-malgre-que-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "conn-concess-prep-adv",
+      "claim": "口语和部分作品中可见 malgré que + 虚拟式，书面保留固定表达 malgré qu'il en ait，读到能认；正式书面与考试接从句推荐改用 bien que。",
+      "cue": "口语和部分作品中可见 malgré que",
+      "examples": [
+        "Malgré qu'elle soit très occupée, elle répond toujours.",
+        "Il accepte cette décision, malgré qu'il en ait."
+      ],
+      "drills": [
+        {
+          "s": "Malgré qu'elle soit très expérimentée, elle prépare toujours chaque entretien avec soin."
+        },
+        {
+          "s": "Malgré qu'il pleuve, nous sortirons."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Malgré que",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "conn-concess-err-bien-que-noun",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-concess-prep-adv",
+      "claim": "不能把从属连词 bien que 直接接在名词短语前（*Bien que la fatigue），须改用介词 malgré。",
+      "cue": "名词短语无变位动词，须改用介词 malgré",
+      "examples": [
+        "Malgré le froid, il sort courir chaque matin."
+      ],
+      "wrong": [
+        "Bien que la fatigue, les étudiants ont réussi leurs examens."
+      ],
+      "drills": [
+        {
+          "s": "Bien que la fatigue accumulée pendant le trimestre, les étudiants ont réussi leurs partiels."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Bien que et malgré",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-23",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-donc-word-order",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "conn-donc-position",
+      "claim": "donc 置于句首与变位动词 / 助动词之后均合语法；书面语中置于变位动词或助动词后往往更自然流畅，推荐议论文优先采用。",
+      "cue": "把 donc 紧放在变位动词或助动词后面",
+      "examples": [
+        "Le dossier était incomplet ; nous avons donc demandé un délai.",
+        "Les preuves manquent : le tribunal rejette donc cette demande.",
+        "Les travaux sont terminés. Donc, la ligne reprend dès demain."
+      ],
+      "drills": [
+        {
+          "s": "Les preuves manquent : le tribunal rejette donc cette demande."
+        },
+        {
+          "s": "Le train avait une heure de retard ; nous avons donc prévenu l'hôtel."
+        },
+        {
+          "s": "Les travaux sont terminés. Donc, la ligne reprendra son service normal dès demain."
+        },
+        {
+          "s": "Les délais étaient serrés. Donc, nous avons renforcé l'équipe."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Place de donc",
+          "status": "unchecked"
+        },
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Position de donc",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-34",
+        "A-11"
+      ]
+    },
+    {
+      "id": "conn-donc-emphatic-rec",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "conn-donc-position",
+      "claim": "donc 用于疑问句或命令句后时脱离因果义，用来加强焦急、催问或邀请语气，读到能认。",
+      "cue": "用来加强焦急、惊讶、催促或邀请语气",
+      "examples": [
+        "Mais où es-tu donc passé depuis ce matin ?",
+        "Entre donc te réchauffer, il gèle dehors !"
+      ],
+      "drills": [
+        {
+          "s": "Mais où es-tu donc passé depuis ce matin ? On t'a cherché partout !"
+        },
+        {
+          "s": "Entre donc te réchauffer, il gèle dehors !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Donc particule d'insistance",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-20"
+      ]
+    },
+    {
+      "id": "conn-or-premise",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-or-reasoning",
+      "claim": "推理推进词 or 引入与大前提对照的关键新事实或小前提，推动论证走向结论（加或不加逗号均成立）。",
+      "cue": "用于在已知规则或大前提之后引入一个关键新事实",
+      "examples": [
+        "Tout contrat exige deux signatures. Or, ce papier n'en porte qu'une.",
+        "Le texte prévoit une hausse ; or, les chiffres montrent le contraire.",
+        "Le délai est de quinze jours. Or, cet achat date d'un mois ; le retour est donc refusé."
+      ],
+      "drills": [
+        {
+          "s": "Tout contrat doit être signé par les deux parties. Or, le document présenté ne porte qu'une seule signature."
+        },
+        {
+          "s": "Le règlement autorise un remboursement sous quinze jours. Or, vous avez acheté cet article il y a un mois ; nous ne pouvons donc pas le reprendre."
+        },
+        {
+          "s": "Le candidat affirme maîtriser cet outil ; or, il n'a pas su répondre à la première question technique."
+        },
+        {
+          "s": "Le devis devait rester fixe ; or le prix des matériaux a doublé entre-temps."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Conjonction or : articulation argumentative",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Or",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-35",
+        "A-12",
+        "O-19"
+      ],
+      "cross": {
+        "topic": "connector-or-reasoning",
+        "owner": {
+          "point": "connecteurs",
+          "rule": "conn-or-reasoning"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-il-nempeche-or"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conn-or-vs-ou-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-or-reasoning",
+      "claim": "须区分推进推理的 or、直接转折的 mais、引出结论的 donc 与表并列选择的 ou，不可将 or 与 ou 混用。",
+      "cue": "把推理推进词 or 误拼成表选择的 ou",
+      "examples": [
+        "Tout contrat exige deux signatures. Or, ce papier n'en porte qu'une.",
+        "Le délai est de quinze jours. Or, cet achat date d'un mois ; le retour est donc refusé.",
+        "Vous pouvez choisir le train ou l'avion pour aller à Marseille.",
+        "Le chantier n'est pas annulé, mais simplement reporté."
+      ],
+      "wrong": [
+        "L'accord promettait un envoi rapide ; ou, les colis arrivent tard."
+      ],
+      "drills": [
+        {
+          "s": "Le règlement autorise un remboursement sous quinze jours. Or, vous avez acheté cet article il y a un mois ; nous ne pouvons donc pas le reprendre."
+        },
+        {
+          "s": "Le chantier n'est pas annulé, mais simplement reporté à l'automne."
+        },
+        {
+          "s": "Vous pouvez choisir le train ou l'avion pour rejoindre Marseille."
+        },
+        {
+          "s": "Dans ce tournoi, on tire à pile or face pour désigner l'équipe qui commence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Or et ou",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-36",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-en-effet-confirm",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-en-effet-en-fait",
+      "claim": "en effet 用于证实并解释前句判断，前后方向一致；en fait 用来纠正前文误解或预期，前后常带反差。",
+      "cue": "en effet 用来证实并解释前句判断",
+      "examples": [
+        "La ligne est saturée : en effet, le trafic a doublé en dix ans.",
+        "On pensait l'accord signé ; en fait, les discussions se poursuivent."
+      ],
+      "drills": [
+        {
+          "s": "Cette bibliothèque est très fréquentée par les étudiants. En effet, les trois cents places sont occupées dès neuf heures du matin."
+        },
+        {
+          "s": "Les voisins croyaient que cette boutique avait fermé définitivement. En fait, elle a simplement déménagé dans la rue voisine."
+        },
+        {
+          "s": "Tout le monde pensait que le débat serait tendu. En fait, les échanges ont été remarquablement calmes et constructifs."
+        },
+        {
+          "s": "Le réseau ferré doit se moderniser : en effet, le nombre de passagers a crû de trente pour cent en cinq ans."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "En effet et en fait",
+          "status": "unchecked"
+        },
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "En effet / en fait",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-37",
+        "A-15",
+        "F-38",
+        "O-15"
+      ]
+    },
+    {
+      "id": "conn-de-fait-au-fait",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "conn-en-effet-en-fait",
+      "claim": "de fait 承接前文说明客观落实现象（「事实上、结果确实如此」）；au fait 表示「对了、顺便一提」用于切换话题。",
+      "cue": "de fait 表示「事实上、结果确实如此」",
+      "examples": [
+        "La loi autorise le télétravail. De fait, la moitié des équipes travaille chez soi.",
+        "Nous avons fini l'ordre du jour. Au fait, as-tu réservé la salle ?"
+      ],
+      "drills": [
+        {
+          "s": "La loi autorise le télétravail depuis deux ans. De fait, près de la moitié des salariés travaillent chez eux deux jours par semaine."
+        },
+        {
+          "s": "Nous avons bouclé l'ordre du jour pour lundi. Au fait, as-tu pensé à réserver le vidéoprojecteur ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "De fait, en fait et au fait",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-39",
+        "O-16",
+        "O-17"
+      ]
+    },
+    {
+      "id": "conn-en-effet-no-redundancy",
+      "kind": "blocker",
+      "strength": "preferred",
+      "rule": "conn-en-effet-en-fait",
+      "claim": "en effet 本身已具解释因果作用，推荐单独使用，避免与 car / parce que 叠用造成语义冗余。",
+      "cue": "推荐单独使用（避免写成 car … en effet",
+      "examples": [
+        "La séance reste ajournée : en effet, le quorum n'était pas atteint."
+      ],
+      "drills": [
+        {
+          "s": "La séance a été ajournée : en effet, le quorum n'était pas atteint."
+        },
+        {
+          "s": "Pour éviter une redondance dans un compte rendu, on préfère écrire : « Le projet est suspendu : en effet, les crédits manquent encore. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Pléonasme car … en effet",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "conn-en-effet-err-misuse",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-en-effet-en-fait",
+      "claim": "在纠正前句误解的反差语境中，不能误用表证实的 en effet，须改用 en fait / en réalité。",
+      "cue": "把 en effet 误当作「实际上」来纠正前文误解",
+      "examples": [
+        "On pensait l'accord signé ; en fait, les discussions se poursuivent.",
+        "Nous pensions qu'il vivait à Nantes ; en réalité, il habite à Bordeaux."
+      ],
+      "wrong": [
+        "Nous pensions qu'il vivait à Nantes ; en effet, il vit à Bordeaux."
+      ],
+      "drills": [
+        {
+          "s": "Les voisins croyaient que cette boutique avait fermé définitivement. En fait, elle a simplement déménagé dans la rue voisine."
+        },
+        {
+          "s": "Nous pensions qu'il habitait encore à Nantes. En réalité, il s'est installé à Bordeaux dès 2022."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Confusion en effet / en fait",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-38",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-disc-ordering-correlatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-discourse-markers",
+      "claim": "议论文排序用 Tout d'abord → Ensuite / Puis → Enfin，双边呼应用 d'une part … d'autre part，递进用 non seulement … mais … aussi。",
+      "cue": "开篇引入用 Tout d'abord",
+      "examples": [
+        "Tout d'abord, il convient d'examiner les causes de cette crise.",
+        "Ce plan a deux atouts : d'une part, il réduit les coûts ; d'autre part, il limite les déchets.",
+        "Non seulement ce programme forme les jeunes, mais il finance aussi leurs stages."
+      ],
+      "drills": [
+        {
+          "s": "Tout d'abord, il convient de rappeler le contexte historique de cette loi. Ensuite, nous en analyserons les effets."
+        },
+        {
+          "s": "La ville a évalué ce nouveau réseau de chauffage pendant un an. Ce dispositif présente deux atouts majeurs : d'une part, il réduit les coûts ; d'autre part, il diminue les émissions polluantes."
+        },
+        {
+          "s": "L'université renforce cette année son soutien aux jeunes doctorants. Non seulement ce programme forme les jeunes chercheurs, mais il finance aussi leurs séjours à l'étranger."
+        },
+        {
+          "s": "Le rapport distingue deux priorités : d'une part, la formation des équipes ; d'autre part, le renouvellement du matériel."
+        },
+        {
+          "s": "Cette réforme allège les démarches. Elle accélère aussi le traitement des dossiers."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "D'une part … d'autre part ; non seulement",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "Organisateurs textuels",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-24",
+        "F-25",
+        "A-16",
+        "O-11",
+        "O-12"
+      ]
+    },
+    {
+      "id": "conn-disc-enfin-finalement",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "conn-discourse-markers",
+      "claim": "列举末项常用 enfin，finalement 也能收束列举；enfin 可表期盼后的「终于」，finalement 还强调波折或改变原计划后的最终结果。",
+      "cue": "列举末项常用 enfin，finalement 也能收束列举",
+      "examples": [
+        "Après trois heures de débat, les élus ont finalement adopté le texte.",
+        "Ce plan a trois étapes : d'abord l'audit, puis la formation, enfin le bilan."
+      ],
+      "drills": [
+        {
+          "s": "Nous rêvions de nous installer à Marseille cet été. Faute de logement abordable, nous sommes finalement restés à Lille, à notre grand regret."
+        },
+        {
+          "s": "Ce rapport annuel s'organise en trois volets clairement distincts. Il présente premièrement le bilan financier, deuxièmement les risques opérationnels, et enfin les priorités pour l'an prochain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Enfin et finalement",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-32",
+        "O-18"
+      ]
+    },
+    {
+      "id": "conn-disc-err-puis-ensuite",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-discourse-markers",
+      "claim": "puis 与 ensuite 语义重复，不可叠写成 *puis ensuite，保留其一即可。",
+      "cue": "puis 与 ensuite 语义重复",
+      "examples": [
+        "Ce plan a trois étapes : d'abord l'audit, puis la formation, enfin le bilan.",
+        "Nous présenterons d'abord les chiffres clés, ensuite nous détaillerons les solutions."
+      ],
+      "wrong": [
+        "Nous lirons d'abord le rapport, puis ensuite nous voterons."
+      ],
+      "drills": [
+        {
+          "s": "Nous présenterons d'abord les chiffres clés de l'année écoulée. Ensuite, nous détaillerons les solutions proposées. Enfin, nous ouvrirons un temps d'échange avec la salle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Académie française — Dire, ne pas dire",
+          "topic": "Pléonasme puis ensuite",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-17",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-disc-add-nuances",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "conn-discourse-addition",
+      "claim": "同向累加论据用 de plus / en outre，另起独立维度用 par ailleurs，顺带补充旁证用 d'ailleurs。",
+      "cue": "在同一论证方向上累加新论据用 de plus",
+      "examples": [
+        "Le train de nuit pollue peu. En outre, il arrive en centre-ville dès le matin.",
+        "Cette réforme réduit les délais. De plus, elle simplifie les démarches en ligne.",
+        "Par ailleurs, l'étude examine la situation des communes rurales.",
+        "Je ne peux pas venir jeudi. D'ailleurs, je suis en mission à Lyon."
+      ],
+      "drills": [
+        {
+          "s": "Le train de nuit limite les émissions de carbone. En outre, il permet aux voyageurs d'arriver en centre-ville dès le matin."
+        },
+        {
+          "s": "Cette mesure diminue les coûts de transport. De plus, elle réduit les émissions locales."
+        },
+        {
+          "s": "L'étude souligne les progrès réalisés dans les grandes villes. Par ailleurs, elle examine la situation très différente des communes rurales."
+        },
+        {
+          "s": "Je ne pourrai pas venir à la réunion de jeudi. D'ailleurs, je serai en déplacement à Lyon toute la semaine."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "De plus, en outre, par ailleurs et d'ailleurs",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-26",
+        "F-27",
+        "O-14"
+      ]
+    },
+    {
+      "id": "conn-disc-examples-ainsi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-discourse-addition",
+      "claim": "notamment 紧置名词前点出重点特例，par exemple 通用灵活，句首加逗号的 ainsi 在篇章中常起举例示范作用。",
+      "cue": "notamment（「尤其是」）从集合中点出最有代表性的特例",
+      "examples": [
+        "Plusieurs pays, notamment la Suède, testent ce modèle.",
+        "De nombreuses villes encouragent le vélo : à Strasbourg, par exemple, le réseau s'étend.",
+        "Les habitudes changent vite. Ainsi, les livres audio attirent les jeunes actifs."
+      ],
+      "drills": [
+        {
+          "s": "La protection des côtes atlantiques mobilise aujourd'hui de nombreux acteurs locaux. Plusieurs régions européennes, notamment la Bretagne et la Galice, coopèrent sur ce projet maritime."
+        },
+        {
+          "s": "De nombreuses villes encouragent le vélo : à Strasbourg, par exemple, le réseau cyclable dépasse six cents kilomètres."
+        },
+        {
+          "s": "Les habitudes de lecture évoluent rapidement. Ainsi, les livres audio séduisent de plus en plus de jeunes actifs."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Notamment, par exemple et ainsi",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-28",
+        "O-13",
+        "F-29",
+        "A-13"
+      ]
+    },
+    {
+      "id": "conn-disc-reformulate",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "conn-discourse-reformulate",
+      "claim": "改述阐释用 Autrement dit、c'est-à-dire（带连字符）或 En d'autres termes。",
+      "cue": "用更直白的话重述或界定前文概念",
+      "examples": [
+        "Le contrat prévoit une révision annuelle. Autrement dit, le loyer suit l'indice officiel.",
+        "Cette aide vise les foyers modestes, c'est-à-dire sous le seuil fixé.",
+        "Les règles changent dès juin. En d'autres termes, chaque dossier devra être numérisé."
+      ],
+      "drills": [
+        {
+          "s": "Le contrat prévoit une clause de révision annuelle. Autrement dit, le loyer pourra être ajusté chaque année selon l'indice officiel."
+        },
+        {
+          "s": "La mesure concerne les ménages modestes, c'est-à-dire ceux dont le revenu reste inférieur au seuil fixé."
+        },
+        {
+          "s": "Le décret impose une mise aux normes avant septembre. En d'autres termes, les anciens appareils ne pourront plus être vendus après l'été."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Autrement dit et c'est-à-dire",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-30",
+        "A-18"
+      ]
+    },
+    {
+      "id": "conn-disc-quant-a-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "conn-discourse-reformulate",
+      "claim": "话题切换用 quant à（末尾为 t，与定冠词缩合为 quant au / quant aux），不可误拼成表时间的 quand。",
+      "cue": "切换或聚焦到某个新话题（「至于……」）用介词短语 quant à",
+      "examples": [
+        "Le rail progresse vite ; quant aux bus ruraux, ils attendent un budget."
+      ],
+      "wrong": [
+        "Quand au budget annuel, le conseil vote mardi."
+      ],
+      "drills": [
+        {
+          "s": "Les transports ferroviaires progressent vite depuis cinq ans. Quant aux lignes de bus rurales, elles attendent encore des financements."
+        },
+        {
+          "s": "Les autres membres ont déjà voté ; quand à moi, je préfère relire le rapport complet avant de décider."
+        },
+        {
+          "s": "Pour ce qui est du financement, le conseil votera en juin."
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Quant à et quand",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-33",
+        "F-41"
+      ]
+    },
+    {
+      "id": "conn-disc-conclusion-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "conn-discourse-reformulate",
+      "claim": "正式议论文与报告收束全文推荐用 En conclusion / En somme，Bref 偏简短口语收束。",
+      "cue": "正式议论文与报告推荐用 En conclusion",
+      "examples": [
+        "En conclusion, une réforme progressive semble préférable.",
+        "Pour conclure, ce dispositif répond aux enjeux. / En somme, le bilan reste positif.",
+        "Nous avons manqué le train et perdu nos bagages ; bref, la journée a été pénible."
+      ],
+      "drills": [
+        {
+          "s": "Dans la conclusion d'une dissertation universitaire, on préfère écrire : « Les analyses précédentes montrent l'ampleur des enjeux climatiques. En conclusion, une action coordonnée reste indispensable pour relever ce défi. »"
+        },
+        {
+          "s": "Dans la synthèse finale d'un rapport, on préfère écrire : « Les délais ont été respectés et les coûts sont restés maîtrisés. En somme, l'expérimentation a atteint ses principaux objectifs. »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique (BDL)",
+          "topic": "Connecteurs de conclusion",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "conn-concess-idioms-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "conn-concess-idioms",
+      "claim": "在正式议论文阅读中按后接成分辨认高阶让步句型：il n'en demeure / reste pas moins que 接直陈从句、avoir beau 接不定式、quel que soit 接名词、分写 quoi que 接虚拟从句，读到能认。",
+      "cue": "按后接成分快速辨认即可",
+      "examples": [
+        "Cette mesure a des limites ; il n'en demeure pas moins qu'elle fait progresser le droit.",
+        "La discussion était tendue ; il n'en reste pas moins que l'accord répond aux besoins.",
+        "Cette firme a beau lancer des offres, ses ventes stagnent.",
+        "Quelle que soit l'issue du vote, le dialogue continue.",
+        "Quoi qu'il dise, je ne changerai pas d'avis."
+      ],
+      "drills": [
+        {
+          "s": "Ce texte présente quelques imperfections ; il n'en demeure pas moins qu'il permet une avancée majeure."
+        },
+        {
+          "s": "La négociation a été difficile ; il n'en reste pas moins que l'accord répond aux demandes essentielles."
+        },
+        {
+          "s": "Cette entreprise a beau multiplier les campagnes publicitaires, ses ventes ne décollent pas."
+        },
+        {
+          "s": "Quelle que soit l'issue du vote, le dialogue social devra se poursuivre."
+        },
+        {
+          "s": "Quoi qu'il choisisse finalement, le conseil respectera la procédure prévue."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "Locutions concessives soutenues",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-20"
+      ],
+      "cross": {
+        "topic": "concession-advanced-idioms",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-il-nempeche-or"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-idioms"
+          }
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-CONN-01",
+      "topic": "连接词总览点与专项点（OC 及 9a）的职责边界",
+      "positions": {
+        "fable": "CONN 主讲按意义选词、分清后接从句/名词/不定式/独立句以及篇章组织功能，不替 9a 展开原因、结果、目的语义细讲。",
+        "astra": "原因、结果、目的三组新题合计控制在 ≤12 道，并在正文与待补 cross 里明示归属 9a。",
+        "opus": "支持先建 conn-syntax-framework 总框架规则，让步重复内容主讲交还 OC 并用准确点标题指路。"
+      },
+      "ruling": "确立 CONN 负责选词框架、句法接续与篇章功能，新设 conn-syntax-framework，原因/结果/目的新题控制在 12 道内并列待补 cross 归 9a。",
+      "reason": "避免与 9a 和 OC 重复主讲，同时补齐 B2 连接词最缺的句法总框架与篇章组织训练。",
+      "items": [
+        "conn-fw-three-classes",
+        "conn-cause-parce-que-focus",
+        "conn-concess-clause-mood"
+      ],
+      "candidates": [
+        "F-01",
+        "A-01",
+        "F-20"
+      ]
+    },
+    {
+      "id": "D-CONN-02",
+      "topic": "推理词 or 独立拆规则并归 CONN 主讲",
+      "positions": {
+        "fable": "原讲义把 or 简写为「然而」并放在 detail 规则 conn-donc-position，易与 mais / ou 混淆且默认练不到。",
+        "astra": "将 or 从 OC 与 conn-donc-position 拆出为 CONN 进阶规则 conn-or-reasoning，专讲三段论小前提推进与 mais / donc / ou 分工。",
+        "opus": "补充 or 置于分句开头后加或不加逗号均成立，且不把旧题 nvrqz7 从 OC 迁走。"
+      },
+      "ruling": "新建进阶规则 conn-or-reasoning 归 CONN 主讲，与 OC#oc-il-nempeche-or 双向互链。",
+      "reason": "纠正把 or 等同于「然而」的过度简化，并把高频 B2 论证词从 detail 提升到默认练习层。",
+      "items": [
+        "conn-or-premise",
+        "conn-or-vs-ou-err"
+      ],
+      "candidates": [
+        "F-35",
+        "F-36",
+        "A-12",
+        "O-19"
+      ]
+    },
+    {
+      "id": "D-CONN-03",
+      "topic": "car 位置、à cause de 色彩与同主语目的改错口径",
+      "positions": {
+        "fable": "car 不能引导前置原因从句，但可置于结果后或另起一句；à cause de 可表中性原因，仅明确评价语境才排除 grâce à。",
+        "astra": "保留常规同主语目的改错与 car 前置改错结论，解析限定为「常规同主语、无对比强调」和「不能引导前置原因从句」。",
+        "opus": "同步更新 mat-connecteurs 矩阵中 car 归类（并列连词）、malgré que 卡片与同主语目的卡片解释。"
+      },
+      "ruling": "按三方一致修订 CONN 讲义、旧题与 mat-connecteurs，同时替换 x1qgfr 与 ymg3c4 中具第二读法的干扰项。",
+      "reason": "消除绝对化禁令与第二读法漏洞，保持与已合并 subjonctif / subj-passe 批次的同主语口径一致。",
+      "items": [
+        "conn-cause-car-comme-puisque",
+        "conn-cause-noun-polarity",
+        "conn-but-same-diff-subj"
+      ],
+      "candidates": [
+        "F-05",
+        "A-03",
+        "F-09",
+        "A-04",
+        "F-18",
+        "A-09"
+      ]
+    },
+    {
+      "id": "D-CONN-04",
+      "topic": "malgré que 改错与选择题在 CONN 的统一口径",
+      "positions": {
+        "fable": "CONN 与 OC 保持完全一致口径：malgré que 归 recognize，口语与部分作品可见，正式书面推荐 bien que。",
+        "astra": "改错题 1y4yxvb、1n671wl 的 r 置空、改问口语成立并保持 detail 层；181bkpu 换掉 malgré que 干扰项。",
+        "opus": "同规则同类有错改错题加对称非泄底提示，确保不因提示格式暴露答案。"
+      },
+      "ruling": "采纳三方方案，1y4yxvb 与 1n671wl 置空 r 并保留 detail 层，181bkpu 改用 même si 干扰项。",
+      "reason": "保证两点口径 100% 一致，同时遵守 recognize 考点与既有 6 道 detail 题测试锁。",
+      "items": [
+        "conn-concess-malgre-que-rec"
+      ],
+      "candidates": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "D-CONN-05",
+      "topic": "零题规则拆分与层级升级（donc、or、en effet/en fait、篇章词）",
+      "positions": {
+        "fable": "拆分原 0 题的 conn-discourse-markers 为排序双边、补充举例、改述转话题总结三条进阶规则。",
+        "astra": "将原 detail 层的 conn-donc-position、conn-en-effet-en-fait 升至 advanced，确保默认练习能练到高频议论文考点。",
+        "opus": "conn-concess-idioms 仅作按接续辨认的 recognize 规则，保留在 detail 层并配 5 道辨认题。"
+      },
+      "ruling": "CONN 扩至 14 条规则（核心 5、进阶 8、细节 1），原 4 条零题规则各达 ≥5 题，篇章三组合计 23 道新题。",
+      "reason": "根治原 4 条零题规则与高频核心篇章词埋在 detail 层的缺口。",
+      "items": [
+        "conn-donc-word-order",
+        "conn-en-effet-confirm",
+        "conn-disc-ordering-correlatives",
+        "conn-disc-add-nuances",
+        "conn-disc-reformulate",
+        "conn-concess-idioms-rec"
+      ],
+      "candidates": [
+        "F-34",
+        "F-37",
+        "F-24",
+        "F-26",
+        "F-30",
+        "A-20"
+      ]
+    },
+    {
+      "id": "D-CONN-06",
+      "topic": "冻结命中分类清零与同槽位互换词守卫",
+      "positions": {
+        "fable": "冻结 78 条 CONN 命中含开放合法同义词与提示泄漏两类，应分辨考点后补独立样本或改写提示。",
+        "astra": "不得只删合法答案或冻结行；在 samples.json 为合法同义词与逗号/语序变体补外部权威来源正反例，在 choice-guards.json 封堵同槽位互换词互为错项。",
+        "opus": "同步核对 isexos 补收 Comme 及 bwwmns 去掉「两个词」矛盾提示，确保提示与接受集一致。"
+      },
+      "ruling": "逐题分类处理全部冻结命中：保留合法变体并补外部来源独立样本，改写矛盾与泄题提示，建立同槽位连接词守卫。",
+      "reason": "既不误杀合法法语答案，又防止机械无依据接受集与双解选择题复发。",
+      "items": [
+        "conn-cause-car-comme-puisque",
+        "conn-conseq-register",
+        "conn-concess-adv-register"
+      ],
+      "candidates": [
+        "A-02",
+        "A-10",
+        "A-19"
+      ]
+    }
+  ]
+}

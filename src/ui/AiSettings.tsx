@@ -457,7 +457,8 @@ export function AiSettings() {
         next.image = { provider: "openai", model: DEFAULT_IMAGE_MODELS.openai };
         if (!cleanBase) next.stt = { ...cur.stt, provider: "openai" };
       } else if (provider === "anthropic") {
-        next.vision = { provider: "anthropic", model: DEFAULT_MODELS.anthropic };
+        // the verified model: every Claude model offered reads pictures, and the default may be missing from this account
+        next.vision = { provider: "anthropic", model: chosenModel };
       } else if (provider === "gemini") {
         // 识图 too; pictures stay with the service already chosen for them
         next.vision = { provider: "gemini", model: chosenModel };

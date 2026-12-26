@@ -23,6 +23,7 @@ import {
   AI_SYNC_STORAGE_KEY,
   aiSyncAccountFingerprint,
   bindAiSyncAccount,
+  applyIncomingAiSync,
   buildAiSyncPayload,
   getAiSyncPrefs,
   mergeAiSyncPayloads,
@@ -1060,4 +1061,31 @@ test("unpair -> preset toggle before pairing a second account is honoured, and p
   const code2 = await registerWithInvite("inv_second_acct");
   assert.equal(getAiSyncPrefs().configPolicy, "disabled", "preset chosen while unpaired was NOT wiped by bindAiSyncAccount");
   assert.equal((await cloudPlain(code2)).ai?.enabled, false);
+});
+
+test("a retired Opus 5.5 read from this browser or from the cloud becomes 5.6 and is uploaded as 5.6", () => {
+  use(newDevice());
+  const stored = {
+    text: { provider: "openrouter", model: "anthropic/claude-opus-5.5:nitro" },
+    vision: { provider: "anthropic", model: "claude-opus-5-5" },
+    lastGoodModel: { openrouter: "anthropic/claude-opus-5.5:floor", anthropic: "claude-opus-5-5" },
+  };
+  const check = () => {
+    const c = getAiConfig();
+    assert.deepEqual(c.text, { provider: "openrouter", model: "anthropic/claude-opus-5.6:nitro" });
+    assert.deepEqual(c.vision, { provider: "anthropic", model: "claude-opus-5-6" });
+    assert.deepEqual(c.lastGoodModel, { openrouter: "anthropic/claude-opus-5.6:floor", anthropic: "claude-opus-5-6" });
+  };
+  localStorage.setItem("word-atlas:ai:v1", JSON.stringify(stored));
+  reloadAiConfig();
+  check();
+
+  localStorage.removeItem("word-atlas:ai:v1");
+  reloadAiConfig();
+  assert.equal(getAiConfig().text.provider, "deepseek");
+  // an archive uploaded by a device that still runs the previous version
+  applyIncomingAiSync(parseAiSyncPayload({ version: 1, enabled: true, includeKeys: false, policyRev: 0, configRev: 3, config: stored }), "fast-forward");
+  check();
+  assert.doesNotMatch(localStorage.getItem("word-atlas:ai:v1") ?? "", /opus-5[.-]5/);
+  assert.doesNotMatch(JSON.stringify(buildAiSyncPayload()), /opus-5[.-]5/);
 });

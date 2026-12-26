@@ -1464,7 +1464,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" }
       ],
-      "from": ["F-57"]
+      "from": ["F-57"],
+      "cross": {
+        "topic": "ordinal-vingt-cent-no-s",
+        "owner": { "point": "nombres-temps", "rule": "nt-num-as-ordinal-invar" },
+        "peers": [{ "point": "proportion", "rule": "prop-vingt-cent-s" }]
+      }
     },
     {
       "id": "prop-vingt-cent-1990-hyphens",

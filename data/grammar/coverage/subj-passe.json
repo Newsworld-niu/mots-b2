@@ -221,27 +221,85 @@
         "Je suis déçu {k:qu'}il {v:ait oublié} ce rendez-vous important."
       ],
       "drills": [
-        { "s": "Il est possible qu'elle ait oublié le rendez-vous." },
-        { "s": "Elle a peur que nous ayons manqué le dernier bus." },
-        { "s": "Je doute qu'il ait dit la vérité à la police." },
-        { "s": "L'accord a été signé sans que le service juridique ait vérifié les clauses." },
-        { "s": "Quoique le maire ait promis des travaux rapides au printemps dernier, la rue reste fermée." },
-        { "s": "Il est peu probable que le témoin a vu la plaque d'immatriculation dans le brouillard hier soir." },
-        { "s": "Le public est resté jusqu'au bout bien que la pièce ait duré plus de trois heures." },
-        { "s": "Même s'il a neigé toute la nuit, les trains circulent normalement." },
-        { "s": "Le fournisseur n'a pas respecté le délai." },
-        { "s": "Bien qu'elle soit partie tôt, elle a raté son train." },
-        { "s": "Je doute qu'ils aient compris la consigne." },
-        { "s": "Il est possible qu'elle ait oublié notre rendez-vous." },
-        { "s": "Il a oublié mon anniversaire. Ça me déçoit." },
-        { "s": "Il se peut que les voyageurs aient manqué leur correspondance hier soir à cause de la grève." },
-        { "s": "Je suis sûr que mon frère a déjà envoyé le colis hier matin." },
-        { "s": "Dans un examen écrit, après que les témoins ont signé le procès-verbal, la séance a été levée." }
+        {
+          "s": "Il est possible qu'elle ait oublié le rendez-vous."
+        },
+        {
+          "s": "Elle a peur que nous ayons manqué le dernier bus."
+        },
+        {
+          "s": "Je doute qu'il ait dit la vérité à la police."
+        },
+        {
+          "s": "L'accord a été signé sans que le service juridique ait vérifié les clauses."
+        },
+        {
+          "s": "Quoique le maire ait promis des travaux rapides au printemps dernier, la rue reste fermée."
+        },
+        {
+          "s": "Il est peu probable que le témoin a vu la plaque d'immatriculation dans le brouillard hier soir."
+        },
+        {
+          "s": "Le public est resté jusqu'au bout bien que la pièce ait duré plus de trois heures."
+        },
+        {
+          "s": "Même s'il a neigé toute la nuit, les trains circulent normalement."
+        },
+        {
+          "s": "Le fournisseur n'a pas respecté le délai."
+        },
+        {
+          "s": "Bien qu'elle soit partie tôt, elle a raté son train."
+        },
+        {
+          "s": "Je doute qu'ils aient compris la consigne."
+        },
+        {
+          "s": "Il est possible qu'elle ait oublié notre rendez-vous."
+        },
+        {
+          "s": "Il a oublié mon anniversaire. Ça me déçoit."
+        },
+        {
+          "s": "Il se peut que les voyageurs aient manqué leur correspondance hier soir à cause de la grève."
+        },
+        {
+          "s": "Je suis sûr que mon frère a déjà envoyé le colis hier matin."
+        },
+        {
+          "s": "Dans un examen écrit, après que les témoins ont signé le procès-verbal, la séance a été levée."
+        }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时的触发条件与直陈触发边界", "status": "unchecked" }
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "虚拟式过去时的触发条件与直陈触发边界",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-17", "F-18", "F-20", "F-21", "F-22", "F-24", "A-05"]
+      "from": [
+        "F-17",
+        "F-18",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-24",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "concessive-subjonctif-passe",
+        "owner": {
+          "point": "subj-passe",
+          "rule": "sp-triggers"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          }
+        ]
+      }
     },
     {
       "id": "sp-trig-neg-opinion-pref",
@@ -793,14 +851,49 @@
         "Je resterai ici {k:jusqu'à ce que} j'{v:aie terminé} toute la vérification."
       ],
       "drills": [
-        { "s": "Bien qu'il avoir déjà présenté ses excuses, il reste très inquiet pour la suite." },
-        { "s": "Quoiqu'elle ait déjà obtenu deux prix internationaux, elle continue de travailler avec la même modestie." },
-        { "s": "Je ne quitterai pas mon poste jusqu'à ce que j'aie vérifié chaque ligne de ce bilan." }
+        {
+          "s": "Bien qu'il avoir déjà présenté ses excuses, il reste très inquiet pour la suite."
+        },
+        {
+          "s": "Quoiqu'elle ait déjà obtenu deux prix internationaux, elle continue de travailler avec la même modestie."
+        },
+        {
+          "s": "Je ne quitterai pas mon poste jusqu'à ce que j'aie vérifié chaque ligne de ce bilan."
+        }
       ],
       "refs": [
-        { "source": "oqlf", "title": "Banque de dépannage linguistique : Bien que", "topic": "bien que 同主语仍保留从句", "status": "unchecked" }
+        {
+          "source": "oqlf",
+          "title": "Banque de dépannage linguistique : Bien que",
+          "topic": "bien que 同主语仍保留从句",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-49", "A-19"]
+      "from": [
+        "F-49",
+        "A-19"
+      ],
+      "cross": {
+        "topic": "bien-que-same-subject-no-inf",
+        "owner": {
+          "point": "subj-indicatif",
+          "rule": "mood-same-subject"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-bien-que-meme-si"
+          },
+          {
+            "point": "subj-passe",
+            "rule": "sp-same-subject-inf"
+          },
+          {
+            "point": "subjonctif",
+            "rule": "subj-same-subject"
+          }
+        ]
+      }
     },
     {
       "id": "sp-inf-negation-order-pref",

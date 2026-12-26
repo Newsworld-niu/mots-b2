@@ -1,0 +1,1181 @@
+{
+  "point": "temps-expr",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-T01", "by": "fable", "text": "depuis + 现在时，起点与时长" },
+    { "id": "F-T02", "by": "fable", "text": "depuis quand 与 depuis combien de temps" },
+    { "id": "F-T03", "by": "fable", "text": "动作完成且结果仍在的 depuis + PC" },
+    { "id": "F-T04", "by": "fable", "text": "从起点到现在的累计完成量与重复次数" },
+    { "id": "F-T05", "by": "fable", "text": "il y a 定位过去时间点与存在义区分" },
+    { "id": "F-T06", "by": "fable", "text": "dans 从说话此刻往后推" },
+    { "id": "F-T07", "by": "fable", "text": "pendant 有界时长与省略条件" },
+    { "id": "F-T08", "by": "fable", "text": "pour 预计时长、en avoir pour 与时间点" },
+    { "id": "F-T09", "by": "fable", "text": "en 完工耗时与 pendant / dans 辨析" },
+    { "id": "F-T10", "by": "fable", "text": "mettre / prendre / il faut 耗时与问法" },
+    { "id": "F-T11", "by": "fable", "text": "否定句 ne…pas + 复合过去时 + depuis" },
+    { "id": "F-T12", "by": "fable", "text": "否定句 ne…plus + 现在时 + depuis" },
+    { "id": "F-T13", "by": "fable", "text": "Ça fait / Il y a / Voilà…que 框架" },
+    { "id": "F-T14", "by": "fable", "text": "时长前置框架后接时态与语体区分" },
+    { "id": "F-T15", "by": "fable", "text": "depuis + 名词 vs depuis que + 从句" },
+    { "id": "F-T16", "by": "fable", "text": "参照点往后推 plus tard / après / au bout" },
+    { "id": "F-T17", "by": "fable", "text": "参照点往前推 plus tôt / avant / auparavant" },
+    { "id": "F-T18", "by": "fable", "text": "从今以后 désormais / dorénavant 与起算" },
+    { "id": "F-T19", "by": "fable", "text": "过去参照延续 depuis / ça faisait + IMP" },
+    { "id": "F-T20", "by": "fable", "text": "起点 à partir de / dès 与终点 jusqu'à" },
+    { "id": "F-T21", "by": "fable", "text": "完整起止区间 de…à / du…au / entre…et" },
+    { "id": "F-T22", "by": "fable", "text": "截止时限 d'ici / avant / sous / en moins de" },
+    { "id": "F-T23", "by": "fable", "text": "书面持续 durant（含后置）与 au cours de" },
+    { "id": "F-T24", "by": "fable", "text": "双向近时 tout à l'heure" },
+    { "id": "A-T01", "by": "astra", "text": "depuis + 现在时起点与时长核对" },
+    { "id": "A-T02", "by": "astra", "text": "depuis quand 与 combien de temps 分工" },
+    { "id": "A-T03", "by": "astra", "text": "depuis 单独作副词与书面 depuis lors" },
+    { "id": "A-T04", "by": "astra", "text": "完成动作结果持续用 depuis + PC（必考）" },
+    { "id": "A-T05", "by": "astra", "text": "depuis 累计完成量与重复次数配 PC" },
+    { "id": "A-T06", "by": "astra", "text": "否定 depuis 的 ne…pas 与 ne…plus 分工" },
+    { "id": "A-T07", "by": "astra", "text": "过去参照的未完成延续与愈过去否定" },
+    { "id": "A-T08", "by": "astra", "text": "depuis que 省音及从句时态搭配" },
+    { "id": "A-T09", "by": "astra", "text": "Depuis + 时长 + que 的合法语境" },
+    { "id": "A-T10", "by": "astra", "text": "时长前置各框架的语体与后接时态" },
+    { "id": "A-T11", "by": "astra", "text": "il y a 三义区分与带 que 结构" },
+    { "id": "A-T12", "by": "astra", "text": "dans 在转述叙事中的过去参照转移" },
+    { "id": "A-T13", "by": "astra", "text": "pendant 省略条件及动词后紧邻限制" },
+    { "id": "A-T14", "by": "astra", "text": "pour 预计时长、en avoir pour 与节点" },
+    { "id": "A-T15", "by": "astra", "text": "en 与 pendant 仅在有终点完工时对立" },
+    { "id": "A-T16", "by": "astra", "text": "mettre à / prendre / il faut pour 问法" },
+    { "id": "A-T17", "by": "astra", "text": "参照往后推 plus tard / après 与语序" },
+    { "id": "A-T18", "by": "astra", "text": "au bout de 与 d'ici / sous / en moins de" },
+    { "id": "A-T19", "by": "astra", "text": "参照往前推 plus tôt / avant / auparavant" },
+    { "id": "A-T20", "by": "astra", "text": "à partir de / dès / jusqu'à / jusqu'en" },
+    { "id": "A-T21", "by": "astra", "text": "de…à / du…au / entre…et 起止与区间" },
+    { "id": "A-T22", "by": "astra", "text": "书面 durant 后置与 au cours de" },
+    { "id": "A-T23", "by": "astra", "text": "désormais / dorénavant 语体差与将来起算" },
+    { "id": "A-T24", "by": "astra", "text": "时间表达里 an/année、jour/journée 分工" },
+    { "id": "O-T01", "by": "opus", "text": "单独副词 depuis 与书面 depuis lors" },
+    { "id": "O-T02", "by": "opus", "text": "口语约略估计 dans les + 时长" },
+    { "id": "O-T03", "by": "opus", "text": "jusqu'à 缩合与年份月份 jusqu'en" },
+    { "id": "O-T04", "by": "opus", "text": "pour + 具体时间点（定在某时交付）" },
+    { "id": "O-T05", "by": "opus", "text": "否定句 de + 时段（de la nuit 等）" },
+    { "id": "O-T06", "by": "opus", "text": "pendant 置于句首不宜省略" },
+    { "id": "O-T07", "by": "opus", "text": "sur + 时段表示分期或调研覆盖跨度" }
+  ],
+  "items": [
+    {
+      "id": "te-depuis-ongoing-present",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-present",
+      "claim": "depuis 接时长或起点表示从过去开始并延续至今的状态或动作，搭配现在时。",
+      "cue": "从过去开始、此刻仍在继续的状态或动作",
+      "examples": [
+        "J'{v:habite} dans ce quartier {p:depuis} 2019.",
+        "Nous {v:attendons} le bus {p:depuis} vingt minutes, et il n'est pas encore là."
+      ],
+      "drills": [
+        { "s": "J'apprends le français depuis deux ans déjà." },
+        { "s": "J'habite ici depuis 2019." },
+        { "s": "Nous attendons le bus devant la mairie depuis vingt minutes, et il n'est toujours pas là." },
+        { "s": "Nous connaissons cet architecte depuis quinze ans et nous travaillons encore régulièrement avec lui." },
+        { "s": "Lucie enseigne les mathématiques dans ce lycée depuis dix ans, et elle adore toujours son métier." },
+        { "s": "Nous habitons dans ce quartier depuis 2015." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis + présent de l'indicatif pour une action en cours", "status": "unchecked" }
+      ],
+      "from": ["F-T01", "A-T01"],
+      "cross": {
+        "topic": "depuis-present",
+        "owner": { "point": "temps-expr", "rule": "te-depuis-present" },
+        "peers": [{ "point": "present", "rule": "depuis" }]
+      }
+    },
+    {
+      "id": "te-depuis-ongoing-pc-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "te-depuis-present",
+      "claim": "动作仍在继续时不能按中文「了」或英语完成时将 depuis 配复合过去时（如 *J'ai appris le piano depuis cinq ans），须用现在时。",
+      "cue": "表示现在仍在继续学习的动作，法语用 depuis + 现在时",
+      "wrong": ["J'ai appris le piano depuis cinq ans."],
+      "examples": [
+        "J'{v:habite} dans ce quartier {p:depuis} 2019."
+      ],
+      "drills": [
+        { "s": "Mes parents ont vécu dans cette maison depuis 1998 et ils ne comptent pas déménager." },
+        { "s": "J'attends le bus il y a vingt minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "depuis 与进行中动作不用复合过去时", "status": "unchecked" }
+      ],
+      "from": ["F-T01", "A-T01"]
+    },
+    {
+      "id": "te-depuis-questions",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-present",
+      "claim": "提问持续动作的起点用 Depuis quand… ?，提问已持续的时长用 Depuis combien de temps… ?。",
+      "cue": "提问起点用 {p:Depuis} quand… ?，提问持续时长用",
+      "examples": [
+        "{p:Depuis} quand habites-tu à Lyon, et {p:depuis} combien de temps travailles-tu ici ?"
+      ],
+      "drills": [
+        { "s": "— Depuis quand habites-tu à Lyon ? — Depuis septembre 2021." },
+        { "s": "— Depuis combien de temps travailles-tu dans ce laboratoire ? — Depuis trois ans." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "Depuis quand 与 Depuis combien de temps 提问区分", "status": "unchecked" }
+      ],
+      "from": ["F-T02", "A-T02"]
+    },
+    {
+      "id": "te-depuis-completed-result-pc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-present",
+      "claim": "瞬间动作已经完成、但其结果状态至今仍在持续时（如 partir、déménager），肯定句中 depuis 可配复合过去时。",
+      "cue": "动作已完成但结果至今仍在",
+      "examples": [
+        "Le train {v:est parti} {p:depuis} dix minutes : le quai est vide."
+      ],
+      "drills": [
+        { "s": "Le train est parti depuis dix minutes : le quai est maintenant vide." },
+        { "s": "Ma sœur a déménagé à Bordeaux depuis trois mois et elle s'y plaît déjà beaucoup." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "depuis + passé composé marquant l'état résultant", "status": "unchecked" }
+      ],
+      "from": ["F-T03", "A-T04"]
+    },
+    {
+      "id": "te-depuis-cumulative-pc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-present",
+      "claim": "从某起点至今的累计完成量或重复次数（如 Depuis lundi, j'ai lu trois livres）中，depuis 搭配复合过去时。",
+      "cue": "从某起点到现在的累计完成量或重复次数",
+      "examples": [
+        "{p:Depuis} lundi, j'{v:ai lu} trois livres en entier et je {v:suis allé} deux fois à la piscine."
+      ],
+      "drills": [
+        { "s": "Depuis lundi matin, j'ai lu trois romans policiers en entier." },
+        { "s": "Depuis janvier, mon frère a appelé quatre fois ce service client sans obtenir de réponse." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis et bilan accompli au passé composé", "status": "unchecked" }
+      ],
+      "from": ["F-T04", "A-T05"]
+    },
+    {
+      "id": "te-ilya-time-ago",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-ilya-dans",
+      "claim": "il y a + 时长定位过去某时间点（多久以前），配过去时，区别于表存在的 il y a + 名词和带 que 的句首时长框架。",
+      "cue": "定位过去时间点并配过去时",
+      "examples": [
+        "Ils se sont mariés {k:il y a} dix ans.",
+        "Dans cette rue, {k:il y a} une boulangerie qui a ouvert {k:il y a} trois ans."
+      ],
+      "drills": [
+        { "s": "Ils se sont mariés il y a dix ans." },
+        { "s": "J'ai obtenu mon diplôme il y a deux ans." },
+        { "s": "Cette passerelle piétonne a été inaugurée il y a quatre mois." },
+        { "s": "Elle est partie au Canada il y a deux mois." },
+        { "s": "Dans ce quartier, il y a une librairie indépendante qui a ouvert ses portes il y a deux ans." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il y a + durée situé dans le passé", "status": "unchecked" }
+      ],
+      "from": ["F-T05", "A-T11"],
+      "cross": {
+        "topic": "il-y-a-time-ago",
+        "owner": { "point": "temps-expr", "rule": "te-ilya-dans" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-uses" },
+          { "point": "impersonnel", "rule": "imp-il-y-a-forms" }
+        ]
+      }
+    },
+    {
+      "id": "te-dans-from-now",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-ilya-dans",
+      "claim": "dans + 时长通常从说话此刻往后推，指向将来的时间点，配将来时或表即将发生的现在时。",
+      "cue": "通常从说话此刻往后推，指向将来的时间点",
+      "examples": [
+        "Le train part {p:dans} cinq minutes, et les résultats tomberont {p:dans} trois jours."
+      ],
+      "drills": [
+        { "s": "Le train part dans cinq minutes, dépêche-toi !" },
+        { "s": "Les résultats du concours seront affichés dans trois jours." },
+        { "s": "Mon cousin et sa femme se sont rencontrés dans cinq ans lors d'un festival de jazz." },
+        { "s": "Nous partons pour l'aéroport dans une demi-heure, vérifie bien ton passeport." },
+        { "s": "Dépêche-toi, le train part dans dix minutes !" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "dans + durée repéré par rapport au moment d'énonciation", "status": "unchecked" }
+      ],
+      "from": ["F-T06", "A-T12"]
+    },
+    {
+      "id": "te-dans-past-narrative-shift",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "te-ilya-dans",
+      "claim": "在间接转述或叙事视角转移语境里，dans + 时长偶可以过去叙事时刻为参照，读到能认。",
+      "cue": "在转述或叙事语境里，{p:dans} 偶见以过去叙事时刻作参照",
+      "examples": [
+        "Dans son carnet de 2019, il notait qu'il partirait {p:dans} deux mois."
+      ],
+      "drills": [
+        { "s": "Dans son journal intime de 2018, elle notait qu'elle soutiendrait sa thèse dans deux mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dans + durée en discours rapporté au passé", "status": "unchecked" }
+      ],
+      "from": ["A-T12"]
+    },
+    {
+      "id": "te-dans-les-approx",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-ilya-dans",
+      "claim": "口语常用 dans les + 时长表示约略估计（如 dans les deux heures），读到能认。",
+      "cue": "口语里还常用 {p:dans les} + 时长表示约略估计",
+      "examples": [
+        "Ce trajet devrait prendre {p:dans les} deux heures."
+      ],
+      "drills": [
+        { "s": "À l'oral, pour donner une estimation approximative : « Cette réparation devrait prendre dans les deux heures. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dans les + quantité ou durée approximative", "status": "unchecked" }
+      ],
+      "from": ["O-T02"]
+    },
+    {
+      "id": "te-pendant-bounded",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-pendant-duree",
+      "claim": "pendant + 时长说明动作实际持续的一段有界期间，不限时态。",
+      "cue": "说明动作实际持续的一段有起止边界的时间，不限时态",
+      "examples": [
+        "J'ai vécu à Lyon {p:pendant} cinq ans, et je resterai à Nantes {p:pendant} deux mois."
+      ],
+      "drills": [
+        { "s": "Hier, j'ai travaillé pendant huit heures sans pause." },
+        { "s": "J'ai fait mes études à Lyon pendant trois ans." },
+        { "s": "L'hiver dernier, il a neigé sans interruption pendant trois jours." },
+        { "s": "Pour trois heures d'affilée, l'orage s'est abattu sur toute la vallée." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pendant + durée bornée", "status": "unchecked" }
+      ],
+      "from": ["F-T07", "A-T13"],
+      "cross": {
+        "topic": "bounded-duration-pc",
+        "owner": { "point": "pc-imparfait", "rule": "bounded-duration" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-uses" },
+          { "point": "temps-expr", "rule": "te-pendant-duree" }
+        ]
+      }
+    },
+    {
+      "id": "te-pendant-optional-after-verb",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-pendant-duree",
+      "claim": "持续时长紧跟在动词后时，pendant 常可省略（如 J'ai dormi huit heures）。",
+      "cue": "当持续时长紧跟在动词后时，{p:pendant} 常可省略",
+      "examples": [
+        "Après cette randonnée, j'{v:ai dormi} huit heures d'affilée."
+      ],
+      "drills": [
+        { "s": "Dimanche dernier, nous avons marché quatre heures dans la forêt de Fontainebleau." },
+        { "s": "Après cette longue randonnée, j'ai dormi neuf heures d'affilée." },
+        { "s": "Avant de s'installer à Toulouse, Sofia a vécu trois ans au Portugal." },
+        { "s": "L'année dernière, nous sommes restés pendant deux semaines en Corse.", "answer": "L'année dernière, nous sommes restés deux semaines en Corse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "omission de pendant devant un complément de durée postverbal", "status": "unchecked" }
+      ],
+      "from": ["F-T07", "A-T13"]
+    },
+    {
+      "id": "te-pendant-fronted-keep",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "te-pendant-duree",
+      "claim": "时长置于句首、强调整段期间或避免歧义时，推荐保留 pendant，不宜省略。",
+      "cue": "置于句首、强调整段期间或避免歧义时，推荐保留",
+      "examples": [
+        "{p:Pendant} trois jours, le vent a soufflé sans relâche sur la côte."
+      ],
+      "drills": [
+        { "s": "Pendant trois jours, le vent a soufflé sans relâche sur toute la côte." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "maintien de pendant en tête de phrase", "status": "unchecked" }
+      ],
+      "from": ["A-T13", "O-T06"]
+    },
+    {
+      "id": "te-pendant-an-annee-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-pendant-duree",
+      "claim": "搭配时间名词时，纯计数多用阳性短形 an / jour，强调整段持续或带 toute la / 描述性形容词时多用阴性长形 année / journée（dernier / prochain 不固定绑定，书面偶见 tout le jour；主讲见 mots-confondus）。",
+      "cue": "纯计数多用阳性短形 an / jour",
+      "examples": [
+        "J'ai vécu à Lyon {p:pendant} cinq ans, et je resterai à Nantes {p:pendant} deux mois.",
+        "{p:Pendant} trois jours, le vent a soufflé sans relâche sur la côte.",
+        "Hier, il a plu {p:pendant} toute la {a:journée}.",
+        "Elle a préparé ce concours {p:pendant} toute l'{a:année}, après avoir révisé trois {a:jours} par semaine."
+      ],
+      "drills": [
+        { "s": "Ce chercheur a travaillé sur ces archives à Genève pendant deux ans et dix jours." },
+        { "s": "Hier, il a plu sans arrêt pendant toute la journée, alors nous sommes restés au chaud." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "an / année 与 jour / journée 搭配时长表达", "status": "unchecked" }
+      ],
+      "from": ["A-T24"],
+      "cross": {
+        "topic": "an-annee-duration",
+        "owner": { "point": "mots-confondus", "rule": "mc-an-jour-duree" },
+        "peers": [{ "point": "temps-expr", "rule": "te-pendant-duree" }]
+      }
+    },
+    {
+      "id": "te-pour-planned-duration",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-pour-prevu",
+      "claim": "pour + 时长表示计划或约定的预计停留、借用或租用时长，常配 partir、louer、prêter 等动词。",
+      "cue": "表示计划中或约定的预计停留、借用或租用时长",
+      "examples": [
+        "Nous partons en Italie {p:pour} deux semaines."
+      ],
+      "drills": [
+        { "s": "Nous partons en Italie pour deux semaines." },
+        { "s": "Je te prête ce dictionnaire pour deux semaines, tu me le rendras après l'examen." },
+        { "s": "Je pars à Rome pour une semaine." },
+        { "s": "L'agence nous loue cet appartement pour trois mois, du 1er juin au 31 août." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pour + durée prévue", "status": "unchecked" }
+      ],
+      "from": ["F-T08", "A-T14"]
+    },
+    {
+      "id": "te-en-avoir-pour",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-pour-prevu",
+      "claim": "固定短语 en avoir pour + 时长表示「预计要花多久」。",
+      "cue": "固定短语 {k:en avoir pour} + 时长表示「预计要花多久」",
+      "examples": [
+        "Je reviens tout de suite, j'en ai {p:pour} deux minutes."
+      ],
+      "drills": [
+        { "s": "Je reviens tout de suite, j'en ai pour deux minutes." },
+        { "s": "Ne t'inquiète pas, j'en ai pendant cinq minutes pour imprimer ce dossier." },
+        { "s": "Ce réglage me prendra dix minutes environ.", "answer": "J'en ai pour dix minutes environ." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "locution en avoir pour + durée", "status": "unchecked" }
+      ],
+      "from": ["F-T08", "A-T14"]
+    },
+    {
+      "id": "te-pour-time-point",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-pour-prevu",
+      "claim": "pour 也可直接接具体时间点（pour lundi、pour demain），表示定在某时交付或安排好。",
+      "cue": "还可直接接具体时间点（pour demain、pour lundi",
+      "examples": [
+        "Ce rapport est attendu {p:pour} lundi matin au plus tard.",
+        "J'ai réservé une table {p:pour} demain soir près de la fenêtre."
+      ],
+      "drills": [
+        { "s": "Le professeur demande ce devoir pour lundi matin au plus tard." },
+        { "s": "J'ai déjà réservé une table pour demain soir au restaurant du coin." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "pour + repère temporel fixé", "status": "unchecked" }
+      ],
+      "from": ["F-T08", "A-T14", "O-T04"]
+    },
+    {
+      "id": "te-en-accomplish-vs-pendant-dans",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-en-accomplish",
+      "claim": "en + 时长表示完成有终点任务的耗时，与强调过程的 pendant（仅在有终点且强调完工时对立）及指向将来的 dans 区分；提问用 En combien de temps… ?。",
+      "cue": "表示完成一件有明确终点的事情总共耗费的时间",
+      "examples": [
+        "Elle a couru le marathon {p:en} quatre heures. — {p:En} combien de temps as-tu fini ce roman ?",
+        "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure."
+      ],
+      "drills": [
+        { "s": "Elle a couru le marathon en quatre heures." },
+        { "s": "Cette traductrice expérimentée a traduit tout l'article en une matinée." },
+        { "s": "Après le concert, nous avons discuté sur la place pendant deux heures." },
+        { "s": "C'est un véritable record : le mécanicien a réparé le moteur en deux heures seulement." },
+        { "s": "Demain matin, l'équipe peindra tout le salon en trois heures grâce au pistolet à peinture." },
+        { "s": "Hier soir, le chef a préparé tout le dîner dans quarante minutes seulement." },
+        { "s": "— En combien de temps avez-vous repeint tout le salon ? — En une seule journée." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "opposition en / pendant / dans + durée", "status": "unchecked" }
+      ],
+      "from": ["F-T09", "A-T15", "F-T10", "A-T16"]
+    },
+    {
+      "id": "te-en-vs-dans-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "te-en-accomplish",
+      "claim": "受英语 in 影响把「多久后开始」误写成 en（如 *Le film commence en dix minutes）是错误的，将来时间点须用 dans。",
+      "cue": "「十分钟后开始」是将来的时间点，用 dans",
+      "wrong": ["Le film commence en dix minutes."],
+      "examples": [
+        "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure."
+      ],
+      "drills": [
+        { "s": "La conférence commence dans quinze minutes : rejoignons vite l'amphithéâtre." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "混淆 en 与 dans 的典型错误", "status": "unchecked" }
+      ],
+      "from": ["F-T09", "A-T15"]
+    },
+    {
+      "id": "te-duration-verbs-mettre-prendre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-en-accomplish",
+      "claim": "表达耗费时间常用三组动词句型：mettre + 时长 + à / pour + 不定式（教学更常教 à，pour 同样成立，人或事物均可作主语）、prendre + 时长（常以事物作主语，可带间宾）与 il faut + 时长 + pour + 不定式。",
+      "cue": "{v:mettre} + 时长 + {p:à} / {p:pour} + 不定式",
+      "examples": [
+        "Paul {v:met} vingt minutes {p:à} rejoindre la gare, et ce trajet {v:prend} dix minutes à vélo.",
+        "Ils ont mis deux bonnes heures {p:pour} tout ranger, et cette mise à jour {v:met} dix minutes {p:à} se terminer.",
+        "{k:Il faut} deux heures {p:pour} atteindre le sommet."
+      ],
+      "drills": [
+        { "s": "Chaque matin, Clara met trente minutes à rejoindre son bureau en métro." },
+        { "s": "Chaque matin, Clara met vingt minutes pour aller à la gare à pied." },
+        { "s": "Ce dossier complexe me prend deux heures chaque soir après le dîner." },
+        { "s": "Il faut deux heures pour monter jusqu'au sommet du massif." }
+      ],
+      "refs": [
+        { "source": "other", "title": "Trésor de la langue française informatisé (TLFi) — mettre", "topic": "mettre + durée + à / pour + infinitif", "status": "checked", "url": "https://www.cnrtl.fr/definition/mettre" }
+      ],
+      "from": ["F-T10", "A-T16"]
+    },
+    {
+      "id": "te-depuis-neg-pas-pc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-neg-pc",
+      "claim": "否定句表达从某起点或某时长以来至今一次也没发生某事（ne … pas / ne … jamais 回顾累计记录）时，depuis 搭配复合过去时；若表达一直保持的否定习惯（如 Depuis son accident, il ne sort jamais），则用现在时。",
+      "cue": "表达「从过去某起点或某段时间以来至今一次也没发生某事」",
+      "examples": [
+        "Je ne l'{v:ai} pas {v:vu} {p:depuis} Noël.",
+        "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois.",
+        "Depuis son déménagement, elle {k:n'}{v:a} {k:jamais} {v:manqué} un seul concert de sa chorale."
+      ],
+      "drills": [
+        { "s": "Je ne l'ai pas vu depuis Noël." },
+        { "s": "Nous n'avons pas revu nos anciens voisins depuis leur déménagement à Lille." },
+        { "s": "Julien n'a pas touché à sa guitare depuis trois mois, mais il compte bien reprendre ce week-end." },
+        { "s": "Je n'ai pas reçu de nouvelles de Romain depuis l'été dernier." },
+        { "s": "Nous n'avons pas pris l'avion depuis cinq ans." },
+        { "s": "Je ne l'ai pas vu depuis six mois : j'espère enfin le retrouver cette semaine." },
+        { "s": "Je n'ai pas revu mes cousins pendant leur départ pour Montréal en 2022." },
+        { "s": "Cette année encore, le bilan reste intact : depuis sa création en 2018, ce festival n'a jamais annulé une seule représentation." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "négation + passé composé + depuis", "status": "unchecked" }
+      ],
+      "from": ["F-T11", "A-T06"],
+      "cross": {
+        "topic": "depuis-negative-pc",
+        "owner": { "point": "temps-expr", "rule": "te-depuis-neg-pc" },
+        "peers": [{ "point": "present", "rule": "depuis" }]
+      }
+    },
+    {
+      "id": "te-depuis-neg-plus-present",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-depuis-neg-pc",
+      "claim": "用 ne … plus 表示戒除、停止且该状态延续至今时，depuis 仍配现在时（Il ne fume plus depuis trois ans）。",
+      "cue": "用 {k:ne … plus} 表示戒除、停做且状态至今持续",
+      "examples": [
+        "Mon oncle {k:ne} {v:fume} {k:plus} {p:depuis} trois ans."
+      ],
+      "drills": [
+        { "s": "Depuis sa retraite en 2022, mon père ne travaille plus le week-end : il jardine maintenant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ne … plus + présent + depuis", "status": "unchecked" }
+      ],
+      "from": ["F-T12", "A-T06"]
+    },
+    {
+      "id": "te-fronted-duration-frames",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-ca-fait-voila-que",
+      "claim": "把时长前置突出用 Ça fait / Cela fait / Il y a / Voilà / Voici + 时长 + que，持续至今配现在时，完成至今或否定未做配复合过去时。",
+      "cue": "持续至今配现在时，完成至今多久或否定「多久没做」配复合过去时",
+      "examples": [
+        "{k:Ça fait} cinq ans {k:que} j'{v:habite} dans ce quartier.",
+        "{k:Il y a} vingt minutes {k:que} nous {v:attendons} le serveur.",
+        "{k:Voilà} deux ans {k:qu'}il {v:est parti} et {k:cela fait} six mois {k:que} je ne l'{v:ai} pas {v:vu}.",
+        "{k:Voici} dix ans {k:que} ce festival existe dans notre ville."
+      ],
+      "drills": [
+        { "s": "J'habite dans ce quartier depuis cinq ans.", "answer": "Ça fait cinq ans que j'habite dans ce quartier." },
+        { "s": "Cela fait déjà trois quarts d'heure que j'ai attendu devant le cinéma, où es-tu ?" },
+        { "s": "Ça fait déjà vingt minutes que nous attendons le serveur." },
+        { "s": "Il y a cinq ans que je travaille dans cette entreprise.", "answer": "Je travaille dans cette entreprise depuis cinq ans." },
+        { "s": "Voilà dix ans que cette librairie organise des lectures chaque jeudi." },
+        { "s": "Ça fait déjà cinq ans que nous n'avons pas revu nos amis de lycée." },
+        { "s": "Il a quitté Marseille il y a deux ans.", "answer": "Voilà deux ans qu'il a quitté Marseille." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "présentatifs de durée il y a / voilà / ça fait … que", "status": "unchecked" }
+      ],
+      "from": ["F-T13", "F-T14", "A-T10", "A-T11"],
+      "cross": {
+        "topic": "duree-que",
+        "owner": { "point": "temps-expr", "rule": "te-ca-fait-voila-que" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-voila-duree" },
+          { "point": "impersonnel", "rule": "imp-il-y-a-forms" }
+        ]
+      }
+    },
+    {
+      "id": "te-fronted-duration-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "te-ca-fait-voila-que",
+      "claim": "时长前置框架的语体分工：正式写作推荐用 cela fait / voilà / il y a … que，日常口语常用 ça fait … que。",
+      "cue": "正式写作推荐用 {k:cela fait}、{k:voilà}",
+      "examples": [
+        "{k:Il y a} vingt minutes {k:que} nous {v:attendons} le serveur.",
+        "{k:Voilà} deux ans {k:qu'}il {v:est parti} et {k:cela fait} six mois {k:que} je ne l'{v:ai} pas {v:vu}."
+      ],
+      "drills": [
+        { "s": "Dans une lettre officielle adressée au maire : « Cela fait maintenant cinq ans que notre association entretient ce jardin partagé. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "registre de ça fait … que vs cela fait / il y a / voilà … que", "status": "unchecked" }
+      ],
+      "from": ["F-T14", "A-T10"]
+    },
+    {
+      "id": "te-depuis-duree-que-recognize",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "te-ca-fait-voila-que",
+      "claim": "现代法语中 Depuis + 时长 + que 在感叹句或带后续主句时规范合法，读到能认，不判错。",
+      "cue": "« Depuis + 时长 + que … » 在感叹句或带后续主句时规范合法",
+      "examples": [
+        "{k:Depuis} le temps {k:que} j'attendais cette exposition, je ne veux pas la manquer !"
+      ],
+      "drills": [
+        { "s": "Depuis deux heures qu'elle attend son tour à la mairie, elle commence à perdre patience !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "depuis + nom de durée + que dans l'usage moderne", "status": "unchecked" }
+      ],
+      "from": ["A-T09"]
+    },
+    {
+      "id": "te-depuis-noun-vs-clause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-que",
+      "claim": "depuis 接名词短语、日期、时长或副词；接带主语和变位动词的完整从句时须用连词 depuis que（元音前省音为 depuis qu'），从句表持续用现在时、表过去一次性起点用复合过去时。",
+      "cue": "接带主语和变位动词的完整从句，须用连词 {k:depuis que}",
+      "examples": [
+        "Cette bibliothèque accueille plus de lecteurs {p:depuis} sa rénovation.",
+        "Je connais ce quartier {p:depuis} longtemps, et il pleut {p:depuis} hier.",
+        "{k:Depuis que} je fais du sport, je dors beaucoup mieux.",
+        "Le quartier est plus calme {k:depuis qu'}on {v:a rendu} la rue piétonne."
+      ],
+      "drills": [
+        { "s": "Depuis que je vais au travail à vélo, je me sens beaucoup moins stressé." },
+        { "s": "Le quartier est beaucoup plus calme depuis qu'on a rendu la rue piétonne." },
+        { "s": "Cette bibliothèque accueille beaucoup plus de lecteurs depuis sa rénovation." },
+        { "s": "Je connais cette libraire depuis longtemps, bien avant son déménagement rue Victor-Hugo." },
+        { "s": "Depuis que nous habitons près de la mer, nous faisons de la voile tous les week-ends." },
+        { "s": "J'ai arrêté le café le soir. Maintenant, je dors beaucoup mieux.", "answer": "Depuis que j'ai arrêté le café le soir, je dors beaucoup mieux." },
+        { "s": "Depuis que je fais du sport, je dors beaucoup mieux." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis préposition vs depuis que conjonction", "status": "unchecked" }
+      ],
+      "from": ["F-T15", "A-T08"],
+      "cross": {
+        "topic": "depuis-noun-vs-clause",
+        "owner": { "point": "temps-expr", "rule": "te-depuis-que" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-jusqua-depuis" }]
+      }
+    },
+    {
+      "id": "te-depuis-missing-que-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "te-depuis-que",
+      "claim": "把介词 depuis 直接接在带主语和变位动词的从句前（如 *Depuis je fais du yoga）是错误的，须补 que 写作 depuis que。",
+      "cue": "后面接完整从句时须用连词 depuis que",
+      "wrong": ["Depuis je fais du yoga, je dors mieux."],
+      "examples": [
+        "{k:Depuis que} je fais du sport, je dors beaucoup mieux."
+      ],
+      "drills": [
+        { "s": "Depuis ma sœur a eu son permis, elle nous emmène à la campagne tous les dimanches." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "depuis que 引导时间从句不可漏 que", "status": "unchecked" }
+      ],
+      "from": ["F-T15", "A-T08"]
+    },
+    {
+      "id": "te-depuis-adverb-standalone",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-que",
+      "claim": "depuis 可单独作副词表示「从那以后（至今）」，不必强接名词或从句。",
+      "cue": "也能单独作副词表示「从那以后（至今）」",
+      "examples": [
+        "L'usine a fermé en 2019 ; {p:depuis}, le lieu abrite un musée."
+      ],
+      "drills": [
+        { "s": "Marc a obtenu sa mutation en 2023 ; depuis, il travaille dans notre agence de Nantes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "depuis employé absolument comme adverbe", "status": "unchecked" }
+      ],
+      "from": ["A-T03", "O-T01"]
+    },
+    {
+      "id": "te-depuis-lors-literary",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-depuis-que",
+      "claim": "较书面或历史叙述中常见 depuis lors 表「自那时起」，读到能认。",
+      "cue": "较书面同义短语为 {k:depuis lors}（读到能认）",
+      "examples": [
+        "La charte fut signée en 1848 ; {k:depuis lors}, la ville fête cette date."
+      ],
+      "drills": [
+        { "s": "Dans un récit historique : « La charte fut signée en 1848 ; depuis lors, la commune célèbre cet anniversaire chaque été. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "locution adverbiale littéraire depuis lors", "status": "unchecked" }
+      ],
+      "from": ["A-T03", "O-T01"]
+    },
+    {
+      "id": "te-depuis-imp-ongoing",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-imparfait",
+      "claim": "参照点在过去某时刻、且动作到当时为止已经持续一段时间并仍在进行时，depuis 配未完成过去时。",
+      "cue": "参照点不在说话此刻而在过去某一时刻",
+      "examples": [
+        "Quand je l'ai rencontré, il {v:habitait} à Nantes {p:depuis} trois ans."
+      ],
+      "drills": [
+        { "s": "Lorsque le train est enfin entré en gare, les voyageurs attendaient sur le quai depuis quarante minutes." },
+        { "s": "Quand l'orage a éclaté hier soir, nous avons marché dans la montagne depuis trois heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "depuis + imparfait par rapport à un repère passé", "status": "unchecked" }
+      ],
+      "from": ["F-T19", "A-T07"],
+      "cross": {
+        "topic": "depuis-imparfait",
+        "owner": { "point": "pc-imparfait", "rule": "depuis-imparfait" },
+        "peers": [{ "point": "temps-expr", "rule": "te-depuis-imparfait" }]
+      }
+    },
+    {
+      "id": "te-depuis-imp-frame-pqp",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-depuis-imparfait",
+      "claim": "过去参照点的句首时长框架用 ça faisait / cela faisait / il y avait + 时长 + que，持续进行配未完成过去时，否定中断或已先完成多久配愈过去时。",
+      "cue": "否定表「到当时为止已多久没做」或已先完成多久，则配愈过去时",
+      "examples": [
+        "{k:Ça faisait} vingt minutes {k:que} nous {v:attendions} quand le train est arrivé.",
+        "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement.",
+        "Quand je suis arrivé à la gare, {k:il y avait} déjà dix minutes {k:que} le train {v:était parti}."
+      ],
+      "drills": [
+        { "s": "Quand le rideau s'est enfin levé, il y avait déjà vingt minutes que le public attendait dans le silence." },
+        { "s": "Lorsque nous sommes arrivés à la gare, il y avait déjà vingt minutes que le dernier train était parti." },
+        { "s": "Lorsque je l'ai croisé en 2021, cela faisait cinq ans que je ne l'avais pas vu." },
+        { "s": "Quand l'averse a commencé, nous attendions le bus depuis vingt minutes.", "answer": "Ça faisait vingt minutes que nous attendions le bus quand l'averse a commencé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ça faisait / il y avait … que + imparfait ou plus-que-parfait", "status": "unchecked" }
+      ],
+      "from": ["F-T19", "A-T07"],
+      "cross": {
+        "topic": "duree-que-past-frame",
+        "owner": { "point": "mise-en-relief", "rule": "mr-voila-duree" },
+        "peers": [
+          { "point": "pc-imparfait", "rule": "depuis-imparfait" },
+          { "point": "temps-expr", "rule": "te-depuis-imparfait" }
+        ]
+      }
+    },
+    {
+      "id": "te-depuis-imp-neg-pqp-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-depuis-imparfait",
+      "claim": "到过去参照点为止已有多久没做某事，用否定的愈过去时（否定愈过去时 + depuis 的写法主讲见 plus-que-parfait）。",
+      "cue": "否定表「到当时为止已多久没做」",
+      "examples": [
+        "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement."
+      ],
+      "drills": [
+        { "s": "Lorsque je l'ai croisé en 2021, cela faisait cinq ans que je ne l'avais pas vu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ça faisait / il y avait … que + imparfait ou plus-que-parfait", "status": "unchecked" }
+      ],
+      "from": ["F-T19", "A-T07"],
+      "cross": {
+        "topic": "negative-duration-past",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-before-past" },
+        "peers": [{ "point": "temps-expr", "rule": "te-depuis-imparfait" }]
+      }
+    },
+    {
+      "id": "te-ref-after-plus-tard-au-bout",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-ref-plus-tard",
+      "claim": "以过去或将来文中参照点往后推通常不用 dans，改用「时长 + plus tard / après」或「au bout de + 时长」，且 plus tard 置时长后。",
+      "cue": "以文中另一参照点往后推通常不用 dans",
+      "examples": [
+        "Il est arrivé à midi et il est reparti deux heures {k:plus tard}.",
+        "Le chantier débutera dans six mois et le musée rouvrira trois mois {k:plus tard}.",
+        "Elle a passé l'entretien le 10 mars et a reçu la réponse deux jours {k:après}.",
+        "{p:Au bout de} dix minutes, le train {v:est reparti}."
+      ],
+      "drills": [
+        { "s": "Il est arrivé à midi et il est reparti deux heures plus tard." },
+        { "s": "Le chantier débutera dans six mois et le musée rouvrira trois mois plus tard." },
+        { "s": "Elle a passé l'entretien le 10 mars et a reçu la réponse positive deux jours après." },
+        { "s": "Le roman a été publié en 2020 et son adaptation au cinéma est sortie deux ans plus tard." },
+        { "s": "Les épreuves du concours auront lieu dans quatre mois et les résultats seront publiés dans trois semaines." },
+        { "s": "Nous nous sommes rencontrés en juillet et nous avons emménagé ensemble un an plus tard." },
+        { "s": "Elle a déposé son dossier lundi et elle a reçu la réponse trois jours plus tard." },
+        { "s": "Nous avons frappé à la porte ; au bout de quelques instants, le gardien est venu ouvrir." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — après", "topic": "时长 + après 与 après + 时长", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9A2289" },
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — bout", "topic": "au bout de + 时长", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9B1888" },
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — tard", "topic": "时长 + plus tard", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9T0314" }
+      ],
+      "from": ["F-T16", "A-T17", "A-T18"]
+    },
+    {
+      "id": "te-ref-dans-past-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "te-ref-plus-tard",
+      "claim": "在叙事里以过去参照点往后推时错用 dans（如 *Il est arrivé à midi et il est reparti dans une heure），或从此刻往后推错用 après + 纯时长，应分别改用 时长 + plus tard / après 与 dans。",
+      "cue": "以过去某一时刻为参照往后推，通常不用 dans",
+      "wrong": ["Il est arrivé à midi et il est reparti dans une heure."],
+      "examples": [
+        "Il est arrivé à midi et il est reparti deux heures {k:plus tard}."
+      ],
+      "drills": [
+        { "s": "Je reviens après vingt minutes exactement, attends-moi ici." },
+        { "s": "Elle a déposé son dossier lundi et elle a reçu la réponse trois jours plus tard." },
+        { "s": "Les épreuves du concours auront lieu dans quatre mois et les résultats seront publiés dans trois semaines." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "dans 与 plus tard / après 的参照点分工", "status": "unchecked" }
+      ],
+      "from": ["F-T16", "A-T17"]
+    },
+    {
+      "id": "te-ref-before-plus-tot-auparavant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-ref-plus-tard",
+      "claim": "以另一参照点往前推用「时长 + plus tôt / avant / auparavant」（须置时长后）；auparavant 既可独立使用表「此前」，也可置于时长之后。",
+      "cue": "既可独立使用表「此前」，也可置于时长之后",
+      "examples": [
+        "Il a soutenu sa thèse en juin : il l'avait déposée trois mois {k:plus tôt}.",
+        "Il avait réservé son billet une semaine {k:avant}, comme il l'avait déjà fait un an {k:auparavant}.",
+        "En 2020, elle a dirigé le musée ; {k:auparavant}, elle enseignait à Lille."
+      ],
+      "drills": [
+        { "s": "La librairie a rouvert en mai, après avoir fermé pour travaux deux mois plus tôt." },
+        { "s": "Le musée a rouvert en avril après avoir lancé les travaux plus tôt six mois." },
+        { "s": "En 2020, Claire a pris la direction du musée ; auparavant, elle avait dirigé une galerie à Lille." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dictionnaire de l'Académie française (9e éd.) — auparavant", "topic": "auparavant 独立使用及置于时长之后（un mois, un an auparavant）", "status": "checked", "url": "https://www.dictionnaire-academie.fr/article/A9A3168" }
+      ],
+      "from": ["F-T17", "A-T19"]
+    },
+    {
+      "id": "te-desormais-dorenavant-register",
+      "kind": "register",
+      "strength": "must",
+      "rule": "te-desormais-dorenavant",
+      "claim": "表达「从今以后」用副词 désormais 或 dorénavant，两者仅语体有别（dorénavant 偏正式公文与通知，désormais 书面与通用语体均常见），亦可用 à partir de maintenant / dès à présent 表从此刻起算。",
+      "cue": "两者仅语体有别：dorénavant 偏正式公文与通知",
+      "examples": [
+        "Les musées municipaux sont {k:désormais} gratuits le premier dimanche du mois.",
+        "{k:Dorénavant}, les demandes de congé devront être envoyées par courriel.",
+        "{p:À partir de} maintenant, ce guichet est ouvert le samedi, et {p:dès} à présent on peut réserver en ligne."
+      ],
+      "drills": [
+        { "s": "La réforme est entrée en vigueur ce matin : les musées municipaux sont désormais gratuits le premier dimanche du mois." },
+        { "s": "Dorénavant, toutes les demandes de congé devront être envoyées par courriel une semaine à l'avance." },
+        { "s": "Après trois ans de travaux, la nouvelle ligne de tramway dessert désormais tout le quartier nord." },
+        { "s": "Désormais, les billets de métro s'achètent uniquement aux bornes automatiques." },
+        { "s": "Le magasin a changé d'horaires : il ferme dorénavant à vingt heures au lieu de dix-neuf heures." },
+        { "s": "Désormais, les réunions auront lieu le lundi." },
+        { "s": "Le règlement vient d'être voté : dès à présent, le tri sélectif s'applique dans tous les bureaux." },
+        { "s": "Désormais, la médiathèque ouvre aussi le dimanche matin.", "answer": "À partir de maintenant, la médiathèque ouvre aussi le dimanche matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "désormais / dorénavant 与 à partir de maintenant / dès à présent", "status": "unchecked" }
+      ],
+      "from": ["F-T18", "A-T23"]
+    },
+    {
+      "id": "te-depuis-maintenant-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "te-desormais-dorenavant",
+      "claim": "不能按字面拼成 *depuis maintenant 来表达「从今以后」，应改用 désormais、dorénavant 或 à partir de maintenant / dès à présent。",
+      "cue": "不能按字面拼成 *depuis maintenant",
+      "wrong": [
+        "depuis maintenant",
+        "Depuis maintenant, le parking est réservé aux résidents."
+      ],
+      "examples": [
+        "{p:À partir de} maintenant, ce guichet est ouvert le samedi, et {p:dès} à présent on peut réserver en ligne."
+      ],
+      "drills": [
+        { "s": "Depuis maintenant, l'accès au parking est réservé aux résidents de l'immeuble." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "避免 *depuis maintenant 误用", "status": "unchecked" }
+      ],
+      "from": ["F-T18", "A-T23"]
+    },
+    {
+      "id": "te-start-end-a-partir-des-jusqua",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-a-partir-durant",
+      "claim": "将来或正式起点用 à partir de（缩合 du / des），强调「一到……就 / 早在」用 dès；终点用 jusqu'à（缩合 jusqu'au / jusqu'aux），接 en 引导的年份或月份用 jusqu'en。",
+      "cue": "将来或正式公告的起点用 {p:à partir de}",
+      "examples": [
+        "{p:À partir de} lundi prochain, le magasin restera ouvert {p:jusqu'à} vingt heures.",
+        "Nous partirons {p:dès} l'aube pour éviter les embouteillages.",
+        "Ce contrat reste valable {p:jusqu'en} 2028, et cette exposition dure {p:jusqu'en} octobre.",
+        "Les inscriptions ouvrent {p:à partir des} vacances de printemps et courent {p:jusqu'aux} examens de juin."
+      ],
+      "drills": [
+        { "s": "À partir du 1er septembre prochain, la bibliothèque ouvrira à huit heures." },
+        { "s": "Le nouveau tarif réduit s'appliquera à partir des vacances d'été." },
+        { "s": "Pour éviter les embouteillages, nous prendrons la route dès l'aube demain matin." },
+        { "s": "L'exposition consacrée aux impressionnistes reste ouverte jusqu'au 30 novembre." },
+        { "s": "Le contrat de location est valable jusqu'à 2028, avec possibilité de renouvellement." },
+        { "s": "La piscine municipale reste ouverte chaque soir jusqu'à les fêtes de fin d'année." },
+        { "s": "Cette exposition temporaire est prolongée jusqu'en octobre au musée des Beaux-Arts." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bornes temporelles à partir de / dès / jusqu'à / jusqu'en", "status": "unchecked" }
+      ],
+      "from": ["F-T20", "A-T20", "O-T03"],
+      "cross": {
+        "topic": "start-end-space-time",
+        "owner": { "point": "temps-expr", "rule": "te-a-partir-durant" },
+        "peers": [{ "point": "lieu", "rule": "lieu-route-direction" }]
+      }
+    },
+    {
+      "id": "te-jusqua-noun-endpoint-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-a-partir-durant",
+      "claim": "jusqu'à 后直接接钟点、日期或事件等名词性终点（后接从句的写法主讲见 anteriorite）。",
+      "cue": "终点「直到……」用 {p:jusqu'à}",
+      "examples": [
+        "{p:À partir de} lundi prochain, le magasin restera ouvert {p:jusqu'à} vingt heures.",
+        "Les inscriptions ouvrent {p:à partir des} vacances de printemps et courent {p:jusqu'aux} examens de juin."
+      ],
+      "drills": [
+        { "s": "L'exposition consacrée aux impressionnistes reste ouverte jusqu'au 30 novembre." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bornes temporelles à partir de / dès / jusqu'à / jusqu'en", "status": "unchecked" }
+      ],
+      "from": ["F-T20", "A-T20"],
+      "cross": {
+        "topic": "jusqua-noun-vs-clause",
+        "owner": { "point": "anteriorite", "rule": "ant-jusqua-depuis" },
+        "peers": [{ "point": "temps-expr", "rule": "te-a-partir-durant" }]
+      }
+    },
+    {
+      "id": "te-interval-de-a-entre-et",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-a-partir-durant",
+      "claim": "完整起止区间用 de … à …（带定冠词日期用 du … au …），落在区间内用 entre … et …。",
+      "cue": "完整起止区间用 {p:de} … {p:à} …",
+      "examples": [
+        "Le festival se déroule {p:du} 5 {p:au} 12 juillet, {p:de} dix heures {p:à} minuit, et les ateliers ont lieu {p:entre} quatorze {k:et} seize heures."
+      ],
+      "drills": [
+        { "s": "Les inscriptions sont ouvertes du 5 au 20 juin, de neuf heures à midi." },
+        { "s": "La livraison du colis est prévue entre quatorze et seize heures, et le guichet ouvre de neuf heures à midi." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "de … à / du … au 与 entre … et 时间区间", "status": "unchecked" }
+      ],
+      "from": ["F-T21", "A-T21"]
+    },
+    {
+      "id": "te-deadline-dici-vs-avant",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "te-deadline-dici-sous",
+      "claim": "d'ici + 时间点或时长面向将来，表从此刻起最迟在……之内；avant 通用早于某时间点，过去和将来均可用。",
+      "cue": "指从说话此刻算起「最迟在……之内」",
+      "examples": [
+        "Merci de renvoyer ce formulaire {p:d'ici} vendredi soir.",
+        "Le technicien aura réparé la chaudière {p:d'ici} trois jours.",
+        "Hier, elle a envoyé son dossier {p:avant} midi, et demain elle rentrera {p:avant} dix-huit heures."
+      ],
+      "drills": [
+        { "s": "Nous devons envoyer le dossier complet d'ici vendredi soir : il reste trois jours." },
+        { "s": "Le chantier touche à sa fin : les clés seront remises aux habitants d'ici trois jours au plus tard." },
+        { "s": "Hier, elle a envoyé son mémoire avant midi, deux heures plus tôt que prévu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'ici (à) repéré sur le présent vs avant", "status": "unchecked" }
+      ],
+      "from": ["F-T22", "A-T18"]
+    },
+    {
+      "id": "te-deadline-sous-admin",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "te-deadline-dici-sous",
+      "claim": "行政公文或合同规定办结答复时限推荐用 sous + 时长（如 sous huit jours），日常亦见 dans un délai de。",
+      "cue": "推荐用 {p:sous} + 时长（sous 48 heures",
+      "examples": [
+        "Toute réclamation doit être adressée au service client {p:sous} quarante-huit heures.",
+        "Votre carte sera livrée {p:dans un délai de} cinq jours ouvrés."
+      ],
+      "drills": [
+        { "s": "Conformément au contrat, le service après-vente répond à toute demande sous huit jours." },
+        { "s": "Après validation de votre dossier, l'attestation est envoyée dans un délai de dix jours ouvrés." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sous + délai en style administratif et commercial", "status": "unchecked" }
+      ],
+      "from": ["F-T22", "A-T18"]
+    },
+    {
+      "id": "te-deadline-en-moins-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "te-deadline-dici-sous",
+      "claim": "表达「不到……时间就完成」用 en moins de + 时长。",
+      "cue": "表达「不到……时间就完成」用 {p:en moins de} + 时长",
+      "examples": [
+        "Avec la fibre, ce fichier se télécharge {p:en moins de} trente secondes."
+      ],
+      "drills": [
+        { "s": "Avec ce nouveau four, la pizza cuit en moins de dix minutes." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en moins de + durée d'accomplissement", "status": "unchecked" }
+      ],
+      "from": ["F-T22", "A-T18"]
+    },
+    {
+      "id": "te-durant-postposed-literary",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-durant-au-cours",
+      "claim": "durant 是 pendant 的较书面同义词，在文学或书面语中偶可后置于时间名词之后（des années durant，pendant 不能后置），读到能认。",
+      "cue": "偶可后置于时间名词之后（des années durant",
+      "examples": [
+        "Il a plu {p:durant} trois jours sans interruption sur toute la région.",
+        "Cet artisan a sculpté la pierre des années {p:durant}."
+      ],
+      "drills": [
+        { "s": "Dans un rapport officiel : « Les chercheurs ont observé ce glacier durant trois décennies consécutives. »" },
+        { "s": "Dans un texte littéraire : « Cet artisan a travaillé le bois des années durant dans son atelier familial. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "durant antéposé et postposé (des années durant)", "status": "unchecked" }
+      ],
+      "from": ["F-T23", "A-T22"]
+    },
+    {
+      "id": "te-au-cours-de-formal",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-durant-au-cours",
+      "claim": "au cours de + 带限定词的事件或时段名词表示「在……期间 / 过程中」，偏正式书面，读到能认。",
+      "cue": "{p:au cours de} + 带限定词的事件或时段名词表「在……期间",
+      "examples": [
+        "Plusieurs accords ont été signés {p:au cours de} la conférence."
+      ],
+      "drills": [
+        { "s": "Plusieurs témoins ont pris la parole au cours de l'audience d'hier matin." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "locution prépositive au cours de", "status": "unchecked" }
+      ],
+      "from": ["F-T23", "A-T22"]
+    },
+    {
+      "id": "te-tout-a-lheure-dual",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "te-tout-a-lheure",
+      "claim": "tout à l'heure 仅用于同一天内距此刻不远的时间，方向由动词时态决定：配过去时指「刚才」，配将来时或现在时指「一会儿后」，读到能认。",
+      "cue": "方向完全由动词时态决定：配过去时表示「刚才」",
+      "examples": [
+        "Je l'{v:ai croisé} {k:tout à l'heure} devant la poste.",
+        "Je te {v:rappelle} {k:tout à l'heure}, vers seize heures."
+      ],
+      "drills": [
+        { "s": "J'ai croisé Thomas devant la poste tout à l'heure : il m'a dit qu'il rentrait chez lui." },
+        { "s": "Je finis cet appel et je te rejoins au café tout à l'heure, vers quinze heures." },
+        { "s": "Je lui ai parlé tout à l'heure au téléphone, et nous devons nous revoir en fin d'après-midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "double orientation temporelle de tout à l'heure", "status": "unchecked" }
+      ],
+      "from": ["F-T24"]
+    },
+    {
+      "id": "te-neg-de-duree",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-neg-de-sur-duree",
+      "claim": "否定句中可用 de + 带冠词时间段（de la nuit、de toute la journée）强调「整整……都没……」，偏书面或强调语气，读到能认。",
+      "cue": "可用 {p:de} + 带冠词时间段（de la nuit",
+      "examples": [
+        "Inquiet, il n'a pas fermé l'œil {p:de} la nuit, et il n'a rien mangé {p:de} toute la journée."
+      ],
+      "drills": [
+        { "s": "Inquiet avant son examen, Romain n'a pas fermé l'œil de la nuit." },
+        { "s": "Après cette dispute, il n'a pas prononcé un seul mot de toute la journée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + nom de durée en phrase négative (de la nuit)", "status": "unchecked" }
+      ],
+      "from": ["O-T05"]
+    },
+    {
+      "id": "te-sur-duree-span",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "te-neg-de-sur-duree",
+      "claim": "计划、分期或调研报告中用 sur + 时长（étaler sur cinq ans）表示覆盖的时间跨度，读到能认。",
+      "cue": "{p:sur} + 时长（étaler sur cinq ans",
+      "examples": [
+        "La banque propose d'étaler ce remboursement {p:sur} dix ans."
+      ],
+      "drills": [
+        { "s": "La banque nous propose d'étaler le remboursement du prêt sur quinze ans." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sur + durée marquant l'étalement temporel", "status": "unchecked" }
+      ],
+      "from": ["O-T07"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-T01",
+      "topic": "9l617o 中 après trois semaines 是否合法",
+      "positions": {
+        "fable": "须核实 après trois semaines 在将来双参照语境是否合法，不因缺出处轻易撤除答案。",
+        "astra": "法兰西学院词典 après 条确认 après + 时长可衔接前文事件表示其后经过的时长，与 trois semaines plus tard / au bout de trois semaines 等价。"
+      },
+      "ruling": "保留 9l617o 原题号、题句及全部 4 个可接受答案（含 après trois semaines），在 samples.json 补独立正反例与法兰西学院出处，清理 3 条 frozen；第 2 轮返工独立代回时另补收同义的 au terme de trois semaines。",
+      "reason": "经核实法兰西学院词典第 9 版 après / bout / tard 条，après trois semaines 在该将来参照语境合法成立，不应无据收窄答案集。",
+      "items": ["te-ref-after-plus-tard-au-bout"],
+      "candidates": ["F-T16", "A-T17", "A-T18"]
+    },
+    {
+      "id": "D-T02",
+      "topic": "te-depuis-imparfait 与 te-a-partir-durant 升层并拆分书面持续",
+      "positions": {
+        "fable": "含 must 考点的规则不应放 detail；te-depuis-imparfait 和起止介词 à partir de / dès / jusqu'à 属主动掌握，durant 后置与 au cours de 属书面辨认。",
+        "opus": "赞同将 te-depuis-imparfait 与 te-a-partir-durant 升至 advanced，拆出 te-deadline-dici-sous 至 advanced，将 durant / au cours de 拆入 detail 规则 te-durant-au-cours。"
+      },
+      "ruling": "te-depuis-imparfait 与 te-a-partir-durant 升至 advanced；新增 advanced 规则 te-deadline-dici-sous 及 detail 规则 te-durant-au-cours、te-tout-a-lheure、te-neg-de-sur-duree。",
+      "reason": "满足「must 考点不得置于 detail、纯辨认规则置于 detail」的契约，同时避免单条规则过载。",
+      "items": [
+        "te-depuis-imp-ongoing",
+        "te-start-end-a-partir-des-jusqua",
+        "te-deadline-dici-vs-avant",
+        "te-durant-postposed-literary"
+      ],
+      "candidates": ["F-T19", "F-T20", "F-T22", "F-T23", "O-T03", "O-T05", "O-T07"]
+    },
+    {
+      "id": "D-T03",
+      "topic": "1hxf7h4 与 1wce40i 旧题的合法第二读法",
+      "positions": {
+        "astra": "1hxf7h4 的提示已限定「多久以前」，但原错因误称 depuis / pendant 与 partir 不搭配；1wce40i 的 après une heure 存在「一点以后」的合法读法。",
+        "fable": "按句内可见线索原则，1hxf7h4 换掉 depuis / pendant 并修正错因；1wce40i 改用 vingt minutes 彻底消除钟点歧义，并在 drill-changes.json 登记换号。"
+      },
+      "ruling": "1hxf7h4 干扰项改用 dès / jusqu'à 并重写错因；1wce40i 改为 après vingt minutes（后继 id temps-expr:zqa97c）；te-depuis-present 补全「完成且结果仍在」用法。",
+      "reason": "消除旧题把合法第二读法判错的根因，使讲义口径、错因与练习题一致。",
+      "items": ["te-depuis-completed-result-pc", "te-ilya-time-ago", "te-ref-dans-past-error"],
+      "candidates": ["F-T03", "A-T04", "F-T05", "F-T16"]
+    },
+    {
+      "id": "D-T04",
+      "topic": "désormais 与 dorénavant 是否区分推荐优先顺序",
+      "positions": {
+        "fable": "两者意思相同，只说明语体差别（dorénavant 偏公文通知，désormais 书面与通用皆宜），不在两者间定谁更优先。",
+        "astra": "赞同不人为设优选顺序，统一归 register 考点，并补入 à partir de maintenant / dès à présent 起算表达。"
+      },
+      "ruling": "只说明语体差别，不分优先；两个词在键入和改错中互认，同时保留禁止 *depuis maintenant 的错误考点。",
+      "reason": "避免以过度简化替代法语实际用法差异。",
+      "items": ["te-desormais-dorenavant-register", "te-depuis-maintenant-error"],
+      "candidates": ["F-T18", "A-T23"]
+    }
+  ]
+}

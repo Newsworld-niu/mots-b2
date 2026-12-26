@@ -1,0 +1,1574 @@
+{
+  "drills": {
+    "cest-ilest": [
+      {
+        "s": "Entrez donc, Madame et Monsieur : [c'est vous] que le directeur attendait !",
+        "z": "请进吧，女士、先生：主管等的就是你们！",
+        "x": [
+          ["ça est vous", "前文 Madame et Monsieur 与后文 que le directeur attendait 中，重读代词 vous 前用 c'est，中性主语在 être 前不写作 *ça est"],
+          ["vous êtes", "指认强调「正是你们」且后接关系从句 que le directeur attendait 时须用 c'est vous，不能单写 vous êtes"],
+          ["il est vous", "重读代词 vous 前须用中性主语 c'est，不能用人称代词 il est"]
+        ],
+        "y": "重读代词 vous（及 nous）前须保持单数 C'est vous / C'est nous，不能用复数 Ce sont",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Dans un rapport officiel, pour désigner les deux auteurs de l'étude, on écrit : « [Ce sont eux] qui ont rédigé cette synthèse. »",
+        "z": "在一份正式报告中，指代该研究的两位作者时写作：「正是他们撰写了这份综述。」",
+        "x": [
+          ["Ils sont eux", "重读代词 eux 前指认强调须用 ce sont / c'est，不能叠用主语代词 ils sont"],
+          ["Ce sont ils", "ce sont 后须接重读代词 eux，不能接主语代词 ils"],
+          ["Sont eux", "法语陈述指认句须保留形式主语 ce，不能省略写作 Sont eux"]
+        ],
+        "y": "复数第三人称重读代词 eux 前书面语推荐 Ce sont eux（日常口语也常见 C'est eux），不用主语代词或叠用 ils sont",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Dans le compte rendu officiel, les deux chercheuses sont saluées : « [Ce sont elles] qui ont mené cette enquête. »",
+        "z": "官方纪要中对两位女研究者致意道：「正是她们主持了这项调查。」",
+        "x": [
+          ["Elles sont elles", "重读代词 elles 前指认强调须用 ce sont / c'est，不能叠用主语代词 elles sont"],
+          ["Ce sont elle", "前文 les deux chercheuses 为阴性复数，须用复数重读代词 elles，不能用单数 elle"],
+          ["Sont elles", "法语陈述指认句须保留形式主语 ce，不能省略写作 Sont elles"]
+        ],
+        "y": "阴性复数第三人称重读代词 elles 前书面语推荐 Ce sont elles（日常口语也常见 C'est elles）",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Dans une conversation familière entre amis, on entend couramment le singulier : « Tu vois les musiciens et leurs sœurs ? [C'est eux, c'est elles, c'est mes voisins] ! »",
+        "z": "朋友间随意聊天时常听到单数说法：「你看到那些乐手和他们的姐妹了吗？是他们，是她们，是我邻居！」",
+        "x": [
+          ["Il est eux, elle est elles, il est mes voisins", "承接前文 les musiciens et leurs sœurs 指认身份，重读代词与带限定词名词前须用中性 c'est / ce sont，不能用人称代词 il est / elle est"],
+          ["C'est ils, c'est elles, c'est mes voisins", "承接前文 les musiciens，c'est 后须接重读代词 eux，不能接主语代词 ils"],
+          ["C'est eux, c'est elles, c'est voisins", "承接前文 les musiciens et leurs sœurs，c'est 后接复数名词须保留限定词 mes，不能省略写作 *c'est voisins"]
+        ],
+        "y": "熟人口语中，eux / elles 与复数名词前常见单数 C'est eux / C'est elles / C'est mes voisins（规范书面语推荐 Ce sont，属语体差异而非语法错误）",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "k": "f",
+        "s": "— Qui sonne à la porte ? — {Ce sont nous}, ouvrez-nous !",
+        "r": ["C'est nous"],
+        "h": "如有错，只调整原句主谓结构（不省略动词、不扩写成强调句）修改划线部分",
+        "z": "——谁在按门铃？——是我们，快给我们开门！",
+        "y": "重读代词 nous（及 vous）前须保持单数 C'est，不能写作 Ce sont nous → C'est nous（按提示只调整原句主谓结构、不省略动词且不扩写成强调句）",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "k": "f",
+        "s": "— Allô, bonjour ! {C'est Claire} à l'appareil.",
+        "r": [],
+        "z": "——喂，您好！我是克莱尔。",
+        "y": "电话中自报姓名常用 C'est + 人名（面对面自我介绍则常用 Je suis Claire），原句正确",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "— Combien coûte ce billet de TGV pour Lyon, et quelle est la durée du trajet ? — [C'est quatre-vingts euros et c'est deux heures] de voyage.",
+        "z": "——这张去里昂的高铁票多少钱，车程多久？——八十欧元，车程两小时。",
+        "x": [
+          ["Il est quatre-vingts euros et il est deux heures", "回答 Combien coûte 与 quelle est la durée 报整体金额与整体时长用中性 C'est，不用人称代词或报钟点的 Il est"],
+          ["Il a quatre-vingts euros et il a deux heures", "回答价格 quatre-vingts euros 与行程时长 deux heures de voyage 用中性 C'est，不用表领属的 Il a"],
+          ["Il y a quatre-vingts euros et il y a deux heures", "回答 Combien coûte 与 durée du trajet 报价格和车程时长用 C'est，不用表示某处存在的 il y a"]
+        ],
+        "y": "金额（quatre-vingts euros）与时长（deux heures de voyage）视作整体看待时均常用单数 c'est（逐个强调多个单位时书面才用 ce sont）",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Dans la carrière de cette chercheuse, [ce sont] trois années décisives qui ont orienté ses travaux.",
+        "z": "在这位研究者的职业生涯中，这关键的三年左右了她的研究方向。",
+        "x": [
+          ["ils sont", "后接带数词限定语的名词短语 trois années décisives，指认强调须用 ce sont，不用 ils sont"],
+          ["elles sont", "trois années décisives 为带限定词的复数名词短语，不能接在 elles sont 后"],
+          ["sont", "句中缺少形式主语 ce，不能在 trois années décisives 前省略主语直接写作 sont"]
+        ],
+        "y": "逐个强调复数时间单位并接复数动词 ont orienté 时，书面可用复数 ce sont（视作整体时长则常用单数 c'est）",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "— Ce carnet bleu sur le bureau, c'est à Paul ? — Non, [c'est le mien].",
+        "z": "——桌上那个蓝色笔记本是保罗的吗？——不是，是我的。",
+        "x": [
+          ["il est le mon", "承接前文 Ce carnet bleu，主有代词作表语指认归属用 c'est le mien，不能用人称代词 il est 加限定词 mon"],
+          ["c'est le mon", "回答 Ce carnet bleu 归属时，独立指代须用主有代词 le mien，不能用限定词 mon"],
+          ["ça est le mien", "承接前文 c'est à Paul，中性指示主语在系动词 être 前缩合写作 c'est，不写作 *ça est"]
+        ],
+        "y": "主有代词（le mien）前指认物品归属用单数 c'est",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "— Ce sont tes clés et ton dossier ? — Non, la clé, [c'est celle de Claire, et le dossier, c'est celui de] Luc.",
+        "z": "——这些是你的钥匙和你的文件夹吗？——不是，钥匙是克莱尔的，文件夹是吕克的。",
+        "x": [
+          ["c'est celui de Claire, et le dossier, c'est celle de", "la clé 为阴性用 celle de，le dossier 为阳性用 celui de，此处阴阳性颠倒"],
+          ["c'est la de Claire, et le dossier, c'est le de", "回答 la clé 与 le dossier 的归属时，介词 de 前独立指代须用指示代词 celle de / celui de，不能直接用定冠词 la de / le de"],
+          ["ça est celle de Claire, et le dossier, ça est celui de", "中性指示主语在系动词 être 前缩合写作 c'est，不写作 *ça est"]
+        ],
+        "y": "指示代词 celui de / celle de 前指认物品归属用 c'est，并按所指名词阴阳单复配合",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Regarde devant la mairie : [c'est une foule immense et ce sont des centaines de] spectateurs qui attendent les résultats.",
+        "z": "看市政厅门前：那是一大群人，足有数百名观众正在等待结果。",
+        "x": [
+          ["elle est une foule immense et ils sont des centaines de", "前文 devant la mairie 指认带限定词名词短语 une foule immense 与 des centaines de，须用中性 c'est / ce sont，不用人称代词"],
+          ["c'est foule immense et sont des centaines de", "c'est 后单数集合名词须带冠词 une，且后半句不能省略形式主语 ce"],
+          ["il est une foule immense et elles sont des centaines de", "前文 devant la mairie 后接带限定词名词短语，不能用人称代词 il est / elles sont"]
+        ],
+        "y": "单数集合名词（une foule）配单数 c'est，复数数量短语（des centaines de…）书面推荐复数 ce sont",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "k": "t",
+        "s": "Sur cette photo de famille, [ce sont] Paul et Marie qui sourient au premier plan.",
+        "a": ["c'est"],
+        "h": "介绍照片前排两位并列人物（中性主语 + être）",
+        "z": "在这张全家福里，在前排微笑的是保罗和玛丽。",
+        "y": "并列专有名词前，书面常用复数 ce sont，单数 c'est（就近接第一个单数人名 Paul）同样合法",
+        "g": "ci-cest-det-noun"
+      },
+      {
+        "s": "Après dix ans dans ce laboratoire, ma sœur [est devenue professeure et son frère est resté technicien] à l'université de Lille.",
+        "z": "在这个实验室工作十年后，我姐姐成了里尔大学的教授，而她弟弟仍留在校内当技术员。",
+        "x": [
+          ["est devenue professeures et son frère est resté techniciens", "主语 ma sœur 与 son frère 各自为单数，表语职业名词须保持单数 professeure / technicien"],
+          ["c'est devenue professeure et son frère c'est resté technicien", "主语 ma sœur 与 son frère 已有明确人称，不能再插入中性代词 c'est"],
+          ["a devenue professeure et son frère a resté technicien", "主语 ma sœur 搭配系动词 devenir 与 rester 构成复合过去时须用助动词 être（est devenue / est resté），不能用 avoir"]
+        ],
+        "y": "除 être 外，devenir、rester 等系动词后接无修饰语职业同样不加冠词",
+        "g": "ci-ilest-adj-job"
+      },
+      {
+        "s": "Son grand-père va souvent au temple : [il est bouddhiste].",
+        "z": "他祖父常去寺庙：他是佛教徒。",
+        "x": [
+          ["c'est bouddhiste", "bouddhiste 是无冠词宗教身份表语，描述具体的人 Son grand-père 须用 il est，不用 c'est"],
+          ["il est bouddhistes", "主语 Son grand-père 为单数，表语宗教身份须用单数 bouddhiste，不加复数 -s"],
+          ["il a bouddhiste", "描述 Son grand-père 的宗教身份用系动词 être（il est），不用 avoir"]
+        ],
+        "y": "无冠词的宗教与身份表语（bouddhiste、étudiant 等）与职业一样，配人称代词 + être",
+        "g": "ci-ilest-adj-job"
+      },
+      {
+        "k": "t",
+        "s": "Mes parents travaillent dans le même hôpital : [ils sont] médecins.",
+        "a": [],
+        "h": "人称代词 + être（承接 Mes parents，后接无冠词职业）",
+        "z": "我父母在同一家医院工作：他们是医生。",
+        "y": "复数无冠词职业 médecins 前须用人称代词 + être（ils sont），不能用 ce sont",
+        "g": "ci-ilest-adj-job"
+      },
+      {
+        "k": "f",
+        "s": "— Que fait ton voisin dans la vie ? — {Il est comptable} dans une petite entreprise.",
+        "r": [],
+        "z": "——你邻居是做什么工作的？——他在一家小公司当会计。",
+        "y": "无冠词职业名词 comptable 前用 il est（指认身份时 C'est un comptable 同样合法，二者语境侧重不同），原句正确",
+        "g": "ci-ilest-adj-job"
+      },
+      {
+        "s": "Cette nouvelle exposition au musée ? [C'est quelque chose] d'inoubliable !",
+        "z": "博物馆那个新展览？真是令人难忘！",
+        "x": [
+          ["Il est quelque chose", "前文 exposition 为阴性名词且后接不定代词 quelque chose，不能用阳性人称代词 Il est"],
+          ["Elle est quelque chose", "后接不定代词 quelque chose d'inoubliable 作泛评须用中性 C'est，不用人称代词 Elle est"],
+          ["Ça est quelque chose", "être 前作中性形式主语缩合写作 c'est，不写作 ça est"]
+        ],
+        "y": "带 de + 阳性单数形容词的不定代词（quelque chose d'inoubliable、rien de grave）作表语用中性 c'est",
+        "g": "ci-cest-comment"
+      },
+      {
+        "s": "Goûte cette tarte aux fraises que j'ai préparée : [c'est vraiment bon] !",
+        "z": "尝尝我做的这个草莓派：真好吃！",
+        "x": [
+          ["c'est vraiment bien", "空前 Goûte cette tarte 指品尝食物味道，评价食物好吃用 C'est bon，不用评价行为的 C'est bien"],
+          ["c'est vraiment bonne", "c'est 后的形容词保持阳性单数 bon，不随阴性名词 tarte 改为 bonne"],
+          ["elle est vraiment bon", "elle est 回指阴性名词 tarte 时形容词须配合为 bonne，不能配阳性 bon"]
+        ],
+        "y": "评价食物味道与身体感受用 C'est bon，且 c'est 后形容词保持阳性单数",
+        "g": "ci-cest-comment"
+      },
+      {
+        "s": "Après deux heures de marche dans la neige, se réchauffer près de la cheminée, [c'est vraiment bon] !",
+        "z": "在雪地里走了两小时之后，在壁炉旁暖暖身子真是太舒服了！",
+        "x": [
+          ["c'est vraiment bonne", "前文不定式话题 se réchauffer près de la cheminée 用 c'est 评价身体舒适感受，形容词保持阳性单数 bon，不用阴性 bonne"],
+          ["il est vraiment bon", "空前是不定式话题 se réchauffer près de la cheminée 而非具体阳性名词，须用中性 c'est，不用 il est"],
+          ["elle est vraiment bonne", "空前 se réchauffer près de la cheminée 评价整个体验而非特指阴性名词 la cheminée，须用中性 c'est + 阳单 bon"]
+        ],
+        "y": "C'est bon 除评价食物味道外，也用于评价温暖、舒畅等身体感受，且 c'est 后形容词保持阳性单数",
+        "g": "ci-cest-comment"
+      },
+      {
+        "s": "Tu fais du sport trois fois par semaine ? [C'est très bien] pour garder la forme !",
+        "z": "你每周运动三次？这对保持体形真不错！",
+        "x": [
+          ["C'est très bonne", "前文 Tu fais du sport 评价运动习惯，c'est 后表语保持阳性单数，不能用阴性形容词 bonne"],
+          ["Il est très bien", "前文 Tu fais du sport trois fois par semaine 是整件事而非具体阳性名词，不能用 Il est"],
+          ["Elle est très bien", "前文 Tu fais du sport 评价行为整件事而非具体阴性名词，不用 Elle est"]
+        ],
+        "y": "评价行为、习惯或做法时用 C'est bien（不随名词变性数，不用 il / elle est）",
+        "g": "ci-cest-comment"
+      },
+      {
+        "k": "f",
+        "s": "Tu aimes cette veste verte ? — Oui, en conversation courante on entend : « {C'est très joli} ! »",
+        "r": [],
+        "z": "你喜欢这件绿外套吗？——喜欢，日常口语里常听到：「真好看！」",
+        "y": "口语中 c'est 可回指具体事物 cette veste，但后面的形容词须保持阳性单数 joli（书面描写具体物常用 Elle est très jolie），原句正确",
+        "g": "ci-cest-comment"
+      },
+      {
+        "s": "Dépêche-toi, [il est temps de] partir si nous voulons attraper le dernier train.",
+        "z": "快点，如果想赶上末班车，我们该出发了。",
+        "x": [
+          ["c'est temps de", "后接不定式 partir 的固定时间表达「该做某事了」用无人称 il est temps de，不用 c'est temps"],
+          ["il fait temps de", "il fait 用于说天气，后接 partir 表达「该出发了」用 il est temps de"],
+          ["il a temps de", "后接 partir 的固定时间表达用 être（il est temps de），不用 avoir"]
+        ],
+        "y": "固定时间表达「该做某事了」用无人称 il est temps de + 不定式",
+        "g": "ci-time-date"
+      },
+      {
+        "s": "Regarde ta montre : [il est temps que] nous partions avant la fermeture du guichet.",
+        "z": "看看你的表：趁窗口还没关，我们该出发了。",
+        "x": [
+          ["c'est temps que", "接 que + 虚拟式 partions 的固定时间表达用无人称 il est temps que，不用 c'est"],
+          ["il fait temps que", "il fait 用于说天气，后接虚拟式 nous partions 表达「该……了」用 il est temps que"],
+          ["il y a temps que", "il y a 不与后文虚拟式 nous partions 构成「该……了」表达"]
+        ],
+        "y": "il est temps que + 虚拟式表示「该是……的时候了」",
+        "g": "ci-time-date"
+      },
+      {
+        "s": "Dépêche-toi, [il est déjà tard, et dîner à vingt-trois heures, c'est trop tard] pour les enfants.",
+        "z": "快点，现在已经很晚了，而且晚上十一点吃晚饭对孩子们来说太晚了。",
+        "x": [
+          ["c'est déjà tard, et dîner à vingt-trois heures, il est trop tard", "前句报当前时间已晚用无人称 il est déjà tard，后句评价不定式安排 dîner à vingt-trois heures 用 c'est trop tard，此处主语颠倒"],
+          ["il fait déjà tard, et dîner à vingt-trois heures, il fait trop tard", "承接 Dépêche-toi 与 dîner，il fait 用于说天气，报当前时间早晚（il est tard）与评价安排时机（c'est trop tard）均不用 il fait"],
+          ["il est déjà tarde, et dîner à vingt-trois heures, c'est trop tarde", "前文 Dépêche-toi 与 dîner à vingt-trois heures 后的 tard 是不变副词，没有阴性形式 *tarde"]
+        ],
+        "y": "报当前时间早晚用无人称 il est tard / tôt；评价某个具体安排的时机时用 c'est（如 dîner à vingt-trois heures, c'est trop tard）",
+        "g": "ci-time-date"
+      },
+      {
+        "s": "Les fleurs s'ouvrent partout dans le parc : [c'est le printemps] !",
+        "z": "公园里到处鲜花盛开：春天来了！",
+        "x": [
+          ["il est le printemps", "前文 Les fleurs s'ouvrent 说明当前季节且带定冠词，用 c'est，不能说 il est le printemps"],
+          ["il fait le printemps", "承接 Les fleurs s'ouvrent 说明季节，il fait 后不接带定冠词的季节名词"],
+          ["il y a le printemps", "承接 Les fleurs s'ouvrent 指认当前季节，不用表示某处存在的 il y a"]
+        ],
+        "y": "说明当前季节带定冠词用 c'est le printemps / l'été / l'automne / l'hiver（配介词 en 时则用 on est en hiver）",
+        "g": "ci-time-date"
+      },
+      {
+        "k": "f",
+        "s": "En quelle saison sommes-nous ? — {Il est} en hiver maintenant.",
+        "r": ["On est", "Nous sommes"],
+        "z": "我们现在是什么季节？——现在是冬天。",
+        "y": "用介词 en + 月份或季节说明「现在处于某月/某季」须用 On est 或 Nous sommes（如 On est en hiver / en mars），不能用无人称 Il est",
+        "g": "ci-time-date"
+      },
+      {
+        "s": "[Il y a trois ans que] nous habitons dans ce quartier et nous nous y plaisons beaucoup.",
+        "z": "我们住在这个街区已经三年了，非常喜欢这里。",
+        "x": [
+          ["Il y a trois ans", "后文有现在时 habitons 表示持续至今，须带连词 que（Il y a trois ans que）"],
+          ["C'est trois ans que", "搭配后文现在时 nous habitons 表达持续至今的时长用 il y a … que，不用 c'est … que"],
+          ["Il est trois ans que", "搭配后文现在时 nous habitons，il est 不构成持续时长句型"]
+        ],
+        "y": "il y a + 时长 + que + 现在时表示动作从过去持续至今（相当于 depuis），区别于表过去点的 il y a + 时长",
+        "g": "ci-il-y-a-voila"
+      },
+      {
+        "s": "J'ai obtenu mon diplôme [il y a] cinq ans, à l'université de Lyon.",
+        "z": "我五年前在里昂大学拿到了文凭。",
+        "x": [
+          ["depuis", "主句动词 ai obtenu 为过去一次性完成动作，表「五年前」不能用表持续至今的 depuis"],
+          ["dans", "ai obtenu 为过去完成动作，dans + 时长用于从现在往后算的将来"],
+          ["il est", "搭配主句过去完成动作 ai obtenu 与 cinq ans 表「五年前」须用 il y a，不用报钟点的 il est"]
+        ],
+        "y": "il y a + 时长搭配过去完成动作（ai obtenu）表示「……以前」",
+        "g": "ci-il-y-a-voila"
+      },
+      {
+        "s": "Regarde autour de nous : [voici notre billet et voilà] notre train qui entre en gare !",
+        "z": "看看周围：这是我们的车票，看，我们的火车进站了！",
+        "x": [
+          ["il est notre billet et il est", "当面呈现眼前带限定词名词短语 notre billet 与 notre train，不能用人称代词 il est"],
+          ["il fait notre billet et il fait", "il fait 用于说天气，不能当面指出 notre billet 与 notre train"],
+          ["ce sont notre billet et ce sont", "notre billet 与 notre train 各自为单数名词，不能用复数 ce sont"]
+        ],
+        "y": "当面把眼前的人或物呈现给对方看用 voici（较近或引出下文）与 voilà（较远、现场指出或总结上文）",
+        "g": "ci-il-y-a-voila"
+      },
+      {
+        "k": "t",
+        "s": "Dans cette rue calme, on aime flâner : [il y a] deux petites librairies indépendantes.",
+        "a": [],
+        "h": "avoir（无人称存在表达，复数前不变形）",
+        "z": "在这条安静的街上大家喜欢漫步：有两家小型独立书店。",
+        "y": "按提示用 avoir 构成的无人称存在表达 il y a，后接复数名词 deux petites librairies 仍保持单数不变",
+        "g": "ci-il-y-a-voila"
+      },
+      {
+        "k": "f",
+        "s": "Tout le monde connaît Madame Laurent : {elle est la directrice} du lycée depuis cinq ans.",
+        "r": [],
+        "z": "大家都认识洛朗女士：她担任这所中学的校长已经五年了。",
+        "y": "表示某一机构中定指的特定职务（la directrice du lycée）时，elle est + 定冠词 + 职务合法（指认身份时 C'est la directrice du lycée 同样成立），原句正确",
+        "g": "ci-job-modified"
+      },
+      {
+        "s": "Dans une biographie en style soutenu, on lit : « Bien qu'il soit jeune, il est très bon médecin. » Cette tournure sans article est [acceptable en style soigné, à reconnaître à la lecture].",
+        "z": "在书面语传记中读到「虽然年轻，他却是一位很出色的医生（il est très bon médecin）」，这种不带冠词的写法属于：书面语中可成立，读到能认。",
+        "x": [
+          ["obligatoire dans toute conversation courante", "日常对话中职业带评价修饰语通常加冠词并用 c'est un très bon médecin，无冠词并非日常强制"],
+          ["strictement impossible en français", "题干标明 biographie 与 style soutenu 语境，少数带评价形容词的职业表语允许不加冠词，不能判为不存在"],
+          ["réservée aux noms de pays", "此用法见于职业和身份表语（如 très bon médecin、excellente musicienne），与国名无关"]
+        ],
+        "y": "书面语中少数带程度/评价修饰的职业表语可保留无冠词（il est très bon médecin），读到能认；日常通常加冠词并用 c'est",
+        "g": "ci-job-modified"
+      },
+      {
+        "s": "Dans un portrait littéraire, on lit : « Il est un écrivain attentif aux paysages de son enfance. » Cette tournure avec « il est un » devant un métier qualifié est [attestée en style littéraire (à reconnaître), alors qu'on emploie « c'est » pour présenter quelqu'un].",
+        "z": "在书面人物刻画中读到「Il est un écrivain attentif aux paysages de son enfance」，这种在带修饰语的职业前用 il est un 的写法属于：书面语偶见书证、读到能认，日常指认介绍用 c'est。",
+        "x": [
+          ["la forme recommandée pour présenter un collègue à l'oral", "日常口头指认、介绍人物用 c'est un …，日常口头介绍一般不用 il est un + 职业"],
+          ["grammaticalement impossible même dans un portrait littéraire", "题干标明 portrait littéraire 且职业带修饰语 attentif aux paysages，此类书面人物刻画用法有真实书证，读到能认"],
+          ["interchangeable avec « il est écrivain » sans article dans un dialogue courant", "题干标明 portrait littéraire 且带修饰语 attentif aux paysages，书面人物刻画与无修饰职业表语在语体和表达重点上均有区别"]
+        ],
+        "y": "指认、介绍人物用 c'est；规范教学不推荐 il est un + 职业（无修饰时通常不说）；书面人物刻画中带修饰语的用法读到能认",
+        "g": "ci-job-modified"
+      },
+      {
+        "s": "Voici le docteur Moreau : [c'est le chirurgien] qui a opéré mon père l'an dernier.",
+        "z": "这位是莫罗医生：去年给我父亲动手术的就是这位外科医生。",
+        "x": [
+          ["il est un chirurgien", "前文 Voici le docteur Moreau 为介绍指认语境，且后文特指为我父亲动手术的那位外科医生，须用 c'est le chirurgien；指认介绍语境不用 il est un + 职业"],
+          ["c'est chirurgien", "c'est 后接带关系从句 qui a opéré 限定的职业名词须带冠词，不能省略冠词"],
+          ["il est chirurgien", "空后带有限制性关系从句 qui a opéré mon père，无冠词表语不能直接带此类特指关系从句，须加定冠词并用 c'est le chirurgien"]
+        ],
+        "y": "初次介绍并带关系从句特指某位职业人士时，用指认句式 c'est + 定冠词 le（规范教学不推荐指认语境用 il est un + 职业）",
+        "g": "ci-job-modified"
+      },
+      {
+        "s": "Ma cousine adore les animaux : après ses études, [elle est vétérinaire] de campagne.",
+        "z": "我表妹非常喜欢动物：毕业后她当了乡村兽医。",
+        "x": [
+          ["elle est vétérinaires", "主语 Ma cousine 为单数，表语职业名词须用单数 vétérinaire，不加复数 -s"],
+          ["c'est vétérinaire", "vétérinaire de campagne 不带冠词时不能接在 c'est 后面"],
+          ["elle a vétérinaire", "承接 Ma cousine 说明职业身份用系动词 être（elle est），不用 avoir"]
+        ],
+        "y": "de campagne 说明兽医的执业细分类别而非主观评价，无冠词继续用 elle est（指认介绍才加冠词改用 c'est une vétérinaire de campagne）",
+        "g": "ci-job-category"
+      },
+      {
+        "s": "Sur la côte aujourd'hui, [il fait du vent et du soleil, et il y a] quelques nuages à l'horizon.",
+        "z": "今天海边有风也有太阳，天边还有几朵云。",
+        "x": [
+          ["il est du vent et du soleil, et il est", "结合 Sur la côte 与 quelques nuages，描述刮风、出太阳等天气用 il fait 或 il y a，不用 il est"],
+          ["c'est du vent et du soleil, et c'est", "结合 Sur la côte 与 quelques nuages，描述室外天气现象不用指认结构 c'est"],
+          ["il pleut du vent et du soleil, et il fait", "pleuvoir 表示下雨，不能直接带 du vent et du soleil 作宾语"]
+        ],
+        "y": "描述刮风、出太阳等天气现象可用 il fait + 部分冠词（il fait du vent / du soleil），也常与表存在的 il y a 并存",
+        "g": "ci-weather-il-fait"
+      },
+      {
+        "s": "En montagne cet hiver, selon l'altitude, [il pleut dans la vallée, il neige sur les pistes et il gèle] la nuit.",
+        "z": "今年冬天在山区，随海拔不同，山谷里下雨、雪道上下雪，夜里还会结冰。",
+        "x": [
+          ["il fait pluie dans la vallée, il fait neige sur les pistes et il fait gel", "结合 montagne 与 cet hiver，下雨、下雪、结冰各有专用无人称天气动词（il pleut / il neige / il gèle），不说 *il fait pluie / neige / gel"],
+          ["c'est pluie dans la vallée, c'est neige sur les pistes et c'est gel", "结合 montagne 与 cet hiver，描述雨雪结冰天气用专用无人称动词，不用 c'est + 无冠词名词"],
+          ["il est pleut dans la vallée, il est neige sur les pistes et il est gèle", "结合 montagne 与 cet hiver，pleut、neige、gèle 本身已是变位动词，前面不能再叠加系动词 est"]
+        ],
+        "y": "下雨（il pleut）、下雪（il neige）、结冰（il gèle）等有专用无人称天气动词，不用 il fait",
+        "g": "ci-weather-il-fait"
+      },
+      {
+        "s": "Ne bois pas ce café oublié sur la table : [il est froid] maintenant.",
+        "z": "别喝桌上那杯放凉的咖啡了：它现在凉了。",
+        "x": [
+          ["il fait froid", "空前明确指代具体物体 ce café（而非室外天气），说咖啡凉了须用 il est froid，不用说天气的 il fait froid"],
+          ["il a froid", "ce café 是无生命物体，说物体凉了用 il est froid，表人自身感到冷才用 avoir froid"],
+          ["elle est froide", "空前指代阳性名词 ce café，须用阳性主语与形容词 il est froid，不用阴性 elle est froide"]
+        ],
+        "y": "分清天气冷（il fait froid）、物体凉或人态度冷淡（il est froid）与人感觉冷（j'ai froid）",
+        "g": "ci-weather-il-fait"
+      },
+      {
+        "s": "Aujourd'hui, [le temps est] particulièrement doux pour un mois de janvier.",
+        "z": "今天天气在一月份来说格外温和。",
+        "x": [
+          ["le temps fait", "具体天气名词 le temps 作主语时配系动词 être（est doux），不用 faire"],
+          ["le temps a", "具体天气名词 le temps 配形容词 doux 用 être，不用 avoir"],
+          ["le temps c'est", "句首已有明确主语 le temps 且无逗号左移话题，不能直接连写 le temps c'est"]
+        ],
+        "y": "具体天气名词（le temps、la journée、le ciel）作主语时，后面配系动词 être + 配合形容词",
+        "g": "ci-weather-il-fait"
+      },
+      {
+        "k": "f",
+        "s": "Comme j'ai oublié mon manteau, {je suis froid} maintenant en attendant le bus.",
+        "r": ["j'ai froid"],
+        "h": "如有错，保留原词 froid 并仅替换前面动词",
+        "z": "因为忘了带大衣，我现在等公交车时觉得很冷。",
+        "y": "表达人自身感觉冷用 avoir（j'ai froid），不用 être（être froid 指人态度冷淡或物体变凉）；按提示保留 froid 仅替换动词 → j'ai froid",
+        "g": "ci-weather-il-fait"
+      },
+      {
+        "s": "— [Qui est-ce ?] — Ce sont mes cousins de Lyon qui viennent passer le week-end.",
+        "z": "——这是谁？——是我从里昂来过周末的表兄弟们。",
+        "x": [
+          ["Qu'est-ce que c'est ?", "答句 mes cousins 指人，问人须用 Qui est-ce ?，问物才用 Qu'est-ce que c'est ?"],
+          ["Qui c'est-il ?", "后文答句 mes cousins 指人，法语没有叠用 c'est 和 -il 的问式，标准单数问人为 Qui est-ce ?"],
+          ["Qui est-il ce ?", "后文答句 mes cousins 指人，倒装形式应为 Qui est-ce ?，不能在 est 后同时放 il 和 ce"]
+        ],
+        "y": "即使答句是复数 Ce sont mes cousins，现代法语问人身份常规保持单数 Qui est-ce ?",
+        "g": "ci-questions-singular"
+      },
+      {
+        "s": "— [Qu'est-ce que c'est ?] — Ce sont des épices que j'ai rapportées du Maroc.",
+        "z": "——这些是什么？——是我从摩洛哥带回来的香料。",
+        "x": [
+          ["Qui est-ce ?", "答句 des épices 是物品，问物须用 Qu'est-ce que c'est ?，问人才用 Qui est-ce ?"],
+          ["Qu'est-ce qui c'est ?", "后文答句 des épices 是事物，辨认事物问句固定写作 Qu'est-ce que c'est ?，中间用 que 而非 qui"],
+          ["Qu'est-ce c'est ?", "后文答句 des épices 是事物，问物辨认固定写作 Qu'est-ce que c'est ?，中间不能漏掉 que"]
+        ],
+        "y": "即使答句是复数 Ce sont des épices，问物身份常规仍保持单数 Qu'est-ce que c'est ?",
+        "g": "ci-questions-singular"
+      },
+      {
+        "k": "t",
+        "s": "— [Qui est-ce] ? — Ce sont les nouveaux voisins du troisième étage.",
+        "a": [],
+        "h": "问人身份（以 Qui 开头，标准单数倒装，不用 que c'est）",
+        "z": "——这是谁？——是三楼的新邻居们。",
+        "y": "按提示以 Qui 开头用标准单数倒装询问人物身份，即使回答为复数，常规问法仍保持单数 Qui est-ce（口语虽见 Qui c'est，但不属倒装）",
+        "g": "ci-questions-singular"
+      },
+      {
+        "k": "f",
+        "s": "— {Qui est-ce} ? — Ce sont mes deux collègues de Bruxelles.",
+        "r": [],
+        "z": "——这是谁？——是我从布鲁塞尔来的两位同事。",
+        "y": "答句为复数 Ce sont mes deux collègues 时，现代法语问人身份常规仍保持单数 Qui est-ce ?，原句正确",
+        "g": "ci-questions-singular"
+      },
+      {
+        "s": "Entre amis, pour demander familièrement ce qu'est un objet posé sur la table, on entend souvent : « [C'est quoi ?] »",
+        "z": "在朋友之间，口头随意问桌上的东西是什么时常听到：「这是什么？」",
+        "x": [
+          ["C'est qui ?", "题干询问的是 un objet（物品），口语后置问物用 C'est quoi ?，问人才用 C'est qui ?"],
+          ["Il est quoi ?", "题干询问的是 un objet（物品），口语后置问物用中性指示代词 C'est quoi ?，不用人称代词 Il est quoi ?"],
+          ["C'est que ?", "题干 Entre amis 问 un objet，句末重读位置问「什么」须用重读形式 quoi，不能用弱形式 que"]
+        ],
+        "y": "熟人口语常把疑问词后置作 C'est quoi ?（问物）或 C'est qui ?（问人），属口语常见变体",
+        "g": "ci-questions-singular"
+      },
+      {
+        "s": "Entre amis, en entendant frapper à la porte, on demande familièrement qui arrive : « [C'est qui ?] »",
+        "z": "在朋友之间，听到敲门声时随意问是谁来了，常说：「谁呀？」",
+        "x": [
+          ["C'est quoi ?", "题干询问的是 qui arrive（问人），口语后置问人用 C'est qui ?，问物才用 C'est quoi ?"],
+          ["Il est qui ?", "题干标明 familièrement 问门口是谁，口语后置身份问句用中性 C'est qui ?，不用人称代词 Il est qui ?"],
+          ["C'est que ?", "题干问 qui arrive（人），句末重读位置问人用 qui，不能用弱形式 que"]
+        ],
+        "y": "熟人口语常把疑问词后置问人作 C'est qui ?（问物作 C'est quoi ?），属口语常见变体",
+        "g": "ci-questions-singular"
+      },
+      {
+        "s": "Dans une lettre officielle adressée à la mairie, pour garder un registre soutenu, on préfère écrire : « [Il est indispensable de] rénover cette école. »",
+        "z": "在写给市政厅的正式信函中，为了保持书面语体，更常写：「翻修这所学校势在必行。」",
+        "x": [
+          ["Il est indispensable à", "形式主语预示后文带宾语的不定式 rénover cette école，介词须用 de 而非 à"],
+          ["C'est indispensable à", "后文不定式自带宾语 cette école，属预示后文结构，不能用回指前文的 à"],
+          ["Il fait indispensable de", "后接 rénover cette école 表达「做某事很有必要」用系动词 être（Il est），不用 il fait"]
+        ],
+        "y": "预示后文带宾语的不定式用 de；正式书面语推荐 Il est + 形容词 + de（日常口语也常说 C'est + 形容词 + de，两者均合法）",
+        "g": "ci-adj-de-vs-a"
+      },
+      {
+        "k": "f",
+        "s": "Dans une conversation entre amis : « {C'est difficile de} trouver un appartement dans ce quartier. »",
+        "r": [],
+        "z": "在朋友聊天中：「在这个街区找公寓很难。」",
+        "y": "预示后文带宾语的不定式 trouver un appartement 用 de；日常口语常用 C'est difficile de（书面语推荐 Il est difficile de），两者均合法，原句正确",
+        "g": "ci-adj-de-vs-a"
+      },
+      {
+        "s": "Ma directrice est très ouverte : [elle est facile à] convaincre dès qu'on lui présente des chiffres précis.",
+        "z": "我的女主管很开明：只要给她拿出准确的数据，她很容易被说服。",
+        "x": [
+          ["elle est facile de", "主语 elle 指代具体的人 Ma directrice 且是 convaincre 的逻辑宾语（后不再带宾语），须用介词 à 而非形式主语结构的 de"],
+          ["elle est facile pour", "主语 elle 回指 Ma directrice，形容词 facile 后接表承受义的不定式 convaincre 须用介词 à，不用 pour"],
+          ["elle est facile à la", "主语 elle 本身已是 convaincre 的逻辑直接宾语，不定式前不能再重复同指直宾代词 la"]
+        ],
+        "y": "具体人或物作主语（如 elle 指 Ma directrice）且同时是不定式的动作承受者时，用「主语 + être + 形容词 + à + 不定式」，不再重复直宾代词",
+        "g": "ci-adj-de-vs-a"
+      },
+      {
+        "k": "f",
+        "s": "Ce roman policier, c'est vraiment passionnant {à le lire}.",
+        "r": ["à lire"],
+        "h": "如有错，保留介词 à 修改划线部分",
+        "z": "这本侦探小说读起来真是扣人心弦。",
+        "y": "保留介词 à 回指前文 ce roman policier 时，主语本身已是不定式的直接宾语，不定式前不能再重复直宾代词 le → à lire（若改用 de 才配代词写作 de le lire）",
+        "g": "ci-adj-de-vs-a"
+      },
+      {
+        "k": "f",
+        "s": "Ce manuel technique est très simple {à traduire en chinois}.",
+        "r": [],
+        "z": "这本技术手册翻译成中文非常简单。",
+        "y": "主语 ce manuel 是 traduire 的逻辑直接宾语，不定式不再重复直宾，但可以保留方式或目标语言补语 en chinois，原句正确",
+        "g": "ci-adj-de-vs-a"
+      },
+      {
+        "s": "Ne cherche plus l'entrée de la gare : [c'est ici], juste après le feu rouge.",
+        "z": "别再找火车站入口了：就在这儿，过了红绿灯就是。",
+        "x": [
+          ["il est ici", "后接地点副词 ici 且空前 l'entrée de la gare 全为阴性名词，泛指指认地点用中性 c'est ici，不能用阳性 il est"],
+          ["il y a ici", "回答 l'entrée de la gare 的位置，il y a 后须接名词说明某处「有」什么，不能直接接地点副词 ici"],
+          ["c'est à ici", "回答 l'entrée de la gare 的位置，ici 本身是地点副词，前面不能再加介词 à"]
+        ],
+        "y": "c'est 可直接接地点副词（ici、là-bas、en face）交代位置",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "s": "Tiens, prends tout ce qui est sur la table : [c'est pour toi] !",
+        "z": "拿着，把桌上的东西都拿去吧：都是给你的！",
+        "x": [
+          ["il est pour toi", "空前 tout ce qui est sur la table 为泛指整体而非具体阳性单数名词，不能用 il est"],
+          ["ça est pour toi", "承接前文 tout ce qui est sur la table，中性主语在系动词 être 前缩合写作 c'est，不能写作 *ça est"],
+          ["il y a pour toi", "承接前文 sur la table 交代受益对象，il y a 后须接名词表示存在，不能直接接介词短语"]
+        ],
+        "y": "c'est + pour + 重读代词/名词用来交代受益对象",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "s": "Tu as déjà lancé les dés : maintenant, [c'est à toi de] jouer.",
+        "z": "你已经掷过骰子了：现在轮到你出招了。",
+        "x": [
+          ["il est à toi de", "后接不定式 jouer 表达「轮到某人做某事」固定用 c'est à + 重读代词 + de，不用 il est"],
+          ["c'est pour toi de", "后接不定式 jouer 表达「轮到你」须用介词 à，不用 pour"],
+          ["c'est toi de", "重读代词 toi 前须带介词 à 构成 c'est à toi de jouer，不能省略 à"]
+        ],
+        "y": "固定结构 c'est à + 人 + de + 不定式表示「轮到某人做某事」",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "k": "t",
+        "s": "Chaque semaine, la réunion d'équipe, [c'est à] neuf heures précises.",
+        "a": [],
+        "h": "说明现行安排，用可省音的中性主语 + être + 介词 à，与 « La réunion commence » 同时态",
+        "z": "每周的团队例会都安排在整整九点。",
+        "y": "Chaque semaine 只表示每周重复。提示中的 commence 是现在时，所以 être 也用现在时。中性代词 ce 在 est 前省音，再接 à neuf heures précises，填 c'est à。",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "k": "f",
+        "s": "— Ce parapluie oublié dans l'entrée, il est à qui ? — {C'est à moi}, merci !",
+        "r": [],
+        "z": "——落在门厅里的这把伞是谁的？——是我的，谢谢！",
+        "y": "用 c'est à + 重读代词（C'est à moi）交代物品归属自然合法（配具体主语说 Il est à moi 同样成立），原句正确",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "k": "f",
+        "s": "Où se trouve la poste ? — {La poste, il est} juste en face de la boulangerie.",
+        "r": ["La poste, c'est", "La poste, elle est"],
+        "h": "如有错，保留话题 La poste, 并用系动词 être 修改划线部分",
+        "z": "邮局在哪儿？——邮局就在面包店正对面。",
+        "y": "poste 为阴性名词（la poste），按提示保留话题 La poste, 并配 être 时，指认位置用 La poste, c'est，复指阴性主语定位用 La poste, elle est，不能用阳性 il est",
+        "g": "ci-cest-adv-prep"
+      },
+      {
+        "s": "Voici notre nouvelle collègue de Lyon : [c'est une Française] très dynamique.",
+        "z": "这位是我们从里昂来的新同事：她是一位很有活力的法国人。",
+        "x": [
+          ["ça est une Française", "前文 Voici notre nouvelle collègue 为介绍指认语境，中性主语在系动词 être 前须缩合写作 c'est，不能写作 *ça est"],
+          ["c'est française", "前文 Voici notre nouvelle collègue 指具体的人，c'est 后不能直接接无冠词国籍形容词"],
+          ["elle est la française", "前文 Voici notre nouvelle collègue 初次介绍「一位」法国女性而非特指，且带冠词指人名词须大写（la Française）"]
+        ],
+        "y": "国籍词带冠词作指人名词时首字母大写，介绍指认时与 c'est 连用（c'est une Française）",
+        "g": "ci-nationality-cap"
+      },
+      {
+        "s": "Dans la phrase « C'est une Canadienne qui parle français », pourquoi « Canadienne » prend-il une majuscule mais pas « français » ? — Parce que « Canadienne » est [un nom de nationalité avec article, alors que « français » est un nom de langue].",
+        "z": "在「C'est une Canadienne qui parle français」中，为什么 Canadienne 大写而 français 不大写？因为前者是带冠词的国籍名词，后者是语言名称。",
+        "x": [
+          ["un adjectif de nationalité, alors que « français » est un nom d'habitant", "与词性相反：带冠词 une 的 Canadienne 是指人名词（大写），parle 后的 français 是语言名（小写）"],
+          ["placé au milieu de la phrase, alors que « français » est à la fin", "题干中 Canadienne 取大写取决于词性（带冠词 une 的指人名词 vs 语言名），与在句中位置无关"],
+          ["un nom de pays, alors que « français » est un nom de religion", "Canadienne 指某国人而非国名，français 此处指语言而非宗教"]
+        ],
+        "y": "国籍词作指人名词大写（une Canadienne），语言名称（français）首字母小写",
+        "g": "ci-nationality-cap"
+      },
+      {
+        "s": "Laquelle de ces phrases applique la norme de majuscule des nationalités, langues et religions ? — [Il est belge, parle néerlandais et est catholique.]",
+        "z": "以下哪一句符合国籍、语言与宗教名称的大小写规范？——他是比利时人，说荷兰语，是天主教徒。",
+        "x": [
+          ["C'est un belge, il parle néerlandais et est catholique.", "题干考查 nationalités 大小写规范：带不定冠词 un 的指人国籍名词首字母须大写（un Belge），不能小写为 un belge"],
+          ["C'est un Belge, il parle le Néerlandais avec ses amis.", "题干考查 langues 大小写规范：语言名称首字母小写（le néerlandais），不随国籍名词大写"],
+          ["C'est un Catholique qui vit près de Bruxelles.", "题干考查 religions 大小写规范：宗教名词首字母小写（un catholique），不套用国籍名词的大写规则"]
+        ],
+        "y": "无冠词国籍形容词（belge）、语言名（néerlandais）和宗教名词（catholique）首字母均小写；带冠词指某国人的名词（un Belge）才大写",
+        "g": "ci-nationality-cap"
+      },
+      {
+        "s": "Laquelle de ces phrases applique la norme de majuscule pour les habitants et les langues ? — « [C'est une Suisse qui parle couramment l'allemand.] »",
+        "z": "以下哪一句符合居民名词与语言名称的大小写规范？——「她是一位能流利说德语的瑞士人。」",
+        "x": [
+          ["C'est une suisse, elle parle couramment l'allemand.", "题干考查 habitants 大小写规范：带冠词 une 的指人国籍名词首字母须大写（une Suisse），不能小写"],
+          ["Elle est suisse et parle très bien l'Allemand.", "题干考查 langues 大小写规范：语言名称首字母须小写（l'allemand），不能大写"],
+          ["Voici une suisse qui enseigne l'Allemand à Genève.", "题干考查 habitants 与 langues 规范：带冠词指人国籍名词须大写（une Suisse），而语言名称须小写（l'allemand），此处大小写正好颠倒"]
+        ],
+        "y": "带冠词指某国人的名词大写（une Suisse），语言名称（l'allemand）首字母小写",
+        "g": "ci-nationality-cap"
+      },
+      {
+        "s": "Pour présenter un invité de Montréal en respectant les majuscules (habitant, langue, religion), on écrit : « [C'est un Canadien qui parle français et anglais.] »",
+        "z": "介绍一位来自蒙特利尔的客人并遵守居民、语言与宗教名称的大小写规范，应写作：「他是一位说法语和英语的加拿大人。」",
+        "x": [
+          ["C'est un canadien, il parle très bien le français.", "题干考查 habitant 大小写规范：带不定冠词 un 的指人国籍名词首字母须大写（un Canadien），不能小写"],
+          ["Il est canadien, mais il parle couramment le Français.", "题干考查 langue 大小写规范：语言名称首字母须小写（le français），不能大写"],
+          ["C'est un Canadien qui est aussi un Protestant convaincu.", "题干考查 religion 大小写规范：宗教名词首字母须小写（un protestant），不随国籍名词大写"]
+        ],
+        "y": "带冠词指某国人的名词首字母大写（un Canadien），语言名（français、anglais）与宗教名（protestant）首字母均小写",
+        "g": "ci-nationality-cap"
+      },
+      {
+        "s": "Non, regarde mieux : dans ce bol, [ce n'est pas du sucre, et sur la liste, ce ne sont pas des] erreurs.",
+        "z": "不，再仔细看看：这个碗里装的不是糖，清单上这些也不是错误。",
+        "x": [
+          ["ce n'est pas de sucre, et sur la liste, ce ne sont pas d'", "空前 dans ce bol 与空后 erreurs 前为系动词 être 的否定，须保留部分冠词 du 和不定冠词 des，不改为 de / d'"],
+          ["il n'est pas du sucre, et sur la liste, ils ne sont pas des", "后接带冠词名词短语 du sucre 与 des erreurs，否定指认须用中性 ce n'est pas / ce ne sont pas，不用人称代词"],
+          ["ce est ne pas du sucre, et sur la liste, ce sont ne pas des", "空前 dans ce bol 与空后 erreurs 的否定副词 ne … pas 须夹住变位动词 est / sont（且 ce 在 est 前省音作 c'est / n'est），不能把 ne 放在动词后面"]
+        ],
+        "y": "c'est / ce sont 的否定作 ce n'est pas / ce ne sont pas，且 être 否定后保留部分冠词（du）和不定冠词（des），不改 de / d'",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "Hier soir, dîner sur la terrasse face au port, [c'était] vraiment inoubliable !",
+        "z": "昨晚在面朝港口的露台上吃晚饭，真是令人难忘！",
+        "x": [
+          ["c'est", "句首有明确过去时间锚 Hier soir 描述昨晚的体验，须用未完成过去时 c'était"],
+          ["il était", "空前为不定式事件 dîner sur la terrasse，评价整件事须用中性 c'était，不用人称代词 il était"],
+          ["ce sera", "Hier soir 表示昨天晚上，不能用表示将来的 ce sera"]
+        ],
+        "y": "c'est 可随时间变化时态：过去印象用 c'était，将来用 ce sera，条件式用 ce serait，完成经历日常用 ça a été",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "N'oublie pas la conférence de demain : [ce sera] une belle occasion de rencontrer les auteurs.",
+        "z": "别忘了明天的讲座：那将会是一次见到作者们的好机会。",
+        "x": [
+          ["il sera", "后接带限定词名词短语 une belle occasion，指认评价须用中性 ce sera，不用人称代词 il sera"],
+          ["c'était", "前文有明确将来时间锚 demain，须用简单将来时 ce sera，不能用过去的 c'était"],
+          ["il était", "后接带限定词名词短语 une belle occasion 且有将来时间锚 demain，既不能用人称代词 il，也不能用未完成过去时 était"]
+        ],
+        "y": "c'est 的简单将来时作 ce sera（后接带限定词名词短语时仍保持中性 ce）",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "Si nous réservions dès aujourd'hui, [ce serait] beaucoup plus simple pour tout le groupe.",
+        "z": "如果我们今天就预订，对全团来说就会省事得多。",
+        "x": [
+          ["ce sera", "前句 Si nous réservions 为 si + 未完成过去时假设，主句中性评价须用条件式 ce serait，不用直陈式将来时 ce sera"],
+          ["il serait", "空前 Si nous réservions 为假设条件而非具体阳性名词，评价整件事须用中性 ce serait，不用人称代词 il serait"],
+          ["c'était", "前句 Si nous réservions dès aujourd'hui 指向现在/将来的非真实假设，主句不用未完成过去时 c'était"]
+        ],
+        "y": "c'est 的条件式现在时作 ce serait，常用于 si + 未完成过去时的假设结果句",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "— Vous avez réussi à tout organiser hier ? — Oui, et finalement [ça a été] plus facile que prévu !",
+        "z": "——你们昨天顺利把一切都安排好了吗？——是的，结果比预想的要容易！",
+        "x": [
+          ["c'est été", "承接前句 Vous avez réussi à tout organiser hier，être 的复合过去时以 avoir 作助动词（a été），不能写作 *c'est été"],
+          ["ce a été", "承接前句 Vous avez réussi à tout organiser hier，日常复合过去时用 ça a été（书面偶见带软音符的 ç'a été），不能不省音直写 *ce a été"],
+          ["il a été", "前句 Vous avez réussi à tout organiser hier 是整件事而非阳性单数名词，且后无 de + 不定式或 que 从句，不能用 il a été，中性事件回顾用 ça a été"]
+        ],
+        "y": "c'est 的复合过去时在日常法语中常用 ça a été（书面偶见变体 ç'a été），用于回顾整件事而非指代具体阳性名词",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "Tu as redémarré l'ordinateur ? Parfait, maintenant [ça marche] sans problème !",
+        "z": "你重启电脑了？太好了，现在运行毫无问题！",
+        "x": [
+          ["ce marche", "中性主语 ce 主要配系动词 être（及书面情态 + être），普通实义动词 marcher 前须用 ça 或 cela"],
+          ["il est marche", "承接前文 l'ordinateur，marche 已是变位动词，不能在前面叠加 il est"],
+          ["c'est marche", "承接前文 l'ordinateur，c'est 后不能直接接变位实义动词 marche"]
+        ],
+        "y": "实义动词作谓语时中性主语须用 ça / cela（ça marche、cela dépend），不能用 ce",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "k": "f",
+        "s": "Peut-on finir vite ou faut-il plus de temps ? {Ce dépend} surtout de la taille du groupe.",
+        "r": ["Ça dépend", "Cela dépend"],
+        "h": "如有错，用中性指示代词作主语修改划线部分",
+        "z": "我们能很快做完还是需要更多时间？这主要取决于团队规模。",
+        "y": "实义动词 dépendre 前不能用中性代词 ce 作主语，须改用中性指示代词 ça 或 cela → Ça dépend / Cela dépend",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "Compare ces deux phrases : « Paul, c'est mon voisin » et « [C'est Paul qui] a réparé la porte ». La seconde met en relief le sujet.",
+        "z": "对比「保罗是我的邻居」和「是保罗修好了门」，后一句通过强调句突出主语。",
+        "x": [
+          ["Paul, il est qui", "空后 a réparé la porte 构成强调主语的强调句，须以 C'est + 被强调成分 + qui 构成，不能说 *Paul, il est qui"],
+          ["C'est Paul que", "Paul 在从句 a réparé la porte 中作主语，关系代词须用 qui 而非宾语 que"],
+          ["Il est Paul qui", "空后 a réparé la porte 为强调句，主语强调固定以中性 C'est 开头，不能用人称代词 Il est"]
+        ],
+        "y": "话题前置指认（Paul, c'est mon voisin）与强调句（C'est Paul qui…）功能不同，强调主语用 C'est … qui",
+        "g": "ci-tense-neg-neutral"
+      },
+      {
+        "s": "Dans un récit historique, le passé simple singulier puis pluriel de « c'est » donne : « [Ce fut une journée décisive et ce furent] des années inoubliables. »",
+        "z": "在历史叙述中，c'est 的文学简单过去时单复数写作：「那是决定性的一天，也是令人难忘的几年。」",
+        "x": [
+          ["Ce furent une journée décisive et ce fut", "une journée 为单数须配 Ce fut，des années 为复数须配 ce furent，此处单复数颠倒"],
+          ["Ce sera une journée décisive et ce seront", "题干标明 passé simple，ce sera / ce seront 为简单将来时，与历史叙述时态不符"],
+          ["C'était une journée décisive et c'étaient", "题干标明 passé simple，c'était / c'étaient 为未完成过去时，不符要求"]
+        ],
+        "y": "文学叙事中 c'est 的简单过去时单数为 ce fut、复数为 ce furent，读到能认",
+        "g": "ci-literary-register-variants"
+      },
+      {
+        "s": "Dans un essai littéraire, pour exprimer « il y a des moments » en style soutenu, on rencontre : « [Il est des moments] où le silence vaut mieux. »",
+        "z": "在文学随笔中，用书面语表达「有些时候沉默更好」常见：「Il est des moments où le silence vaut mieux.」",
+        "x": [
+          ["C'est des moments", "题干标明 essai littéraire 与 style soutenu 语境，C'est des moments 偏日常口语指认，非文学存在式"],
+          ["Il a des moments", "题干要求以 style soutenu 表达 il y a，文学存在式用无人称 il est，不能省略 y 写作 il a"],
+          ["Il fait des moments", "题干要求以 style soutenu 表达 il y a，il fait 用于说天气，不能替代文学存在式"]
+        ],
+        "y": "书面文学中无人称单数 il est + 名词（如 Il est des moments où…）相当于 il y a，读到能认",
+        "g": "ci-literary-register-variants"
+      },
+      {
+        "s": "En français soutenu, devant un semi-auxiliaire suivi de « être », on peut lire : « [Ce doit être un malentendu ou ce peut être] un retard postal. »",
+        "z": "在正式书面法语中，ce 置于情态半助动词 + être 前可见：「这准是一场误会，或者也可能是邮寄延误。」",
+        "x": [
+          ["Ce veut être un malentendu ou ce sait être", "题干标明 français soutenu 语境配 semi-auxiliaire + être 表推测，ce 可配 devoir / pouvoir + être，不构成 *ce veut être / *ce sait être"],
+          ["Il est doit être un malentendu ou il est peut être", "题干考查 français soutenu 的 semi-auxiliaire 结构，devoir 与 pouvoir 本身已是变位情态动词，前面不能叠加 il est"],
+          ["C'est devoir être un malentendu ou c'est pouvoir être", "题干考查 français soutenu 的 semi-auxiliaire 结构，情态动词 devoir / pouvoir 须在 ce 后变位，不能写成不定式"]
+        ],
+        "y": "书面语中 ce 可置于 devoir / pouvoir + être 前（Ce doit être、Ce peut être），读到能认",
+        "g": "ci-literary-register-variants"
+      },
+      {
+        "s": "Dans un essai classique, pour dire « à mon avis / il me semble » en incise vieillie, on reconnaît : « Votre raisonnement reste solide, [ce me semble]. »",
+        "z": "在古典随笔中，用旧式典雅插入语表达「依我看」可见：「您的推理依然站得住脚，依我看。」",
+        "x": [
+          ["c'est me semble", "旧式插入语由中性主语 ce 直接配变位动词 semble 构成（ce me semble），不能写作 *c'est me semble"],
+          ["ce moi semble", "动词 sembler 前的间接宾语人称代词须用弱代词 me，不能用重读代词 moi"],
+          ["ça me semble est", "题干考查 incise vieillie 插入语，固定写作 ce me semble，末尾不能多余叠用 est"]
+        ],
+        "y": "旧式或典雅书面语中可见插入语 ce me semble（相当于 il me semble），读到能认",
+        "g": "ci-literary-register-variants"
+      },
+      {
+        "s": "Dans un texte classique, on lit la rare interrogation plurielle : « [Qui sont-ce] donc ? — Ce sont des messagers venus de la ville. »",
+        "z": "在古典文本中可见罕见的复数倒装问句：「这究竟是些什么人？——是从城里来的信使。」",
+        "x": [
+          ["Qui sont-ils ce", "题干 texte classique 展示罕见书面复数倒装，不能在 sont 后同时保留 ils 和 ce"],
+          ["Qu'est-ce sont", "题干 texte classique 展示罕见书面复数倒装，法语不存在 *Qu'est-ce sont"],
+          ["Qui c'est-ont", "题干 texte classique 展示罕见书面复数倒装，c'est 不能直接拼成 *c'est-ont"]
+        ],
+        "y": "古典或极正式书面语中偶见复数倒装 Qui sont-ce ?（当代常规单数问法为 Qui est-ce ?），读到能认",
+        "g": "ci-literary-register-variants"
+      },
+      {
+        "s": "En français soutenu, la variante graphique de « ça a été » au passé composé (élision de « ce » avec cédille devant « a ») s'écrit : « [Ç'a été] une rencontre inattendue. »",
+        "z": "在正式书面法语中，ça a été 的复合过去时书面省音变体（ce 在 a 前加软音符）写作：「Ç'a été une rencontre inattendue.」",
+        "x": [
+          ["C'a été", "题干考查 élision de ce avec cédille devant a：字母 c 在元音 a 前须加软音符写作 Ç'a été，不写 *C'a été"],
+          ["Ce a été", "题干标明 élision devant a：ce 在元音 a 前须省音并加软音符（Ç'a été），不直接分写 *Ce a été"],
+          ["Ç'est été", "题干考查 passé composé 书面变体，être 的复合过去时以 avoir 作助动词（a été），不能用 *est été"]
+        ],
+        "y": "复合过去时书面变体 ç'a été 由 ce 在 a 前省音加软音符构成（日常多用 ça a été），读到能认",
+        "g": "ci-literary-register-variants"
+      }
+    ],
+    "passif": [
+      {
+        "s": "Madame Mercier, [vous êtes invitée] à prononcer le discours d'ouverture vendredi.",
+        "z": "梅西耶女士，谨邀请您周五发表开幕致辞。",
+        "x": [
+          ["vous êtes invités", "称呼 Madame Mercier 为单数女性，礼貌单数 vous 的过去分词用阴性单数 invitée，不加复数 -s"],
+          ["vous êtes invité", "Madame Mercier 为女性，礼貌单数 vous 的过去分词须加阴性 -e"],
+          ["vous avez invité", "空后 à prononcer le discours 表示 Madame Mercier 受邀发言（被动语态），而非主动邀请别人"]
+        ],
+        "y": "礼貌单数 vous 作被动主语时，动词用复数 êtes，过去分词按实际指代人的性别和单数配合（Madame Mercier → invitée）",
+        "g": "passif-formation"
+      },
+      {
+        "k": "f",
+        "s": "Chère Madame, vous êtes {invité} à la réception organisée vendredi soir.",
+        "r": ["invitée"],
+        "z": "尊敬的女士，谨邀请您出席周五晚上的招待会。",
+        "y": "称呼 Chère Madame 表明礼貌单数 vous 指一位女性，被动过去分词须配合为阴性单数 invitée",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Le directeur et la directrice [ont été reçus] ce matin par la ministre.",
+        "z": "男主管和女主管今天上午受到了部长的接见。",
+        "x": [
+          ["ont été reçues", "并列主语含阳性 Le directeur 与阴性 la directrice，混合性别复数过去分词用阳性复数 reçus"],
+          ["ont été reçue", "并列主语含阳性名词且为复数，过去分词不能用阴性单数 reçue"],
+          ["ont été reçu", "被动复合过去时的实义分词须与复数主语配合加 -s"]
+        ],
+        "y": "并列主语（含阳性和阴性）作被动主语时，动词用复数，过去分词采用阳性复数配合（reçus）",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Tu as eu des nouvelles de ta candidature ? — Non, elle [n'a pas encore été] examinée par le jury.",
+        "z": "你的申请有消息了吗？——还没有，评审团还没审核呢。",
+        "x": [
+          ["ne pas a encore été", "主语 elle 后的变位助动词 a 须被否定词 ne … pas 夹在中间，不能把 ne pas 一起放在 a 前面"],
+          ["n'a encore été pas", "主语 elle 后的否定词 pas 紧跟助动词 a 之后，不能放到 été 后面"],
+          ["n'est pas encore été", "主语 elle 搭配 examinée par le jury 构成被动复合过去时，助动词用 avoir 而非 être"]
+        ],
+        "y": "被动复合时态否定时，ne … pas 夹住变位助动词 a，短副词 encore 更常见于 pas 与 été 之间（偶见置于 été 后）",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Cette ancienne usine est en travaux : plusieurs ateliers [y ont été] aménagés l'an dernier.",
+        "z": "这座老工厂正在施工：去年里面改建了好几个工坊。",
+        "x": [
+          ["ont y été", "承接前文 usine 的地点代词 y 须置于变位助动词 ont 之前，不能插在 ont 与 été 之间"],
+          ["y ont étés", "主语 plusieurs ateliers 的复合过去时被动中 été 保持阳性单数不变，不加复数 -s"],
+          ["y sont été", "主语 plusieurs ateliers 的被动复合过去时助动词用 avoir（ont été），不用 être"]
+        ],
+        "y": "弱代词（y、en、lui 等）在被动复合时态中置于变位助动词之前（y ont été aménagés）",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Pour le dossier de Paul, trois copies [en ont été imprimées, et un reçu lui a été] remis à l'accueil.",
+        "z": "关于保罗的档案，已经印出三份副本，并在前台交给了他一张收据。",
+        "x": [
+          ["ont en été imprimées, et un reçu a lui été", "承接前文 le dossier de Paul 与空后 remis，弱代词 en 与 lui 在被动复合时态中均须置于变位助动词之前（en ont été / lui a été）"],
+          ["en ont étés imprimées, et un reçu lui a étée", "前文 trois copies 与空后 remis 构成复合过去时被动，其中 été 保持阳性单数不变，不能加复数 -s 或阴性 -e"],
+          ["en sont été imprimées, et un reçu lui est été", "前文 trois copies 与空后 remis 构成被动复合过去时，助动词须用 avoir（ont été / a été），不能用 être（*sont été / *est été）"]
+        ],
+        "y": "弱代词 en、lui（及 y）在被动复合时态中均置于变位助动词之前，且 été 保持不变",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Pour le sujet collectif « la majorité des dossiers », l'accord au pluriel donne : « La majorité des dossiers [ont été vérifiés] avant lundi. »",
+        "z": "对于集合名词主语 la majorité des dossiers，按补语复数配合写作：「大多数文件都在周一前核查完毕。」",
+        "x": [
+          ["ont été vérifiées", "补语 des dossiers（un dossier）为阳性复数，不能配阴性复数 vérifiées"],
+          ["ont étés vérifiés", "主语 la majorité des dossiers 的复合过去时被动中 été 保持阳性单数不变，不加复数 -s"],
+          ["ont été vérifié", "助动词用复数 ont 且主语补语 des dossiers 为复数，实义分词须加 -s"]
+        ],
+        "y": "集合名词 + de + 复数名词（la majorité des dossiers）常按复数补语配合（侧重整体时单数 a été vérifiée 亦可见）",
+        "g": "passif-formation"
+      },
+      {
+        "k": "x",
+        "q": "Le comité examinera votre proposition mardi prochain.",
+        "h": "改成被动句（以 Votre proposition 开头，保持原句时态、保留施动者，将时间状语放动词短语后且不加逗号）：Votre proposition…",
+        "a": [
+          "Votre proposition sera examinée par le comité mardi prochain.",
+          "Votre proposition sera examinée mardi prochain par le comité."
+        ],
+        "z": "委员会将于下周二审议您的提案。",
+        "y": "主动句为简单将来时 examinera，被动句由 être 承担简单将来时 sera，examinée 与阴性单数主语 votre proposition 配合；按提示置于动词短语后且不加逗号时，par le comité 与 mardi prochain 两种语序均合法",
+        "g": "passif-formation"
+      },
+      {
+        "s": "Depuis la panne, le technicien [n'a été vu] par personne dans le bâtiment.",
+        "z": "故障发生以来，大楼里没人见过这位技术员。",
+        "x": [
+          ["n'a pas été vu", "后文已有否定词 personne，不能再与 pas 叠用"],
+          ["n'a été personne vu", "personne 作施动者由 par 引出并位于过去分词后（par personne），不能插在 été 与 vu 之间"],
+          ["n'est été vu", "主语 le technicien 的被动复合过去时助动词用 avoir（a été），不用 être（*est été）"]
+        ],
+        "y": "ne … personne 否定被动复合过去时不加 pas，且 par personne 置于过去分词之后",
+        "g": "passif-pc-a-ete"
+      },
+      {
+        "k": "t",
+        "s": "Bonne nouvelle : notre demande de visa [a déjà été] validée par le consulat tout à l'heure !",
+        "a": ["a été déjà"],
+        "h": "用 avoir 作助动词的被动形式（加副词 déjà，日常口语表刚才已完成，与 « Nous avons reçu la réponse » 同时态）",
+        "z": "好消息：我们的签证申请刚才已经获领事馆批准了！",
+        "y": "短副词 déjà 在复合过去时被动中更常见于助动词与 été 之间（a déjà été），置于 été 后（a été déjà）亦偶见书证",
+        "g": "passif-pc-a-ete"
+      },
+      {
+        "s": "Hier soir, la maison du suspect [a été entourée par] la police en quelques minutes.",
+        "z": "昨晚，嫌疑人的房子在几分钟内被警方包围了。",
+        "x": [
+          ["a été entouré par", "主语 la maison（une maison）为阴性单数，被动过去分词须配合为 entourée"],
+          ["a entourée par", "主语 la maison du suspect 是被包围的对象且后有施动者 par la police，缺少 été 会错成主动形式"],
+          ["a étée entourée par", "复合过去时被动中 été 保持阳性单数不变，不随阴性主语加 -e"]
+        ],
+        "y": "entourer 表达具体动态包围行动（Hier soir、en quelques minutes）时倾向用 par 引出施动者（静态环绕状态才常用 de）",
+        "g": "passif-agent-par"
+      },
+      {
+        "s": "En sortant de la gare, le témoin a remarqué qu'il [était suivi par] un inconnu.",
+        "z": "走出车站时，目击者发现自己正被一个陌生人跟踪。",
+        "x": [
+          ["était suivie par", "主语 il（指代阳性名词 le témoin）为阳性单数，被动过去分词须用阳性单数 suivi，不加阴性 -e"],
+          ["avait suivi par", "后有施动者 par un inconnu 且主语 il 为被跟踪的对象，须用被动语态 était suivi par，不能用主动式 avait suivi par"],
+          ["était suivre par", "主语 il 构成被动语态须用 être + 过去分词 suivi，不能用不定式 suivre"]
+        ],
+        "y": "suivre 表示具体动态跟踪行动时倾向用 par 引出施动者（表时间先后紧接或随行状态时更常用 de；两介词视语境存在过渡区）",
+        "g": "passif-agent-par"
+      },
+      {
+        "s": "Pendant toute la visite du chantier, les journalistes [ont été accompagnés par] un ingénieur de sécurité.",
+        "z": "在整个工地参观过程中，记者们由一名安全工程师全程陪同。",
+        "x": [
+          ["ont été accompagné par", "主语 les journalistes 为阳性复数，被动过去分词须配合为 accompagnés"],
+          ["ont accompagnés par", "主语 les journalistes 是被陪同的对象，缺少 été 会错成主动形式"],
+          ["ont étés accompagnés par", "复合过去时被动中 été 保持阳性单数不变，不随复数主语加 -s"]
+        ],
+        "y": "accompagner 表达具体动态陪同行动时倾向用 par 引出施动者（静态随行状态则常用 de），且复合过去时被动中 été 不变",
+        "g": "passif-agent-par"
+      },
+      {
+        "s": "La route de montagne a été coupée [par] un éboulement tôt ce matin.",
+        "z": "今天清晨山路因塌方而中断。",
+        "x": [
+          ["de", "un éboulement 是引发道路中断的具体自然事件/原因，被动原因施事用 par，不用 de"],
+          ["à", "被动句中引出 coupée 的自然原因 un éboulement 用 par，不用 à"],
+          ["en", "en 不用于被动句引出造成 coupée 的自然事件 un éboulement"]
+        ],
+        "y": "par 既可引出有生命的动作执行者，也可引出引发事件的具体自然力量或原因",
+        "g": "passif-agent-par"
+      },
+      {
+        "k": "f",
+        "s": "Cette bourse d'études a été attribuée {par le jury aux trois lauréates}.",
+        "r": [],
+        "z": "这项奖学金已由评审团授予三位获奖者。",
+        "y": "双宾语动词变被动时，施动者 par le jury 与间接宾语 aux trois lauréates 两种先后顺序均可成立（aux trois lauréates par le jury 同样合法），原句正确",
+        "g": "passif-agent-par"
+      },
+      {
+        "k": "f",
+        "s": "Dans cette région, le fromage de chèvre {se fabrique par les bergers} au printemps.",
+        "r": ["est fabriqué par les bergers"],
+        "h": "如有错，保留动词 fabriquer、原动词时态（当下常规）与原施动者修改划线部分",
+        "z": "在这个地区，山羊奶酪在春季由牧羊人制作。",
+        "y": "代动式被动 se fabrique 不能带 par 引出施动者；按提示保留动词 fabriquer、当下常规时态与原施动者，须改回标准被动 est fabriqué par les bergers（若不交代施动者，才可删去 par 短语作 se fabrique 或 est fabriqué）",
+        "g": "passif-alternatives"
+      },
+      {
+        "s": "Attention au courant d'air : cette porte lourde [se ferme] toute seule dès qu'on la lâche.",
+        "z": "小心穿堂风：这扇沉重的门一松手就会自己关上。",
+        "x": [
+          ["est fermée", "dès qu'on la lâche 与 toute seule 描述门自动关上的动态过程，应用代动式被动 se ferme 而非表静态结果的 est fermée"],
+          ["se fermer", "主语 cette porte 后需要变位动词，不能用不定式 se fermer"],
+          ["a fermé", "主语 cette porte lourde 后无直接宾语，不是主动去关别物，不能用主动复合过去时 a fermé"]
+        ],
+        "y": "代动式被动（se ferme）强调动态过程或常规属性，区别于表静态结果的 être + 过去分词（est fermée）",
+        "g": "passif-alternatives"
+      },
+      {
+        "s": "En sortant du métro, Paul [s'est fait] voler son portefeuille dans la foule.",
+        "z": "出地铁时，保罗的钱包在人群里被偷了。",
+        "x": [
+          ["a été", "voler qqch à qqn 中人是间宾，不能说 *Paul a été volé son portefeuille，遭受损失用 se faire + 不定式"],
+          ["s'est faite", "se faire + 不定式中 fait 保持不变，且主语 Paul 为阳性，不加 -e"],
+          ["est fait", "主语 Paul 搭配 voler son portefeuille 构成代动词 se faire 复合过去时，须保留自反代词 se，不能省略"]
+        ],
+        "y": "人作主语遭遇某事时，常用替代结构 se faire + 不定式（详见 B2「被动的其他说法」）",
+        "g": "passif-alternatives"
+      },
+      {
+        "s": "Dans un communiqué officiel, pour exprimer en style soutenu qu'on lui a remis un prix, on lit : « La chercheuse [s'est vu attribuer] une bourse européenne. »",
+        "z": "在正式官方通告中，用书面语表达「有人颁给了她一项奖金」可见：「这位研究者获颁了一项欧洲奖学金。」",
+        "x": [
+          ["a été attribuée", "attribuer qqch à qqn 中「人」是间接宾语，不能直接作标准被动主语，正式语体常用 se voir + 不定式"],
+          ["s'est vue attribuer", "在 se voir + 不定式中，主语 La chercheuse 是 attribuer 的间接宾语而非直接宾语，过去分词 vu 保持不变，不加阴性 -e"],
+          ["s'est vu attribuée", "主语 La chercheuse 后接 une bourse européenne，se voir 后须接不定式 attribuer，不能接过去分词 attribuée"]
+        ],
+        "y": "主语为人且原动词带间接宾语时，正式书面语常用 se voir + 不定式替代被动（详见 B2「被动的其他说法」）",
+        "g": "passif-alternatives"
+      },
+      {
+        "s": "On reconnaît vite les vieux chênes du parc royal : le pavillon est entouré [des] mêmes arbres centenaires depuis sa construction.",
+        "z": "人们一眼就能认出皇家公园里那些老橡树：这座亭子自建成以来一直被那批百年古树环绕。",
+        "x": [
+          ["de", "前文已确指 les vieux chênes du parc royal 且空后为 mêmes arbres centenaires，须保留定冠词 les 并与 de 缩合为 des，不能省冠词作 de"],
+          ["de les", "空后 mêmes arbres centenaires 为已确指复数，介词 de 与定冠词 les 须缩合为 des，不能分写 *de les"],
+          ["du", "空后 mêmes arbres centenaires 为复数名词短语，de 与定冠词缩合须用复数 des，不用单数 du"]
+        ],
+        "y": "de 后接泛指复数省冠词（泛指即使带后置修饰也可用 de），但名词已确指（如承前复指 les mêmes…）时须保留定冠词并缩合（de + les → des）",
+        "g": "passif-agent-de"
+      },
+      {
+        "s": "Dans ce château, les murs de la grande salle sont faits [de] pierre locale.",
+        "z": "在这座城堡里，大厅的墙壁是用当地石材砌成的。",
+        "x": [
+          ["par", "pierre locale 为无冠词物质名词，说明材质构成用 fait de（或 en），不能用 par"],
+          ["à", "空后 pierre locale 说明墙壁材质，fait 后引出材质用 de，不用介词 à"],
+          ["pour", "pour 表用途而非材质，空后 pierre locale 说明材质构成须用 de"]
+        ],
+        "y": "说明材质或组成（fait de、composé de、rempli de）且后接无冠词物质名词时用 de（不用 par）",
+        "g": "passif-agent-de"
+      },
+      {
+        "k": "f",
+        "s": "La cérémonie d'ouverture sera suivie {d'un concert} dans la cour du musée.",
+        "r": [],
+        "z": "开幕式结束后将在博物馆庭院举行一场音乐会。",
+        "y": "suivre 表示时间先后紧接时常用 de（suivie d'un concert；部分语境用 par un concert 亦成立），原句正确",
+        "g": "passif-agent-de"
+      },
+      {
+        "s": "Dans cet ouvrage de référence, chaque chapitre [est précédé d']un bref résumé historique.",
+        "z": "在这部参考书中，每一章前面都有一段简短的历史提要。",
+        "x": [
+          ["est précédée d'", "主语 chaque chapitre（un chapitre）为阳性单数，过去分词须用阳性单数 précédé，不加阴性 -e"],
+          ["est précéder d'", "主语 chaque chapitre 构成被动语态须用 être + 过去分词 précédé，不能接不定式 précéder"],
+          ["a précédé d'", "chaque chapitre 是被提要置于其前的对象且后接介词 d'，须用被动 est précédé d' 而非主动 a précédé"]
+        ],
+        "y": "précéder 表示顺序在先或时间紧接的排列关系时常用 de（est précédé d'un bref résumé）",
+        "g": "passif-agent-de"
+      },
+      {
+        "s": "Dans le hall d'exposition, le ministre avançait accompagné [de] ses conseillers.",
+        "z": "在展厅里，部长在顾问们的陪同下前行。",
+        "x": [
+          ["à", "accompagné 后引出同行人员不用介词 à"],
+          ["pour", "pour 表目的，不与 accompagné 搭配引出随行人员"],
+          ["en", "en 不用于 accompagné 后引出同行的人"]
+        ],
+        "y": "accompagné、suivi、précédé 表伴随或随行状态时常用 de（带物主限定词 ses 时直接作 de ses，无冠词缩合；具体动态语境亦可用 par）",
+        "g": "passif-agent-de"
+      },
+      {
+        "s": "Cet immeuble ancien [va être rénové] dès l'automne prochain.",
+        "z": "这栋老建筑将从今年秋天起翻修。",
+        "x": [
+          ["va rénover", "主语 cet immeuble 是被翻修的对象，近将来时须用被动不定式 va être rénové，不用主动 va rénover"],
+          ["va être rénovée", "immeuble 为阳性单数名词（un immeuble），过去分词用 rénové，不加阴性 -e"],
+          ["va été rénové", "主语 cet immeuble 的近将来时被动在 aller 后须接不定式 être，不能接过去分词 été"]
+        ],
+        "y": "近将来时被动由 aller（变位）+ 被动不定式 être + 过去分词构成",
+        "g": "passif-modal-inf"
+      },
+      {
+        "s": "La demande étant incomplète, votre dossier [peut ne pas être retenu] par la commission.",
+        "z": "由于申请材料不全，您的档案有可能不被委员会录用。",
+        "x": [
+          ["peut ne être pas retenu", "主语 votre dossier 后否定被动不定式时 ne pas 整体置于不定式 être 之前，不能把 pas 放在 être 后"],
+          ["ne peut pas être retenir", "主语 votre dossier 后被动不定式由 être + 过去分词构成，不能用不定式 retenir"],
+          ["peut ne pas être retenue", "主语 votre dossier（un dossier）为阳性单数，过去分词用 retenu，不加阴性 -e"]
+        ],
+        "y": "情态动词否定辖域不同：ne peut pas être retenu 表「不得/不可能被录用」，peut ne pas être retenu 表「可能不被录用」（ne pas 置不定式前）",
+        "g": "passif-modal-inf"
+      },
+      {
+        "s": "Votre carte d'accès est prête : elle [doit vous être remise] en main propre à l'accueil.",
+        "z": "您的门禁卡已经做好了：必须在前台当面交到您手中。",
+        "x": [
+          ["vous doit être remise", "弱宾语代词 vous 属于被动不定式 être remise，须紧贴不定式前，不放在情态动词 doit 前"],
+          ["doit être vous remise", "主语 elle 后的弱代词 vous 须置于不定式 être 之前，不插在 être 与过去分词之间"],
+          ["doit vous être remis", "主语 elle 回指阴性名词 votre carte，过去分词须配合阴性单数 remise"]
+        ],
+        "y": "情态动词 + 被动不定式带弱宾语代词时，代词置于不定式 être 之前（doit vous être remise）",
+        "g": "passif-modal-inf"
+      },
+      {
+        "s": "Depuis son ouverture, cette exposition [semble être appréciée et son catalogue paraît être consulté] par de nombreux visiteurs.",
+        "z": "自开幕以来，这次展览似乎颇受观众欢迎，其图录似乎也有不少参观者翻阅。",
+        "x": [
+          ["semble apprécier et son catalogue paraît consulter", "主语 cette exposition 与 son catalogue 是被欣赏和查阅的对象而非施事者，须用被动不定式 être appréciée / être consulté"],
+          ["semble être apprécié et son catalogue paraît être consultée", "cette exposition 为阴性单数配 appréciée，son catalogue 为阳性单数配 consulté，此处阴阳性配合颠倒"],
+          ["semble été appréciée et son catalogue paraît été consulté", "主语 cette exposition 与后文 par de nombreux visiteurs 构成被动不定式，sembler 与 paraître 后须接不定式 être，不能接过去分词 été"]
+        ],
+        "y": "除 devoir、pouvoir 外，sembler、paraître、vouloir 等动词后也可接被动不定式（表达义务或可能时主动 on / il faut 同样常见）",
+        "g": "passif-modal-inf"
+      },
+      {
+        "s": "Hier soir à l'hôtel, mes frères [sont montés à pied et nos valises ont été montées] par le bagagiste.",
+        "z": "昨晚在酒店，我的兄弟们步行上了楼，行李由行李员搬了上去。",
+        "x": [
+          ["ont montés à pied et nos valises ont été montées", "mes frères 自己步行上楼，monter 没有直接宾语，这里用 être 构成主动复合过去时，不能写 ont montés。"],
+          ["sont montés à pied et nos valises ont monté", "par le bagagiste 点明搬运行李的人，行李是受事，主动形式 ont monté 缺少构成被动的 été。"],
+          ["sont montés à pied et nos valises ont été montés", "par le bagagiste 引出施动者，第二个分词须随被搬运的阴性复数主语 nos valises 写成 montées。"]
+        ],
+        "y": "mes frères 自己上楼，用主动复合过去时 sont montés。行李员搬运行李（monter les valises），把行李提作主语后用被动复合过去时 ont été montées。",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "s": "Après la fête d'hier, les invités [sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis] par les bénévoles.",
+        "z": "昨天聚会结束后，客人们走出了大厅。志愿者把花园里的桌子搬了进来，把纸箱搬了出去。",
+        "x": [
+          ["ont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont été sortis", "les invités 自己离开大厅，de la salle 是地点补语，sortir 不带直宾，用 sont sortis，不能写 ont sortis。"],
+          ["sont sortis de la salle ; les tables du jardin ont rentré et les cartons ont été sortis", "par les bénévoles 点出搬运者，桌子被搬入，不能用缺少 été 的主动形式 ont rentré。"],
+          ["sont sortis de la salle ; les tables du jardin ont été rentrées et les cartons ont sorti", "par les bénévoles 表明纸箱被志愿者搬出，须用被动 ont été sortis，主动形式 ont sorti 不能引出这个施动者。"]
+        ],
+        "y": "les invités 自行离开，用 sont sortis。志愿者搬入桌子、搬出纸箱，rentrer les tables 和 sortir les cartons 都带直宾。改为被动后分别用 ont été rentrées 和 ont été sortis。",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "s": "Hier à l'aéroport, Léa [est passée sous le portique et son sac a été passé] au scanner par l'agent de sécurité.",
+        "z": "昨天在机场，莱娅通过了安检门，安检员把她的包送过了扫描仪。",
+        "x": [
+          ["a passée sous le portique et son sac a été passé", "Léa 自己通过安检门，前面没有直接宾语。即使用 avoir，分词也不能随主语 Léa 加 e，故 a passée 不成立。"],
+          ["est passée sous le portique et son sac a passé", "par l'agent de sécurité 引出操作扫描仪的安检员，包是受事，须用 a été passé，主动形式 a passé 不能引出该施动者。"],
+          ["est passée sous le portique et son sac a été passée", "par l'agent de sécurité 引出施动者，被送检的主语是阳性单数 son sac，第二个分词应写 passé，不随 Léa 加 e。"]
+        ],
+        "y": "Léa 自行通过安检门，est passée 是主动复合过去时。passer 不及物时也有用 avoir 的情况，此时不能按主语配合。安检员把包送检（passer le sac au scanner），以包作主语用被动 a été passé。",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "s": "À l'arrivée du train en gare, les passagers [sont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues] par le bagagiste.",
+        "z": "火车进站停稳后，乘客们自行下车，走到站台上，沉重的行李箱则由行李员搬了下来。",
+        "x": [
+          ["ont descendus sans aide sur le quai, tandis que les lourdes malles ont été descendues", "前句 les passagers 自行下车（sans aide sur le quai）无直接宾语，descendre 作不及物移动动词须以 être 作助动词（sont descendus），不用 avoir"],
+          ["sont descendu sans aide sur le quai, tandis que les lourdes malles ont été descendus", "前句主语 les passagers 为阳性复数须作 descendus，后句主语 les lourdes malles 为阴性复数须作 descendues"],
+          ["sont descendus sans aide sur le quai, tandis que les lourdes malles ont descendues", "后句 les lourdes malles 为受事且后有施动者 par le bagagiste，及物被动复合过去时须保留 été（ont été descendues），缺少 été 会错成主动形式"]
+        ],
+        "y": "descendre 无直接宾语表自行移动时为不及物主动复合过去时（sont descendus），带直接宾语作及物动词（搬下）时可正常变被动（ont été descendues）",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "s": "Regarde l'horaire : la librairie [est ouverte] depuis neuf heures ce matin.",
+        "z": "看看营业时间：这家书店从今天上午九点起就开着门。",
+        "x": [
+          ["a été ouverte", "depuis neuf heures 表示从九点持续至今的营业状态（结果状态表语），须用现在时 est ouverte"],
+          ["est ouvert", "主语 la librairie 为阴性单数，状态表语 ouverte 须配合阴性"],
+          ["a ouverte", "la librairie 不能作主动主语去打开，须用系动词 est + ouverte"]
+        ],
+        "y": "depuis neuf heures 标明持续至今的结果状态，用 est ouverte（状态表语）；若标明过去动作发生时刻与施动者，日常叙述常用复合过去时被动",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "k": "f",
+        "s": "— Tu as pu entrer tôt hier ? — Oui, à huit heures précises, les grilles du musée {sont ouvertes} par le gardien, puis nous sommes entrés.",
+        "r": ["ont été ouvertes"],
+        "h": "如有错，按日常对话语体修改划线部分，保持被动，与 nous sommes entrés 同时态",
+        "z": "——你昨天一早就进去了吗？——是的，八点整博物馆大门由看门人打开了，接着我们就进去了。",
+        "y": "提示要求与 nous sommes entrés 同时态。日常对话叙述过去被动事件常用复合过去时被动 ont été ouvertes。sont ouvertes 可以用来讲述往事，但不符合这里的时态要求。",
+        "g": "passif-vs-etre-pc"
+      },
+      {
+        "s": "Tous les candidats [ont été informés] de la nouvelle date par courriel dès hier.",
+        "z": "全体考生昨天就已通过电子邮件获知新日期。",
+        "x": [
+          ["ont été dits", "dire à qqn 的人是间宾，不能作被动主语；informer qqn 直接接人，人可作被动主语"],
+          ["ont été répondus", "répondre à qqn 的人是间宾，不能作被动主语"],
+          ["ont été informé", "主语 Tous les candidats 为阳性复数，过去分词须配合为 informés"]
+        ],
+        "y": "informer qqn、prévenir qqn 等直接接人作直宾，人可作被动主语（对照间接及物动词 dire / annoncer / répondre à qqn）",
+        "g": "passif-no-coi"
+      },
+      {
+        "k": "f",
+        "s": "Pour valider votre inscription en ligne, une pièce d'identité {est demandée}.",
+        "r": [],
+        "z": "为了确认您的网上注册，需要提供身份证件。",
+        "y": "demander qqch à qqn 中「物」（une pièce d'identité）是直接宾语，可以正常作被动主语（仅间接宾语「人」不能作被动主语），原句正确",
+        "g": "passif-no-coi"
+      },
+      {
+        "s": "Les salariés s'inquiètent car [on ne leur a rien promis] lors de la réunion d'hier.",
+        "z": "员工们很担心，因为在昨天的会议上没人向他们承诺什么。",
+        "x": [
+          ["ils n'ont rien été promis", "promettre qqch à qqn 中人是间宾，不能拿人 ils 作被动主语，改用 on + 主动式"],
+          ["on ne les a rien promis", "promettre 后人作间接宾语，须用间宾代词 leur 而非直宾 les"],
+          ["on ne leur a promis rien", "主语 on 后的复合过去时中否定副词 rien 置于过去分词 promis 之前（n'a rien promis）"]
+        ],
+        "y": "promettre qqch à qqn 以 on + 间宾代词 leur + 主动式替代被动，且否定词 rien 位于过去分词前",
+        "g": "passif-no-coi"
+      },
+      {
+        "k": "f",
+        "s": "Pour marquer un contraste appuyé, la phrase « Cette erreur n'a pas été commise par toi, mais {par moi} » est grammaticale.",
+        "r": [],
+        "z": "在表达强烈对比时，「这个错误不是你犯的，而是我犯的（par moi）」合乎语法。",
+        "y": "par + 重读代词（par moi）合乎语法且适合对比强调；日常无对比时推荐改用主动句或强调句 c'est moi qui，原句正确",
+        "g": "passif-agent-pronoun"
+      },
+      {
+        "k": "x",
+        "q": "Cette maquette a été dessinée par nous.",
+        "h": "改用更自然的日常主动句（以 Nous 直接作主语，宾语名词组紧跟分词后、不作逗号复指，保持同一完成事件）：Nous…",
+        "a": ["Nous avons dessiné cette maquette."],
+        "z": "这个模型是我们画的。",
+        "y": "施动者为人称代词 nous 时，par nous 虽合语法但偏生硬；按提示以 Nous 直接作主语且宾语紧跟分词后不作复指，改为主动句 Nous avons dessiné cette maquette. 更自然",
+        "g": "passif-agent-pronoun"
+      },
+      {
+        "s": "Si ce projet obtenait le financement, la bibliothèque [serait agrandie] dès l'an prochain.",
+        "z": "如果这个项目获得资助，图书馆明年就会扩建。",
+        "x": [
+          ["sera agrandie", "前句 si + 未完成过去时 obtenait 构成现在非真实假设，主句须用条件式现在时被动 serait agrandie"],
+          ["serait agrandi", "主语 la bibliothèque 为阴性单数，过去分词须配合为 agrandie"],
+          ["aurait été agrandie", "dès l'an prochain 指将来的设想结果，用条件式现在时 serait agrandie 而非过去时"]
+        ],
+        "y": "条件式现在时被动由 serait / seraient + 过去分词构成，分词与主语性数配合",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "s": "Sans l'intervention rapide des pompiers, la forêt [aurait été détruite] hier soir.",
+        "z": "要是没有消防员迅速介入，这片森林昨晚就被烧毁了。",
+        "x": [
+          ["serait détruite", "前有过去反事实条件 Sans l'intervention 与过去时间 hier soir，须用条件式过去时被动 aurait été détruite"],
+          ["aurait étée détruite", "主语 la forêt 搭配复合被动时 été 保持阳性单数不变，不能加阴性 -e"],
+          ["aurait été détruit", "主语 la forêt 为阴性单数，过去分词须配合为 détruite"]
+        ],
+        "y": "条件式过去时被动由 aurait été / auraient été + 过去分词构成，été 不变，实义分词与主语配合",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "s": "Le directeur exige que toutes les factures [soient vérifiées] avant la fin de la semaine.",
+        "z": "主管要求每张发票在本周末前核对完毕。",
+        "x": [
+          ["sont vérifiées", "主句 exige que 要求虚拟式，须用虚拟式现在时被动 soient vérifiées"],
+          ["soient vérifié", "主语 toutes les factures 为阴性复数，过去分词须配合为 vérifiées"],
+          ["seront vérifiées", "exiger que 后不能用直陈式将来时，须用虚拟式 soient vérifiées"]
+        ],
+        "y": "虚拟式现在时被动由 soit / soient + 过去分词构成，分词与主语性数配合",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "k": "f",
+        "s": "Il faut que ces contrats {sont signés} avant demain midi.",
+        "r": ["soient signés", "aient été signés"],
+        "z": "这些合同必须在明天中午前签署完毕。",
+        "y": "il faut que 后须用虚拟式被动 soient signés（强调在 avant demain midi 前已完成亦可用虚拟式过去时被动 aient été signés），不能用直陈式 sont signés",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "s": "Je suis ravi que votre proposition [ait été retenue] par le comité hier.",
+        "z": "我很高兴您的提案昨天被委员会采纳了。",
+        "x": [
+          ["soit retenue", "hier 表明「被采纳」早于现在说话时刻已完成，须用虚拟式过去时被动 ait été retenue"],
+          ["a été retenue", "情感表达 être ravi que 后须用虚拟式（ait été retenue），不用直陈式 a été"],
+          ["ait été retenu", "主语 votre proposition 为阴性单数，过去分词须配合为 retenue"]
+        ],
+        "y": "虚拟式过去时被动由 ait été / aient été + 过去分词构成，表示先于主句已完成的被动动作",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "k": "t",
+        "s": "Heureusement, la fuite d'eau [avait déjà été] réparée quand les locataires sont rentrés.",
+        "a": ["avait été déjà"],
+        "h": "用 avoir 作助动词的被动形式（加副词 déjà，先于过去事件 sont rentrés）",
+        "z": "幸好房客们回来的时候，漏水问题已经修好了。",
+        "y": "动作先于过去参照点 sont rentrés 完成，用愈过去时被动 avait déjà été（短副词 déjà 更常见于助动词与 été 之间，置于 été 后 avait été déjà 亦偶见书证）",
+        "g": "passif-pqp-recent"
+      },
+      {
+        "s": "Sur l'affiche du quai, on lit : « Les voyageurs [sont priés] de ne pas franchir la ligne jaune. »",
+        "z": "站台告示牌上写着：「请各位旅客切勿越过黄线。」",
+        "x": [
+          ["sont demandés", "demander à qqn 中人是间宾，不能作被动主语；prier qqn de 直接接人（直宾），可正常变被动"],
+          ["sont prié", "主语 Les voyageurs 为阳性复数，过去分词须配合为 priés"],
+          ["ont priés", "主语是受请求的旅客，须用被动语态 sont priés 而非缺少 être 的主动形式"]
+        ],
+        "y": "prier qqn de 直接接人（直宾），故 Vous êtes prié(e) de… / Les voyageurs sont priés de… 为常规被动（区别于间宾 demander à qqn）",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Dans un texte soutenu, deux verbes à complément indirect admettent le passif par héritage historique : « Ses ordres [ont été obéis, mais ce règlement a été désobéi]. »",
+        "z": "在正式文本中，有两个带间接宾语的动词因历史遗留仍可构成被动：「他的命令得到了服从，但这项规章却遭到了违抗。」",
+        "x": [
+          ["ont été téléphonés, mais ce règlement a été répondu", "题干考查 complément indirect 的历史被动例外，téléphoner à 与 répondre à 不属历史例外，不能这样变被动"],
+          ["ont été souri, mais ce règlement a été nui", "sourire à 与 nuire à 均无历史被动例外，不能将间接宾语提升为被动主语"],
+          ["ont été obéi, mais ce règlement est été désobéi", "前文 Ses ordres 为阳性复数须作 obéis，且 ce règlement 的被动复合过去时助动词须用 avoir（a été），不能写作 *est été"]
+        ],
+        "y": "obéir à 与 désobéir à 属因历史演变允许被动的极少数带 à 动词（人和物主语均可证），读到能认，不推及其他间宾动词",
+        "g": "passif-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit soutenu : « Après ses excuses sincères, elle {a été pardonnée} par toute sa famille. »",
+        "r": [],
+        "z": "在书面叙述中：「诚恳道歉之后，她得到了全家人的原谅。」",
+        "y": "pardonner à qqn 中「人」是间接宾语，以人作被动主语（elle a été pardonnée）属历史遗留例外，读到能认（而 pardonner une erreur 的物本为直宾，属常规被动），原句正确",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "À l'atelier, la planche [est mesurée par l'artisan et mesure deux mètres, tandis que le colis est pesé et pèse] trois kilos.",
+        "z": "在工坊里，木板由工匠测量且长两米，而包裹正在称重且重三公斤。",
+        "x": [
+          ["est mesurée par l'artisan et est mesurée deux mètres, tandis que le colis est pesé et est pesé", "后两处接度量数量 deux mètres 与 trois kilos，mesurer / peser 表「长几米、重几公斤」的度量义时无被动语态，须用主动式 mesure / pèse"],
+          ["mesure par l'artisan et mesure deux mètres, tandis que le colis pèse et pèse", "主语 la planche 与 le colis 在 À l'atelier 处作被测量、被称重的受事，搭配施动者 par l'artisan 须用被动语态 est mesurée / est pesé，不能只用主动式"],
+          ["est mesuré par l'artisan et mesure deux mètres, tandis que le colis est pesée et pèse", "主语 la planche 为阴性单数配 mesurée，主语 le colis（un colis）为阳性单数配 pesé，此处阴阳性配合颠倒"]
+        ],
+        "y": "peser 与 mesurer 表具体「称重/测量」及物动作时可正常变被动（est mesurée par / est pesé），表「重几公斤/长几米」的度量义时无标准被动，须用主动式（mesure deux mètres / pèse trois kilos）",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Pourquoi les verbes « coûter » et « valoir » (sens de mesure) ainsi que le modal « pouvoir » n'admettent-ils pas le passif ? — Parce que [coûter, valoir (mesure) et le modal pouvoir n'ont pas de complément d'objet direct pouvant devenir sujet passif].",
+        "z": "为什么表度量义的 coûter、valoir 以及情态动词 pouvoir 不能变被动？因为它们不带可转化为被动主语的直接宾语。",
+        "x": [
+          ["coûter, valoir et pouvoir se conjuguent avec l'auxiliaire être au passé composé", "题干考查 sens de mesure 与 modal 无被动的原因：三者复合过去时均用 avoir，无被动源于配价限制而非助动词"],
+          ["aucun verbe suivi d'une mesure (même peser « mesurer le poids ») n'admet le passif", "peser 与 mesurer 表具体称重、测量动作时可正常变被动（Les colis sont pesés），仅度量义与 coûter / valoir、情态 pouvoir 无被动"],
+          ["un sujet inanimé ne peut jamais apparaître au passif en français", "法语标准被动主语完全可以是无生命事物，此处阻断来自度量动词 coûter / valoir 与情态 pouvoir 的配价限制"]
+        ],
+        "y": "度量义的 coûter、valoir（以及表「重/长多少」的 peser、mesurer）和情态动词 pouvoir 不带可转化为被动主语的直接宾语，不能构成标准被动",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Au sens transitif de décider ou souhaiter un projet, « vouloir » admet le passif : « Cette réforme [a été voulue] par le gouvernement. »",
+        "z": "在表示「有意促成、期望」的及物义下，vouloir 可以构成被动：「这项改革是政府有意推动的。」",
+        "x": [
+          ["est été voulue", "主语 Cette réforme 搭配 par le gouvernement 构成复合过去时被动，助动词须用 avoir（a été），不能写作 *est été"],
+          ["a voulue", "主语 Cette réforme 是被推动的受事且后有 par le gouvernement，缺少 été 会错成主动形式"],
+          ["a été voulu", "主语 Cette réforme 为阴性单数，过去分词须配合阴性单数 voulue"]
+        ],
+        "y": "vouloir 须按义项区分：情态 vouloir + 不定式无被动，但及物 vouloir qqch 表「有意促成、期望」可作 être voulu(e) par",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Pour décrire un studio qui possède une grande terrasse sans enfreindre les limites du passif, on écrit : « [Ce studio a une grande terrasse ensoleillée]. »",
+        "z": "在遵守被动语态配价限制的前提下，描述「这间单身公寓带有一个向阳大露台」应写作：「Ce studio a une grande terrasse ensoleillée.」",
+        "x": [
+          ["Une grande terrasse ensoleillée est eue par ce studio", "题干考查 limites du passif，表领属的 avoir 无标准被动语态，不能写作 *est eue par"],
+          ["Une grande terrasse ensoleillée a été eue par ce studio", "题干考查 limites du passif，表领属的 avoir 不能构成复合过去时被动 *a été eue par"],
+          ["Ce studio est comporté d'une grande terrasse ensoleillée", "题干考查 limites du passif，comporter（包含）同样无标准被动语态，不能写作 *est comporté de"]
+        ],
+        "y": "表领属的 avoir（以及 comporter）虽可带宾语，但不能构成标准被动语态，须保持主动式",
+        "g": "passif-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "L'appartement que nous visitons {est comporté de trois chambres} lumineuses.",
+        "r": ["comporte trois chambres"],
+        "h": "如有错，保留动词 comporter、原时态和原宾语，改用主动语态修改划线部分",
+        "z": "我们正在参观的这套公寓包含三间采光充足的卧室。",
+        "y": "comporter（包含）不能构成标准被动语态，按提示保留动词 comporter 与原宾语改为主动式 comporte trois chambres（直接及物，不加 de）",
+        "g": "passif-exceptions"
+      },
+      {
+        "s": "Dans un manuel d'histoire : « Le traité [fut signé en 1783 et les annexes furent ratifiées] la même année. »",
+        "z": "在一本历史教科书中：「该条约于 1783 年签署，附件也在同年获批。」",
+        "x": [
+          ["fut signée en 1783 et les annexes furent ratifiés", "主语 Le traité 为阳性单数配 signé，les annexes 为阴性复数配 ratifiées，此处阴阳性配合颠倒"],
+          ["fut signer en 1783 et les annexes furent ratifier", "结合 manuel d'histoire 与主语 Le traité，简单过去时被动须由 fut / furent + 过去分词构成，不能接不定式 signer / ratifier"],
+          ["furent signés en 1783 et les annexes fut ratifiée", "Le traité 为单数须配 fut，les annexes 为复数须配 furent，此处单复数颠倒"]
+        ],
+        "y": "文学与历史叙事常用简单过去时被动 fut / furent + 过去分词（历史现在时另论），读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Dans un avis administratif : « D'ici demain midi, chaque dossier [aura été vérifié et toutes les demandes auront été traitées]. »",
+        "z": "在一则行政通知中：「到明天中午前，每份档案都将核查完毕，各项申请都将处理完毕。」",
+        "x": [
+          ["aura été vérifiée et toutes les demandes auront été traité", "chaque dossier 为阳性单数配 vérifié，toutes les demandes 为阴性复数配 traitées"],
+          ["sera été vérifié et toutes les demandes seront été traitées", "搭配 D'ici demain midi，先将来时被动须用 avoir 将来时构成 aura été / auront été，不能写作 *sera été / *seront été"],
+          ["aura vérifié et toutes les demandes auront traitées", "chaque dossier 与 toutes les demandes 均为动作承受者，缺少 été 会错成主动形式"]
+        ],
+        "y": "先将来时被动 aura été / auront été + 过去分词表示将来某截止点前将被完成，读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Dans un récit littéraire : « Dès que la lettre [eut été lue et que les portes eurent été fermées], le messager repartit. »",
+        "z": "在一篇文学故事中：「信刚一读完、大门刚一关上，信使便立刻动身。」",
+        "x": [
+          ["eut été lu et que les portes eurent été fermé", "先过去时被动的实义分词须分别与阴性单数 la lettre（lue）及阴性复数 les portes（fermées）配合"],
+          ["fut été lue et que les portes furent été fermées", "配合 Dès que 与简单过去时 repartit，先过去时被动由 avoir 简单过去时 eut / eurent + été 构成，不能用 *fut été / *furent été"],
+          ["eut lue et que les portes eurent fermées", "la lettre 与 les portes 均为动作承受者，缺少 été 会错成主动形式"]
+        ],
+        "y": "文学叙事中先过去时被动 eut été / eurent été + 过去分词（常与 dès que + 简单过去时连用），读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Dans un communiqué officiel, on relève deux participes passifs sans « être » (détaché et épithète) : « [Terminés avant midi, les travaux décidés] par la mairie ont permis la réouverture du pont. »",
+        "z": "在一份官方通告中可见两处省略 être 的被动过去分词（分离分词与定语分词）：「中午前完工、由市政府拍板的工程使大桥得以重新通车。」",
+        "x": [
+          ["Terminé avant midi, les travaux décidé", "句首分离过去分词与定语过去分词均须与阳性复数主语 les travaux 配合为 Terminés / décidés"],
+          ["Terminées avant midi, les travaux décidées", "主语 les travaux（un travail）为阳性复数，不能配阴性复数 Terminées / décidées"],
+          ["Terminant avant midi, les travaux décidant", "结合后文 par la mairie 与 ont permis，les travaux 是被决定和完工的对象而非主动执行者，须用表被动义的过去分词 Terminés / décidés 而非现在分词"]
+        ],
+        "y": "句首分离过去分词（与主句共主语 les travaux）与定语过去分词常省略 être 表达被动义，分词与逻辑主语配合，读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Dans un communiqué officiel, la proposition participiale absolue sans « être » s'écrit : « Les travaux [terminés], le pont a rouvert dès l'après-midi. »",
+        "z": "在一份官方通告中，省略 être 的独立分词从句写作：「工程一完工，大桥下午便重新通车了。」",
+        "x": [
+          ["terminé", "独立分词从句自带阳性复数主语 Les travaux，省略 être 的过去分词须与其配合为 terminés"],
+          ["terminées", "独立分词从句的主语 Les travaux（un travail）为阳性复数，不能配阴性复数 terminées"],
+          ["terminant", "独立分词从句中 Les travaux 是被完工的对象而非主动执行者，须用被动义过去分词 terminés"]
+        ],
+        "y": "独立分词从句自带独立主语（Les travaux）而区别于主句主语（le pont），省略 être 表达被动完成义且分词与自身主语配合，读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Sur la porte d'un laboratoire, on lit l'avis impersonnel : « [Il est interdit] de fumer dans ces locaux. »",
+        "z": "实验室门上的无人称告示写着：「本场所禁止吸烟。」",
+        "x": [
+          ["Il est interdite", "无人称被动主语 il 为形式主语，过去分词保持阳性单数不变（interdit），不加阴性 -e"],
+          ["Il est interdits", "无人称被动的形式主语 il 为单数，过去分词保持阳性单数不变，不能加复数 -s"],
+          ["Il a été interdite", "无人称被动形式主语 il 后分词保持阳性单数不变，且门上长期禁烟告示 avis impersonnel 应用现在时"]
+        ],
+        "y": "公告中无人称被动接 de + 不定式（Il est interdit de fumer），动词与过去分词保持阳性单数不变，读到能认",
+        "g": "passif-literary-impersonal"
+      },
+      {
+        "s": "Dans le compte rendu officiel au passif impersonnel : « [Il a été décidé que la séance serait reportée, et il a été pris] des mesures urgentes. »",
+        "z": "正式会议纪要中的无人称被动写作：「已决定会议延期，并已采取紧急措施。」",
+        "x": [
+          ["Il a été décidée que la séance serait reportée, et il a été prises", "无人称被动的形式主语 il 固定为阳性单数，过去分词 décidé 与 pris 均保持阳性单数不变，不随从句或后置复数名词 des mesures 配合"],
+          ["Il est été décidé que la séance serait reportée, et il est été pris", "题干考查 passif impersonnel 与后置 des mesures urgentes，复合过去时被动的助动词须用 avoir（a été），不能用 *est été"],
+          ["Il a étée décidé que la séance serait reportée, et il a étés pris", "题干考查 passif impersonnel 与后置 des mesures urgentes，复合时态被动中 été 保持阳性单数不变，不能加 -e 或 -s"]
+        ],
+        "y": "公文中的无人称被动可接 que 从句（Il a été décidé que…）或后置名词（il a été pris des mesures），动词与分词均保持阳性单数不变，读到能认",
+        "g": "passif-literary-impersonal"
+      }
+    ],
+    "interrogation": [
+      {
+        "s": "En cours de sciences, un élève demande la définition d'un terme nouveau : « [Qu'est-ce que c'est que] la photosynthèse ? »",
+        "z": "科学课上，一名学生询问一个新术语的定义：「什么是光合作用？」",
+        "x": [
+          ["Qui est-ce que c'est que", "la photosynthèse 是科学概念（事物）而非人，追问定义须用 Qu'est-ce que c'est que，不用 Qui"],
+          ["Qu'est-ce qui c'est que", "空后名词 la photosynthèse 构成追问概念定义的扩展问式，固定写作 Qu'est-ce que c'est que，中间用 que 而非 qui"],
+          ["Qu'est-ce que c'est de", "后接名词 la photosynthèse 追问定义须用 que 引出（Qu'est-ce que c'est que），不用 de"]
+        ],
+        "y": "Qu'est-ce que c'est que + 名词常用于中性追问概念或词义定义（也可带惊讶、质疑语气）",
+        "g": "int-identity-questions"
+      },
+      {
+        "s": "Un bruit étrange vient du grenier ; surpris, Paul demande : « [Qu'est-ce que c'est que] ce vacarme ? »",
+        "z": "阁楼传来一阵怪声，保罗惊讶地问道：「这吵闹声到底是什么？」",
+        "x": [
+          ["Qui est-ce que c'est que", "ce vacarme 指声音事物，扩展问式问物须用 Qu'est-ce que c'est que，不用问人的 Qui"],
+          ["Qu'est-ce qui c'est que", "空后 ce vacarme 构成扩展惊讶问式，固定写作 Qu'est-ce que c'est que，中间用 que 而非 qui"],
+          ["Qu'est-ce que c'est de", "后接名词 ce vacarme 的扩展问式用 que 引出名词（Qu'est-ce que c'est que），不用 de"]
+        ],
+        "y": "Qu'est-ce que c'est que + 名词用于追问定义，或带惊讶、质疑语气发问",
+        "g": "int-identity-questions"
+      },
+      {
+        "k": "f",
+        "s": "Dans un dialogue surpris : « {Qu'est-ce que c'est que} cette histoire de règlement ? »",
+        "r": [],
+        "z": "在惊讶的对话中：「这规定到底是怎么回事？」",
+        "y": "Qu'est-ce que c'est que + 名词可用来追问定义或表达惊讶、质疑语气，结构完整，原句正确",
+        "g": "int-identity-questions"
+      },
+      {
+        "s": "Dans un roman classique, la phrase soutenue « [Je ne sais que faire] face à ce dilemme » correspond au français courant « Je ne sais pas quoi faire ».",
+        "z": "在古典小说中，书面句「面对这一困境我不知如何是好（Je ne sais que faire）」对应日常的 Je ne sais pas quoi faire。",
+        "x": [
+          ["Je ne sais pas que faire", "标准法语带 pas 时用 quoi（Je ne sais pas quoi faire）；仅书面单用 ne 时才作 Je ne sais que faire"],
+          ["Je sais que faire", "对照后文 Je ne sais pas quoi faire，书面表达「不知如何是好」须保留否定词 ne，去掉 ne 会变成肯定"],
+          ["Je ne sais quoi pas faire", "对照后文 Je ne sais pas quoi faire，否定词 pas 不能放在 quoi 之后"]
+        ],
+        "y": "书面语常见单用 ne（省去 pas）配 que + 不定式的固定写法 Je ne sais que faire，与日常 Je ne sais pas quoi faire 对照，读到能认",
+        "g": "int-infinitive-q"
+      },
+      {
+        "s": "Dans une lettre soignée, pour exprimer « je ne sais pas quoi dire » en style soutenu sans « pas », on lit : « [Je ne sais que dire]. »",
+        "z": "在考究的信函中，用不带 pas 的书面语表达「我不知道该说什么」可见：「Je ne sais que dire.」",
+        "x": [
+          ["Je ne sais qui dire", "对照题干 quoi dire（问「说什么」事物），须用 que 而非问人的 qui"],
+          ["Je ne sais pas que dire", "带 pas 时应改用 quoi（Je ne sais pas quoi dire），书面单用 ne 才配 que"],
+          ["Je ne suis que dire", "对照题干 je ne sais pas，该固定表达由动词 savoir（sais）构成，不是 être（suis）"]
+        ],
+        "y": "书面单用 ne + que + 不定式（Je ne sais que dire / faire）与日常 Je ne sais pas quoi + 不定式构成语体对照，读到能认",
+        "g": "int-infinitive-q"
+      },
+      {
+        "s": "En français soutenu, pour demander ce que ton ami pense qu'il va faire, on reconnaît la question à longue distance : « [Que penses-tu qu'il fasse] demain ? »",
+        "z": "在书面语中，询问「你觉得他明天会做什么」可见跨从句长距离提问：「Que penses-tu qu'il fasse demain ?」",
+        "x": [
+          ["Que penses-tu qui fasse", "被抽提的成分是 fasse 的宾语且从句已有主语 il，从句连词须用 que（qu'il）而非主语 qui"],
+          ["Qui penses-tu qu'il fasse", "问「做什么」（事物宾语）须用句首 Que，不用问人的 Qui"],
+          ["Que penses-tu qu'il faire", "从句主语 il 后须接变位动词（penser 倒装疑问后常用虚拟式），不能接不定式 faire"]
+        ],
+        "y": "跨从句提问抽提从句宾语时，疑问词提前至主句句首，从句以 que 连接且 penser / croire 倒装疑问后常用虚拟式，读到能认",
+        "g": "int-literary-fixed-questions"
+      },
+      {
+        "s": "Dans un texte soutenu, pour interroger le sujet de la subordonnée (« qui va remporter le prix »), on reconnaît : « [Qui crois-tu qui] remportera ce concours ? »",
+        "z": "在正式文本中，对从句主语进行跨从句提问可见：「你认为谁会赢得这场竞赛（Qui crois-tu qui remportera ce concours ?）？」",
+        "x": [
+          ["Qui crois-tu que", "被抽提的疑问词 Qui 在从句中作 remportera 的主语，从句连接须用 qui 而非宾语 que"],
+          ["Qu'est-ce que crois-tu qui", "题干标明 interroger le sujet（「qui va remporter」问人），须用 Qui，且 est-ce que 后不叠加倒装"],
+          ["Qui crois-tu qu'il", "Qui 已充当从句主语，不能再重复插入人称主语 il"]
+        ],
+        "y": "跨从句提问抽提从句主语时，从句连接须用 qui（Qui crois-tu qui…），不可误作 que，读到能认",
+        "g": "int-literary-fixed-questions"
+      },
+      {
+        "s": "Je me demande s'il viendra ce soir [ou s'il] préfère rester chez lui.",
+        "z": "我想知道他今晚是会来，还是更愿意待在家里。",
+        "x": [
+          ["ou qu'il", "并列两个独立间接是非问从句时须重复 si（ou s'il），不能照条件句改为 que"],
+          ["ou est-ce qu'il", "间接问句中不用 est-ce que，并列是非问从句须重复 si"],
+          ["ou vient-il", "间接问句代词主语不作连字符倒装，并列从句应重复 si 并保持正序"]
+        ],
+        "y": "并列两个独立间接是非问从句时重复 si（s'il … ou s'il …），不按条件句改为 que（同一从句内同主语并列谓语或并列短语时则可共用一个 si）",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Dis-moi si Paul viendra avec nous {et que Marie} apportera les dossiers.",
+        "r": ["et si Marie"],
+        "z": "告诉我保罗会不会跟我们一起来，以及玛丽会不会带上文件。",
+        "y": "此处并列两个各有主语（Paul 与 Marie）的独立间接是非问从句，须重复 si（et si Marie），不能照条件句 si … et que 改用 que（仅同一从句内同主语并列谓语时才可共用一个 si）",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Dis-moi s'il viendra avec nous {et apportera} les dossiers demain matin.",
+        "r": [],
+        "z": "告诉我他明天上午会不会跟我们一起来并带上文件。",
+        "y": "同一间接是非问从句内，同一主语 il 并列两个谓语（viendra … et apportera …）时共用一个 si，无需重复 si，原句正确",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "s": "En voyant la salle vide, le directeur s'étonne : « [Pourquoi ce silence] ? »",
+        "z": "看到空荡荡的大厅，主管惊讶地问：「为什么这么安静？」",
+        "x": [
+          ["Pourquoi ne pas ce silence", "面对 la salle vide 发问，Pourquoi ne pas 后须接不定式提建议，不能直接接名词短语"],
+          ["Pourquoi est-ce ce silence", "面对 la salle vide 省略动词问原因直接用 Pourquoi + 名词短语，不说 *Pourquoi est-ce ce silence"],
+          ["Pourquoi silence", "结合前文 la salle vide 特指眼前这片寂静，单数可数名词前须保留限定词 ce"]
+        ],
+        "y": "Pourquoi + 名词短语构成无动词省略原因问句，区别于提建议的 Pourquoi ne pas + 不定式以及带动词的倒装问句",
+        "g": "int-infinitive-q"
+      },
+      {
+        "s": "Pour demander brièvement la raison d'un retard sans verbe conjugué, on dit : « [Pourquoi tant de retard] ? »",
+        "z": "不用变位动词简短追问迟到原因时可以说：「为什么耽误这么多时间？」",
+        "x": [
+          ["Pourquoi ne pas tant de retard", "题干标明 sans verbe conjugué 问原因，Pourquoi ne pas 用于接不定式提建议，不能直接接名词短语"],
+          ["Pourquoi tant du retard", "题干要求 sans verbe conjugué，数量副词 tant 后接无冠词 de，不用缩合冠词 du"],
+          ["Pourquoi est tant de retard", "题干标明 sans verbe conjugué，无动词省略问法不加孤立系词 est，直接用 Pourquoi + 名词短语"]
+        ],
+        "y": "Pourquoi + 名词短语（Pourquoi ce silence ? / Pourquoi tant de retard ?）直接发问，无需补出动词",
+        "g": "int-infinitive-q"
+      }
+    ],
+    "registre-inversion": [
+      {
+        "s": "Dans un essai soutenu : « Il convient de relire ce texte, [ne fût-ce que] pour en vérifier les dates. » Cette locution signifie « même si ce n'est que ».",
+        "z": "在一篇正式随笔中：「这篇文本值得重读，哪怕只为核对日期。」该套语意为「哪怕只是」。",
+        "x": [
+          ["ne soit-ce que", "题干标明 essai soutenu 且意为 même si ce n'est que，书面让步限定套语不用 *ne soit-ce que"],
+          ["ne fut-ce que", "题干意为 même si ce n'est que，虚拟式未完成过去时第三人称单数 fût 须带长音符"],
+          ["ne fût-il que", "题干标明 essai soutenu 语境，该固定让步套语以中性代词 ce 倒装构成，不用人称代词 il"]
+        ],
+        "y": "极正式书面语中 ne fût-ce que 为 ne serait-ce que 的虚拟式未完成过去时变体，表让步限定「哪怕只是」，读到能认",
+        "g": "ri-concessive-hypothetical-inv"
+      },
+      {
+        "s": "Dans la phrase littéraire « J'aimerais le revoir, ne fût-ce que cinq minutes », la locution « ne fût-ce que » équivaut en français courant soutenu à « [ne serait-ce que] ».",
+        "z": "在文学句「我很想再见他一面，哪怕仅仅五分钟」中，ne fût-ce que 相当于常见书面语的 ne serait-ce que。",
+        "x": [
+          ["d'autant plus que", "d'autant plus que 表示「何况、更因为」，而非 ne fût-ce que 的让步限定「哪怕只是」"],
+          ["toujours est-il que", "前文 ne fût-ce que 表让步限定「哪怕只是」，toujours est-il que 表示「无论如何事实是」"],
+          ["à peine que", "前文 ne fût-ce que 表让步限定「哪怕只是」，à peine … que 表示「刚一……就……」"]
+        ],
+        "y": "ne fût-ce que 与 ne serait-ce que 同义，均以倒装限定让步范围（「哪怕只是」），读到能认",
+        "g": "ri-concessive-hypothetical-inv"
+      }
+    ]
+  }
+}

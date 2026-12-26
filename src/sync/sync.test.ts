@@ -425,3 +425,31 @@ test("zero-knowledge v2 register and v1->v2 upgrade never send raw syncCode on s
   const syncCall = seenAuths.find((c) => c.url.includes("/api/sync/"));
   assert.equal(syncCall?.auth, `Bearer ${derivedV1}`);
 });
+
+test("a history restore that finishes after a score must not roll back the newer learning state", async () => {
+  const { commitJourney, journeyGuard, exportBackup, dayKey } = await import("../store/store");
+  const { introduce } = await import("../store/session");
+  const prior = exportBackup();
+  setSyncState({ code: VALID_CODE, authVersion: 2, legacyAuth: true });
+  const started = Date.now();
+  assert.equal(await commitJourney(journeyGuard(), "replace", () => store.progress(p => ({
+    ...p, session: { id: "learning", started, steps: [{ kind: "intro", id: "jour" }], index: 0, graded: {}, newIds: ["jour"], reviewIds: [] },
+  }))), "ok");
+  let uploads = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith("/history/v1")) {
+      assert.equal(await commitJourney(journeyGuard(), "step", () => introduce("jour", "mastered", 3)), "ok");
+      return new Response(prior);
+    }
+    if (init?.method === "PUT") {
+      uploads++;
+      return new Response(JSON.stringify({ etag: "next" }), { headers: { ETag: "next" } });
+    }
+    return new Response(null, { status: 404 });
+  };
+  await assert.rejects(restoreHistoryVersion("v1"), /学习进度已变化/);
+  assert.equal(uploads, 0);
+  assert.equal(store.get().progress.session?.index, 1);
+  assert.equal(store.get().progress.cards.jour.reps, 1);
+  assert.deepEqual(store.get().progress.days[dayKey()], { n: 1, r: 1, c: 1, t: 3 });
+});

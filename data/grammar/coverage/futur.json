@@ -928,7 +928,20 @@
       ],
       "from": [
         "F-19"
-      ]
+      ],
+      "cross": {
+        "topic": "meme-si-future-present",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "si-no-futur"
+          }
+        ]
+      }
     },
     {
       "id": "si-no-futur-concessive-si",

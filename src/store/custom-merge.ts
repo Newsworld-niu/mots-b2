@@ -1,3 +1,4 @@
+import { rememberToday } from "./daily";
 /**
  * Merging the learner's own grammar / expression data from two copies of the progress (two devices through the
  * E2EE cloud backup, or two tabs through the storage event). Pure, commutative (merge(A, B) = merge(B, A)) and
@@ -670,22 +671,30 @@ export function cleanupCustomOrphans<P extends Progress>(p: P): P {
   return cleanupCommOrphans(base);
 }
 
-/** An open session without the given words (their steps, new / review lists and a pending answer on them). */
-export function dropWordsFromSession(session: ActiveSession | null, gone: (id: string) => boolean): ActiveSession | null {
+/** Remove unavailable work without changing the category of an actual score.
+ * A word removed only from the plan can still serve as a distractor. */
+export function dropWordsFromSession(
+  session: ActiveSession | null, gone: (id: string) => boolean, deleted = gone,
+): ActiveSession | null {
   if (!session) return session;
   const hit = (st: Step) => gone(st.id) || (st.kind === "pairing" && st.ids.some(gone));
-  if (!session.steps.some(hit) && !session.newIds.some(gone) && !session.reviewIds.some(gone)) return session;
+  const ungraded = (id: string) => gone(id) && !(id in session.graded);
+  const brokenChoice = (st: Step) => "options" in st && st.options?.some(deleted);
+  if (!session.steps.some(st => hit(st) || brokenChoice(st)) && !session.newIds.some(ungraded) &&
+      !session.reviewIds.some(ungraded) && !session.unknown?.some(gone)) return session;
   const before = session.steps.slice(0, session.index).filter(hit).length;
   const current = session.steps[session.index];
   const out: ActiveSession = {
     ...session,
-    steps: session.steps.filter((st) => !hit(st)),
+    steps: session.steps.filter(st => !hit(st)).map(st =>
+      "options" in st && st.options?.some(deleted) ? { ...st, options: st.options.filter(id => !deleted(id)) } : st),
     index: Math.max(0, session.index - before),
-    newIds: session.newIds.filter((x) => !gone(x)),
-    reviewIds: session.reviewIds.filter((x) => !gone(x)),
+    ...(session.unknown ? { unknown: session.unknown.filter(id => !gone(id)) } : {}),
+    newIds: session.newIds.filter(id => !ungraded(id)),
+    reviewIds: session.reviewIds.filter(id => !ungraded(id)),
   };
   if (out.pending && current && hit(current)) delete out.pending;
-  return out;
+  return out.steps.length ? out : null;
 }
 
 /**
@@ -704,6 +713,7 @@ export function purgeTombstonedCustomWords<P extends Progress>(p: P): P {
   }
   if (!dead.size) return p;
   const gone = (id: string) => dead.has(id);
+  if (Object.keys(p.cards).some(gone)) p = rememberToday(p);
   const next: P = { ...p };
   let changed = false;
   if (p.custom && Object.keys(p.custom).some(gone)) {

@@ -1,7 +1,9 @@
+import { counts, preserveLegacyScores, pruneDailyQueue, wordDay } from "./daily";
+import { dropWordsFromSession } from "./custom-merge";
 import { reloadBank } from "./exam-bank";
 import { getImages, isImageDataUrl, replaceImages } from "./images";
-import { isObj, sanitizeProgress, sanitizeSettings } from "./sanitize";
-import { WORD_ID, type Progress, type Settings, type State } from "./types";
+import { isObj, sanitizeProgress, sanitizeSession, sanitizeSettings } from "./sanitize";
+import { dayKey, WORD_ID, type Progress, type Settings, type State } from "./types";
 import {
   collectEssayDrafts,
   collectEssayDraftsAt,
@@ -43,7 +45,7 @@ export function parseImportPayload(
   data: Record<string, unknown>,
   datasetId: string,
 ): { progress: Progress; settings: Settings; imgs: Record<string, string>; examBank: unknown } {
-  const progress = sanitizeProgress({ ...((data.progress as Record<string, unknown>) ?? {}), session: null }, datasetId);
+  const progress = sanitizeProgress({ ...((data.progress as Record<string, unknown>) ?? {}), session: null, today: undefined, journey: undefined, replacedAt: undefined }, datasetId);
   const settings = { ...sanitizeSettings(data.settings), onboarded: true };
   const imgs: Record<string, string> = {};
   if (isObj(data.images)) {
@@ -53,6 +55,39 @@ export function parseImportPayload(
   }
   restoreEssayDrafts(isObj(data.essayDrafts) ? data.essayDrafts : {}, undefined, isObj(data.essayDraftsAt) ? data.essayDraftsAt : undefined);
   return { progress, settings, imgs, examBank: isObj(data.examBank) ? data.examBank : { papers: [], attempts: {} } };
+}
+
+/** A normal sync imports facts, never another device's queue. Reuse the local
+ * position when possible and prune work that was already done on the other device. */
+function localJourney(incoming: Progress, local: Progress): Progress {
+  const today = local.today;
+  // Resolve remote membership and suspensions before spending either quota.
+  const { session: s } = pruneDailyQueue({ ...incoming, today, session: sanitizeSession(local.session) });
+  if (!s) return { ...incoming, today };
+  const day = dayKey();
+  const facts = wordDay(incoming, day);
+  const previous = wordDay(local, day);
+  // If a remote correction revoked an answer, its old feedback and summary
+  // cannot be resumed. The plan remains available to rebuild the ungraded work.
+  if (Object.keys(s.graded).some(id => previous.words[id] && !facts.words[id] && facts.changes?.[id]?.undone)) {
+    return { ...incoming, today };
+  }
+  const excluded = new Set<string>();
+  if (s.source === "daily" && today?.day === day && dayKey(new Date(s.started)) === day) {
+    const { learned, reviewed } = counts(facts);
+    const limit = (ids: string[], remaining: number) => {
+      for (const id of ids) {
+        if (id in s.graded) continue;
+        if (facts.words[id] || remaining <= 0) excluded.add(id);
+        else remaining--;
+      }
+    };
+    limit(s.newIds, today.dailyNew - learned);
+    limit(s.reviewIds, today.dailyReviewCap === null ? Infinity : today.dailyReviewCap - reviewed);
+  }
+  const deleted = (id: string) => !!local.custom?.[id] && !incoming.custom?.[id];
+  const session = dropWordsFromSession(s, id => excluded.has(id) || deleted(id), deleted);
+  return { ...incoming, today, session };
 }
 
 export function createBackupActions(host: BackupHost) {
@@ -78,7 +113,7 @@ export function createBackupActions(host: BackupHost) {
         app: "word-atlas",
         version: 2,
         exported: new Date().toISOString(),
-        progress: { ...progress, session: null, replacedAt: undefined },
+        progress: { ...preserveLegacyScores(progress), session: null, today: undefined, journey: undefined, replacedAt: undefined },
         settings,
         ...(Object.keys(images).length ? { images } : {}),
         ...(Object.keys(essayDrafts).length ? { essayDrafts } : {}),
@@ -131,12 +166,13 @@ export function createBackupActions(host: BackupHost) {
     return { ok: true, cards: Object.keys(progress.cards).length };
   }
 
-  async function importBackupAsync(text: string): Promise<{ ok: true; cards: number } | { ok: false; error: string }> {
+  async function importBackupAsync(text: string, opts?: { keepLocalPlan?: boolean }): Promise<{ ok: true; cards: number } | { ok: false; error: string }> {
     const parsed = validateBackupJson(text);
     if (!parsed.ok) return parsed;
     const { progress: parsedProgress, settings, imgs, examBank } = parseImportPayload(parsed.data, parsed.datasetId);
-    const prevReplaced = host.getState().progress.replacedAt ?? 0;
-    const progress: Progress = { ...parsedProgress, replacedAt: Math.max(Date.now(), prevReplaced + 1) };
+    const local = host.getState().progress;
+    const next = opts?.keepLocalPlan ? localJourney(parsedProgress, local) : parsedProgress;
+    const progress: Progress = { ...next, replacedAt: Math.max(Date.now(), (local.replacedAt ?? 0) + 1) };
     host.setState({ ...host.getState(), progress, settings });
     host.markCardsReplaced();
     const cardsKept = host.commitCards();

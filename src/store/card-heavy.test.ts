@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { compactCardHeavyForLocalStorage, extractCardHeavy, readCardHeavyIndex, setCardHeavyBackendForTest, stripCardHeavy } from "./card-heavy";
 import { createMemoryCardHeavyBackend, idbCardHeavyBackend, resetCardHeavyIdbConnection, sanitizeCardHeavyFields } from "./card-heavy-io";
-import { emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, resetProgress, store, type CustomWord, type Progress, type WordEdit } from "./store";
-import { planExplanationBatch } from "./decks";
+import { commitJourney, emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, journeyGuard, resetProgress, store, toggleBookmark, type CustomWord, type Progress, type WordEdit } from "./store";
+import { createCustomWord, planExplanationBatch, removeFromDeck } from "./decks";
+import { dailyDefaults } from "./daily";
 import { createBatchExplainer, type BatchDeps, type BatchJob } from "../ai/batch-explain";
 import type { WordExplanation } from "../ai/tasks/lexicon";
 import type { Entry } from "../atlas/types";
@@ -2590,3 +2591,600 @@ test("IndexedDB failing after migration, then fields and cards deleted, then a r
   assert.equal(store.get().progress.edits?.chat, undefined);
   assert.equal(store.get().progress.edits?.voir?.tip, "另一页写的");
 });
+
+for (const journey of [false, true]) {
+  test(`a late native event after this page saved still brings the card another page changed (newer journey=${journey})`, async () => {
+    const ds = "heavy-late-" + journey;
+    const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" }, lire: { zh: "读" } } });
+    store.useDataset(ds);
+    await store.waitHydrated(ds);
+    await tick();
+    const m0 = ls.getItem(key)!;
+    const saved = JSON.parse(m0);
+    const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "另一页的新提示" }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+    assert.ok(res.ok);
+    const rev = res.ok ? res.rev : 0;
+    const m1 = JSON.stringify({ ...saved, edits: { ...saved.edits, chat: { zh: "猫咪" } }, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { chat: rev } } });
+    ls.map.set(key, m1);
+    toggleBookmark("chien");
+    store.progress(p => ({ ...p, edits: { ...p.edits, lire: { zh: "阅读" } } }));
+    flush();
+    await tick();
+    if (journey) {
+      assert.equal(await commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+        ...p, session: { id: "learn", started: 1, index: 0, steps: [{ id: "lit", kind: "intro" }], graded: {}, newIds: ["lit"], reviewIds: [] },
+      }))), "ok");
+      await tick();
+    }
+    assert.ok(JSON.parse(ls.getItem(key)!).cardHeavyIndex.rev < rev);
+    handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+    await tick();
+    await tick();
+    const verify = () => {
+      const p = store.get().progress;
+      assert.deepEqual(p.edits?.chat, { zh: "猫咪", tip: "另一页的新提示" });
+      if (journey) assert.equal(p.edits?.lire?.zh, "阅读");
+      assert.ok(p.bookmarks.includes("chien"));
+    };
+    verify();
+    toggleBookmark("pomme");
+    flush();
+    await tick();
+    const index = JSON.parse(ls.getItem(key)!).cardHeavyIndex;
+    assert.equal(index.e.chat, rev);
+    assert.ok(index.rev >= rev);
+    assert.equal(await reopen(ds), true);
+    verify();
+    assert.ok(store.get().progress.bookmarks.includes("pomme"));
+  });
+}
+
+test("a late whole copy of a page whose database failed keeps its card content behind a newer journey", async () => {
+  const ds = "heavy-late-fallback";
+  const { ls, key } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const m0 = ls.getItem(key)!;
+  const { cardHeavyIndex, ...whole } = JSON.parse(m0);
+  const m1 = JSON.stringify({ ...whole, edits: { chat: { zh: "猫", tip: "只在这份副本里" } }, cardHeavyFallbackRev: cardHeavyIndex.rev });
+  toggleBookmark("chien");
+  flush();
+  assert.equal(await commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+    ...p, session: { id: "learn", started: 1, index: 0, steps: [{ id: "lit", kind: "intro" }], graded: {}, newIds: ["lit"], reviewIds: [] },
+  }))), "ok");
+  handleStorageEvent({ key, oldValue: m0, newValue: m1 });
+  await tick();
+  flush();
+  await tick();
+  assert.equal(await reopen(ds), true);
+  const p = store.get().progress;
+  assert.equal(p.edits?.chat?.tip, "只在这份副本里");
+  assert.ok(p.bookmarks.includes("chien"));
+  assert.equal(p.session?.id, "learn");
+});
+
+for (const fallback of [false, true]) {
+  test(`a late write behind a newer journey cannot erase a custom word the writer never saw (fallback=${fallback})`, async () => {
+    const ds = "late-unseen-" + fallback;
+    const deck = "d-d1test";
+    const { ls, key, mem } = setup(ds, {
+      ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } },
+      decks: [{ id: deck, name: "测试", created: 1, words: ["chat", "lit"] }],
+    });
+    store.useDataset(ds);
+    assert.ok(await store.waitHydrated(ds));
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const start = () => commitJourney(journeyGuard(), "start", () => store.progress(p => ({
+      ...p,
+      today: { ...dailyDefaults(store.get().settings), newScope: { studyDecks: [deck], studyFamilies: null, studyPos: null } },
+      session: {
+        id: "learn", source: "daily", started: Date.now(), index: 0, graded: {}, newIds: ["lit", "chat"], reviewIds: [],
+        steps: [{ id: "lit", kind: "intro" }, { id: "chat", kind: "intro" }],
+      },
+    })));
+    if (!fallback) assert.equal(await start(), "ok");
+    const original = ls.getItem(key)!;
+    const { cardHeavyIndex, ...peer } = JSON.parse(original);
+    const fields = { note: "本页笔记", ex: [{ fr: "Le hibou chasse.", zh: "猫头鹰捕猎。" }] };
+    const id = createCustomWord({ w: "hibou", pos: "n.m.", zh: "猫头鹰", ...fields });
+    flush();
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const own = ls.getItem(key)!;
+    const version = JSON.parse(own).cardHeavyIndex.c[id];
+    assert.ok(version > cardHeavyIndex.rev);
+
+    // The peer writes from the original snapshot, without receiving the custom word.
+    const tip = "另一页的新提示";
+    let newValue: string;
+    if (fallback) {
+      newValue = JSON.stringify({ ...peer, edits: { chat: { zh: "猫", tip } }, cardHeavyFallbackRev: version });
+      assert.equal(await start(), "ok");
+    } else {
+      const result = await mem.backend.commit({
+        datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip }, unset: [] }], minRev: cardHeavyIndex.rev, replacedAt: 0,
+      });
+      assert.ok(result.ok && result.rev > version);
+      newValue = JSON.stringify({ ...peer, cardHeavyIndex: { ...cardHeavyIndex, rev: result.rev, e: { chat: result.rev } } });
+      ls.setItem(key, newValue);
+      removeFromDeck(deck, "lit");
+      flush();
+    }
+    const revision = JSON.parse(ls.getItem(key)!).journey.revision;
+    assert.ok(revision > (peer.journey?.revision ?? 0));
+    handleStorageEvent({ key, oldValue: fallback ? original : own, newValue });
+    const checkWord = () => {
+      const p = store.get().progress;
+      assert.equal(p.custom?.[id]?.note, fields.note);
+      assert.deepEqual(p.custom?.[id]?.ex, fields.ex);
+      assert.equal(p.journey?.revision, revision);
+    };
+    checkWord();
+    toggleBookmark("pomme");
+    flush();
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    const checkSaved = () => {
+      checkWord();
+      assert.equal(store.get().progress.edits?.chat?.tip, tip);
+      const index = JSON.parse(ls.getItem(key)!).cardHeavyIndex;
+      const custom = mem.cards.get(`${ds}:c:${id}`);
+      const chat = mem.cards.get(`${ds}:e:chat`);
+      assert.deepEqual(custom?.fields, fields);
+      assert.equal(chat?.fields.tip, tip);
+      assert.equal(index.c[id], custom?.hv);
+      assert.equal(index.e.chat, chat?.hv);
+    };
+    checkSaved();
+    assert.ok(await reopen(ds));
+    checkSaved();
+  });
+}
+
+for (const journey of [false, true]) for (const edit of ["word", "tip"]) {
+  test(`split custom save survives a newer ${edit} write and a journey commit (peer journey=${journey})`, async () => {
+    const ds = `split-${edit}-${journey}`, id = "u-hibou001";
+    const { ls, key, mem } = setup(ds, { ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } } });
+    // Independent module state, shared localStorage and card database. The memory
+    // backend completes in microtasks, so yield a turn between browser events.
+    type Tab = typeof import("./store");
+    const a: Tab = await import("./store");
+    const b: Tab = await import(new URL("./store.ts?peer", import.meta.url).href);
+    const drain = () => new Promise<void>(resolve => setImmediate(resolve));
+    for (const tab of [a, b]) {
+      tab.store.useDataset(ds);
+      assert.ok(await tab.store.waitHydrated(ds));
+      await drain();
+    }
+    type Notice = { key: string; oldValue: string | null; newValue: string };
+    const toA: Notice[] = [], toB: Notice[] = [];
+    let target = toB;
+    const write = ls.setItem;
+    ls.setItem = (key, newValue) => {
+      const oldValue = ls.getItem(key);
+      write(key, newValue);
+      if (oldValue !== newValue) target.push({ key, oldValue, newValue });
+    };
+    const deliver = async (tab: Tab, events: Notice[]) => {
+      target = tab === a ? toB : toA;
+      for (const event of events.splice(0)) {
+        tab.handleStorageEvent(event);
+        await drain();
+      }
+    };
+    const start = (tab: Tab) => tab.commitJourney(tab.journeyGuard(), "start", () => tab.store.progress(p => ({
+      ...p, session: {
+        id: "learn", started: Date.now(), index: 0, graded: {}, newIds: ["lit"], reviewIds: [],
+        steps: [{ id: "lit", kind: "intro" }],
+      },
+    })));
+    const fields = { note: "甲的笔记", ex: [{ fr: "Le hibou chasse.", zh: "猫头鹰捕猎。" }] };
+    const checkWord = (tab: Tab) => {
+      const word = tab.store.get().progress.custom?.[id];
+      assert.equal(word?.note, fields.note);
+      assert.deepEqual(word.ex, fields.ex);
+    };
+    const disk = () => JSON.parse(ls.getItem(key)!);
+    const checkSaved = () => {
+      const record = mem.cards.get(`${ds}:c:${id}`);
+      assert.deepEqual(record?.fields, fields);
+      assert.equal(disk().cardHeavyIndex.c?.[id], record.hv);
+    };
+
+    a.store.progress(p => ({ ...p, custom: { [id]: { w: "hibou", pos: "n.m.", zh: "猫头鹰", created: 1, ...fields } } }));
+    a.flush();
+    await drain();
+    assert.equal(toB.length, 2);
+    assert.equal(toB[0].key, key);
+    assert.equal(toB[1].key, key);
+    assert.equal(toB[1].oldValue, toB[0].newValue);
+    const first = JSON.parse(toB[0].newValue);
+    assert.equal(first.custom[id].w, "hibou");
+    assert.equal(first.cardHeavyIndex.c?.[id], undefined);
+    const version = JSON.parse(toB[1].newValue).cardHeavyIndex.c[id];
+    checkSaved();
+
+    target = toA;
+    b.store.progress(p => edit === "word"
+      ? { ...p, custom: { "u-lapin001": { w: "lapin", pos: "n.m.", zh: "兔子", created: 2, note: "乙的笔记" } } }
+      : { ...p, edits: { chat: { zh: "猫", tip: "新提示" } } });
+    b.flush();
+    await drain();
+    if (journey) assert.equal(await start(b), "ok");
+    assert.ok(disk().cardHeavyIndex.rev >= version);
+    assert.equal(disk().journey?.revision, journey ? 1 : undefined);
+    await deliver(b, toB);
+    checkWord(b);
+    b.toggleBookmark("pomme");
+    b.flush();
+    await drain();
+    checkSaved();
+
+    // A refreshes from disk under the journey lock before any B notification.
+    target = toB;
+    assert.ok(toA.length);
+    assert.equal(await start(a), journey ? "conflict" : "ok");
+    checkWord(a);
+    for (const tab of [a, b]) {
+      await deliver(tab, tab === a ? toA : toB);
+      tab.toggleBookmark(tab === a ? "maison" : "chien");
+      tab.flush();
+      await drain();
+      checkSaved();
+    }
+    await deliver(a, toA);
+    checkWord(a);
+    checkWord(b);
+    b.store.useDataset(ds + "-closed");
+    assert.ok(await b.store.waitHydrated(ds + "-closed"));
+    assert.ok(await reopen(ds));
+    checkWord(a);
+    checkSaved();
+  });
+}
+
+// Two independent stores sharing the same durable data. Delivery is explicit:
+// a compact write and its later index announcement are separate storage events.
+async function customTabs(ds: string, shared: boolean, journey: boolean) {
+  const id = "u-machin01", word = newOwnWord();
+  const { ls, key, mem } = setup(ds, {
+    ...emptyProgress(ds), edits: { chat: { zh: "猫", tip: "旧提示" } },
+    ...(shared ? { custom: { [id]: word } } : {}),
+  });
+  type Tab = typeof import("./store");
+  type Notice = { key: string; oldValue: string | null; newValue: string };
+  const a: Tab = await import("./store");
+  const b: Tab = await import(new URL("./store.ts?custom-peer", import.meta.url).href);
+  const turn = () => new Promise<void>(resolve => setImmediate(resolve));
+  const start = (tab: Tab) => tab.commitJourney(tab.journeyGuard(), "start", () => tab.store.progress(p => ({
+    ...p, session: {
+      id: "learn", started: Date.now(), index: 0, graded: {}, newIds: ["lit"], reviewIds: [],
+      steps: [{ id: "lit", kind: "intro" }],
+    },
+  })));
+  for (const tab of [a, b]) {
+    tab.store.useDataset(ds);
+    assert.ok(await tab.store.waitHydrated(ds));
+    await turn();
+    if (journey && tab === a) assert.equal(await start(a), "ok");
+    assert.deepEqual(tab.store.get().progress.custom?.[id], shared ? word : undefined);
+  }
+  const toA: Notice[] = [], toB: Notice[] = [];
+  let target = toB;
+  const write = ls.setItem;
+  ls.setItem = (key, newValue) => {
+    const oldValue = ls.getItem(key);
+    write(key, newValue);
+    if (oldValue !== newValue) target.push({ key, oldValue, newValue });
+  };
+  const run = async (tab: Tab, action: () => unknown) => {
+    target = tab === a ? toB : toA;
+    await action();
+    await turn(); // the memory backend finishes its writes in microtasks
+  };
+  const save = (tab: Tab, bookmark: string) => {
+    tab.toggleBookmark(bookmark);
+    tab.flush();
+  };
+  const deliver = async () => {
+    let count = 0;
+    while (toA.length || toB.length) {
+      assert.ok(++count < 100, "storage events must converge");
+      const tab = toA.length ? a : b;
+      const event = (tab === a ? toA : toB).shift()!;
+      await run(tab, () => tab.handleStorageEvent(event));
+    }
+  };
+  const index = () => readCardHeavyIndex(JSON.parse(ls.getItem(key)!))!;
+  const record = () => mem.cards.get(`${ds}:c:${id}`);
+  const reopenBoth = async () => {
+    for (const tab of [a, b]) {
+      tab.store.useDataset(ds + "-closed");
+      assert.ok(await tab.store.waitHydrated(ds + "-closed"));
+    }
+    for (const tab of [a, b]) {
+      tab.store.useDataset(ds);
+      assert.equal(await tab.store.waitHydrated(ds), true);
+      assert.equal(tab.store.get().cardHeavyStatus, "ready");
+      assert.equal(tab.store.get().saveError, false);
+    }
+  };
+  return { a, b, id, word, key, mem, index, record, start, run, save, toA, toB, deliver, reopenBoth };
+}
+
+test("the first light announcement alone makes an already stored note available to clear", async () => {
+  const { a, b, id, word, toB, run, index, record, deliver, reopenBoth } = await customTabs("first-light", false, false);
+  await run(a, () => {
+    a.store.progress(p => ({ ...p, custom: { [id]: word } }));
+    a.flush();
+  });
+  assert.equal(toB.length, 2);
+  const first = toB.shift()!;
+  assert.equal(readCardHeavyIndex(JSON.parse(first.newValue))?.c?.[id], undefined);
+  await run(b, () => b.handleStorageEvent(first));
+  assert.deepEqual(b.store.get().progress.custom?.[id], word);
+  const light = stripCardHeavy("c", word);
+  await run(b, () => {
+    b.store.progress(p => ({ ...p, custom: { [id]: light } }));
+    b.flush();
+  });
+  await deliver();
+  assert.equal(record(), undefined);
+  assert.equal(index().c?.[id], undefined);
+  for (const tab of [a, b]) assert.deepEqual(tab.store.get().progress.custom?.[id], light);
+  await reopenBoth();
+  for (const tab of [a, b]) assert.deepEqual(tab.store.get().progress.custom?.[id], light);
+});
+
+for (const flushMode of ["deferred", "on-drain", "every-event"]) {
+  for (const order of ["start-before-clear", "remote-clear", "event-before-clear", "clear-before-index"]) {
+    test(`a newly created word stays cleared across tabs (${order}, ${flushMode})`, async () => {
+      const ds = `new-clear-${order}-${flushMode}`;
+      const { a, b, id, word, mem, index, record, start, run, save, toA, toB, reopenBoth } = await customTabs(ds, false, false);
+      const light = stripCardHeavy("c", word);
+      const deliverOne = async (tab: typeof a, draining = false) => {
+        const event = (tab === a ? toA : toB).shift();
+        assert.ok(event);
+        await run(tab, () => tab.handleStorageEvent(event));
+        if (flushMode === "every-event" || (draining && flushMode === "on-drain")) await run(tab, () => tab.flush());
+      };
+      const settle = async () => {
+        let count = 0;
+        while (toA.length || toB.length) {
+          assert.ok(++count < 100, "storage events must converge");
+          await deliverOne(toA.length ? a : b, true);
+        }
+      };
+      const create = (tab: typeof a) => run(tab, () => {
+        tab.store.progress(p => ({ ...p, custom: { [id]: word } }));
+        tab.flush();
+      });
+      const clear = (tab: typeof a, persist = true) => run(tab, () => {
+        assert.deepEqual(tab.store.get().progress.custom?.[id], word);
+        tab.store.progress(p => ({ ...p, custom: { [id]: light } }));
+        if (persist) tab.flush();
+      });
+      const editTip = () => run(b, () => {
+        b.store.progress(p => ({ ...p, edits: { chat: { zh: "猫", tip: "新提示" } } }));
+        b.flush();
+      });
+      const begin = (tab: typeof a) => run(tab, async () => assert.equal(await start(tab), "ok"));
+      if (order === "start-before-clear") {
+        await begin(b);
+        await create(a);
+        await run(b, () => save(b, "chat"));
+        // Refresh reads B's copy before rejecting A's outdated start.
+        await run(a, async () => assert.equal(await start(a), "conflict"));
+        await clear(a);
+      } else if (order === "remote-clear") {
+        await editTip();
+        await create(b);
+        await begin(a);
+        assert.deepEqual(a.store.get().progress.custom?.[id], word);
+        await clear(b);
+        while (toA.length) await deliverOne(a);
+        await run(a, () => a.flush());
+      } else {
+        await create(a);
+        await editTip();
+        if (order === "clear-before-index") {
+          assert.equal(toB.length, 2);
+          // Hold B's read so its bookmark is published between the two
+          // announcements even when the backend can answer immediately.
+          const gate = gated(mem.backend, "readKeys", false);
+          setCardHeavyBackendForTest(gate.backend);
+          try {
+            await deliverOne(b);
+            await run(b, () => save(b, "chat"));
+            assert.equal(index().c?.[id], undefined);
+            await clear(a, false);
+          } finally {
+            gate.open();
+          }
+        }
+        while (toA.length) await deliverOne(a);
+        if (order === "event-before-clear") await clear(a);
+        else await run(a, () => a.flush());
+      }
+      await settle();
+      for (const tab of [a, b]) {
+        await run(tab, async () => {
+          save(tab, tab === a ? "lit" : "chien");
+          await tab.exportBackupAsync();
+        });
+        await settle();
+      }
+      const check = () => {
+        assert.equal(record(), undefined, "IndexedDB no longer holds note or examples");
+        assert.equal(index().c?.[id], undefined, "no dangling version in localStorage");
+        for (const tab of [a, b]) assert.deepEqual(tab.store.get().progress.custom?.[id], light);
+      };
+      check();
+      await reopenBoth();
+      check();
+    });
+  }
+}
+
+for (const journey of [false, true]) for (const immediate of [false, true]) {
+  for (const order of ["clear-first", "bookmark-first", "refresh"]) {
+    test(`a stale index cannot undo a custom clearing (${order}, immediate=${immediate}, journey=${journey})`, async () => {
+      const ds = `clear-${order}-${immediate}-${journey}`;
+      const { a, b, id, word, index, record, run, save, start, toB, reopenBoth } = await customTabs(ds, true, journey);
+      const light = stripCardHeavy("c", word);
+      const writer = order === "refresh" ? a : b;
+      const clear = () => run(writer, () => {
+        writer.store.progress(p => ({ ...p, custom: { [id]: light } }));
+        writer.flush();
+      });
+      if (order === "clear-first") await clear();
+      await run(a, () => save(a, "pomme"));
+      if (order !== "clear-first") await clear();
+      assert.equal(record(), undefined);
+      if (order === "refresh") await run(b, () => b.refreshJourney());
+      const stale = toB.shift()!;
+      assert.ok(readCardHeavyIndex(JSON.parse(stale.newValue))?.c?.[id]);
+      await run(b, async () => {
+        b.handleStorageEvent(stale);
+        if (!immediate) await b.exportBackupAsync();
+        save(b, "poire");
+        assert.equal(index().c?.[id], undefined, "no stale version even on synchronous flush");
+      });
+      await b.exportBackupAsync();
+      assert.deepEqual(b.store.get().progress.custom?.[id], light);
+      assert.equal(index().c?.[id], undefined);
+      assert.equal(record(), undefined);
+      await reopenBoth();
+      for (const tab of [a, b]) assert.deepEqual(tab.store.get().progress.custom?.[id], light);
+      assert.equal(await start(b), "ok");
+    });
+  }
+}
+
+for (const journey of [false, true]) for (const edit of ["word", "tip"]) for (const action of ["start", "save"]) {
+  test(`a ${action} between custom announcements preserves both pages' content (${edit}, journey=${journey})`, async () => {
+    const ds = `between-${journey}-${edit}-${action}`;
+    const { a, b, id, word, key, mem, index, record, run, save, start, toB, deliver, reopenBoth } = await customTabs(ds, false, journey);
+    await run(a, () => {
+      a.store.progress(p => ({ ...p, custom: { [id]: word } }));
+      a.flush();
+    });
+    assert.equal(toB.length, 2);
+    const first = toB.shift()!;
+    assert.equal(first.key, key);
+    assert.equal(first.newValue, toB[0].oldValue);
+    assert.equal(readCardHeavyIndex(JSON.parse(first.newValue))?.c?.[id], undefined);
+    const version = record()!.hv;
+    assert.equal(index().c?.[id], version);
+    await run(b, () => {
+      b.store.progress(p => edit === "word"
+        ? { ...p, custom: { "u-lapin001": { w: "lapin", pos: "n.m.", zh: "兔子", created: 2, note: "乙的笔记" } } }
+        : { ...p, edits: { chat: { zh: "猫", tip: "新提示" } } });
+      b.flush();
+    });
+    assert.ok(index().rev > version);
+    await run(b, () => b.handleStorageEvent(first));
+    assert.equal(b.store.get().progress.custom?.[id]?.w, word.w);
+    await run(b, async () => {
+      if (action === "start") assert.equal(await start(b), "ok");
+      else save(b, "pomme");
+    });
+    await run(a, async () => {
+      assert.equal(await start(a), action === "start" ? "conflict" : "ok");
+    });
+    assert.deepEqual(a.store.get().progress.custom?.[id], word);
+    await deliver();
+    for (const tab of [a, b]) {
+      await run(tab, () => save(tab, tab === a ? "lit" : "chien"));
+      await deliver();
+    }
+    const check = () => {
+      for (const tab of [a, b]) assert.deepEqual(tab.store.get().progress.custom?.[id], word);
+      const stored = record();
+      assert.deepEqual(stored?.fields, { note: word.note, ex: word.ex });
+      assert.equal(index().c?.[id], stored.hv);
+      if (edit === "word") assert.equal(mem.cards.get(ds + ":c:u-lapin001")?.fields.note, "乙的笔记");
+      else assert.equal(mem.cards.get(ds + ":e:chat")?.fields.tip, "新提示");
+    };
+    check();
+    await reopenBoth();
+    check();
+  });
+}
+
+for (const change of ["edit", "clear"]) {
+  test(`an unseen word's version bump respects a peer ${change} after verification`, async () => {
+    const ds = "announce-" + change, id = "u-abcd1234";
+    const { mem, disk, publish, p } = await migrated(ds);
+    const stale = disk();
+    delete stale.custom[id];
+    delete stale.cardHeavyIndex.c[id];
+    const gate = gated(mem.backend, "commit", false);
+    setCardHeavyBackendForTest(gate.backend);
+    publish(stale);
+    flush();
+    await gate.entered;
+    const fields = change === "edit" ? { note: "对方改过的笔记" } : {};
+    try {
+      const peer = await mem.backend.commit({
+        datasetId: ds, minRev: 0, replacedAt: 0,
+        changes: [{ kind: "c", id, set: fields,
+          unset: change === "clear" ? ["ex", "col", "syn", "note"] : ["ex", "col", "syn"] }],
+      });
+      assert.ok(peer.ok);
+    } finally {
+      gate.open();
+    }
+    await exportBackupAsync();
+    const expected = { ...stripCardHeavy("c", p.custom![id]), ...fields };
+    assert.deepEqual(store.get().progress.custom?.[id], expected);
+    const stored = mem.cards.get(ds + ":c:" + id);
+    assert.deepEqual(stored?.fields, change === "edit" ? fields : undefined);
+    assert.equal(readCardHeavyIndex(disk())?.c?.[id], stored?.hv);
+    assert.ok(await reopen(ds));
+    assert.deepEqual(store.get().progress.custom?.[id], expected);
+  });
+}
+
+for (const change of ["edit", "clear", "delete"]) {
+  test(`a second event during custom verification respects a later ${change}`, async () => {
+    const ds = "verify-custom-" + change, id = "u-abcd1234";
+    const { mem, disk, publish, p } = await migrated(ds);
+    const incomplete = disk();
+    delete incomplete.cardHeavyIndex.c[id];
+    const gate = gated(mem.backend, "readKeys");
+    setCardHeavyBackendForTest(gate.backend);
+    publish(incomplete);
+    await gate.entered; // the answer still contains the original note and examples
+    try {
+      assert.deepEqual(store.get().progress.custom?.[id], p.custom![id]);
+      if (change === "edit") {
+        store.progress(cur => ({ ...cur, custom: { ...cur.custom, [id]: { ...cur.custom![id], note: "本页新笔记" } } }));
+      } else {
+        const peer = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+          changes: [{ kind: "c", id, set: {}, unset: ["ex", "note", "col", "syn"] }] });
+        assert.ok(peer.ok);
+        incomplete.cardHeavyIndex.rev = peer.rev;
+        if (change === "delete") {
+          delete incomplete.custom[id];
+          incomplete.tombstones = { ["custom:" + id]: Date.now() };
+        }
+      }
+      publish(incomplete);
+      toggleBookmark("lit");
+      flush();
+      assert.equal(readCardHeavyIndex(disk())?.c?.[id], undefined);
+    } finally {
+      gate.open();
+    }
+    await exportBackupAsync();
+    flush();
+    const expected = change === "edit" ? { ...p.custom![id], note: "本页新笔记" }
+      : change === "clear" ? stripCardHeavy("c", p.custom![id]) : undefined;
+    assert.deepEqual(store.get().progress.custom?.[id], expected);
+    const stored = mem.cards.get(ds + ":c:" + id);
+    assert.deepEqual(stored?.fields, extractCardHeavy("c", expected) ?? undefined);
+    assert.equal(readCardHeavyIndex(disk())?.c?.[id], stored?.hv);
+    assert.ok(await reopen(ds));
+    assert.deepEqual(store.get().progress.custom?.[id], expected);
+  });
+}
