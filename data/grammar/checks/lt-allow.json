@@ -221,7 +221,5 @@
   {"text":"Avant un long trajet en montagne, mieux vaut contrôler l'état des pneus.","rule":"IL_FAUT","match":"mieux vaut","offset":34,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条与 Le Bon Usage 收录的规范倒置结构，该题专门考查此写法。"},
   {"text":"Dans ce contexte incertain, mieux vaudrait consulter un juriste avant de signer.","rule":"IL_FAUT","match":"mieux vaudrait","offset":28,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条并列收录的规范条件式倒置结构，该题专门考查此写法。"},
   {"text":"Mieux vaut vérifier, avant de partir, l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaut","offset":0,"why":"mieux vaut + 不定式为法兰西学院词典 mieux 条收录的规范精炼变体，时间状语 avant de partir 以双逗号插在动词与宾语之间亦成立。"},
-  {"text":"Mieux vaudrait vérifier, avant de partir, l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaudrait","offset":0,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条收录的规范条件式变体，时间状语 avant de partir 以双逗号插在动词与宾语之间亦成立。"},
-  {"text":"Nous avons dû fermer la terrasse étant donnée la tempête d'hier soir.","rule":"ATTENDU","match":"étant donnée","offset":33,"why":"法兰西学术院 QDL063 与 OQLF 均明文认可前置 étant donné 随阴性名词配合（étant donnée la tempête）为合法变体，本题按 R1 返工要求同时接受不变形与配合写法。"},
-  {"text":"Claire a manqué son rendez-vous étant donnée la panne de métro.","rule":"ATTENDU","match":"étant donnée","offset":32,"why":"法兰西学术院 QDL063 与 OQLF 均明文认可前置 étant donné 随阴性名词配合（étant donnée la panne）为合法变体，本题按 R1 返工要求同时接受不变形与配合写法。"}
+  {"text":"Mieux vaudrait vérifier, avant de partir, l'horaire du train.","rule":"IL_FAUT","match":"Mieux vaudrait","offset":0,"why":"mieux vaudrait + 不定式为法兰西学院词典 mieux 条收录的规范条件式变体，时间状语 avant de partir 以双逗号插在动词与宾语之间亦成立。"}
 ]

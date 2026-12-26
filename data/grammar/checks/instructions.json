@@ -193,14 +193,44 @@
     "structure": "inversion",
     "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-inv-euphonic-t-must"
   },
-  "cause-consequence:doa39e": {
-    "cue": "以 en 开头",
-    "starts": "en",
-    "source": "data/grammar/coverage/cause-consequence.json#cc-en-effet-vs-en-fait-err"
+  "cause-consequence:e7bbc1": {
+    "cue": "以 sous 开头",
+    "starts": "sous",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-vu-and-sous-pretexte-constructions"
   },
   "but:1vnbyvm": {
     "cue": "以 pour 开头搭配 obtenir",
     "starts": "pour",
     "source": "data/grammar/coverage/but.json#but-same-subject-inf-norm"
+  },
+  "but:7yy9y9": {
+    "cue": "以 de 开头、以 à 结尾",
+    "starts": "de",
+    "source": "data/grammar/coverage/but.json#but-maniere-facon-err-prep-de"
+  },
+  "but:1qfl1h8": {
+    "cue": "以 pour 开头",
+    "starts": "pour",
+    "source": "data/grammar/coverage/but.json#but-same-subject-inf-norm"
+  },
+  "discourse:disc-passif:pv3": {
+    "cue": "以 du 开头",
+    "starts": "du",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
+  },
+  "discourse:disc-futur:ft4": {
+    "cue": "以 afin 开头",
+    "starts": "afin",
+    "source": "data/grammar/coverage/but.json#but-diff-subject-conj-vs-prep"
+  },
+  "discourse:disc-lexical-nominalisation:nm2": {
+    "cue": "以 étant 开头",
+    "starts": "étant",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-etant-donne-agreement-and-clause"
+  },
+  "discourse:disc-lexical-nominalisation:nm4": {
+    "cue": "以 du 开头",
+    "starts": "du",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
   }
 }

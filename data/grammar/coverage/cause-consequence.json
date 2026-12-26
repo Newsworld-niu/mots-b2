@@ -143,7 +143,7 @@
       "drills": [
         { "s": "Car la route était inondée, les secours ont évacué le village." },
         { "s": "Car il faisait froid, nous sommes restés à l'intérieur." },
-        { "s": "Il est parti tôt à cause qu'il était fatigué." }
+        { "s": "Il est parti tôt parce qu'il était fatigué." }
       ],
       "refs": [
         { "source": "academie", "title": "Dictionnaire de l'Académie française", "topic": "car 位置与 à cause que 现代标准语替换", "status": "unchecked" }
@@ -237,7 +237,7 @@
         "{p:Faute de} temps, je n'ai pas pu terminer ce rapport."
       ],
       "drills": [
-        { "s": "Claire a manqué son rendez-vous parce que la panne de métro." },
+        { "s": "Claire a manqué son rendez-vous à cause de la panne de métro." },
         { "s": "Faute du temps, le technicien n'a pas pu inspecter le dernier étage." },
         { "s": "Le pique-nique a été annulé parce qu'il y avait de l'orage." }
       ],
@@ -264,7 +264,7 @@
         "Le réseau a sauté ; {k:voilà pourquoi} les feux restent éteints."
       ],
       "drills": [
-        { "s": "Il a raté son train de huit heures, donc il est arrivé en retard au bureau." },
+        { "s": "Il a raté son train, donc il est arrivé en retard." },
         { "s": "Le dossier est complet ; il a donc été approuvé dès la première séance." },
         { "s": "Le réseau électrique a sauté pendant l'orage ; voilà pourquoi les feux sont éteints." }
       ],
@@ -404,7 +404,7 @@
         "La tempête a causé {k:de telles} pertes {k:que} le port reste fermé."
       ],
       "drills": [
-        { "s": "Le conférencier a rencontré un tel succès que la salle s'est révélée trop petite." },
+        { "s": "Le conférencier a suscité un tel enthousiasme que la salle s'est révélée trop petite." },
         { "s": "Il y avait une telle foule qu'on ne pouvait plus avancer." },
         { "s": "Elle a fait de tels progrès en six mois qu'elle anime déjà des réunions en français." },
         { "s": "La tempête a causé des telles pertes que le port reste fermé toute la semaine." }
@@ -807,7 +807,7 @@
         "La salle est en travaux ; {k:par conséquent}, le colloque est déplacé."
       ],
       "drills": [
-        { "s": "Le budget a été réduit ; donc par conséquent, la mairie reporte l'inauguration à l'automne." }
+        { "s": "Le budget a été réduit ; par conséquent, la mairie reporte l'inauguration à l'automne." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "结果连接词叠用冗余规避", "status": "unchecked" }
@@ -819,7 +819,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "cc-en-effet-vs-fait",
-      "claim": "区分 en effet（证实解释前句、肯定答复证实问句）、en fait（纠正误解或补充说明前句，纠正时与 en réalité / en vérité 互通）、de fait（书面确认客观落实结果）与 au fait（转换话题「对了」）。",
+      "claim": "区分 en effet（证实解释前句）、en fait（纠正误解或补充说明前句，纠正时亦常用 en réalité）、de fait（书面确认客观落实结果）与 au fait（转换话题「对了」）。",
       "cue": "四组高频「fait / effet」短语分工清晰",
       "examples": [
         "Cet hiver a été doux : {k:en effet}, il n'a presque pas gelé.",
@@ -1104,7 +1104,7 @@
         "astra": "提名 A-06，主张讲明 grâce à 与 à cause de 的色彩倾向、中性客观用法及反讽用例，避免再犯「只能坏结果」的绝对化。",
         "opus": "提名 O-02，核实旧题 14tui0 与 1vbysi7 存在只靠褒贬判错和解析绝对化问题，主张把不利倾向定为 preferred 并补中性与反讽例题。"
       },
-      "ruling": "将 à cause de 的不利倾向定为 preferred 并明确其可中性客观使用；grâce à 注明反讽例外，既有题 14tui0、ymg3c4、1vbysi7、a0yzh5 通过提示限定非反讽语境，同时修正 grammar-discourse.ts 中 pv3 的绝对化措辞。",
+      "ruling": "将 à cause de 的不利倾向定为 preferred 并明确其可中性客观使用；grâce à 注明反讽例外，既有题 14tui0、ymg3c4、a0yzh5 通过提示限定非反讽语境，原题 1vbysi7 因将 à cause de 判错而撤下并由新题 17qj3fi 替代，同时修正 grammar-discourse.ts 中 pv3 的绝对化措辞。",
       "reason": "Académie 与 TLFi 均收录 à cause de 的中性客观原因用例与 grâce à 的反讽用法，9b 已有把中性/有利 à cause de 判错被记遗留的教训，三方一致消除绝对化表述。",
       "items": ["cc-prep-color-tendency-irony"],
       "candidates": ["A-06", "O-02"]
@@ -1130,7 +1130,7 @@
         "neon": "提名 N-06 与 N-07，补齐后置 étant données 配合、pour cause de 与 à cause que 现代替换。",
         "opus": "提名 O-04，主张把 suite à 与 à cause que 明确分层为正式推荐 à la suite de / parce que 与阅读层辨认。"
       },
-      "ruling": "前置 étant donné 标为 preferred 不变形（认可偶见配合）并补后置配合例题；正式散文推荐 à la suite de（cc-cause-formal），商务函件 suite à 与旧式 à cause que 收录至 cc-cause-admin-recog（recognize），并在 cc-cause-clause 通过由 1gd13b 迁出的现代标准替换题 x2yd2e 覆盖 à cause que 替换。",
+      "ruling": "前置 étant donné 标为 preferred 不变形（认可偶见配合）并补后置配合例题；正式散文推荐 à la suite de（cc-cause-formal），商务函件 suite à 与旧式 à cause que 收录至 cc-cause-admin-recog（recognize），并在 cc-cause-clause 通过由 1gd13b 迁出的现代标准选择题 2bpuwl 覆盖 à cause que 辨析。",
       "reason": "Académie 对 étant donné 明确区分前置不变倾向与后置配合，对 suite à 区分正式散文建议与商务高频现状，分层处理避免一刀切。",
       "items": ["cc-etant-donne-agreement-and-clause", "cc-a-la-suite-de-formal-pref", "cc-ce-nest-pas-que-and-admin-recog", "cc-cause-clause-err-car-acauseque"],
       "candidates": ["A-03", "A-08", "N-06", "N-07", "O-04"]

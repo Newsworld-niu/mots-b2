@@ -201,7 +201,7 @@
         { "s": "Elle joue du piano uniquement pour le plaisir, sans jamais participer à des concours." },
         { "s": "Les candidats suivent un stage intensif en vue de l'examen d'entrée en septembre." },
         { "s": "La mairie publie ce livret dans un but de prévention auprès des jeunes conducteurs." },
-        { "s": "Il court dix kilomètres chaque dimanche afin de le plaisir de courir, sans chercher la performance." }
+        { "s": "Il court dix kilomètres chaque dimanche afin de sa santé, sans chercher la performance." }
       ],
       "refs": [
         {
@@ -325,7 +325,7 @@
         { "s": "Les randonneurs sont rentrés tôt de crainte de se perdre dans le brouillard." },
         { "s": "Les organisateurs ont déplacé le spectacle dans la salle de peur d'un orage en soirée." },
         { "s": "Elle vérifie deux fois le virement de crainte d'une erreur de compte." },
-        { "s": "Elle a fermé la fenêtre de peur que le chat ne s'enfuie." },
+        { "s": "Elle a fermé la fenêtre de peur que le chat ne s'échappe." },
         { "s": "Ferme bien la fenêtre de peur que l'humidité ne vienne abîmer les livres." },
         { "s": "Nous avons emporté une lampe de poche de peur que le courant ne soit coupé." }
       ],
@@ -488,7 +488,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "but-verbs-viser-faire",
-      "claim": "掌握目的动词搭配：faire en sorte de + 不定式 / que + 虚拟式，viser à / chercher à + 不定式（viser 接目标名词常用直接及物、亦见 viser à + 名词；chercher 直接及物接名词），现代常用 tâcher de / s'efforcer de + 不定式（接 à 偏书面或文学），veiller à ce que + 虚拟式。",
+      "claim": "掌握目的动词搭配：faire en sorte de + 不定式 / que + 虚拟式，viser à / chercher à + 不定式（viser、chercher 接名词常用直接及物），现代常用 tâcher de / s'efforcer de + 不定式，veiller à ce que + 虚拟式。",
       "cue": "法语常用以下六组动词短语表达目的与努力方向",
       "examples": [
         "{k:Fais en sorte que} tout {v:soit} prêt à huit heures.",
@@ -580,7 +580,7 @@
       ],
       "drills": [
         { "s": "Mon voisin est passé déposer le colis que le facteur avait laissé chez lui." },
-        { "s": "Mon voisin est passé à déposer les clés chez le gardien avant de partir." },
+        { "s": "Mon voisin est passé déposer les clés chez le gardien avant de partir." },
         { "s": "Le directeur est venu pour annoncer lui-même la bonne nouvelle à l'équipe." },
         { "s": "Il vient de terminer sa conférence et il vient saluer le public au premier rang." }
       ],

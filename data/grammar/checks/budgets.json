@@ -119,6 +119,6 @@
   {"file":"special-cases.json","point":"comparatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"mots-confondus","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
-  {"file":"coverage-clause-9a.json","point":"cause-consequence","min":88,"max":88,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 cause-consequence 返工补齐并列形式与未落地提名（grâce aux、compte tenu de、d'autant plus de、faute/à force 带限定词、si bien que 条件式、un tel、soif/疑问/tellement 虚拟式、c'est pour ça que、en réalité/en fait 补充），共 88 题（两批合计 147 题仍在 150 上限内），原句正确比例 12/21 落在三分之一到三分之二区间。"},
-  {"file":"coverage-clause-9a.json","point":"but","min":59,"max":59,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 but 返工补齐 chercher 直接接名词、trop…pour que、assez…pour、afin de 语体与 pour 表让步等缺失形式与提名，共 59 题（两点合计 147 题仍在 150 上限内），原句正确比例 8/13 落在三分之一到三分之二区间。"}
+  {"file":"coverage-clause-9a.json","point":"cause-consequence","min":89,"max":89,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 cause-consequence 返工补齐并列形式、封闭开放改错为选择题并补 1vbysi7 后继选择题 17qj3fi，共 89 题（两点合计 148 题仍在 150 上限内），原句正确比例 12/19 落在三分之一到三分之二区间。"},
+  {"file":"coverage-clause-9a.json","point":"but","min":59,"max":59,"minCorrect":0.3333333333333333,"maxCorrect":0.6666666666666666,"reason":"9a 批次 but 返工补齐缺失形式并将开放改错 c1w87i 转为选择题 tjg07b，共 59 题（两点合计 148 题仍在 150 上限内），原句正确比例 8/12 落在三分之一到三分之二区间。"}
 ]
