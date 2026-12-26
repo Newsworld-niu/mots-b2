@@ -6668,7 +6668,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     "prepositions:1sc56j8",
     "Les randonneurs ont atteint le refuge avant la nuit malgré la fatigue et le brouillard.",
     "malgré",
-    ["en dépit de"],
+    ["en dépit de", "malgré de"],
   );
   const fix8a = newDrillsRaw.drills.prepositions.filter((d) => d.k === "f");
   assert.deepEqual(

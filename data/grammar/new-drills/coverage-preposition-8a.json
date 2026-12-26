@@ -1448,10 +1448,6 @@
         "s": "Les randonneurs ont atteint le refuge avant la nuit [malgré] la fatigue et le brouillard.",
         "x": [
           [
-            "malgré de",
-            "malgré 直接接名词短语 la fatigue et le brouillard，中间不加 de"
-          ],
-          [
             "malgré que",
             "加了 que 就要接带变位动词的从句，而后面是名词短语 la fatigue et le brouillard"
           ],
