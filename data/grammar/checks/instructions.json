@@ -194,8 +194,8 @@
     "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-inv-euphonic-t-must"
   },
   "cause-consequence:e7bbc1": {
-    "cue": "以 sous 开头",
-    "starts": "sous",
+    "cue": "以 sous 开头，prétexte 前不带冠词",
+    "starts": "sous prétexte",
     "source": "data/grammar/coverage/cause-consequence.json#cc-vu-and-sous-pretexte-constructions"
   },
   "but:1vnbyvm": {
@@ -214,22 +214,22 @@
     "source": "data/grammar/coverage/but.json#but-same-subject-inf-norm"
   },
   "discourse:disc-passif:pv3": {
-    "cue": "以 du 开头",
+    "cue": "du 开头三词",
     "starts": "du",
     "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
   },
   "discourse:disc-futur:ft4": {
-    "cue": "以 afin 开头",
+    "cue": "afin 开头",
     "starts": "afin",
     "source": "data/grammar/coverage/but.json#but-diff-subject-conj-vs-prep"
   },
   "discourse:disc-lexical-nominalisation:nm2": {
-    "cue": "以 étant 开头",
+    "cue": "étant 开头",
     "starts": "étant",
     "source": "data/grammar/coverage/cause-consequence.json#cc-etant-donne-agreement-and-clause"
   },
   "discourse:disc-lexical-nominalisation:nm4": {
-    "cue": "以 du 开头",
+    "cue": "du 开头三词",
     "starts": "du",
     "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
   }

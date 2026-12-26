@@ -6026,7 +6026,8 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
 
   // 1. Current roster (astra/neon/opus), locked candidate pools, all kinds & strengths, must > 50%
   const expectedPools: Record<(typeof BATCH_9A)[number], { a: number; n: number; o: number; rules: number; retained: number; newCount: number }> = {
-    "cause-consequence": { a: 15, n: 12, o: 8, rules: 19, retained: 173, newCount: 89 },
+    // Escalated rework added one cc-conseq-register drill keyed on a lone donc: 173 -> 174, 89 -> 90.
+    "cause-consequence": { a: 15, n: 12, o: 8, rules: 19, retained: 174, newCount: 90 },
     but: { a: 12, n: 10, o: 8, rules: 12, retained: 141, newCount: 59 },
   };
   const newDrills9a = JSON.parse(readFileSync("data/grammar/new-drills/coverage-clause-9a.json", "utf8")) as {
@@ -6265,6 +6266,74 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.ok(hasDrill, `missing drill for ${row.point}#${row.rule} [${row.label}]`);
   }
 
+  // 1d. Forms of the claims rewritten after the first 9a commit (26c43087). Stricter than 1c: the form
+  // must stand in a sentence the drill keys as correct (the mistake a fix drill shows does not count,
+  // nor does a distractor or an explanation), and a form with `answer` must be the keyed answer itself.
+  const correctSentences = (d: GrammarPoint["drills"][number]): string[] => {
+    if (d.k === "x") return d.a;
+    if (d.k === "o") return [d.t.join(" ") + d.p];
+    if (d.k === "c") return [d.s];
+    const fill = (v: string) => d.s.slice(0, d.b[0]) + v + d.s.slice(d.b[1]);
+    if (d.k === "t") return [d.s, ...d.a.map(fill)];
+    return d.r.length ? d.r.map(fill) : [d.s];
+  };
+  const keyedAnswers = (d: GrammarPoint["drills"][number]): string[] => {
+    if (d.k === "x") return d.a;
+    if (d.k === "o") return [];
+    const shown = d.s.slice(d.b[0], d.b[1]);
+    if (d.k === "c") return [shown];
+    if (d.k === "t") return [shown, ...d.a];
+    return d.r.length ? d.r : [shown];
+  };
+  const reworkedClaimForms: { point: (typeof BATCH_9A)[number]; rule: string; label: string; pattern: RegExp; answer?: RegExp }[] = [
+    { point: "cause-consequence", rule: "cc-conseq-register", label: "donc alone", pattern: /\bdonc\b/i, answer: /^donc$/i },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "donc between clauses", pattern: /[,;] donc\b/i },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "donc after the auxiliary", pattern: /\b(?:a|ont|est|sont) donc\b/i },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "c'est pourquoi + subject", pattern: /\bc'est pourquoi (?!que\b)/i },
+    { point: "cause-consequence", rule: "cc-conseq-basic", label: "de sorte que + indicative", pattern: /\bde sorte que\b/i },
+    { point: "cause-consequence", rule: "cc-degree-result", label: "si + adjective/adverb", pattern: /\bsi \p{L}+ qu/iu },
+    { point: "cause-consequence", rule: "cc-degree-result", label: "tellement", pattern: /\btellement\b(?! d(?:'|e\b))/i },
+    { point: "cause-consequence", rule: "cc-degree-result", label: "tant", pattern: /\btant\b(?! d(?:'|e\b))/i },
+    { point: "cause-consequence", rule: "cc-degree-result", label: "tant de", pattern: /\btant d(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-degree-result", label: "tellement de", pattern: /\btellement d(?:'|e\b)/i },
+    { point: "cause-consequence", rule: "cc-degree-tel", label: "de tels", pattern: /\bde tels\b/i },
+    { point: "cause-consequence", rule: "cc-degree-tel", label: "de telles", pattern: /\bde telles\b/i },
+    { point: "cause-consequence", rule: "cc-cause-formal", label: "étant donné que", pattern: /(?:^|[^\p{L}])étant donné qu(?:'|e\b)/iu },
+    { point: "cause-consequence", rule: "cc-degree-avoir-state", label: "avoir envie", pattern: /\benvie\b/i },
+    { point: "cause-consequence", rule: "cc-cause-prep", label: "faute de + infinitive", pattern: /\bfaute d(?:'|e )\p{L}+(?:er|ir|re)\b/iu },
+    { point: "cause-consequence", rule: "cc-cause-other-preps", label: "pour + noun", pattern: /\bpour (?:son|sa|ses|leur|leurs)\b/i },
+    { point: "but", rule: "but-de-sorte-mood", label: "de sorte que", pattern: /\bde sorte qu(?:'|e\b)/i },
+    { point: "but", rule: "but-de-sorte-mood", label: "de façon que", pattern: /\bde façon qu(?:'|e\b)/i },
+    { point: "but", rule: "but-de-sorte-mood", label: "de manière que", pattern: /\bde manière qu(?:'|e\b)/i },
+    { point: "but", rule: "but-subject-control", label: "il faut", pattern: /\bil faut\b/i },
+    { point: "but", rule: "but-subject-control", label: "agentless passive", pattern: /\ba été \p{L}+ pour\b/iu },
+    { point: "but", rule: "but-literary-admin-recog", label: "imparfait du subjonctif", pattern: /\p{L}(?:ât|ît|ût)\b/u },
+  ];
+  for (const row of reworkedClaimForms) {
+    const pt = pointById(row.point);
+    const rule = pt.rules.find((r) => r.id === row.rule);
+    assert.ok(rule, `missing rule ${row.point}#${row.rule}`);
+    assert.ok(
+      rule.ex.some(([fr]) => row.pattern.test(normCoverageText(fr))),
+      `missing example for ${row.point}#${row.rule} [${row.label}]`,
+    );
+    const inRule = pt.drills.filter((d) => d.g === row.rule);
+    assert.ok(
+      inRule.some((d) => correctSentences(d).some((s) => row.pattern.test(s))),
+      `no drill of ${row.point}#${row.rule} keys a correct sentence with [${row.label}]`,
+    );
+    const { answer } = row;
+    if (answer)
+      assert.ok(
+        inRule.some((d) => keyedAnswers(d).some((a) => answer.test(a.trim()))),
+        `no drill of ${row.point}#${row.rule} is answered by [${row.label}]`,
+      );
+  }
+  // The stacked form is practised as a rejected option; it is never a keyed answer.
+  const registerDrills = ccPt.drills.filter((d) => d.g === "cc-conseq-register");
+  assert.ok(registerDrills.some((d) => d.k === "c" && d.o.includes("donc par conséquent")));
+  assert.ok(registerDrills.every((d) => !keyedAnswers(d).some((a) => /\bdonc par conséquent\b/i.test(a))));
+
   // 2. Exact cross-topic signatures across all 12 9a topics + related limits
   const expectedCross9a: Record<string, [string, ...string[]]> = {
     "aussi-therefore": ["registre-inversion#ri-aussi-therefore", "adverbes#adv-front-inversion", "cause-consequence#cc-dou-aussi-inv"],
@@ -6400,10 +6469,10 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
 
   // 5. R1 + R7 closure regressions (word-bank hints, closed MC conversions, registered instructions, order locks)
   const wordBankChecks: [GrammarPoint, string, string, string, string, string][] = [
-    [ccPt, "cause-consequence:hstq09", "从 Puisque、Car、Donc 中选", "Puisque", "Car", "Dans la mesure où"],
-    [ccPt, "cause-consequence:ne1izo", "从 Comme、Donc、À cause de 中选", "Comme", "Car", "Dans la mesure où"],
+    [ccPt, "cause-consequence:hstq09", "从 Car、Puisque、À cause de 中选", "Puisque", "Car", "Dans la mesure où"],
+    [ccPt, "cause-consequence:ne1izo", "从 À cause de、Comme、Pour que 中选", "Comme", "Car", "Dans la mesure où"],
     [ccPt, "cause-consequence:f9pbh3", "从 car、donc、à cause de 中选", "car", "comme", "dans la mesure où"],
-    [ccPt, "cause-consequence:pa7vgu", "从 Comme il、Donc il、Si bien qu'il 中选", "Comme il", "Car il", "Dans la mesure où il"],
+    [ccPt, "cause-consequence:pa7vgu", "从 Pour qu'il、Comme il、Bien qu'il 中选", "Comme il", "Car il", "Dans la mesure où il"],
     [ccPt, "cause-consequence:14tui0", "从 à cause de、parce que、car 中选", "à cause de", "parce que", "en conséquence de"],
     [ccPt, "cause-consequence:1fukajh", "从 tellement、tant de、très 中选", "tellement", "tant de", "une si grande"],
     [ccPt, "cause-consequence:doa39e", "从 en fait、au fait、donc 中选", "en fait", "en effet", "en vérité"],
@@ -6420,6 +6489,43 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.equal(gradeWritten(d, bad).result, "wrong", `${did} must reject ${bad}`);
     assert.equal(gradeWritten(d, excluded).result, "wrong", `${did} excludes unlisted ${excluded} via word bank`);
   }
+
+  // Escalated R1: every word a reworked bank prints is graded. The legal ones are right; each other
+  // one is wrong and cannot be joined to the fixed text (a noun-only preposition before a finite
+  // clause, a subjunctive-only conjunction before an indicative, car inside a fronted clause). A
+  // connector that only needs a preceding sentence to be right (donc, si bien que) is not a wrong item.
+  const reworkedBanks: [string, string[], string[]][] = [
+    ["cause-consequence:hstq09", ["Puisque"], ["Car", "À cause de"]],
+    ["cause-consequence:ne1izo", ["Comme"], ["À cause de", "Pour que"]],
+    ["cause-consequence:pa7vgu", ["Comme il"], ["Pour qu'il", "Bien qu'il"]],
+    ["cause-consequence:16xgw20", ["et que", "et comme"], ["et car", "et à cause de"]],
+  ];
+  for (const [did, legal, clashing] of reworkedBanks) {
+    const d = writtenById(ccPt, did);
+    const listed = d.h.match(/从 (.+?) 中选/u)?.[1].split("、") ?? [];
+    assert.deepEqual([...listed].sort(), [...legal, ...clashing].sort(), `${did} word bank`);
+    assert.ok(!legal.includes(listed[0]), `${did} word bank must not open with a right answer`);
+    for (const word of listed)
+      assert.equal(gradeWritten(d, word).result, legal.includes(word) ? "right" : "wrong", `${did} grades listed ${word}`);
+    assert.doesNotMatch(d.h, /donc|si bien qu/i, `${did} word bank must not list a connector that fits after a prior sentence`);
+  }
+  for (const did of ["cause-consequence:hstq09", "cause-consequence:ne1izo", "cause-consequence:pa7vgu"])
+    assert.ok(writtenById(ccPt, did).h.startsWith("句首分句引出后半句的原因"), `${did} must state that the fronted clause gives the cause`);
+  // The subjunctive-only items clash by form: the verbs after the blank are indicatives that differ from the subjunctive.
+  const connaitre = conjugate("connaître");
+  const etre = conjugate("être");
+  const faire = conjugate("faire");
+  assert.ok(connaitre && etre && faire);
+  assert.ok(writtenById(ccPt, "cause-consequence:ne1izo").s.includes(` ${etre.forms.imp[2]} `) && etre.forms.subj[2] !== etre.forms.imp[2]);
+  assert.ok(writtenById(ccPt, "cause-consequence:pa7vgu").s.includes(` ${faire.forms.imp[2]} `) && faire.forms.subj[2] !== faire.forms.imp[2]);
+  assert.ok(writtenById(ccPt, "cause-consequence:hstq09").s.includes(` ${connaitre.forms.pres[1]} `));
+
+  // Escalated R1: the Académie gives « sous prétexte que ou sous le prétexte que »; the hint rules out the article.
+  const e7b = writtenById(ccPt, "cause-consequence:e7bbc1");
+  assert.ok(e7b.h.includes("prétexte 前不带冠词"), "e7bbc1 hint must rule out the article before prétexte");
+  assert.ok(e7b.y.includes("sous le prétexte que"), "e7bbc1 explanation must say the form with the article is correct too");
+  assert.equal(gradeWritten(e7b, "sous prétexte qu'").result, "right");
+  assert.equal(gradeWritten(e7b, "sous le prétexte qu'").result, "wrong");
 
   // R1(2) closed MC conversions preserve target concepts without open synonyms
   const d2bp = choiceById(ccPt, "cause-consequence:2bpuwl");
@@ -6452,6 +6558,8 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     const d = writtenById(pt, did);
     assert.ok(d.h.includes(inst.cue), `${did}.h must contain registered cue ${inst.cue}`);
   }
+  assert.equal(registeredInst["cause-consequence:e7bbc1"].starts, "sous prétexte", "e7bbc1 instruction must exclude sous le prétexte");
+  assert.ok(registeredInst["cause-consequence:e7bbc1"].cue.includes("prétexte 前不带冠词"));
   const d1qf = writtenById(butPt, "but:1qfl1h8");
   assert.equal(gradeWritten(d1qf, "pour rester").result, "right");
   assert.equal(gradeWritten(d1qf, "avec l'intention de rester").result, "wrong");
@@ -6548,6 +6656,17 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     assert.ok(slot.hint.includes(hintCue), `${exId}:${slotId} hint must contain ${hintCue}`);
     const inst = registeredInst[`discourse:${exId}:${slotId}`];
     assert.ok(inst && slot.hint.includes(inst.cue), `instructions.json missing cue for discourse:${exId}:${slotId}`);
+    // The typing mode shows the hint only as the placeholder of the 150px .disc-input (15px type,
+    // 132px left after padding and border), so the restriction has to come first and the whole hint
+    // has to fit: a CJK or full-width character takes 15px, any other at most half of that.
+    assert.ok(slot.hint.startsWith(inst.cue) && inst.cue === hintCue, `${exId}:${slotId} hint must open with the registered restriction`);
+    assert.ok(inst.starts && hintCue.startsWith(`${inst.starts} 开头`), `${exId}:${slotId} cue must name the registered first word`);
+    const placeholderWidth = [...slot.hint].reduce((w, ch) => w + (/[\u2E80-\uFFEF]/u.test(ch) ? 15 : 7.5), 0);
+    assert.ok(placeholderWidth <= 132, `${exId}:${slotId} hint does not fit the input placeholder (${placeholderWidth}px): ${slot.hint}`);
+    assert.ok(slot.answer.every((a) => a.startsWith(`${inst.starts} `)), `${exId}:${slotId} answers must follow the restriction`);
+    // In choice mode the first word alone must not single out the answer.
+    const sameHead = slot.options.filter((o) => o.startsWith(`${inst.starts} `) && !slot.answer.includes(o));
+    assert.ok(sameHead.length >= 1, `${exId}:${slotId} needs a distractor that opens with ${inst.starts}`);
     assert.ok(slot.options.includes(slot.answer[0]), `${exId}:${slotId} options must contain primary answer`);
     const parts = ex.text.split(/(\{\{\d+\}\})/g);
     for (const ok of oks) {
@@ -6560,15 +6679,32 @@ test("clause-9a coverage batch (cause-consequence, but): required checklists, cu
     }
     return slot;
   };
-  checkDiscourseSlot("disc-passif", "pv3", "以 du 开头", ["du fait de"], ["en conséquence de", "en raison de", "grâce à", "parce que"]);
-  const ft4Slot = checkDiscourseSlot("disc-futur", "ft4", "以 afin 开头", ["afin que"], ["en sorte que", "pour que", "afin de", "parce que"]);
+  const pv3Slot = checkDiscourseSlot(
+    "disc-passif",
+    "pv3",
+    "du 开头三词",
+    ["du fait de"],
+    ["du seul fait de", "du fait que", "en conséquence de", "en raison de", "grâce à", "parce que"],
+  );
+  assert.ok(pv3Slot.options.includes("du fait que") && pv3Slot.why.includes("du fait que"), "pv3 must offer and explain du fait que");
+  const ft4Slot = checkDiscourseSlot("disc-futur", "ft4", "afin 开头",["afin que"], ["en sorte que", "pour que", "afin de", "parce que"]);
   assert.ok(ft4Slot.why.includes("afin que") && ft4Slot.why.includes("pour que"), "ft4.why must cover afin que and mention pour que");
-  checkDiscourseSlot(
+  const nm2Slot = checkDiscourseSlot(
     "disc-lexical-nominalisation",
     "nm2",
-    "以 étant 开头",
+    "étant 开头",
     ["étant donné", "étant donnés"],
-    ["attendu", "considérant", "vu", "compte tenu de", "grâce à"],
+    ["étant donné que", "attendu", "considérant", "vu", "compte tenu de", "grâce à"],
   );
-  checkDiscourseSlot("disc-lexical-nominalisation", "nm4", "以 du 开头", ["du fait de"], ["en conséquence de", "en raison de", "faute de", "en vue de"]);
+  assert.ok(nm2Slot.options.includes("étant donné que") && nm2Slot.why.includes("étant donné que"), "nm2 must offer and explain étant donné que");
+  const nm4Slot = checkDiscourseSlot(
+    "disc-lexical-nominalisation",
+    "nm4",
+    "du 开头三词",
+    ["du fait de"],
+    ["du seul fait de", "du fait que", "en conséquence de", "en raison de", "faute de", "en vue de"],
+  );
+  assert.ok(nm4Slot.options.includes("du fait que") && nm4Slot.why.includes("du fait que"), "nm4 must offer and explain du fait que");
+  // The three-word limit is what rules out « du seul fait de » where the first word alone would not.
+  for (const slot of [pv3Slot, nm4Slot]) assert.ok(slot.answer.every((a) => a.split(" ").length === 3));
 });

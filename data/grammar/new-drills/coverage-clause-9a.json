@@ -617,6 +617,18 @@
         "g": "cc-conseq-register"
       },
       {
+        "s": "Le dernier métro part à minuit ; nous quitterons [donc] la soirée vers onze heures et demie.",
+        "x": [
+          ["car", "空位夹在变位动词 quitterons 与宾语 la soirée 之间，是句中副词位；car 是连接两个分句的并列连词，须放在分句开头，且引出的是原因"],
+          ["c'est pourquoi", "c'est pourquoi 须放在结果分句开头、主语 nous 之前，不能插在动词 quitterons 与宾语 la soirée 之间"],
+          ["si bien que", "si bien que 是引导结果从句的连词，后面须接带主语的完整分句，不能插在动词 quitterons 与宾语 la soirée 之间"]
+        ],
+        "h": "通用语体",
+        "z": "末班地铁午夜发车；所以我们会在十一点半左右离开聚会。",
+        "y": "通用场合用 donc 引出结果；donc 可放在变位动词之后（nous quitterons donc …），而 car、c'est pourquoi、si bien que 都须位于分句开头",
+        "g": "cc-conseq-register"
+      },
+      {
         "s": "Cette mesure a simplifié les démarches ; [de fait], le nombre de dossiers incomplets a chuté.",
         "x": [
           ["au fait", "前句 Cette mesure a simplifié les démarches 与后句 a chuté 为因果落实，au fait 用于转换话题不承接结果"],
