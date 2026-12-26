@@ -146,7 +146,8 @@
         "owner": { "point": "subjonctif", "rule": "subj-conjs" },
         "peers": [
           { "point": "subj-indicatif", "rule": "mood-subj-conjs" },
-          { "point": "but", "rule": "but-diff-subject-subj" }
+          { "point": "but", "rule": "but-diff-subject-subj" },
+          { "point": "opposition-concession", "rule": "oc-bien-que-meme-si" }
         ]
       },
       "refs": [
@@ -441,8 +442,7 @@
         "topic": "de-sorte-que-mood",
         "owner": { "point": "but", "rule": "but-de-sorte-mood" },
         "peers": [
-          { "point": "subj-indicatif", "rule": "mood-de-sorte-que" },
-          { "point": "cause-consequence", "rule": "cc-conseq-basic" }
+          { "point": "subj-indicatif", "rule": "mood-de-sorte-que" }
         ]
       },
       "refs": [

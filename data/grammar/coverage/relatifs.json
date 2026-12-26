@@ -568,7 +568,24 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "se souvenir de 与 se rappeler 配价对比", "status": "unchecked" }
       ],
-      "from": ["F-18"]
+      "from": ["F-18"],
+      "cross": {
+        "topic": "verb-valence-relatives",
+        "owner": {
+          "point": "verbes-prep",
+          "rule": "vp-verb-a-de-noun"
+        },
+        "peers": [
+          {
+            "point": "relatifs",
+            "rule": "rel-dont-de"
+          },
+          {
+            "point": "relatifs-composes",
+            "rule": "rc-contract-a-de"
+          }
+        ]
+      }
     },
     {
       "id": "rel-dont-redundant-en-error",
@@ -1621,7 +1638,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系从句中虚拟式与直陈式选择边界", "status": "unchecked" }
       ],
-      "from": ["F-48"]
+      "from": ["F-48"],
+      "cross": {
+        "topic": "restrictive-relative-mood",
+        "owner": { "point": "restriction", "rule": "rest-il-ny-a-que-mood" },
+        "peers": [
+          { "point": "relatifs", "rule": "rel-mood-boundary" },
+          { "point": "subj-indicatif", "rule": "mood-relative-subj" }
+        ]
+      }
     }
   ]
 }

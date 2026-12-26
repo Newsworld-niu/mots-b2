@@ -244,7 +244,10 @@
       "cross": {
         "topic": "cause-prep-noun",
         "owner": { "point": "cause-consequence", "rule": "cc-cause-prep" },
-        "peers": [{ "point": "nominalisation", "rule": "nom-negation-connectors" }]
+        "peers": [
+          { "point": "nominalisation", "rule": "nom-negation-connectors" },
+          { "point": "connecteurs", "rule": "conn-cause-noun" }
+        ]
       },
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "原因从句与名词化介词转换", "status": "unchecked" }
@@ -293,7 +296,10 @@
       "cross": {
         "topic": "cest-pourquoi-connector",
         "owner": { "point": "cause-consequence", "rule": "cc-conseq-basic" },
-        "peers": [{ "point": "mise-en-relief", "rule": "mr-cest-parce-que" }]
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-cest-parce-que" },
+          { "point": "connecteurs", "rule": "conn-consequence" }
+        ]
       },
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "c'est pourquoi 句法结构（不接 que）", "status": "unchecked" }
@@ -318,14 +324,6 @@
         { "s": "L'incendie a endommagé les câbles, de sorte que le quartier est privé d'électricité depuis ce matin." },
         { "s": "Les vents ont soufflé toute la journée, de sorte que plusieurs navires sont restés au port." }
       ],
-      "cross": {
-        "topic": "de-sorte-que-mood",
-        "owner": { "point": "but", "rule": "but-de-sorte-mood" },
-        "peers": [
-          { "point": "subj-indicatif", "rule": "mood-de-sorte-que" },
-          { "point": "cause-consequence", "rule": "cc-conseq-basic" }
-        ]
-      },
       "refs": [
         {
           "source": "oqlf",
@@ -955,7 +953,8 @@
         "owner": { "point": "registre-inversion", "rule": "ri-aussi-therefore" },
         "peers": [
           { "point": "cause-consequence", "rule": "cc-dou-aussi-inv" },
-          { "point": "adverbes", "rule": "adv-front-inversion" }
+          { "point": "adverbes", "rule": "adv-front-inversion" },
+          { "point": "connecteurs", "rule": "conn-consequence" }
         ]
       },
       "refs": [
@@ -1010,11 +1009,6 @@
         { "s": "Elle hésite à signer, non qu'elle veuille quitter l'équipe, mais parce que le calendrier est trop serré." },
         { "s": "Elle refuse ce poste, non qu'elle soit peu motivée, mais parce que le trajet est trop long." }
       ],
-      "cross": {
-        "topic": "non-que-cause-subj",
-        "owner": { "point": "cause-consequence", "rule": "cc-non-que-subj" },
-        "peers": [{ "point": "subj-indicatif", "rule": "mood-subj-conjs" }]
-      },
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "non (pas) que + 虚拟式排除虚假原因", "status": "unchecked" }
       ],

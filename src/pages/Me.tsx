@@ -1,3 +1,4 @@
+import { saveDefaults } from "../ui/journey";
 import { Compass, Download, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../ai/config";
@@ -10,7 +11,7 @@ import { go } from "../lib/router";
 import { PLACEMENT_ESTIMATE, SECTION_META } from "../lib/placement";
 import { addMonthsDate, daysUntilExam } from "../lib/study-plan";
 import { isMastered } from "../store/srs";
-import { dayKey, importBackupAsync, MAX_DAILY_NEW, needsBackupReminder, resetProgress, store, useStore, useStoreShallow, type Settings } from "../store/store";
+import { dayKey, importBackupAsync, journeyGuard, replaceWhileCurrent, MAX_DAILY_NEW, needsBackupReminder, resetProgress, store, useStore, useStoreShallow, type Settings } from "../store/store";
 import { useSyncState } from "../sync/state";
 import { CloudSync } from "../ui/CloudSync";
 import { OfflinePacks } from "../ui/OfflinePacks";
@@ -78,11 +79,18 @@ export function Me() {
   const [backupDismissed, setBackupDismissed] = useState(isBackupSnoozedToday);
   const backupDue = useStoreShallow((s) => needsBackupReminder(s.progress, s.settings.lastBackupAt));
   const download = () => void downloadBackupFile();
+  const importGuard = useRef(journeyGuard());
   const restore = async (f: File) => {
     // thousands of cards with own examples and pictures make a backup of tens of MB
     if (f.size > 100 * 1024 * 1024) return toast("文件太大，不像是学习备份。", "warn");
-    const r = await importBackupAsync(await f.text());
-    toast(r.ok ? `已恢复 ${r.cards} 个词的记忆` : r.error, r.ok ? "ok" : "warn");
+    const guard = importGuard.current;
+    try {
+      const text = await f.text();
+      const r = await replaceWhileCurrent(guard, () => importBackupAsync(text));
+      toast(r.ok ? `已恢复 ${r.cards} 个词的记忆` : r.error, r.ok ? "ok" : "warn");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "导入失败，请检查备份。", "warn");
+    }
   };
   const maxF = Math.max(1, ...stats.forecast);
 
@@ -235,7 +243,7 @@ export function Me() {
             </div>
           </Field>
           <Field label="目标总分（/100）" hint="DELF B2 及格线为 50/100（且四项均须 ≥5/25）；默认冲刺目标 75 分。">
-            <CountPicker label="目标总分" value={settings.targetScore} onChange={(n) => set({ targetScore: Math.max(50, Math.min(100, n)) })} presets={[60, 75, 85, 90]} max={100} unit=" 分" />
+            <CountPicker label="目标总分" min={50} value={settings.targetScore} onChange={(n) => set({ targetScore: Math.max(50, Math.min(100, n)) })} presets={[60, 75, 85, 90]} max={100} unit=" 分" />
           </Field>
           <Field label="每日备考时长" hint="用于计算首页四科时间配比；选「自动」时，6 个月内默认 60 分钟/天，其余 45 分钟/天。">
             <div className="count-picker">
@@ -269,40 +277,23 @@ export function Me() {
               )}
             </div>
           </Field>
-          <Field label="每日新词" hint={`想学多少自己定，1–${MAX_DAILY_NEW} 都可以。`}>
-            <CountPicker label="每日新词" value={settings.dailyNew} onChange={(n) => set({ dailyNew: n })} presets={[5, 10, 20, 30, 50, 100]} max={MAX_DAILY_NEW} />
+          <Field label="每日新词" hint={`0–${MAX_DAILY_NEW}。修改每日默认值，不替换已开始或已调整的今日计划。`}>
+            <CountPicker label="每日新词" value={settings.dailyNew} min={0} onChange={(n) => void saveDefaults({ dailyNew: n })} presets={[0, 5, 10, 20, 30, 50, 100]} max={MAX_DAILY_NEW} />
           </Field>
           <Field
             label="每日复习上限"
-            hint="默认不限，按 FSRS 遗忘曲线全量安排。休假积压较多时可设单日上限，超出部分会自动顺延队列而不重置稳定度。"
+            hint={`${settings.dailyReviewCap === undefined ? "未设置，默认不限。" : ""}可选不限或 0–300。只改每日默认值，已开始或调整的今日计划不变。未排入的词保留原到期时间。`}
           >
-            <div className="segmented" role="group" aria-label="每日复习上限">
-              {[
-                [null, "不限"],
-                [30, "30"],
-                [50, "50"],
-                [80, "80"],
-                [120, "120"],
-                [150, "150"],
-              ].map(([val, lbl]) => (
-                <button
-                  key={String(val)}
-                  type="button"
-                  className={settings.dailyReviewCap === val ? "is-on" : ""}
-                  aria-pressed={settings.dailyReviewCap === val}
-                  onClick={() => set({ dailyReviewCap: val as number | null })}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
+            <CountPicker label="每日复习上限" value={settings.dailyReviewCap ?? null} min={0} max={300}
+              presets={[0, 30, 50, 80, 120, 150]} onUnlimited={() => void saveDefaults({ dailyReviewCap: null })}
+              onChange={n => void saveDefaults({ dailyReviewCap: n })} />
           </Field>
-          <Field label="从哪个难度开始" hint="跳过已经熟悉的低级别词。">
+          <Field label="每日新词起点" hint="优先安排这个难度及以上的新词。已开始的旅程不变。">
             <div className="segmented" role="group" aria-label="起始难度等级">
               {atlas.cefr.map((l, i) =>
                 // levels with no words (C1, C2) are not offered; the index stays the same so saved settings still match
                 atlas.words.some((w) => w.cefr === i) ? (
-                  <button key={l} type="button" className={settings.startLevel === i ? "is-on" : ""} aria-pressed={settings.startLevel === i} onClick={() => set({ startLevel: i })}>
+                  <button key={l} type="button" className={settings.startLevel === i ? "is-on" : ""} aria-pressed={settings.startLevel === i} onClick={() => void saveDefaults({ startLevel: i })}>
                     {l}
                   </button>
                 ) : null,
@@ -393,13 +384,14 @@ export function Me() {
             >
               <Download size={18} /> 导出词典报错记录 (JSON){dictReports.length ? ` (${dictReports.length})` : ""}
             </button>
-            <button className="btn btn-ghost" onClick={() => file.current?.click()}>
+            <button className="btn btn-ghost" onClick={() => { importGuard.current = journeyGuard(); file.current?.click(); }}>
               <Upload size={18} /> 导入备份
             </button>
             <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && restore(e.target.files[0]).finally(() => (e.target.value = ""))} />
             <button
               className="btn btn-ghost btn-danger"
               onClick={async () => {
+                const guard = journeyGuard();
                 if (
                   await confirmAction({
                     title: "清空全部学习记录？",
@@ -408,8 +400,13 @@ export function Me() {
                     danger: true,
                   })
                 ) {
-                  resetProgress();
-                  toast("学习记录已清空");
+                  try {
+                    await replaceWhileCurrent(guard, resetProgress);
+                    if (store.get().saveError) toast("清空后的记录尚未完整保存，请检查浏览器存储。", "warn");
+                    else toast("学习记录已清空");
+                  } catch (error) {
+                    toast(error instanceof Error ? error.message : "清空失败，请重新核对。", "warn");
+                  }
                 }
               }}
             >
@@ -440,9 +437,10 @@ export function Me() {
             onCancel={() => setPlaceOpen(false)}
             onApply={(res) => {
               store.progress((p) => ({ ...p, placement: res }));
-              set({ startLevel: res.level });
+              void saveDefaults({ startLevel: res.level }).then(saved => {
+                if (saved) toast(`已定级为 ${atlas.cefr[res.level] ?? "B1"}，已更新每日新词起点`, "ok");
+              });
               setPlaceOpen(false);
-              toast(`已定级为 ${atlas.cefr[res.level] ?? "B1"}，并更新学习起点`, "ok");
             }}
           />
         )}

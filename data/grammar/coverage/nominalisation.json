@@ -866,16 +866,38 @@
         "Le match est annulé {p:à cause de} la pluie."
       ],
       "drills": [
-        { "s": "La circulation est perturbée parce que les cheminots manifestent.", "answer": "La circulation est perturbée en raison de la manifestation des cheminots." }
+        {
+          "s": "La circulation est perturbée parce que les cheminots manifestent.",
+          "answer": "La circulation est perturbée en raison de la manifestation des cheminots."
+        }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "原因从句与介词短语 + 名词的对应", "status": "unchecked" }
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "原因从句与介词短语 + 名词的对应",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-37"],
+      "from": [
+        "F-37"
+      ],
       "cross": {
         "topic": "cause-prep-noun",
-        "owner": { "point": "cause-consequence", "rule": "cc-cause-prep" },
-        "peers": [{ "point": "nominalisation", "rule": "nom-negation-connectors" }]
+        "owner": {
+          "point": "cause-consequence",
+          "rule": "cc-cause-prep"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-cause-noun"
+          },
+          {
+            "point": "nominalisation",
+            "rule": "nom-negation-connectors"
+          }
+        ]
       }
     },
     {
@@ -910,14 +932,40 @@
         "Avant que le magasin ouvre, les clients attendaient déjà. → {p:Avant} l'ouverture {p:du} magasin, les clients attendaient déjà."
       ],
       "drills": [
-        { "s": "En cas de retard important, la compagnie propose un remboursement intégral." },
-        { "s": "Pendant que la route était fermée, les camions passaient par le village. → Pendant la fermeture de la route, les camions passaient par le village." },
-        { "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → Avant l'arrivée du directeur, l'équipe a préparé la salle." }
+        {
+          "s": "En cas de retard important, la compagnie propose un remboursement intégral."
+        },
+        {
+          "s": "Pendant que la route était fermée, les camions passaient par le village. → Pendant la fermeture de la route, les camions passaient par le village."
+        },
+        {
+          "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → Avant l'arrivée du directeur, l'équipe a préparé la salle."
+        }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "让步/时间/条件从句的名词化介词对应", "status": "unchecked" }
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "让步/时间/条件从句的名词化介词对应",
+          "status": "unchecked"
+        }
       ],
-      "from": ["F-39"]
+      "from": [
+        "F-39"
+      ],
+      "cross": {
+        "topic": "concession-clause-to-prep",
+        "owner": {
+          "point": "nominalisation",
+          "rule": "nom-negation-connectors"
+        },
+        "peers": [
+          {
+            "point": "connecteurs",
+            "rule": "conn-concess-prep-adv"
+          }
+        ]
+      }
     },
     {
       "id": "negation-nouns",

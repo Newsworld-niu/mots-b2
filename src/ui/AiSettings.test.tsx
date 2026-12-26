@@ -110,6 +110,50 @@ test("1 步向导 · Gemini: a passing probe switches 文本 and 识图 to Gemin
   assert.ok(calls.every((x) => !x.url.includes(GEMINI_KEY)));
 });
 
+/** An Anthropic account whose model list is `ids`; the JSON probe always passes. Returns the models probed. */
+function mockAnthropic(ids: string[]): string[] {
+  const probed: string[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith("/ai-proxy/ping")) return new Response("no forwarder", { status: 404 });
+    if (url.includes("/v1/models")) return json({ data: ids.map((id) => ({ id })) });
+    if (url.endsWith("/v1/messages")) {
+      probed.push((JSON.parse(String(init?.body)) as { model: string }).model);
+      return json({ stop_reason: "end_turn", content: [{ type: "text", text: '{"ok":true}' }] });
+    }
+    return json({ data: [] });
+  }) as typeof fetch;
+  return probed;
+}
+
+function runAnthropicWizard() {
+  render(<AiSettings />);
+  fireEvent.click(screen.getByRole("button", { name: /Anthropic Claude/ }));
+  fireEvent.change(screen.getByText("Anthropic API Key", { selector: "span" }).closest("label")!.querySelector("input")!, { target: { value: "sk-ant-ui-test" } });
+  fireEvent.click(screen.getByRole("button", { name: /保存并自动配齐/ }));
+}
+
+test("1 步向导 · Anthropic without Opus 5.6: skips the retired 5.5 and saves for 文本 and 识图 the model it verified", async () => {
+  setAiConfig(working());
+  const probed = mockAnthropic(["claude-opus-5-5", "claude-opus-5-5-20260921", "claude-sonnet-5-6"]);
+  runAnthropicWizard();
+  await waitFor(() => assert.match(screen.getByRole("status").textContent ?? "", /连接成功/));
+  assert.deepEqual(probed, ["claude-sonnet-5-6"]);
+  const c = getAiConfig();
+  assert.deepEqual(c.text, { provider: "anthropic", model: "claude-sonnet-5-6" });
+  assert.deepEqual(c.vision, { provider: "anthropic", model: "claude-sonnet-5-6" });
+  assert.equal(c.lastGoodModel?.anthropic, "claude-sonnet-5-6");
+});
+
+test("1 步向导 · Anthropic with only the retired Opus 5.5: says so, probes nothing and keeps the working setup", async () => {
+  setAiConfig(working());
+  const probed = mockAnthropic(["claude-opus-5-5"]);
+  runAnthropicWizard();
+  await waitFor(() => assert.match(screen.getByRole("status").textContent ?? "", /连接失败：.*Opus 5\.5/));
+  assert.deepEqual(probed, []);
+  assert.deepEqual(getAiConfig().text, { provider: "deepseek", model: "deepseek-chat" });
+});
+
 test("高级配置: Gemini key, base URL check, preset models without a key and a typed custom model", async () => {
   setAiConfig({ ...working(), text: { provider: "deepseek", model: "deepseek-chat" } });
   mockServices(sseOk);

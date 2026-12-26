@@ -31,6 +31,7 @@ export function estimateUsd(provider: string, model: string, promptTokens: numbe
   else if (m.includes("gemini")) rate = [0.3, 2.5];
   else if (m.includes("gpt-4o-mini")) rate = [0.15, 0.6];
   else if (m.includes("gpt-5-mini")) rate = [0.25, 2.0];
+  else if (/claude-opus-5[.-]6(?!\d)/.test(m)) rate = [4.0, 20.0];
   else if (provider === "anthropic" || m.includes("claude")) rate = [3.0, 15.0];
   else if (provider === "whisper" || m.includes("whisper")) return 0.002;
   return (promptTokens / 1_000_000) * rate[0] + (completionTokens / 1_000_000) * rate[1];

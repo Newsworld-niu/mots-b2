@@ -671,7 +671,20 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : En comparaison de", "topic": "par rapport à、en comparaison de 与 autrement que", "status": "unchecked" }
       ],
-      "from": ["F-N12", "O-N25"]
+      "from": ["F-N12", "O-N25"],
+      "cross": {
+        "topic": "compare-par-rapport-a",
+        "owner": {
+          "point": "comparaison-nuances",
+          "rule": "cn-compare-choice"
+        },
+        "peers": [
+          {
+            "point": "prepositions",
+            "rule": "prep-sans-compound"
+          }
+        ]
+      }
     },
     {
       "id": "cn-choice-plutot-parallel",
@@ -843,7 +856,8 @@
         "topic": "ne-expletif-comparatif",
         "owner": { "point": "comparaison-nuances", "rule": "cn-ne-expletif-le" },
         "peers": [
-          { "point": "subj-indicatif", "rule": "mood-ne-expletif" }
+          { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-comp-bound" }
         ]
       }
     },

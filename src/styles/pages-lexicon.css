@@ -779,6 +779,14 @@
   font-size: 13.5px;
   margin-bottom: 12px;
 }
+.study-range .chips li,
+.study-range .chip-btn,
+.deck-name,
+.deck-detail .decks-head h1 {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .study-range .chip-btn,
 .deck-chips .chip-btn {
   display: inline-flex;
@@ -814,6 +822,9 @@ button.deck-card:hover {
 }
 .deck-card.is-core {
   background: linear-gradient(160deg, var(--ochre-soft), var(--card) 70%);
+}
+.deck-card:has(.deck-flag) .deck-name {
+  max-width: calc(100% - 76px);
 }
 .deck-name {
   font-family: var(--serif);

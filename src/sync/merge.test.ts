@@ -515,3 +515,76 @@ test("cross-tab merge: reconciles custom FSRS cards by recency, keeps re-added b
   handleStorageEvent({ key: "word-atlas:v2:francais-b2-lexicon", newValue: resetPayload });
   assert.equal(store.get().progress.customExpr, undefined, "sibling tab accepts wholesale reset without resurrecting custom items");
 });
+
+import { dayKey } from "../store/types.ts";
+import { review, Rating } from "../store/srs.ts";
+
+test("a current fact table merges with recovered same-day legacy scores in either order", () => {
+  const day = dayKey();
+  const now = Date.now();
+  const fresh = review(undefined, Rating.Good, now);
+  const old = review(review(undefined, Rating.Good, now - 2 * 86400000), Rating.Again, now);
+  const a = makeBackup({ cards: { a: fresh }, vocab: { [day]: { words: { a: "new" }, unidentified: 0 } } });
+  const b = makeBackup({ cards: { a: fresh, b: old, c: fresh }, days: { [day]: { n: 2, r: 7, c: 4, t: 15 } } });
+  for (const [local, remote] of [[a,b], [b,a]]) {
+    const result = mergeBackups(local, remote);
+    assert.ok(result.ok);
+    const { progress } = JSON.parse(result.json);
+    assert.deepEqual(progress.vocab[day].words, { a: "new", b: "review", c: "new" });
+    assert.equal(progress.vocab[day].unidentified, 0);
+    assert.equal(progress.days[day].r, 7);
+  }
+});
+
+for (const fresh of [true, false]) for (const pulled of [true, false]) {
+  test(`offline review after compaction respects an undo (new=${fresh}, pulled score=${pulled})`, t => {
+    const now = Date.now(), at = now - 10 * 86400000;
+    t.mock.timers.enable({ apis: ["Date"], now: at });
+    const day = dayKey(), today = dayKey(new Date(now));
+    const before = fresh ? undefined : review(undefined, Rating.Good, at - 86400000 * 5);
+    const contribution = { n: Number(fresh), r: 1, c: 1, t: 4 };
+    const undo = makeBackup({
+      cards: { chat: before },
+      vocab: { [day]: { words: {}, unidentified: 0, changes: {
+        chat: { at: at + 5000, attempt: at, undone: true, contribution },
+      } } },
+    });
+    // The control device scored the same word independently, at a different time.
+    const attempt = pulled ? at : at - 1;
+    const chat = review(before, Rating.Good, attempt);
+    const chien = review(undefined, Rating.Good, at);
+    const totals = { n: 1 + contribution.n, r: 3, c: 2, t: 17 }; // chat, chien and a note
+    const scored = makeBackup({
+      cards: { chat, chien }, days: { [day]: totals },
+      vocab: { [day]: { words: { chat: fresh ? "new" : "review", chien: "new" }, unidentified: 0, changes: {
+        chat: { at: attempt, attempt, contribution },
+        chien: { at, attempt: at, contribution: { n: 1, r: 1, c: 1, t: 6 } },
+      } } },
+    });
+    const merge = (a: string, b: string) => {
+      const result = mergeBackups(a, b);
+      assert.ok(result.ok);
+      return result.json;
+    };
+    const synced = JSON.parse(merge(makeBackup(), scored)).progress;
+    t.mock.timers.setTime(now);
+    const offline = sanitizeProgress(synced, synced.datasetId);
+    assert.ok(!offline.vocab?.[day]?.changes?.chat);
+    const latest = review(chat, Rating.Good, now);
+    offline.cards.chat = latest;
+    const delta = { n: 0, r: 1, c: 1, t: 8 };
+    offline.days[today] = delta;
+    offline.vocab = { ...offline.vocab, [today]: {
+      words: { chat: "review" }, unidentified: 0, changes: { chat: { at: now, attempt: now, contribution: delta } },
+    } };
+    const peer = makeBackup({ ...sanitizeProgress(offline, synced.datasetId) });
+    const once = merge(undo, peer);
+    const p = JSON.parse(once).progress;
+    assert.deepEqual(p.days[day], pulled ? { n: 1, r: 2, c: 1, t: 13 } : totals);
+    assert.deepEqual(p.days[today], delta);
+    assert.deepEqual(p.cards, { chat: latest, chien });
+    for (const again of [merge(peer, undo), merge(once, peer), merge(peer, once), merge(once, undo), merge(once, once)]) {
+      assert.deepEqual(JSON.parse(again).progress, p);
+    }
+  });
+}

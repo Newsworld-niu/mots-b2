@@ -1,5 +1,6 @@
 /* Browser checks for the French edition against a running server (FR_URL, default http://127.0.0.1:5190/).
  * Uses CHROME_PATH if set, macOS Chrome if present, or Playwright's bundled Chromium. Writes screenshots and a JSON log to output/. */
+import { journeyChecks } from "./e2e-journey.mjs";
 import { chromium } from "playwright";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
@@ -1353,6 +1354,7 @@ await ctxComm.close();
   }
 }
 
+await journeyChecks(browser, BASE, check);
 check("no uncaught page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 writeFileSync("output/e2e/results.json", JSON.stringify(checks, null, 2));
 await browser.close();

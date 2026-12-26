@@ -2,7 +2,9 @@ import { subscribeAiConfig } from "../ai/config";
 import { SYNC_API_URL } from "../config";
 import { subscribeExamBankChanges } from "../store/exam-bank";
 import { subscribeImages } from "../store/images";
-import { exportBackupAsync, importBackupAsync, store } from "../store/store";
+import { exportBackupAsync, importBackupAsync, journeyGuard, replaceWhileCurrent, sanitizeSettings, store } from "../store/store";
+import { canonicalJson } from "../store/custom-merge";
+import { dailyPreferences, matchesJourney, type JourneyGuard } from "../store/journey";
 import { toast } from "../ui/Toast";
 import {
   SyncApiError,
@@ -191,12 +193,32 @@ function setConflictState(localJson: string, remoteJson: string, remoteEtag: str
   notifyToast("云端与本机数据存在冲突，请选择保留哪一份", "warn");
 }
 
+function learningFacts(json: string) {
+  const { progress, settings } = JSON.parse(json);
+  const { datasetId, cards, days, vocab, mistakes } = progress;
+  return canonicalJson({ datasetId, cards, days, vocab, mistakes, defaults: dailyPreferences(sanitizeSettings(settings)) });
+}
+
 async function applyRemoteBackup(
   remoteJson: string,
-  opts: { aiMode: AiApplyMode | "none"; afterImport?: () => void },
+  opts: { aiMode: AiApplyMode | "none"; afterImport?: () => void; expectedLocal?: string; guard?: JourneyGuard },
 ): Promise<{ afterJson: string; afterHash: string }> {
-  const localBefore = await exportBackupAsync();
-  saveLocalSafetyCopy(localBefore);
+  // A pull can be arbitrarily late. Serialize the local replacement with scores,
+  // checking the exact facts on which the pull or merge decision depended.
+  const guard = opts.guard ?? journeyGuard();
+  const apply = async () => {
+    const localBefore = await exportBackupAsync();
+    if (!matchesJourney(guard, journeyGuard(), "replace")) {
+      throw new Error("日期、计划或学习进度已变化，请核对后重新操作。");
+    }
+    if (opts.expectedLocal && learningFacts(opts.expectedLocal) !== learningFacts(localBefore)) {
+      throw new Error("同步期间学习进度或每日设置已变化，已保留本机进度，请重新同步");
+    }
+    saveLocalSafetyCopy(localBefore);
+    const res = await importBackupAsync(remoteJson, { keepLocalPlan: !!opts.expectedLocal && opts.aiMode !== "adopt-remote" });
+    if (!res.ok) throw new Error(res.error);
+    return "ok" as const;
+  };
 
   if (debounceTimer) {
     clearTimeout(debounceTimer);
@@ -204,8 +226,7 @@ async function applyRemoteBackup(
   }
   applying = true;
   try {
-    const res = await importBackupAsync(remoteJson);
-    if (!res.ok) throw new Error(res.error);
+    await replaceWhileCurrent(guard, apply);
     if (opts.aiMode !== "none") applyIncomingAiSync(readAiConfigField(remoteJson).payload, opts.aiMode);
     opts.afterImport?.();
   } finally {
@@ -329,7 +350,7 @@ async function applyRemoteAndPushMerge(
 ): Promise<{ ok: true; etag: string; mergedHash: string } | { ok: false }> {
   const merged = mergeBackups(localJson, remotePlain);
   if (!merged.ok) return { ok: false };
-  const { afterJson } = await applyRemoteBackup(merged.json, { aiMode: "merge" });
+  const { afterJson } = await applyRemoteBackup(merged.json, { aiMode: "merge", expectedLocal: localJson });
   const pushed = await pushEncrypted(code, datasetId, afterJson, cond, bearer);
   await markSynced(code, datasetId, pushed.etag, pushed.uploadedHash, pushed.uploadedJson);
   return { ok: true, etag: pushed.etag, mergedHash: pushed.uploadedHash };
@@ -392,7 +413,7 @@ async function pullAndReconcile(
     if (!isActiveSession(code, datasetId)) return "noop";
     // a first pairing merges the AI settings slot by slot; an already-paired device fast-forwards
     const aiMode: AiApplyMode = s.lastSyncedHash === null ? "merge" : "fast-forward";
-    const after = await applyRemoteBackup(remotePlain, { aiMode });
+    const after = await applyRemoteBackup(remotePlain, { aiMode, expectedLocal: localJson });
     await settleAfterRemoteApply(
       code,
       datasetId,
@@ -508,6 +529,7 @@ export async function pushIfChanged(): Promise<void> {
 }
 
 export async function resolveConflict(choice: "merge" | "remote" | "local"): Promise<boolean> {
+  const guard = journeyGuard();
   const pre = getSyncState();
   if (!pre.code || !pre.conflict) return false;
   return runExclusive(async () => {
@@ -527,7 +549,7 @@ export async function resolveConflict(choice: "merge" | "remote" | "local"): Pro
         return true;
       }
       if (choice === "remote") {
-        const after = await applyRemoteBackup(conflict.remoteJson, { aiMode: "adopt-remote" });
+        const after = await applyRemoteBackup(conflict.remoteJson, { aiMode: "adopt-remote", expectedLocal: conflict.localJson, guard });
         if (conflict.remoteEtag) {
           await settleAfterRemoteApply(
             code,
@@ -605,7 +627,7 @@ function validateBackupShape(json: string, datasetId: string): void {
  * now (keys only when key sync is on, never revived otherwise); then the result is uploaded over the latest version
  * (one retry on a concurrent update), provided the pairing did not change meanwhile.
  */
-export async function restoreHistoryVersion(id: string): Promise<boolean> {
+export async function restoreHistoryVersion(id: string, guard = journeyGuard()): Promise<boolean> {
   const pre = getSyncState();
   if (!pre.code) return false;
   return runExclusive(async () => {
@@ -635,7 +657,7 @@ export async function restoreHistoryVersion(id: string): Promise<boolean> {
       const histAi = hist.encrypted ? readAiConfigField(hist.json).payload : null;
 
       let { afterJson } = await applyRemoteBackup(stripAiConfigFromJson(hist.json), {
-        aiMode: "none",
+        aiMode: "none", guard,
         afterImport: () => restoreAiConfigFromHistory(histAi, latest.ai),
       });
 
@@ -672,7 +694,7 @@ export async function restoreHistoryVersion(id: string): Promise<boolean> {
  * refuse (it needs a complete local export to compare and keep as a safety copy). Nothing is uploaded; the cloud
  * version becomes the one this device is in sync with.
  */
-export async function restoreFromCloudForRecovery(): Promise<void> {
+export async function restoreFromCloudForRecovery(guard = journeyGuard()): Promise<void> {
   if (!getSyncState().code) throw new Error("还没有连接云同步");
   await runExclusive(async () => {
     const s = getSyncState();
@@ -692,7 +714,10 @@ export async function restoreFromCloudForRecovery(): Promise<void> {
       }
       applying = true;
       try {
-        const imported = await importBackupAsync(remotePlain);
+        const imported = await replaceWhileCurrent(guard, () => {
+          if (!isActiveSession(code, datasetId)) throw new Error("同步账号或词库已变更，已取消恢复");
+          return importBackupAsync(remotePlain);
+        });
         if (!imported.ok) throw new Error(imported.error);
         applyIncomingAiSync(readAiConfigField(remotePlain).payload, s.lastSyncedHash === null ? "merge" : "fast-forward");
       } finally {

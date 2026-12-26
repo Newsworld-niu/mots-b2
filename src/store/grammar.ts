@@ -6,7 +6,7 @@
  * Inside a point, drills are picked across what they train (their tag: a rule or a trap of the point), so
  * that a round touches every part of the point, and the parts the learner gets wrong come up more often.
  */
-import { drillId, drillTier, isValidGrammarTagName, resolveTag, type Drill, type FixDrill, type GrammarData, type GrammarPoint } from "../lib/grammar";
+import { drillId, drillTier, isTieredPoint, isValidGrammarTagName, resolveTag, type Drill, type FixDrill, type GrammarData, type GrammarPoint } from "../lib/grammar";
 import { review, Rating, type Grade } from "./srs";
 import { minimalFixSpan } from "../lib/fix-span";
 import { CUSTOM_GRAM_ID } from "../lib/study-items-schema";
@@ -22,6 +22,12 @@ export const REVIEW_ROUND = 4;
 export const ESSAY_TAG = "essay";
 /** At most this many of the learner's own mistakes in a round. */
 const MINE_PER_ROUND = 2;
+/**
+ * Weight multiplier for core rules in tiered points: splitting refinements into many advanced rules
+ * otherwise dilutes core practice. Because it multiplies the mastery weight, a very weak advanced
+ * rule still outranks a mastered core rule; pitfalls, detail rules and untyped tags stay at 1x.
+ */
+const CORE_RULE_WEIGHT = 2;
 
 /** One mistake from an essay or speaking marking, for a grammar point. */
 export interface EssayError {
@@ -289,7 +295,7 @@ export const hasPracticableDrills = (point: GrammarPoint, p: PracticeSource, min
 /** A custom point that was deleted (here or on another device): nothing is recorded for it any more. */
 export const isDeletedCustomPoint = (p: Pick<Progress, "customGrammar">, pointId: string) => CUSTOM_GRAM_ID.test(pointId) && !p.customGrammar?.[pointId];
 
-/** Pick drills for a round: spread over the point's tags, weak tags more often, varied kinds. */
+/** Pick drills for a round: spread over the point's tags, core rules and weak tags more often, varied kinds. */
 export function pickDrills(
   point: GrammarPoint,
   p: Pick<Progress, "cards" | "gramSkip" | "gramTags">,
@@ -314,10 +320,13 @@ export function pickDrills(
     const k = new Map(list.map((d) => [d, (!d.w ? 0.15 : p.cards[d.w] ? 0.3 : 1.0) + rnd() * 1.5]));
     list.sort((a, b) => k.get(a)! - k.get(b)!);
   }
+  const coreRules = isTieredPoint(point)
+    ? new Set(point.rules.flatMap((r) => (r.tier === "core" && r.id ? [r.id] : [])))
+    : undefined;
   const weight = (tag: string) => {
     const s = effectiveTagStat(point, p.gramTags, tag);
-    if (!s || !s.n) return 1.6; // never practised: bring it in
-    return 0.6 + (2 * (s.w + 1)) / (s.n + 2);
+    const base = !s || !s.n ? 1.6 : 0.6 + (2 * (s.w + 1)) / (s.n + 2);
+    return coreRules?.has(tag) ? base * CORE_RULE_WEIGHT : base;
   };
   const out: Drill[] = [];
   // the learner's own mistakes: at most two in a mixed round; a round of only fix drills may take more

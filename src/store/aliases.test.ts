@@ -60,3 +60,36 @@ test("an unfinished session is re-pointed to the primary id", () => {
   assert.equal(progress.session?.graded["ami-2"], 3);
   assert.equal(progress.session?.graded["ami-m"], undefined);
 });
+
+import { counts, dailyDefaults, wordDay } from "./daily.ts";
+import { defaultSettings, dayKey } from "./types.ts";
+
+test("alias migration coalesces daily identities and carries unknown, pairing and both scopes", () => {
+  const day = dayKey();
+  const today = dailyDefaults(defaultSettings, day);
+  today.newScope.studyFamilies = ["ami-m", "ami"];
+  today.reviewScope.studyFamilies = ["voeu-m"];
+  const original = base({
+    today,
+    suspendedLeeches: ["ami", "ami-m"],
+    vocab: { [day]: {
+      words: { "ami-m": "new", "ami-2": "new", "voeu-m": "review" }, unidentified: 0,
+      changes: { "ami-m": { at: 8, attempt: 7 }, "ami-2": { at: 5, attempt: 4 } },
+    } },
+    session: {
+      id: "s", started: Date.now(), index: 0, newIds: ["ami-m", "ami-2"], reviewIds: ["voeu-m"],
+      unknown: ["ami-m", "ami"], graded: { "ami-m": 2, "ami-2": 3, "voeu-m": 4 },
+      steps: [{ id: "ami-m", kind: "pairing", ids: ["ami-m", "ami", "voeu-m"], matched: ["ami"] }],
+    },
+  });
+  const { progress } = migrateAliases(original, ALIASES);
+  assert.deepEqual(counts(wordDay(progress)), { learned: 1, reviewed: 1 });
+  assert.deepEqual(wordDay(progress).changes, { "ami-2": { at: 8, attempt: 7 } });
+  assert.deepEqual(progress.suspendedLeeches, ["ami-2"]);
+  assert.deepEqual(progress.today?.newScope.studyFamilies, ["ami-2"]);
+  assert.deepEqual(progress.today?.reviewScope.studyFamilies, ["voeu-n"]);
+  assert.deepEqual(progress.session?.unknown, ["ami-2"]);
+  assert.deepEqual(progress.session?.graded, { "ami-2": 3, "voeu-n": 4 });
+  assert.deepEqual(progress.session?.steps, [{ id: "ami-2", kind: "pairing", ids: ["ami-2", "voeu-n"], matched: ["ami-2"] }]);
+  assert.equal(migrateAliases(progress, ALIASES).progress, progress);
+});

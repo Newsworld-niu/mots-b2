@@ -207,7 +207,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "字母与数字作名词复数不变", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "字母与数字作名词复数不变", "status": "unchecked" }
       ],
-      "from": ["O-03"]
+      "from": ["O-03"],
+      "cross": {
+        "topic": "number-forms-invariable",
+        "owner": { "point": "nombres-temps", "rule": "nt-vingt-cent-mille" },
+        "peers": [{ "point": "pluriel", "rule": "pl-regular-sxz" }]
+      }
     },
     {
       "id": "pl-article-sound-silent",

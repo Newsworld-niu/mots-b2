@@ -336,13 +336,49 @@
       "rule": "cp-si-past",
       "claim": "même si + 愈过去时引导过去让步反事实条件，主句配条件式过去时。",
       "cue": "过去让步反事实",
-      "examples": ["{k:Même si} nous {v:avions réservé} la veille, la salle {v:aurait été} complète."],
-      "drills": [
-        { "s": "Les travaux n'ont pas eu lieu : même si les ingénieurs avaient renforcé la digue, la crue d'hier aurait inondé le quai." },
-        { "s": "Même s'il avait neigé toute la nuit, la cérémonie aurait eu lieu dans la cour." }
+      "examples": [
+        "{k:Même si} nous {v:avions réservé} la veille, la salle {v:aurait été} complète."
       ],
-      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "même si 引导的让步假设句", "status": "unchecked" }],
-      "from": ["F-15"]
+      "drills": [
+        {
+          "s": "Les travaux n'ont pas eu lieu : même si les ingénieurs avaient renforcé la digue, la crue d'hier aurait inondé le quai."
+        },
+        {
+          "s": "Même s'il avait neigé toute la nuit, la cérémonie aurait eu lieu dans la cour."
+        }
+      ],
+      "refs": [
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "même si 引导的让步假设句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-15"
+      ],
+      "cross": {
+        "topic": "meme-si-hypothetical-concession",
+        "owner": {
+          "point": "opposition-concession",
+          "rule": "oc-meme-si"
+        },
+        "peers": [
+          {
+            "point": "cond-passe",
+            "rule": "cp-si-past"
+          },
+          {
+            "point": "conditionnel",
+            "rule": "si-hypothese"
+          },
+          {
+            "point": "plus-que-parfait",
+            "rule": "si-pqp"
+          }
+        ]
+      }
     },
     {
       "id": "cp-si-past-si-seulement",
@@ -885,10 +921,40 @@
       "rule": "cp-concessive-comme-si",
       "claim": "让步假设连词 quand bien même 偏书面，后接条件式过去时（或现在时），主句也配条件式。",
       "cue": "后面直接接条件式过去时",
-      "examples": ["{k:Quand bien même} il {v:aurait accepté}, le projet n'aurait pas abouti."],
-      "drills": [{ "s": "Quand bien même les négociateurs auraient prolongé la séance hier, aucun accord n'aurait été signé." }],
-      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "quand bien même 与条件式", "status": "unchecked" }],
-      "from": ["F-50", "A-20", "O-25"]
+      "examples": [
+        "{k:Quand bien même} il {v:aurait accepté}, le projet n'aurait pas abouti."
+      ],
+      "drills": [
+        {
+          "s": "Quand bien même les négociateurs auraient prolongé la séance hier, aucun accord n'aurait été signé."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "quand bien même 与条件式",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-50",
+        "A-20",
+        "O-25"
+      ],
+      "cross": {
+        "topic": "quand-bien-meme-concession",
+        "owner": {
+          "point": "cond-passe",
+          "rule": "cp-concessive-comme-si"
+        },
+        "peers": [
+          {
+            "point": "opposition-concession",
+            "rule": "oc-meme-si"
+          }
+        ]
+      }
     },
     {
       "id": "cp-comme-si-pqp",

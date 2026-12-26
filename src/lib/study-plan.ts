@@ -321,6 +321,7 @@ export function reconcileDailyTasks(
   tasks: readonly PrepTask[],
   p: Pick<Progress, "days" | "gramDays" | "conjDays" | "expr" | "drillDays" | "examLog" | "listenSources" | "texts" | "essays" | "speakingSessions">,
   now = new Date(),
+  vocabulary?: { done: boolean; detail: string },
 ): Record<PrepKind, { done: boolean; detail: string }> {
   const dk = dayKey(now);
   const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -350,7 +351,7 @@ export function reconcileDailyTasks(
     essay: { done: essayDone, detail: essayDone ? "今日已写入/精修作文或微练习" : "今日待练" },
     speak: { done: speakDone, detail: speakDone ? "今日已完成口语练说或评分" : "今日待练" },
     grammar: { done: gramR > 0 || exprDone, detail: gramR > 0 || exprDone ? `今日已练语法/表达` : "今日待练" },
-    vocab: {
+    vocab: vocabulary ?? {
       done: vocabR > 0 || vocabN > 0,
       detail: vocabR > 0 || vocabN > 0 ? `今日已复习 ${vocabR} · 新词 ${vocabN}` : "今日待开始",
     },

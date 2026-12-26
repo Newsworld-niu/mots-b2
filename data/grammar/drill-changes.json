@@ -14,6 +14,72 @@
     "from": "comparatif:bz6g0h",
     "retired": "动词后 plus que 的读音据 OQLF 存在 [plys] 与 [ply] 两读，原题将 /ply/ 判错失准，撤题改以稳定对立新题替代。"
   },
+  { "from": "temps-expr:l67wt0", "to": "temps-expr:5owv78" },
+  { "from": "temps-expr:1wce40i", "to": "temps-expr:zqa97c" },
+  { "from": "negation-nuances:1qbpj01", "to": "negation-nuances:n703p1" },
+  { "from": "negation-nuances:1xq1nxj", "to": "negation-nuances:23h4mo" },
+  { "from": "passif:1b3myjx", "to": "passif:aikhp2" },
+  { "from": "opposition-concession:mz2gp7", "to": "opposition-concession:qc5tww" },
+  {
+    "from": "prepositions:1pgaq17",
+    "to": "prepositions:5j78f8"
+  },
+  {
+    "from": "prepositions:1sfthem",
+    "to": "prepositions:cxebzn"
+  },
+  {
+    "from": "prepositions:almly6",
+    "to": "prepositions:1rcpln4"
+  },
+  {
+    "from": "prepositions:y2cc91",
+    "to": "prepositions:hqa93b"
+  },
+  {
+    "from": "prepositions:15paroj",
+    "to": "prepositions:1n84vht"
+  },
+  {
+    "from": "prepositions:5f7o5z",
+    "to": "prepositions:darbia"
+  },
+  {
+    "from": "prepositions:vgqiaq",
+    "to": "prepositions:lle88z"
+  },
+  {
+    "from": "prepositions:12i712o",
+    "to": "prepositions:1suvmy2"
+  },
+  {
+    "from": "prepositions:1p0f8ox",
+    "to": "prepositions:svt7c1"
+  },
+  {
+    "from": "prepositions:8drlzw",
+    "to": "prepositions:11fxae9"
+  },
+  {
+    "from": "prepositions:1j8dn41",
+    "to": "prepositions:7zfxq2"
+  },
+  {
+    "from": "verbes-prep:1m0fbn9",
+    "to": "verbes-prep:fyox33"
+  },
+  {
+    "from": "verbes-prep:e3of76",
+    "to": "verbes-prep:1h1xa6"
+  },
+  {
+    "from": "verbes-prep:4mzji5",
+    "to": "verbes-prep:1jibjft"
+  },
+  {
+    "from": "verbes-prep:1kg5z9l",
+    "to": "verbes-prep:rzcv7k"
+  },
   { "from": "cause-consequence:zehs42", "to": "cause-consequence:jt35o3" },
   { "from": "cause-consequence:134xcwm", "to": "cause-consequence:107vubo" },
   { "from": "cause-consequence:1xj4deu", "to": "cause-consequence:1b84dc1" },

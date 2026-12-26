@@ -9,6 +9,7 @@
  *  - bookmarks, mistakes, unfinished session steps are re-pointed to the primary id (de-duplicated)
  *  - running it again changes nothing (idempotent): no alias ids are left to move
  */
+import { rememberToday } from "./daily";
 import type { CardState } from "./srs";
 import type { ActiveSession, Progress } from "./store";
 
@@ -55,6 +56,24 @@ export function migrateAliases(p: Progress, aliases: AliasMap): { progress: Prog
   report.bookmarksRepointed = p.bookmarks.filter((x) => map(x) !== x).length;
   const mistakes = uniq(p.mistakes.map(map));
   report.mistakesRepointed = p.mistakes.filter((x) => map(x) !== x).length;
+  const withFacts = report.changed ? rememberToday(p) : p;
+  const vocab = withFacts.vocab && Object.fromEntries(Object.entries(withFacts.vocab).map(([day, record]) => {
+    const words: typeof record.words = {};
+    const changes: NonNullable<typeof record.changes> = {};
+    for (const [id, kind] of Object.entries(record.words)) {
+      const key = map(id);
+      if (!words[key] || id === key) words[key] = kind;
+    }
+    for (const [id, change] of Object.entries(record.changes ?? {})) {
+      const key = map(id);
+      if (!changes[key] || changes[key].at < change.at) changes[key] = change;
+    }
+    return [day, { ...record, words, ...(record.changes ? { changes } : {}) }];
+  }));
+  const mapScope = <T extends { studyFamilies: string[] | null }>(scope: T) =>
+    scope.studyFamilies ? { ...scope, studyFamilies: uniq(scope.studyFamilies.map(map)) } : scope;
+  const today = p.today && { ...p.today, newScope: mapScope(p.today.newScope), reviewScope: mapScope(p.today.reviewScope) };
+  const suspendedLeeches = p.suspendedLeeches && uniq(p.suspendedLeeches.map(map));
   let session: ActiveSession | null = p.session;
   if (session) {
     const graded: Record<string, ActiveSession["graded"][string]> = { ...session.graded };
@@ -65,13 +84,26 @@ export function migrateAliases(p: Progress, aliases: AliasMap): { progress: Prog
         delete graded[k];
       }
     }
-    session = {
-      ...session,
-      steps: session.steps.map((st) => (map(st.id) === st.id ? st : { ...st, id: map(st.id) })),
+    const steps: ActiveSession["steps"] = [];
+    let index = session.index;
+    for (const [i, st] of session.steps.entries()) {
+      if (st.kind === "pairing") {
+        const ids = uniq(st.ids.map(map));
+        if (ids.length >= 2) steps.push({ ...st, id: ids[0], ids, ...(st.matched ? { matched: uniq(st.matched.map(map)) } : {}) });
+        else if (i < session.index) index--;
+      } else {
+        steps.push({ ...st, id: map(st.id), ...("options" in st && st.options ? { options: uniq(st.options.map(map)) } : {}) });
+      }
+    }
+    const newIds = uniq(session.newIds.map(map));
+    const fresh = new Set(newIds);
+    session = steps.length ? {
+      ...session, steps, index,
+      ...(session.unknown ? { unknown: uniq(session.unknown.map(map)) } : {}),
       graded,
-      newIds: uniq(session.newIds.map(map)),
-      reviewIds: uniq(session.reviewIds.map(map)),
-    };
+      newIds,
+      reviewIds: uniq(session.reviewIds.map(map)).filter(id => !fresh.has(id)),
+    } : null;
   }
   // decks and the initial deck's hidden list follow their words to the primary id, like the cards
   const remapKeys = <T,>(rec: Record<string, T> | undefined) => {
@@ -94,12 +126,18 @@ export function migrateAliases(p: Progress, aliases: AliasMap): { progress: Prog
     (session !== p.session && JSON.stringify(session) !== JSON.stringify(p.session)) ||
     JSON.stringify(decks) !== JSON.stringify(p.decks) ||
     (hidden ?? []).join() !== (p.hidden ?? []).join() ||
+    JSON.stringify(vocab) !== JSON.stringify(p.vocab) ||
+    JSON.stringify(today) !== JSON.stringify(p.today) ||
+    suspendedLeeches?.join() !== p.suspendedLeeches?.join() ||
     JSON.stringify(edits) !== JSON.stringify(p.edits);
   report.changed = report.changed || changedLists;
   if (!report.changed) return { progress: p, report };
   const next: Progress = {
     ...p,
     cards,
+    ...(vocab ? { vocab } : {}),
+    ...(today ? { today } : {}),
+    ...(suspendedLeeches ? { suspendedLeeches } : {}),
     bookmarks,
     mistakes,
     session,

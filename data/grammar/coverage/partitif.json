@@ -955,7 +955,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
       ],
-      "from": ["F-38"]
+      "from": ["F-38"],
+      "cross": {
+        "topic": "zero-article-profession-identity",
+        "owner": { "point": "cest-ilest", "rule": "ci-ilest-adj-job" },
+        "peers": [{ "point": "partitif", "rule": "zero-article-fixed" }]
+      }
     },
     {
       "id": "zero-article-profession-err",
