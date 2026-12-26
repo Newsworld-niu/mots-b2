@@ -79,5 +79,14 @@
   {
     "from": "verbes-prep:1kg5z9l",
     "to": "verbes-prep:rzcv7k"
-  }
+  },
+  { "from": "cause-consequence:zehs42", "to": "cause-consequence:jt35o3" },
+  { "from": "cause-consequence:134xcwm", "to": "cause-consequence:107vubo" },
+  { "from": "cause-consequence:1xj4deu", "to": "cause-consequence:1b84dc1" },
+  { "from": "cause-consequence:1w9ikca", "to": "cause-consequence:4r4ypp" },
+  { "from": "cause-consequence:1vbysi7", "to": "cause-consequence:17qj3fi" },
+  { "from": "cause-consequence:1gd13b", "to": "cause-consequence:2bpuwl" },
+  { "from": "but:10loxns", "to": "but:nga901" },
+  { "from": "but:1ghrl8j", "to": "but:1tyw3ki" },
+  { "from": "but:19p8ktx", "to": "but:9zti40" }
 ]

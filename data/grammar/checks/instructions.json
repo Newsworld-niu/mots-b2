@@ -859,5 +859,65 @@
     "cue": "主语仅用单个人称主语代词",
     "starts": "ils",
     "source": "data/grammar/coverage/verbes-prep.json#vp-manquer-inversion-error"
+  },
+  "cause-consequence:11l942h": {
+    "cue": "以 Il y a 开头",
+    "starts": "Il y a",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-degree-pos-and-compound"
+  },
+  "cause-consequence:aogcgh": {
+    "cue": "正式书面语采用主谓倒装",
+    "structure": "inversion",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-therefore-inv-and-other-uses"
+  },
+  "cause-consequence:n0gg2o": {
+    "cue": "c'est …，不加 que",
+    "starts": "c'est",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-conseq-register-formal-letter-must"
+  },
+  "cause-consequence:jt35o3": {
+    "cue": "保留句首 aussi 的书面倒装形式",
+    "structure": "inversion",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-aussi-inv-euphonic-t-must"
+  },
+  "cause-consequence:e7bbc1": {
+    "cue": "以 sous 开头，prétexte 前不带冠词",
+    "starts": "sous prétexte",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-vu-and-sous-pretexte-constructions"
+  },
+  "but:1vnbyvm": {
+    "cue": "以 pour 开头搭配 obtenir",
+    "starts": "pour",
+    "source": "data/grammar/coverage/but.json#but-same-subject-inf-norm"
+  },
+  "but:7yy9y9": {
+    "cue": "以 de 开头、以 à 结尾",
+    "starts": "de",
+    "source": "data/grammar/coverage/but.json#but-maniere-facon-err-prep-de"
+  },
+  "but:1qfl1h8": {
+    "cue": "以 pour 开头",
+    "starts": "pour",
+    "source": "data/grammar/coverage/but.json#but-same-subject-inf-norm"
+  },
+  "discourse:disc-passif:pv3": {
+    "cue": "du 开头三词",
+    "starts": "du",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
+  },
+  "discourse:disc-futur:ft4": {
+    "cue": "afin 开头",
+    "starts": "afin",
+    "source": "data/grammar/coverage/but.json#but-diff-subject-conj-vs-prep"
+  },
+  "discourse:disc-lexical-nominalisation:nm2": {
+    "cue": "étant 开头",
+    "starts": "étant",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-etant-donne-agreement-and-clause"
+  },
+  "discourse:disc-lexical-nominalisation:nm4": {
+    "cue": "du 开头三词",
+    "starts": "du",
+    "source": "data/grammar/coverage/cause-consequence.json#cc-du-fait-de-que-vs-le-fait-que"
   }
 }

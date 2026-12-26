@@ -200,7 +200,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "locutions prépositives correspondant aux conjonctions", "status": "unchecked" }
       ],
-      "from": ["F-03"]
+      "from": ["F-03"],
+      "cross": {
+        "topic": "conj-vs-prep-infinitive",
+        "owner": { "point": "infinitif", "rule": "inf-conj-pairs" },
+        "peers": [
+          { "point": "but", "rule": "but-same-subject-inf" },
+          { "point": "but", "rule": "but-diff-subject-subj" }
+        ]
+      }
     },
     {
       "id": "inf-conj-no-inf-blocker",

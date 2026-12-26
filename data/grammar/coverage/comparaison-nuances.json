@@ -436,7 +436,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'autant plus / moins (de) … que", "status": "unchecked" }
       ],
-      "from": ["F-N08", "A-N11", "O-N16", "O-N17"]
+      "from": ["F-N08", "A-N11", "O-N16", "O-N17"],
+      "cross": {
+        "topic": "dautant-plus-cause",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-dautant-plus" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-dautant-cause" }]
+      }
     },
     {
       "id": "cn-dautant-que-clause",
@@ -454,7 +459,12 @@
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : D'autant que", "topic": "d'autant que 的独立原因用法", "status": "unchecked" }
       ],
-      "from": ["F-N08", "A-N11", "O-N18"]
+      "from": ["F-N08", "A-N11", "O-N18"],
+      "cross": {
+        "topic": "dautant-que-cause",
+        "owner": { "point": "cause-consequence", "rule": "cc-dautant-cause" },
+        "peers": [{ "point": "comparaison-nuances", "rule": "cn-dautant-plus" }]
+      }
     },
     {
       "id": "cn-same-different-preps-nuance",

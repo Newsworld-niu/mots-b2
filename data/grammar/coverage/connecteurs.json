@@ -1719,7 +1719,12 @@
         "A-15",
         "F-38",
         "O-15"
-      ]
+      ],
+      "cross": {
+        "topic": "en-effet-vs-en-fait",
+        "owner": { "point": "connecteurs", "rule": "conn-en-effet-en-fait" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-en-effet-vs-fait" }]
+      }
     },
     {
       "id": "conn-de-fait-au-fait",
@@ -1817,7 +1822,12 @@
       "from": [
         "F-38",
         "F-41"
-      ]
+      ],
+      "cross": {
+        "topic": "en-effet-vs-en-fait",
+        "owner": { "point": "connecteurs", "rule": "conn-en-effet-en-fait" },
+        "peers": [{ "point": "cause-consequence", "rule": "cc-en-effet-vs-fait" }]
+      }
     },
     {
       "id": "conn-disc-ordering-correlatives",

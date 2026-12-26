@@ -959,7 +959,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     prompt: "La municipalité a piétonnisé les berges, ____ les riverains puissent à nouveau flâner au bord du fleuve.",
     options: ["si bien que", "au point que", "de sorte que", "tant et si bien que"],
     answer: 2,
-    why: "后接虚拟式 puissent 表示“目的是为了让……”，四个选项中唯有 de sorte que 接虚拟式表目的（接直陈式则表结果；其余三项只表结果接直陈式）。",
+    why: "后接虚拟式 puissent 表示“目的是为了让……”，四个选项中唯有 de sorte que 接虚拟式表目的（接直陈式则表结果；其余三项仅表结果、不引出目的从句）。",
   },
   {
     id: "gs-81",

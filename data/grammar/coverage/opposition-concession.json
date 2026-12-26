@@ -696,6 +696,10 @@
         },
         "peers": [
           {
+            "point": "but",
+            "rule": "but-diff-subject-subj"
+          },
+          {
             "point": "opposition-concession",
             "rule": "oc-bien-que-meme-si"
           },

@@ -1116,6 +1116,10 @@
         },
         "peers": [
           {
+            "point": "but",
+            "rule": "but-diff-subject-subj"
+          },
+          {
             "point": "opposition-concession",
             "rule": "oc-bien-que-meme-si"
           },
@@ -1145,7 +1149,16 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "目的从句与虚拟式", "status": "unchecked" }
       ],
-      "from": ["F-52"]
+      "from": ["F-52"],
+      "cross": {
+        "topic": "subjonctif-conjunctions",
+        "owner": { "point": "subjonctif", "rule": "subj-conjs" },
+        "peers": [
+          { "point": "subj-indicatif", "rule": "mood-subj-conjs" },
+          { "point": "but", "rule": "but-diff-subject-subj" },
+          { "point": "opposition-concession", "rule": "oc-bien-que-meme-si" }
+        ]
+      }
     },
     {
       "id": "subj-conjs-time",
@@ -1757,7 +1770,8 @@
         "peers": [
           { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
           { "point": "subjonctif", "rule": "subj-b2-conjs" },
-          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" }
+          { "point": "negation-nuances", "rule": "nn-ne-expletif-subj" },
+          { "point": "but", "rule": "but-de-peur-crainte" }
         ]
       }
     },
