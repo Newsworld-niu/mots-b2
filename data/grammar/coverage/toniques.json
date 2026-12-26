@@ -584,6 +584,10 @@
           {
             "point": "pronominaux",
             "rule": "pron-prepositions-impersonal"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-coi-person-pronoun"
           }
         ]
       }

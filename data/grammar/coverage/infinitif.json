@@ -650,7 +650,20 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "contrôle par l'objet dans les constructions infinitives", "status": "unchecked" }
       ],
-      "from": ["F-17"]
+      "from": ["F-17"],
+      "cross": {
+        "topic": "verb-prep-object-control",
+        "owner": {
+          "point": "verbes-prep",
+          "rule": "vp-verb-de-inf"
+        },
+        "peers": [
+          {
+            "point": "infinitif",
+            "rule": "inf-object-control"
+          }
+        ]
+      }
     },
     {
       "id": "inf-subject-control-contrast",

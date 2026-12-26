@@ -462,7 +462,7 @@
       "cross": {
         "topic": "freq-par-zero-article",
         "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
-        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }, { "point": "prepositions", "rule": "prep-par-core" }]
       }
     },
     {
@@ -1204,7 +1204,20 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "单价计量单位的定冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "单价计量单位的定冠词", "status": "unchecked" }
       ],
-      "from": ["F-48"]
+      "from": ["F-48"],
+      "cross": {
+        "topic": "unit-price-definite-article",
+        "owner": {
+          "point": "articles-nuances",
+          "rule": "art-body-and-price"
+        },
+        "peers": [
+          {
+            "point": "prepositions",
+            "rule": "prep-unit-price-le"
+          }
+        ]
+      }
     },
     {
       "id": "art-weather-bare-partitif",
@@ -1655,7 +1668,8 @@
         "topic": "sans-article-exceptions",
         "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
         "peers": [
-          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+          { "point": "negation-nuances", "rule": "nn-sans-neg" },
+          { "point": "prepositions", "rule": "prep-sans-compound" }
         ]
       }
     },
@@ -1681,7 +1695,8 @@
         "topic": "sans-article-exceptions",
         "owner": { "point": "articles-nuances", "rule": "art-sans-modified" },
         "peers": [
-          { "point": "negation-nuances", "rule": "nn-sans-neg" }
+          { "point": "negation-nuances", "rule": "nn-sans-neg" },
+          { "point": "prepositions", "rule": "prep-sans-compound" }
         ]
       }
     },

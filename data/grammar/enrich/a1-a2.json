@@ -5192,6 +5192,13 @@
     "place-prep": {
       "format": "tiered",
       "category": "preposition",
+      "related": [
+        "lieu",
+        "prepositions",
+        "y-en",
+        "articles-nuances",
+        "verbes-prep"
+      ],
       "intro": "表达「在 / 去」某地与「从某地来」时，介词取决于地名的类别、单复数、阴阳性、首音以及国名前是否带有限定词构成具体限定结构：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音或嘘音 h 开头的阳性单数国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，并与动词框架及动词固有介词区分开。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外、元音开头阳性国家、产地类别与确指国名的对比、带限定国名与同名地名、岛屿与海外省领地、大区山川城区、法国省名倾向、自带冠词城市及北美州省；细节层补充城市前的 en、dans 与口语 sur。",
       "motto": "城市、无冠词岛 à/de，复数 aux/des；元音国 en/d'；阴 en/de 阳 au/du，限定改 dans",
       "decide": [
@@ -15933,7 +15940,8 @@
         "verbes-prep",
         "poss-dem",
         "causatif",
-        "contraction"
+        "contraction",
+        "mots-confondus"
       ],
       "drillPatches": [
         { "match": "Tu connais Marie ? — Oui, je la connais bien.", "g": "obj-cod-basic" },
@@ -18141,7 +18149,8 @@
         "double-pronoms",
         "articles-nuances",
         "causatif",
-        "impersonnel"
+        "impersonnel",
+        "verbes-prep"
       ],
       "intro": "代动词带一个和主语同人称的自反代词：je {c:me} lève、tu {c:te} lèves、il / elle / on {c:se} lève、nous {c:nous} levons、vous {c:vous} levez、ils / elles {c:se} lèvent。核心层掌握六人称自反代词与省音、四类代动意义及非代动边界、复合时态用 être 与否定倒装、不定式与分词结构的代词位置，以及命令式用法；进阶层攻克过去分词配合细则、身体部位冠词、中性变化与代动被动辨义、s'en aller 语序、代动词介词搭配与无人称代动、se faire / se laisser + 不定式；细节层补充书面少见例外 se rire de / s'arroger 与书面 se faire + 形容词。",
       "motto": "代动词复合时态用 être，不定式代词随人称变；分词配合先看 se 是不是直宾",
@@ -20450,7 +20459,8 @@
         "verbes-prep",
         "comparaison-nuances",
         "nombres-temps",
-        "partitif"
+        "partitif",
+        "pronoms-objet"
       ],
       "intro": "这几组高频词在中文里常常对应同一个说法，法语却按后面接什么成分、修饰对象以及说话人的立足点严格区分。核心层先掌握 avoir 状态短语、savoir 与 connaître、移动方向词、visiter 与看望亲友、bon / bien 以及 très / beaucoup；进阶层理清 avoir 加强、savoir 与 pouvoir、C'est bon / bien、aimer 程度、长短时间名词、neuf / nouveau、带人带物、感官动词及离开 / 相遇 / 学习 / 提问 / 花费五组辨义；细节层补充地域、书面与次生义辨认。",
       "motto": "年龄冷饿用 avoir，加强常用 très；savoir 接动从，connaître 接名；味 bon 评 bien",

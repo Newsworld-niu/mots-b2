@@ -8844,7 +8844,8 @@
         "nominalisation",
         "registre-inversion",
         "adverbes",
-        "mise-en-relief"
+        "mise-en-relief",
+        "prepositions"
       ],
       "intro": "这里是 B2 篇章逻辑连接词总览点，聚焦「按意义选词、分清后接从句 / 名词 / 不定式 / 独立句」以及议论文篇章功能（四大关系的语义与语式细讲见「原因和结果」「对立和让步」「目的：pour、afin de、pour que、de peur que」）。核心层建立句法选词总框架并总览原因、结果、目的的选词与接续；进阶层掌握让步接续选择、donc 语序、推理词 or、en effet / en fait / de fait / au fait 辨析及议论文篇章组织词；细节层辨认高阶让步句型的接续特征。",
       "motto": "先判逻辑再看接法：连词接句，介词接名，副词连句；car 不前置，or 引前提",
@@ -15392,14 +15393,27 @@
     "verbes-prep": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "法语动词后面接 à、接 de 还是直接接宾语，不能靠中文或英语直译，必须连同动词一起记；所带介词同时决定代词（le / lui / à lui / y / en）和关系代词（auquel / dont）。核心层先掌握接 à / de / 无介词不定式、常见直接及物陷阱以及接 à / de + 名词主干；进阶层攻克两类 à + 人的代词分工、commencer / finir / décider 易混组、manquer 构式、换介词换义以及形容词与名词短语后接不定式；细节层补充同异主语 / 主被动介词切换以及 à ce que / de ce que 从句。",
+      "related": [
+        "infinitif",
+        "relatifs",
+        "relatifs-composes",
+        "pronominaux",
+        "modaux",
+        "impersonnel",
+        "toniques",
+        "mots-confondus",
+        "place-prep",
+        "passif"
+      ],
+      "intro": "法语动词后面接 à、接 de 还是直接接宾语，不能靠中文或英语直译，必须连同动词一起记；所带介词同时决定代词（le / lui / à lui / y / en）、关系代词（que / auquel / dont）以及国名前是否保留定冠词。核心层先掌握接 à / de / 无介词不定式、直接及物陷阱以及接 à / de + 名词主干；进阶层攻克两类 à + 人代词分工、se souvenir / se rappeler 与含 y / en 代动词习语、commencer / finir / décider、manquer 五类构式、换介词换义、形容词与名词短语后接不定式、同异主语与主被动介词切换以及 à ce que / de ce que 从句；细节层补充书面与旧式不定式介词变体供阅读辨认。",
       "motto": "espérer 直连不定式，attendre 无介词；commencer à，finir de；prêt/mal 用 à",
       "decide": [
-        "先看核心词是动词，还是形容词 / 名词短语？ → 动词接不定式看第 2 步；动词接名词或代词看第 3 步；形容词 / 名词短语（content、prêt、avoir envie / du mal 等）直接看第 5 步",
-        "动词接不定式：先排除直接接不定式、不加介词的动词（vouloir、pouvoir、devoir、savoir、aimer、préférer、espérer、penser、compter、sembler、oser、faillir）→ 其余按搭配选 à（aider / inviter / encourager / apprendre / réussir / arriver / hésiter / chercher / se mettre à、commencer à、se décider à）或 de（éviter / essayer / oublier / refuser / accepter / conseiller / permettre / interdire à qqn de、finir de、décider de）",
-        "动词接名词或代词：先排除直接及物动词（不加介词）→ écouter、regarder、attendre、chercher（找某人/物）、payer 直接接宾语；其余按搭配用 à（participer / renoncer / s'opposer à 等，代物用 y）或 de（parler / se souvenir / s'occuper / dépendre / profiter / se méfier / douter de 等，代物用 en），遇 le / les 缩合为 au / aux、du / des",
-        "遇到接 à + 人或换介词换义的动词，核对代词与句意 → téléphoner / répondre / ressembler / plaire / obéir / sourire à qqn 代人用 lui / leur；s'intéresser / s'habituer / se fier / faire attention à qqn 与 penser / tenir à qqn 代人用 à + 重读代词；penser à / de、jouer à / de、tenir à / de、manquer à / de、servir à / se servir de、croire à / en 按介词定词义",
-        "形容词与名词短语后接不定式 → 多数用 de（content / fier / sûr de，avoir envie / peur / besoin de），高频用 à 的重点记 prêt à、habitué à、avoir du mal à、avoir tendance à"
+        "先看核心词是动词，还是形容词 / 名词短语？ → 动词接不定式看第 2 步；动词接名词、代词或从句看第 3–6 步；形容词 / 名词短语看第 5 步",
+        "动词接不定式：先排除直接接不定式的动词（vouloir、pouvoir、devoir、savoir、aimer、préférer、espérer、compter、penser、souhaiter、sembler、oser、faillir、aller、venir 表目的）→ 其余按搭配选 à（apprendre / réussir / parvenir / arriver / chercher / hésiter / se mettre / aider qqn / inviter qqn à；commencer à；se décider à）或 de（éviter / essayer / oublier / refuser / accepter / conseiller / permettre / interdire à qqn de；empêcher / prier / charger / remercier qqn de；finir 表做完用 de；décider de），并看清谁是实际施事（如 promettre à qqn de 与 menacer qqn de 仍由主语执行）",
+        "动词接名词或代词：先排除直接及物动词（attendre、chercher 找物、écouter、regarder、quitter、aider、remercier、rencontrer、payer 账单商品；替人买单才用 payer pour qqn）→ 其余按搭配用 à（participer / renoncer / s'opposer / assister / nuire / succéder à → y / auquel）或 de（parler / se souvenir / s'occuper / dépendre / profiter / se méfier / douter / bénéficier / disposer / se passer de → en / dont），动宾固有介词接国名时保留定冠词（penser à la France）",
+        "遇到接人代词、回忆类或换介词换义：téléphoner / répondre / ressembler / plaire / obéir / sourire à qqn 用 lui / leur；s'intéresser / s'habituer / s'adresser / se fier / penser / tenir à qqn 用动词后 à + 重读代词；se souvenir de 配 en / dont，se rappeler 规范直接接宾语；penser / jouer / tenir / servir / croire / manquer 按介词定词义",
+        "形容词与名词短语后接不定式：多数用 de（content / fier / sûr de；avoir envie / peur / besoin / l'habitude de）；高频用 à 记 prêt à（标准推荐）、habitué à、avoir du mal / tendance / intérêt à、mettre du temps à（亦见 pour）；无人称 il est facile / difficile de 对比具体主语 ce texte est facile / difficile à",
+        "同异主语、主被动切换与从句：demander 按谁执行不定式动作区分（主语自己做用 demander à，要求他人做用 demander à qqn de）；主动 obliger / forcer / contraindre qqn à（推荐）对比被动无施动者 être obligé / forcé / contraint de；接异主语从句忌写 *à que / *de que，须按谓词用 à ce que（虚拟式）、de ce que 或直接 que（se souvenir que、se rendre compte que、douter que），同主语回不定式"
       ],
       "walk": {
         "s": "Nadia a longtemps hésité à accepter ce poste, mais elle s'est enfin décidée à partir : elle espère progresser vite, même si ses collègues lui manquent déjà ; par ailleurs, elle a du mal à s'habituer au bruit.",
@@ -15432,22 +15446,52 @@
           "id": "vp-verb-a-inf",
           "tier": "core",
           "group": "动词接不定式与名词主干",
-          "h": "动词 + à + 不定式",
-          "text": "一批高频动词接不定式时固定带介词 {p:à}，常隐含「朝某个目标努力、尝试或引导」的方向感：apprendre {p:à}（学做）、réussir {p:à}（成功做到）、arriver {p:à}（设法做到）、chercher {p:à}（力图）、hésiter {p:à}（犹豫）、se mettre {p:à}（开始着手）、consister {p:à}（在于）、s'attendre {p:à}（料到；异主语从句见细节层）；以及带直接宾语人的「动词 + qqn + {p:à} + 不定式」：aider / inviter / encourager / inciter / pousser qqn à + 不定式。（commencer / continuer / se décider 见进阶层专门对比。）",
+          "h": "动词 + à + 不定式（同主语与人作直宾控制）",
+          "text": "一批高频动词接不定式时固定带介词 {p:à}，常含「朝目标努力、着手或引导」的方向感：同主语动词包括 apprendre {p:à}、réussir {p:à}、parvenir {p:à}（设法达成，与「情态动词与动词短语」呼应）、arriver {p:à}、chercher {p:à}（力图）、hésiter {p:à}、se mettre {p:à}、consister {p:à}、s'attendre {p:à}、renoncer {p:à}、songer {p:à}。另有一批带直接宾语人的控制动词「动词 + qqn + {p:à} + 不定式」，此时不定式的实际施事是作直宾的人：aider / inviter / encourager / inciter / pousser / autoriser qqn {p:à} + 不定式。（commencer / continuer / se décider 见进阶层专门对比。）",
           "formula": [
-            "apprendre / réussir / arriver / chercher / hésiter / se mettre / s'attendre + {p:à} + 不定式",
-            "aider / inviter / encourager / inciter / pousser qqn {p:à} + 不定式"
+            "同主语：apprendre / réussir / parvenir / arriver / chercher / hésiter / se mettre / consister / renoncer + {p:à} + 不定式",
+            "人作直宾控制：aider / inviter / encourager / inciter / pousser / autoriser qqn {p:à} + 不定式"
           ],
           "ex": [
             [
               "Il a réussi {p:à} trouver un appartement, même s'il hésitait {p:à} signer.",
               "他成功找到了一套公寓，尽管他之前犹豫要不要签约。",
-              "réussir à 与 hésiter à 均接不定式"
+              "réussir à 与 hésiter à 同主语接不定式"
             ],
             [
               "La mairie encourage les commerçants {p:à} trier leurs cartons et les incite {p:à} s'adapter.",
               "市政府鼓励商户分拣纸箱并促使他们作出调整。",
-              "encourager / inciter qqn à + 不定式"
+              "encourager / inciter qqn à + 不定式，直宾是实际施事"
+            ],
+            [
+              "Après trois tentatives, elle est parvenue {p:à} réparer l'imprimante et s'est mise {p:à} imprimer le rapport.",
+              "试了三次之后，她终于修好打印机并开始打印报告。",
+              "parvenir à 与 se mettre à + 不定式"
+            ],
+            [
+              "Mon travail consiste {p:à} vérifier les comptes, et je songe {p:à} suivre une formation complémentaire.",
+              "我的工作在于核对账目，而且我在考虑参加进阶培训。",
+              "consister à 与 songer à + 不定式"
+            ],
+            [
+              "Son tuteur l'aide {p:à} préparer l'oral et le directeur l'autorise {p:à} consulter les archives.",
+              "她的导师帮她准备口试，主任也批准她查阅档案。",
+              "aider / autoriser qqn à + 不定式（人作直接宾语）"
+            ],
+            [
+              "Elle invite ses voisins {p:à} participer au jardin partagé, mais Paul renonce {p:à} déménager cette année.",
+              "她邀请邻居们参与共享菜园，但保罗今年放弃搬家。",
+              "inviter qqn à（人作直宾）与 renoncer à（同主语）"
+            ],
+            [
+              "Les étudiants apprennent {p:à} argumenter et cette loi cherche {p:à} réduire le gaspillage.",
+              "学生们学习论证，而这项法律力图减少浪费。",
+              "apprendre à 与 chercher à 同主语接不定式"
+            ],
+            [
+              "Je n'arrive pas {p:à} joindre le guichet, et personne ne s'attendait {p:à} voir autant de monde.",
+              "我联系不上窗口，也没人料到会见到这么多人。",
+              "arriver à 与 s'attendre à 同主语接不定式"
             ]
           ]
         },
@@ -15455,22 +15499,53 @@
           "id": "vp-verb-de-inf",
           "tier": "core",
           "group": "动词接不定式与名词主干",
-          "h": "动词 + de + 不定式（含 permettre à qqn de 缩合）",
-          "text": "另一批高频动词接不定式时固定带 {p:de}（元音前 d'）：éviter {p:de}、essayer {p:de}、oublier {p:de}、refuser {p:de}、accepter {p:de}、choisir {p:de}、arrêter {p:de}、risquer {p:de}、regretter {p:de}、rêver {p:de}、se dépêcher {p:de}，以及直接宾语人搭配 prier qqn {p:de}（正式书信「请您……」）。带间接宾语人时，结构为「动词 + {p:à} qqn + {p:de} + 不定式」：permettre / interdire / conseiller / proposer / reprocher / dire {p:à} qqn {p:de} + 不定式；人作名词且带 le / les 时须按规缩合为 au / aux（permettre {p:aux} élèves d'étudier、interdire {p:aux} voitures de circuler）。（finir / décider / demander / obliger 见进阶与细节层。）",
+          "h": "动词 + de + 不定式（同主语、间宾人控制与直宾人控制）",
+          "text": "另一批高频动词接不定式固定带 {p:de}（元音或哑音 h 前省音为 {p:d'}），按宾语与施事分为三类：同主语接 de（éviter / essayer / tenter / oublier / refuser / accepter / choisir / arrêter / cesser / risquer / regretter / rêver / se dépêcher / craindre {p:de}）；间宾人控制「动词 + {p:à} qqn + {p:de} + 不定式」，须核对不定式实际施事——conseiller / permettre / interdire / proposer / ordonner / dire / reprocher {p:à} qqn {p:de} 由间宾人执行或曾执行动作（与「不定式与过去不定式」宾语控制呼应，遇 le / les 缩合为 au / aux），而 promettre {p:à} qqn {p:de} 的施事仍是主句主语；直宾人接 de + 不定式（不给人加 à）：empêcher / prier / charger / remercier / persuader / convaincre / accuser qqn {p:de} 由直宾人执行或曾执行动作，而 menacer qqn {p:de}（如 menacer qqn de porter plainte）的施事仍是主句主语。",
           "formula": [
-            "éviter / essayer / oublier / refuser / accepter / choisir / risquer + {p:de} + 不定式",
-            "permettre / interdire / conseiller / proposer / reprocher / dire {p:à} qqn {p:de} + 不定式（à + les → {p:aux}）"
+            "同主语：éviter / essayer / tenter / oublier / refuser / accepter / cesser / risquer / craindre + {p:de} + 不定式",
+            "间宾人接 de：permettre / interdire / conseiller / proposer / ordonner {p:à} qqn {p:de}（间宾施事）↔ promettre {p:à} qqn {p:de}（主语施事）",
+            "直宾人接 de：empêcher / prier / charger / remercier / persuader qqn {p:de}（直宾施事）↔ menacer qqn {p:de}（主语施事）"
           ],
           "ex": [
             [
               "N'oublie pas {p:de} fermer la porte et évite {p:de} regarder les écrans avant de dormir.",
               "别忘记关门，睡前也要避免看屏幕。",
-              "oublier de 与 éviter de + 不定式"
+              "同主语 oublier de 与 éviter de + 不定式"
             ],
             [
               "Ces travaux permettent {p:aux} élèves {p:d'}étudier au calme, et la ville interdit {p:aux} voitures {p:de} circuler ici.",
               "这项翻修工程让学生们能在安静中学习，而市政府禁止汽车在此通行。",
-              "permettre / interdire à qqn de + 不定式（à + les → aux）"
+              "permettre / interdire à qqn de（à + les → aux），间宾是实际施事"
+            ],
+            [
+              "Le médecin lui conseille {p:de} marcher, le directeur lui propose {p:de} diriger l'atelier, et je te promets {p:de} te rappeler.",
+              "医生建议他散步，主任提议他负责工作坊，而我向你保证给你回电话。",
+              "conseiller / proposer à qqn de 由间宾做；promettre à qqn de 由主语做"
+            ],
+            [
+              "La neige a empêché les trains {p:de} partir à l'heure, et le chef a chargé Nadia {p:de} prévenir les clients.",
+              "大雪阻止了列车准点发车，主管安排娜迪娅通知客户。",
+              "empêcher / charger qqn de + 不定式（人作直接宾语）"
+            ],
+            [
+              "Je vous prie {p:de} vérifier ces chiffres et je vous remercie {p:d'}avoir répondu si vite.",
+              "请您核对这些数字，并感谢您如此迅速地回复。",
+              "prier qqn de（正式请求）与 remercier qqn de（感谢，常接完成不定式）"
+            ],
+            [
+              "Le comité l'a persuadé {p:de} maintenir sa candidature, même si son propriétaire le menaçait {p:de} résilier le bail.",
+              "委员会说服了他保留参选资格，尽管房东曾威胁他要解除租约。",
+              "persuader qqn de 由直宾执行；menacer qqn de 的施事是主句主语"
+            ],
+            [
+              "Il a cessé {p:de} fumer l'an dernier et elle se dépêche {p:de} terminer son dossier.",
+              "他去年戒烟了，她则正赶着做完手头的材料。",
+              "cesser de 与 se dépêcher de + 不定式"
+            ],
+            [
+              "Elle rêve {p:de} voyager, mais elle refuse {p:de} partir sans réserve, car elle risque {p:de} manquer son vol.",
+              "她梦想去旅行，但拒绝没有备选方案就出发，因为那样可能会误机。",
+              "同主语 rêver de、refuser de 与 risquer de + 不定式"
             ]
           ]
         },
@@ -15478,21 +15553,53 @@
           "id": "vp-direct-inf",
           "tier": "core",
           "group": "动词接不定式与名词主干",
-          "h": "直接接不定式（不加任何介词）",
-          "text": "以下高频动词后直接接动词原形，中间不加 à 或 de：情态动词 vouloir、pouvoir、devoir、savoir、falloir（见 B1「情态动词与动词短语」）；喜好动词 aimer、adorer、préférer、détester；意向与观点动词 {v:espérer}、{v:compter}（打算）、{v:penser}（打算 / 认为自己……，与 B2「不定式与过去不定式」同主语双通规则一致）、souhaiter、désirer；以及 sembler、paraître、oser、faillir（差点儿）、aller、venir（来做某事）、faire、laisser 和感官动词。",
+          "h": "直接接不定式（不加介词，含 venir / penser / préférer）",
+          "text": "以下高频动词在现代标准法语中直接接动词原形，中间不加 à 或 de：情态动词 vouloir、pouvoir、devoir、savoir、falloir；喜好动词 aimer、adorer、préférer（比较两项不定式时用 préférer A plutôt que {p:de} B，后项常加 de）、détester；意向与观点动词 {v:espérer}、{v:compter}（打算）、{v:penser}（认为自己 / 打算，区别于表示「记得去做」的 penser {p:à} + 不定式）、croire、estimer、souhaiter、désirer（同主语直连；souhaiter à qqn de 则带间宾人）；以及 sembler、paraître、oser、faillir（差点儿；旧式文学语亦见 espérer de / faillir de / à）、aller、faire、laisser 和感官动词。特别区分 {v:venir} 的三种搭配：venir + 不定式表目的（前来做某事；强调意图时 venir {p:pour} + 不定式同样成立），venir {p:de} + 不定式表最近过去（刚刚），venir {p:à} + 不定式表偶然发生（万一 / 碰巧）。书面旧用如 aimer à、désirer de、souhaiter de 见细节层。",
           "formula": [
-            "vouloir / pouvoir / devoir / savoir / préférer / espérer / compter / penser / oser / sembler / faillir + 不定式"
+            "vouloir / pouvoir / devoir / savoir / aimer / préférer / espérer / compter / penser / souhaiter / oser / sembler / faillir + 不定式",
+            "{v:venir} ({p:pour}) + 不定式（前来做）↔ {v:venir} {p:de} + 不定式（刚刚）↔ {v:venir} {p:à} + 不定式（万一、碰巧）",
+            "{v:préférer} + 不定式 A + {k:plutôt que de} + 不定式 B"
           ],
           "ex": [
             [
               "J'{v:espère} recevoir votre réponse bientôt et je {v:compte} partir en mai.",
               "我希望很快收到您的回复，我打算五月出发。",
-              "espérer 与 compter 直接接不定式，不加 de"
+              "现代标准法语中 espérer 与 compter 直接接不定式，不加 de"
             ],
             [
               "Aucun membre n'a {v:osé} contester la décision, mais cette méthode {v:semble} fonctionner.",
               "没有成员敢质疑这项决定，不过这种方法似乎奏效。",
               "oser 与 sembler 直接接不定式"
+            ],
+            [
+              "Elle {v:vient} récupérer son colis, alors que son collègue {v:vient} {p:de} partir à la gare.",
+              "她前来取包裹，而她的同事刚刚动身去火车站。",
+              "venir + 不定式表目的（venir pour 同样成立）；venir de + 不定式表刚刚"
+            ],
+            [
+              "Si le vent {v:venait} {p:à} se lever, nous {v:préférerions} rentrer {k:plutôt que de} rester sur la crête.",
+              "万一起风，我们宁愿回去也不留在山脊上。",
+              "venir à 表偶然发生；préférer A plutôt que de B"
+            ],
+            [
+              "Les techniciens {v:pensent} pouvoir rétablir le courant avant minuit, et ils {v:souhaitent} éviter une coupure.",
+              "技术人员认为自己能在午夜前恢复供电，而且他们希望避免停电。",
+              "penser 与 souhaiter 同主语直接接不定式"
+            ],
+            [
+              "En glissant sur le verglas, le cycliste a {v:failli} tomber devant le tramway.",
+              "骑车人在薄冰上打滑，差点摔倒在有轨电车前面。",
+              "现代标准法语中 faillir 直接接不定式"
+            ],
+            [
+              "Elle {v:sait} parler trois langues, {v:doit} déposer son dossier lundi et {v:préfère} prendre le train de nuit.",
+              "她会说三种语言，周一须递交材料，且更愿意坐夜车。",
+              "savoir、devoir 与 préférer 直接接不定式"
+            ],
+            [
+              "Avant de quitter le bureau, pense {p:à} éteindre l'ordinateur.",
+              "离开办公室前记得关掉电脑。",
+              "penser à + 不定式表「记得去做」，区别于直接接不定式表「打算 / 认为自己」"
             ]
           ]
         },
@@ -15500,11 +15607,11 @@
           "id": "vp-direct-noun-traps",
           "tier": "core",
           "group": "动词接不定式与名词主干",
-          "h": "直接及物动词不加介词（对比 payer pour qqn）",
-          "text": "受英语（wait for、look for、listen to、look at、pay for）影响，以下高频动词常被误加介词，但法语里它们接名词或代词时均为直接及物动词，不加介词（与 A2「直接与间接宾语代词」一致）：{v:attendre}（等）、{v:chercher}（找某人 / 某物，注意接不定式才用 chercher à）、{v:écouter}（听）、{v:regarder}（看）、{v:payer}（支付账单或商品），换代词用直宾 le / la / l' / les。仅当表示「替某人付钱」时才说 payer {p:pour} qqn。",
+          "h": "直接及物动词不加介词（含 quitter / payer / aider / remercier）",
+          "text": "受英语或中文直译影响，一批高频动词常被误加介词，但法语里它们接名词或代词时均为直接及物动词，不加介词，代词用直宾 {c:le} / {c:la} / {c:l'} / {c:les}（与「直接与间接宾语代词」「高频易混词辨析」一致）：{v:attendre}（等）、{v:chercher}（找某人 / 某物，注意接不定式才用 chercher à）、{v:écouter}（听）、{v:regarder}（看）、{v:quitter}（离开某地或某人，必须带直宾；partir 才配 de / pour）、{v:aider}（帮助）、{v:remercier}（感谢）、{v:rencontrer}（遇见）、{v:féliciter}（祝贺）、{v:suivre}（跟随）、{v:appeler}（打电话给 / 称呼，区别于 téléphoner à）。{v:payer} 接账单、商品或受薪人时直接接宾语（payer la facture、payer les employés），同时带人与物时说 payer qqch {p:à} qqn，仅表示「替某人买单」时用 payer {p:pour} qqn。",
           "formula": [
-            "{v:attendre} / {v:chercher} / {v:écouter} / {v:regarder} / {v:payer} + 直接宾语（无介词，代词 {c:le} / {c:la} / {c:les}）",
-            "对比：payer la facture（付账单）↔ payer {p:pour} qqn（替某人买单）"
+            "{v:attendre} / {v:chercher} / {v:écouter} / {v:regarder} / {v:quitter} / {v:aider} / {v:remercier} / {v:rencontrer} / {v:suivre} + 直接宾语",
+            "payer la facture / les employés（直宾）↔ payer {p:pour} qqn（替某人付钱）"
           ],
           "ex": [
             [
@@ -15516,6 +15623,26 @@
               "Elle a {v:payé} la facture en ligne ; ce soir, je {v:paie} {p:pour} toi.",
               "她在线支付了账单；今晚我替你买单。",
               "支付账单直接接宾语；替某人付钱用 pour"
+            ],
+            [
+              "Le train {v:quitte} la gare à huit heures, puis nous {v:partons} {p:pour} Dijon.",
+              "火车八点驶离车站，随后我们动身前往第戎。",
+              "quitter 必须接直宾；partir 接 pour / de"
+            ],
+            [
+              "J'{v:écoute} la radio le matin et je {v:regarde} rarement les écrans le soir.",
+              "我早晨听广播，晚上很少看屏幕。",
+              "écouter 与 regarder 直接接宾语，不加 à"
+            ],
+            [
+              "Tu peux {c:l'}{v:aider} à porter ces cartons ? Elle {c:nous} a {v:remerciés} chaleureusement.",
+              "你能帮他搬这些纸箱吗？她热情地感谢了我们。",
+              "aider 与 remercier 接人用直宾代词，不用 lui / leur"
+            ],
+            [
+              "L'entreprise {v:paie} ses stagiaires chaque fin de mois, et j'ai {v:rencontré} la directrice hier.",
+              "这家公司每月底给实习生发薪水，我昨天见到了女主任。",
+              "payer 接受薪人与 rencontrer 接人均直接及物"
             ]
           ]
         },
@@ -15523,11 +15650,12 @@
           "id": "vp-verb-a-de-noun",
           "tier": "core",
           "group": "动词接不定式与名词主干",
-          "h": "动词 + à / de + 名词及代物代词 y / en",
-          "text": "接事物名词时，动词搭配的介词决定冠词缩合（au / aux、du / des）、代词（à + 物 → {c:y}；de + 物 → {c:en}）以及关系代词（à → {c:auquel}；de → {c:dont}）。常配 {p:à} 的高频动词：participer {p:à}（参加）、renoncer {p:à}（放弃）、s'opposer {p:à}（反对，不用 contre）、assister {p:à}（出席）、réfléchir {p:à}（思考）。常配 {p:de} 的高频动词：parler {p:de}、se souvenir {p:de}、s'occuper {p:de}、dépendre {p:de}（不用 sur）、profiter {p:de}、se méfier {p:de}、douter {p:de}。（obéir / s'intéresser / penser / tenir / se servir 见进阶层。）",
+          "h": "动词 + à / de + 名词、配价联动（y / en、auquel / dont 与国名冠词）",
+          "text": "动词接名词时所支配的固有介词决定整条语法链：缩合冠词（au / aux、du / des）、代物代词（à → {c:y}；de → {c:en}）、关系代词（à → {c:auquel} / à qui；de → {c:dont}；直宾 → {c:que}，与「简单关系代词」「复合关系代词」一致），且在国名前属于动词配价而非地点介词，须保留定冠词（penser {p:à} la France、parler {p:de} l'Italie，与「地点介词」一致）。常配 {p:à} 的高频动词：participer {p:à}、renoncer {p:à}、s'opposer {p:à}（不用 contre）、assister {p:à}（出席，区别于直接及物 assister qqn 协助）、réfléchir {p:à}、échapper {p:à}、nuire {p:à}、succéder {p:à}、survivre {p:à}（consister 接名词用 {p:en} / {p:dans}）。常配 {p:de} 的高频动词：parler {p:de}、s'occuper {p:de}、dépendre {p:de}（不用 sur）、profiter {p:de}、se méfier {p:de}、douter {p:de}（怀疑，对比 se douter {p:de} 猜到）、bénéficier {p:de}、disposer {p:de}、se passer {p:de}、se plaindre {p:de}。",
           "formula": [
-            "participer / renoncer / s'opposer / assister / réfléchir + {p:à} + 名词 → 代物 {c:y} · 关系 {c:auquel}",
-            "parler / se souvenir / s'occuper / dépendre / profiter / se méfier / douter + {p:de} + 名词 → 代物 {c:en} · 关系 {c:dont}"
+            "配 {p:à}：participer / renoncer / s'opposer / assister / réfléchir / échapper / nuire / succéder / survivre {p:à} → {c:y} · {c:auquel}",
+            "配 {p:de}：parler / s'occuper / dépendre / profiter / se méfier / douter / bénéficier / disposer / se passer / se plaindre {p:de} → {c:en} · {c:dont}",
+            "动词配价 + 国名保留定冠词：penser {p:à} la France · parler {p:de} l'Italie"
           ],
           "ex": [
             [
@@ -15536,9 +15664,39 @@
               "participer à 与 s'opposer à（不写 contre）"
             ],
             [
-              "Cela dépend {p:du} temps qu'il fera ; ce voyage, je m'{c:en} souviens très bien.",
-              "这取决于天气情况；那次旅行，我记得很清楚。",
-              "dépendre de（不写 sur）；se souvenir de + 物 → en"
+              "Cela dépend {p:du} temps qu'il fera ; les habitants bénéficient {p:d'}un tarif réduit et disposent {p:d'}une médiathèque.",
+              "这取决于天气情况；居民享受优惠票价，并拥有一座多媒体图书馆。",
+              "dépendre de、bénéficier de、disposer de"
+            ],
+            [
+              "Ce bruit nuit {p:à} la concentration, et un nouveau directeur succède {p:à} madame Moreau.",
+              "这种噪音损害专注力，一位新主任接替莫罗女士。",
+              "nuire à 与 succéder à 接介词 à"
+            ],
+            [
+              "Elle assiste {p:à} la conférence aujourd'hui, tandis que l'infirmier assiste le chirurgien au bloc.",
+              "她今天出席会议，而男护士在手术室协助外科医生。",
+              "assister à（出席）对比直接及物 assister qqn（协助）"
+            ],
+            [
+              "Voici la réforme {c:à laquelle} ils renoncent, le contrat {c:dont} nous parlons et le dossier {c:que} j'attends.",
+              "这就是他们放弃的那项改革、我们正在谈的那份合同，以及我在等的那份卷宗。",
+              "renoncer à → à laquelle；parler de → dont；直接及物 attendre → que"
+            ],
+            [
+              "Dans son exposé, elle parle {p:de} l'Italie et pense souvent {p:à} la France.",
+              "她在报告中谈到意大利，也常想起法国。",
+              "动词固有支配的 de / à 接国名时保留定冠词"
+            ],
+            [
+              "Nous pouvons nous passer {p:de} voiture, le témoin a échappé {p:à} l'accident et ces arbres ont survécu {p:à} l'hiver.",
+              "我们可以不用车，目击者险些遇险，而这些树熬过了严冬。",
+              "se passer de、échapper à 与 survivre à"
+            ],
+            [
+              "Je me souviens {p:de} ce voyage et nous profitons {p:de} la pause, mais ils doutent {p:de} ce bilan et se méfient {p:des} rumeurs.",
+              "我还记得那次旅行，我们趁着休息放松，但他们怀疑这份总结并对谣言保持警惕。",
+              "se souvenir de、profiter de、douter de 与 se méfier de"
             ]
           ]
         },
@@ -15546,22 +15704,96 @@
           "id": "vp-coi-person-pronoun",
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
-          "h": "接 à + 人的两类代词：lui / leur 类 vs à + 重读代词类",
-          "text": "同样带介词 à，宾语是「人」时分两类（与 A2「直接与间接宾语代词」及「重读人称代词」一致）：第一类换成动词前的间接宾语代词 {c:lui} / {c:leur}——téléphoner {p:à}、répondre {p:à}、ressembler {p:à}、plaire {p:à}、obéir {p:à}、sourire {p:à}（Je lui téléphone、Elle leur plaît）。第二类必须保留介词 à 并放动词后接重读代词（{p:à} {c:lui} / {p:à} {c:elle} / {p:à} {c:eux}）——songer {p:à}、faire attention {p:à}、s'intéresser {p:à}、s'habituer {p:à}、s'adresser {p:à}、se fier {p:à}、avoir affaire {p:à}（另见下方换义动词组中的 penser à、tenir à；这两类动词接事物时一般仍用 y）。",
+          "h": "接 à / de + 人的代词分工：lui / leur 类 vs 重读代词类",
+          "text": "动词带介词接「人」时须按动词类型选代词（与「直接与间接宾语代词」「重读人称代词」「代词式动词」一致）：第一类带 à 的动词接人换成动词前的间接宾语代词 {c:lui} / {c:leur}——téléphoner {p:à}、répondre {p:à}、ressembler {p:à}、plaire {p:à}、obéir {p:à}、sourire {p:à}（Je lui téléphone、Elle leur plaît）。第二类带 à 的动词（包括涉及介词的代词式动词，se 不与 lui / leur 同现）接人必须保留 à 并放动词后接重读代词（{p:à} {c:lui} / {p:à} {c:elle} / {p:à} {c:eux}）——songer {p:à}、faire attention {p:à}、s'intéresser {p:à}、s'habituer {p:à}、s'adresser {p:à}、se fier {p:à}（词典亦收偏书面 se fier en）、avoir affaire {p:à}，以及 penser {p:à}、tenir {p:à}。接 {p:de} + 人时规范常用动词后 de + 重读代词（parler {p:de} {c:lui}、se méfier {p:d'}{c:elle}），在日常或部分上下文中亦可用 {c:en} 回指人（Je m'{c:en} méfie、J'{c:en} parle souvent，读到能认）。",
           "formula": [
             "téléphoner / répondre / ressembler / plaire / obéir / sourire à qqn → 动词前 {c:lui} / {c:leur}",
-            "songer / faire attention / s'intéresser / s'habituer / s'adresser / se fier à qqn → 动词后 {p:à} + 重读代词"
+            "songer / faire attention / s'intéresser / s'habituer / s'adresser / se fier / penser / tenir à qqn → 动词后 {p:à} + 重读代词",
+            "parler / se méfier / s'occuper de qqn → 常用 {p:de} + 重读代词（日常亦见 {c:en}）"
           ],
           "ex": [
             [
-              "Je {c:lui} téléphone chaque dimanche, et cette maquette {c:leur} a beaucoup plu.",
-              "我每个周日都给她打电话，他们非常喜欢这份样稿。",
-              "téléphoner à 与 plaire à 接人换 lui / leur"
+              "Je {c:lui} téléphone chaque dimanche, le jury {c:leur} répondra lundi et cette maquette {c:leur} a beaucoup plu.",
+              "我每个周日都给她打电话，评审团周一会回复他们，而且他们非常喜欢这份样稿。",
+              "téléphoner à、répondre à 与 plaire à 接人换 lui / leur"
             ],
             [
-              "Elle s'intéresse beaucoup {p:à} lui, et tout conducteur doit obéir {p:aux} règles.",
+              "Elle s'intéresse beaucoup {p:à} {c:lui}, et tout conducteur doit obéir {p:aux} règles.",
               "她对他很感兴趣，而每位驾驶人都须遵守法规。",
               "s'intéresser à + 人用重读代词；obéir à + 事物"
+            ],
+            [
+              "Pour cette démarche, adressez-vous {p:à} {c:elle} : nous nous fions entièrement {p:à} {c:eux}.",
+              "办理这项手续请找她：我们完全信赖他们。",
+              "代动词 s'adresser à、se fier à 接人用动词后 à + 重读代词"
+            ],
+            [
+              "La vendeuse {c:lui} sourit en lui tendant le paquet, et il fait très attention {p:à} {c:elle}.",
+              "女店员递给他包裹时朝他微笑，而他非常照顾她。",
+              "sourire à qqn 用 lui；faire attention à qqn 用 à + 重读代词"
+            ],
+            [
+              "Tu connais ce fournisseur ? Nous nous méfions {p:de} {c:lui}, mais Paul {c:en} parle souvent en bien.",
+              "你认识这个供应商吗？我们对他保持警惕，但保罗常夸他。",
+              "de + 人规范用 de lui，部分动词日常也可用 en 回指人（读到能认）"
+            ],
+            [
+              "Ce jeune acteur {c:leur} ressemble beaucoup, mais ses cousins ont encore du mal à s'habituer {p:à} {c:lui}.",
+              "这位年轻演员很像他们，不过他的表亲们还不太习惯他。",
+              "ressembler à 用 leur；s'habituer à 用 à lui"
+            ],
+            [
+              "Même après son départ, ses amis pensent souvent {p:à} {c:lui} ; toute sa famille tient beaucoup {p:à} {c:lui}.",
+              "即使在他离开后，朋友们依然常想起他，全家人也都很牵挂他。",
+              "penser à 与 tenir à 接人用动词后 à + 重读代词"
+            ],
+            [
+              "Le capitaine donne un ordre clair et tout l'équipage {c:lui} obéit sans discuter.",
+              "船长下达明确命令，全体船员都毫无异议地服从他。",
+              "obéir à qqn 接人用动词前间接宾语代词 lui"
+            ]
+          ]
+        },
+        {
+          "id": "vp-pronominal-idioms",
+          "tier": "advanced",
+          "group": "代词、易混组与换义搭配",
+          "h": "se souvenir / se rappeler 与含 y / en 的高频代动词习语",
+          "text": "表达「记得」时须分清配价：{v:se souvenir} {p:de} 接介词 de，代物用 {c:en}，关系从句用 {c:dont}（Je m'{c:en} souviens、le film {c:dont} je me souviens）；{v:se rappeler} 在规范书面语中推荐直接接宾语，代物用直宾 {c:le} / {c:la} / {c:les}，关系从句用 {c:que}（Je me {c:le} rappelle、les vacances {c:que} je me rappelle）。口语中 se rappeler de qqch 很常见，但正式书面语应避免（尤其避免 *s'en rappeler 与 *dont je me rappelle）；不过 se rappeler {p:de} 接不定式（Rappelle-toi {p:de} téléphoner）或重读人称代词（Il se rappelle {p:de} nous）在词典中有收，读到能认。另有一批含固定代词 {c:en} / {c:y} 的代动词习语（与「代词式动词」呼应）：s'{c:en} prendre {p:à}（怪罪、针对）、s'{c:en} sortir（脱困、应付得来）、s'{c:en} rendre compte（意识到）、s'{c:y} connaître {p:en}（精通、内行）、s'{c:y} prendre（着手处理）。",
+          "formula": [
+            "{v:se souvenir} {p:de} qqch → {c:en} / {c:dont} ↔ {v:se rappeler} qqch（规范推荐直宾）→ {c:le} / {c:que}",
+            "习语：s'{c:en} prendre {p:à} · s'{c:en} sortir · s'{c:en} rendre compte · s'{c:y} connaître {p:en} · s'{c:y} prendre"
+          ],
+          "ex": [
+            [
+              "C'est une soirée {c:dont} je me souviens très bien et {c:que} mes amis se rappellent encore.",
+              "那是我记得很清楚、朋友们至今也还记得的一个夜晚。",
+              "se souvenir de 配 dont；se rappeler 规范直宾配 que"
+            ],
+            [
+              "Tu te rappelles ce numéro ? Oui, je me {c:le} rappelle, et je m'{c:en} souviens grâce à sa mélodie.",
+              "你还记得这个号码吗？记得，我记得它，而且我靠旋律记住的。",
+              "se rappeler 用直宾 le；se souvenir de 用 en"
+            ],
+            [
+              "Rappelle-toi {p:de} fermer les volets avant l'orage ; il se rappelle encore {p:de} nous.",
+              "记得暴风雨前关上百叶窗；他还记得我们。",
+              "se rappeler de 接不定式或重读人称代词为规范可见用法（读到能认）"
+            ],
+            [
+              "Pourquoi t'{c:en} prends-tu {p:à} lui ? Sans ton aide, nous ne nous {c:en} serions jamais sortis.",
+              "你为什么怪罪他？没有你的帮助，我们本来应付不过来。",
+              "s'en prendre à qqn（迁怒、针对）与 s'en sortir（脱困）"
+            ],
+            [
+              "Elle ne s'{c:en} est pas rendu compte tout de suite, mais son frère s'{c:y} connaît {p:en} mécanique.",
+              "她没有立刻意识到这一点，但她哥哥很懂机械。",
+              "s'en rendre compte（意识到）与 s'y connaître en（精通）"
+            ],
+            [
+              "Comment t'{c:y} prends-tu pour convaincre un jury aussi exigeant ?",
+              "你是怎么着手说服如此严苛的评审团的？",
+              "s'y prendre pour + 不定式（如何着手处理）"
             ]
           ]
         },
@@ -15569,11 +15801,12 @@
           "id": "vp-commencer-finir-decider",
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
-          "h": "易混对照：commencer à / finir de、décider de / se décider à、continuer、par",
-          "text": "四组高频动词极易按类推选错介词：{v:commencer} 接不定式常用 {p:à}（书面偶见 commencer de），但反义词 {v:finir} 固定用 {p:de}（finir de corriger）；非代动词 {v:décider} 接 {p:de}（décider de reporter），代动词 {v:se décider} 却固定接 {p:à}（se décider à partir）；{v:continuer} 接 à 或 de 均可（continuer à / de travailler）；而 {v:commencer par}（先从……做起）和 {v:finir par}（最终做了……）表达先后顺序，区别于单纯的「开始 / 结束」。",
+          "h": "易混对照：commencer / continuer / finir 与 décider / se décider",
+          "text": "四组高频动词极易按类推选错介词：{v:commencer} 接不定式日常与考试推荐用 {p:à}（commencer {p:à} travailler；讲究书面语亦见 commencer de，属合法变体，读到能认），但反义词 {v:finir} 表示「做完、停止做某事」时接不定式用 {p:de}（finir {p:de} corriger，不说 *finir à；表示「最终做了某事」则用 finir {p:par}）；{v:continuer} 接 {p:à} 或 {p:de} 同样正确（continuer {p:à} / {p:de} travailler，多按读音顺畅选择）；非代动词 {v:décider} 接 {p:de}（décider {p:de} reporter），代动词 {v:se décider} 必须接 {p:à}（se décider {p:à} partir），而带人作直宾的 décider qqn {p:à} + 不定式意为「促使、说服某人做某事」；{v:commencer par}（先从……做起）与 {v:finir par}（最终做了……）表示先后次序（详见「五大介词与常用搭配」），区别于单纯的开始与结束。",
           "formula": [
-            "{v:commencer} {p:à}（书面偶见 de）↔ {v:finir} {p:de}；{v:commencer par}（先……）↔ {v:finir par}（最终……）",
-            "{v:décider} {p:de} ↔ {v:se décider} {p:à}；{v:continuer} {p:à} / {p:de}（两可）"
+            "{v:commencer} {p:à}（推荐，书面亦见 de）↔ {v:finir} {p:de}（做完）；{v:continuer} {p:à} / {p:de}（两者皆可）",
+            "{v:décider} {p:de} ↔ {v:se décider} {p:à} ↔ {v:décider} qqn {p:à}（促使某人）",
+            "次序：{v:commencer par}（先……）↔ {v:finir par}（最终……）"
           ],
           "ex": [
             [
@@ -15585,6 +15818,26 @@
               "Paul a décidé {p:de} reprendre ses études ; elle s'est enfin décidée {p:à} créer son atelier.",
               "保罗决定继续深造；她终于下定决心创办工作室。",
               "décider de 对比 se décider à"
+            ],
+            [
+              "Malgré la pluie, les randonneurs continuent {p:à} avancer, tandis que d'autres continuent {p:de} discuter au refuge.",
+              "尽管下着雨，徒步者们继续前进，而其他人继续在木屋里交谈。",
+              "continuer 接 à 或 de 均合法"
+            ],
+            [
+              "Ses arguments ont décidé la directrice {p:à} lancer le chantier dès septembre.",
+              "他的论据促使女主任决定从九月起启动工程。",
+              "décider qqn à + 不定式（促使、说服某人）"
+            ],
+            [
+              "Le médiateur a commencé {p:par} écouter chaque partie, et les voisins ont fini {p:par} trouver un accord.",
+              "调解员先听取各方意见，邻居们最终达成了协议。",
+              "commencer par / finir par + 不定式表先后次序"
+            ],
+            [
+              "À l'automne, les feuilles commencent {p:de} tomber sur l'allée déserte.",
+              "秋天时，落叶开始飘落到空荡的小径上。",
+              "书面语中 commencer de + 不定式（读到能认）"
             ]
           ]
         },
@@ -15592,11 +15845,12 @@
           "id": "vp-manquer-pairs",
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
-          "h": "manquer 的四种高频构式（manquer à / de / ne pas manquer de / 直宾）",
-          "text": "{v:manquer} 随搭配不同意思完全不同：表示「想念」用 {v:manquer} {p:à} qqn，主语与宾语跟中文相反——被想念的人或物作主语，想念者作间接宾语（Tu {c:me} manques = 我想你；Ses amis {c:lui} manquent = 她想念朋友们；作书面义也可表「违背职责 / 诺言」manquer à son devoir / à sa parole）。表示「缺少某物」用 {v:manquer} {p:de} + 无冠词名词（manquer de temps / de moyens）。否定句 {k:ne pas} manquer {p:de} + 不定式意为「一定不会忘记、势必……」。直接接宾语则意为「错过」（manquer le train）。",
+          "h": "manquer 的五类高频构式（想念、违背职责、缺少、差点与错过）",
+          "text": "{v:manquer} 随搭配不同意思彻底改变：表示「想念」用 {v:manquer} {p:à} qqn，主语是被想念的人或物，想念者作间接宾语（Tu {c:me} manques = 我想你；Ses amis {c:lui} manquent = 她想念朋友们，与「直接与间接宾语代词」呼应）；书面也可用 {v:manquer} {p:à} + 职责 / 诺言表「违背、未履行」（manquer {p:à} son devoir / {p:à} sa parole）。表示「缺少」用 {v:manquer} {p:de} + 无冠词名词（manquer {p:de} temps / {p:de} moyens），无人称句则直接说 {v:il manque} + 名词（Il manque deux chaises dans cette salle）。表示「差点儿发生」常用 {v:manquer} {p:de} + 不定式，经典与当代用法亦见不加介词的 {v:manquer} + 不定式（Il a manqué {p:de} tomber / Il a manqué tomber，读到能认）。否定句 {k:ne pas} manquer {p:de} + 不定式表示「一定不会忘记、势必」。直接接宾语意为「错过」（manquer le train / un rendez-vous）。",
           "formula": [
-            "被想念者 + {v:manquer} {p:à} 想念者（Tu {c:me} manques = 我想你）",
-            "{v:manquer} {p:de} + 无冠词名词（缺少）；{k:ne pas} manquer {p:de} + 不定式（必定会）；manquer + 直宾（错过）"
+            "想念：被想念者 + {v:manquer} {p:à} 想念者（Tu {c:me} manques）；违背：manquer {p:à} son devoir / sa parole",
+            "缺少：{v:manquer} {p:de} + 无冠词名词；无人称：{v:il manque} + 名词（à qqn）",
+            "差点 / 势必 / 错过：manquer ({p:de}) + 不定式 · {k:ne pas} manquer {p:de} + 不定式 · manquer + 直宾"
           ],
           "ex": [
             [
@@ -15608,6 +15862,31 @@
               "Cette mesure ne {v:manquera} pas {p:de} susciter des réactions ; dépêche-toi pour ne pas {v:manquer} le train !",
               "这项措施势必会引发反响；快点，别错过火车！",
               "ne pas manquer de 表势必；直宾表错过"
+            ],
+            [
+              "Ce fonctionnaire n'a jamais {v:manqué} {p:à} son devoir ni {p:à} sa parole.",
+              "这位公务员从未玩忽职守，也从未违背诺言。",
+              "manquer à + 职责 / 诺言表违背"
+            ],
+            [
+              "Il {v:manque} deux chaises dans la salle de réunion, et il {v:manque} une signature au dossier.",
+              "会议室里少两把椅子，材料上还缺一个签名。",
+              "无人称 il manque + 名词（不加 de）"
+            ],
+            [
+              "Sur le trottoir gelé, il a {v:manqué} {p:de} tomber devant l'entrée.",
+              "在结冰的人行道上，他在入口前差点摔倒。",
+              "manquer de + 不定式表差点儿（亦见无介词 manquer tomber）"
+            ],
+            [
+              "Hier matin, le livreur a {v:manqué} notre rendez-vous à cause des embouteillages.",
+              "昨天上午，快递员因为堵车错过了我们的预约时间。",
+              "manquer + 直接宾语表错过"
+            ],
+            [
+              "« Tu {c:me} {v:manques} beaucoup », lui écrit sa sœur depuis Lyon.",
+              "「我非常想你，」她妹妹从里昂写信告诉她。",
+              "manquer à qqn 表想念：被想念者作主语 Tu，想念者作间宾 me"
             ]
           ]
         },
@@ -15615,11 +15894,12 @@
           "id": "vp-meaning-shift-prep",
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
-          "h": "换介词换义：penser / jouer / tenir / servir / croire",
-          "text": "五组高频动词一换介词，词义立即切换：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……有何看法）；{v:jouer} {p:à}（玩游戏 / 棋类 / 球类运动：jouer aux échecs）vs {v:jouer} {p:de}（演奏乐器：jouer du piano）；{v:tenir} {p:à}（珍视、执意要：tenir à cette montre、tenir à remercier；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈：tenir de son grand-père）；{v:servir} {p:à}（用来做）vs {v:se servir} {p:de}（使用某工具）；{v:croire} {p:à}（相信存在 / 可行）vs {v:croire} {p:en}（信赖某人或能力）。",
+          "h": "换介词换义：penser / jouer / tenir / servir / croire（附 répondre / s'occuper）",
+          "text": "多组高频动词随直接宾语或不同介词立即切换词义：{v:penser} {p:à}（想到、思念；接人用 à + 重读代词，不说 *Je lui pense）vs {v:penser} {p:de}（对……的看法）；{v:jouer} {p:à}（游戏、棋类、球类）vs {v:jouer} {p:de}（演奏乐器）vs jouer + 直宾（扮演角色、演出剧目：jouer un rôle）；{v:tenir} {p:à}（珍视、执意要；接人用 à + 重读代词）vs {v:tenir} {p:de}（相貌性格随长辈）vs tenir + 直宾（握持、信守：tenir sa promesse）；{v:servir} {p:à}（用来做）vs {v:servir} {p:de}（充当、用作：servir de guide）vs {v:se servir} {p:de}（使用工具）vs servir + 直宾（端上、服务）；{v:croire} {p:à}（按语义表相信存在、属实或可行，接人或接物皆可，遇 le / les 缩合为 au / aux，如 croire {p:aux} rumeurs，不连用 en les）vs {v:croire} {p:en}（表对人或价值的深层信赖，如 croire {p:en} elle；接不带 le / les 的抽象名词或部分事物时与 croire à 存在重叠，详见「五大介词与常用搭配」）vs croire + 直宾（相信某人或其陈述：Je te crois）。另注意次义对照：répondre {p:à}（回复）vs répondre {p:de}（为……担保）；s'occuper {p:de}（负责、照顾）vs s'occuper {p:à}（忙于消遣某事）。",
           "formula": [
-            "penser {p:à}（想到）/ {p:de}（看法）· jouer {p:à}（运动棋类）/ {p:de}（乐器）",
-            "tenir {p:à}（珍视、执意）/ {p:de}（随某人）· servir {p:à}（用途）/ se servir {p:de}（使用）· croire {p:à} / {p:en}"
+            "penser {p:à} / {p:de} · jouer {p:à}（运动棋类）/ {p:de}（乐器）/ 直宾（角色）",
+            "tenir {p:à}（珍视执意）/ {p:de}（随长辈）/ 直宾（握持遵守）· croire {p:à} / {p:en} / 直宾（相信某人）",
+            "servir {p:à}（用途）/ {p:de}（充当）/ se servir {p:de}（使用）· répondre {p:à}/{p:de} · s'occuper {p:de}/{p:à}"
           ],
           "ex": [
             [
@@ -15628,14 +15908,39 @@
               "penser de 问看法；penser à 表想到"
             ],
             [
-              "Elle joue {p:du} piano, mais lui joue {p:aux} échecs ; les chercheurs se servent {p:de} ce logiciel.",
-              "她弹钢琴，而他下国际象棋；研究人员使用这款软件。",
-              "jouer de + 乐器；jouer à + 棋类；se servir de + 工具"
+              "Elle joue {p:du} piano, lui joue {p:aux} échecs, et cette actrice joue un rôle central dans la pièce.",
+              "她弹钢琴，他下国际象棋，而这位女演员在剧中扮演核心角色。",
+              "jouer de + 乐器；jouer à + 棋类；jouer + 直宾表扮演"
             ],
             [
-              "Je tiens beaucoup {p:à} cette montre, et elle tient son oreille musicale {p:de} son grand-père.",
-              "我很珍惜这块手表，而她的乐感遗传自祖父。",
-              "tenir à 表珍视；tenir de 表随长辈"
+              "Je tiens beaucoup {p:à} cette montre, elle tient son talent {p:de} son grand-père, et il tient toujours sa promesse.",
+              "我很珍惜这块手表，她的天赋遗传自祖父，而他一向信守诺言。",
+              "tenir à 珍视；tenir de 随长辈；tenir + 直宾表遵守"
+            ],
+            [
+              "Cette clé sert {p:à} ouvrir l'atelier, la grange sert {p:de} dépôt, et les chercheurs se servent {p:de} ce logiciel.",
+              "这把钥匙用来开工作室，谷仓充当仓库，研究人员使用这款软件。",
+              "servir à 表用途；servir de 表充当；se servir de 表使用"
+            ],
+            [
+              "Je {c:te} crois sur parole, ses amis croient {p:en} elle, mais personne ne croit {p:aux} rumeurs.",
+              "我完全相信你的话，她的朋友们信赖她，但没人相信这些谣言。",
+              "croire + 直宾相信某人；croire en + 人表信赖；croire à + les 缩合为 aux 表相信传言属实"
+            ],
+            [
+              "Je pense souvent {p:à} {c:lui}, mais je ne peux pas répondre {p:de} ses décisions.",
+              "我经常想起他，但我无法为他的决定担保。",
+              "penser à + 重读代词；répondre de 表为……担保"
+            ],
+            [
+              "Elle s'occupe {p:de} la comptabilité en semaine et s'occupe {p:à} restaurer de vieux meubles le dimanche.",
+              "她工作日负责财务，周日则忙着修复旧家具。",
+              "s'occuper de 负责；s'occuper à 忙于某事消遣"
+            ],
+            [
+              "Les clients attendent à leur table : le serveur {c:les} sert aussitôt avec le sourire.",
+              "客人们在桌旁等候：服务员微笑着立刻招待他们。",
+              "servir + 直接宾语表「招待、端上」，区别于 servir à / de"
             ]
           ]
         },
@@ -15643,68 +15948,180 @@
           "id": "vp-adj-noun-phrases",
           "tier": "advanced",
           "group": "代词、易混组与换义搭配",
-          "h": "形容词与名词短语后接不定式（多数 de，高频例外 à）",
-          "text": "形容词和带 avoir 的名词短语后接动词不定式时，绝大多数用 {p:de}（être content / fier / sûr / heureux / ravi {p:de} + inf；avoir envie / peur / besoin / raison / tort {p:de} + inf）。但有四个高频表达固定用 {p:à}，必须单独记住：être {a:prêt} {p:à}（准备好，注意 prêt pour 才接名词，也不要与 près de 混）、être {a:habitué} {p:à}（习惯于）、avoir {a:du mal} {p:à}（很难做到）、avoir {a:tendance} {p:à}（往往倾向于）。",
+          "h": "形容词与名词短语后接不定式（含 il est + adj + de vs 具体主语 + adj + à）",
+          "text": "形容词和带 avoir 的名词短语后接动词不定式时，绝大多数用 {p:de}（être content / fier / sûr / heureux / ravi / capable {p:de}；avoir envie / peur / besoin / raison / tort / l'habitude / l'intention / le temps {p:de}；名词补语主讲见「五大介词与常用搭配」）。高频接 {p:à} 的表达须单独记住：être {a:prêt} {p:à}（标准推荐，注意法兰西学院第九版亦收 prêt pour 接名词或不定式，不应把 prêt pour 判成绝对错项，同时须区分表示「快要、接近」的 près {p:de}）、habitué {p:à}、disposé {p:à}、enclin {p:à}，以及名词短语 avoir du mal {p:à}、avoir tendance {p:à}、avoir intérêt {p:à}、mettre du temps {p:à}（亦常见 pour）、passer son temps {p:à}。此外，facile、difficile、impossible、important 等形容词须区分主语性质：无人称形式主语 il 后用 {p:de}（Il est facile {p:de} comprendre ce texte），具体名词或指代前文事物的主语后用 {p:à}（Ce texte est facile {p:à} comprendre，不说 *Ce texte est facile de comprendre）。",
           "formula": [
-            "多数用 {p:de}：content / fier / sûr {p:de} + 不定式；avoir envie / peur / besoin {p:de} + 不定式",
-            "高频用 {p:à}：prêt {p:à} · habitué {p:à} · avoir du mal {p:à} · avoir tendance {p:à} + 不定式"
+            "多数用 {p:de}：content / fier / sûr / capable {p:de} · avoir envie / besoin / l'habitude / l'intention / le temps {p:de} + 不定式",
+            "高频用 {p:à}：prêt {p:à}（推荐，区分 près {p:de}）· habitué / disposé / enclin {p:à} · avoir du mal / tendance / intérêt {p:à} · mettre du temps {p:à}/{p:pour}",
+            "无人称 {c:Il} est facile / difficile {p:de} + 不定式 ↔ 具体主语 Ce texte est facile / difficile {p:à} + 不定式"
           ],
           "ex": [
             [
-              "Les riverains sont contents {p:de} voir ce parc rouvrir, mais nous sommes prêts {p:à} partir.",
-              "居民们很高兴看到公园重开，而我们已经准备好出发。",
-              "content de 对比 prêt à"
+              "Les riverains sont contents {p:de} voir ce parc rouvrir, et nous avons envie {p:de} participer.",
+              "居民们很高兴看到这座公园重开，而且我们很想参加。",
+              "形容词 content de 与名词短语 avoir envie de"
+            ],
+            [
+              "Nous sommes prêts {p:à} partir, il se dit prêt {p:pour} passer l'examen, mais ce dossier n'est pas près {p:de} se conclure.",
+              "我们已经准备好出发，他表示已准备好参加考试，但这份卷宗还远未结案。",
+              "prêt à（标准推荐）与 prêt pour（法兰西学院收录）对比 près de（快要、接近）"
             ],
             [
               "On a souvent tendance {p:à} négliger son sommeil et j'ai du mal {p:à} suivre dans cette salle bruyante.",
               "人们往往容易忽视睡眠，而且在这间嘈杂的大厅里我很难听清。",
               "avoir tendance à 与 avoir du mal à"
+            ],
+            [
+              "Tu as intérêt {p:à} réserver tôt, car on met du temps {p:à} traverser le centre ou {p:pour} trouver une place.",
+              "你最好早点预订，因为穿过市中心或找车位都很花时间。",
+              "avoir intérêt à 与 mettre du temps à（亦见 pour）"
+            ],
+            [
+              "Il est difficile {p:de} résumer cet ouvrage, mais ce texte est facile {p:à} comprendre.",
+              "概括这部著作很难，不过这篇文章很容易看懂。",
+              "无人称 il est difficile de 对比具体主语 facile à"
+            ],
+            [
+              "Elle est disposée {p:à} vous aider et il a l'habitude {p:de} relire ses textes avant l'envoi.",
+              "她愿意帮助您，而他习惯在发送前重读文稿。",
+              "disposé à 对比 avoir l'habitude de"
+            ],
+            [
+              "Après trois ans à Brest, il est habitué {p:à} marcher sous la pluie et il a le temps {p:de} lire le soir.",
+              "在布雷斯特居住三年后，他习惯在雨中步行，晚上也有时间读书。",
+              "habitué à 对比 avoir le temps de"
             ]
           ]
         },
         {
           "id": "vp-demander-obliger-switch",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "主被动切换与 ce que 从句",
-          "h": "同异主语与主被动介词切换：demander 与 obliger",
-          "text": "部分动词随主语是否相同或主被动语态切换介词：{v:demander} 主语相同（请求自己获准做某事）用 {p:à}（Il demande {p:à} parler au directeur），要求别人做某事用 demander {p:à} qqn {p:de} + 不定式（Il m'a demandé {p:de} venir）。{v:obliger} 主动句「迫使某人做某事」常用 {p:à}（obliger qqn {p:à} + inf，书面亦见 de），一旦转为被动语态则通常用 {p:de}（être obligé {p:de} + inf）。",
+          "h": "同异主语与主被动介词切换：demander 与 obliger / forcer / contraindre",
+          "text": "两类动词随施事是否相同或语态切换介词：{v:demander} 的判据在于两个动词的施事是否相同，而不是句中是否出现间接宾语：若主语自己请求获准做某事（同施事，即使句中带间宾如 Il lui a demandé à partir tôt），用 demander {p:à} + 不定式（Elle demande {p:à} rencontrer la directrice）；若要求别人去执行不定式动作（异施事），则用 demander {p:à} qqn {p:de} + 不定式（Son chef lui a demandé {p:de} rédiger le bilan qu'elle doit rendre lundi）。{v:obliger}、{v:forcer}、{v:contraindre} 在主动句表示「迫使某人做某事」时现代标准语推荐用 {p:à}（obliger / forcer / contraindre qqn {p:à} + 不定式，主动接 de 属旧式书面语，见细节层）；转为被动语态且无明确施动者、偏重被迫状态时通常用 {p:de}，且过去分词随主语性数配合（être obligé / forcé / contraint {p:de} + 不定式，与「情态动词与动词短语」呼应；被动句若带明确 par 施动者，亦可接 à，见细节层）。",
           "formula": [
-            "{v:demander} {p:à} + 不定式（同主语请求）↔ {v:demander} {p:à} qqn {p:de} + 不定式（要求他人）",
-            "{v:obliger} qqn {p:à} + 不定式（主动）↔ être {v:obligé} {p:de} + 不定式（被动）"
+            "{v:demander} {p:à} + 不定式（主语自己执行）↔ {v:demander} {p:à} qqn {p:de} + 不定式（他人执行，看施事而非仅看有无间宾）",
+            "主动推荐：{v:obliger} / {v:forcer} / {v:contraindre} qqn {p:à} + 不定式",
+            "被动无施动者（常见状态）：être {v:obligé(e)(s)} / {v:forcé(e)(s)} / {v:contraint(e)(s)} {p:de} + 不定式"
           ],
           "ex": [
             [
-              "Elle demande {p:à} rencontrer la directrice, mais son chef lui a demandé {p:de} rédiger le bilan.",
-              "她请求见女主任，但上司要求她先起草总结。",
-              "同主语 demander à 对比异主语 demander à qqn de"
+              "Elle demande {p:à} rencontrer la directrice, mais son chef lui a demandé {p:de} rédiger le bilan qu'elle doit rendre lundi.",
+              "她请求亲自见女主任，但上司要求她起草周一须提交的总结。",
+              "同施事 demander à 对比异施事 demander à qqn de（qu'elle doit rendre 表明由下属本人执行）"
             ],
             [
               "La panne oblige les voyageurs {p:à} changer de quai ; nous sommes obligés {p:de} patienter.",
               "故障迫使旅客换站台；我们只好耐心等待。",
-              "主动 obliger à 对比被动 être obligé de"
+              "主动 obliger qqn à 对比被动状态 être obligé de"
+            ],
+            [
+              "La neige a forcé l'équipe {p:à} reporter le match, et les joueuses ont été forcées {p:de} rentrer tôt.",
+              "大雪迫使球队推迟比赛，女队员们被迫提前返回。",
+              "主动 forcer qqn à 对比被动配合 forcées de"
+            ],
+            [
+              "La sécheresse contraint les agriculteurs {p:à} réduire l'irrigation ; la mairie est contrainte {p:de} fermer la piscine.",
+              "干旱迫使农户减少灌溉；市政府被迫关闭泳池。",
+              "主动 contraindre qqn à 对比被动配合 contrainte de"
+            ],
+            [
+              "Les témoins demandent {p:à} être entendus dès aujourd'hui, et le juge demande au greffier {p:de} noter la déclaration.",
+              "目击者请求今天就被听取陈述，法官则要求书记员记录声明。",
+              "同施事用 demander à + 被动不定式；要求书记员用 demander au … de"
+            ],
+            [
+              "Ces étudiantes sont obligées {p:de} travailler le samedi pour financer leur loyer.",
+              "这些女学生被迫周六打工来支付房租。",
+              "被动 être obligée(s) de 过去分词随主语阴性复数配合"
             ]
           ]
         },
         {
           "id": "vp-prep-ce-que-clause",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "主被动切换与 ce que 从句",
-          "h": "带介词的从句引导：à ce que 与 de ce que（对比同主语不定式）",
-          "text": "当固定接 à 或 de 的动词后面要引出「主语不同」的完整从句时，法语不能在 que 前裸放介词（不说 *à que / *de que），而须借用中性代词 ce 构成 {k:à ce que} 或 {k:de ce que}（视动词语义配虚拟式或直陈式）：s'attendre {k:à ce que} + 虚拟式、tenir {k:à ce que} + 虚拟式、veiller {k:à ce que} + 虚拟式、se réjouir {k:de ce que}。如果主从句主语相同，则直接回到简洁的 à / de + 不定式（Elle s'attend à réussir、Je tiens à venir）。",
+          "h": "带介词的从句引导：à ce que / de ce que 与直接 que 从句",
+          "text": "当固定接 à 或 de 的动词要引出「主语不同」的完整从句时，法语不能在 que 前裸放介词（不说 *à que、*de que），而按谓词分为三类：第一类借中性代词 ce 构成 {k:à ce que} + 虚拟式，高频动词有 s'attendre {k:à ce que}、tenir {k:à ce que}、veiller {k:à ce que}、consentir {k:à ce que}、s'opposer {k:à ce que}；第二类用 {k:de ce que}，语式随谓词语义而定——se réjouir / s'étonner / se plaindre {k:de ce que} 表主观情绪多用虚拟式（强调既成事实时亦见直陈式），venir {k:de ce que}（源于……）用直陈式；第三类动词虽接 de + 名词，接从句时却直接省去 de 用 {k:que}——se souvenir {k:que}、se rendre compte {k:que}、s'apercevoir {k:que}、être sûr {k:que}、se douter {k:que}（猜到，直陈式）、douter {k:que}（怀疑，虚拟式；se réjouir / se plaindre 也常直接接 que + 虚拟式）。主从句主语相同时，优先回到简洁的 à / de + 不定式（Elle s'attend {p:à} réussir、Je tiens {p:à} venir、Elle se réjouit {p:de} partir）。",
           "formula": [
-            "异主语从句：s'attendre / tenir / veiller + {k:à ce que} + 虚拟式；se réjouir + {k:de ce que}",
+            "禁止裸写 *à que / *de que；异主语 {k:à ce que} + 虚拟式（s'attendre / tenir / veiller / consentir / s'opposer）",
+            "异主语 {k:de ce que}（se réjouir / s'étonner / se plaindre / venir）；直接 {k:que}（se souvenir / se rendre compte / s'apercevoir / douter / se douter）",
             "同主语回不定式：s'attendre {p:à} / tenir {p:à} / se réjouir {p:de} + 不定式"
           ],
           "ex": [
             [
               "Je tiens {k:à ce que} vous {v:soyez} informé à temps, mais je tiens aussi {p:à} rester prudent.",
               "我坚持要让您及时知情，同时我自己也坚持保持谨慎。",
-              "异主语用 à ce que + 虚拟式；同主语用 à + 不定式"
+              "异主语用 à ce que + 虚拟式；同主语回 à + 不定式"
             ],
             [
-              "Les organisateurs ne s'attendaient pas {k:à ce qu'}autant de candidats {v:viennent}.",
-              "主办方没料到会来这么多候选人。",
-              "s'attendre à ce que + 虚拟式"
+              "Les organisateurs ne s'attendaient pas {k:à ce qu'}autant de candidats {v:viennent}, alors qu'elle s'attend {p:à} réussir.",
+              "主办方没料到会来这么多候选人，而她预期自己会成功。",
+              "s'attendre à ce que + 虚拟式对比同主语 s'attendre à + 不定式"
+            ],
+            [
+              "La cheffe veille {k:à ce que} chaque étape {v:soit} vérifiée, et le syndicat s'oppose {k:à ce que} ce service {v:ferme}.",
+              "女主管确保每个环节都经过核查，工会则反对关闭这项服务。",
+              "veiller à ce que 与 s'opposer à ce que + 虚拟式"
+            ],
+            [
+              "Les propriétaires ont consenti {k:à ce que} la mairie {v:aménage} un sentier le long de la rivière.",
+              "业主们同意市政府沿河修建一条步道。",
+              "consentir à ce que + 虚拟式"
+            ],
+            [
+              "Je me réjouis {k:de ce que} votre projet {v:ait} abouti, mais le retard vient {k:de ce que} le colis {v:est} bloqué en douane.",
+              "我为您的项目取得成果感到高兴，不过延误源于包裹被卡在海关。",
+              "se réjouir de ce que + 虚拟式；venir de ce que + 直陈式"
+            ],
+            [
+              "Les riverains se plaignent {k:de ce que} les travaux {v:durent} trop longtemps ; elle se réjouit {p:de} partir bientôt.",
+              "居民们抱怨工程拖得太久；她为自己很快出发感到高兴。",
+              "se plaindre de ce que 与同主语 se réjouir de + 不定式"
+            ],
+            [
+              "Je me souviens {k:qu'}il {v:pleuvait} ce soir-là, et nous nous rendons compte {k:que} la tâche {v:est} lourde ; je doute {k:qu'}il {v:puisse} venir.",
+              "我记得那天晚上在下雨，而且我们意识到任务繁重；我怀疑他能否来。",
+              "se souvenir / se rendre compte 直接接 que + 直陈式；douter que + 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "vp-literary-register",
+          "tier": "detail",
+          "group": "书面与罕用辨认",
+          "h": "书面与旧式不定式介词变体（读到能认）",
+          "text": "阅读文学作品、古典文本或非常讲究的书面语时，会遇到与现代日常用法不同的介词变体，均属合法书面用法，读到能认即可：喜好与意愿动词出现 {v:aimer} {p:à} + 不定式（如 J'aimerais {p:à} croire que…）以及同主语的 {v:souhaiter} {p:de} / {v:désirer} {p:de} / {v:détester} {p:de} + 不定式（旧式书面）；{v:obliger} / {v:forcer} / {v:contraindre} 在主动句偶见旧式 {p:de}（obliger qqn {p:de}），在带明确 par 施动者的被动句中常见 {p:à}（Il fut obligé par le juge {p:à} se taire）；{v:manquer} 表「差点儿」在古典与书面语中常省去 de 直接接不定式（Il a {v:manqué} tomber）；部分作家也会在 s'attendre 后省去 à ce 写成 s'attendre {k:que} + 虚拟式（读到能认）。",
+          "formula": [
+            "文学书面：{v:aimer} {p:à} · {v:désirer} / {v:souhaiter} / {v:détester} {p:de} + 不定式（读到能认）",
+            "强迫被动带施动者：être obligé / contraint {p:par} qqn {p:à} + 不定式；主动旧式 obliger qqn {p:de}",
+            "零介词 / 省去 à ce：{v:manquer} + 不定式（差点）· s'attendre {k:que} + 虚拟式"
+          ],
+          "ex": [
+            [
+              "J'{v:aimerais} {p:à} croire que cette mesure suffira à apaiser le débat.",
+              "我愿相信这项措施足以平息争论。",
+              "书面固定表达 aimer à + 不定式（读到能认）"
+            ],
+            [
+              "Dans ce récit classique, le héros {v:désire} {p:de} revoir sa terre natale et {v:souhaite} {p:de} vivre en paix.",
+              "在这部古典叙事中，主人公渴望重见故土并希望过上平静生活。",
+              "旧式文学用法 désirer de / souhaiter de + 不定式（读到能认）"
+            ],
+            [
+              "Il fut {v:obligé} {p:par} le juge {p:à} se taire, alors que la loi contraignait jadis les témoins {p:de} répondre.",
+              "他被法官迫使保持沉默，而法律过去曾强制证人作答。",
+              "带明确 par 施动者的被动用 à；旧式主动 contraindre de（读到能认）"
+            ],
+            [
+              "Dans la cohue du quai, le voyageur a {v:manqué} tomber sur les rails.",
+              "在拥挤的站台上，那名旅客差点摔到铁轨上。",
+              "无介词 manquer + 不定式表差点儿（读到能认）"
+            ],
+            [
+              "Dans un essai soutenu, l'auteur écrit : « On ne s'{v:attend} pas {k:qu'}un tel accord {v:tienne} longtemps. »",
+              "在一篇高雅语体随笔中，作者写道：「人们料不到这样的协议能维持多久。」",
+              "书面语偶见 s'attendre que + 虚拟式（读到能认）"
             ]
           ]
         }
@@ -15723,25 +16140,25 @@
           "rows": [
             [
               "直宾名词（无介词）",
-              "attendre、chercher、écouter、regarder、payer",
+              "attendre、chercher、écouter、regarder、quitter、aider、remercier、payer",
               "{c:le} / {c:la} / {c:les}",
               "{c:le} / {c:la} / {c:les} · {c:que}"
             ],
             [
               "直连不定式（无介词）",
-              "vouloir、pouvoir、espérer、compter、penser、oser、sembler",
+              "vouloir、pouvoir、espérer、compter、penser、souhaiter、oser、sembler、faillir、venir（目的）",
               "—",
               "—"
             ],
             [
               "动词 + {p:à} + 不定式",
-              "aider / encourager qqn à、réussir à、hésiter à、commencer à、se décider à",
+              "réussir / parvenir / hésiter / se mettre à；aider / encourager qqn à；commencer à；se décider à",
               "—",
               "—"
             ],
             [
               "动词 + {p:de} + 不定式",
-              "éviter / essayer / oublier de、permettre / conseiller à qqn de、finir de、décider de",
+              "éviter / oublier / refuser de；permettre / conseiller à qqn de；empêcher / prier qqn de；finir de；décider de",
               "—",
               "—"
             ],
@@ -15753,19 +16170,19 @@
             ],
             [
               "动词 + {p:à}（重读人）",
-              "s'intéresser、s'habituer、se fier、penser、tenir à",
+              "s'intéresser、s'habituer、s'adresser、se fier、faire attention、penser、tenir à",
               "{p:à} {c:lui} / {p:à} {c:elle}",
               "{c:y} · {c:auquel}"
             ],
             [
               "动词 + {p:de} + 名词",
-              "parler、se souvenir、s'occuper、dépendre、profiter、se méfier、douter de",
-              "{p:de} {c:lui} / {p:d'}{c:elle}",
+              "parler、se souvenir、s'occuper、dépendre、profiter、se méfier、douter、bénéficier、se passer de",
+              "{p:de} {c:lui} / {p:d'}{c:elle}（日常亦见 {c:en}）",
               "{c:en} · {c:dont}"
             ],
             [
-              "形容词 / 名词短语 + 不定式",
-              "多用 {p:de}（content / envie de）；重点记 {p:à}（prêt / habitué / avoir du mal / tendance à）",
+              "形容词 / 短语 + 不定式",
+              "多用 {p:de}（content / envie de；il est facile de）；重点记 {p:à}（prêt / habitué / du mal / tendance à；ce texte est facile à）",
               "—",
               "—"
             ]
@@ -15777,33 +16194,33 @@
           "headers": [
             "动词",
             "搭配 A 与词义",
-            "搭配 B 与词义"
+            "搭配 B / C 与词义"
           ],
           "rows": [
             [
               "{v:penser}",
               "penser {p:à}（想到、思念）",
-              "penser {p:de}（对……的看法）"
+              "penser {p:de}（看法）/ 直连不定式（打算、认为自己）"
             ],
             [
               "{v:jouer}",
-              "jouer {p:à}（玩游戏、棋类、运动）",
-              "jouer {p:de}（演奏乐器）"
+              "jouer {p:à}（运动、棋类）",
+              "jouer {p:de}（乐器）/ jouer + 直宾（扮演角色）"
             ],
             [
               "{v:tenir}",
-              "tenir {p:à}（珍视、执意要）",
-              "tenir {p:de}（相貌性格随长辈）"
+              "tenir {p:à}（珍视、执意）",
+              "tenir {p:de}（随长辈）/ tenir + 直宾（握持、遵守）"
             ],
             [
               "{v:servir}",
               "servir {p:à}（用来做）",
-              "se servir {p:de}（使用某工具）"
+              "servir {p:de}（充当）/ se servir {p:de}（使用工具）"
             ],
             [
               "{v:croire}",
-              "croire {p:à}（相信存在 / 可行）",
-              "croire {p:en}（信赖某人 / 能力）"
+              "croire {p:à}（相信存在 / 属实 / 可行）",
+              "croire {p:en}（深层信赖）/ croire + 直宾（相信某人或陈述）"
             ]
           ]
         },
@@ -15823,13 +16240,13 @@
         {
           "wrong": "J'espère de te revoir bientôt.",
           "right": "J'{v:espère} te revoir bientôt.",
-          "why": "按 avoir envie de 类推多加了 de。espérer、compter、penser（打算）和 oser 后直接接不定式，不加介词。",
+          "why": "按 avoir envie de 类推多加了 de。现代标准法语中 espérer、compter、penser（打算）和 oser 直接接不定式，不加介词（espérer de 仅见于旧式文学语）。",
           "tag": "vp-direct-inf"
         },
         {
           "wrong": "J'attends pour le bus depuis vingt minutes.",
           "right": "J'{v:attends} le bus depuis vingt minutes.",
-          "why": "受英语 wait for 影响加了 pour。attendre、chercher、écouter、regarder、payer 接名词时都是直接及物动词，不加介词。",
+          "why": "受英语 wait for 影响加了 pour。attendre、chercher、écouter、regarder、payer（付账单）接名词时都是直接及物动词，不加介词。",
           "tag": "vp-direct-noun-traps"
         },
         {
@@ -15853,7 +16270,7 @@
         {
           "wrong": "L'équipe n'a pas encore fini à rédiger le rapport.",
           "right": "L'équipe n'a pas encore fini {p:de} rédiger le rapport.",
-          "why": "受 commencer à 影响把反义词也写成了 à。commencer 常用 à，但 finir 接不定式固定用 de。",
+          "why": "受 commencer à 影响把反义词也写成了 à。finir 表示「做完、停止做某事」时接不定式用 de，不说 *finir à（表示「最终做了某事」则用 finir par）。",
           "tag": "vp-commencer-finir-decider"
         },
         {
@@ -15877,15 +16294,33 @@
         {
           "wrong": "J'ai vraiment du mal de suivre cette conférence.",
           "right": "J'ai vraiment du mal {p:à} suivre cette conférence.",
-          "why": "按 avoir envie / besoin de 类推用了 de。avoir du mal à、avoir tendance à、prêt à 和 habitué à 固定用 à。",
+          "why": "按 avoir envie / besoin de 类推用了 de。avoir du mal à、avoir tendance à、avoir intérêt à 和 habitué à 固定用 à。",
           "tag": "vp-adj-noun-phrases"
+        },
+        {
+          "wrong": "Ce texte est facile de comprendre.",
+          "right": "Ce texte est facile {p:à} comprendre.",
+          "why": "把无人称句 Il est facile de comprendre 的 de 搬到了具体主语上。主语是具体事物（Ce texte）时，facile / difficile 后须用 à，不说 *Ce texte est facile de comprendre。",
+          "tag": "vp-adj-noun-phrases"
+        },
+        {
+          "wrong": "Son chef lui a demandé à rédiger le bilan qu'elle doit rendre lundi.",
+          "right": "Son chef lui a demandé {p:de} rédiger le bilan qu'elle doit rendre lundi.",
+          "why": "判据在于谁执行不定式动作，而不是句中是否出现 lui。后文 qu'elle doit rendre 说明由下属本人起草（异施事），须用 demander … de；仅当主语自己请求获准做某事（同施事）时才用 demander à。",
+          "tag": "vp-demander-obliger-switch"
+        },
+        {
+          "wrong": "Je tiens à que vous soyez informé à temps.",
+          "right": "Je tiens {k:à ce que} vous {v:soyez} informé à temps.",
+          "why": "按动词搭配 tenir à 直接把 à 放在 que 前。法语不能在 que 前裸放介词 à / de（不说 *à que / *de que），须借 ce 构成 à ce que。",
+          "tag": "vp-prep-ce-que-clause"
         }
       ],
       "pairs": [
         {
           "a": "Ils ont commencé à rédiger le rapport.",
           "b": "Ils ont fini de rédiger le rapport.",
-          "d": "同样接不定式 rédiger，commencer 常用 à，而 finir 固定搭配 de",
+          "d": "同样接不定式 rédiger 表示开始或做完，commencer 推荐用 à，而 finir 表「做完」时固定搭配 de（表「最终做了」则用 finir par）",
           "tag": "vp-commencer-finir-decider"
         },
         {
@@ -15901,10 +16336,16 @@
           "tag": "vp-meaning-shift-prep"
         },
         {
-          "a": "Elle est contente de partir en mission.",
-          "b": "Elle est prête à partir en mission.",
-          "d": "形容词后接不定式多数用 de（content de），但 prêt（以及 habitué）固定搭配 à",
+          "a": "Il est facile de comprendre ce texte.",
+          "b": "Ce texte est facile à comprendre.",
+          "d": "无人称形式主语 il 后用 de；具体事物 ce texte 作主语时用 à",
           "tag": "vp-adj-noun-phrases"
+        },
+        {
+          "a": "Elle demande à parler au directeur.",
+          "b": "Son chef lui a demandé de parler au directeur.",
+          "d": "判据看谁执行不定式动作：主语自己请求获准做某事（同施事）用 demander à；要求别人去做（异施事）用 demander à qqn de",
+          "tag": "vp-demander-obliger-switch"
         }
       ],
       "tagAliases": {
@@ -15921,94 +16362,792 @@
         "t5": "vp-direct-inf"
       },
       "drillPatches": [
-        { "match": "Il a enfin réussi à trouver un appartement.", "g": "vp-verb-a-inf" },
-        { "match": "Il hésite à accepter cette offre.", "g": "vp-verb-a-inf" },
-        { "match": "Cette nouvelle loi cherche à limiter le gaspillage alimentaire.", "g": "vp-verb-a-inf" },
-        { "match": "Ses enseignants l'ont encouragée à présenter sa candidature à ce concours.", "g": "vp-verb-a-inf" },
-        { "match": "Dès la fin de la réunion, toute l'équipe s'est mise à rédiger le cahier des charges.", "g": "vp-verb-a-inf" },
-        { "match": "Les organisateurs ne s'attendaient pas à accueillir autant de participants.", "g": "vp-verb-a-inf" },
-        { "match": "Grâce à cet atelier, les étudiants apprennent à structurer une argumentation.", "g": "vp-verb-a-inf" },
-        { "match": "Malgré plusieurs tentatives, je n'arrive pas de joindre le service client.", "g": "vp-verb-a-inf" },
-        { "match": "Je tiens à remercier tous les bénévoles qui ont rendu ce festival possible.", "g": "vp-meaning-shift-prep" },
-        { "match": "N'oublie pas de fermer la porte.", "g": "vp-verb-de-inf" },
-        { "match": "Le médecin m'a conseillé de faire plus de sport.", "g": "vp-verb-de-inf" },
-        { "match": "Elle rêve de faire le tour du monde.", "g": "vp-verb-de-inf" },
-        { "match": "La municipalité a interdit aux voitures de circuler dans le centre historique.", "g": "vp-verb-de-inf" },
-        { "match": "Sans investissement rapide, cette usine risque de fermer d'ici la fin de l'année.", "g": "vp-verb-de-inf" },
-        { "match": "Le président lui a proposé de diriger la nouvelle filiale.", "g": "vp-verb-de-inf" },
-        { "match": "Pour protéger votre vue, évitez de regarder les écrans juste avant de dormir.", "g": "vp-verb-de-inf" },
-        { "match": "Le syndicat a refusé à signer l'accord proposé par la direction.", "g": "vp-verb-de-inf" },
-        { "match": "Cette bourse d'études lui a permis de poursuivre ses recherches à Grenoble.", "g": "vp-verb-de-inf" },
-        { "match": "Aucun membre du conseil n'a osé contester la décision du président.", "g": "vp-direct-inf" },
-        { "match": "En glissant sur le verglas, le cycliste a failli tomber devant le tramway.", "g": "vp-direct-inf", "tier": "detail" },
-        { "match": "Cette méthode pédagogique semble porter ses fruits dès le premier trimestre.", "g": "vp-direct-inf", "z": "这种教学方法从第一学期起似乎就初见成效。" },
-        { "match": "Pour ce trajet, nous préférons prendre le train de nuit.", "g": "vp-direct-inf" },
-        { "match": "À seulement quinze ans, elle sait déjà à parler couramment trois langues.", "g": "vp-direct-inf" },
-        { "match": "Les candidats doivent déposer leur dossier complet avant le 15 juin.", "g": "vp-direct-inf" },
-        { "match": "J'ai téléphoné à mon médecin ce matin.", "g": "vp-coi-person-pronoun" },
-        { "match": "Cela dépend du temps qu'il fera.", "g": "vp-verb-a-de-noun" },
-        { "match": "Je m'intéresse beaucoup à l'histoire de l'art.", "g": "vp-coi-person-pronoun" },
-        { "match": "Face à la hausse des coûts, l'architecte a renoncé au projet initial.", "g": "vp-verb-a-de-noun" },
-        { "match": "Les consommateurs doivent se méfier des offres trop belles pour être vraies.", "g": "vp-verb-a-de-noun" },
-        { "match": "Les chercheurs se servent de ce logiciel pour modéliser le climat.", "g": "vp-meaning-shift-prep" },
-        { "match": "Tout conducteur doit obéir aux règles de sécurité routière.", "g": "vp-coi-person-pronoun" },
-        { "match": "Je me souviens encore de cette soirée au bord de la Loire.", "g": "vp-verb-a-de-noun" },
-        { "match": "Plus de trente pays ont participé aux négociations sur le climat.", "g": "vp-verb-a-de-noun" },
-        { "match": "Plusieurs économistes doutent sur la fiabilité de ces prévisions.", "g": "vp-verb-a-de-noun" },
-        { "match": "Les voyageurs ont profité de l'escale pour visiter la vieille ville.", "g": "vp-verb-a-de-noun" },
-        { "match": "Qu'est-ce que tu penses de ce film ?", "g": "vp-meaning-shift-prep" },
-        { "match": "Elle joue du piano depuis l'enfance.", "g": "vp-meaning-shift-prep" },
-        { "match": "Je tiens beaucoup à cette vieille montre.", "g": "vp-meaning-shift-prep" },
-        { "match": "Ses amis manquent beaucoup à Léa depuis son départ.", "g": "vp-manquer-pairs" },
-        { "match": "Chaque dimanche matin, ils jouent aux échecs dans le parc.", "g": "vp-meaning-shift-prep" },
-        { "match": "On dit que cette jeune pianiste tient son oreille musicale de son grand-père.", "g": "vp-meaning-shift-prep", "tier": "detail" },
-        { "match": "Cette commune a des projets ambitieux, mais elle manque de moyens financiers.", "g": "vp-manquer-pairs" },
-        { "match": "En lisant cet article, j'ai tout de suite pensé à notre dernière conversation.", "g": "vp-meaning-shift-prep" },
-        { "match": "Mon voisin répète tous les soirs : il joue au violon dans un orchestre amateur.", "g": "vp-meaning-shift-prep" },
-        { "match": "Nous attendons le bus depuis vingt minutes.", "g": "vp-direct-noun-traps" },
-        { "match": "Depuis son arrivée à Lyon, Karim cherche un logement près du métro.", "g": "vp-direct-noun-traps" },
-        { "match": "Elle a payé la facture d'électricité par prélèvement automatique.", "g": "vp-direct-noun-traps" },
-        { "match": "Dans les transports, j'écoute souvent la radio pour suivre l'actualité.", "g": "vp-direct-noun-traps" },
-        { "match": "Les touristes regardent au tableau le plus célèbre du musée.", "g": "vp-direct-noun-traps" },
-        { "match": "Après le dîner, Benoît a insisté pour payer l'addition.", "g": "vp-direct-noun-traps" },
-        { "match": "Les voyageurs attendent le dernier train sur le quai.", "g": "vp-direct-noun-traps" },
-        { "match": "Nous avons présenté la maquette aux clients et elle leur a beaucoup plu.", "g": "vp-coi-person-pronoun" },
-        { "match": "Tu connais la sœur cadette de Thomas ? Il lui ressemble énormément.", "g": "vp-coi-person-pronoun" },
-        { "match": "Comme ma grand-mère vit seule, je lui téléphone chaque dimanche.", "g": "vp-coi-person-pronoun" },
-        { "match": "Les candidats attendent une décision ; le jury leur répondra lundi.", "g": "vp-coi-person-pronoun" },
-        { "match": "J'ai offert ce roman policier à Camille, et je crois qu'il la plaît beaucoup.", "g": "vp-coi-person-pronoun" },
-        { "match": "Le directeur a répondu à la journaliste hier soir.", "g": "vp-coi-person-pronoun" },
-        { "match": "Ce jeune acteur ressemble beaucoup à ses parents.", "g": "vp-coi-person-pronoun" },
-        { "match": "Dès que tu auras fini de corriger ces copies, nous irons déjeuner.", "g": "vp-commencer-finir-decider" },
-        { "match": "Le comité a décidé de reporter l'inauguration au mois prochain.", "g": "vp-commencer-finir-decider" },
-        { "match": "Après des mois de doute, elle s'est enfin décidée à créer son propre atelier.", "g": "vp-commencer-finir-decider" },
-        { "match": "Avec le retour du soleil, les terrasses commencent à se remplir dès midi.", "g": "vp-commencer-finir-decider", "z": "天气转晴后，露天座从中午起就开始坐满。" },
-        { "match": "Il faut que tu te décides à répondre à cette proposition avant vendredi.", "g": "vp-commencer-finir-decider" },
-        { "match": "L'équipe n'a pas encore fini à rédiger les conclusions de l'enquête.", "g": "vp-commencer-finir-decider" },
-        { "match": "Nous nous sommes finalement décidés de partir dès l'aube.", "g": "vp-commencer-finir-decider" },
-        { "match": "Paul a décidé de reprendre ses études.", "g": "vp-commencer-finir-decider" },
-        { "match": "Pendant son séjour à l'étranger, ses amis lui ont manqué plus qu'il ne l'imaginait.", "g": "vp-manquer-pairs", "tier": "detail" },
-        { "match": "Inès quitte l'agence vendredi : l'ambiance du bureau lui manque déjà.", "g": "vp-manquer-pairs", "z": "伊内斯周五就要离开事务所：她已经开始想念办公室的氛围。" },
-        { "match": "Depuis leur départ à la retraite, la vie au laboratoire leur manque encore parfois.", "g": "vp-manquer-pairs" },
-        { "match": "« Depuis ton départ pour Montréal, tu me manques terriblement », lui écrit sa sœur.", "g": "vp-manquer-pairs" },
-        { "match": "Depuis que Lucas et Manon ont quitté Paris, je les manque chaque week-end.", "g": "vp-manquer-pairs" },
-        { "match": "Même après cinq ans à l'étranger, la cuisine de ma grand-mère me manque toujours autant.", "g": "vp-manquer-pairs" },
-        { "match": "Ses anciens collègues manquent beaucoup à Sophie.", "g": "vp-manquer-pairs" },
-        { "match": "Je suis prêt à partir.", "g": "vp-adj-noun-phrases" },
-        { "match": "En période de stress, on a souvent tendance à négliger son sommeil.", "g": "vp-adj-noun-phrases" },
-        { "match": "Beaucoup de jeunes diplômés ont du mal à trouver un premier emploi stable.", "g": "vp-adj-noun-phrases" },
-        { "match": "Les riverains sont contents de voir enfin ce parc rouvrir au public.", "g": "vp-adj-noun-phrases" },
-        { "match": "Après trois ans à Brest, il est habitué à marcher sous la pluie.", "g": "vp-adj-noun-phrases" },
-        { "match": "Après cette semaine chargée, nous avons vraiment envie de prendre l'air à la campagne.", "g": "vp-adj-noun-phrases" },
-        { "match": "Dans cette salle bruyante, j'ai vraiment du mal de suivre la conférence.", "g": "vp-adj-noun-phrases" },
-        { "match": "L'entreprise se dit prête à investir davantage dans les énergies renouvelables.", "g": "vp-adj-noun-phrases" },
-        { "match": "Nous espérons recevoir votre confirmation d'ici la fin de la semaine.", "g": "vp-direct-inf" },
-        { "match": "La région compte ouvrir deux nouvelles lignes de tramway d'ici deux ans.", "g": "vp-direct-inf" },
-        { "match": "Les techniciens pensent pouvoir rétablir le courant avant minuit.", "g": "vp-direct-inf" },
-        { "match": "Combien de temps comptes-tu rester à Strasbourg pour ce stage ?", "g": "vp-direct-inf" },
-        { "match": "Les organisateurs espèrent de réunir plus de cinq cents participants cette année.", "g": "vp-direct-inf" },
-        { "match": "Ce candidat pense d'être parfaitement qualifié pour diriger le laboratoire.", "g": "vp-direct-inf" },
-        { "match": "J'espère pouvoir assister à ta soutenance de thèse le mois prochain.", "g": "vp-direct-inf" }
+        {
+          "match": "Il a enfin réussi à trouver un appartement.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Il hésite à accepter cette offre.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Cette nouvelle loi cherche à limiter le gaspillage alimentaire.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Ses enseignants l'ont encouragée à présenter sa candidature à ce concours.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Dès la fin de la réunion, toute l'équipe s'est mise à rédiger le cahier des charges.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Les organisateurs ne s'attendaient pas à accueillir autant de participants.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Grâce à cet atelier, les étudiants apprennent à structurer une argumentation.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Malgré plusieurs tentatives, je n'arrive pas de joindre le service client.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Je tiens à remercier tous les bénévoles qui ont rendu ce festival possible.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "N'oublie pas de fermer la porte.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Le médecin m'a conseillé de faire plus de sport.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Elle rêve de faire le tour du monde.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "La municipalité a interdit aux voitures de circuler dans le centre historique.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Sans investissement rapide, cette usine risque de fermer d'ici la fin de l'année.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Le président lui a proposé de diriger la nouvelle filiale.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Pour protéger votre vue, évitez de regarder les écrans juste avant de dormir.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Le syndicat a refusé à signer l'accord proposé par la direction.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Cette bourse d'études lui a permis de poursuivre ses recherches à Grenoble.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Aucun membre du conseil n'a osé contester la décision du président.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "id": "verbes-prep:4mzji5",
+          "drop": true
+        },
+        {
+          "match": "Cette méthode pédagogique semble porter ses fruits dès le premier trimestre.",
+          "g": "vp-direct-inf",
+          "z": "这种教学方法从第一学期起似乎就初见成效。"
+        },
+        {
+          "match": "Pour ce trajet, nous préférons prendre le train de nuit.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "À seulement quinze ans, elle sait déjà à parler couramment trois langues.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Les candidats doivent déposer leur dossier complet avant le 15 juin.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "J'ai téléphoné à mon médecin ce matin.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Cela dépend du temps qu'il fera.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Je m'intéresse beaucoup à l'histoire de l'art.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Face à la hausse des coûts, l'architecte a renoncé au projet initial.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Les consommateurs doivent se méfier des offres trop belles pour être vraies.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Les chercheurs se servent de ce logiciel pour modéliser le climat.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Tout conducteur doit obéir aux règles de sécurité routière.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Je me souviens encore de cette soirée au bord de la Loire.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Plus de trente pays ont participé aux négociations sur le climat.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Plusieurs économistes doutent sur la fiabilité de ces prévisions.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Les voyageurs ont profité de l'escale pour visiter la vieille ville.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Qu'est-ce que tu penses de ce film ?",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Elle joue du piano depuis l'enfance.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Je tiens beaucoup à cette vieille montre.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Ses amis manquent beaucoup à Léa depuis son départ.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Chaque dimanche matin, ils jouent aux échecs dans le parc.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "On dit que cette jeune pianiste tient son oreille musicale de son grand-père.",
+          "g": "vp-meaning-shift-prep",
+          "tier": "detail"
+        },
+        {
+          "match": "Cette commune a des projets ambitieux, mais elle manque de moyens financiers.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "En lisant cet article, j'ai tout de suite pensé à notre dernière conversation.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Mon voisin répète tous les soirs : il joue au violon dans un orchestre amateur.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Nous attendons le bus depuis vingt minutes.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Depuis son arrivée à Lyon, Karim cherche un logement près du métro.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Elle a payé la facture d'électricité par prélèvement automatique.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Dans les transports, j'écoute souvent la radio pour suivre l'actualité.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Les touristes regardent au tableau le plus célèbre du musée.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Après le dîner, Benoît a insisté pour payer l'addition.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Les voyageurs attendent le dernier train sur le quai.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Nous avons présenté la maquette aux clients et elle leur a beaucoup plu.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Tu connais la sœur cadette de Thomas ? Il lui ressemble énormément.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Comme ma grand-mère vit seule, je lui téléphone chaque dimanche.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Les candidats attendent une décision ; le jury leur répondra lundi.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "J'ai offert ce roman policier à Camille, et je crois qu'il la plaît beaucoup.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Le directeur a répondu à la journaliste hier soir.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Ce jeune acteur ressemble beaucoup à ses parents.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Dès que tu auras fini de corriger ces copies, nous irons déjeuner.",
+          "g": "vp-commencer-finir-decider",
+          "y": "finir 表示「做完、完成某事」时接不定式用 de（finir de corriger，区别于表示「最终做了某事」的 finir par）",
+          "e": {
+            "à": "句中 auras fini 后接 corriger 表示「批改完」，表示做完某事用 finir de（表示「最终做了」则用 finir par），不能用 à",
+            "pour": "句中 auras fini 后接 corriger 表示「做完某事」，须用 finir de（表示「最终做了」才用 finir par），不用 pour",
+            "en": "en 不能连接 fini 与动词不定式 corriger"
+          }
+        },
+        {
+          "match": "Le comité a décidé de reporter l'inauguration au mois prochain.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Après des mois de doute, elle s'est enfin décidée à créer son propre atelier.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Avec le retour du soleil, les terrasses commencent à se remplir dès midi.",
+          "g": "vp-commencer-finir-decider",
+          "z": "天气转晴后，露天座从中午起就开始坐满。"
+        },
+        {
+          "match": "Il faut que tu te décides à répondre à cette proposition avant vendredi.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "L'équipe n'a pas encore fini à rédiger les conclusions de l'enquête.",
+          "g": "vp-commencer-finir-decider",
+          "y": "句中 n'a pas encore fini 表示「还没写完」，finir 表示「做完某事」时接不定式用 de（finir de，区别于表示「最终做了某事」的 finir par），不能受 commencer à 影响误用 à，应改为 de"
+        },
+        {
+          "match": "Nous nous sommes finalement décidés de partir dès l'aube.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Paul a décidé de reprendre ses études.",
+          "g": "vp-commencer-finir-decider",
+          "h": "用代动词 se décider 改写（保留原句时态）"
+        },
+        {
+          "match": "Pendant son séjour à l'étranger, ses amis lui ont manqué plus qu'il ne l'imaginait.",
+          "g": "vp-manquer-pairs",
+          "tier": "detail"
+        },
+        {
+          "match": "Inès quitte l'agence vendredi : l'ambiance du bureau lui manque déjà.",
+          "g": "vp-manquer-pairs",
+          "z": "伊内斯周五就要离开事务所：她已经开始想念办公室的氛围。"
+        },
+        {
+          "match": "Depuis leur départ à la retraite, la vie au laboratoire leur manque encore parfois.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "« Depuis ton départ pour Montréal, tu me manques terriblement », lui écrit sa sœur.",
+          "g": "vp-manquer-pairs",
+          "h": "用 manquer 表达从出发至今一直持续的「我想你」（你 = 熟称）"
+        },
+        {
+          "id": "verbes-prep:1kg5z9l",
+          "drop": true
+        },
+        {
+          "match": "Même après cinq ans à l'étranger, la cuisine de ma grand-mère me manque toujours autant.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Ses anciens collègues manquent beaucoup à Sophie.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "id": "verbes-prep:1m0fbn9",
+          "drop": true
+        },
+        {
+          "match": "En période de stress, on a souvent tendance à négliger son sommeil.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Beaucoup de jeunes diplômés ont du mal à trouver un premier emploi stable.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Les riverains sont contents de voir enfin ce parc rouvrir au public.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Après trois ans à Brest, il est habitué à marcher sous la pluie.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Après cette semaine chargée, nous avons vraiment envie de prendre l'air à la campagne.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Dans cette salle bruyante, j'ai vraiment du mal de suivre la conférence.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "L'entreprise se dit prête à investir davantage dans les énergies renouvelables.",
+          "g": "vp-adj-noun-phrases",
+          "y": "être prêt(e) à + 不定式为标准推荐搭配，原句正确"
+        },
+        {
+          "id": "verbes-prep:e3of76",
+          "drop": true
+        },
+        {
+          "match": "La région compte ouvrir deux nouvelles lignes de tramway d'ici deux ans.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Les techniciens pensent pouvoir rétablir le courant avant minuit.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Combien de temps comptes-tu rester à Strasbourg pour ce stage ?",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Les organisateurs espèrent de réunir plus de cinq cents participants cette année.",
+          "g": "vp-direct-inf",
+          "h": "按现代标准法语（当代新闻 / 正式通信）判断正误",
+          "y": "现代标准法语中 espérer 直接接不定式，不加 de（espérer de + 不定式仅见于旧式文学语），应改为 réunir"
+        },
+        {
+          "match": "Ce candidat pense d'être parfaitement qualifié pour diriger le laboratoire.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "J'espère pouvoir assister à ta soutenance de thèse le mois prochain.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Après trois essais infructueux, la technicienne est parvenue à relancer le serveur.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Dans ce poste, ma mission consiste à vérifier les bilans financiers chaque trimestre.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Le conservateur a autorisé les chercheurs à consulter ces manuscrits anciens.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Son voisin l'a aidée de monter la valise jusqu'au quatrième étage.",
+          "g": "vp-verb-a-inf"
+        },
+        {
+          "match": "Les fortes chutes de neige ont empêché les cars scolaires de circuler ce matin.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Dans sa lettre officielle, la mairie prie les riverains de libérer la rue avant sept heures.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Le comité a persuadé ce jeune architecte de présenter son projet devant le jury.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Avant de raccrocher, je lui ai promis de relire sa traduction avant demain midi.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Cette année, l'association a chargé Nadia à accueillir les conférenciers étrangers.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "En cas de retard répété, le propriétaire menace le locataire de résilier le bail.",
+          "g": "vp-verb-de-inf"
+        },
+        {
+          "match": "Dans ce courriel professionnel, nous espérons recevoir votre confirmation d'ici vendredi soir.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "En glissant sur le verglas ce matin, le cycliste a failli tomber devant le bus.",
+          "g": "vp-direct-inf",
+          "tier": "detail"
+        },
+        {
+          "match": "Si une panne imprévue venait à interrompre la liaison, le générateur prendrait le relais.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Ne le cherche plus à l'accueil : il vient tout juste de partir pour la gare.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Ma voisine sonne à ma porte : elle vient récupérer les clés qu'elle n'a pas encore reprises.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Face à la hausse des tarifs, ils préfèrent voyager de nuit plutôt que de payer deux nuits d'hôtel.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Avant de quitter la maison, pense à éteindre le chauffage du bureau.",
+          "g": "vp-direct-inf"
+        },
+        {
+          "match": "Chaque soir, le dernier ferry quitte le port à vingt-deux heures précises.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Comme la réunion commence tôt, je dois partir la maison avant sept heures.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Dès la fin du spectacle, le théâtre paie ses techniciens conformément au contrat signé.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Marc prépare sa reconversion : les conseillers l'aident à préparer ses entretiens.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Tu as oublié ton portefeuille ? Ne t'inquiète pas, je paie pour toi ce midi.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Après la cérémonie, la présidente a remercié les bénévoles et a payé les musiciens.",
+          "g": "vp-direct-noun-traps"
+        },
+        {
+          "match": "Les syndicats s'opposent contre la fermeture nocturne de cette ligne.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Mercredi matin, trois infirmières assistent le chirurgien pendant toute l'opération.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Vendredi matin, toute la promotion assistera à la conférence d'ouverture.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Malgré le gel prolongé, ces vieux oliviers ont survécu à l'hiver rigoureux.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Cette humidité constante nuit aux archives anciennes conservées au sous-sol.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Grâce à cette carte, les étudiants bénéficient d'un tarif réduit et disposent d'un accès libre à la médiathèque.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "C'est une réforme ambitieuse à laquelle plusieurs communes ont finalement renoncé.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Voici le colloque international dont la chercheuse parle dans son dernier article.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Voici la réponse officielle que toute l'équipe attend depuis lundi matin.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Dans sa conférence sur le cinéma européen, l'historienne parle longtemps de l'Italie et pense souvent à la France.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Pour mener cette enquête de terrain, le laboratoire dispose d'un budget suffisant jusqu'en décembre.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Installé au Japon depuis dix ans, ce cinéaste pense encore souvent à la France, son pays natal.",
+          "g": "vp-verb-a-de-noun"
+        },
+        {
+          "match": "Tu connais cette chercheuse ? Beaucoup d'étudiants s'intéressent à elle depuis sa conférence.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Notre nouveau voisin est très discret, mais les enfants se sont vite habitués à lui.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Julien est très discret, mais ses anciens collègues pensent souvent à lui.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Même quand l'entraîneur reste exigeant, tous les joueurs lui obéissent sans hésiter.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Pour toute question sur ce remboursement, vous pouvez vous adresser à elle dès demain.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Ce nouvel entraîneur est exigeant, mais les joueurs se lui fient sans réserve.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Chaque matin devant la boulangerie, le libraire lui sourit en levant son chapeau.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Tu connais ce fournisseur ? Nous nous méfions de lui, mais mon associé en parle en bien.",
+          "g": "vp-coi-person-pronoun"
+        },
+        {
+          "match": "Dans ses mémoires, l'écrivain écrit : « C'est une promenade au bord de la mer que je me rappelle avec une vive émotion. »",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Dans un courrier officiel concernant cet entretien, le directeur répond : « Je m'en rappelle avec une grande précision. »",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Tu te souviens de notre premier voyage à Marseille ? — Oui, je m'en souviens très bien.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "C'est un concert en plein air dont je me souviens encore avec beaucoup de plaisir.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Rappelle-toi de fermer les volets avant l'orage : il se rappelle encore de nous.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Même après tant d'années à l'étranger, notre ancien voisin se rappelle encore de nous.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "L'incident n'est pas de sa faute : pourquoi t'en prends-tu à lui devant tout le monde ?",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Malgré la panne de son ordinateur, Claire s'en est sortie juste avant la clôture du dossier.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Demande conseil à Marc : il s'y connaît vraiment en restauration de meubles anciens.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Dans un premier temps, personne ne s'en est rendu compte malgré l'indice évident.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Face à ce dossier complexe, l'équipe ne sait pas encore comment s'y prendre.",
+          "g": "vp-pronominal-idioms"
+        },
+        {
+          "match": "Malgré l'averse soudaine, les jardiniers continuent à planter les jeunes arbres.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "À force d'arguments précis, le médiateur a décidé les deux voisins à signer un compromis.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Avant d'ouvrir le débat, la présidente commence par rappeler l'ordre du jour, puis elle donne la parole au public.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Après trois heures de négociation tendue, les deux parties ont fini par trouver un compromis.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Dans cette nouvelle d'automne, les feuilles commencent de couvrir le sentier humide.",
+          "g": "vp-commencer-finir-decider"
+        },
+        {
+          "match": "Depuis que Lucas et Manon habitent à Montréal, je pense sans cesse à eux : je les manque terriblement.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Malgré la pression, ce magistrat n'a jamais manqué à son devoir.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Vérifie le dossier avant l'envoi : il manque une signature au bas de la dernière page.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Sur les marches mouillées de la gare, le voyageur a manqué de tomber avec sa valise.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Cette réforme fiscale ne manquera pas de susciter de nombreux débats au Parlement.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "À cause d'un embouteillage sur le périphérique, nous avons manqué le train de huit heures.",
+          "g": "vp-manquer-pairs"
+        },
+        {
+          "match": "Mon grand-père vit loin, mais je lui pense presque chaque jour.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Cette ancienne grange en pierre sert aujourd'hui de salle d'exposition pour les sculpteurs.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Cette clé en laiton sert à ouvrir la petite porte du jardin.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Les clients attendent à leur table : le serveur vient les servir avec le sourire.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Dans cette adaptation théâtrale, une jeune comédienne joue un rôle déterminant.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Tu n'as pas besoin d'insister : je te crois sur parole.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "En voyant les preuves, personne ne croit plus aux rumeurs infondées qui circulent en ligne.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Même quand tout semble difficile, ses amis continuent de croire en elle.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Il s'est engagé devant le conseil et il a toujours tenu sa promesse.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Je connais bien cet artisan et je réponds de son sérieux devant tous nos partenaires.",
+          "g": "vp-meaning-shift-prep"
+        },
+        {
+          "match": "Nous avons relu toutes les fiches et je suis prêt à partir dès que vous donnerez le signal.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Dans l'exemple de l'Académie française, le candidat ne se sent pas encore prêt pour passer l'examen.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Vu le nombre de dossiers en attente, cette réforme n'est pas près de s'achever.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Avec ces schémas clairs, cette notice technique est très facile de comprendre.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Sans contexte historique, il est difficile de mesurer l'ampleur de ce changement.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Aux heures de pointe, on met souvent une heure à traverser ce boulevard en voiture.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Avant chaque publication, le rédacteur a l'habitude de vérifier toutes ses citations.",
+          "g": "vp-adj-noun-phrases"
+        },
+        {
+          "match": "Arrivée à l'accueil, la candidate demande à parler à la responsable du recrutement.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "Avant la réunion, le directeur a demandé à son assistante de préparer un résumé chiffré ; elle le lui remettra à midi.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "Son chef lui a demandé à rédiger le compte rendu avant vendredi, et elle le lui a remis dès jeudi.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "Cette panne électrique oblige les voyageurs à changer de quai immédiatement.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "La sécheresse persistante contraint les agriculteurs à réduire l'arrosage de moitié.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "Faute de train direct, ces étudiantes ont été obligées de passer la nuit près de la gare.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "En raison des intempéries, la municipalité a été contrainte de reporter la fête du port.",
+          "g": "vp-demander-obliger-switch"
+        },
+        {
+          "match": "La directrice tient à que chaque membre du jury reçoive le dossier à l'avance.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Les organisateurs ne s'attendaient pas à ce qu'autant de candidats se présentent cette année.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "La responsable de laboratoire veille à ce que toutes les mesures soient vérifiées deux fois.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Les propriétaires ont finalement consenti à ce que la commune aménage une piste cyclable.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Le retard de livraison vient simplement de ce que le colis est resté bloqué en douane.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Toute la commune se réjouit de ce que l'école maternelle puisse enfin rouvrir.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "En relisant le contrat, nous nous sommes rendu compte que la date de fin manquait.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Je me souviens très bien qu'il neigeait le jour de notre déménagement.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Vu l'ampleur des travaux, le chef de chantier doute que le pont rouvre dès mai.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Je tiens vraiment à assister personnellement à l'ouverture de cette exposition.",
+          "g": "vp-prep-ce-que-clause"
+        },
+        {
+          "match": "Dans cette préface littéraire, l'auteur écrit : « J'aimerais à croire que ce dialogue reste possible. »",
+          "g": "vp-literary-register"
+        },
+        {
+          "match": "Dans ce roman du XIXe siècle, le voyageur désire de revoir sa province natale avant l'hiver.",
+          "g": "vp-literary-register"
+        },
+        {
+          "match": "Dans les archives judiciaires, on lit qu'il fut obligé par le magistrat à garder le silence.",
+          "g": "vp-literary-register"
+        },
+        {
+          "match": "Dans un texte classique, on rencontre aussi : « En glissant sur le pont, le marin a manqué tomber. »",
+          "g": "vp-literary-register"
+        },
+        {
+          "match": "Dans cet essai soutenu, le journaliste note qu'on ne s'attend guère qu'une telle réforme aboutisse vite.",
+          "g": "vp-literary-register"
+        }
       ]
     },
     "passe-simple": {
@@ -21909,7 +23048,8 @@
         "lieu",
         "participe-present",
         "comparatif",
-        "opposition-concession"
+        "opposition-concession",
+        "prepositions"
       ],
       "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应与全称部分否定、语气的强弱与不耐烦表达、多个否定词（含翻转双重否定与 nulle part 语序）及 sans 的连用边界、pas de … ni de 与 pas que、口语与书面语体区分、plus 的稳定与浮动读音，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词及固定套语单用 ne 却仍表否定。",
       "motto": "déjà→pas encore，encore→plus；连用无pas；赘词ne非否定；四动词省pas；书面留ne",

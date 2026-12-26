@@ -1661,9 +1661,9 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
     "nombres-temps": 11,
     "temps-expr": 10,
     adverbes: 27,
-    prepositions: 3,
+    prepositions: 5,
     lieu: 12,
-    "verbes-prep": 3,
+    "verbes-prep": 8,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;

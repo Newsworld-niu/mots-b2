@@ -501,7 +501,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "间接宾语被动化限制与直接宾语提升", "status": "unchecked" }
       ],
-      "from": ["A-10"]
+      "from": ["A-10"],
+      "cross": {
+        "topic": "dative-person-no-passive",
+        "owner": { "point": "passif", "rule": "passif-no-coi" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-coi-person-pronoun" }]
+      }
     },
     {
       "id": "passif-cod-person-and-demander-split",
@@ -521,7 +526,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "informer/prévenir 直宾被动与 demander 的及物配价", "status": "unchecked" }
       ],
-      "from": ["O-05"]
+      "from": ["O-05"],
+      "cross": {
+        "topic": "demander-person-no-passive",
+        "owner": { "point": "passif", "rule": "passif-no-coi" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-demander-obliger-switch" }]
+      }
     },
     {
       "id": "passif-agent-pronoun-register",

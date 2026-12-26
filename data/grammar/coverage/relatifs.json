@@ -568,7 +568,24 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "se souvenir de 与 se rappeler 配价对比", "status": "unchecked" }
       ],
-      "from": ["F-18"]
+      "from": ["F-18"],
+      "cross": {
+        "topic": "verb-valence-relatives",
+        "owner": {
+          "point": "verbes-prep",
+          "rule": "vp-verb-a-de-noun"
+        },
+        "peers": [
+          {
+            "point": "relatifs",
+            "rule": "rel-dont-de"
+          },
+          {
+            "point": "relatifs-composes",
+            "rule": "rc-contract-a-de"
+          }
+        ]
+      }
     },
     {
       "id": "rel-dont-redundant-en-error",

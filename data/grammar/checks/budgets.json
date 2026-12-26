@@ -129,5 +129,7 @@
   {"file":"special-cases.json","point":"imperatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"comparatif","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
   {"file":"special-cases.json","point":"mots-confondus","min":2,"max":2,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
-  {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"}
+  {"file":"special-cases.json","point":"nombres-temps","min":3,"max":3,"minCorrect":0,"maxCorrect":1,"reason":"锁定已发布题量，原句正确比例以三分之一到三分之二及既有极值为界。"},
+  {"file":"coverage-preposition-8a.json","point":"prepositions","min":93,"max":93,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a prepositions 新增题量 93（含 R15 补齐 remercier d'avoir、avoir confiance dans/en 与 ou 并列共 +3 题；R5 第一次升级返工把 6 道开放作答题改为 8 道封闭选择题，净 +2；R5 第二次升级返工把 avoir / garder confiance 的两道键入题改为 dans、en 各占一题的 4 道封闭选择题，净 +2，par rapport au 的改错题改为封闭选择题，两点合计 197 题 ≤ 200 上限）。改错题 18 道，其中原句正确 12 道（66.67%），落在三分之一到三分之二区间：par rapport au 退出改错题后，把 en vacances、malgré + 名词两道原句正确的改错题一并改为封闭选择题，区间未放宽。"},
+  {"file":"coverage-preposition-8a.json","point":"verbes-prep","min":104,"max":104,"minCorrect":0.3333,"maxCorrect":0.6667,"reason":"锁定小批 8a verbes-prep 新增题量（含 R16 补齐 disposer de、penser à la France、payer 受薪人、obéir à qqn 与 se rappeler de nous 实测跨度共 +5 题，两点合计 197 题 ≤ 200 上限），原句正确比例 12/23（52.2%）落在三分之一到三分之二区间。"}
 ]

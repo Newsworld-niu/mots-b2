@@ -634,6 +634,10 @@
           {
             "point": "pronominaux",
             "rule": "pron-prepositions-impersonal"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-coi-person-pronoun"
           }
         ]
       }
@@ -1250,7 +1254,20 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "自反代词与 y / en 的顺位及常见习语", "status": "unchecked" }
       ],
-      "from": ["F-39", "O-33"]
+      "from": ["F-39", "O-33"],
+      "cross": {
+        "topic": "pronominal-y-en-idioms",
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-sen-aller-imp"
+        },
+        "peers": [
+          {
+            "point": "verbes-prep",
+            "rule": "vp-pronominal-idioms"
+          }
+        ]
+      }
     },
     {
       "id": "pron-se-rappeler-vs-souvenir",
@@ -1329,6 +1346,10 @@
           {
             "point": "pronominaux",
             "rule": "pron-prepositions-impersonal"
+          },
+          {
+            "point": "verbes-prep",
+            "rule": "vp-coi-person-pronoun"
           }
         ]
       }

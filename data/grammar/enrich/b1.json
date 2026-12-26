@@ -6370,7 +6370,8 @@
         "mise-en-relief",
         "modaux",
         "nominalisation",
-        "impersonnel"
+        "impersonnel",
+        "verbes-prep"
       ],
       "intro": "被动语态把动作的承受者放在主语位置上，结构是「{v:être}（承担人称与时态）+ 过去分词（与主语性数配合）」。被动主语通常来自主动句的直接宾语（极少数带 à 的历史例外见进阶层）。具体动作或原因的施动者用 {p:par} 引出，情感、认知或静态状态常用 {p:de}（部分动词视动静两可）。施动者不明、人称代词作施动者或原句为间接宾语时，法语往往改用 {c:on} + 主动式、代动式被动或强调句。",
       "motto": "直宾作被动主语，时态归 être，分词配主语，été 不变；动作 par 情感 de，间宾改主动",
@@ -15327,7 +15328,8 @@
         "subj-passe",
         "futur",
         "anteriorite",
-        "negation-nuances"
+        "negation-nuances",
+        "prepositions"
       ],
       "intro": "对立把两件不同的事实并列对比，让步则表达「虽然有 A，却未出现预期结果」（连接词跨类选词与篇章总览细讲见「逻辑连接词：原因、结果、让步、目的」）。核心层先分清对立结构、bien que / quoique 与 même si 的语式与假设分工、malgré 与句间转折词以及 sans / sans que；进阶层掌握 avoir beau、quel que soit、quoi que / qui que / où que、语体对照、quand même 责备语气、il n'empêche que 一族、si / aussi / tout … que、que … ou que 与 tout en / sauf que；细节层辨认 encore que 与 Pour … n'en … pas moins。",
       "motto": "对立直陈；bien que 虚拟，même si 常规直陈；malgré 接名，avoir beau 不加 mais",
@@ -18733,15 +18735,28 @@
     "prepositions": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "à、de、en、par、pour 五个高频介词除了表达地点和时间，还各有一套固定分工，选错一个介词整句意思就可能改变。核心层先掌握 à 的用途特征、de 的内容类别、交通方式、en 的无冠词泛指状态以及 en 与 dans 的限定分工；进阶层补齐「从某人那里」与形容词配 à、de 表原因差额神态、par 与 pour 的核心搭配以及并列重复介词；细节层补充信赖搭配（avoir confiance en / croire en）与按重量计单价的定冠词写法。",
+      "related": [
+        "lieu",
+        "temps-expr",
+        "verbes-prep",
+        "articles-nuances",
+        "but",
+        "y-en",
+        "comparaison-nuances",
+        "negation-nuances",
+        "opposition-concession",
+        "connecteurs",
+        "nombres-temps"
+      ],
+      "intro": "à、de、en、par、pour 五个高频介词以及 sans、par rapport à 等常见搭配各自承担明确分工，选错介词往往改变整句语义。核心层先掌握 à 的用途特征、de 的内容数量类别、交通方式与限定切换、en 的无冠词泛指用法以及 en 与 dans 的功能分工；进阶层补齐来源方向与形容词配 à、de 表生理情绪原因差额神态、par 与 pour 的多维分工、并列补语重复介词、信赖搭配、单价定冠词与 sans 及复合介词边界；细节层补充 en 后带限定词的固定表达与材料 de 的书面辨认用法。",
       "motto": "用途 à 内容 de，材料状态 en，途经分配 par，对象预计 pour；en 泛 dans 实，à/de 常重复",
       "decide": [
-        "先看是不是「名词 + 介词 + 名词 / 不定式」？ → 器皿或机器用途用 à（une tasse à café、une machine à laver），食物风味或外貌特征用 à + 定冠词（une tarte aux pommes、aux yeux bleus）；容器内容、数量或类别用 de（une tasse de café、un kilo de pommes、un billet de train）；制作材料用 en（une table en bois）；目的地或对象用 pour（le train pour Nice、un cadeau pour toi）",
-        "说交通方式还是具体所在？ → 步行和骑行规范用 à（à pied、à vélo、à cheval），坐在里面的交通工具用 en（en bus、en métro、en avion）；名词前加上冠词、主有或指示限定词指具体某一个时，泛指的 en 换成 dans（en voiture → dans ma voiture）",
-        "表达状态、穿着、变化、方式或原因动机吗？ → 状态、穿着、分割与语言转化用 en（en panne、en noir、couper en deux、traduire en français）；方式用 à（à la main、à voix basse），神态语气用 d'un(e)（d'un ton sec）；生理 / 情绪原因用 de（mourir de faim、trembler de peur），主观动机或偶然用 par（par curiosité、par hasard），停业、获罪或闻名缘由用 pour（fermé pour travaux、connu pour）",
-        "表达经过、寄送渠道、分配、差额或预计时长吗？ → 经过、寄送手段、单位分配及 commencer / finir par + 不定式用 par；增减快慢差额用 de（avancer de cinq minutes、augmenter de 8 %）；预计停留时长用 pour（partir pour trois jours）",
-        "是固定动词 / 形容词搭配吗？ → 「从某人那里借、买、拿、偷」用 à（emprunter / acheter / prendre / voler qqch à qqn）；信赖用 en（avoir confiance en、croire en）；形容词按搭配记 prêt / favorable / opposé / supérieur + à，content / fier / sûr / responsable + de",
-        "遇到 et / ou 连接并列补语时，检查 à 和 de 是否重复 → 并列补语前通常重复 à 和 de（Il a écrit à Paul et à Marie；parler de son travail et de sa famille），除非并列两项构成单一固定整体"
+        "先看是不是「名词 + 介词 + 名词 / 不定式」？ → 器皿或机器用途用 à（une tasse à café、une machine à laver），食物风味或外貌特征用 à + 定冠词（une tarte aux pommes、aux yeux bleus）；容器内容、数量或类别用 de（une tasse de café、un kilo de pommes、un billet de train），明确指特定那份内容时恢复定冠词或限定词（un verre du vin、un verre de ce vin）；制作材料日常用 en（une table en bois）；目的地或对象用 pour（le train pour Nice、un cadeau pour toi）",
+        "说交通方式还是具体所在？ → 步行固定用 à pied，骑行正式书面推荐用 à（à vélo、à cheval、à moto；口语亦见 en vélo / en moto），封闭交通工具泛指用 en（en bus、en métro、en avion）；名词前加限定词指具体某一辆或某处时，封闭内部改用 dans（dans ma voiture、dans le train de 8 h），骑跨类改用 sur（sur son vélo）",
+        "表达状态、穿着、变化、原因、方式或 sans 否定吗？ → 状态、穿着、分割、转化、身份与语言用 en（en panne、en noir、couper en deux、agir en ami、traduire en français）；方式用 à（à la main、à voix basse），神态语气用 d'un(e)（d'un ton sec）；生理 / 情绪原因用 de，主观动机或偶然用 par，客观事由或奖惩常用 pour（remercier / punir 亦可接 de）；sans 后泛指名词不加冠词（sans sucre），特指或强调时恢复限定词（sans un mot），接不定式可直接带 rien / personne",
+        "表达经过、渠道、天气、分配、差额、单价或预计时长吗？ → 经过、渠道、天气、抓握、单位分配及 commencer / finir par 用 par；增减快慢差额用 de（avancer de cinq minutes、augmenter de 8 %）；重量长度单价用定冠词或 au（trois euros le kilo / au kilo，不说 *par le kilo）；同主语目的用 pour + 不定式，预计停留时长用 pour（partir pour trois jours），完整时间体系见「时间表达」",
+        "是来源动词、形容词、信赖或复合介词搭配吗？ → 「向 / 从某人那里借、买、拿、偷」用 à（emprunter / acheter / prendre / voler qqch à qqn；acheter à qqn 须靠语境分清买自还是买给，替人买推荐用 pour）；信赖人固定用 avoir confiance en（对定指事物可用 en / dans），faire confiance 配 à，croire à 表存在属实或可行而 croire en 表深层信赖；par rapport à 与 quant à 遇定冠词须缩合，malgré 直接接名词（规范语体一般避免接 que，固定短语 malgré qu'il en ait 例外）",
+        "遇到 et / ou 连接并列补语时，检查 à / de / en 是否重复 → 独立并列名词前通常推荐重复（à Paul et à Marie、en France et en Allemagne），并列人称代词前必须重复（à lui et à elle），不可中途误换介词；同一指代对象（à mon amie et collègue）、固定整体、约数（de cinq ou six ans）与作品名不重复"
       ],
       "walk": {
         "s": "Avant de partir pour trois jours, elle a envoyé les horaires par courriel à Luc et à Nadia, puis elle est rentrée à pied avec une tasse à café en porcelaine et un kilo de pommes.",
@@ -18757,15 +18772,15 @@
           ],
           [
             "à Luc et à Nadia 里，为什么第二个人名前也写了 à？",
-            "et 连接两个独立并列补语时，介词 à 和 de 通常在每一项前重复"
+            "et 连接两个独立并列补语时，介词 à、de、en 通常推荐在每一项前重复"
           ],
           [
             "rentrée à pied 为什么用 à，不用 en？",
-            "步行固定用 à pied；坐在里面的交通工具用 en（en bus、en train）"
+            "步行固定用 à pied；坐在里面的封闭交通工具泛指用 en（en bus、en train）"
           ],
           [
             "句尾 une tasse à café en porcelaine 和 un kilo de pommes 分别用了什么介词？",
-            "tasse à café 用 à 表用途（咖啡杯），en porcelaine 用 en 表材质，un kilo de pommes 用 de 表数量"
+            "tasse à café 用 à 表器皿用途（咖啡杯），en porcelaine 用 en 表材质，un kilo de pommes 用 de 表数量"
           ]
         ]
       },
@@ -18775,22 +18790,37 @@
           "tier": "core",
           "group": "核心用法与对比",
           "h": "à 表用途、配料、外貌特征与方式",
-          "text": "介词 {p:à} 构成四类高频名词或方式搭配：容器或机器的用途用无冠词的 à（une tasse {p:à} café 咖啡杯、un verre à eau 水杯、une machine {p:à} laver 洗衣机）；菜肴糕点的特色配料或人、物的显著特征用 à + 定冠词并按规缩合（une tarte {p:aux} pommes、une glace à la vanille、l'actrice {p:aux} cheveux roux，与 A1「缩合冠词」一致）；动作方式也常用 à（laver {p:à} la main、parler {p:à} voix basse）。",
+          "text": "介词 {p:à} 构成四类高频名词或方式搭配：容器或机器的用途用无冠词的 {p:à}（une tasse {p:à} café 咖啡杯、un verre à eau 水杯、une machine {p:à} laver 洗衣机），器皿本身看用途而不看所盛物；菜肴糕点的特色配料、风味或人、物的显著外貌特征用 {p:à} + 定冠词并按规缩合（une tarte {p:aux} pommes、une glace {p:à la} vanille、l'actrice {p:aux} cheveux roux、la fille {p:aux} yeux bleus，注意区别于表示原料类别的无冠词 de，如 un jus de pomme）；动作方式也常用 {p:à}（laver {p:à} la main、parler {p:à} voix basse、lire {p:à} voix haute）。",
           "formula": [
-            "用途：名词 + {p:à} + 名词 / 不定式（une tasse {p:à} café、une machine {p:à} laver）",
-            "配料 / 特征：名词 + {p:à} + 定冠词（une tarte {p:aux} pommes、la fille {p:aux} yeux bleus）",
-            "方式：{p:à} la main、{p:à} voix basse"
+            "用途：名词 + {p:à} + 无冠词名词 / 不定式（une tasse {p:à} café、une machine {p:à} laver）",
+            "配料 / 特征：名词 + {p:à} + 定冠词（une tarte {p:aux} pommes、une glace {p:à la} vanille、{p:aux} cheveux roux）",
+            "方式：{p:à} la main、{p:à} voix basse、{p:à} voix haute"
           ],
           "ex": [
             [
               "Notre machine {p:à} laver est en panne, donc ce pull doit être lavé {p:à} la main.",
               "我们的洗衣机正出故障，所以这件毛衣必须手洗。",
-              "用途用 à + 不定式；方式用 à la main"
+              "机器用途用 à + 不定式；动作方式用 à la main"
             ],
             [
               "Je voudrais une tarte {p:aux} pommes ; c'est la pâtissière {p:aux} cheveux roux qui la prépare.",
               "我要一个苹果派；是那位红发甜点师做的。",
-              "配料与外貌特征用 à + 定冠词缩合为 aux"
+              "特色配料与外貌特征用 à + 定冠词缩合为 aux"
+            ],
+            [
+              "Dans ce magasin de vaisselle, nous avons acheté des tasses {p:à} café et quatre verres {p:à} eau.",
+              "在这家餐具店里，我们买了咖啡杯和四个水杯。",
+              "空器皿用途用无冠词 à，区别于所盛内容"
+            ],
+            [
+              "Elle commande une glace {p:à la} vanille et un jus {p:de} pomme bien frais.",
+              "她点一份香草冰淇淋和一杯冰凉的苹果汁。",
+              "风味配料用 à + 定冠词（à la vanille），果汁原料类别用无冠词 de"
+            ],
+            [
+              "L'homme {p:aux} yeux bleus parle {p:à} voix basse chez lui, puis lit le texte {p:à} voix haute sur scène.",
+              "那位蓝眼睛的男士在家轻声说话，随后在台上大声朗读文本。",
+              "外貌特征用 aux，说话与朗读方式用 à voix basse / à voix haute"
             ]
           ]
         },
@@ -18798,22 +18828,42 @@
           "id": "prep-de-content-cat",
           "tier": "core",
           "group": "核心用法与对比",
-          "h": "de 表容器内容、数量与名词类别",
-          "text": "介词 {p:de}（元音前 d'，泛指时不加冠词）用于表示容器里盛放的内容（une tasse {p:de} café 一杯咖啡、un verre {p:d'}eau 一杯水、un bol {p:de} lait）、计量数量（un kilo {p:de} pommes、deux cents grammes {p:de} farine）以及事物的所属类别（un billet {p:de} train、une table {p:de} nuit、un cours {p:de} français）。把 tasse à café（用途：咖啡杯）和 tasse de café（内容：一杯咖啡）成对记住最不容易混。",
+          "h": "de 表容器内容、数量与类别（含内容特指恢复限定）",
+          "text": "介词 {p:de}（元音或哑音 h 前省音为 {p:d'}）在泛指时接无冠词名词，用于表示容器里盛放的内容（une tasse {p:de} café 一杯咖啡、un verre {p:d'}eau 一杯水、un bol {p:de} lait）、计量数量（un kilo {p:de} pommes、deux cents grammes {p:de} farine、un litre {p:d'}huile）以及事物的所属类别（un billet {p:de} train、une table {p:de} nuit、un cours {p:de} français）。当容器所盛内容明确指特定那份饮品或物品时，恢复定冠词或限定词，并与 de 按规缩合（un verre {p:du} vin qu'il gardait、une tasse {p:de} ce thé vert）。把 tasse à café（空杯用途）和 tasse de café（杯中饮品）成对记忆，并用语境分清器皿还是饮品。",
           "formula": [
-            "内容 / 数量：容器或量词 + {p:de} / {p:d'} + 名词（une tasse {p:de} café、un kilo {p:de} pommes）",
-            "类别：名词 + {p:de} + 无冠词名词（un billet {p:de} train、une table {p:de} cuisine）"
+            "泛指内容 / 数量 / 类别：名词 + {p:de} / {p:d'} + 无冠词名词（une tasse {p:de} café、un kilo {p:de} pommes、un billet {p:de} train）",
+            "指特定那份内容：容器 + {p:de} + 定冠词 / 限定词（un verre {p:de} ce vin、un verre {p:du} vin）"
           ],
           "ex": [
             [
               "Je voudrais une tasse {p:de} thé et un grand verre {p:d'}eau fraîche.",
               "请给我一杯茶和一大杯凉水。",
-              "喝的是容器内容 → de / d'"
+              "饮品内容用 de / d'，元音前省音"
             ],
             [
               "J'ai réservé un billet {p:de} train et j'ai acheté deux cents grammes {p:de} farine.",
               "我订了一张火车票，还买了两百克面粉。",
-              "类别与数量后均用无冠词的 de"
+              "类别与数量后均用无冠词 de"
+            ],
+            [
+              "Pour cette recette, il faut un litre {p:d'}huile d'olive, et j'ai posé le cahier sur ma table {p:de} nuit.",
+              "这道菜谱需要一升橄榄油，我把笔记放在了床头柜上。",
+              "量词后元音省音 d'huile；家具类别用 table de nuit"
+            ],
+            [
+              "Ouvre cette bouteille et goûte un verre {p:du} vin que mon oncle a apporté de Bourgogne.",
+              "打开这瓶酒，尝一杯我舅舅从勃艮第带来的红酒吧。",
+              "明确指特定那瓶酒的内容时，恢复定冠词并与 de 缩合为 du"
+            ],
+            [
+              "Elle suit un cours {p:de} français tous les mardis et boit un bol {p:de} lait chaud le matin.",
+              "她每周二上法语课，早晨喝一大碗热牛奶。",
+              "课程类别 un cours de français 与容器内容 un bol de lait"
+            ],
+            [
+              "Ce matin, j'ai bu une tasse {p:de} café et j'ai préparé une tasse {p:de} chocolat chaud pour mon frère.",
+              "今天早上我喝了一杯咖啡，还给弟弟泡了一杯热巧克力。",
+              "饮品内容用 de，区别于空器皿用途 à"
             ]
           ]
         },
@@ -18821,22 +18871,48 @@
           "id": "prep-transport",
           "tier": "core",
           "group": "核心用法与对比",
-          "h": "交通方式：步行 / 骑行用 à，封闭交通工具用 en",
-          "text": "表示出行交通方式时，靠自身步行或骑在上面（无冠词）标准用 {p:à}（{p:à} pied、{p:à} vélo、{p:à} cheval、{p:à} moto），坐在里面的封闭交通工具（无冠词）用 {p:en}（{p:en} bus、{p:en} métro、{p:en} train、{p:en} voiture、{p:en} avion）。注意日常口语中 en vélo 很常见，但在考试写作与正式书面语中推荐用 à vélo；而「步行」无论口语书面都固定说 à pied，不说 en pied。",
+          "h": "交通方式：步行 / 骑行用 à，封闭工具用 en（含语体与限定词切换）",
+          "text": "表示出行交通方式时，靠自身步行必须用 {p:à}（{p:à} pied，不说 *en pied）；骑跨在上面的无冠词交通方式在规范书面语与考试中推荐用 {p:à}（{p:à} vélo、{p:à} cheval、{p:à} moto），日常口语中 en vélo、en moto 亦常见且已获词典收录，属于语体差异而非语法错误；坐在里面的封闭交通工具（无冠词）必须用 {p:en}（{p:en} bus、{p:en} métro、{p:en} train、{p:en} voiture、{p:en} avion，不说 *à bus）。一旦交通工具前加上冠词、主有或指示限定词指具体某一辆，封闭工具改用 {p:dans}（dans le bus、dans ma voiture，见「空间与位置介词」），骑跨类改用 {p:sur}（sur son vélo、sur la moto）；登乘动作亦区分 monter {p:dans} le train / le bus 与 monter {p:sur} un cheval / un vélo。",
           "formula": [
-            "步行 / 骑行：{p:à} pied、{p:à} vélo（口语亦见 en vélo）、{p:à} cheval",
-            "封闭交通工具：{p:en} bus / métro / train / voiture / avion（无冠词）"
+            "步行必用 {p:à} pied；骑行规范推荐 {p:à} vélo / {p:à} moto / {p:à} cheval（口语亦见 en vélo / en moto）",
+            "封闭工具泛指：{p:en} bus / métro / train / voiture / avion（无冠词）",
+            "带限定词 / 登乘：monter {p:dans} le train / {p:dans} ma voiture ↔ monter {p:sur} son vélo / un cheval"
           ],
           "ex": [
             [
               "Je rentre {p:à} pied, mais quand il pleut je fais le trajet {p:en} bus.",
               "我走路回家，不过下雨时我就坐公交车。",
-              "步行固定 à pied；封闭车厢用 en bus"
+              "步行固定 à pied；封闭车厢泛指用 en bus"
             ],
             [
               "Aux heures de pointe, on traverse Paris {p:en} métro, ou bien {p:à} vélo.",
               "高峰时段可以坐地铁穿行巴黎，或者骑自行车。",
-              "地铁用 en；骑车标准书面用 à vélo"
+              "地铁用 en；骑车规范书面推荐 à vélo"
+            ],
+            [
+              "Pour se rendre au port, il circule {p:à} moto, tandis que sa sœur préfère se promener {p:à} cheval.",
+              "去港口时他骑摩托车出行，而他姐姐更喜欢骑马散步。",
+              "骑跨方式规范推荐用 à moto、à cheval"
+            ],
+            [
+              "En ville, beaucoup d'habitants vont au travail {p:en} vélo ou {p:en} moto.",
+              "在城里，不少居民骑自行车或骑摩托车上班（日常口语常见 en vélo / en moto）。",
+              "日常口语中 en vélo、en moto 均为词典收录的合法语体变体，不判错"
+            ],
+            [
+              "Les voyageurs montent {p:dans} le train de neuf heures, alors que Léo monte {p:sur} son vélo neuf.",
+              "旅客们登上九点的火车，而莱奥骑上他的新自行车。",
+              "带限定词及登乘时，封闭工具用 dans，骑跨类用 sur"
+            ],
+            [
+              "Elle a pris l'habitude d'aller à l'aéroport {p:en} train plutôt que {p:dans} la voiture de ses parents.",
+              "她习惯坐火车去机场，而不是坐父母的车。",
+              "无冠词泛指方式用 en train；带限定词特指用 dans la voiture"
+            ],
+            [
+              "Il traverse la France {p:en} voiture en été, mais pour les longs trajets il voyage {p:en} avion.",
+              "他夏天开车穿行法国，但长途出行时坐飞机。",
+              "无冠词封闭交通工具泛指用 en voiture、en avion"
             ]
           ]
         },
@@ -18844,22 +18920,48 @@
           "id": "prep-en-generic-state",
           "tier": "core",
           "group": "核心用法与对比",
-          "h": "en + 无冠词名词（材料、状态、穿着、分割与语言转化）",
-          "text": "{p:en} 接无冠词名词表达较笼统的属性、状态或转化结果：制作材料（une table {p:en} bois、une tasse en porcelaine）、所处状态（{p:en} panne、{p:en} forme、{p:en} retard、{p:en} vacances、se mettre {p:en} colère）、穿着颜色或衣物（{p:en} noir、{p:en} jean）、分割与变化结果（couper {p:en} deux、transformer une gare {p:en} médiathèque）以及语言载体与译入语（un livre {p:en} français、traduire {p:en} français）。",
+          "h": "en + 无冠词名词（材料、状态、穿着、分割转化、身份与语言）",
+          "text": "{p:en} 接无冠词名词表达笼统的属性、状态、穿着、变化、身份或语言载体：日常表示制作材料常用 {p:en}（une table {p:en} bois、une tasse {p:en} porcelaine；讲究书面语也可用 de，见细节层）；所处状态或情绪（{p:en} panne、{p:en} forme、{p:en} retard、{p:en} vacances、se mettre {p:en} colère）；穿着颜色或衣物（{p:en} noir、{p:en} jean）；分割与变化结果（couper {p:en} deux、transformer une gare {p:en} médiathèque）；身份方式与逐日递进（agir {p:en} ami、de jour {p:en} jour）；以及语言载体与译入语（un livre {p:en} français、traduire {p:en} français，区别于课程类别 un cours de français）。",
           "formula": [
-            "{p:en} + 无冠词名词：材料（en bois）/ 状态（en panne、en forme）/ 穿着（en noir）",
-            "分割与变化：couper {p:en} deux · transformer {p:en} · traduire {p:en} français"
+            "{p:en} + 无冠词名词：材料（en bois）/ 状态（en panne、en colère）/ 穿着（en noir、en jean）",
+            "分割转化与身份递进：couper {p:en} deux · transformer {p:en} · agir {p:en} ami · de jour {p:en} jour",
+            "语言载体与译入语：un livre {p:en} français · traduire {p:en} français"
           ],
           "ex": [
             [
               "Cette table {p:en} bois est solide, mais ma voiture est {p:en} panne.",
               "这张木桌很结实，不过我的车正出故障。",
-              "材质 en bois；状态 en panne"
+              "日常材质用 en bois；故障状态用 en panne"
             ],
             [
               "Coupe cette pomme {p:en} deux ; ce roman a été traduit {p:en} français.",
-              "把这个苹果切成两半；这部小说被译成了法语。",
-              "分割与语言转化均用 en"
+              "把这个苹果切成两半；这部小说被译成法语。",
+              "分割用 en deux；译入语用 en français"
+            ],
+            [
+              "L'invitée {p:en} noir est déjà arrivée, tandis que ses collègues sont encore {p:en} vacances.",
+              "那位穿黑衣的女嘉宾已经到场，而她的同事们还在度假。",
+              "穿着颜色 en noir；度假状态 en vacances"
+            ],
+            [
+              "La mairie a transformé cette ancienne gare {p:en} médiathèque, et le quartier change de jour {p:en} jour.",
+              "市政府把这座旧火车站改造成多媒体图书馆，街区正日复一日地变化。",
+              "变化结果 transformer en 与递进 de jour en jour"
+            ],
+            [
+              "Je te parle {p:en} ami : lis aussi des articles {p:en} français pour enrichir ton vocabulaire.",
+              "我以朋友的身份跟你说：也读些法语文章来丰富你的词汇吧。",
+              "身份方式 en ami；文章语言载体 en français"
+            ],
+            [
+              "Quand il a vu l'erreur sur la facture, le client s'est mis {p:en} colère.",
+              "看到账单上的差错时，这位顾客发火了。",
+              "情绪状态固定用 se mettre en colère，不用 à"
+            ],
+            [
+              "Après deux semaines de repos, Marc est {p:en} forme et sort {p:en} jean, mais il arrive rarement {p:en} retard.",
+              "经过两周休息，马克恢复好状态并穿牛仔裤出门，而且很少迟到。",
+              "状态 en forme / en retard 与穿着 en jean 均用无冠词 en"
             ]
           ]
         },
@@ -18867,181 +18969,456 @@
           "id": "prep-en-vs-dans",
           "tier": "core",
           "group": "核心用法与对比",
-          "h": "泛指无冠词 en vs 带限定词特指 dans",
-          "text": "{p:en} 后面一般不加冠词或限定词，用于泛指某种环境或交通方式（en ville、en banlieue、en province、en voiture、en train）；一旦名词前面加上冠词、主有形容词、指示形容词或定语，变成「具体的那一个」，就要改用 {p:dans}（dans une petite ville、dans ma voiture、dans cet avion、dans le train de huit heures）。",
+          "h": "泛指无冠词 en vs 带限定词特指 dans（按功能与限定判断）",
+          "text": "{p:en} 与 {p:dans} 的核心分工取决于语义功能与名词是否带有限定词：{p:en} 接无冠词名词表泛指的环境或状态（{p:en} ville、{p:en} banlieue、{p:en} province、{p:en} voiture、{p:en} train），少数带前置形容词的固定短语也保持无冠词（如 en pleine ville、en haute mer，读到能认）；一旦名词前加上冠词、主有词或指示词指具体的某一处空间、车厢、带扶手座椅或书报内部，就要改用 {p:dans}（{p:dans} une petite ville、{p:dans} ma voiture、{p:dans} cet avion、{p:dans} le train de huit heures、{p:dans} un fauteuil、{p:dans} un journal，与「空间与位置介词」一致）。仅少数固定习惯表达在 en 后保留限定词，见细节层。",
           "formula": [
-            "泛指（无限定词）→ {p:en} ville / en banlieue / en voiture",
-            "特指（带冠词 / ma / ce / 定语）→ {p:dans} une petite ville / dans ma voiture / dans le train de 8 h"
+            "泛指无限定词 → {p:en} ville / en banlieue / en province / en voiture",
+            "特指带限定词或围合内部 → {p:dans} une petite ville / dans ma voiture / dans le train de 8 h / dans un journal"
           ],
           "ex": [
             [
               "Samedi, nous allons {p:en} ville, mais ma sœur habite {p:dans} une petite ville du Sud.",
               "周六我们进城，而我姐姐住在南方的一座小城里。",
-              "泛指用 en ville；带 une petite 改用 dans"
+              "泛指无冠词用 en ville；带 une petite 特指改用 dans"
             ],
             [
               "Monte {p:dans} ma voiture : j'ai oublié mon parapluie {p:dans} le train de huit heures.",
               "上我的车吧：我把雨伞忘在八点那班火车上了。",
-              "带限定词 ma 与特指定语 → dans"
+              "带限定词 ma 及特指班次 le train de huit heures 用 dans"
+            ],
+            [
+              "Ils vivent {p:en} banlieue après avoir passé dix ans {p:en} province.",
+              "在外省生活十年后，他们现在住在郊区。",
+              "不带冠词的泛指环境用 en banlieue、en province"
+            ],
+            [
+              "Elle lit un article {p:dans} un journal local, assise {p:dans} un grand fauteuil près de la fenêtre.",
+              "她坐在窗边的一张大扶手椅里读一份地方报纸上的文章。",
+              "报刊内容与带扶手座椅的围合内部用 dans"
+            ],
+            [
+              "Ce marché couvert se trouve {p:en} pleine ville, à deux pas de la gare.",
+              "这座室内市场就在市中心，离火车站仅几步之遥。",
+              "固定无冠词搭配 en pleine ville 不因形容词 pleine 而禁绝 en（读到能认）"
             ]
           ]
         },
         {
           "id": "prep-a-from-person-adj",
           "tier": "advanced",
-          "group": "高频搭配与并列规则",
-          "h": "à 表「从某人那里」及常配 à 的形容词",
-          "text": "中文说「向 / 从某人那里借、买、拿、偷」，法语不译成 de，而固定用 {p:à}：emprunter / acheter / prendre / voler qqch {p:à} qqn（J'ai emprunté ce livre à Julien）。另有一批高频形容词固定搭配 {p:à}：prêt {p:à}（准备好）、favorable {p:à}（赞成）、opposé {p:à}（反对）、supérieur {p:à} / inférieur {p:à}（高于 / 低于）。",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "à 表来源取走、方向辨义与常配 à 的形容词",
+          "text": "法语表达「向 / 从某人那里借、买、拿、偷、夺走或收回」时，人或来源固定用 {p:à} 而不用 de：emprunter / acheter / prendre / voler / arracher / retirer qqch {p:à} qqn（如 J'ai emprunté ce livre {p:à} Julien）。注意 acheter qqch {p:à} qqn 在法语里既可指「从某人手里买」，也可指「买给某人」，必须结合语境判断方向；要明确表示「替某人买、买给某人」时，推荐用 {p:pour}（acheter un cadeau {p:pour} sa sœur），而在店铺或商家处购买用 à la / au / chez（acheter du pain {p:à} la boulangerie、chez le boulanger）。另有一批高频形容词接名词补语时固定配 {p:à}：favorable {p:à}、opposé {p:à}、supérieur / inférieur {p:à}、sensible {p:à}、utile {p:à}、fidèle {p:à}；而形容词 prêt 接名词补语既可配 {p:à}（prêt à l'emploi / au départ），也常用 {p:pour}（prêt pour le départ / pour l'examen，两者均成立；接不定式的边界见「动词的介词搭配」）。",
           "formula": [
-            "从某人那里：emprunter / acheter / prendre / voler qqch {p:à} qqn",
-            "形容词 + {p:à}：prêt / favorable / opposé / supérieur / inférieur {p:à}"
+            "向 / 从某人借、买、拿、偷、取走：emprunter / acheter / prendre / voler / retirer qqch {p:à} qqn",
+            "消歧与店铺：买给某人推荐 acheter qqch {p:pour} qqn；店铺用 {p:à} la boulangerie / {p:chez} le boulanger",
+            "形容词 + {p:à} + 名词：favorable / opposé / supérieur / inférieur / sensible / utile / fidèle {p:à}；prêt 接名词可配 {p:à} 或 {p:pour}"
           ],
           "ex": [
             [
-              "J'ai emprunté ce livre {p:à} Julien et elle a acheté sa guitare {p:à} mon frère.",
-              "我向朱利安借了这本书，她从我哥哥那儿买了这把吉他。",
-              "向某人借 / 买均用 à，不用 de"
+              "J'ai emprunté ce livre {p:à} Julien et elle a acheté sa guitare d'occasion {p:à} mon frère.",
+              "我向朱利安借了这本书，她从我哥哥那里买了这把二手吉他。",
+              "emprunter / acheter qqch à qqn 表向某人借或从某人手里买"
             ],
             [
-              "Le conseil est favorable {p:à} ce projet, mais le syndicat y reste opposé, et nous sommes prêts {p:à} discuter.",
-              "议会赞成这个项目，但工会仍持反对态度，而我们准备好展开讨论。",
-              "favorable à、opposé à、prêt à"
+              "Pour éviter toute confusion, j'ai acheté ce pull {p:pour} mon fils, et j'achète mon pain {p:à} la boulangerie du coin.",
+              "为了避免歧义，我给儿子买了这件毛衣，而我在街角面包店买面包。",
+              "明确受益人推荐用 pour；在店铺购买用 à la boulangerie"
+            ],
+            [
+              "Un pickpocket a volé son portefeuille {p:à} un voyageur, puis un autre a arraché son sac {p:à} la passante.",
+              "一名扒手偷走了一名旅客的钱包，接着另一人抢走了女路人的包。",
+              "偷取与夺走（voler / arracher qqch à qqn）固定用 à"
+            ],
+            [
+              "Le conseil est favorable {p:à} ce projet, mais le syndicat reste opposé {p:à} cette réforme.",
+              "议会赞成这个项目，但工会仍然反对这项改革。",
+              "favorable à 与 opposé à 接名词补语"
+            ],
+            [
+              "Ce bilan est supérieur {p:à} nos attentes et très utile {p:aux} nouveaux arrivants.",
+              "这份结果超出我们的预期，而且对新来者非常有用。",
+              "supérieur à、utile à（à + les 缩合为 aux）"
+            ],
+            [
+              "Elle est très sensible {p:au} bruit et reste fidèle {p:à} ses principes.",
+              "她对噪音非常敏感，同时忠于自己的原则。",
+              "sensible à 与 fidèle à"
+            ],
+            [
+              "Notre équipe est prête {p:pour} le départ, et cet appareil est déjà prêt {p:à} l'emploi.",
+              "我们的团队做好出发准备，而且这台设备已经可以即开即用。",
+              "prêt 接名词可配 pour（prêt pour le départ）或 à（prêt à l'emploi）"
+            ],
+            [
+              "Les techniciens sont prêts {p:à} lancer les essais dès demain matin.",
+              "技术人员已准备好明天一早启动测试。",
+              "prêt à + 不定式（与 verbes-prep 边界衔接）"
             ]
           ]
         },
         {
           "id": "prep-de-cause-diff-adj",
           "tier": "advanced",
-          "group": "高频搭配与并列规则",
-          "h": "de 表生理情绪原因、增减差额、神态与常配 de 的形容词",
-          "text": "介词 {p:de} 还承担四类常见功能：不由自主的生理或情绪原因（mourir {p:de} faim、trembler {p:de} froid / {p:de} peur）；钟表快慢与统计增减幅度差额（avancer {p:de} cinq minutes、augmenter / baisser {p:de} 8 %，与 B2「比例与数字表达」一致）；伴随的语气或神态（d'un ton sec、d'un air triste）；以及一批高频形容词搭配（content {p:de}、fier {p:de}、sûr {p:de}、responsable {p:de}）。",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "de 表生理情绪原因、差额、神态与常配 de 的形容词",
+          "text": "介词 {p:de} 承担四类高频功能：不由自主的生理或情绪原因（mourir {p:de} faim、trembler {p:de} peur、pleurer {p:de} joie、rougir {p:de} honte，区别于主观行为动机的 par 与客观奖惩事由的 pour）；钟表快慢与统计增减差额（avancer / retarder {p:de} cinq minutes、augmenter / baisser {p:de} 8 %）；伴随的语气或神态（{p:d'}un ton sec、{p:d'}un air triste、{p:d'}une voix calme）；以及大批高频形容词的名词补语（content {p:de}、fier {p:de}、sûr {p:de}、responsable {p:de}、capable {p:de}、différent {p:de}、plein {p:de}，接不定式的边界见「动词的介词搭配」）。",
           "formula": [
-            "原因 / 差额：mourir {p:de} faim · trembler {p:de} peur · avancer / augmenter {p:de} + 数值",
-            "神态 / 形容词：{p:d'}un ton sec · content / fier / sûr / responsable {p:de}"
+            "生理 / 情绪原因：mourir {p:de} faim · trembler {p:de} peur · pleurer {p:de} joie · rougir {p:de} honte",
+            "差额与神态：avancer / retarder / augmenter / baisser {p:de} + 数值；{p:d'}un ton sec / {p:d'}une voix calme",
+            "形容词 + {p:de} + 名词：content / fier / sûr / responsable / capable / différent / plein {p:de}"
           ],
           "ex": [
             [
-              "Ma montre avance {p:de} cinq minutes, et les prix ont augmenté {p:de} 8 %.",
-              "我的表快五分钟，而且物价上涨了 8%。",
-              "快慢与增减差额用 de"
+              "Ma montre avance {p:de} cinq minutes, l'horloge retarde {p:de} dix minutes et les prix ont augmenté {p:de} 8 %.",
+              "我的表快五分钟，挂钟慢十分钟，而且物价上涨了 8%。",
+              "钟表快慢与统计增减差额均用 de"
             ],
             [
-              "Il m'a répondu {p:d'}un ton sec, mais la directrice est très fière {p:de} son équipe.",
-              "他用生硬的语气回答了我，不过女主管为她的团队感到非常自豪。",
-              "伴随语气用 d'un；fier 固定配 de"
+              "Il m'a répondu {p:d'}un ton sec et {p:d'}un air triste, mais la directrice est très fière {p:de} son équipe.",
+              "他用生硬的语气、带着忧伤的神情回答了我，不过女主管为她的团队感到非常自豪。",
+              "伴随语气神态 d'un ton sec / d'un air triste；形容词 fier 配 de"
+            ],
+            [
+              "À l'annonce du résultat, elle a pleuré {p:de} joie, tandis que son frère rougissait {p:de} honte.",
+              "听到结果公布时她喜极而泣，而她哥哥则羞红了脸。",
+              "不由自主的情绪反应原因用无冠词 de"
+            ],
+            [
+              "Elle n'est pas sûre {p:de} sa réponse, mais ce candidat est tout à fait capable {p:de} ce poste.",
+              "她对自己的回答没有十分把握，但这位候选人完全胜任这个职位。",
+              "sûr de 与 capable de 接名词补语"
+            ],
+            [
+              "Votre approche est très différente {p:de} la nôtre, et cette salle est pleine {p:de} livres anciens.",
+              "您的方法和我们的很不一样，而这间屋子摆满古书。",
+              "différent de 与 plein de"
+            ],
+            [
+              "Elle nous a rassurés {p:d'}une voix calme ; qui est responsable {p:de} l'organisation ?",
+              "她用平静的声音安抚了我们；谁负责组织工作？",
+              "神态语气 d'une voix calme；responsable 配 de"
+            ],
+            [
+              "Après cette longue marche sans déjeuner, il meurt {p:de} faim et l'enfant tremble {p:de} peur dans le noir.",
+              "没吃午饭走这么远，他饿得要命，孩子在黑暗中怕得发抖。",
+              "不由自主的生理与情绪反应原因用无冠词 de"
+            ],
+            [
+              "Cet hiver, la fréquentation du musée a baissé {p:de} 15 %, mais la directrice reste contente {p:de} la saison.",
+              "今年冬天博物馆客流量下降了 15%，但女馆长仍对这一季感到满意。",
+              "数值增减差额用 baisser de；形容词 content 固定配 de"
             ]
           ]
         },
         {
           "id": "prep-par-core",
           "tier": "advanced",
-          "group": "高频搭配与并列规则",
-          "h": "par 表经过、渠道、动机、分配与 commencer / finir par",
-          "text": "介词 {p:par} 涵盖五组高频场景：空间经过或透过（passer {p:par} Lyon、regarder {p:par} la fenêtre）；通信与寄送渠道（{p:par} courriel、{p:par} avion，区别于人乘飞机 en avion）；主观行为动机或偶然（{p:par} curiosité、{p:par} amour、{p:par} hasard，无冠词）；单位分配（deux fois {p:par} semaine、dix euros {p:par} personne，无冠词）；以及动词短语 commencer {p:par}（先……）和 finir {p:par} + 不定式（最终……）。",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "par 表经过、渠道、动机、天气、抓握、分配与先后",
+          "text": "介词 {p:par} 涵盖七类高频用法：空间经过或透过（passer {p:par} Lyon、regarder {p:par} la fenêtre，注意区别于表示「被视作、冒充」的 passer {p:pour}）；通信与寄送渠道（{p:par} courriel、{p:par} la poste、{p:par} avion，区别于人乘飞机 en avion）；主观行为动机或偶然（{p:par} curiosité、{p:par} amour、{p:par} hasard、{p:par} erreur，无冠词）；天气环境（{p:par} beau temps、{p:par} ce froid）；抓握的部位（prendre un enfant {p:par} la main）；按时间或人头的单位分配（deux fois {p:par} semaine、dix euros {p:par} personne，无冠词）；以及表示先后次序的 commencer {p:par} / finir {p:par} + 不定式或名词（主讲对比见「动词的介词搭配」）。",
           "formula": [
-            "{p:par} + 途径 / 渠道（par Lyon、par courriel）/ 动机（par hasard）/ 单位（par personne）",
-            "{v:commencer} {p:par} / {v:finir} {p:par} + 不定式（先做…… / 最终做了……）"
+            "经过 / 渠道：{p:par} Lyon · {p:par} la fenêtre（对比 passer {p:pour} 被视作）；{p:par} courriel / la poste / avion",
+            "动机 / 天气 / 抓握：{p:par} curiosité / hasard / erreur · {p:par} beau temps / ce froid · prendre {p:par} la main",
+            "分配与先后：deux fois {p:par} semaine · dix euros {p:par} personne · commencer / finir {p:par}"
           ],
           "ex": [
             [
-              "Nous sommes passés {p:par} Lyon et j'ai envoyé le colis {p:par} avion.",
-              "我们途经里昂，我还通过空运寄了包裹。",
-              "经过某地与寄送渠道均用 par"
+              "Nous sommes passés {p:par} Lyon, j'ai envoyé le colis {p:par} avion et la facture {p:par} courriel.",
+              "我们途经里昂，我通过空运寄了包裹，并通过电子邮件发了发票。",
+              "空间途经与寄送通信渠道均用 par"
             ],
             [
               "Il a commencé {p:par} remercier l'équipe, puis elle a fini {p:par} accepter.",
               "他先感谢了团队，随后她最终接受了。",
-              "commencer par / finir par + 不定式"
+              "commencer par / finir par + 不定式表先后顺序"
+            ],
+            [
+              "Ce quartier passe {p:pour} le plus calme de la ville, même si le tramway passe {p:par} cette avenue.",
+              "这个街区被公认为全城最安静的片区，尽管有轨电车经过这条大道。",
+              "passer pour（被视作）对比 passer par（途经）"
+            ],
+            [
+              "J'ai ouvert ce pli {p:par} erreur, je l'ai lu {p:par} curiosité et j'y ai trouvé ton adresse {p:par} hasard.",
+              "我误拆了这封信，出于好奇把它读完，并偶然在里面找到你的地址。",
+              "偶然与主观动机用无冠词 par（par erreur / par curiosité / par hasard）"
+            ],
+            [
+              "{p:Par} ce froid, il vaut mieux envoyer le dossier {p:par} la poste plutôt que de sortir.",
+              "在这样的严寒天气里，最好通过邮局寄送材料而不是出门。",
+              "天气条件 par ce froid 与寄送渠道 par la poste"
+            ],
+            [
+              "Le père prend l'enfant {p:par} la main avant de traverser ; la visite coûte dix euros {p:par} personne, deux fois {p:par} semaine.",
+              "父亲过马路前牵住孩子的手；参观费用每人十欧元，每周两次。",
+              "抓握部位 prendre par la main 与单位分配 par personne / par semaine"
+            ],
+            [
+              "{p:Par} beau temps, les enfants aiment regarder les sommets {p:par} la fenêtre du grenier.",
+              "天气晴朗时，孩子们喜欢透过阁楼窗户看山峰。",
+              "天气条件 par beau temps 与透过某处 regarder par la fenêtre"
             ]
           ]
         },
         {
           "id": "prep-pour-core",
           "tier": "advanced",
-          "group": "高频搭配与并列规则",
-          "h": "pour 表目的地、对象、原因与预计时长",
-          "text": "介词 {p:pour} 常用在四个方向：车船航班的目的地（le train {p:pour} Nice、le vol {p:pour} Lisbonne）；赠送或留交的对象（un cadeau {p:pour} toi、un colis {p:pour} madame Laurent）；停业、获罪、闻名或奖惩的客观原因（fermé {p:pour} travaux、condamné {p:pour} vol、connu {p:pour} ses vins，接已完成的动作则用 {p:pour} + 不定式过去时，如 puni pour avoir menti）；以及预计停留时长（partir {p:pour} trois jours）。",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "pour 表目的、目的地、对象、客观缘由、交换、完成不定式与预计时长",
+          "text": "介词 {p:pour} 承担七类高频功能：同主语目的（relire ses fiches {p:pour} réviser，完整目的体系与异主语 pour que 归「目的表达」）；车船航班与出发方向的目的地（le train {p:pour} Nice、partir {p:pour} Bordeaux）；赠送或留交的对象（un cadeau {p:pour} toi、un colis {p:pour} madame Laurent）；停业、获罪或闻名的客观缘由（fermé {p:pour} travaux、condamné {p:pour} vol、connu {p:pour} ses vins）；表示因已完成的动作而受奖、致谢或受罚时，常用 {p:pour} + 不定式过去时（puni {p:pour} {v:avoir menti}、remercié {p:pour} {v:avoir organisé}；注意 remercier、punir、féliciter 等动词亦可接 {p:de} + 不定式过去时，如 remercier qqn d'avoir répondu）；交换或对应价格（l'acheter {p:pour} vingt euros，价格亦可用 à）；以及与 partir / venir / rester 连用表示预计停留时长（partir {p:pour} trois jours，区别于实际持续时长 pendant；完整时间介词体系归「时间表达」）。",
           "formula": [
-            "{p:pour} + 目的地 / 对象 / 预计时长（le train pour Nice、partir pour trois jours）",
-            "{p:pour} + 原因名词（fermé pour travaux）/ {p:pour} + 不定式过去时（pour avoir menti）"
+            "目的 / 目的地 / 对象 / 交换：{p:pour} réviser · le train {p:pour} Nice · un cadeau {p:pour} toi · {p:pour} vingt euros",
+            "客观原因与过去动作：fermé {p:pour} travaux · connu {p:pour} ses vins · puni / remercié {p:pour}（或 {p:de}）+ 不定式过去时",
+            "预计停留时长：partir / venir {p:pour} trois jours（区别于实际持续 pendant）"
           ],
           "ex": [
             [
               "Le train {p:pour} Nice a du retard, et le musée est fermé {p:pour} travaux.",
               "开往尼斯的火车晚点，而且博物馆因施工关闭。",
-              "目的地与停业原因均用 pour"
+              "目的地与停业客观缘由均用 pour"
             ],
             [
               "Cette région est connue {p:pour} ses vins ; il a été puni {p:pour} {v:avoir menti}.",
               "这个地区以葡萄酒闻名；他因撒谎受了惩罚。",
-              "闻名原因用 connu pour；过去动作原因用 pour + 不定式过去时"
+              "闻名缘由 connu pour；已完成动作的原因常用 pour（或 de）+ 不定式过去时"
+            ],
+            [
+              "L'association l'a remerciée {p:pour} {v:avoir organisé} la collecte, puis elle est partie {p:pour} Bordeaux.",
+              "协会感谢她组织了募捐，随后她动身前往波尔多。",
+              "致谢已完成动作 pour avoir organisé（亦可接 d'avoir organisé）；出发目的地 partir pour"
+            ],
+            [
+              "Mathieu part à Toulouse {p:pour} trois jours ; j'ai laissé un colis {p:pour} madame Laurent.",
+              "马蒂厄要去图卢兹待三天；我给洛朗女士留了一个包裹。",
+              "预计停留时长 pour trois jours 与收件对象 pour madame Laurent"
+            ],
+            [
+              "J'ai trouvé cette lampe ancienne {p:pour} vingt euros sur une brocante.",
+              "我在跳蚤市场上花二十欧元淘到这盏旧台灯。",
+              "pour + 金额表示交换对价（成交价亦见 à）"
+            ],
+            [
+              "Cet homme a été condamné {p:pour} vol, alors que son associé a été félicité {p:pour} {v:avoir coopéré}.",
+              "这名男子因盗窃被判刑，而他的合伙人因配合调查受到表彰。",
+              "获罪罪名用 pour + 无冠词名词；已完成行为用 pour avoir coopéré"
+            ],
+            [
+              "Avant l'examen oral, elle relit ses fiches {p:pour} réviser les points essentiels.",
+              "口试前，她重读卡片以复习重点。",
+              "同主语动词不定式前用 pour 表目的（完整目的体系见「目的表达」）"
+            ],
+            [
+              "La directrice a remercié l'équipe {p:d'}{v:avoir répondu} si vite et l'élève a été puni {p:d'}{v:avoir menti}.",
+              "女主任感谢团队回复如此迅速，而这名学生因撒谎受了惩罚。",
+              "remercier / punir 接已完成动作亦可配 de + 不定式过去时"
             ]
           ]
         },
         {
           "id": "prep-repeat-coord",
           "tier": "advanced",
-          "group": "高频搭配与并列规则",
-          "h": "并列补语前重复介词 à 与 de",
-          "text": "当 et 或 ou 连接两个及以上独立的并列补语时，法语单音节介词 {p:à} 和 {p:de} 通常要在每一项前面重复（Il a écrit {p:à} Paul et {p:à} Marie；parler {p:de} l'économie et {p:de} l'environnement），不像中文常可共用一个介词。仅当并列名词合起来表示一个不可拆分的固定整体或同一套概念时（如 s'adresser aux élèves et professeurs de l'école、aux us et coutumes 或固定成对头衔），才偶见合用一次介词。",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "并列补语前重复介词 à / de / en（推荐规范、必重与省略例外）",
+          "text": "当 et 或 ou 连接两个及以上独立的并列名词补语时，单音节介词 {p:à}、{p:de}、{p:en} 在规范书面语中通常推荐逐项重复（annoncer la nouvelle {p:à} ses clients et {p:à} ses fournisseurs、parler {p:de} l'économie et {p:de} l'environnement、voyager {p:en} France et {p:en} Allemagne），但在部分日常或成组语境中省略第二个介词亦可接受，不应视为绝对错误。有两类情况则属于硬性边界：第一，并列人称重读代词前必须重复介词（{p:à} lui et {p:à} elle，不说 *à lui et elle），且同一动词所支配的并列补语不可中途误换介词（不说 *annoncer à ses clients et de ses fournisseurs）；第二，当并列项指同一人（{p:à} mon amie et collègue 仅一人，对比 {p:à} mon amie et {p:à} ma collègue 为两人）、构成固定整体（{p:en} son âme et conscience、{p:aux} us et coutumes）、约数范围（{p:de} cinq ou six ans）或作品专名（le début {p:de} Roméo et Juliette）时，通常不重复介词。",
           "formula": [
-            "并列独立补语：{p:à} A et {p:à} B；{p:de} A et {p:de} B（通常逐项重复）"
+            "独立并列名词（推荐重复）：{p:à} A et {p:à} B；{p:de} A et {p:de} B；{p:en} A et {p:en} B",
+            "必须重复与禁误换：人称代词 {p:à} lui et {p:à} elle；同动词并列不误换介词",
+            "不重复例外：同指一人（à mon amie et collègue）、固定整体（en son âme et conscience）、约数（de cinq ou six ans）、作品名"
           ],
           "ex": [
             [
               "La responsable a annoncé la nouvelle {p:à} ses clients et {p:à} ses fournisseurs.",
               "负责人向客户和供应商宣布了这个消息。",
-              "两个独立对象前重复介词 à"
+              "两个独立名词补语前推荐重复介词 à"
             ],
             [
-              "Il se souvient encore {p:de} ce voyage et {p:de} cette rencontre.",
-              "他还记得那次旅行和那次相遇。",
-              "两个并列补语前重复介词 de"
+              "Il se souvient encore {p:de} ce voyage et {p:de} cette rencontre, et il travaille {p:en} France et {p:en} Allemagne.",
+              "他还记得那次旅行和那次相遇，而且他在法国和德国工作。",
+              "独立并列补语前推荐重复 de 与 en"
+            ],
+            [
+              "J'ai confié le double des clés {p:à} lui et {p:à} elle avant mon départ.",
+              "出发前我把备用钥匙交给了他和她。",
+              "并列重读人称代词前必须重复介词 à"
+            ],
+            [
+              "J'ai demandé conseil {p:à} mon amie et collègue, alors que Luc a écrit {p:à} son amie et {p:à} sa collègue.",
+              "我向那位既是朋友又是同事的人请教，而吕克给他的朋友和他的同事分别写了信。",
+              "同指一人时不重复介词，重复则明确区分两个不同对象"
+            ],
+            [
+              "Ce jury a voté {p:en} son âme et conscience, et les enfants sont âgés {p:de} cinq ou six ans.",
+              "评审团凭良心投票，孩子们大约五六岁。",
+              "固定成对表达与约数区间不重复介词"
+            ],
+            [
+              "Les élèves étudient le début {p:de} Roméo et Juliette en cours de littérature.",
+              "学生们在文学课上学习《罗密欧与朱丽叶》的开篇。",
+              "作品专名作整体，内部不重复介词 de"
+            ],
+            [
+              "Pour cette démarche, vous pouvez écrire {p:à} la mairie ou {p:à} la préfecture.",
+              "办理这项手续，您可以致信市政厅或省政府。",
+              "ou 连接独立并列名词补语时同样推荐重复单音节介词 à"
             ]
           ]
         },
         {
           "id": "prep-en-confiance-croire",
-          "tier": "detail",
-          "group": "精细搭配边界",
-          "h": "信赖搭配 en：avoir confiance en vs faire confiance à，croire en vs croire à",
-          "text": "表示深层的信任或信念时，法语用介词 {p:en}：{v:avoir confiance} {p:en} qqn / qqch（信任某人 / 对……有信心）与 {v:croire} {p:en} qqn / qqch（信赖某人、坚信某种价值或能力）。注意区分近义结构：{v:faire confiance} 后接 {p:à}（faire confiance à qqn），而 {v:croire} {p:à} 多指相信某事存在或可行（croire aux fantômes、croire à ce projet）。",
+          "tier": "advanced",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "信赖与信念：avoir / faire confiance、croire à / en / dans",
+          "text": "表达信任与信念时，各搭配有明确边界与重叠区：{v:avoir confiance} 接人称代词或人名时必须用 {p:en}（avoir confiance {p:en} toi / {p:en} Martin，不说 *avoir confiance dans toi 或 *avoir confiance à toi）；接带定冠词的抽象名词时，{p:en} 与 {p:dans} 均成立（avoir confiance {p:en} l'avenir / {p:dans} l'avenir，在 le / la / les 前用 dans 常更自然，而书面偶见的 avoir confiance à 读到能认）。近义短语 {v:faire confiance} 则固定配 {p:à}（faire confiance {p:à} qqn / qqch）。{v:croire} {p:à} 按语义用于相信存在、属实或可行（接人或接物皆可，如 croire {p:aux} fantômes、croire {p:à} ce projet，遇 le / les 缩合为 au / aux）；{v:croire} {p:en} 表对人或价值的深层信赖（如 croire {p:en} lui / {p:en} toi / {p:en} ses capacités），接不带 le / les 的抽象名词或部分事物（书面亦见 croire en une nouvelle）时与 croire à 存在重叠，新闻和当代书面语中也常见 {v:croire} {p:dans} + 事物（读到能认，详见「动词的介词搭配」）。",
           "formula": [
-            "{v:avoir confiance} {p:en} qqn ↔ {v:faire confiance} {p:à} qqn",
-            "{v:croire} {p:en} qqn / qqch（信赖）↔ {v:croire} {p:à} qqch（相信存在 / 可行）"
+            "{v:avoir confiance} {p:en} + 人 / 代词（必用 en）；+ 定指名词可用 {p:en} / {p:dans}",
+            "{v:faire confiance} {p:à} qqn / qqch（固定配 à）",
+            "{v:croire} {p:à}（存在 / 属实 / 可行）↔ {v:croire} {p:en}（深层信赖）；当代书面亦见 croire {p:dans} + 事物"
           ],
           "ex": [
             [
               "J'ai entièrement confiance {p:en} toi, et je fais confiance {p:à} ton jugement.",
               "我完全信任你，我也相信你的判断。",
-              "avoir confiance 配 en；faire confiance 配 à"
+              "avoir confiance 接人必用 en；faire confiance 固定配 à"
             ],
             [
-              "Ses parents croient vraiment {p:en} ses capacités.",
-              "他的父母真心相信他的能力。",
-              "croire en 表深层信赖"
+              "Les chercheurs gardent confiance {p:dans} l'avenir et {p:en} l'efficacité de cette méthode.",
+              "研究人员对未来以及这种方法的有效性保持信心。",
+              "avoir / garder confiance 后接定指名词，dans 与 en 均可"
+            ],
+            [
+              "Tes parents croient vraiment {p:en} tes capacités et {p:en} toi, mais ton frère ne croit pas {p:aux} fantômes.",
+              "你的父母真心信赖你的能力和你本人，但你弟弟不相信鬼怪存在。",
+              "croire en 表信赖能力与人；croire à 表相信存在"
+            ],
+            [
+              "Le directeur fait confiance {p:à} son adjointe parce qu'il a pleine confiance {p:en} sa rigueur.",
+              "主任信任他的副手，因为他充分信赖她的严谨。",
+              "faire confiance à 对比 avoir confiance en"
+            ],
+            [
+              "Cet éditorial explique pourquoi les électeurs croient moins {p:dans} les promesses rapides.",
+              "这篇社论阐释选民为何不再那么轻信速成承诺。",
+              "新闻书面语中 croire dans + 事物（读到能认）"
+            ],
+            [
+              "Malgré ces retards, les habitants ont confiance {p:dans} la solidité du pont et {p:en} la compétence des ingénieurs.",
+              "尽管有所延误，居民们依然相信大桥的稳固与工程师的能力。",
+              "avoir confiance 接带定冠词的抽象名词时 dans 与 en 均成立"
             ]
           ]
         },
         {
           "id": "prep-unit-price-le",
-          "tier": "detail",
-          "group": "精细搭配边界",
-          "h": "按重量 / 长度计单价用定冠词（le kilo / au kilo）",
-          "text": "买菜或标价时，按重量、长度、容积或打计单价，法语直接用定冠词（trois euros {a:le} kilo、quatre euros la douzaine，也可说 au kilo；与 B2「冠词的细节」一致）。切勿把 par 与定冠词混写成 *par le kilo（par 表按人头或时间分配时不加冠词：dix euros par personne、deux fois par semaine；商业标价中亦可见无冠词的 par kilo）。",
+          "tier": "advanced",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "按重量 / 长度计单价用定冠词（le kilo / au kilo）与 par 分配边界",
+          "text": "标价或买菜时，按重量、长度、容积或打计单价，法语最常用定冠词直接引出单位（trois euros {a:le} kilo、quatre euros {a:la} douzaine、deux euros {a:le} litre，与「冠词的细节」一致），表示「按……计价出售」也常用 {p:au}（vendre {p:au} kilo / {p:au} mètre）。切勿把分配介词 par 与定冠词混写成 *par le kilo：par 表按人头或时间分配时必须不加冠词（dix euros {p:par} personne、deux fois {p:par} semaine）；商业标价中也偶见无冠词的 {p:par} kilo（读到能认，不判错）。",
           "formula": [
-            "重量 / 长度单价：数字 + euros + {a:le} kilo / {a:la} douzaine / {p:au} kilo（不说 *par le kilo）"
+            "单价标法：数字 + euros + {a:le} kilo / {a:la} douzaine / {a:le} litre；出售方式：vendre {p:au} kilo / {p:au} mètre",
+            "禁止混写 *par le kilo；按人头 / 时间分配用无冠词 {p:par} personne / {p:par} semaine"
           ],
           "ex": [
             [
               "Ces pêches coûtent trois euros {a:le} kilo, ou quatre euros {a:la} barquette.",
               "这些桃子三欧元一公斤，或者四欧元一盒。",
-              "单价直接用定冠词 le / la"
+              "按重量或包装计单价用定冠词 le / la"
             ],
             [
-              "On vend aussi ce fromage {p:au} kilo, mais le billet coûte dix euros {p:par} personne.",
-              "这种奶酪也按公斤卖，而门票按每人十欧元计价。",
-              "单价用 au / le kilo；按人头分配用无冠词 par personne"
+              "On vend ce fromage {p:au} kilo et ce tissu {p:au} mètre, mais le billet coûte dix euros {p:par} personne.",
+              "这种奶酪按公斤卖，这种布料按米卖，而门票每人十欧元。",
+              "按单位出售用 au；按人头分配用无冠词 par"
+            ],
+            [
+              "Au marché, les œufs fermiers se vendent quatre euros {a:la} douzaine et le lait deux euros {a:le} litre.",
+              "在集市上，农场鸡蛋四欧元一打，牛奶两欧元一升。",
+              "计量单价用定冠词 la douzaine、le litre"
+            ],
+            [
+              "Sur le tarif de gros, le prix est affiché à six euros {p:par} kilo pour les restaurateurs.",
+              "在批发价目表上，面向餐饮业者的标价为每公斤六欧元。",
+              "商业标价中无冠词 par kilo 属规范可见用法（读到能认）"
+            ]
+          ]
+        },
+        {
+          "id": "prep-sans-compound",
+          "tier": "advanced",
+          "group": "高频搭配、复合介词与并列规则",
+          "h": "sans 的名词与不定式结构及常见复合介词边界",
+          "text": "介词 {p:sans} 本身带否定含义：接泛指名词时不加不定冠词或部分冠词（un café {p:sans} sucre、{p:sans} difficulté，不说 *sans de manteau），但在特指某物或强调「连一个也没有」时保留限定词（{p:sans} mon passeport、{p:sans} un mot、{p:sans} le moindre doute）；接动词时可用简单不定式表伴随（{p:sans} hésiter）或完成不定式表先前未发生（{p:sans} {v:avoir lu}），并可直接替代 ne 搭配 rien / personne（{p:sans} rien dire、{p:sans} prévenir personne）。常见复合介词须守住形式边界：{p:par rapport à}（与……相比，详见「比较的细化」，区别于带分词主语指向限制的 comparé à）和 {p:quant à}（至于，注意区别于时间连词 quand）遇 le / les 必须缩合为 au / aux；{p:malgré} 直接接名词，规范语体一般避免接 que 从句（但固定短语 malgré qu'il en ait 获法兰西学院词典收录）；{p:grâce à} 引出积极原因，{p:à cause de} 引出消极原因，{p:faute de} 后常接无冠词名词或不定式。",
+          "formula": [
+            "{p:sans} + 无冠词泛指名词（sans sucre）↔ 特指 / 强调留限定词（sans mon passeport、sans un mot）",
+            "{p:sans} + 简单 / 完成不定式（sans hésiter、sans avoir lu、sans rien dire、sans prévenir personne）",
+            "{p:par rapport au/aux} · {p:quant au/aux} · {p:malgré} + 名词 · {p:grâce à} / {p:à cause de} / {p:faute de}"
+          ],
+          "ex": [
+            [
+              "Il boit son café {p:sans} sucre et il est sorti {p:sans} manteau malgré le vent.",
+              "他喝不加糖的咖啡，而且不顾大风没穿外套就出门了。",
+              "sans 后泛指名词不加冠词；malgré 直接接名词"
+            ],
+            [
+              "Tu ne peux pas embarquer {p:sans} ton passeport, et il a quitté la salle {p:sans} un mot.",
+              "没有护照你不能登机，而他一言不发地离开了大厅。",
+              "特指物留 ton，强调「连一句也没有」留 un"
+            ],
+            [
+              "Elle a accepté {p:sans} hésiter, mais il a signé le contrat {p:sans} {v:avoir lu} les annexes.",
+              "她毫不犹豫地接受了，但他没看附件就签了合同。",
+              "sans + 简单不定式与完成不定式"
+            ],
+            [
+              "Les ventes ont progressé de 10 % {p:par rapport au} trimestre précédent et de 15 % {p:par rapport aux} prévisions.",
+              "销售额较上一季度增长了 10%，较预期增长了 15%。",
+              "par rapport à 遇 le / les 缩合为 par rapport au / aux"
+            ],
+            [
+              "{p:Quant aux} nouveaux horaires, nous les publierons lundi ; le projet a réussi {p:grâce à} son soutien.",
+              "至于新的时间表，我们周一公布；项目靠他的支持取得成功。",
+              "quant à 遇 les 缩合为 quant aux；积极原因用 grâce à"
+            ],
+            [
+              "Le vol a été annulé {p:à cause du} brouillard, et l'atelier ferme {p:faute de} financements.",
+              "航班因大雾取消，工作坊则因缺乏资金而关闭。",
+              "消极原因用 à cause de（缩合为 du）；缺乏原因用 faute de + 无冠词名词"
+            ],
+            [
+              "Il est reparti {p:sans} rien dire et {p:sans} prévenir personne avant son départ.",
+              "他离开前一言不发，也没有通知任何人。",
+              "sans 已含否定不加 ne：rien 置不定式前，personne 置不定式后"
+            ]
+          ]
+        },
+        {
+          "id": "prep-en-determiner-exceptions",
+          "tier": "detail",
+          "group": "辨认与书面例外",
+          "h": "en 后带限定词的固定表达与材料 de 的书面用法（读到能认）",
+          "text": "尽管 {p:en} 在多数自由搭配中不带限定词，但一批高频固定短语保留定冠词、主有词、指示词或不定冠词，属于必须辨认的历史与习惯用法（读到能认）：{p:en l'}absence de（在……缺席时）、{p:en l'}honneur de（为向……致敬）、{p:en} son nom（以他的名义）、{p:en} ce moment（此刻）、{p:en} un mot（总而言之）、{p:en l'}an 2000（在 2000 年）、{p:en l'}occurrence（在此情形下）、{p:en la} matière（在这方面）、{p:en} tout cas（无论如何）。此外，表达制作材料时，讲究书面语、文学描写或固定搭配中常用 {p:de} 代替日常的 en（une statue {p:de} marbre、une boîte {p:de} bois、fait {p:de} pierre，读到能认，不判错）。",
+          "formula": [
+            "en + 限定词固定表达：{p:en l'}absence de · {p:en l'}honneur de · {p:en} son nom · {p:en} ce moment · {p:en} un mot · {p:en la} matière",
+            "书面材料 {p:de}：une statue {p:de} marbre · une table {p:de} bois · fait {p:de} pierre（读到能认）"
+          ],
+          "ex": [
+            [
+              "{p:En l'}absence de la directrice, son adjoint parle {p:en} son nom devant l'assemblée.",
+              "女主任缺席时，她的副手代表她在大会上发言。",
+              "固定表达 en l'absence de 与 en son nom 保留限定词（读到能认）"
+            ],
+            [
+              "Un dîner est organisé {p:en l'}honneur des lauréats ; {p:en} ce moment, la salle se remplit.",
+              "一场晚宴为获奖者举行；此刻大厅正在坐满。",
+              "en l'honneur de 与 en ce moment 保留限定词（读到能认）"
+            ],
+            [
+              "{p:En} un mot, cette loi entrée en vigueur {p:en l'}an 2000 fait référence {p:en la} matière.",
+              "总而言之，这部 2000 年生效的法律在这方面具有权威地位。",
+              "en un mot、en l'an 2000、en la matière（读到能认）"
+            ],
+            [
+              "Au centre de la cour se dresse une statue {p:de} marbre blanc posée sur un socle fait {p:de} pierre.",
+              "庭院中央矗立着一座白色大理石雕像，安放在石制底座上。",
+              "书面描写材质可用 de（de marbre、fait de pierre，读到能认）"
             ]
           ]
         }
@@ -19049,7 +19426,7 @@
       "traps": [],
       "tables": [
         {
-          "title": "五大介词 à / de / en / par / pour 速查表",
+          "title": "五大介词 à / de / en / par / pour 与 sans 速查表",
           "role": "quickref",
           "headers": [
             "介词",
@@ -19059,28 +19436,33 @@
           "rows": [
             [
               "{p:à}",
-              "用途、配料特征、步行骑行、从某人那里、形容词",
-              "une tasse {p:à} café、tarte {p:aux} pommes、{p:à} pied、emprunter {p:à}、prêt {p:à}"
+              "用途、配料特征、步行骑行、从某人借买偷、形容词",
+              "tasse {p:à} café、tarte {p:aux} pommes、{p:à} pied、emprunter {p:à}、favorable {p:à}"
             ],
             [
               "{p:de}",
               "内容数量、类别、生理情绪原因、差额、神态、形容词",
-              "une tasse {p:de} café、billet {p:de} train、mourir {p:de} faim、augmenter {p:de} 8 %、fier {p:de}"
+              "tasse {p:de} café、billet {p:de} train、mourir {p:de} faim、augmenter {p:de} 8 %、fier {p:de}"
             ],
             [
               "{p:en}",
-              "无冠词：材料、封闭交通、状态、穿着、分割、语言、信赖",
+              "无冠词：材料、封闭交通、状态、穿着、分割、身份、语言、信赖",
               "{p:en} bois、{p:en} métro、{p:en} panne、{p:en} noir、couper {p:en} deux、confiance {p:en}"
             ],
             [
               "{p:par}",
-              "经过、渠道、主观动机、单位分配、先 / 最终",
-              "passer {p:par} Lyon、{p:par} courriel、{p:par} hasard、{p:par} personne、finir {p:par}"
+              "经过、渠道、动机、天气、抓握、分配、先 / 最终",
+              "passer {p:par} Lyon、{p:par} courriel、{p:par} hasard、{p:par} beau temps、{p:par} personne、finir {p:par}"
             ],
             [
               "{p:pour}",
-              "目的地、对象、客观原因、预计时长",
-              "le train {p:pour} Nice、fermé {p:pour} travaux、puni {p:pour} avoir menti、{p:pour} trois jours"
+              "目的、目的地、对象、客观缘由、完成不定式、交换、预计时长",
+              "{p:pour} réviser、train {p:pour} Nice、fermé {p:pour} travaux、puni {p:pour} avoir menti、{p:pour} trois jours"
+            ],
+            [
+              "{p:sans} / 复合",
+              "无冠词否定、不定式否定、对比与因果复合介词",
+              "{p:sans} sucre、{p:sans} avoir lu、{p:par rapport au}、{p:quant au}、{p:faute de}、{p:malgré}"
             ]
           ]
         },
@@ -19106,7 +19488,33 @@
             [
               "une tasse {p:en} porcelaine / un verre {p:en} cristal",
               "{p:en} 表制作材料",
-              "瓷杯 / 水晶杯（材质）"
+              "瓷杯 / 水晶杯（材质，书面亦见 de）"
+            ]
+          ]
+        },
+        {
+          "title": "三种原因介词 de / par / pour 对照",
+          "tag": "prep-de-cause-diff-adj",
+          "headers": [
+            "介词",
+            "原因类型",
+            "典型例词"
+          ],
+          "rows": [
+            [
+              "{p:de}",
+              "不由自主的生理或情绪反应",
+              "mourir {p:de} faim、trembler {p:de} peur、pleurer {p:de} joie"
+            ],
+            [
+              "{p:par}",
+              "行为人的主观动机或偶然",
+              "{p:par} curiosité、{p:par} amour、{p:par} hasard、{p:par} erreur"
+            ],
+            [
+              "{p:pour}",
+              "停业、获罪、闻名或奖惩的客观事由",
+              "fermé {p:pour} travaux、condamné {p:pour} vol、puni {p:pour} avoir menti"
             ]
           ]
         }
@@ -19115,19 +19523,25 @@
         {
           "wrong": "Ce matin, j'ai bu une tasse à café.",
           "right": "Ce matin, j'ai bu une tasse {p:de} café.",
-          "why": "混淆了用途与内容。une tasse à café 是「咖啡杯」；喝进肚子的「一杯咖啡」表内容，用 de。",
+          "why": "混淆了用途与内容。une tasse à café 是「咖啡杯」；动词 boire 后喝进肚子的「一杯咖啡」表内容，须用 de。",
           "tag": "prep-de-content-cat"
         },
         {
           "wrong": "Je vais au bureau en pied.",
           "right": "Je vais au bureau {p:à} pied.",
-          "why": "把封闭交通工具用的 en 套到了步行上。「步行」固定说 à pied。",
+          "why": "把封闭交通工具用的 en 套到了步行上。「步行」固定说 à pied，不说 *en pied。",
+          "tag": "prep-transport"
+        },
+        {
+          "wrong": "Je suis venu au lycée à bus.",
+          "right": "Je suis venu au lycée {p:en} bus.",
+          "why": "把步行或骑行用的 à 套到了封闭公交车上。坐在里面的无冠词交通工具须用 en，不说 *à bus。",
           "tag": "prep-transport"
         },
         {
           "wrong": "Je t'attends en ma voiture.",
           "right": "Je t'attends {p:dans} ma voiture.",
-          "why": "en 后面接不带冠词的泛指名词（en voiture）；加上限定词 ma 指具体一辆车时改用 dans。",
+          "why": "en 后面通常接无冠词泛指名词（en voiture）；加上限定词 ma 指具体一辆车时须改用 dans。",
           "tag": "prep-en-vs-dans"
         },
         {
@@ -19137,29 +19551,47 @@
           "tag": "prep-a-from-person-adj"
         },
         {
-          "wrong": "J'ai écrit à Paul et Marie.",
-          "right": "J'ai écrit {p:à} Paul et {p:à} Marie.",
-          "why": "按中文习惯省略了第二个介词。并列独立补语前通常重复单音节介词 à 和 de。",
+          "wrong": "J'ai confié la clé à lui et elle.",
+          "right": "J'ai confié la clé {p:à} lui et {p:à} elle.",
+          "why": "按中文习惯在第二个并列人称代词前省掉了介词。并列重读人称代词前必须重复介词 à，不说 *à lui et elle。",
           "tag": "prep-repeat-coord"
+        },
+        {
+          "wrong": "La responsable a annoncé la nouvelle à ses clients et de ses fournisseurs.",
+          "right": "La responsable a annoncé la nouvelle {p:à} ses clients et {p:à} ses fournisseurs.",
+          "why": "annoncer qqch à qqn 支配介词 à，并列第二项须保持同一介词 à，不能中途误换成 de（不说 *annoncer à ses clients et de ses fournisseurs）。",
+          "tag": "prep-repeat-coord"
+        },
+        {
+          "wrong": "J'ai entièrement confiance dans toi.",
+          "right": "J'ai entièrement confiance {p:en} toi.",
+          "why": "虽然 avoir confiance 后接定指名词可用 dans，但接人称代词或人名时必须用 en，不说 *avoir confiance dans toi 或 *avoir confiance à toi。",
+          "tag": "prep-en-confiance-croire"
         },
         {
           "wrong": "Ces tomates coûtent trois euros par le kilo.",
           "right": "Ces tomates coûtent trois euros {a:le} kilo.",
-          "why": "把分配介词 par 和定冠词 le 混在一起。按重量计单价直接用定冠词 le kilo（或 au kilo），不说 *par le kilo。",
+          "why": "把分配介词 par 和定冠词 le 混在一起。按重量计单价用定冠词 le kilo（或 au kilo），不说 *par le kilo。",
           "tag": "prep-unit-price-le"
+        },
+        {
+          "wrong": "Il est sorti sans de manteau.",
+          "right": "Il est sorti {p:sans} manteau.",
+          "why": "按否定句 ne … pas de 类推在 sans 后多加了 de。sans 后接泛指名词不加冠词或 de，不说 *sans de manteau。",
+          "tag": "prep-sans-compound"
         }
       ],
       "pairs": [
         {
           "a": "Elle a posé une tasse à café sur la table.",
           "b": "Elle a posé une tasse de café sur la table.",
-          "d": "à 表用途（咖啡杯）；de 表内容（一杯咖啡）",
+          "d": "à 表用途（空咖啡杯）；de 表内容（一杯咖啡）",
           "tag": "prep-de-content-cat"
         },
         {
           "a": "Il va au travail à vélo.",
           "b": "Il va au travail en vélo.",
-          "d": "标准书面语与考试推荐 à vélo（与 à pied、à cheval 一致）；日常口语中 en vélo 也很常见，属于语体差异而非绝对错误",
+          "d": "规范书面语与考试推荐 à vélo；日常口语中 en vélo 同样常见，属于语体差异而非语法错误",
           "tag": "prep-transport"
         },
         {
@@ -19175,10 +19607,16 @@
           "tag": "prep-en-vs-dans"
         },
         {
-          "a": "Il a emprunté ce dossier à sa collègue.",
-          "b": "Il a emprunté ce dossier pour sa collègue.",
-          "d": "emprunter qqch à qqn 是「向某人借」；换成 pour 则是「替某人借」",
+          "a": "Il a acheté cette guitare à son frère.",
+          "b": "Il a acheté cette guitare pour son frère.",
+          "d": "acheter qqch à qqn 在语境下可指从某人手里买（也可指买给某人）；用 pour 则明确表示买给或替某人买",
           "tag": "prep-a-from-person-adj"
+        },
+        {
+          "a": "J'ai écrit à mon amie et collègue.",
+          "b": "J'ai écrit à mon amie et à ma collègue.",
+          "d": "不重复介词指同一人（既是朋友又是同事）；重复介词则指两位不同的人",
+          "tag": "prep-repeat-coord"
         }
       ],
       "tagAliases": {
@@ -19193,102 +19631,787 @@
         "t3": "prep-repeat-coord"
       },
       "drillPatches": [
-        { "match": "Notre machine à laver est en panne.", "g": "prep-a-use-feature" },
-        { "match": "Je voudrais un kilo de tomates et une tarte aux pommes.", "g": "prep-a-use-feature" },
-        { "match": "J'ai emprunté ce livre à Julien.", "g": "prep-a-from-person-adj" },
-        { "match": "Elle a acheté sa guitare d'occasion à mon frère.", "g": "prep-a-from-person-adj" },
-        { "match": "C'est l'actrice aux cheveux roux qui joue le rôle principal.", "g": "prep-a-use-feature" },
-        { "match": "Comme le bébé dormait, ils se sont parlé à voix basse.", "g": "prep-a-use-feature" },
-        { "match": "Le conseil municipal est favorable à ce projet de tramway.", "g": "prep-a-from-person-adj" },
-        { "match": "Un pickpocket a volé son portefeuille à ce voyageur sur le quai.", "g": "prep-a-from-person-adj" },
-        { "match": "Le syndicat reste fermement opposé à cette réforme.", "g": "prep-a-from-person-adj" },
-        { "match": "Ce pull fragile doit être lavé à la main.", "g": "prep-a-use-feature" },
-        { "match": "Les résultats de cette année sont nettement supérieurs de ceux de l'an dernier.", "g": "prep-a-from-person-adj" },
-        { "match": "Nous sommes prêts à signer le contrat dès demain matin.", "g": "prep-a-from-person-adj" },
-        { "match": "Camille a prêté ce dictionnaire à Thomas.", "g": "prep-a-from-person-adj" },
-        { "match": "Ma montre avance de cinq minutes.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Il tremblait de peur.", "g": "prep-de-cause-diff-adj" },
-        { "match": "J'ai réservé un billet de train pour Bordeaux vendredi soir.", "g": "prep-de-content-cat" },
-        { "match": "Nous avons remplacé la vieille table de nuit par un modèle plus grand.", "g": "prep-de-content-cat" },
-        { "match": "En un an, le prix de l'électricité a augmenté de 8 %.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Il m'a répondu d'un ton sec avant de raccrocher.", "g": "prep-de-cause-diff-adj" },
-        { "match": "La directrice est très fière de son équipe après ce succès.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Elle n'est pas tout à fait sûre de sa réponse.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Nous n'avons rien mangé depuis ce matin : je meurs de faim !", "g": "prep-de-cause-diff-adj" },
-        { "match": "Qui est responsable de l'organisation de cette conférence ?", "g": "prep-de-cause-diff-adj" },
-        { "match": "Pour faire cette pâte à crêpes, il faut deux cents grammes de farine.", "g": "prep-de-content-cat" },
-        { "match": "La fréquentation du musée a baissé par 15 % cet hiver.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Il est très content avec son nouvel appartement.", "g": "prep-de-cause-diff-adj" },
-        { "match": "Elle a regardé la vieille photo d'un air triste.", "g": "prep-de-cause-diff-adj" },
-        { "match": "C'est une table en bois.", "g": "prep-en-generic-state" },
-        { "match": "Ma voiture est en panne.", "g": "prep-en-generic-state" },
-        { "match": "Après deux semaines de repos, Marc est de nouveau en forme.", "g": "prep-en-generic-state", "z": "经过两周休息，马克又恢复好状态。" },
-        { "match": "À gauche sur la photo, l'homme en noir est le chef d'orchestre.", "g": "prep-en-generic-state" },
-        { "match": "Ce roman japonais a été traduit en français l'année dernière.", "g": "prep-en-generic-state" },
-        { "match": "Malgré les difficultés, j'ai entièrement confiance en toi.", "g": "prep-en-confiance-croire" },
-        { "match": "Dépêche-toi, sinon nous allons arriver en retard au concert !", "g": "prep-en-generic-state" },
-        { "match": "Partageons cette pomme : coupe-la en deux, s'il te plaît.", "g": "prep-en-generic-state" },
-        { "match": "La mairie a transformé cette ancienne gare en médiathèque.", "g": "prep-en-generic-state" },
-        { "match": "Quand il a vu la facture, le client s'est mis à colère.", "g": "prep-en-generic-state" },
-        { "match": "Au bureau, personne ne vient dans jean le lundi.", "g": "prep-en-generic-state" },
-        { "match": "Ses parents croient vraiment en ses capacités.", "g": "prep-en-confiance-croire" },
-        { "match": "Nous sommes passés par Lyon pour aller à Marseille.", "g": "prep-par-core" },
-        { "match": "Il fait du sport deux fois par semaine.", "g": "prep-par-core" },
-        { "match": "Après une longue discussion, elle a fini par accepter.", "g": "prep-par-core" },
-        { "match": "J'ai ouvert la lettre par curiosité.", "g": "prep-par-core" },
-        { "match": "C'est combien ? — Trois euros le kilo.", "g": "prep-unit-price-le" },
-        { "match": "Je vous enverrai la confirmation par courriel dès demain.", "g": "prep-par-core" },
-        { "match": "J'ai envoyé ce colis par avion pour qu'il arrive avant Noël.", "g": "prep-par-core" },
-        { "match": "Nous nous sommes rencontrés tout à fait par hasard dans le train.", "g": "prep-par-core" },
-        { "match": "Avant d'aborder le budget, le président a commencé par remercier les bénévoles.", "g": "prep-par-core" },
-        { "match": "Le billet d'entrée coûte douze euros pour personne.", "g": "prep-par-core" },
-        { "match": "Pendant tout le trajet, l'enfant a regardé par la fenêtre.", "g": "prep-par-core" },
-        { "match": "Finalement, les voisins ont accepté notre proposition.", "g": "prep-par-core" },
-        { "match": "Le musée est fermé pour travaux.", "g": "prep-pour-core" },
-        { "match": "Attention, le train pour Nice partira finalement de la voie 4.", "g": "prep-pour-core" },
-        { "match": "Nous avons choisi ce roman historique pour toi.", "g": "prep-pour-core" },
-        { "match": "Cette région est connue dans le monde entier pour ses vins.", "g": "prep-pour-core" },
-        { "match": "Cet homme a été condamné pour vol à six mois de prison avec sursis.", "g": "prep-pour-core" },
-        { "match": "Mathieu part à Toulouse pour trois jours la semaine prochaine.", "g": "prep-pour-core" },
-        { "match": "J'ai laissé un colis à l'accueil pour madame Laurent.", "g": "prep-pour-core" },
-        { "match": "L'exposition est temporairement fermée par rénovation jusqu'au 15 juin.", "g": "prep-pour-core" },
-        { "match": "Le vol pour Lisbonne partira de la porte B12 dans vingt minutes.", "g": "prep-pour-core" },
-        { "match": "Je voudrais une tasse de thé, s'il vous plaît.", "g": "prep-de-content-cat" },
-        { "match": "J'ai rangé les tasses à café dans le placard du haut.", "g": "prep-a-use-feature" },
-        { "match": "Chaque matin avant de sortir, elle boit un grand bol de lait chaud.", "g": "prep-de-content-cat" },
-        { "match": "Dans ce magasin de vaisselle, nous avons acheté quatre verres à eau et une carafe.", "g": "prep-a-use-feature" },
-        { "match": "Il fait très chaud aujourd'hui : veux-tu un grand verre d'eau fraîche ?", "g": "prep-de-content-cat" },
-        { "match": "Il était glacé en rentrant, alors je lui ai préparé une tasse à chocolat chaud.", "g": "prep-de-content-cat" },
-        { "match": "Peux-tu sortir les verres à vin du lave-vaisselle ?", "g": "prep-a-use-feature" },
-        { "match": "Apporte-moi un verre à eau, s'il te plaît.", "g": "prep-de-content-cat" },
-        { "match": "Elle habite dans une petite ville du Sud.", "g": "prep-en-vs-dans" },
-        { "match": "Ils ont préféré vivre en banlieue.", "g": "prep-en-vs-dans" },
-        { "match": "Monte dans ma voiture, je te dépose à la gare.", "g": "prep-en-vs-dans" },
-        { "match": "Samedi après-midi, nous allons faire des courses en ville.", "g": "prep-en-vs-dans" },
-        { "match": "J'ai oublié mon parapluie dans le train de huit heures.", "g": "prep-en-vs-dans" },
-        { "match": "En été, les rues sont très calmes dans ce petit village.", "g": "prep-en-vs-dans" },
-        { "match": "Nous avons passé une heure bloqués en cet avion avant le décollage.", "g": "prep-en-vs-dans" },
-        { "match": "Après dix ans à Paris, ils se sont installés en province.", "g": "prep-en-vs-dans" },
-        { "match": "Mon cousin travaille en ville.", "g": "prep-en-vs-dans" },
-        { "match": "Je rentre à pied.", "g": "prep-transport" },
-        { "match": "Pendant leurs vacances en Camargue, ils ont fait une promenade à cheval.", "g": "prep-transport" },
-        { "match": "Aux heures de pointe, il vaut mieux traverser Paris en métro.", "g": "prep-transport" },
-        { "match": "De Paris à Brest, on met environ une heure en avion.", "g": "prep-transport" },
-        { "match": "Pour éviter les embouteillages, Léo va au lycée à vélo tous les matins.", "g": "prep-transport" },
-        { "match": "Quand il pleut, les écoliers vont à l'école en bus.", "g": "prep-transport" },
-        { "match": "La boulangerie n'est qu'à cinq minutes, j'y vais toujours en pied.", "g": "prep-transport" },
-        { "match": "Ce matin, j'ai laissé ma voiture au garage et je suis venu à bus.", "g": "prep-transport" },
-        { "match": "Depuis le printemps, Claire fait presque tous ses trajets à vélo.", "g": "prep-transport" },
-        { "match": "La responsable a annoncé la nouvelle à ses clients et à ses fournisseurs.", "g": "prep-repeat-coord" },
-        { "match": "Dans son roman, l'autrice parle de son enfance et de ses voyages.", "g": "prep-repeat-coord", "z": "女作家在小说里讲述她的童年和她的旅行。" },
-        { "match": "Cette année, l'exposition aura lieu à Nantes et à Strasbourg.", "g": "prep-repeat-coord" },
-        { "match": "N'oublie pas d'envoyer le compte rendu à ta collègue et à ton responsable.", "g": "prep-repeat-coord" },
-        { "match": "Le journaliste a parlé de l'économie et de l'environnement.", "g": "prep-repeat-coord" },
-        { "match": "Nous avons offert des fleurs à la mariée et ses parents.", "g": "prep-repeat-coord" },
-        { "match": "Le succès de ce projet dépend de votre attention et votre régularité.", "g": "prep-repeat-coord" },
-        { "match": "Il se souvient encore de ce voyage et de cette rencontre.", "g": "prep-repeat-coord" },
-        { "match": "Nous avons téléphoné à Hugo. Nous avons aussi téléphoné à Clara.", "g": "prep-repeat-coord" },
-        { "match": "Ce documentaire parle de la mer. Il parle aussi de la montagne.", "g": "prep-repeat-coord" }
+        {
+          "match": "Notre machine à laver est en panne.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Je voudrais un kilo de tomates et une tarte aux pommes.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "J'ai emprunté ce livre à Julien.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Elle a acheté sa guitare d'occasion à mon frère.",
+          "g": "prep-a-from-person-adj",
+          "h": "表示「从某人那里买」",
+          "e": {
+            "de": "句中 acheté 配提示「从某人那里买」接 mon frère 固定用 acheter qqch à qqn，不能用 de",
+            "par": "主动句主语 Elle 已明确，acheté 后引出卖方 mon frère 不能用 par",
+            "en": "acheté 后引出卖方 mon frère 不能用 en，固定用 à"
+          }
+        },
+        {
+          "match": "C'est l'actrice aux cheveux roux qui joue le rôle principal.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Comme le bébé dormait, ils se sont parlé à voix basse.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Le conseil municipal est favorable à ce projet de tramway.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Un pickpocket a volé son portefeuille à ce voyageur sur le quai.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Le syndicat reste fermement opposé à cette réforme.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Ce pull fragile doit être lavé à la main.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Les résultats de cette année sont nettement supérieurs de ceux de l'an dernier.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Nous sommes prêts à signer le contrat dès demain matin.",
+          "g": "prep-a-from-person-adj",
+          "y": "être prêt à + 不定式为标准推荐搭配，原句正确"
+        },
+        {
+          "match": "Camille a prêté ce dictionnaire à Thomas.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Ma montre avance de cinq minutes.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Il tremblait de peur.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "J'ai réservé un billet de train pour Bordeaux vendredi soir.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Nous avons remplacé la vieille table de nuit par un modèle plus grand.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "En un an, le prix de l'électricité a augmenté de 8 %.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Il m'a répondu d'un ton sec avant de raccrocher.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "La directrice est très fière de son équipe après ce succès.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Elle n'est pas tout à fait sûre de sa réponse.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Nous n'avons rien mangé depuis ce matin : je meurs de faim !",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Qui est responsable de l'organisation de cette conférence ?",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Pour faire cette pâte à crêpes, il faut deux cents grammes de farine.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "La fréquentation du musée a baissé par 15 % cet hiver.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Il est très content avec son nouvel appartement.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Elle a regardé la vieille photo d'un air triste.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "C'est une table en bois.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Ma voiture est en panne.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Après deux semaines de repos, Marc est de nouveau en forme.",
+          "g": "prep-en-generic-state",
+          "z": "经过两周休息，马克又恢复好状态。"
+        },
+        {
+          "match": "À gauche sur la photo, l'homme en noir est le chef d'orchestre.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Ce roman japonais a été traduit en français l'année dernière.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Malgré les difficultés, j'ai entièrement confiance en toi.",
+          "g": "prep-en-confiance-croire",
+          "y": "avoir confiance 接人称代词（toi）必须用 en：avoir confiance en toi"
+        },
+        {
+          "match": "Dépêche-toi, sinon nous allons arriver en retard au concert !",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Partageons cette pomme : coupe-la en deux, s'il te plaît.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "La mairie a transformé cette ancienne gare en médiathèque.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Quand il a vu la facture, le client s'est mis à colère.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Au bureau, personne ne vient dans jean le lundi.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Ses parents croient vraiment en ses capacités.",
+          "g": "prep-en-confiance-croire",
+          "y": "croire en 表示对能力的深层信赖，原句正确"
+        },
+        {
+          "match": "Nous sommes passés par Lyon pour aller à Marseille.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Il fait du sport deux fois par semaine.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Après une longue discussion, elle a fini par accepter.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "J'ai ouvert la lettre par curiosité.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "C'est combien ? — Trois euros le kilo.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Je vous enverrai la confirmation par courriel dès demain.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "J'ai envoyé ce colis par avion pour qu'il arrive avant Noël.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Nous nous sommes rencontrés tout à fait par hasard dans le train.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Avant d'aborder le budget, le président a commencé par remercier les bénévoles.",
+          "g": "prep-par-core"
+        },
+        {
+          "id": "prepositions:12i712o",
+          "drop": true
+        },
+        {
+          "match": "Pendant tout le trajet, l'enfant a regardé par la fenêtre.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Finalement, les voisins ont accepté notre proposition.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Le musée est fermé pour travaux.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Attention, le train pour Nice partira finalement de la voie 4.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Nous avons choisi ce roman historique pour toi.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Cette région est connue dans le monde entier pour ses vins.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Cet homme a été condamné pour vol à six mois de prison avec sursis.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Mathieu part à Toulouse pour trois jours la semaine prochaine.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "J'ai laissé un colis à l'accueil pour madame Laurent.",
+          "g": "prep-pour-core"
+        },
+        {
+          "id": "prepositions:1p0f8ox",
+          "drop": true
+        },
+        {
+          "match": "Le vol pour Lisbonne partira de la porte B12 dans vingt minutes.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Je voudrais une tasse de thé, s'il vous plaît.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "J'ai rangé les tasses à café dans le placard du haut.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Chaque matin avant de sortir, elle boit un grand bol de lait chaud.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Dans ce magasin de vaisselle, nous avons acheté quatre verres à eau et une carafe.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Il fait très chaud aujourd'hui : veux-tu un grand verre d'eau fraîche ?",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Il était glacé en rentrant, alors je lui ai préparé une tasse à chocolat chaud.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Peux-tu sortir les verres à vin du lave-vaisselle ?",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Apporte-moi un verre à eau, s'il te plaît.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Elle habite dans une petite ville du Sud.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Ils ont préféré vivre en banlieue.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Monte dans ma voiture, je te dépose à la gare.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Samedi après-midi, nous allons faire des courses en ville.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "J'ai oublié mon parapluie dans le train de huit heures.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "En été, les rues sont très calmes dans ce petit village.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Nous avons passé une heure bloqués en cet avion avant le décollage.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Après dix ans à Paris, ils se sont installés en province.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Mon cousin travaille en ville.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Je rentre à pied.",
+          "g": "prep-transport",
+          "e": {
+            "en": "名词 pied 表「步行」固定搭配 à pied，不能用 en",
+            "par": "名词 pied 表步行方式固定用 à pied，不用 par",
+            "de": "名词 pied 表步行方式固定用 à pied，不用 de"
+          }
+        },
+        {
+          "match": "Pendant leurs vacances en Camargue, ils ont fait une promenade à cheval.",
+          "g": "prep-transport",
+          "e": {
+            "en": "表示骑马方式固定搭配 à cheval，不能用 en",
+            "par": "名词 cheval 表骑马方式固定用 à cheval，不用 par"
+          }
+        },
+        {
+          "match": "Aux heures de pointe, il vaut mieux traverser Paris en métro.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "De Paris à Brest, on met environ une heure en avion.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Pour éviter les embouteillages, Léo va au lycée à vélo tous les matins.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Quand il pleut, les écoliers vont à l'école en bus.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "La boulangerie n'est qu'à cinq minutes, j'y vais toujours en pied.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Ce matin, j'ai laissé ma voiture au garage et je suis venu à bus.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Depuis le printemps, Claire fait presque tous ses trajets à vélo.",
+          "g": "prep-transport",
+          "y": "骑车规范书面语推荐用 à vélo（口语亦见 en vélo），原句正确"
+        },
+        {
+          "id": "prepositions:1pgaq17",
+          "drop": true
+        },
+        {
+          "id": "prepositions:1sfthem",
+          "drop": true
+        },
+        {
+          "id": "prepositions:almly6",
+          "drop": true
+        },
+        {
+          "id": "prepositions:8drlzw",
+          "drop": true
+        },
+        {
+          "id": "prepositions:1j8dn41",
+          "drop": true
+        },
+        {
+          "id": "prepositions:y2cc91",
+          "drop": true
+        },
+        {
+          "id": "prepositions:15paroj",
+          "drop": true
+        },
+        {
+          "match": "Il se souvient encore de ce voyage et de cette rencontre.",
+          "g": "prep-repeat-coord",
+          "y": "两个独立并列补语前重复介词 de 符合推荐规范，原句正确"
+        },
+        {
+          "id": "prepositions:5f7o5z",
+          "drop": true
+        },
+        {
+          "id": "prepositions:vgqiaq",
+          "drop": true
+        },
+        {
+          "match": "Pour le dessert, elle commande une glace à la vanille bien fraîche.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Au petit déjeuner, nous buvons souvent un jus de pomme pressé le matin.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "En classe de théâtre, les élèves lisent ce poème à voix haute devant leurs camarades.",
+          "g": "prep-a-use-feature"
+        },
+        {
+          "match": "Mon oncle a ouvert sa meilleure bouteille de Bourgogne et il nous a servi un verre du vin qu'il gardait depuis dix ans.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Pour préparer cette vinaigrette, il suffit d'un demi-litre d'huile d'olive.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Pour apprendre la grammaire et la prononciation, mon frère suit un cours de français expliqué en anglais à l'institut municipal.",
+          "g": "prep-de-content-cat"
+        },
+        {
+          "match": "Pour traverser ce col de montagne, le photographe monte sur son vieux vélo tout-terrain.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Les passagers montent dans le train de neuf heures quelques minutes avant le départ.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Dans un rapport officiel sur la mobilité urbaine, on recommande d'écrire que les employés viennent à moto.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Dans la conversation courante, beaucoup d'étudiants disent qu'ils vont à la fac en vélo.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Dans un échange familier, son voisin raconte qu'il traverse la ville en moto pour éviter les bouchons.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Pour relier Paris à Lyon sans conduire, les voyageurs préfèrent souvent partir en train.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Avec trois valises et deux enfants, cette famille part plus facilement en voiture.",
+          "g": "prep-transport"
+        },
+        {
+          "match": "Si je te donne ce conseil franc, c'est que je te parle en ami.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Grâce aux ateliers de lecture, son aisance à l'oral progresse de jour à jour.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Pour préparer son examen, elle lit deux romans en français pendant l'été.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Pendant le mois d'août, la plupart des artisans de la rue sont en vacances.",
+          "g": "prep-en-generic-state"
+        },
+        {
+          "match": "Le dimanche après-midi, mon grand-père lit la presse dans un grand fauteuil près de la cheminée.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Nous avons lu ce long reportage sur l'architecture dans un journal régional de samedi.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Ce marché couvert se trouve en pleine ville, à quelques minutes de la cathédrale.",
+          "g": "prep-en-vs-dans"
+        },
+        {
+          "match": "Le pickpocket a arraché son téléphone à cette touriste avant de s'enfuir dans le métro.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Comme c'est l'anniversaire de sa nièce, Claire achète cet album illustré pour elle.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Tu aimes ces croissants ? Chaque matin, nous les achetons à la boulangerie du quartier.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Ce guide pratique est particulièrement utile aux étudiants étrangers qui arrivent à Lyon.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Les plantes tropicales de cette serre sont très sensibles au froid hivernal.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Après une dernière vérification des bagages, toute l'équipe est prête pour le départ.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "Après le réglage final, cet appareil est livré prêt à l'emploi dans son coffret.",
+          "g": "prep-a-from-person-adj"
+        },
+        {
+          "match": "En apprenant la naissance de sa petite-fille, le grand-père a pleuré de joie.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "L'horloge du salon retarde par dix minutes par rapport à l'heure officielle.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Votre méthode d'analyse est très différente de celle que nous utilisions l'an dernier.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Face à la panique des voyageurs, la conductrice a annoncé la déviation d'une voix calme.",
+          "g": "prep-de-cause-diff-adj"
+        },
+        {
+          "match": "Bien qu'il soit débutant, ce musicien passe pour un spécialiste auprès du public.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Par ce froid glacial, personne ne reste longtemps sur la terrasse du café.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Avant de traverser le carrefour, le père prend doucement sa fille par la main.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Excusez-moi, j'ai ouvert votre enveloppe par erreur en triant le courrier.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Comme la signature originale est exigée, nous envoyons le contrat au client par la poste dès aujourd'hui.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "Ce gîte se loue quatre-vingts euros la nuit, plus dix euros par personne supplémentaire.",
+          "g": "prep-par-core"
+        },
+        {
+          "match": "L'athlète a été disqualifié pour avoir franchi la ligne avant le signal sonore.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Sur ce marché aux livres, j'ai trouvé cette édition reliée pour quinze euros.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Il quitte Lyon demain matin et part pour Marseille afin d'y présenter son rapport.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Cet élève a été puni pour avoir menti sur la date du devoir.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "À la maison, Hugo a été puni d'avoir caché le cahier de sa sœur.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Après le concert, la mairie a remercié les techniciens pour avoir installé la scène sous la pluie.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Dans son discours, la directrice a remercié les bénévoles d'avoir distribué les repas tout l'hiver.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "L'exposition est temporairement fermée pour rénovation jusqu'au 20 juin.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Avant l'examen oral, les candidats relisent leurs fiches pour réviser les points essentiels.",
+          "g": "prep-pour-core"
+        },
+        {
+          "match": "Dans son roman, l'autrice parle de son enfance et de ses voyages.",
+          "b": [
+            32,
+            64
+          ],
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "En cas de litige, les consommateurs peuvent s'adresser au médiateur ou à l'association locale.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Cette année, l'orchestre se produit en France et en Belgique.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Avant de partir, j'ai confié le double des clés à lui et à elle.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "La responsable a annoncé la nouvelle à ses clients et de ses fournisseurs.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Le succès de ce projet dépend de votre attention et à votre régularité.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Pour ce poste, j'ai demandé conseil à mon amie et collègue, qui occupe les deux rôles depuis dix ans.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Au bout de l'enquête, les jurés ont voté en leur âme et conscience.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "N'oublie pas d'envoyer le compte rendu à ta collègue et à ton directeur.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Dans son éditorial, le journaliste a parlé de l'économie et de l'environnement.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Dans cette école maternelle, les enfants de la grande section sont âgés de cinq ou six ans.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "En classe de troisième, les collégiens lisent des extraits de Roméo et Juliette avant la sortie au théâtre.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Nous avons écrit à Lucas. Nous avons aussi écrit à Nadia.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Ce reportage traite de la forêt. Il traite aussi de la rivière.",
+          "g": "prep-repeat-coord"
+        },
+        {
+          "match": "Avant de signer ce mandat, la cliente fait entièrement confiance à son avocate.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Même après cette erreur, toute l'équipe a encore confiance dans lui.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Malgré la crise, les artisans gardent confiance dans l'avenir de leur métier.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Malgré deux saisons décevantes, les vignerons de la région gardent confiance en l'avenir.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Depuis la réussite du premier chantier, les élus ont confiance en la compétence de cet architecte.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Enfant, il croyait aux fantômes dès que le vent faisait craquer le parquet.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Pour réussir ce projet collectif, il faut d'abord croire en toi.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Dans la presse contemporaine, on lit souvent que les citoyens croient moins dans les solutions rapides.",
+          "g": "prep-en-confiance-croire"
+        },
+        {
+          "match": "Au marché du samedi, ces œufs fermiers coûtent quatre euros la douzaine.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Dans cette coopérative, le lait cru se vend deux euros le litre.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Dans cette boutique de tissus, la toile de lin se vend au mètre.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Chez le primeur, ces cerises de saison coûtent cinq euros par le kilo.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "La visite guidée du château coûte douze euros par personne.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Sur le catalogue professionnel, cette farine bio est facturée trois euros par kilo.",
+          "g": "prep-unit-price-le"
+        },
+        {
+          "match": "Pressé par le temps, il est sorti dans le vent sans manteau.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "À l'aéroport, aucun voyageur ne peut embarquer sans son passeport en cours de validité.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Par impatience, il a signé le contrat sans avoir lu les annexes, ce qui lui a valu une pénalité.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Face à cette urgence, les pompiers sont intervenus sans hésiter.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Contrarié par la décision, il a quitté la réunion sans rien dire.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Pour garder la surprise, elle a organisé la fête sans prévenir personne.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport au trimestre précédent.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Cette année, les inscriptions ont augmenté de 12 % par rapport aux chiffres de l'an dernier.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Le refuge de montagne a pu être rénové avant l'hiver grâce au soutien des bénévoles.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Quant aux horaires d'été, la piscine les affichera dès lundi matin.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Le festival en plein air a dû être annulé à cause du violent orage de samedi soir.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Cette petite librairie indépendante a fermé faute de financements suffisants.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "Les randonneurs ont atteint le refuge avant la nuit malgré la fatigue et le brouillard.",
+          "g": "prep-sans-compound"
+        },
+        {
+          "match": "En l'absence du maire, c'est la première adjointe qui préside la séance du conseil.",
+          "g": "prep-en-determiner-exceptions"
+        },
+        {
+          "match": "La municipalité organise une réception en l'honneur des chercheurs récompensés cette année.",
+          "g": "prep-en-determiner-exceptions"
+        },
+        {
+          "match": "En un mot, son avocat s'exprime en son nom devant le tribunal en ce moment.",
+          "g": "prep-en-determiner-exceptions"
+        },
+        {
+          "match": "Ce texte juridique adopté en l'an 2000 fait toujours référence en la matière.",
+          "g": "prep-en-determiner-exceptions"
+        },
+        {
+          "match": "Dans cette nouvelle littéraire, une haute statue de marbre blanc veille sur le jardin.",
+          "g": "prep-en-determiner-exceptions"
+        }
       ]
     },
     "lieu": {

@@ -890,7 +890,7 @@
       "cross": {
         "topic": "freq-par-zero-article",
         "owner": { "point": "nombres-temps", "rule": "nt-frequency-tous-par" },
-        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }, { "point": "prepositions", "rule": "prep-par-core" }]
       }
     },
     {
