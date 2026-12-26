@@ -6233,7 +6233,7 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
 
   // 1. Provenance (T1-new closed roster), item/candidate/decision/kind/strength/rule/pitfall/drill coverage.
   const expectedCounts = {
-    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 176, detail: 5, newDrills: 91 },
+    prepositions: { items: 39, must: 30, preferred: 4, recognize: 5, rules: 14, pitfalls: 10, drills: 178, detail: 5, newDrills: 93 },
     "verbes-prep": { items: 33, must: 27, preferred: 3, recognize: 3, rules: 14, pitfalls: 13, drills: 188, detail: 8, newDrills: 104 },
   } as const;
   const newDrillsRaw = JSON.parse(
@@ -6241,8 +6241,8 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
   ) as { drills: Record<string, { k?: string; s?: string; q?: string; x?: unknown[]; r?: string[] }[]> };
   assert.equal(
     (newDrillsRaw.drills.prepositions?.length ?? 0) + (newDrillsRaw.drills["verbes-prep"]?.length ?? 0),
-    195,
-    "batch 8a total new drills must match budgeted 195 (<= 200 ceiling)",
+    197,
+    "batch 8a total new drills must match budgeted 197 (<= 200 ceiling)",
   );
 
   const allCrossEndpoints = new Set<string>();
@@ -6560,8 +6560,6 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     ["Ce reportage traite de la forêt et à la rivière."],
   );
   expectWritten8a(prepPt, "prepositions:nvchdy", ["dans", "à bord de"], ["en", "sur"]);
-  expectWritten8a(prepPt, "prepositions:ehkjz0", ["dans", "en"], ["à", "de"]);
-  expectWritten8a(prepPt, "prepositions:175pxa3", ["dans", "en"], ["de", "pour"]);
   expectWritten8a(prepPt, "prepositions:10m6fc4", ["le", "au", "par"], ["par le", "du"]);
   expectWritten8a(prepPt, "prepositions:1eijo5e", ["le", "au", "par"], ["par le", "du"]);
   expectWritten8a(prepPt, "prepositions:1tgeh8q", ["pour", "à"], ["en", "de"]);
@@ -6625,11 +6623,64 @@ test("preposition-8a coverage batch (prepositions, verbes-prep): contracts, prov
     "ou à",
     ["ou", "ou bien à", "ou bien"],
   );
-  // The fix drills that keep the r=[] ratio inside its budget correct a fixed phrase or a contraction:
-  // the sentence itself leaves one correction, so nothing is excluded by instruction.
-  expectWritten8a(prepPt, "prepositions:f9bcjj", ["en"], ["à", "par", "pour"]);
-  expectWritten8a(prepPt, "prepositions:oji8ln", ["de"], ["par", "à", "pour"]);
-  expectWritten8a(prepPt, "prepositions:1gnnyd0", ["au"], ["à le", "à la", "aux"]);
+  // R5 (second escalation): the slot after avoir / garder confiance also takes quant à and literary à besides
+  // dans / en, and a marked "à le" can be rewritten as "à celui du …", so neither can be typed or corrected
+  // against a finite accept set. Each of dans and en is the answer of its own closed choice drill.
+  expectClosedChoice8a(
+    "prepositions:ehkjz0",
+    "Malgré la crise, les artisans gardent confiance dans l'avenir de leur métier.",
+    "dans",
+    ["en", "quant à", "à", "pour"],
+  );
+  expectClosedChoice8a(
+    "prepositions:qwfsiq",
+    "Malgré deux saisons décevantes, les vignerons de la région gardent confiance en l'avenir.",
+    "en",
+    ["dans", "quant à", "à", "pour"],
+  );
+  expectClosedChoice8a(
+    "prepositions:175pxa3",
+    "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque.",
+    "dans",
+    ["en", "quant à", "à"],
+  );
+  expectClosedChoice8a(
+    "prepositions:1nixld1",
+    "Depuis la réussite du premier chantier, les élus ont confiance en la compétence de cet architecte.",
+    "en",
+    ["dans", "quant à", "à"],
+  );
+  expectClosedChoice8a(
+    "prepositions:iu7wrt",
+    "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport au trimestre précédent.",
+    "au",
+    ["à celui du"],
+  );
+  // With that contraction drill out of the fix drills, two sentence-is-correct fix drills became choice drills
+  // so the r=[] share stays inside the unchanged budget (12 of 18).
+  expectClosedChoice8a(
+    "prepositions:vap4bz",
+    "Pendant le mois d'août, la plupart des artisans de la rue sont en vacances.",
+    "en",
+    [],
+  );
+  expectClosedChoice8a(
+    "prepositions:1sc56j8",
+    "Les randonneurs ont atteint le refuge avant la nuit malgré la fatigue et le brouillard.",
+    "malgré",
+    ["en dépit de"],
+  );
+  const fix8a = newDrillsRaw.drills.prepositions.filter((d) => d.k === "f");
+  assert.deepEqual(
+    [fix8a.filter((d) => d.r?.length === 0).length, fix8a.length],
+    [12, 18],
+    "R5: sentence-is-correct share of the new prepositions fix drills",
+  );
+  // The remaining wrong-sentence fix drills correct a fixed phrase: the marked word sits between two words that
+  // admit one preposition only, so nothing is excluded by instruction.
+  expectWritten8a(prepPt, "prepositions:f9bcjj", ["en"], ["à", "par", "pour", "après", "sur"]);
+  expectWritten8a(prepPt, "prepositions:oji8ln", ["de"], ["par", "à", "pour", "en"]);
+  expectWritten8a(prepPt, "prepositions:1py8d4y", ["en"], ["à", "dans", "sur"]);
   // A written prepositions drill whose hint rules answers out by instruction must be declared in instructions.json.
   const declared8a = JSON.parse(readFileSync("data/grammar/checks/instructions.json", "utf8")) as Record<string, unknown>;
   for (const d of prepPt.drills) {

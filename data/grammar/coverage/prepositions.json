@@ -776,7 +776,9 @@
       ],
       "drills": [
         { "s": "Malgré la crise, les artisans gardent confiance dans l'avenir de leur métier." },
-        { "s": "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque." }
+        { "s": "Malgré deux saisons décevantes, les vignerons de la région gardent confiance en l'avenir." },
+        { "s": "Après cet audit indépendant, les actionnaires ont confiance dans la solidité de cette banque." },
+        { "s": "Depuis la réussite du premier chantier, les élus ont confiance en la compétence de cet architecte." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Avoir confiance en ou dans", "topic": "定指名词前 avoir confiance en / dans 并存", "status": "unchecked" }
@@ -952,7 +954,7 @@
         "Les ventes ont progressé de 10 % par rapport au trimestre précédent et de 15 % par rapport aux prévisions."
       ],
       "drills": [
-        { "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport à le trimestre précédent." },
+        { "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport au trimestre précédent." },
         { "s": "Cette année, les inscriptions ont augmenté de 12 % par rapport aux chiffres de l'an dernier." }
       ],
       "refs": [

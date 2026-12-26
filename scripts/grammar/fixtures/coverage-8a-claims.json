@@ -177,8 +177,10 @@
       { "form": "faire confiance à qqn / qqch", "example": "je fais confiance à ton jugement", "drill": "prepositions:4pl9dh", "shows": "confiance à son avocate" }
     ],
     "prep-confiance-definite-noun-en-dans": [
-      { "form": "garder confiance dans l'avenir / en l'avenir（le / la / les）", "example": "gardent confiance dans l'avenir et en l'efficacité", "drill": "prepositions:ehkjz0", "shows": "dans l'avenir" },
-      { "form": "avoir confiance dans / en（le / la / les）", "example": "ont confiance dans la solidité du pont et en la compétence", "drill": "prepositions:175pxa3", "shows": "confiance dans la solidité" }
+      { "form": "garder confiance dans l'avenir", "example": "gardent confiance dans l'avenir", "drill": "prepositions:ehkjz0", "shows": "dans l'avenir" },
+      { "form": "garder confiance en l'avenir", "example": "gardent confiance dans l'avenir et en l'efficacité", "drill": "prepositions:qwfsiq", "shows": "en l'avenir" },
+      { "form": "avoir confiance dans（le / la / les）", "example": "ont confiance dans la solidité du pont", "drill": "prepositions:175pxa3", "shows": "confiance dans la solidité" },
+      { "form": "avoir confiance en la compétence", "example": "ont confiance dans la solidité du pont et en la compétence", "drill": "prepositions:1nixld1", "shows": "confiance en la compétence" }
     ],
     "prep-croire-a-en-boundary": [
       { "form": "croire à / croire aux fantômes（归 verbes-prep，与 le / les 边界）", "example": "ne croit pas aux fantômes", "drill": "prepositions:2aw6vu", "shows": "croyait aux fantômes" },
@@ -212,7 +214,7 @@
       { "form": "sans prévenir personne", "example": "sans prévenir personne", "drill": "prepositions:rjt3e8", "shows": "sans prévenir personne" }
     ],
     "prep-par-rapport-a-compare": [
-      { "form": "par rapport à → par rapport au（互链 comparaison-nuances）", "example": "par rapport au trimestre", "drill": "prepositions:1gnnyd0", "shows": "par rapport au" },
+      { "form": "par rapport à → par rapport au（互链 comparaison-nuances）", "example": "par rapport au trimestre", "drill": "prepositions:iu7wrt", "shows": "par rapport au" },
       { "form": "par rapport aux", "example": "par rapport aux prévisions", "drill": "prepositions:1ogx32b", "shows": "par rapport aux" }
     ],
     "prep-compound-quant-cause-malgre": [

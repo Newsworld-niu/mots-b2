@@ -255,10 +255,22 @@
         "g": "prep-en-generic-state"
       },
       {
-        "k": "f",
-        "s": "Pendant le mois d'août, la plupart des artisans de la rue sont {en} vacances.",
-        "r": [],
-        "y": "表示所处的休假状态固定用无冠词 en（être en vacances），原句正确",
+        "s": "Pendant le mois d'août, la plupart des artisans de la rue sont [en] vacances.",
+        "x": [
+          [
+            "à",
+            "vacances 前没有冠词，紧跟 sont 表示所处的休假状态用 en；à 不能直接接无冠词的 vacances"
+          ],
+          [
+            "dans",
+            "dans 后的名词须带限定词，而 vacances 前没有冠词；紧跟 sont 表示休假状态用 en"
+          ],
+          [
+            "aux",
+            "aux 含定冠词 les；紧跟 sont 表示处于休假状态用无冠词的 en vacances，不说 sont aux vacances"
+          ]
+        ],
+        "y": "表示所处的休假状态固定用无冠词 en（être en vacances）",
         "z": "八月份期间，这条街上大多数手工艺人都在度假。",
         "g": "prep-en-generic-state"
       },
@@ -983,25 +995,83 @@
         "g": "prep-en-confiance-croire"
       },
       {
-        "k": "t",
         "s": "Malgré la crise, les artisans gardent confiance [dans] l'avenir de leur métier.",
-        "a": [
-          "en"
+        "x": [
+          [
+            "de",
+            "gardent confiance 的信任对象 l'avenir 不用 de 引出，de 是 être sûr de 一类形容词的搭配"
+          ],
+          [
+            "par",
+            "par 引出途径或施动者，不能在 gardent confiance 后引出信任对象 l'avenir"
+          ],
+          [
+            "avec",
+            "avec 表示伴随或工具，gardent confiance 后不用它引出信任对象 l'avenir"
+          ]
         ],
-        "h": "garder confiance 后接定指名词 l'avenir 所用的介词",
-        "y": "avoir / garder confiance 后接带定冠词的抽象名词时，dans 与 en 均成立（dans l'avenir / en l'avenir）",
+        "y": "avoir / garder confiance 后接带定冠词的抽象名词时，dans 与 en 均成立（dans l'avenir / en l'avenir）；本题选项中成立的是 dans",
         "z": "尽管面临危机，手工艺人们对本行业的未来仍抱有信心。",
         "g": "prep-en-confiance-croire"
       },
       {
-        "k": "t",
-        "s": "Après cet audit indépendant, les actionnaires ont confiance [dans] la solidité de cette banque.",
-        "a": [
-          "en"
+        "s": "Malgré deux saisons décevantes, les vignerons de la région gardent confiance [en] l'avenir.",
+        "x": [
+          [
+            "de",
+            "gardent confiance 的信任对象 l'avenir 不用 de 引出，de 是 être certain de 一类形容词的搭配"
+          ],
+          [
+            "par",
+            "par 引出途径或施动者，不能在 gardent confiance 后引出信任对象 l'avenir"
+          ],
+          [
+            "avec",
+            "avec 表示伴随或工具，gardent confiance 后不用它引出信任对象 l'avenir"
+          ]
         ],
-        "h": "avoir confiance 后接带定冠词的抽象名词 la solidité 所用的介词",
-        "y": "avoir confiance 后接带定冠词的抽象名词（la solidité）时，dans 与 en 均成立（le / la / les 前用 dans 常更自然）",
+        "y": "garder confiance 后接 l'avenir 时，en 与 dans 均成立（en l'avenir / dans l'avenir）；本题选项中成立的是 en",
+        "z": "尽管连续两季收成不理想，该地区的葡萄种植者对未来仍抱有信心。",
+        "g": "prep-en-confiance-croire"
+      },
+      {
+        "s": "Après cet audit indépendant, les actionnaires ont confiance [dans] la solidité de cette banque.",
+        "x": [
+          [
+            "de",
+            "ont confiance 的信任对象 la solidité 不用 de 引出，de 是 être sûr de 一类形容词的搭配"
+          ],
+          [
+            "par",
+            "par 引出途径或施动者，不能在 ont confiance 后引出信任对象 la solidité"
+          ],
+          [
+            "avec",
+            "avec 表示伴随或工具，ont confiance 后不用它引出信任对象 la solidité"
+          ]
+        ],
+        "y": "avoir confiance 后接带定冠词的抽象名词（la solidité）时，dans 与 en 均成立（le / la / les 前用 dans 常更自然）；本题选项中成立的是 dans",
         "z": "经过这次独立审计后，股东们对这家银行的稳健性抱有信心。",
+        "g": "prep-en-confiance-croire"
+      },
+      {
+        "s": "Depuis la réussite du premier chantier, les élus ont confiance [en] la compétence de cet architecte.",
+        "x": [
+          [
+            "de",
+            "ont confiance 的信任对象 la compétence 不用 de 引出，de 是 être certain de 一类形容词的搭配"
+          ],
+          [
+            "par",
+            "par 引出途径或施动者，不能在 ont confiance 后引出信任对象 la compétence"
+          ],
+          [
+            "avec",
+            "avec 表示伴随或工具，ont confiance 后不用它引出信任对象 la compétence"
+          ]
+        ],
+        "y": "avoir confiance 后接带定冠词的抽象名词（la compétence）时，en 与 dans 均成立（en la compétence / dans la compétence）；本题选项中成立的是 en",
+        "z": "自从第一处工地顺利完工，议员们就信任这位建筑师的专业能力。",
         "g": "prep-en-confiance-croire"
       },
       {
@@ -1255,10 +1325,20 @@
         "g": "prep-sans-compound"
       },
       {
-        "k": "f",
-        "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport {à le} trimestre précédent.",
-        "r": [
-          "au"
+        "s": "Au premier trimestre, le trafic ferroviaire a augmenté de 6 % par rapport [au] trimestre précédent.",
+        "x": [
+          [
+            "à le",
+            "后接阳性单数名词 trimestre，par rapport à 遇定冠词 le 必须缩合为 au，不能分开写 à le"
+          ],
+          [
+            "aux",
+            "后接单数名词 trimestre précédent，缩合形式须用单数 au 而非复数 aux"
+          ],
+          [
+            "du",
+            "紧跟 par rapport 的固定介词是 à（缩合为 au），不搭配 de / du"
+          ]
         ],
         "y": "复合介词 par rapport à 遇阳性单数定冠词 le 必须缩合为 au → par rapport au trimestre",
         "z": "第一季度铁路客运量比上一季度增长了 6%。",
@@ -1365,10 +1445,22 @@
         "g": "prep-sans-compound"
       },
       {
-        "k": "f",
-        "s": "Les randonneurs ont atteint le refuge avant la nuit {malgré} la fatigue et le brouillard.",
-        "r": [],
-        "y": "malgré 直接接名词短语（la fatigue et le brouillard）表让步，规范语体一般避免接 que 从句（固定短语 malgré qu'il en ait 例外），原句正确",
+        "s": "Les randonneurs ont atteint le refuge avant la nuit [malgré] la fatigue et le brouillard.",
+        "x": [
+          [
+            "malgré de",
+            "malgré 直接接名词短语 la fatigue et le brouillard，中间不加 de"
+          ],
+          [
+            "malgré que",
+            "加了 que 就要接带变位动词的从句，而后面是名词短语 la fatigue et le brouillard"
+          ],
+          [
+            "bien que",
+            "bien que 是连词，须接带变位动词的从句，不能直接接名词短语 la fatigue et le brouillard"
+          ]
+        ],
+        "y": "malgré 直接接名词短语（la fatigue et le brouillard）表让步，规范语体一般避免接 que 从句（固定短语 malgré qu'il en ait 例外）",
         "z": "尽管疲惫且大雾弥漫，徒步者们还是在天黑前抵达了山间木屋。",
         "g": "prep-sans-compound"
       },
